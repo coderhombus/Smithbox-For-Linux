@@ -66,8 +66,10 @@ copy_payload() {
     reset_staging
     log "copying payload from ${PUBLISH_DIR} -> ${PAYLOAD_ROOT}"
     cp -a "${PUBLISH_DIR}/." "${PAYLOAD_ROOT}/"
-    # Make sure the main binary is executable
-    chmod 0755 "${PAYLOAD_ROOT}/smithbox" 2>/dev/null || true
+    # Everyone can read everything, and run what the owner can run (the build leaves e.g. createdump as 0744,
+    # which breaks crash dumps for anyone but root)
+    chmod -R u+rwX,go+rX,go-w "${PAYLOAD_ROOT}"
+    chmod 0755 "${PAYLOAD_ROOT}/smithbox"
     # Write version marker
     printf '%s\n' "${VERSION}" > "${PAYLOAD_ROOT}/VERSION"
 }

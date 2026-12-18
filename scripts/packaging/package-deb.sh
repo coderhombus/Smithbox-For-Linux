@@ -39,16 +39,9 @@ OUT_DIR="${ARTIFACT_ROOT}/deb"
 mkdir -p "${OUT_DIR}"
 DEB_FILE="${OUT_DIR}/${APP_NAME}_${VERSION}-${PACKAGE_RELEASE}_amd64.deb"
 
-# Fix ownership inside the staging tree so dpkg-deb is happy.
-if [ "$(id -u)" -eq 0 ]; then
-    chown -R root:root "${STAGING_ROOT}"
-else
-    fakeroot dpkg-deb --build "${STAGING_ROOT}" "${DEB_FILE}" 2>/dev/null \
-        && { log "built ${DEB_FILE}"; exit 0; } || true
-    # Fallback: build without fakeroot (may warn about ownership)
-    dpkg-deb --build "${STAGING_ROOT}" "${DEB_FILE}"
-fi
-if [ ! -f "${DEB_FILE}" ]; then
-    dpkg-deb --build "${STAGING_ROOT}" "${DEB_FILE}"
-fi
+# Always rebuild: an older package with the same name must not be reported as this build.
+# --root-owner-group records root ownership without fakeroot or chown (dpkg 1.19+).
+rm -f "${DEB_FILE}"
+dpkg-deb --root-owner-group --build "${STAGING_ROOT}" "${DEB_FILE}" || die "dpkg-deb failed"
+[ -f "${DEB_FILE}" ] || die "dpkg-deb did not write ${DEB_FILE}"
 log "built ${DEB_FILE}"
