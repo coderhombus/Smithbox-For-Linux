@@ -30,6 +30,8 @@ It looks for the DLL, in order:
 3. in `$XDG_DATA_HOME/Smithbox/v3/Oodle/` (default `~/.local/share/Smithbox/v3/Oodle/`);
 4. in the current directory.
 
+Set `SMITHBOX_OODLE_DEBUG=1` to have the bridge report on stderr when it can't find the DLL.
+
 When a project for an Oodle game is loaded, Smithbox copies the DLL from the game folder beside the bridge, or into
 the per-user folder when the program folder is read-only (system packages, AppImage, Flatpak).
 `scripts/linoodle-setup.sh` does the same ahead of time, from your Steam libraries.

@@ -122,8 +122,10 @@ void EnsureLoaded()
     std::string path = FindDll();
 
     if (!FileExists(path)) {
+        // Normal until an Oodle game's project is loaded (Smithbox checks whether the bridge is ready at startup and
+        // logs its own warning when a game needs Oodle), so only reported when asked for
         static bool warned = false; // once: this is retried on every call
-        if (warned)
+        if (warned || std::getenv("SMITHBOX_OODLE_DEBUG") == nullptr)
             return;
         warned = true;
         std::fprintf(stderr,
