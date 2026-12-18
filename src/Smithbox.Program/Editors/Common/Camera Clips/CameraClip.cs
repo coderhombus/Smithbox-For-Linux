@@ -184,7 +184,7 @@ public sealed class CameraClip
 /// </summary>
 public static class CameraClipStore
 {
-    public static string RootFolder => Path.Join(AppContext.BaseDirectory, ".smithbox", "Camera Clips");
+    public static string RootFolder => Path.Join(StudioCore.Platforms.ProgramFolder.WritableRoot, ".smithbox", "Camera Clips");
 
     public static string FolderFor(ProjectType game) => Path.Join(RootFolder, game.ToString());
 

@@ -148,6 +148,9 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
         // Set ImGui context
         ImGui.SetCurrentContext(guiContext);
 
+        // Linux port: keep the window layout in the per-user folder when the program folder is read-only
+        StudioCore.Platforms.ProgramFolder.ConfigureImGuiIni();
+
         // Set ImGui context for ImGuizmo
         ImGuizmo.SetImGuiContext(guiContext);
 

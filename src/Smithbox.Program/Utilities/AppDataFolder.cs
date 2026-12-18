@@ -17,8 +17,14 @@ public static class AppDataFolder
     private static readonly Lazy<string> _root = new(CreateRoot);
 
     /// <summary>%LocalAppData%\Smithbox, shared with Smithbox 2.x. Only read when copying the old data in.</summary>
+    /// <remarks>
+    /// Linux port: on Linux and macOS, GetFolderPath returns "" when the folder (~/.local/share) doesn't exist yet,
+    /// which would put the settings relative to the working directory, i.e. the program folder. Create asks for it to
+    /// be made instead; on Windows the folder always exists and nothing changes.
+    /// </remarks>
     public static string LegacyRoot => Path.Join(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Smithbox");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
+            Environment.SpecialFolderOption.Create), "Smithbox");
 
     /// <summary>%LocalAppData%\Smithbox\v3</summary>
     public static string Root => _root.Value;
