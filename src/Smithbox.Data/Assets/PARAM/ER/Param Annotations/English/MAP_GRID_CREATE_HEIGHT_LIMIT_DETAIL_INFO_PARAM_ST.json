@@ -2,112 +2,202 @@
   "Param": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
   "Type": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
   "Name": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
-  "Description": null,
+  "Description": "While the player is in a given map grid block, marks listed LOD2 blocks as high or low ground. Each loaded block switches its assets between their high and low versions by this state; it's updated when the player moves into a block with a different row.\n\nSeparate from MapGridCreateHeightLimitInfoParam (which decides by the player's height whether a grid loads).",
   "Fields": [
     {
-      "Field": "mapId",
-      "Name": "Map ID",
-      "Description": "Refers to the map ID without underscores."
+      "Field": "currentGridBlockId",
+      "Name": "Current Grid Block ID",
+      "Description": "Block the player must be in for the row to apply, as 8 digits AAXXYYLL (m61_48_48_00: 61484800, m61_24_24_01: 61242401).\n\nThe player's LOD0 block is tried first, then its LOD1 and LOD2 parents, so a LOD0 row wins over an overlapping LOD1 or LOD2 row. If several rows have the same value, the first is used."
     },
     {
-      "Field": "unknown_0x4",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId00",
+      "Name": "Target LOD2 Grid 00",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 00. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x8",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId01",
+      "Name": "Target LOD2 Grid 01",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 01. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0xc",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId02",
+      "Name": "Target LOD2 Grid 02",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 02. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x10",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId03",
+      "Name": "Target LOD2 Grid 03",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 03. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x14",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId04",
+      "Name": "Target LOD2 Grid 04",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 04. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x18",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId05",
+      "Name": "Target LOD2 Grid 05",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 05. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x1c",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId06",
+      "Name": "Target LOD2 Grid 06",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 06. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x20",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId07",
+      "Name": "Target LOD2 Grid 07",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 07. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x24",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId08",
+      "Name": "Target LOD2 Grid 08",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 08. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x28",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId09",
+      "Name": "Target LOD2 Grid 09",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 09. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x2c",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId10",
+      "Name": "Target LOD2 Grid 10",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 10. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x2d",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId11",
+      "Name": "Target LOD2 Grid 11",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 11. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x2e",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId12",
+      "Name": "Target LOD2 Grid 12",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 12. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x2f",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId13",
+      "Name": "Target LOD2 Grid 13",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 13. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x30",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId14",
+      "Name": "Target LOD2 Grid 14",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 14. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x31",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId15",
+      "Name": "Target LOD2 Grid 15",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 15. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x32",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId16",
+      "Name": "Target LOD2 Grid 16",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 16. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x34",
-      "Name": "",
-      "Description": ""
+      "Field": "targetGridId17",
+      "Name": "Target LOD2 Grid 17",
+      "Description": "LOD2 block set by this row, as 4 digits XXYY (m61_11_11_02: 1111); its high/low state is Is High Place 17. 0: empty slot. A loaded block whose LOD2 block is not listed counts as low."
     },
     {
-      "Field": "unknown_0x38",
+      "Field": "reservedGrid",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_0x3c",
+      "Field": "isHeightPlace00",
+      "Name": "Is High Place: Target Grid 00",
+      "Description": "When on, Target LOD2 Grid 00 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace01",
+      "Name": "Is High Place: Target Grid 01",
+      "Description": "When on, Target LOD2 Grid 01 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace02",
+      "Name": "Is High Place: Target Grid 02",
+      "Description": "When on, Target LOD2 Grid 02 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace03",
+      "Name": "Is High Place: Target Grid 03",
+      "Description": "When on, Target LOD2 Grid 03 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace04",
+      "Name": "Is High Place: Target Grid 04",
+      "Description": "When on, Target LOD2 Grid 04 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace05",
+      "Name": "Is High Place: Target Grid 05",
+      "Description": "When on, Target LOD2 Grid 05 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace06",
+      "Name": "Is High Place: Target Grid 06",
+      "Description": "When on, Target LOD2 Grid 06 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace07",
+      "Name": "Is High Place: Target Grid 07",
+      "Description": "When on, Target LOD2 Grid 07 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace08",
+      "Name": "Is High Place: Target Grid 08",
+      "Description": "When on, Target LOD2 Grid 08 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace09",
+      "Name": "Is High Place: Target Grid 09",
+      "Description": "When on, Target LOD2 Grid 09 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace10",
+      "Name": "Is High Place: Target Grid 10",
+      "Description": "When on, Target LOD2 Grid 10 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace11",
+      "Name": "Is High Place: Target Grid 11",
+      "Description": "When on, Target LOD2 Grid 11 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace12",
+      "Name": "Is High Place: Target Grid 12",
+      "Description": "When on, Target LOD2 Grid 12 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace13",
+      "Name": "Is High Place: Target Grid 13",
+      "Description": "When on, Target LOD2 Grid 13 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace14",
+      "Name": "Is High Place: Target Grid 14",
+      "Description": "When on, Target LOD2 Grid 14 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace15",
+      "Name": "Is High Place: Target Grid 15",
+      "Description": "When on, Target LOD2 Grid 15 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace16",
+      "Name": "Is High Place: Target Grid 16",
+      "Description": "When on, Target LOD2 Grid 16 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "isHeightPlace17",
+      "Name": "Is High Place: Target Grid 17",
+      "Description": "When on, Target LOD2 Grid 17 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
+    },
+    {
+      "Field": "reservedFlag",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

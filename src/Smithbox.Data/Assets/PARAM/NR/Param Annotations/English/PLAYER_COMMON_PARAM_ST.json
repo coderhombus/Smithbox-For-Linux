@@ -2,27 +2,27 @@
   "Param": "PLAYER_COMMON_PARAM_ST",
   "Type": "PLAYER_COMMON_PARAM_ST",
   "Name": "PLAYER_COMMON_PARAM_ST",
-  "Description": "",
+  "Description": "Global player settings: the hero level cap, item slot counts, and the settings of the heroes' skills and Ultimate Arts (Claw Shot, Restage, Revenant's summons, marking, analysis and crafting levels, trance and more). Only row 0 is used.",
   "Fields": [
     {
       "Field": "playerFootEffect_bySFX",
       "Name": "Automatic Foot Effect SFX Identifier",
-      "Description": "The identifier used for the SFX ID of the automatic foot effect. It corresponds to ZZZ of XYYZZZ."
+      "Description": "Footstep effect group: the last three digits of automatic footstep SFX IDs."
     },
     {
       "Field": "snipeModeDrawAlpha_FadeTime",
       "Name": "Precision Shoot - Player Model Fade Time",
-      "Description": "The fade time when hiding the player during precision shooting. The unit is seconds"
+      "Description": "Seconds the player model takes to fade out when aiming in first person (bows, crossbows)."
     },
     {
       "Field": "toughnessRecoverCorrection",
       "Name": "Toughness Recovery Correction",
-      "Description": "A correction value used to calculate the player's toughness recovery time."
+      "Description": "Multiplier on the player's poise recovery time."
     },
     {
       "Field": "baseMagicSlotSize",
       "Name": "Base Memory Slot Count",
-      "Description": "Magic memory slot initial value"
+      "Description": "Memory slots the player has with no Memory Stones."
     },
     {
       "Field": "baseAccSlotNum",
@@ -32,42 +32,42 @@
     {
       "Field": "defaultNumberOfItemSlots",
       "Name": "Base Item Slot Count",
-      "Description": "The default number of item slots a player has."
+      "Description": "Item (pouch) slots a hero starts with. Slots gained from other sources are added to it, and the sum is capped at Max Item Slot Count; one further bonus can go past that cap, but never above 10 slots."
     },
     {
       "Field": "maxNumberOfItemSlots",
       "Name": "Max Item Slot Count",
-      "Description": "The max number of item slots a player can have."
+      "Description": "Cap on Base Item Slot Count plus the added slots (see Base Item Slot Count). The game also uses it to check whether a hero already has the full number of slots."
     },
     {
       "Field": "animeID_DropItemPick",
       "Name": "Item Pick-up - Animation ID",
-      "Description": "Animation ID when picking up a drop item"
+      "Description": "Animation for picking up dropped items."
     },
     {
       "Field": "resistRecoverPoint_Sleep_Player",
       "Name": "Player Resist Recovery - Sleep",
-      "Description": "Player resistance value recovery amount_sleep point / s"
+      "Description": "Sleep buildup the player loses per second."
     },
     {
       "Field": "flareOverrideHomingAngle",
       "Name": "Flare Overwrite Homing Angle",
-      "Description": "Flare overwrite guidance performance deg / s (-1 no overwrite)"
+      "Description": "Turn rate, in degrees per second, forced on homing projectiles while a flare effect is active. -1: no override."
     },
     {
       "Field": "flareOverrideHomingStopRange",
       "Name": "Flare Overwrite Homing Stop Range",
-      "Description": "Flare overwrite guidance stop distance m (-1 no overwrite)"
+      "Description": "Distance, in metres, at which homing stops while a flare effect is active. -1: no override."
     },
     {
       "Field": "animeID_SleepCollectorItemPick",
       "Name": "Sleep Collector Item Pick-up - Animation ID",
-      "Description": "Animation ID when acquiring Nemuri item"
+      "Description": "Animation for taking an item from a sleeping enemy."
     },
     {
       "Field": "unlockEventFlagBaseId_forWepAttr",
       "Name": "Weapon Affinity Unlock - Base Event Flag ID",
-      "Description": "Weapon attribute ban event flag base ID"
+      "Description": "First event flag for unlocking weapon affinities. Affinity N is unlocked by flag base + N x step."
     },
     {
       "Field": "systemEnchant_BigRune",
@@ -77,72 +77,72 @@
     {
       "Field": "lowStatus_AtkPowDown",
       "Name": "Insufficient Stats - Attack Power Reduction",
-      "Description": "Insufficient status Basic attack power reduction"
+      "Description": "Attack rate lost when wielding a weapon without the required stats (0.4: attacks deal 60%)."
     },
     {
       "Field": "lowStatus_ConsumeStaminaRate",
       "Name": "Insufficient Stats - Stamina Consumption",
-      "Description": "Insufficient status Stamina consumption ratio"
+      "Description": "Stamina cost multiplier for weapons used without the required stats."
     },
     {
       "Field": "lowStatus_AtkGuardBreak",
       "Name": "Insufficient Stats - Stamina Damage Reduction",
-      "Description": "Insufficient status Playing attack power"
+      "Description": "Guard-break value used for weapons wielded without the required stats."
     },
     {
       "Field": "guardStatusCorrect_MaxStatusVal",
       "Name": "Guard Boost Correction - Max Value",
-      "Description": "Maximum status value to increase performance used when calculating the status correction value of shield performance"
+      "Description": "Stat value at which the stat bonus to guard performance stops increasing."
     },
     {
       "Field": "unlockEventFlagStepNum_forWepAttr",
       "Name": "Weapon Affinity Unlock - Event Flag Step Offset",
-      "Description": "How much space is left for each weapon attribute ID from the base ID. Weapon attribute ban event flag ID = Weapon attribute ban event flag base ID + Weapon attribute ID x Weapon attribute ban event flag number of steps"
+      "Description": "Flag spacing between affinities. Affinity N is unlocked by flag base + N x step."
     },
     {
       "Field": "retributionMagic_damageCountNum",
       "Name": "Retribution Magic - Damage Trigger Count",
-      "Description": "Causal Retribution_Number of Damages Before Counterattack"
+      "Description": "Hits taken, within the time window, that trigger a retaliation spell."
     },
     {
       "Field": "retributionMagic_damageCountRemainTime",
       "Name": "Retribution Magic - Damage Trigger Duration",
-      "Description": "Causal response_Number of damages until counterattack Duration s"
+      "Description": "Seconds within which the hits must land to trigger the retaliation spell."
     },
     {
       "Field": "retributionMagic_burstDmypolyId",
       "Name": "Retribution Magic - Explosion Dummy Poly ID",
-      "Description": "Causal Retribution_Counterattack Magic Damipoli ID"
+      "Description": "Player dummy poly the retaliation spell is cast from."
     },
     {
       "Field": "retributionMagic_burstMagicParamId",
       "Name": "Retribution Magic - Explosion Magic Param ID",
-      "Description": "Causal Retribution_Counterattack Magic Param ID"
+      "Description": "Magic cast by the retaliation effect."
     },
     {
       "Field": "chrAimCam_rideOffsetHeight",
       "Name": "Mounted Precision Shoot - Camera Offset Height",
-      "Description": "Riding precision shooting camera offset height"
+      "Description": "Camera height offset when aiming in first person while mounted."
     },
     {
-      "Field": "unknownInt_2",
-      "Name": "",
-      "Description": ""
+      "Field": "clawShotAtkParamId",
+      "Name": "Claw Shot Attack ID",
+      "Description": "Player attack (AtkParam_Pc) of Wylder's Claw Shot. When this attack hits, the hit character becomes the Claw Shot target and its distance is recorded."
     },
     {
       "Field": "arrowCaseWepBindDmypolyId",
       "Name": "Quiver Dummy Poly ID",
-      "Description": "Quiver adsorption Damipoly ID"
+      "Description": "Dummy poly the quiver is attached to."
     },
     {
       "Field": "boltPouchWepBindDmypolyId",
       "Name": "Bolt Case Dummy Poly ID",
-      "Description": "Bolt cylinder adsorption Damipoly ID (However, if the bolt cylinder is used alone, the quiver Damipoly ID is used)"
+      "Description": "Dummy poly the bolt case is attached to. A bolt case used on its own uses the quiver dummy poly."
     },
     {
       "Field": "estusFlaskAllocateRate",
       "Name": "Multiplayer Flask Reduction",
-      "Description": "Multi-time client bottle correction magnification (0.5 specified to halve the number of possessions)"
+      "Description": "Flask multiplier for summoned players: they get owned flasks x this, rounded down."
     },
     {
       "Field": "reserved38",
@@ -152,117 +152,112 @@
     {
       "Field": "kickAcceptanceDeg",
       "Name": "Kick Acceptance Angle",
-      "Description": "Angle at which a kick can be taken when viewed from the front of the player"
+      "Description": "Angle, in degrees, in front of the player within which a kick can be performed."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_Light",
       "Name": "NPC Player - Weight Rate Light",
-      "Description": "Analog weight ratio for NPC players %. lightweight."
+      "Description": "Movement input strength, in percent, for light-load NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_Normal",
       "Name": "NPC Player - Weight Rate Normal",
-      "Description": "Analog weight ratio for NPC players %. Medium weight."
+      "Description": "Movement input strength, in percent, for medium-load NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_Heavy",
       "Name": "NPC Player - Weight Rate Heavy",
-      "Description": "Analog weight ratio for NPC players %. weight."
+      "Description": "Movement input strength, in percent, for heavy-load NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_WeightOver",
       "Name": "NPC Player - Weight Rate Encumbered",
-      "Description": "Analog weight ratio for NPC players %. Overweight."
+      "Description": "Movement input strength, in percent, for overloaded NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_SuperLight",
       "Name": "NPC Player - Weight Rate Ninja",
-      "Description": "Analog weight ratio for NPC players %. Super lightweight."
+      "Description": "Movement input strength, in percent, for NPC players under the lightest weight class."
     },
     {
-      "Field": "unknownInt_1",
-      "Name": "",
-      "Description": ""
+      "Field": "executorBeastNpcParamId",
+      "Name": "Executor Beast NPC ID",
+      "Description": "NPC (NpcParam) spawned for Executor's Aspect of the Crucible: Beast."
     },
     {
       "Field": "clearCountCorrectBaseSpEffectId",
       "Name": "Game Clear - Base SpEffect ID",
-      "Description": "Criteria ID for special effects applied for lap correction"
+      "Description": "SpEffect for the first journey. New Game+ cycle N applies this ID + (N - 1)."
     },
     {
       "Field": "arrowBoltModelIdOffset",
       "Name": "Ammunition Model ID Offset",
-      "Description": "Offset added to the model ID when equipped in slot 1 when displaying the arrow and bolt models. (Model Id + offset value)"
+      "Description": "Added to the arrow or bolt model ID for the second ammo slot."
     },
     {
       "Field": "arrowBoltRemainingNumModelMaskThreshold1",
       "Name": "Ammunition Count Model Mask Threshold 1",
-      "Description": "When displaying the arrow and bolt models, the one-step judgment value % of the threshold value when applying the display mask by the number. (If it is more than this value, it is displayed in one step)"
+      "Description": "Remaining ammo, in percent, above which the quiver shows its first fill step."
     },
     {
       "Field": "arrowBoltRemainingNumModelMaskThreshold2",
       "Name": "Ammunition Count Model Mask Threshold 2",
-      "Description": "Two-step judgment value % of the threshold value when applying a display mask based on the number of arrows and bolt models. (If it is more than this value, it is displayed in 2 steps)"
+      "Description": "Remaining ammo, in percent, above which the quiver shows its second fill step."
     },
     {
-      "Field": "unknownByte_3",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknownByte_4",
-      "Name": "",
-      "Description": ""
+      "Field": "heroLevelMax",
+      "Name": "Hero Max Level",
+      "Description": "Highest level a hero can reach. Level gains (including level changes from SpEffects) are clamped between 1 and this value, and the level-up menu stops offering levels at it."
     },
     {
       "Field": "resistRecoverPoint_Poision_Player",
       "Name": "Player Resist Recovery - Poison",
-      "Description": "Player resistance recovery amount_poison point / s"
+      "Description": "Poison buildup the player loses per second."
     },
     {
       "Field": "resistRecoverPoint_Desease_Player",
       "Name": "Player Resist Recovery - Scarlet Rot",
-      "Description": "Player resistance value recovery amount_plague point / s"
+      "Description": "Scarlet Rot buildup the player loses per second."
     },
     {
       "Field": "resistRecoverPoint_Blood_Player",
       "Name": "Player Resist Recovery - Blood Loss",
-      "Description": "Player resistance recovery amount_bleeding point / s"
+      "Description": "Blood Loss buildup the player loses per second."
     },
     {
       "Field": "resistRecoverPoint_Curse_Player",
       "Name": "Player Resist Recovery - Death Blight",
-      "Description": "Player resistance recovery amount_curse point / s"
+      "Description": "Death Blight buildup the player loses per second."
     },
     {
       "Field": "resistRecoverPoint_Freeze_Player",
       "Name": "Player Resist Recovery - Frostbite",
-      "Description": "Player resistance value recovery amount_cold air point / s"
+      "Description": "Frostbite buildup the player loses per second."
     },
     {
       "Field": "resistRecoverPoint_Poision_Enemy",
       "Name": "Enemy Resist Recovery - Poison",
-      "Description": "Enemy resistance recovery amount_poison point / s"
+      "Description": "Poison buildup enemies lose per second."
     },
     {
       "Field": "resistRecoverPoint_Desease_Enemy",
       "Name": "Enemy Resist Recovery - Scarlet Rot",
-      "Description": "Enemy resistance value recovery amount_plague point / s"
+      "Description": "Scarlet Rot buildup enemies lose per second."
     },
     {
       "Field": "resistRecoverPoint_Blood_Enemy",
       "Name": "Enemy Resist Recovery - Blood Loss",
-      "Description": "Enemy resistance recovery amount_bleeding point / s"
+      "Description": "Blood Loss buildup enemies lose per second."
     },
     {
       "Field": "resistRecoverPoint_Curse_Enemy",
       "Name": "Enemy Resist Recovery - Death Blight",
-      "Description": "Enemy resistance recovery amount_curse point / s"
+      "Description": "Death Blight buildup enemies lose per second."
     },
     {
       "Field": "resistRecoverPoint_Freeze_Enemy",
       "Name": "Enemy Resist Recovery - Frostbite",
-      "Description": "Enemy resistance value recovery amount_cold air point / s"
+      "Description": "Frostbite buildup enemies lose per second."
     },
     {
       "Field": "requestTimeLeftBothHand",
@@ -272,12 +267,12 @@
     {
       "Field": "resistRecoverPoint_Madness_Player",
       "Name": "Player Resist Recovery - Madness",
-      "Description": "Player resistance value recovery amount_madness point / s"
+      "Description": "Madness buildup the player loses per second."
     },
     {
       "Field": "animeID_MaterialItemPick",
       "Name": "Material Pick-up - Animation ID",
-      "Description": "Animation ID when picking up a material item"
+      "Description": "Animation for gathering materials."
     },
     {
       "Field": "hpEstusFlaskAllocateRateForYellowMonk",
@@ -302,352 +297,377 @@
     {
       "Field": "resistRecoverPoint_Sleep_Enemy",
       "Name": "Enemy Resist Recovery - Sleep",
-      "Description": "Enemy resistance value recovery amount_sleep point / s"
+      "Description": "Sleep buildup enemies lose per second."
     },
     {
       "Field": "resistRecoverPoint_Madness_Enemy",
       "Name": "Enemy Resist Recovery - Madness",
-      "Description": "Enemy resistance value recovery amount_madness point / s"
+      "Description": "Madness buildup enemies lose per second."
     },
     {
-      "Field": "unknown_1",
+      "Field": "resistCurseItemId",
+      "Name": "Resist Curse Item ID",
+      "Description": "Goods (EquipParamGoods) whose held count is recorded for the player; while at least one is held, the SpEffect Resist Curse SpEffect Base ID + count is applied. -1: none."
+    },
+    {
+      "Field": "pad_C0",
       "Name": "",
       "Description": ""
     },
     {
-      "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuTargetNumMax",
+      "Name": "Restage: Tracked Character Limit",
+      "Description": "How many characters Duchess's Restage tracks at once, nearest to the player first."
     },
     {
-      "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Field": "markingWeakPointDuration",
+      "Name": "Marking: Weak Point Duration",
+      "Description": "Duration of the weak point Ironeye's Marking creates. An SpEffect of type \"Extend Weakpoint Duration\" replaces it with its own value."
+    },
+    {
+      "Field": "resistCurseItemSpEffectBaseId",
+      "Name": "Resist Curse SpEffect Base ID",
+      "Description": "Base SpEffect for Resist Curse Item ID: while the player holds N of that item, SpEffect (this + N) is applied."
     },
     {
       "Field": "unknown_4",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_5",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuRecordTime",
+      "Name": "Restage Record Time",
+      "Description": "Seconds of recent damage and effects that Duchess's Restage keeps for replay; older records are discarded."
     },
     {
-      "Field": "unknown_6",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuDamageRate",
+      "Name": "Restage Damage Rate",
+      "Description": "Multiplier on each recorded HP damage hit when Restage replays it (0.5 = half damage)."
     },
     {
-      "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuToughnessDamageRate",
+      "Name": "Restage Poise Damage Rate",
+      "Description": "Multiplier on each recorded poise (stance) damage value when Restage replays it."
     },
     {
-      "Field": "unknown_8",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuEffectRate",
+      "Name": "Restage Effect Rate",
+      "Description": "Multiplier on the value of each recorded effect application when Restage replays it."
     },
     {
-      "Field": "unknown_9",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuReplaySpeed",
+      "Name": "Restage Replay Speed",
+      "Description": "Playback speed of the Restage replay: recorded hits are re-applied as replay time advances at this multiple of real time."
     },
     {
-      "Field": "unknown_10",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuPhantomParamId",
+      "Name": "Restage Phantom ID",
+      "Description": "PhantomParam row used to draw the Restage phantom."
     },
     {
-      "Field": "unknown_11",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuFadeInTime",
+      "Name": "Restage Fade-In Time",
+      "Description": "Seconds the Restage phantom takes to fade in; the replay starts once this delay has passed."
     },
     {
-      "Field": "unknown_12",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuFadeOutTime",
+      "Name": "Restage Fade-Out Time",
+      "Description": "Seconds the Restage phantom takes to fade out at the end of the replay."
     },
     {
-      "Field": "unknown_13",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuStartSfxId",
+      "Name": "Restage Start Effect ID",
+      "Description": "Effect played on the Restage phantom when it appears."
     },
     {
-      "Field": "unknown_14",
-      "Name": "",
-      "Description": ""
+      "Field": "jamaisVuEndSfxId",
+      "Name": "Restage End Effect ID",
+      "Description": "Effect played on the Restage phantom when it fades out."
     },
     {
       "Field": "revenantSummon1_BuddyParamId",
       "Name": "Revenant Summon 1: Buddy ID",
-      "Description": "The buddy param ID for the slot 1 revenant summon."
+      "Description": "BuddyParam row of Revenant's first family member (summon slot 1); used to summon it and for its summon HUD icon and text."
     },
     {
       "Field": "revenantSummon2_BuddyParamId",
       "Name": "Revenant Summon 2: Buddy ID",
-      "Description": "The buddy param ID for the slot 2 revenant summon."
+      "Description": "BuddyParam row of Revenant's second family member (summon slot 2)."
     },
     {
       "Field": "revenantSummon3_BuddyParamId",
       "Name": "Revenant Summon 3: Buddy ID",
-      "Description": "The buddy param ID for the slot 3 revenant summon."
+      "Description": "BuddyParam row of Revenant's third family member (summon slot 3)."
     },
     {
       "Field": "revenantDesummonDistance",
-      "Name": "Revenant Summon Desummon Distance",
-      "Description": "Distance for summon to automatically desummon."
+      "Name": "Revenant Summon Leash Distance",
+      "Description": "Distance in m: a summoned family member that is farther than this from Revenant is flagged to leave."
     },
     {
       "Field": "unknown_19",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20",
-      "Name": "",
-      "Description": ""
+      "Name": "Beast Form Collision Value",
+      "Description": "Character-collision value used for Executor's Beast form (character c0010) in place of the default (1.5 for characters in the large hit group, 0.3 otherwise). Its exact effect is not known, but it is likely the step height in m."
     },
     {
       "Field": "unknown_21",
-      "Name": "",
-      "Description": ""
+      "Name": "Revenant Summon HUD HP Threshold",
+      "Description": "HP fraction (0-1) of a Revenant summon at or above which its HUD panel shows the healthy state; below it, the low-HP state."
     },
     {
-      "Field": "executorBeastEffect_unk1",
-      "Name": "",
-      "Description": ""
+      "Field": "executorBeastSpEffectBaseId",
+      "Name": "Beast Form SpEffect Base ID",
+      "Description": "Base SpEffect applied to the player and the Beast when Executor turns into the Beast; the player's stored level value (0-15) is added to the ID, picking \"Beast Attack Boost - Level N\". -1: none."
     },
     {
       "Field": "executorBeastEffect_unk2",
-      "Name": "",
-      "Description": ""
+      "Name": "Beast Form Revert SpEffect ID",
+      "Description": "SpEffect applied, with no level offset, to the player and the Beast when the Beast form reverts. -1: none."
     },
     {
-      "Field": "unknown_24",
-      "Name": "",
-      "Description": ""
+      "Field": "clawShotWireSpeed",
+      "Name": "Claw Shot Wire Speed",
+      "Description": "Speed in m/s at which the end of the Claw Shot wire travels toward its target point."
     },
     {
       "Field": "markingAtkParamId",
-      "Name": "Marking AtkParam ID",
-      "Description": "Attack param that triggers Ironeye's marking effect.\nSeems to be only when used by the player."
+      "Name": "Marking Attack ID",
+      "Description": "Player attack (AtkParam_Pc) of Ironeye's Marking. When a player attack with this ID hits, the hit part of the target becomes a marked weak point (see ScratchedPartsParam) for Marking: Weak Point Duration seconds."
     },
     {
-      "Field": "unknown_26",
+      "Field": "aimSnapAngle",
+      "Name": "Aim Snap Angle [deg]",
+      "Description": "When the target lies within this angle of the character's facing, the aim direction is turned onto the target."
+    },
+    {
+      "Field": "pad_121",
       "Name": "",
       "Description": ""
     },
     {
       "Field": "sixthSenseEffectId_Active",
-      "Name": "Sixth Sense Active Effect ID",
-      "Description": ""
+      "Name": "Sixth Sense: Ready SpEffect ID",
+      "Description": "SpEffect kept on Wylder while his Sixth Sense passive has a charge left; the game also checks this effect to see whether Sixth Sense is ready."
     },
     {
       "Field": "sixthSenseEffectId_Inactive",
-      "Name": "Sixth Sense Inactive Effect ID",
-      "Description": ""
+      "Name": "Sixth Sense: Spent SpEffect ID",
+      "Description": "SpEffect kept on Wylder while his Sixth Sense passive has no charge left."
     },
     {
-      "Field": "unknown_29",
-      "Name": "",
-      "Description": ""
+      "Field": "soulbloodSongHpRecoverRate",
+      "Name": "Soulblood Song HP Recovery",
+      "Description": "Percent of the damage dealt that is restored as HP to an attacker under Soulblood Song's effect when hitting."
     },
     {
-      "Field": "unknown_30",
-      "Name": "",
-      "Description": ""
+      "Field": "soulbloodSongMpRecoverRate",
+      "Name": "Soulblood Song FP Recovery",
+      "Description": "Percent of the damage dealt that is restored as FP to an attacker under Soulblood Song's effect when hitting."
     },
     {
       "Field": "soulbloodSongAttacker_EffectId",
-      "Name": "Soulblood Song Attacker Effect ID",
-      "Description": "Effect applied to the attacker of an enemy affected by Soulblood Song."
+      "Name": "Soulblood Song: Attacker SpEffect ID",
+      "Description": "SpEffect applied to a character that damages an enemy marked by Recluse's Soulblood Song, each time the hit restores HP or FP to it (see the Soulblood Song recovery rates)."
     },
     {
-      "Field": "unknown_32",
-      "Name": "",
-      "Description": ""
+      "Field": "targetSearchDist",
+      "Name": "Target Search Distance [m]",
+      "Description": "Distance of a player target search: the nearest character inside this distance and both angles below is picked."
     },
     {
-      "Field": "unknown_33",
-      "Name": "",
-      "Description": ""
+      "Field": "targetSearchAngleH",
+      "Name": "Target Search Angle: Horizontal [deg]",
+      "Description": "Horizontal angle of the player target search above."
     },
     {
-      "Field": "unknown_34",
-      "Name": "",
-      "Description": ""
+      "Field": "targetSearchAngleV",
+      "Name": "Target Search Angle: Vertical [deg]",
+      "Description": "Vertical angle of the player target search above."
     },
     {
-      "Field": "unknown_35",
-      "Name": "",
-      "Description": ""
+      "Field": "aimTargetSearchDist",
+      "Name": "Camera Aim Search Distance",
+      "Description": "Length in m of the search for a character along the camera's view direction. The character found becomes the camera aim target used by Aim Ray Distance and Aim Target Min Distance."
     },
     {
-      "Field": "unknown_36",
-      "Name": "",
-      "Description": ""
+      "Field": "aimTargetSearchRadius",
+      "Name": "Camera Aim Search Radius",
+      "Description": "Radius in m of the camera aim search at its full distance; sets the on-screen pick radius."
     },
     {
-      "Field": "unknown_37",
-      "Name": "",
-      "Description": ""
+      "Field": "aimTargetCameraTurnRate",
+      "Name": "Camera Turn Rate on Distant Aim Target",
+      "Description": "Multiplier on stick camera turning while a camera aim target is found farther than Aim Target Min Distance (and the related game option is on). 1 = no slowdown."
+    },
+    {
+      "Field": "cameraTurnStickCurve",
+      "Name": "Camera Turn Stick Curve",
+      "Description": "Response curve of stick camera turning: the turn speed follows the stick tilt raised to the power (1 + this), so higher values make small tilts slower. Applies when the related game option is on."
+    },
+    {
+      "Field": "aimRayDist",
+      "Name": "Aim Ray Distance",
+      "Description": "Length in m of the ray cast along the camera direction to find the aim point; the first hit within this distance is used, and a camera aim target farther than Aim Target Min Distance overrides it with the target's distance."
     },
     {
       "Field": "unknown_38",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Move Max Distance (Type 1)",
+      "Description": "Distance in m used for type 1 of an animation-event-driven character move effect: the move's progress is the distance to its point divided by this, capped at 0.9."
     },
     {
       "Field": "unknown_39",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Move Max Distance (Type 2)",
+      "Description": "As Character Move Max Distance (Type 1), for type 2."
     },
     {
       "Field": "unknown_40",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Move Max Distance (Type 3)",
+      "Description": "As Character Move Max Distance (Type 1), for type 3."
     },
     {
       "Field": "necromancyTriggerRate",
-      "Name": "Necromancy Trigger Rate",
-      "Description": "Chance for Necromancy to trigger when an enemy is killed by Revenant or the family."
+      "Name": "Necromancy Chance",
+      "Description": "Chance in % that a killed enemy rises as a ghost for Revenant's Necromancy; only enemies with Affected By Necromancy set (NpcParam) can rise. An effect on the killer that supplies its own chance (0 or more) replaces this value."
     },
     {
       "Field": "necromancyEffectId_1",
-      "Name": "Necromancy Effect ID 1",
-      "Description": "Effect added to ghost raised by Necromancy."
+      "Name": "Necromancy SpEffect 1",
+      "Description": "First of the SpEffects applied to a ghost raised by Revenant's Necromancy (followed by IDs 2-5)."
     },
     {
       "Field": "necromancyEffectId_2",
-      "Name": "Necromancy Effect ID 2",
-      "Description": "Effect added to ghost raised by Necromancy."
+      "Name": "Necromancy SpEffect 2",
+      "Description": "Second SpEffect applied to a raised ghost."
     },
     {
       "Field": "necromancyEffectId_3",
-      "Name": "Necromancy Effect ID 3",
-      "Description": "Effect added to ghost raised by Necromancy."
+      "Name": "Necromancy SpEffect 3",
+      "Description": "Third SpEffect applied to a raised ghost."
     },
     {
-      "Field": "unknown_45",
-      "Name": "",
-      "Description": ""
+      "Field": "necromancyRange",
+      "Name": "Necromancy Range",
+      "Description": "Distance in m from the player within which a dying enemy can rise through Revenant's Necromancy; risen spirits farther than this from the player are destroyed."
     },
     {
       "Field": "unknown_46",
-      "Name": "",
-      "Description": ""
+      "Name": "Necromancy Wait Slot Effect ID",
+      "Description": "Effect created for a Necromancy spirit waiting in its slot."
     },
     {
-      "Field": "unknown_47",
-      "Name": "",
-      "Description": ""
+      "Field": "aimTargetDistMin",
+      "Name": "Aim Target Min Distance",
+      "Description": "Distance in m beyond which a camera aim target is used: it sets the aim point's distance and enables Camera Turn Rate on Distant Aim Target. Closer targets are ignored."
     },
     {
       "Field": "tenacityEffectId",
-      "Name": "Tenacity Effect",
-      "Description": ""
+      "Name": "Tenacity SpEffect ID",
+      "Description": "SpEffect applied to the player when a status ailment on them (poison, scarlet rot, blood loss, death blight, frostbite, sleep or madness) wears off; Executor's Tenacity passive."
     },
     {
-      "Field": "unknown_49",
-      "Name": "",
-      "Description": ""
+      "Field": "necromancyEffectId_4",
+      "Name": "Necromancy SpEffect 4",
+      "Description": "Fourth SpEffect applied to a spirit risen by Necromancy (after Necromancy SpEffects 1-3)."
     },
     {
-      "Field": "unknown_50",
-      "Name": "",
-      "Description": ""
+      "Field": "necromancyEffectId_5",
+      "Name": "Necromancy SpEffect 5",
+      "Description": "Fifth SpEffect applied to a spirit risen by Necromancy."
     },
     {
       "Field": "unknown_51",
-      "Name": "",
-      "Description": ""
+      "Name": "c4460 Proximity Distance",
+      "Description": "Distance in m from the local player: while a living character of model c4460 is this close, one animation event of the player is suppressed."
     },
     {
       "Field": "tenacityRelicAddEffectId",
-      "Name": "Tenacity Relic Additional Effect",
-      "Description": ""
+      "Name": "Tenacity: Extra SpEffect ID",
+      "Description": "Second SpEffect applied at the same moment as Tenacity SpEffect ID."
     },
     {
-      "Field": "analyseBaseSpeed_unknown",
-      "Name": "",
-      "Description": ""
+      "Field": "analyseBaseSpeed",
+      "Name": "Analysis Base Speed",
+      "Description": "Analysis progress gained per second on the analysed target, before the multipliers below (Analysis Speed Rates and the distance graph). Progress is capped at 1000; the Analyse Progress levels are thresholds on it."
     },
     {
       "Field": "analyseProgressTrigger_Level1",
-      "Name": "Analyse Progress - Level 1",
-      "Description": ""
+      "Name": "Analysis Level 1 Threshold",
+      "Description": "Analysis progress (in % of full analysis) at which the analysed character reaches level 1. The level is the highest of levels 1-3 whose threshold is reached."
     },
     {
       "Field": "analyseProgressTrigger_Level2",
-      "Name": "Analyse Progress - Level 2",
-      "Description": ""
+      "Name": "Analysis Level 2 Threshold",
+      "Description": "Analysis progress (in %) at which level 2 is reached."
     },
     {
       "Field": "analyseProgressTrigger_Level3",
-      "Name": "Analyse Progress - Level 3",
-      "Description": ""
+      "Name": "Analysis Level 3 Threshold",
+      "Description": "Analysis progress (in %) at which level 3 is reached."
     },
     {
       "Field": "analyseTarget_Level1EffectId",
-      "Name": "Analyse Target - Level 1 Effect",
-      "Description": ""
+      "Name": "Analysis: Target SpEffect (Level 1)",
+      "Description": "SpEffect applied to a character analysed by Scholar once its analysis is at level 1 or higher (each level's effect up to the current one is applied)."
     },
     {
       "Field": "analyseTarget_Level2EffectId",
-      "Name": "Analyse Target - Level 2 Effect",
-      "Description": ""
+      "Name": "Analysis: Target SpEffect (Level 2)",
+      "Description": "SpEffect applied to the analysed character at analysis level 2 or higher."
     },
     {
       "Field": "analyseTarget_Level3EffectId",
-      "Name": "Analyse Target - Level 3 Effect",
-      "Description": ""
+      "Name": "Analysis: Target SpEffect (Level 3)",
+      "Description": "SpEffect applied to the analysed character at analysis level 3."
     },
     {
       "Field": "analyseTarget_AllyEffectId",
-      "Name": "Analyse Target - Ally Effect",
-      "Description": ""
+      "Name": "Analysis: Analysed Ally SpEffect",
+      "Description": "SpEffect applied to an ally analysed by Scholar when the related relic condition holds; also applied to that ally's summoned companion. -1: none."
     },
     {
-      "Field": "fh_unknown_00",
-      "Name": "",
-      "Description": ""
+      "Field": "communionAtkParamId",
+      "Name": "Communion Attack ID",
+      "Description": "Player attack (AtkParam_Pc) of Scholar's Communion. When an attack or bullet with this ID hits, the hit character is passed to the Communion link."
     },
     {
       "Field": "fh_unknown_01",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Ally Level 1",
+      "Description": "Multiplier on an HP gain of a linked character that is passed on as HP to a linked ally at link level 1."
     },
     {
       "Field": "fh_unknown_02",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Ally Level 2",
+      "Description": "As Communion Heal Share - Ally Level 1, at link level 2."
     },
     {
       "Field": "fh_unknown_03",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Ally Level 3",
+      "Description": "As Communion Heal Share - Ally Level 1, at link level 3."
     },
     {
       "Field": "fh_unknown_04",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Enemy Level 1",
+      "Description": "Multiplier on the same HP gain applied to a linked enemy at link level 1; negative values take HP."
     },
     {
       "Field": "fh_unknown_05",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Enemy Level 2",
+      "Description": "As Communion Heal Share - Enemy Level 1, at link level 2."
     },
     {
       "Field": "fh_unknown_06",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Heal Share - Enemy Level 3",
+      "Description": "As Communion Heal Share - Enemy Level 1, at link level 3."
     },
     {
       "Field": "fh_unknown_07",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Start SpEffect ID",
+      "Description": "SpEffect applied to the Scholar when Communion starts."
     },
     {
       "Field": "fh_unknown_08",
@@ -656,8 +676,8 @@
     },
     {
       "Field": "fh_unknown_09",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Linked SpEffect ID",
+      "Description": "SpEffect applied to a character when it is added to the Communion link."
     },
     {
       "Field": "fh_unknown_10",
@@ -671,393 +691,393 @@
     },
     {
       "Field": "fh_unknown_12",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Duration",
+      "Description": "Starting value of the Communion countdown (seconds)."
     },
     {
-      "Field": "fh_unknown_13",
-      "Name": "",
-      "Description": ""
+      "Field": "communionLinkRange",
+      "Name": "Communion Link Range",
+      "Description": "Distance in m from the Scholar beyond which a linked character drops out of the Communion link (it also drops out with an SpEffect of type 633)."
     },
     {
       "Field": "tranceDuration",
       "Name": "Trance Duration",
-      "Description": ""
+      "Description": "Seconds Undertaker's Trance lasts. When it runs out (or the player dies), Trance End SpEffect ID is applied and the trance buffs end."
     },
     {
       "Field": "tranceEnhanceDuration",
       "Name": "Enhanced Trance Duration",
-      "Description": ""
+      "Description": "Seconds the Enhanced Trance lasts; it ends like Trance Duration, with Enhanced Trance End SpEffect ID."
     },
     {
       "Field": "fh_unknown_16",
-      "Name": "",
-      "Description": ""
+      "Name": "Hex Point Height Offset",
+      "Description": "Metres subtracted from the height of a point used by the hex."
     },
     {
       "Field": "tranceEffectId",
-      "Name": "Trance Effect ID",
-      "Description": ""
+      "Name": "Trance SpEffect ID",
+      "Description": "SpEffect applied when the Trance starts; the game treats the player as in Trance while it (or Enhanced Trance SpEffect ID) is active."
     },
     {
       "Field": "tranceRemoveEffectId",
-      "Name": "Trance Effect Remove ID - Upon Duration End",
-      "Description": ""
+      "Name": "Trance End SpEffect ID",
+      "Description": "SpEffect applied when the Trance's duration runs out while Trance SpEffect ID is still active."
     },
     {
       "Field": "fh_unknown_19",
-      "Name": "",
-      "Description": ""
+      "Name": "Hex Target Search Start Offset",
+      "Description": "Distance in m ahead of the character at which the hex target search (a sphere cast along the aim direction) starts."
     },
     {
       "Field": "fh_unknown_20",
-      "Name": "",
-      "Description": ""
+      "Name": "Hex Target Search Distance",
+      "Description": "Length in m of the hex target search; the hostile characters it touches are the candidates."
     },
     {
       "Field": "fh_unknown_21",
-      "Name": "",
-      "Description": ""
+      "Name": "Hex Target Search Radius",
+      "Description": "Radius in m of the hex target search sphere; values of 0 or less use 0.01."
     },
     {
-      "Field": "fh_unknown_22",
-      "Name": "",
-      "Description": ""
+      "Field": "loathsomeHexAtkParamId",
+      "Name": "Loathsome Hex Attack ID",
+      "Description": "Player attack (AtkParam_Pc) of Undertaker's flying Loathsome Hex. When it hits, the Undertaker's hex records the hit."
     },
     {
-      "Field": "fh_unknown_23",
-      "Name": "",
-      "Description": ""
+      "Field": "tranceBuffThreshold",
+      "Name": "Trance Buff Threshold",
+      "Description": "Trance gauge value at which Trance Buff Effect ID is applied. The gauge checks Threshold 2, then Threshold 1, then this, and applies only the highest one reached (if not already active)."
     },
     {
       "Field": "tranceSuccessiveThreshold",
       "Name": "Trance Attack Boost Buff Threshold 1",
-      "Description": "The ult charge threshold to trigger attack boost buff, using original charge value from the attacks."
+      "Description": "Trance gauge value at which Trance Attack Boost Buff Effect ID is applied (unless Threshold 2 is reached). The gauge collects the Ultimate Art charge the player's hits give during the trance and is reset when the trance starts and ends."
     },
     {
-      "Field": "tranceSuccessiveThreshold_unk",
+      "Field": "tranceSuccessiveThreshold2",
       "Name": "Trance Attack Boost Buff Threshold 2",
-      "Description": "The second ult charge threshold, activated but no corresponding buff."
+      "Description": "Trance gauge value at which Trance Attack Boost Buff Effect ID 2 is applied instead of the lower buffs."
     },
     {
       "Field": "tranceEnhanceEffectId",
-      "Name": "Enhanced Trance Effect ID",
-      "Description": ""
+      "Name": "Enhanced Trance SpEffect ID",
+      "Description": "SpEffect applied when the Enhanced Trance starts."
     },
     {
       "Field": "tranceEnhanceRemoveEffectId",
-      "Name": "Enhanced Trance Remove Effect ID - Upon Duration End",
-      "Description": ""
+      "Name": "Enhanced Trance End SpEffect ID",
+      "Description": "SpEffect applied when the Enhanced Trance's duration runs out while Enhanced Trance SpEffect ID is still active."
     },
     {
       "Field": "tranceBuffEffectId",
-      "Name": "Trance Buff Effect ID",
-      "Description": ""
+      "Name": "Trance Buff SpEffect ID",
+      "Description": "SpEffect applied once the trance gauge reaches Trance Buff Threshold (the lowest tier)."
     },
     {
       "Field": "tranceRemoveBuffEffectId",
-      "Name": "Trance Remove Buff Effect ID - Upon Duration End",
-      "Description": ""
+      "Name": "Trance Buff End SpEffect ID",
+      "Description": "SpEffect applied when the trance ends while Trance Buff SpEffect ID is active."
     },
     {
       "Field": "tranceSuccessiveEffectId",
-      "Name": "Trance Attack Boost Buff Effect ID",
-      "Description": "Effect ID corresponding to trance threshold 1"
+      "Name": "Trance Attack Boost Buff SpEffect ID",
+      "Description": "SpEffect applied once the trance gauge reaches Trance Attack Boost Buff Threshold 1."
     },
     {
       "Field": "tranceRemoveBuffEffectId1",
-      "Name": "Trance Remove Buff Effect ID - Threshold 1",
-      "Description": "The additional remove effect triggered after exceeding Threshold 1, at the end of the trance duration."
+      "Name": "Trance Attack Boost Buff End SpEffect ID",
+      "Description": "SpEffect applied when the trance ends while Trance Attack Boost Buff SpEffect ID is active."
     },
     {
       "Field": "tranceSuccessiveEffectId2",
-      "Name": "Trance Attack Boost Buff Effect ID 2",
-      "Description": "Effect ID corresponding to trance threshold 2"
+      "Name": "Trance Attack Boost Buff SpEffect ID 2",
+      "Description": "SpEffect applied once the trance gauge reaches Trance Attack Boost Buff Threshold 2. -1: none."
     },
     {
       "Field": "tranceRemoveBuffEffectId2",
-      "Name": "Trance Remove Buff Effect ID - Threshold 2",
-      "Description": "The additional remove effect triggered after exceeding Threshold 2, at the end of the trance duration."
+      "Name": "Trance Attack Boost Buff 2 End SpEffect ID",
+      "Description": "SpEffect applied when the trance ends while Trance Attack Boost Buff SpEffect ID 2 is active."
     },
     {
       "Field": "bagcraftXp_Level2_Dart",
-      "Name": "Item Category XP: Level 2 Darts",
-      "Description": "Amount of xp required for level 2 category darts"
+      "Name": "Bagcraft XP for Level 2: Darts",
+      "Description": "Bagcraft XP the player needs in item category 1 (darts) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Dart",
-      "Name": "Item Category XP: Level 3 Darts",
-      "Description": "Amount of xp required for level 3 category darts"
+      "Name": "Bagcraft XP for Level 3: Darts",
+      "Description": "Bagcraft XP the player needs in item category 1 (darts) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Pot",
-      "Name": "Item Category XP: Level 2 Pots",
-      "Description": "Amount of xp required for level 2 category pots"
+      "Name": "Bagcraft XP for Level 2: Pots",
+      "Description": "Bagcraft XP the player needs in item category 2 (pots) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Pot",
-      "Name": "Item Category XP: Level 3 Pots",
-      "Description": "Amount of xp required for level 3 category pots"
+      "Name": "Bagcraft XP for Level 3: Pots",
+      "Description": "Bagcraft XP the player needs in item category 2 (pots) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Bolus",
-      "Name": "Item Category XP: Level 2 Boluses",
-      "Description": "Amount of xp required for level 2 category boluses"
+      "Name": "Bagcraft XP for Level 2: Boluses",
+      "Description": "Bagcraft XP the player needs in item category 3 (boluses) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Bolus",
-      "Name": "Item Category XP: Level 3 Boluses",
-      "Description": "Amount of xp required for level 3 category boluses"
+      "Name": "Bagcraft XP for Level 3: Boluses",
+      "Description": "Bagcraft XP the player needs in item category 3 (boluses) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Stone",
-      "Name": "Item Category XP: Level 2 Stones",
-      "Description": "Amount of xp required for level 2 category stones"
+      "Name": "Bagcraft XP for Level 2: Stones",
+      "Description": "Bagcraft XP the player needs in item category 4 (stones) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Stone",
-      "Name": "Item Category XP: Level 3 Stones",
-      "Description": "Amount of xp required for level 3 category stones"
+      "Name": "Bagcraft XP for Level 3: Stones",
+      "Description": "Bagcraft XP the player needs in item category 4 (stones) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Tear",
-      "Name": "Item Category XP: Level 2 Tears",
-      "Description": "Amount of xp required for level 2 category crystal tears"
+      "Name": "Bagcraft XP for Level 2: Tears",
+      "Description": "Bagcraft XP the player needs in item category 5 (tears) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Tear",
-      "Name": "Item Category XP: Level 3 Tears",
-      "Description": "Amount of xp required for level 3 category crystal tears"
+      "Name": "Bagcraft XP for Level 3: Tears",
+      "Description": "Bagcraft XP the player needs in item category 5 (tears) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Perfume",
-      "Name": "Item Category XP: Level 2 Perfumes",
-      "Description": "Amount of xp required for level 2 category perfuming arts"
+      "Name": "Bagcraft XP for Level 2: Perfumes",
+      "Description": "Bagcraft XP the player needs in item category 6 (perfumes) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Perfume",
-      "Name": "Item Category XP: Level 3 Perfumes",
-      "Description": "Amount of xp required for level 3 category perfuming arts"
+      "Name": "Bagcraft XP for Level 3: Perfumes",
+      "Description": "Bagcraft XP the player needs in item category 6 (perfumes) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Grease",
-      "Name": "Item Category XP: Level 2 Greases",
-      "Description": "Amount of xp required for level 2 category greases"
+      "Name": "Bagcraft XP for Level 2: Greases",
+      "Description": "Bagcraft XP the player needs in item category 7 (greases) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Grease",
-      "Name": "Item Category XP: Level 3 Greases",
-      "Description": "Amount of xp required for level 3 category greases"
+      "Name": "Bagcraft XP for Level 3: Greases",
+      "Description": "Bagcraft XP the player needs in item category 7 (greases) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Food",
-      "Name": "Item Category XP: Level 2 Food",
-      "Description": "Amount of xp required for level 2 category food"
+      "Name": "Bagcraft XP for Level 2: Food",
+      "Description": "Bagcraft XP the player needs in item category 8 (food) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Food",
-      "Name": "Item Category XP: Level 3 Food",
-      "Description": "Amount of xp required for level 3 category food"
+      "Name": "Bagcraft XP for Level 3: Food",
+      "Description": "Bagcraft XP the player needs in item category 8 (food) for that category to reach level 3 (checked before level 2)."
     },
     {
       "Field": "bagcraftXp_Level2_Tool",
-      "Name": "Item Category XP: Level 2 Tools",
-      "Description": "Amount of xp required for level 2 category special tools"
+      "Name": "Bagcraft XP for Level 2: Tools",
+      "Description": "Bagcraft XP the player needs in item category 9 (tools) for that category to reach level 2."
     },
     {
       "Field": "bagcraftXp_Level3_Tool",
-      "Name": "Item Category XP: Level 3 Tools",
-      "Description": "Amount of xp required for level 3 category special tools"
+      "Name": "Bagcraft XP for Level 3: Tools",
+      "Description": "Bagcraft XP the player needs in item category 9 (tools) for that category to reach level 3 (checked before level 2)."
     },
     {
-      "Field": "fh_unknown_43a",
-      "Name": "",
-      "Description": ""
+      "Field": "analyseTargetScreenRadius",
+      "Name": "Analysis Target Screen Radius",
+      "Description": "Distance in pixels from the screen centre (on a 1920x1080 screen) within which a character can become the analysis target."
     },
     {
-      "Field": "fh_unknown_43b",
-      "Name": "",
-      "Description": ""
+      "Field": "analyseDecaySpeed",
+      "Name": "Analysis Decay Speed",
+      "Description": "Analysis progress lost per second while a character is not being analysed."
     },
     {
       "Field": "fh_unknown_44",
-      "Name": "",
-      "Description": ""
+      "Name": "Analysis Speed Rate (1 Counted Character)",
+      "Description": "Analysis speed multiplier when exactly one qualifying character is counted around the analysis (the count is made each update over a character list)."
     },
     {
       "Field": "fh_unknown_45",
-      "Name": "",
-      "Description": ""
+      "Name": "Analysis Speed Rate (2 Counted Characters)",
+      "Description": "Analysis speed multiplier when exactly two qualifying characters are counted. Other counts use 1."
     },
     {
       "Field": "fh_unknown_46",
-      "Name": "",
-      "Description": ""
+      "Name": "Analysis Speed Rate (Effect Type 110)",
+      "Description": "Analysis speed multiplier while the analysing player has an SpEffect of type 110."
     },
     {
-      "Field": "fh_unknown_47",
-      "Name": "",
-      "Description": ""
+      "Field": "analyseDistCorrectGraphId",
+      "Name": "Analysis Distance Graph ID",
+      "Description": "CalcCorrectGraph row that maps the distance to the analysed target (minus its body radius) to an analysis speed multiplier. No row: 1."
     },
     {
       "Field": "fh_unknown_48",
-      "Name": "",
-      "Description": ""
+      "Name": "Analysis Minimum Progress Graph ID",
+      "Description": "CalcCorrectGraph row whose output is a minimum analysis progress, from a count taken from the analysis list each update; progress never drops below it."
     },
     {
       "Field": "analyseSelf_Level1EffectId",
-      "Name": "Analyse Self - Level 1 Effect",
-      "Description": ""
+      "Name": "Analysis: Scholar SpEffect (Level 1)",
+      "Description": "SpEffect applied to the analysing Scholar for an analysis at level 1 or higher (each level's effect up to the current one is applied)."
     },
     {
       "Field": "analyseSelf_Level2EffectId",
-      "Name": "Analyse Self - Level 2 Effect",
-      "Description": ""
+      "Name": "Analysis: Scholar SpEffect (Level 2)",
+      "Description": "SpEffect applied to the analysing Scholar at analysis level 2 or higher."
     },
     {
       "Field": "analyseSelf_Level3EffectId",
-      "Name": "Analyse Self - Level 3 Effect",
-      "Description": ""
+      "Name": "Analysis: Scholar SpEffect (Level 3)",
+      "Description": "SpEffect applied to the analysing Scholar at analysis level 3."
     },
     {
       "Field": "fh_unknown_52",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Ally Level 1",
+      "Description": "Multiplier on an HP loss of a linked character that is passed on to a linked ally at link level 1 (the sign is applied to the HP change, so a negative rate turns the loss into HP gained)."
     },
     {
       "Field": "fh_unknown_53",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Ally Level 2",
+      "Description": "As Communion Damage Share - Ally Level 1, at link level 2."
     },
     {
       "Field": "fh_unknown_54",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Ally Level 3",
+      "Description": "As Communion Damage Share - Ally Level 1, at link level 3."
     },
     {
       "Field": "fh_unknown_55",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Enemy Level 1",
+      "Description": "Multiplier on the same HP loss passed on to a linked enemy at link level 1."
     },
     {
       "Field": "fh_unknown_56",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Enemy Level 2",
+      "Description": "As Communion Damage Share - Enemy Level 1, at link level 2."
     },
     {
       "Field": "fh_unknown_57",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Share - Enemy Level 3",
+      "Description": "As Communion Damage Share - Enemy Level 1, at link level 3."
     },
     {
       "Field": "fh_unknown_58",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Rate Level 1",
+      "Description": "Multiplier on the damage that the Communion link deals to a linked enemy at link level 1."
     },
     {
       "Field": "fh_unknown_59",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Rate Level 2",
+      "Description": "As Communion Damage Rate Level 1, at link level 2."
     },
     {
       "Field": "fh_unknown_60",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Rate Level 3",
+      "Description": "As Communion Damage Rate Level 1, at link level 3."
     },
     {
       "Field": "fh_unknown_61",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Share SpEffect (Scholar, Ally Path)",
+      "Description": "SpEffect applied to the Scholar when the link passes on an HP change in one of its two modes (the other uses Communion Share SpEffect (Scholar))."
     },
     {
       "Field": "fh_unknown_62",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Share SpEffect (Scholar)",
+      "Description": "SpEffect applied to the Scholar when the link passes on an HP change in the other mode."
     },
     {
       "Field": "fh_unknown_63",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Share SpEffect (Linked Ally)",
+      "Description": "SpEffect applied to a linked ally that receives a shared HP change."
     },
     {
       "Field": "fh_unknown_64",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Share SpEffect (Linked Enemy)",
+      "Description": "SpEffect applied to a linked enemy that receives a shared HP change."
     },
     {
       "Field": "fh_unknown_65",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage SpEffect",
+      "Description": "SpEffect applied to a linked enemy that takes Communion damage."
     },
     {
-      "Field": "fh_unknown_66",
-      "Name": "",
-      "Description": ""
+      "Field": "communionShareInterval",
+      "Name": "Communion Share Interval",
+      "Description": "Seconds before the link's share SpEffects can be applied again."
     },
     {
-      "Field": "fh_unknown_67",
-      "Name": "",
-      "Description": ""
+      "Field": "alternateLethalHitEffectId",
+      "Name": "Alternate Lethal Hit SpEffect",
+      "Description": "While a character has this SpEffect, a hit that would kill it is caught before the normal lethal-hit handling: the hit is marked for its action script and the usual hit reaction is skipped.\n\nThe hit counts as lethal when it would bring the character's HP to 0 and it isn't Immortal or, for a character linked to another one, when it is greater than that character's HP. Action scripts can check the mark with env 1012. It is re-applied every update, also to Executor's Beast, while State SpEffect C is active."
     },
     {
-      "Field": "fh_unknown_68",
-      "Name": "",
-      "Description": ""
+      "Field": "specialInvincibilityEffectId",
+      "Name": "Special Invincibility SpEffect",
+      "Description": "While a character has this SpEffect, attacks with AtkParam \"Is Invalidated by Special Invincibility\" do no damage to it."
     },
     {
       "Field": "fh_unknown_69",
-      "Name": "",
-      "Description": ""
+      "Name": "State SpEffect C",
+      "Description": "While a character has this SpEffect, State SpEffect A is kept applied to it."
     },
     {
       "Field": "fh_unknown_70",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Pass Rate (Player)",
+      "Description": "Share of the damage taken by a linked player character that is passed to the Communion link."
     },
     {
       "Field": "fh_unknown_71",
-      "Name": "",
-      "Description": ""
+      "Name": "Communion Damage Pass Rate (Other)",
+      "Description": "Share of the damage taken by any other linked character that is passed to the Communion link."
     },
     {
       "Field": "statusGaugeStackTriggerInterval",
-      "Name": "Status Gauges Increase Attack Trigger Interval",
-      "Description": "Set how many seconds it takes to increase a stack."
+      "Name": "Ailment Gauge Attack Boost: Interval",
+      "Description": "Relic \"Status Ailment Gauges Slowly Increase Attack Power\": while the relic's effect is on the player and an ailment gauge is building up (or an ailment is active), one stack is added every this many seconds. If an interval ends without the condition, the stacks are removed."
     },
     {
       "Field": "statusGaugeMaxStack",
-      "Name": "Status Gauges Increase Attack Max Stacks",
-      "Description": ""
+      "Name": "Ailment Gauge Attack Boost: Max Stacks",
+      "Description": "Most stacks the ailment-gauge attack boost can reach; no stack is added at this count."
     },
     {
       "Field": "statusGaugeStackEffectId",
-      "Name": "Status Gauges Increase Attack Buff SpEffect ID",
-      "Description": ""
+      "Name": "Ailment Gauge Attack Boost: Stack SpEffect ID",
+      "Description": "SpEffect applied for each stack of the ailment-gauge attack boost."
     },
     {
       "Field": "statusGaugeEffectId_Vfx",
-      "Name": "Status Gauges Increase Attack VFX SpEffect ID",
-      "Description": ""
+      "Name": "Ailment Gauge Attack Boost: VFX SpEffect ID",
+      "Description": "SpEffect applied with each stack for the visual effect; removed with the stacks."
     },
     {
       "Field": "attackNullifyChance",
-      "Name": "Nullify Attacks Chance Value",
-      "Description": "Chance for the related balancer relic effect."
+      "Name": "Nullify Attacks Chance",
+      "Description": "Relic \"Occasionally Nullify Attacks When Damage Negation is Lowered\": chance in % (0-100) that a damaging hit on the player is nullified while the relic's condition holds."
     },
     {
       "Field": "attackNullifyEffectId_Vfx",
-      "Name": "Nullify Attacks VFX SpEffect ID",
-      "Description": ""
+      "Name": "Nullify Attacks: VFX SpEffect ID",
+      "Description": "SpEffect applied to the player when a hit is nullified."
     },
     {
       "Field": "attackNullifyIconEffectId",
-      "Name": "Nullify Attacks Icon SpEffect ID",
-      "Description": ""
+      "Name": "Nullify Attacks: Icon SpEffect ID",
+      "Description": "SpEffect applied to the player while the nullify relic's condition holds, to show its status icon."
     },
     {
       "Field": "fh_unknown_79",
-      "Name": "",
-      "Description": ""
+      "Name": "Hex Target Search Flatten Angle",
+      "Description": "Angle in degrees: when the aim direction points down by no more than this, the hex target search is cast horizontally instead."
     },
     {
       "Field": "fh_unknown_80",

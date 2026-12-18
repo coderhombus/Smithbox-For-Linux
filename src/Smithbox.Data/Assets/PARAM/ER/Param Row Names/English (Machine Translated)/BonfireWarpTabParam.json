@@ -1,0 +1,95 @@
+{
+  "Name": "BonfireWarpTabParam",
+  "Entries": [
+    {
+      "ID": 11100,
+      "Entries": [
+        "Leyndell (Base)"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Stormveil"
+      ]
+    },
+    {
+      "ID": 11000,
+      "Entries": [
+        "Leyndell"
+      ]
+    },
+    {
+      "ID": 13000,
+      "Entries": [
+        "Descending Ruins"
+      ]
+    },
+    {
+      "ID": 14000,
+      "Entries": [
+        "Raya Lucaria"
+      ]
+    },
+    {
+      "ID": 15000,
+      "Entries": [
+        "Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 16000,
+      "Entries": [
+        "Volcano Prison"
+      ]
+    },
+    {
+      "ID": 12000,
+      "Entries": [
+        "Underground Labyrinth/Poison Swamp"
+      ]
+    },
+    {
+      "ID": 12001,
+      "Entries": [
+        "Underground Labyrinth/Plains"
+      ]
+    },
+    {
+      "ID": 12002,
+      "Entries": [
+        "Underground Labyrinth/Leyndell"
+      ]
+    },
+    {
+      "ID": 61000,
+      "Entries": [
+        "Open Green"
+      ]
+    },
+    {
+      "ID": 62000,
+      "Entries": [
+        "Open Lake"
+      ]
+    },
+    {
+      "ID": 63000,
+      "Entries": [
+        "Open Altus"
+      ]
+    },
+    {
+      "ID": 64000,
+      "Entries": [
+        "Open Plains"
+      ]
+    },
+    {
+      "ID": 65000,
+      "Entries": [
+        "Open Snow Mountain"
+      ]
+    }
+  ]
+}

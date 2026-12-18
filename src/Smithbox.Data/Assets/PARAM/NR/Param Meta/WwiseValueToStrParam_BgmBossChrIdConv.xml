@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <disableParam_NT IsBool="" />
+    <disableParamReserve1 Padding="" />
+    <disableParamReserve2 Padding="" />
+    <ParamStr />
+    <unknown_1 />
+    <pad0 Padding="" />
+  </Field>
+</PARAMMETA>

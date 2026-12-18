@@ -18,6 +18,14 @@ public abstract class MeshProvider
     public List<WeakReference<IMeshProviderEventListener>> _listeners = new();
 
     /// <summary>
+    ///     Guards a resource-backed provider's reference count and its loaded resource. Providers are shared through
+    ///     MeshProviderCache, and a map load acquires and releases them on a thread pool thread while the main thread
+    ///     does the same (and delivers the resource load events). Listeners are notified after it is released, as
+    ///     they take locks of their own.
+    /// </summary>
+    protected readonly object StateLock = new();
+
+    /// <summary>
     ///     This mesh provider has child mesh providers. For example, a FLVER mesh
     ///     provider will have submesh providers that provide the actual mesh data
     /// </summary>
@@ -67,6 +75,20 @@ public abstract class MeshProvider
 
     public virtual VkPrimitiveTopology Topology => VkPrimitiveTopology.TriangleList;
 
+    public virtual BlendStateDescription BlendState => BlendStateDescription.SingleOverrideBlend;
+
+    public virtual bool DepthWrite => true;
+
+    /// <summary>
+    ///     Whether what's behind this mesh shows through, so that it has to be drawn after it
+    /// </summary>
+    public virtual bool IsTransparent => false;
+
+    /// <summary>
+    ///     Whether this mesh lies on another surface at the same depth, and needs a depth bias to be drawn over it
+    /// </summary>
+    public virtual bool IsDecal => false;
+
     // Mesh data
     public virtual bool Is32Bit => false;
 
@@ -95,36 +117,85 @@ public abstract class MeshProvider
             listener.OnProviderUnavailable();
         }
 
-        _listeners.Add(new WeakReference<IMeshProviderEventListener>(listener));
+        lock (_listeners)
+        {
+            _listeners.Add(new WeakReference<IMeshProviderEventListener>(listener));
+        }
+    }
+
+    /// <summary>
+    ///     Stops a listener from receiving availability events. Disposed proxies must call this, otherwise they
+    ///     stay subscribed until the garbage collector finds them and keep rebuilding their child proxies
+    ///     whenever the resource is (re)loaded.
+    /// </summary>
+    public void RemoveEventListener(IMeshProviderEventListener listener)
+    {
+        lock (_listeners)
+        {
+            _listeners.RemoveAll(w => !w.TryGetTarget(out IMeshProviderEventListener t) ||
+                                      ReferenceEquals(t, listener));
+        }
+    }
+
+    private IMeshProviderEventListener[] SnapshotListeners()
+    {
+        lock (_listeners)
+        {
+            List<IMeshProviderEventListener> live = new(_listeners.Count);
+            foreach (WeakReference<IMeshProviderEventListener> w in _listeners)
+            {
+                if (w.TryGetTarget(out IMeshProviderEventListener l))
+                {
+                    live.Add(l);
+                }
+            }
+
+            return live.ToArray();
+        }
+    }
+
+    /// <summary>
+    ///     Rebuilds the renderables of every proxy drawing this mesh, for when the pipeline state it gives has changed
+    /// </summary>
+    public void RebuildListeners()
+    {
+        foreach (IMeshProviderEventListener l in SnapshotListeners())
+        {
+            if (l is RenderableProxy proxy)
+            {
+                proxy.ScheduleRenderableConstruction();
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Rewrites the instance data of the proxies drawing this provider (and their submeshes), for a change that
+    ///     only reaches them there, such as a collision hit filter colour.
+    /// </summary>
+    public void UpdateListeners()
+    {
+        foreach (IMeshProviderEventListener l in SnapshotListeners())
+        {
+            if (l is MeshRenderableProxy proxy)
+            {
+                proxy.ScheduleInstanceUpdate();
+            }
+        }
     }
 
     protected void NotifyAvailable()
     {
-        for(int i = 0; i < _listeners.Count; i++)
+        foreach (IMeshProviderEventListener l in SnapshotListeners())
         {
-            var listener = _listeners[i];
-
-            IMeshProviderEventListener l;
-            var succ = listener.TryGetTarget(out l);
-            if (succ)
-            {
-                l.OnProviderAvailable();
-            }
+            l.OnProviderAvailable();
         }
     }
 
     protected void NotifyUnavailable()
     {
-        for (int i = 0; i < _listeners.Count; i++)
+        foreach (IMeshProviderEventListener l in SnapshotListeners())
         {
-            var listener = _listeners[i];
-
-            IMeshProviderEventListener l;
-            var succ = listener.TryGetTarget(out l);
-            if (succ)
-            {
-                l.OnProviderUnavailable();
-            }
+            l.OnProviderUnavailable();
         }
     }
 

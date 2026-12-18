@@ -21,28 +21,13 @@ public class SelectActionTool
 
     public void Display()
     {
-        ImGui.BeginChild("SelectActionSection", ImGuiChildFlags.Borders);
-
         ImGui.BeginTabBar("selectActionTabs");
 
-        SelectionGroupTab();
         SelectAllTab();
         SelectCollisionReferenceTab();
         BoxSelectionTab();
 
         ImGui.EndTabBar();
-
-        ImGui.EndChild();
-    }
-
-    public void SelectionGroupTab()
-    {
-        if (ImGui.BeginTabItem("Selection Groups##selectionGroupTab"))
-        {
-            View.SelectionGroupTool.OnToolWindow();
-
-            ImGui.EndTabItem();
-        }
     }
 
     public void SelectAllTab()

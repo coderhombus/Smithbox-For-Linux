@@ -1,0 +1,2951 @@
+{
+  "Name": "PartsDrawParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Default Settings"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "L0 Main"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "L1 Main"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "No LOD"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "testparm"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Local Player"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Remote Player"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Phantom"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "NPC Player"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "For Characters Small (1.5m or Less)"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "For Characters Medium (3m or Less)"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "For Characters Large (6m or Less)"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "For Characters Extra Large (12m or Less)"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "For Characters Huge (25m or Less)"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "For Characters Fortress (50m or Less)"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "For Characters Mausoleum Rain Occlusion Asset Exclusive"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "For Characters Doesn\u0027t Switch to LOD Model"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "For Characters [Purpose Undecided] Small (1.5m or Less)"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "For Characters [Purpose Undecided] Medium (3m or Less)"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "For Characters [Purpose Undecided] Large (6m or Less)"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "For Characters [Purpose Undecided] Extra Large (12m or Less)"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "For Characters [Purpose Undecided] Huge (25m or Less)"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "For Characters [Purpose Undecided] Fortress (50m or Less)"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "For Dress-Up NPC Summoned by Marika Slime (LOD2 Extended)"
+      ]
+    },
+    {
+      "ID": 27,
+      "Entries": [
+        "Walking Mausoleum Barnacle [Attach Processing Load Affected by Draw Distance]"
+      ]
+    },
+    {
+      "ID": 28,
+      "Entries": [
+        "For Characters [Purpose Undecided] Display Only at Closest Range"
+      ]
+    },
+    {
+      "ID": 29,
+      "Entries": [
+        "For Characters [Purpose Undecided] Doesn\u0027t Switch to LOD Model"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Default\u002BCrossfade"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "SpeedTree"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "SpeedTree Large"
+      ]
+    },
+    {
+      "ID": 33,
+      "Entries": [
+        "SpeedTree Extra Large No L1"
+      ]
+    },
+    {
+      "ID": 34,
+      "Entries": [
+        "SpeedTree Small"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "SpeedTree Tiny (Adjusted in Sync With Grass Draw Distance)"
+      ]
+    },
+    {
+      "ID": 36,
+      "Entries": [
+        "SpeedTree Forest Test (Display Includes Entire L2 Map)"
+      ]
+    },
+    {
+      "ID": 37,
+      "Entries": [
+        "SpeedTree (Sunken Forest)"
+      ]
+    },
+    {
+      "ID": 38,
+      "Entries": [
+        "SpeedTree (Altus Tree Birch)"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Test Close-Range LOD With Crossfade"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Test Close-Range LOD No Crossfade"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Terrain Structure Asset (Assumed L3)"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Used for Ground Decorative Structure (AEG100_001 Etc)"
+      ]
+    },
+    {
+      "ID": 48,
+      "Entries": [
+        "GR Asset 60m~ Long Distance Draw L2 and No Texture LOD"
+      ]
+    },
+    {
+      "ID": 49,
+      "Entries": [
+        "GR Asset 60m~ Long Distance Draw L2"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "GR Asset 30~60m L2"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "GR Asset 10~30m L2"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "GR Asset 5~10 m L1"
+      ]
+    },
+    {
+      "ID": 53,
+      "Entries": [
+        "GR Asset 2~5m L0"
+      ]
+    },
+    {
+      "ID": 54,
+      "Entries": [
+        "GR Asset 1~2m L0"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "GR Asset ~1m L0"
+      ]
+    },
+    {
+      "ID": 56,
+      "Entries": [
+        "GR Asset 5~10 m Not Included in L1"
+      ]
+    },
+    {
+      "ID": 57,
+      "Entries": [
+        "GR Treasure Corpse Type"
+      ]
+    },
+    {
+      "ID": 58,
+      "Entries": [
+        "GR Asset Display Up to L2 Map (Example: Giant Ruins)"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Doesn\u0027t Switch to Low Texture"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "Doesn\u0027t Switch to LOD Model Doesn\u0027t Switch to Low Texture"
+      ]
+    },
+    {
+      "ID": 62,
+      "Entries": [
+        "L2 Only (Reflection Scene Default)"
+      ]
+    },
+    {
+      "ID": 63,
+      "Entries": [
+        "Doesn\u0027t Switch to LOD Model (For Poly Drama)"
+      ]
+    },
+    {
+      "ID": 64,
+      "Entries": [
+        "For Balloon L1 Pull-In Distance 350"
+      ]
+    },
+    {
+      "ID": 65,
+      "Entries": [
+        "Shadow Rock Structure Asset (Assumed L3)"
+      ]
+    },
+    {
+      "ID": 66,
+      "Entries": [
+        "53 Texture Distance Extended"
+      ]
+    },
+    {
+      "ID": 67,
+      "Entries": [
+        "Terrain Structure Asset (Assumed L3) L1"
+      ]
+    },
+    {
+      "ID": 68,
+      "Entries": [
+        "Altus Rubble Rock L0 Draw 128"
+      ]
+    },
+    {
+      "ID": 69,
+      "Entries": [
+        "Altus Rubble Rock L0 Draw 256"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "For SFX OBJ"
+      ]
+    },
+    {
+      "ID": 71,
+      "Entries": [
+        "Multiplayer Wall"
+      ]
+    },
+    {
+      "ID": 72,
+      "Entries": [
+        "For Magic Seal_No LOD_No Tex LOD_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 73,
+      "Entries": [
+        "Snow Mountain Rock Pull-In 1 No Tex LOD"
+      ]
+    },
+    {
+      "ID": 74,
+      "Entries": [
+        "Snow Mountain Rock Pull-In 2 No Tex LOD"
+      ]
+    },
+    {
+      "ID": 75,
+      "Entries": [
+        "Plains For Giant Chair Pull-In 0"
+      ]
+    },
+    {
+      "ID": 76,
+      "Entries": [
+        "Snow Mountain Transparent Floor"
+      ]
+    },
+    {
+      "ID": 77,
+      "Entries": [
+        "Fallen Ruins Overlay Ivy No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 78,
+      "Entries": [
+        "AEG_099_653 For Flower 1 Support"
+      ]
+    },
+    {
+      "ID": 79,
+      "Entries": [
+        "SEQ44392 53 Custom"
+      ]
+    },
+    {
+      "ID": 80,
+      "Entries": [
+        "For Plains Wall"
+      ]
+    },
+    {
+      "ID": 81,
+      "Entries": [
+        "GR Crucified Corpse"
+      ]
+    },
+    {
+      "ID": 82,
+      "Entries": [
+        "Treasure Chest"
+      ]
+    },
+    {
+      "ID": 83,
+      "Entries": [
+        "Snow Mountain Ghost Tree"
+      ]
+    },
+    {
+      "ID": 84,
+      "Entries": [
+        "Snow Mountain Fossil Tree Large"
+      ]
+    },
+    {
+      "ID": 85,
+      "Entries": [
+        "Snow Mountain Fossil Tree Medium"
+      ]
+    },
+    {
+      "ID": 86,
+      "Entries": [
+        "Snow Mountain Fossil Tree Small"
+      ]
+    },
+    {
+      "ID": 87,
+      "Entries": [
+        "Tree of Light"
+      ]
+    },
+    {
+      "ID": 88,
+      "Entries": [
+        "Open Corpse Asset"
+      ]
+    },
+    {
+      "ID": 89,
+      "Entries": [
+        "Map OBJ Text Exclusive 56 Subspecies"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Open Small Monument, Up to L3"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Standard Church)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "SLOD Small Scale Base Side Param (Standard Church)"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "SLOD Large Scale L3 Caution: Do Not Use"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "SLOD Medium Scale L3 Caution: Do Not Use"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "SLOD Small Scale L3 Caution: Do Not Use"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Plains Church)"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Plains Church)"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Bridge)"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Bridge)"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Cliffside Tunnel)"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Cliffside Tunnel)"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Volcano Prison Whole)"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Volcano Prison Whole)"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Volcano Prison Entrance)"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Volcano Prison Entrance)"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Raya Lucaria Whole)"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Raya Lucaria Whole)"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Raya Lucaria Entrance)"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Raya Lucaria Entrance)"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Raya Lucaria_Entrance/Exit Building"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "SLOD Medium Scale LOD Side Param (Stormveil Generic Asset)"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "SLOD Medium Scale Base Side Param (Stormveil Generic Asset)"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Fort Radius 80m)"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Fort)"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Small Ruins Radius 40m)"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "SLOD Small Scale Base Side Param (Small Ruins)"
+      ]
+    },
+    {
+      "ID": 126,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Giant Ruins Radius 80m)"
+      ]
+    },
+    {
+      "ID": 127,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Giant Ruins)"
+      ]
+    },
+    {
+      "ID": 128,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Submerged City Radius 80m)"
+      ]
+    },
+    {
+      "ID": 129,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Sunken City)"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Giant)"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "SLOD Small Scale Base Side Param (Giant)"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Leyndell)"
+      ]
+    },
+    {
+      "ID": 133,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Leyndell)"
+      ]
+    },
+    {
+      "ID": 134,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Fallen Ruins)"
+      ]
+    },
+    {
+      "ID": 135,
+      "Entries": [
+        "SLOD Small Scale Base Side Param (Giant Equestrian Statue)"
+      ]
+    },
+    {
+      "ID": 136,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Divine Bridge)"
+      ]
+    },
+    {
+      "ID": 137,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Divine Bridge)"
+      ]
+    },
+    {
+      "ID": 138,
+      "Entries": [
+        "Altus Windmill Blades"
+      ]
+    },
+    {
+      "ID": 139,
+      "Entries": [
+        "Altus Sorcerer\u0027s Tower Base Side Param (Standard Church)"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Altus Cliff Material Visible from Lake"
+      ]
+    },
+    {
+      "ID": 141,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Giant Skeleton_Plains)"
+      ]
+    },
+    {
+      "ID": 142,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Colosseum Plains)"
+      ]
+    },
+    {
+      "ID": 143,
+      "Entries": [
+        "SLOD Small Scale Base Side Param (Small Ruins Plains Lookout Tower Support m60_47_40_00)"
+      ]
+    },
+    {
+      "ID": 144,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Plains Desert Small Base Entrance Distant View) AEG008_For 319"
+      ]
+    },
+    {
+      "ID": 145,
+      "Entries": [
+        "SLOD Large Scale Divine Bridge (For Snow Mountain)"
+      ]
+    },
+    {
+      "ID": 146,
+      "Entries": [
+        "SLOD Large Scale Plains Distant Roots Construction Limit 300"
+      ]
+    },
+    {
+      "ID": 147,
+      "Entries": [
+        "SLOD Large Scale Plains Distant Roots Construction Limit 380"
+      ]
+    },
+    {
+      "ID": 148,
+      "Entries": [
+        "For Shipwreck No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "GR Asset 30~256m Long Distance Draw"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "GR Asset 10~30m Long Distance Draw"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "GR Asset L1 512 Long Distance Draw (For Symbol Appearance)"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "GR Asset Leyndell Castle Wall"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "GR Asset Leyndell Decorative Stairs"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "GR Asset Leyndell Decorative Stairs Small Scale"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "Extra Large Rock/Cliff (Assumes No TEXLOD) Level 2"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Extra Large Rock/Cliff (Assumes No TEXLOD) Level 1"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Boulder/Cliff (Assumes No TEXLOD) Level 1"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Medium Rock/Cliff (Assumes No TEXLOD) Level 1"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "Small Rock/Cliff (Assumes No TEXLOD) Level 0"
+      ]
+    },
+    {
+      "ID": 214,
+      "Entries": [
+        "Plains Roots (Assumes No TEXLOD) Level 0 Test"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Inserted Terrain Type"
+      ]
+    },
+    {
+      "ID": 250,
+      "Entries": [
+        "Grass Exclusive"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "GR Asset Medium Building Standard"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "For Open_Size Medium 2_texLOD80m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "For Open Event"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Open For Close View Overlay"
+      ]
+    },
+    {
+      "ID": 304,
+      "Entries": [
+        "Open Crystal"
+      ]
+    },
+    {
+      "ID": 305,
+      "Entries": [
+        "SLOD Small Scale LOD Side Param (Crystal)"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "GR Asset 5~10 m texLOD Distance 100m Original 52"
+      ]
+    },
+    {
+      "ID": 311,
+      "Entries": [
+        "GR Asset 2~5m texLOD Distance 50m Original 53"
+      ]
+    },
+    {
+      "ID": 312,
+      "Entries": [
+        "SLOD Large Scale LOD Side Param (Snow Mountain Petrified Wood)"
+      ]
+    },
+    {
+      "ID": 313,
+      "Entries": [
+        "SLOD Large Scale Base Side Param (Snow Mountain Petrified Wood)"
+      ]
+    },
+    {
+      "ID": 314,
+      "Entries": [
+        "GR Asset 10~30m texLOD Distance 100m Original 51"
+      ]
+    },
+    {
+      "ID": 315,
+      "Entries": [
+        "GR Asset 1~2m texLOD Distance Extended (Gravestone Type) Original 54"
+      ]
+    },
+    {
+      "ID": 316,
+      "Entries": [
+        "43_50 For Mini World Tree texLOD Distance 100m Original 52"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "For Open__Distant View Switch Distance_256m"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "Cutscene_Default"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "Cutscene_s60_42_0000_Meeting Daughter Marika"
+      ]
+    },
+    {
+      "ID": 700,
+      "Entries": [
+        "Site of Grace/Return OBJ"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "For Sea"
+      ]
+    },
+    {
+      "ID": 801,
+      "Entries": [
+        "Old Crater Lake, Generic Lake"
+      ]
+    },
+    {
+      "ID": 802,
+      "Entries": [
+        "Underground Plains_Distant Lake"
+      ]
+    },
+    {
+      "ID": 803,
+      "Entries": [
+        "Descending Ruins_Distant Sea"
+      ]
+    },
+    {
+      "ID": 804,
+      "Entries": [
+        "NT Version: For Sea"
+      ]
+    },
+    {
+      "ID": 805,
+      "Entries": [
+        "Crater Lake"
+      ]
+    },
+    {
+      "ID": 840,
+      "Entries": [
+        "World Tree_Trunk"
+      ]
+    },
+    {
+      "ID": 841,
+      "Entries": [
+        "World Tree_Trunk_LOD Enabled"
+      ]
+    },
+    {
+      "ID": 845,
+      "Entries": [
+        "World Tree_Thick Branch"
+      ]
+    },
+    {
+      "ID": 850,
+      "Entries": [
+        "Open Celestial Sphere"
+      ]
+    },
+    {
+      "ID": 851,
+      "Entries": [
+        "Legacy Celestial Sphere"
+      ]
+    },
+    {
+      "ID": 852,
+      "Entries": [
+        "Aurora Exclusive"
+      ]
+    },
+    {
+      "ID": 855,
+      "Entries": [
+        "Nightmare World Skybox: Underground Labyrinth Leyndell"
+      ]
+    },
+    {
+      "ID": 856,
+      "Entries": [
+        "Cliff Flames (Underground Labyrinth Plains Depths)"
+      ]
+    },
+    {
+      "ID": 860,
+      "Entries": [
+        "Skybox_Clouds_Open"
+      ]
+    },
+    {
+      "ID": 861,
+      "Entries": [
+        "Skybox_Clouds_Legacy"
+      ]
+    },
+    {
+      "ID": 862,
+      "Entries": [
+        "Skybox_Clouds_Divine Tower"
+      ]
+    },
+    {
+      "ID": 865,
+      "Entries": [
+        "Skybox_Clouds_Legacy_Front Data"
+      ]
+    },
+    {
+      "ID": 866,
+      "Entries": [
+        "Skybox_Clouds_Legacy_Front Data_For m13 Distant Tornado"
+      ]
+    },
+    {
+      "ID": 867,
+      "Entries": [
+        "Skybox_Clouds_Open_Front Data"
+      ]
+    },
+    {
+      "ID": 868,
+      "Entries": [
+        "Post-Burning World Tree_Rear Sky (Open)"
+      ]
+    },
+    {
+      "ID": 869,
+      "Entries": [
+        "Post-Burning World Tree_Rear Sky (Legacy)"
+      ]
+    },
+    {
+      "ID": 898,
+      "Entries": [
+        "Distant Continent_Open"
+      ]
+    },
+    {
+      "ID": 899,
+      "Entries": [
+        "For NT_Distant Haze"
+      ]
+    },
+    {
+      "ID": 993,
+      "Entries": [
+        "GR Worldview-Scale Asset Divine Tower Distant View Only, For Plains (995 Without LOD) Original 997"
+      ]
+    },
+    {
+      "ID": 994,
+      "Entries": [
+        "GR Worldview-Scale Asset World Tree"
+      ]
+    },
+    {
+      "ID": 995,
+      "Entries": [
+        "GR Worldview-Scale Asset"
+      ]
+    },
+    {
+      "ID": 996,
+      "Entries": [
+        "GR Worldview-Scale Asset Altus Phantom Flag (995 Without Shadow)"
+      ]
+    },
+    {
+      "ID": 997,
+      "Entries": [
+        "GR Worldview-Scale Asset Divine Tower Distant View Only, Green, Altus, For Lake (995 Without LOD)"
+      ]
+    },
+    {
+      "ID": 998,
+      "Entries": [
+        "For Distant View Test Do Not Apply to Production Data"
+      ]
+    },
+    {
+      "ID": 999,
+      "Entries": [
+        "GR Asset Forced Drawing Temporary Param for Bulk Map Creation"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "GR Map Parts Applied"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "GR Map Parts Applied Farthest View Special AEG"
+      ]
+    },
+    {
+      "ID": 1100,
+      "Entries": [
+        "GR World-Class Asset (Used for District Symbols etc.)"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m"
+      ]
+    },
+    {
+      "ID": 2006,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m"
+      ]
+    },
+    {
+      "ID": 2008,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m"
+      ]
+    },
+    {
+      "ID": 2014,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m"
+      ]
+    },
+    {
+      "ID": 2030,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m"
+      ]
+    },
+    {
+      "ID": 2044,
+      "Entries": [
+        "For Legacy_No LOD_texLOD10m"
+      ]
+    },
+    {
+      "ID": 2045,
+      "Entries": [
+        "For Legacy_No LOD_texLOD15m"
+      ]
+    },
+    {
+      "ID": 2046,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m"
+      ]
+    },
+    {
+      "ID": 2048,
+      "Entries": [
+        "For Legacy_No LOD_texLOD30m"
+      ]
+    },
+    {
+      "ID": 2050,
+      "Entries": [
+        "For Legacy_No LOD_texLOD40m"
+      ]
+    },
+    {
+      "ID": 2051,
+      "Entries": [
+        "For Legacy_No LOD_texLOD60m"
+      ]
+    },
+    {
+      "ID": 2052,
+      "Entries": [
+        "For Legacy_No LOD_texLOD80m"
+      ]
+    },
+    {
+      "ID": 2053,
+      "Entries": [
+        "For Legacy_No LOD_texLOD100m"
+      ]
+    },
+    {
+      "ID": 2054,
+      "Entries": [
+        "For Legacy_No LOD_texLOD120m"
+      ]
+    },
+    {
+      "ID": 2060,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 2068,
+      "Entries": [
+        "For Legacy_Size Medium_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 2090,
+      "Entries": [
+        "For Legacy_Size Extra Large_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 2104,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2106,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2108,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2110,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2114,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2130,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2145,
+      "Entries": [
+        "For Legacy_No LOD_texLOD15m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2146,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2148,
+      "Entries": [
+        "For Legacy_No LOD_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2150,
+      "Entries": [
+        "For Legacy_No LOD_texLOD40m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2151,
+      "Entries": [
+        "For Legacy_No LOD_texLOD60m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2152,
+      "Entries": [
+        "For Legacy_No LOD_texLOD80m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2160,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2210,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_LOD Level 3 Enabled"
+      ]
+    },
+    {
+      "ID": 2304,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_64m"
+      ]
+    },
+    {
+      "ID": 2306,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Draw Distance_64m"
+      ]
+    },
+    {
+      "ID": 2308,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Draw Distance_160m"
+      ]
+    },
+    {
+      "ID": 2310,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Draw Distance_160m"
+      ]
+    },
+    {
+      "ID": 2314,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Draw Distance_180m"
+      ]
+    },
+    {
+      "ID": 2330,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Draw Distance_256m"
+      ]
+    },
+    {
+      "ID": 2402,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_32m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2403,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_48m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2404,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_64m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2406,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Draw Distance_64m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2408,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Draw Distance_160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2410,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Draw Distance_160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2414,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Draw Distance_180m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2430,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Draw Distance_256m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 2504,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 2506,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 2508,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 2510,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 2514,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 2530,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Shadow Draw Distance_150m"
+      ]
+    },
+    {
+      "ID": 2544,
+      "Entries": [
+        "For Legacy_Size Small_No Tex LOD_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 2548,
+      "Entries": [
+        "For Legacy_Size Medium_No Tex LOD_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 2554,
+      "Entries": [
+        "For Legacy_Size Medium 2_No Tex LOD_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 2580,
+      "Entries": [
+        "For Legacy_Size Extra Large_No Tex LOD_Shadow Draw Distance_150m"
+      ]
+    },
+    {
+      "ID": 2584,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 2604,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2606,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2607,
+      "Entries": [
+        "For Legacy_Size Small 2_texLOD30m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2608,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2610,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2614,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2630,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Shadow Draw Distance_150m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2644,
+      "Entries": [
+        "For Legacy_Size Small_No Tex LOD_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 2800,
+      "Entries": [
+        "For Legacy_Open Terrain Distant View_No LOD_texLOD256m"
+      ]
+    },
+    {
+      "ID": 2801,
+      "Entries": [
+        "For Legacy_Open Terrain Distant View_No LOD_texLOD512m"
+      ]
+    },
+    {
+      "ID": 2848,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_80m"
+      ]
+    },
+    {
+      "ID": 2850,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_120m"
+      ]
+    },
+    {
+      "ID": 2851,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_160m"
+      ]
+    },
+    {
+      "ID": 2852,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_200m"
+      ]
+    },
+    {
+      "ID": 2854,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_256m"
+      ]
+    },
+    {
+      "ID": 2855,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_300m"
+      ]
+    },
+    {
+      "ID": 2860,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_512m"
+      ]
+    },
+    {
+      "ID": 2900,
+      "Entries": [
+        "For Legacy_Underground Labyrinth_Entrance/Exit Building"
+      ]
+    },
+    {
+      "ID": 2901,
+      "Entries": [
+        "m13 Tornado Only"
+      ]
+    },
+    {
+      "ID": 2902,
+      "Entries": [
+        "Dragon Nest Exclusive"
+      ]
+    },
+    {
+      "ID": 2905,
+      "Entries": [
+        "Flying Bird 1"
+      ]
+    },
+    {
+      "ID": 2910,
+      "Entries": [
+        "For Small Base Entrance_Cave"
+      ]
+    },
+    {
+      "ID": 2911,
+      "Entries": [
+        "For Small Base Entrance_Catacombs"
+      ]
+    },
+    {
+      "ID": 2912,
+      "Entries": [
+        "For Small Base Entrance_Tunnel"
+      ]
+    },
+    {
+      "ID": 2920,
+      "Entries": [
+        "For Small Base Entrance_For Distant View Model_Cave"
+      ]
+    },
+    {
+      "ID": 2921,
+      "Entries": [
+        "For Small Base Entrance_For Distant View Model_Catacombs"
+      ]
+    },
+    {
+      "ID": 2922,
+      "Entries": [
+        "For Small Base Entrance_For Distant View Model_Tunnel"
+      ]
+    },
+    {
+      "ID": 2923,
+      "Entries": [
+        "Tutorial Entrance Cave_For Distant View Model"
+      ]
+    },
+    {
+      "ID": 2924,
+      "Entries": [
+        "For Small Base Entrance_Blackboard for Concealment Below Statue"
+      ]
+    },
+    {
+      "ID": 2925,
+      "Entries": [
+        "Altus m34_For 12"
+      ]
+    },
+    {
+      "ID": 2930,
+      "Entries": [
+        "Load Delay Prevention Wall (Open, Legacy Common)"
+      ]
+    },
+    {
+      "ID": 2940,
+      "Entries": [
+        "World Tree 1"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "For Legacy Entrance Distant View"
+      ]
+    },
+    {
+      "ID": 3148,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_80m"
+      ]
+    },
+    {
+      "ID": 3150,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_120m"
+      ]
+    },
+    {
+      "ID": 3151,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_160m"
+      ]
+    },
+    {
+      "ID": 3152,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_200m"
+      ]
+    },
+    {
+      "ID": 3154,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_256m"
+      ]
+    },
+    {
+      "ID": 3155,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_300m"
+      ]
+    },
+    {
+      "ID": 3160,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD Distant View Switch Distance_512m"
+      ]
+    },
+    {
+      "ID": 9945,
+      "Entries": [
+        "Terrain Structure Asset (L4)"
+      ]
+    },
+    {
+      "ID": 9995,
+      "Entries": [
+        "Distant View LOD2 Terrain Map (Test)"
+      ]
+    },
+    {
+      "ID": 9998,
+      "Entries": [
+        "Distant View Test (For Map Parts)"
+      ]
+    },
+    {
+      "ID": 9999,
+      "Entries": [
+        "Distant View Test"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "For PG Testing Include Up to LodMap1"
+      ]
+    },
+    {
+      "ID": 10001,
+      "Entries": [
+        "For PG Testing Include Up to LodMap2"
+      ]
+    },
+    {
+      "ID": 10010,
+      "Entries": [
+        "For PG Testing Doesn\u0027t Switch to LOD Model Doesn\u0027t Switch to Low Texture"
+      ]
+    },
+    {
+      "ID": 10011,
+      "Entries": [
+        "For PG Testing Doesn\u0027t Switch to LOD Model Always low Texture"
+      ]
+    },
+    {
+      "ID": 10020,
+      "Entries": [
+        "For PG Testing For Open Build Distance Limit Test (Limit 30m Margin 5m)"
+      ]
+    },
+    {
+      "ID": 10021,
+      "Entries": [
+        "For PG Testing NoFarClip"
+      ]
+    },
+    {
+      "ID": 20000,
+      "Entries": [
+        "Doesn\u0027t Switch to LOD Model Doesn\u0027t Switch to Low Texture, For Testing"
+      ]
+    },
+    {
+      "ID": 20001,
+      "Entries": [
+        "SpeedTree Test Large"
+      ]
+    },
+    {
+      "ID": 20002,
+      "Entries": [
+        "SpeedTree Test Medium"
+      ]
+    },
+    {
+      "ID": 20003,
+      "Entries": [
+        "SpeedTree Test Small"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "For Menu"
+      ]
+    },
+    {
+      "ID": 40000,
+      "Entries": [
+        "L0_Small Objects_Small (1~2m)_(Draw Distance 64m) texLOD 20m"
+      ]
+    },
+    {
+      "ID": 40001,
+      "Entries": [
+        "L0_Small Objects_Small (1~2m)_(Draw Distance 64m) texLOD 20m_No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 40010,
+      "Entries": [
+        "L0_Small Objects_Medium (3~5m)_(Draw Distance 128m) texLOD 40m"
+      ]
+    },
+    {
+      "ID": 40011,
+      "Entries": [
+        "L0_Small Objects_Medium (3~5m)_(Draw Distance 128m) texLOD 40m_No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 40020,
+      "Entries": [
+        "L0_Medium-Scale Asset (5~7m)_(Draw Distance 256m) texLOD 40m"
+      ]
+    },
+    {
+      "ID": 40021,
+      "Entries": [
+        "L0_Medium-Scale Asset (5~7m)_(Draw Distance 256m) texLOD 40m_No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 40030,
+      "Entries": [
+        "L0_Medium-Scale Asset (8~10m)_(Draw Distance 256m) texLOD 60m"
+      ]
+    },
+    {
+      "ID": 40031,
+      "Entries": [
+        "L0_Medium-Scale Asset (8~10m)_(Draw Distance 256m) texLOD 60m_No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 40060,
+      "Entries": [
+        "L0_Natural Terrain Overlay Asset (Draw Distance 256m) texLOD 128m"
+      ]
+    },
+    {
+      "ID": 41060,
+      "Entries": [
+        "L1_Natural Terrain Overlay Asset (Draw Distance 512m) texLOD 128m"
+      ]
+    },
+    {
+      "ID": 42000,
+      "Entries": [
+        "L2_Terrain Construction Asset (LOD10-90-125-512-768)"
+      ]
+    },
+    {
+      "ID": 42010,
+      "Entries": [
+        "L2_Terrain Construction Asset (LOD40-60-80-512-768)"
+      ]
+    },
+    {
+      "ID": 45200,
+      "Entries": [
+        "L0_SLOD_Radius~20m Near View"
+      ]
+    },
+    {
+      "ID": 45201,
+      "Entries": [
+        "L2_SLOD_Radius~20m Distant View texLOD512m"
+      ]
+    },
+    {
+      "ID": 45204,
+      "Entries": [
+        "L0_SLOD_Radius~20m Near View"
+      ]
+    },
+    {
+      "ID": 45205,
+      "Entries": [
+        "L2_SLOD_Radius~20m Distant View texLOD768m"
+      ]
+    },
+    {
+      "ID": 45400,
+      "Entries": [
+        "L0_SLOD_Radius~40m Near View"
+      ]
+    },
+    {
+      "ID": 45401,
+      "Entries": [
+        "L2_SLOD_Radius~40m Distant View texLOD512m"
+      ]
+    },
+    {
+      "ID": 45404,
+      "Entries": [
+        "L0_SLOD_Radius~40m Near View"
+      ]
+    },
+    {
+      "ID": 45405,
+      "Entries": [
+        "L2_SLOD_Radius~40m Distant View texLOD768m"
+      ]
+    },
+    {
+      "ID": 45800,
+      "Entries": [
+        "L1_SLOD_Radius~80m Near View"
+      ]
+    },
+    {
+      "ID": 45801,
+      "Entries": [
+        "L2_SLOD_Radius~80m Distant View texLOD1024m"
+      ]
+    },
+    {
+      "ID": 45804,
+      "Entries": [
+        "L1_SLOD_Radius~80m Near View"
+      ]
+    },
+    {
+      "ID": 45805,
+      "Entries": [
+        "L2_SLOD_Radius~80m Distant View texLOD1280m"
+      ]
+    },
+    {
+      "ID": 45810,
+      "Entries": [
+        "L1_SLOD_Radius~80m Near View"
+      ]
+    },
+    {
+      "ID": 45811,
+      "Entries": [
+        "L2_SLOD_Radius~80m Distant View No Tex LOD"
+      ]
+    },
+    {
+      "ID": 47000,
+      "Entries": [
+        "L0_SLOD_Highway Fort Radius~50m Near View"
+      ]
+    },
+    {
+      "ID": 47001,
+      "Entries": [
+        "L2_SLOD_Highway Fort Radius~50m Distant View texLOD768m"
+      ]
+    },
+    {
+      "ID": 47002,
+      "Entries": [
+        "L1_SLOD_1/4 Grid 128x128 Near View"
+      ]
+    },
+    {
+      "ID": 47003,
+      "Entries": [
+        "L2_SLOD_1/4 Grid 128x128 Distant View texLOD1024m"
+      ]
+    },
+    {
+      "ID": 47004,
+      "Entries": [
+        "L0_SLOD_1/4 Grid 128x128 Near View Shadow Draw LOD Level Offset 2"
+      ]
+    },
+    {
+      "ID": 47005,
+      "Entries": [
+        "L2_SLOD_1/4 Grid 128x128 Distant View texLOD1280m"
+      ]
+    },
+    {
+      "ID": 47006,
+      "Entries": [
+        "L0_SLOD_1/4 Grid 128x128 Near View Shadow Draw LOD Level Offset 1"
+      ]
+    },
+    {
+      "ID": 47007,
+      "Entries": [
+        "L2_SLOD_1/4 Grid 128x128 Distant View texLOD1280m"
+      ]
+    },
+    {
+      "ID": 47010,
+      "Entries": [
+        "L0_SLOD_1/4 Grid 128x128_Close View texLOD 128m"
+      ]
+    },
+    {
+      "ID": 47011,
+      "Entries": [
+        "L2_SLOD_1/4 Grid 128x128 No Distant View texLOD"
+      ]
+    },
+    {
+      "ID": 47012,
+      "Entries": [
+        "L2_SLOD_1/1 Grid Placement, Not Used Due to Low Memory Effect"
+      ]
+    },
+    {
+      "ID": 47013,
+      "Entries": [
+        "L2_SLOD_Spiral Tower Entrance Unique Support Shorten Build Limit Distance"
+      ]
+    },
+    {
+      "ID": 47020,
+      "Entries": [
+        "L1_SLOD_Radius~80m Near View"
+      ]
+    },
+    {
+      "ID": 47021,
+      "Entries": [
+        "L2_SLOD_Radius~80m Distant View texLOD1024m"
+      ]
+    },
+    {
+      "ID": 47022,
+      "Entries": [
+        "L2_Terrain Near Marika\u0027s Homeland Visible from SLOD Start Point/AEG064_For 900"
+      ]
+    },
+    {
+      "ID": 47023,
+      "Entries": [
+        "Mansion For Entrance Distant View"
+      ]
+    },
+    {
+      "ID": 47030,
+      "Entries": [
+        "L0 SLOD Dragon Mountain Summit_Near View"
+      ]
+    },
+    {
+      "ID": 47031,
+      "Entries": [
+        "L2_SLOD Dragon Mountain Summit_Distant View"
+      ]
+    },
+    {
+      "ID": 47040,
+      "Entries": [
+        "L2_Collapsed Spiral Tower Distortion"
+      ]
+    },
+    {
+      "ID": 47801,
+      "Entries": [
+        "Generic Water Surface_Waterfall texLOD320 (Original 801)"
+      ]
+    },
+    {
+      "ID": 47850,
+      "Entries": [
+        "Medium Asset Draw Distance 512 L0 LOD1, 2 Long Distance Lawn Base 41060"
+      ]
+    },
+    {
+      "ID": 49001,
+      "Entries": [
+        "Overlay Ivy Without Alpha (Small)_(Draw Distance 128m) texLOD 60m No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 49002,
+      "Entries": [
+        "L0_Phantom Gravestone (1~2m)_(Draw Distance 64m) texLOD 40m"
+      ]
+    },
+    {
+      "ID": 49003,
+      "Entries": [
+        "L0_Medium Gravestone (15m)_(Draw Distance 256m) texLOD 40m"
+      ]
+    },
+    {
+      "ID": 49004,
+      "Entries": [
+        "L2_Finger Ruins Elevator Draw Distance 2048m"
+      ]
+    },
+    {
+      "ID": 49005,
+      "Entries": [
+        "No LOD_No Tex LOD_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 49006,
+      "Entries": [
+        "Gimmick Asset L0_Small Objects_Small (1~2m)_(Draw Distance 64m) No Tex LOD"
+      ]
+    },
+    {
+      "ID": 49007,
+      "Entries": [
+        "L1_Inserted Terrain Overlay Parts_(Draw Distance 512m) texLOD 128m_No Shadow Casting"
+      ]
+    },
+    {
+      "ID": 49008,
+      "Entries": [
+        "Shadow/For SFX Occlusion Data No LOD No Tex LOD Cast Point Light Shadow"
+      ]
+    },
+    {
+      "ID": 49009,
+      "Entries": [
+        "Miquella Cross"
+      ]
+    },
+    {
+      "ID": 49010,
+      "Entries": [
+        "Text Only for DLC Map Obtain OBJ 40030 Subspecies"
+      ]
+    },
+    {
+      "ID": 49200,
+      "Entries": [
+        "Blue/Red Plains_Midground Flower Field_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 49800,
+      "Entries": [
+        "DLC_Sea Surface"
+      ]
+    },
+    {
+      "ID": 49820,
+      "Entries": [
+        "AEG462_016 Only_Skybox Cloth_Z-Sort Offset 512_TexLOD Disabled"
+      ]
+    },
+    {
+      "ID": 49821,
+      "Entries": [
+        "AEG462_043 Only_Mohenjo-daro Celestial Sphere Cloth_Z-Sort Offset 6400"
+      ]
+    },
+    {
+      "ID": 49822,
+      "Entries": [
+        "AEG462_033 Only_Spiral Tower Lower Level_Skybox Cloth_Z-Sort Offset 4000"
+      ]
+    },
+    {
+      "ID": 49825,
+      "Entries": [
+        "Texture LOD Disabled_Base Is 49005"
+      ]
+    },
+    {
+      "ID": 49840,
+      "Entries": [
+        "Shadow World Tree_Trunk_LOD 1 Stage 60m"
+      ]
+    },
+    {
+      "ID": 49845,
+      "Entries": [
+        "Shadow World Tree_Branches and Ceiling_Forward Translucent"
+      ]
+    },
+    {
+      "ID": 49846,
+      "Entries": [
+        "Shadow World Tree_White Haze_LOD 1 Stage 800m"
+      ]
+    },
+    {
+      "ID": 50000,
+      "Entries": [
+        "BONSAI756 For Compatibility"
+      ]
+    },
+    {
+      "ID": 50002,
+      "Entries": [
+        "SpeedTree Test Medium LOD3 Billboard Enabled"
+      ]
+    },
+    {
+      "ID": 50003,
+      "Entries": [
+        "SpeedTree Test Small LOD3 Billboard Enabled"
+      ]
+    },
+    {
+      "ID": 50011,
+      "Entries": [
+        "BONSAI607 For Compatibility Conifer"
+      ]
+    },
+    {
+      "ID": 50012,
+      "Entries": [
+        "BONSAI607 For Compatibility Broadleaf Tree"
+      ]
+    },
+    {
+      "ID": 50013,
+      "Entries": [
+        "BONSAI607 For Compatibility Thicket Shrub"
+      ]
+    },
+    {
+      "ID": 50014,
+      "Entries": [
+        "BONSAI790 For Compatibility"
+      ]
+    },
+    {
+      "ID": 50015,
+      "Entries": [
+        "Miquella Cross Draw Flicker Improvement_For Indoor"
+      ]
+    },
+    {
+      "ID": 50016,
+      "Entries": [
+        "BONSAI450 For Compatibility Vegetation_Large"
+      ]
+    },
+    {
+      "ID": 50017,
+      "Entries": [
+        "BONSAI450 For Compatibility Vegetation_Small"
+      ]
+    },
+    {
+      "ID": 50018,
+      "Entries": [
+        "Small Erdtree Vine, Ivy Original 101"
+      ]
+    },
+    {
+      "ID": 50019,
+      "Entries": [
+        "BONSAI 888 For Compatibility AEG030_903, 910 Original ID 52"
+      ]
+    },
+    {
+      "ID": 50020,
+      "Entries": [
+        "BONSAI 888 For Compatibility AEG004_121 Original ID 45"
+      ]
+    },
+    {
+      "ID": 50021,
+      "Entries": [
+        "BONSAI 872 For Compatibility Original ID 65"
+      ]
+    },
+    {
+      "ID": 50022,
+      "Entries": [
+        "BONSAI 872 For Compatibility Original ID 65"
+      ]
+    },
+    {
+      "ID": 50023,
+      "Entries": [
+        "BONSAI802 For Compatibility Original 801"
+      ]
+    },
+    {
+      "ID": 50024,
+      "Entries": [
+        "BONSAI802 For Compatibility Original 801"
+      ]
+    },
+    {
+      "ID": 50025,
+      "Entries": [
+        "BONSAI1000 For Compatibility AEG257_001"
+      ]
+    },
+    {
+      "ID": 50026,
+      "Entries": [
+        "BONSAI1000 For Compatibility m000066"
+      ]
+    },
+    {
+      "ID": 50027,
+      "Entries": [
+        "BONSAI1000 For Compatibility For Map Parts Outdoor"
+      ]
+    },
+    {
+      "ID": 50028,
+      "Entries": [
+        "BONSAI1000 For Compatibility For Map Parts Indoor"
+      ]
+    },
+    {
+      "ID": 50029,
+      "Entries": [
+        "BONSAI1000 For Compatibility For Terrain Asset"
+      ]
+    },
+    {
+      "ID": 50030,
+      "Entries": [
+        "BONSAI1000 For Compatibility For Architectural Asset"
+      ]
+    },
+    {
+      "ID": 50031,
+      "Entries": [
+        "BONSAI1010 For Compatibility Ancient Dragon Torso"
+      ]
+    },
+    {
+      "ID": 50032,
+      "Entries": [
+        "BONSAI1010 For Compatibility Ancient Dragon Wing_Player Rides"
+      ]
+    },
+    {
+      "ID": 50033,
+      "Entries": [
+        "BONSAI1010 For Compatibility For Giant Architecture"
+      ]
+    },
+    {
+      "ID": 50034,
+      "Entries": [
+        "BONSAI1010 For Compatibility For Underground Waterway"
+      ]
+    },
+    {
+      "ID": 50035,
+      "Entries": [
+        "BONSAI1010 For Compatibility For Architecture"
+      ]
+    },
+    {
+      "ID": 50036,
+      "Entries": [
+        "BONSAI1010 For Compatibility For Rubble"
+      ]
+    },
+    {
+      "ID": 50037,
+      "Entries": [
+        "BONSAI1010 For Compatibility For Corpse"
+      ]
+    },
+    {
+      "ID": 50038,
+      "Entries": [
+        "BONSAI803 For Compatibility_Chain Collection_Original 2403"
+      ]
+    },
+    {
+      "ID": 50039,
+      "Entries": [
+        "BONSAI803 For Compatibility_Asset_Original 2403"
+      ]
+    },
+    {
+      "ID": 50045,
+      "Entries": [
+        "Terrain Structure Asset (Assumed L3) Shadow Draw 150m"
+      ]
+    },
+    {
+      "ID": 50046,
+      "Entries": [
+        "Terrain Structure Asset (Assumed L3) Shadow Draw 60m"
+      ]
+    },
+    {
+      "ID": 50050,
+      "Entries": [
+        "For Road [GR Asset 30~60m L2]"
+      ]
+    },
+    {
+      "ID": 50065,
+      "Entries": [
+        "For Chapel Awaiting the King [Shadow Rock Structure Asset (Assumed L3)]"
+      ]
+    },
+    {
+      "ID": 50077,
+      "Entries": [
+        "Farum Azula Ruins Load Improvement Overlay Ivy LOD Distance Adjustment"
+      ]
+    },
+    {
+      "ID": 50101,
+      "Entries": [
+        "Farum Azula Ruins Load Improvement LOD Distance Adjustment"
+      ]
+    },
+    {
+      "ID": 52004,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m"
+      ]
+    },
+    {
+      "ID": 52006,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m"
+      ]
+    },
+    {
+      "ID": 52008,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m"
+      ]
+    },
+    {
+      "ID": 52010,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m"
+      ]
+    },
+    {
+      "ID": 52014,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m"
+      ]
+    },
+    {
+      "ID": 52030,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m"
+      ]
+    },
+    {
+      "ID": 52044,
+      "Entries": [
+        "For Legacy_No LOD_texLOD10m"
+      ]
+    },
+    {
+      "ID": 52045,
+      "Entries": [
+        "For Legacy_No LOD_texLOD15m"
+      ]
+    },
+    {
+      "ID": 52046,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m"
+      ]
+    },
+    {
+      "ID": 52048,
+      "Entries": [
+        "For Legacy_No LOD_texLOD30m"
+      ]
+    },
+    {
+      "ID": 52050,
+      "Entries": [
+        "For Legacy_No LOD_texLOD40m"
+      ]
+    },
+    {
+      "ID": 52051,
+      "Entries": [
+        "For Legacy_No LOD_texLOD60m"
+      ]
+    },
+    {
+      "ID": 52052,
+      "Entries": [
+        "For Legacy_No LOD_texLOD80m"
+      ]
+    },
+    {
+      "ID": 52053,
+      "Entries": [
+        "For Legacy_No LOD_texLOD100m"
+      ]
+    },
+    {
+      "ID": 52054,
+      "Entries": [
+        "For Legacy_No LOD_texLOD120m"
+      ]
+    },
+    {
+      "ID": 52060,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 52068,
+      "Entries": [
+        "For Legacy_Size Medium_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 52090,
+      "Entries": [
+        "For Legacy_Size Extra Large_No Tex LOD"
+      ]
+    },
+    {
+      "ID": 52104,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52106,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52108,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52110,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52114,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52130,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52145,
+      "Entries": [
+        "For Legacy_No LOD_texLOD15m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52146,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52148,
+      "Entries": [
+        "For Legacy_No LOD_texLOD30m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52150,
+      "Entries": [
+        "For Legacy_No LOD_texLOD40m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52151,
+      "Entries": [
+        "For Legacy_No LOD_texLOD60m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52152,
+      "Entries": [
+        "For Legacy_No LOD_texLOD80m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52160,
+      "Entries": [
+        "For Legacy_No LOD_No Tex LOD_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52210,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_LOD Level 3 Enabled"
+      ]
+    },
+    {
+      "ID": 52304,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_64m"
+      ]
+    },
+    {
+      "ID": 52306,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Draw Distance_64m"
+      ]
+    },
+    {
+      "ID": 52308,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Draw Distance_160m"
+      ]
+    },
+    {
+      "ID": 52310,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Draw Distance_160m"
+      ]
+    },
+    {
+      "ID": 52314,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Draw Distance_180m"
+      ]
+    },
+    {
+      "ID": 52330,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Draw Distance_256m"
+      ]
+    },
+    {
+      "ID": 52402,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_32m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52403,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_48m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52404,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Draw Distance_64m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52406,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Draw Distance_64m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52408,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Draw Distance_160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52410,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Draw Distance_160m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52414,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Draw Distance_180m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52430,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Draw Distance_256m_Cast Shadow OFF"
+      ]
+    },
+    {
+      "ID": 52504,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 52506,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 52508,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 52510,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 52514,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 52530,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Shadow Draw Distance_150m"
+      ]
+    },
+    {
+      "ID": 52544,
+      "Entries": [
+        "For Legacy_Size Small_No Tex LOD_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 52548,
+      "Entries": [
+        "For Legacy_Size Medium_No Tex LOD_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 52554,
+      "Entries": [
+        "For Legacy_Size Medium 2_No Tex LOD_Shadow Draw Distance_50m"
+      ]
+    },
+    {
+      "ID": 52580,
+      "Entries": [
+        "For Legacy_Size Extra Large_No Tex LOD_Shadow Draw Distance_150m"
+      ]
+    },
+    {
+      "ID": 52584,
+      "Entries": [
+        "For Legacy_No LOD_texLOD20m_Shadow Draw Distance_25m"
+      ]
+    },
+    {
+      "ID": 52604,
+      "Entries": [
+        "For Legacy_Size Small_texLOD20m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52606,
+      "Entries": [
+        "For Legacy_Size Small_texLOD30m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52607,
+      "Entries": [
+        "For Legacy_Size Small 2_texLOD30m_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52608,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD30m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52610,
+      "Entries": [
+        "For Legacy_Size Medium_texLOD40m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52614,
+      "Entries": [
+        "For Legacy_Size Medium 2_texLOD80m_Shadow Draw Distance_50m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52630,
+      "Entries": [
+        "For Legacy_Size Extra Large_texLOD160m_Shadow Draw Distance_150m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 52644,
+      "Entries": [
+        "For Legacy_Size Small_No Tex LOD_Shadow Draw Distance_25m_Shadow LOD Offset 1"
+      ]
+    },
+    {
+      "ID": 53000,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD20"
+      ]
+    },
+    {
+      "ID": 53001,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD40"
+      ]
+    },
+    {
+      "ID": 53002,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD60"
+      ]
+    },
+    {
+      "ID": 53003,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD80"
+      ]
+    },
+    {
+      "ID": 53004,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD100"
+      ]
+    },
+    {
+      "ID": 53005,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD120"
+      ]
+    },
+    {
+      "ID": 53006,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD140"
+      ]
+    },
+    {
+      "ID": 53007,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 texLOD160"
+      ]
+    },
+    {
+      "ID": 53008,
+      "Entries": [
+        "For Legacy LOD2 Enabled Shadow LOD1 No Tex LOD"
+      ]
+    },
+    {
+      "ID": 53010,
+      "Entries": [
+        "Stormveil Castle Terrain Asset"
+      ]
+    },
+    {
+      "ID": 53011,
+      "Entries": [
+        "Volcano Manor_Rykard Area_For Distant View"
+      ]
+    },
+    {
+      "ID": 53012,
+      "Entries": [
+        "Sellia, Town of Sorcery, Ordina, Liturgical Town For House"
+      ]
+    },
+    {
+      "ID": 99998,
+      "Entries": [
+        "For Backface Check"
+      ]
+    },
+    {
+      "ID": 99999,
+      "Entries": [
+        "For MovelViewer (No LOD) In GR [0~99999] Numbers in Range Can Be Used"
+      ]
+    }
+  ]
+}

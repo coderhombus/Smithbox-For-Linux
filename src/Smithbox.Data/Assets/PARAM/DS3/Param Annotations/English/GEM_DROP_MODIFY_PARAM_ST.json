@@ -2,162 +2,162 @@
   "Param": "GEM_DROP_MODIFY_PARAM_ST",
   "Type": "GEM_DROP_MODIFY_PARAM_ST",
   "Name": "GEM_DROP_MODIFY_PARAM_ST",
-  "Description": "Unused",
+  "Description": "Gem drop modifiers carried over from Bloodborne's blood gems: appearance rates by slot type, direction and category, affinity category corrections, the negative effect rate and the normal distribution used when generating gems. Dark Souls III has no gems, so this param likely has no effect.",
   "Fields": [
     {
       "Field": "slotTypeRateA",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type A: Appearance Rate",
+      "Description": "Appearance rate of slot type A when a gem is generated."
     },
     {
       "Field": "slotTypeRateB",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type B: Appearance Rate",
+      "Description": "Appearance rate of slot type B when a gem is generated."
     },
     {
       "Field": "slotTypeRateC",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type C: Appearance Rate",
+      "Description": "Appearance rate of slot type C when a gem is generated."
     },
     {
       "Field": "slotTypeRateD",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type D: Appearance Rate",
+      "Description": "Appearance rate of slot type D when a gem is generated."
     },
     {
       "Field": "slotTypeRateE",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type E: Appearance Rate",
+      "Description": "Appearance rate of slot type E when a gem is generated."
     },
     {
       "Field": "slotTypeRateF",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type F: Appearance Rate",
+      "Description": "Appearance rate of slot type F when a gem is generated."
     },
     {
       "Field": "directionalIdRate_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [0]",
+      "Description": "Appearance rate of directional type 0 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [1]",
+      "Description": "Appearance rate of directional type 1 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [2]",
+      "Description": "Appearance rate of directional type 2 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [3]",
+      "Description": "Appearance rate of directional type 3 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [4]",
+      "Description": "Appearance rate of directional type 4 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [5]",
+      "Description": "Appearance rate of directional type 5 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_6",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [6]",
+      "Description": "Appearance rate of directional type 6 when a gem is generated."
     },
     {
       "Field": "directionalIdRate_7",
-      "Name": "",
-      "Description": ""
+      "Name": "Directional Appearance Rate [7]",
+      "Description": "Appearance rate of directional type 7 when a gem is generated."
     },
     {
       "Field": "affinityCateId_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Category Group ID [0]",
+      "Description": "Affinity category that correction [0] applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Correction % [0]",
+      "Description": "Multiplier applied for the affinity category in Compatibility Category Group ID [0]."
     },
     {
       "Field": "affinityCateId_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Category Group ID [1]",
+      "Description": "Affinity category that correction [1] applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Correction % [1]",
+      "Description": "Multiplier applied for the affinity category in Compatibility Category Group ID [1]."
     },
     {
       "Field": "affinityCateId_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Category Group ID [2]",
+      "Description": "Affinity category that correction [2] applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Correction % [2]",
+      "Description": "Multiplier applied for the affinity category in Compatibility Category Group ID [2]."
     },
     {
       "Field": "affinityCateId_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Category Group ID [3]",
+      "Description": "Affinity category that correction [3] applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Compatibility Correction % [3]",
+      "Description": "Appearance rate multiplier"
     },
     {
       "Field": "manifestRate_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [0]",
+      "Description": "Appearance rate of category 0 when a gem is generated."
     },
     {
       "Field": "manifestRate_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [1]",
+      "Description": "Appearance rate of category 1 when a gem is generated."
     },
     {
       "Field": "manifestRate_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [2]",
+      "Description": "Appearance rate of category 2 when a gem is generated."
     },
     {
       "Field": "manifestRate_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [3]",
+      "Description": "Appearance rate of category 3 when a gem is generated."
     },
     {
       "Field": "manifestRate_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [4]",
+      "Description": "Appearance rate of category 4 when a gem is generated."
     },
     {
       "Field": "manifestRate_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rate by Category [5]",
+      "Description": "Appearance rate of category 5 when a gem is generated."
     },
     {
       "Field": "negativizeRate_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Negative Effect Rate",
+      "Description": "Rate at which a gem effect becomes a negative effect."
     },
     {
       "Field": "normalDistributionAve",
-      "Name": "",
-      "Description": ""
+      "Name": "Normal Distribution: Mean Value",
+      "Description": "Mean of the normal distribution used when generating gems."
     },
     {
       "Field": "normalDistributionSigma",
-      "Name": "",
-      "Description": ""
+      "Name": "Normal Distribution: Standard Deviation",
+      "Description": "Standard deviation of the normal distribution used when generating gems."
     }
   ]
 }

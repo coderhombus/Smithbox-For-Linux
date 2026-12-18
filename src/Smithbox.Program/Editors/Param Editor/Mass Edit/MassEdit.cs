@@ -16,6 +16,7 @@ public class MassEdit
 
     public MassEditToolMenu ToolMenu;
     public MassEditPopupMenu PopupMenu;
+    public ParamStructuredMassEdit Structured;
 
     // These are created here so the Mass Edit systems are local to the current project
     public SearchEngine<ParamSelection, (ParamMassEditRowSource, Param.Row)> PARSE;
@@ -58,6 +59,7 @@ public class MassEdit
 
         ToolMenu = new(this);
         PopupMenu = new(this);
+        Structured = new(this);
     }
 
     public void ApplyMassEdit(string commandString)
@@ -65,8 +67,106 @@ public class MassEdit
         ExecuteMassEdit(commandString, CurrentView.GetPrimaryBank(), CurrentView.Selection);
     }
 
-    public void ExecuteMassEdit(string commandString, ParamBank targetBank, ParamSelection context)
+    /// <summary>
+    /// Runs the script and reports what it would change, then undoes it, so nothing is changed.
+    /// <para>
+    /// The script really runs (later commands can depend on earlier ones, so it can't be predicted), into a
+    /// separate undo history that is then undone. What undo doesn't restore is put back by hand: the params'
+    /// modified (*) marks, the row clipboard (copy, clear), and mass edit variables (newvar, clearvars).
+    /// </para>
+    /// </summary>
+    public void PreviewMassEdit(string commandString)
     {
+        var targetBank = CurrentView.GetPrimaryBank();
+        var context = CurrentView.Selection;
+
+        if (CurrentView.Editor.IsSaving)
+        {
+            var reason = LOC.Get("PARAM_Action_Blocked_During_Save");
+            Smithbox.Log(this, reason, Microsoft.Extensions.Logging.LogLevel.Warning);
+            State.MassEditResult = reason;
+            return;
+        }
+
+        var cleanParams = targetBank.Params.Values.Where(p => !ParamDirtyTracker.IsDirty(p)).ToList();
+        var clipboardParam = targetBank.ClipboardParam;
+        var clipboardRows = targetBank.ClipboardRows.ToList();
+        var variables = new Dictionary<string, object>(MassParamEdit.massEditVars);
+
+        MassEditResult r;
+
+        try
+        {
+            CurrentView.Selection.SortSelection();
+
+            MassParamEditRegex = new MassParamEditRegex(CurrentView);
+
+            ActionManager child;
+            (r, child) = MassParamEditRegex.PerformMassEdit(targetBank, commandString, context);
+
+            // A failed run has already rolled itself back
+            if (child != null && child.CanUndo())
+            {
+                child.UndoAllAction();
+            }
+        }
+        finally
+        {
+            foreach (var param in cleanParams)
+            {
+                ParamDirtyTracker.ClearDirty(param);
+            }
+
+            targetBank.ClipboardParam = clipboardParam;
+            targetBank.ClipboardRows.Clear();
+            targetBank.ClipboardRows.AddRange(clipboardRows);
+
+            MassParamEdit.massEditVars.Clear();
+
+            foreach (var (name, value) in variables)
+            {
+                MassParamEdit.massEditVars[name] = value;
+            }
+        }
+
+        State.MassEditResult = r.Type == ParamMassEditResultType.SUCCESS
+            ? $"{LOC.Get("PARAM_MassEdit_Result_Preview_Header")}\n{r.Information}"
+            : r.Information;
+    }
+
+    /// <summary>
+    /// "Mass Edit: " and the script on one line, shortened
+    /// </summary>
+    private static string GetMassEditLabel(string script)
+    {
+        var text = (script ?? "").ReplaceLineEndings(" ").Trim();
+
+        const int maxLength = 60;
+
+        if (text.Length > maxLength)
+        {
+            text = text[..maxLength] + "...";
+        }
+
+        return LOC.Get("PARAM_Action_Name_Mass_Edit", text);
+    }
+
+    /// <summary>
+    /// Runs a mass edit script on the bank. Returns the result, which is also shown in the Mass Edit window
+    /// (the MCP server reports it back to the caller).
+    /// </summary>
+    public MassEditResult ExecuteMassEdit(string commandString, ParamBank targetBank, ParamSelection context)
+    {
+        // Mass edits apply their changes directly (through a child ActionManager), so the save guard on the
+        // editor's ActionManager doesn't cover them. Refuse the whole edit while a save is running.
+        if (CurrentView.Editor.IsSaving)
+        {
+            var reason = LOC.Get("PARAM_Action_Blocked_During_Save");
+            Smithbox.Log(this, reason, Microsoft.Extensions.Logging.LogLevel.Warning);
+            State.MassEditResult = reason;
+            return new MassEditResult(ParamMassEditResultType.OPERATIONERROR, reason);
+        }
+
         CurrentView.Selection.SortSelection();
 
         MassParamEditRegex = new MassParamEditRegex(CurrentView);
@@ -75,7 +175,8 @@ public class MassEdit
 
         if (child != null)
         {
-            CurrentView.Editor.ActionManager.PushSubManager(child);
+            // Named by its script in the Edit menu and the History window (the full script in the tooltip)
+            CurrentView.Editor.ActionManager.PushSubManager(child, GetMassEditLabel(commandString), commandString?.Trim());
         }
 
         if (r.Type == ParamMassEditResultType.SUCCESS)
@@ -84,6 +185,8 @@ public class MassEdit
         }
 
         State.MassEditResult = r.Information;
+
+        return r;
     }
 
     public void OpenMassEditPopup(string popup)

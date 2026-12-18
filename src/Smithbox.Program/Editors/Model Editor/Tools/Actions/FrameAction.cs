@@ -5,6 +5,7 @@ using StudioCore.Keybinds;
 using StudioCore.Utilities;
 using System.Collections.Generic;
 using System.Linq;
+using Veldrid.Utilities;
 
 namespace StudioCore.Editors.ModelEditor;
 
@@ -38,11 +39,12 @@ public class FrameAction
     /// </summary>
     public void OnContext()
     {
-        if (ImGui.Selectable("Frame in Viewport"))
+        // Frame
+        if (ImGui.Selectable($"{LOC.Get("MODEL_Tools_Action_Frame_Context_Title")}##frameAction"))
         {
             ApplyViewportFrame();
         }
-        GUI.Tooltip($"Frames the current selection in the viewport.\n\nShortcut: {InputManager.GetHint(KeybindID.Frame)}");
+        GUI.Tooltip(LOC.Get("MODEL_Tools_Action_Frame_Context_TT", InputManager.GetHint(KeybindID.Frame)));
     }
 
     /// <summary>
@@ -50,11 +52,12 @@ public class FrameAction
     /// </summary>
     public void OnMenu()
     {
-        if (ImGui.MenuItem("Frame Selected in Viewport", InputManager.GetHint(KeybindID.Frame)))
+        // Frame Selected in Viewport
+        if (ImGui.MenuItem($"{LOC.Get("MODEL_Tools_Action_Frame_Menu_Title")}##frameAction", InputManager.GetHint(KeybindID.Frame)))
         {
             ApplyViewportFrame();
         }
-        GUI.Tooltip("Frames the current selection in the viewport.");
+        GUI.Tooltip(LOC.Get("MODEL_Tools_Action_Frame_Menu_TT"));
     }
 
     /// <summary>
@@ -72,34 +75,67 @@ public class FrameAction
     /// </summary>
     public void ApplyViewportFrame()
     {
-        var offset = CFG.Current.Viewport_Frame_Offset;
-        var distance = CFG.Current.Viewport_Frame_Distance;
+        var offset = CFG.Current.Viewport.Viewport_Frame_Offset;
+        var distance = CFG.Current.Viewport.Viewport_Frame_Distance;
 
         if (View.ViewportSelection.IsSelection())
         {
             HashSet<Entity> selected = View.ViewportSelection.GetFilteredSelection<Entity>();
 
-            var entity = selected.FirstOrDefault();
+            // Frames all of the selection together
+            BoundingBox? bounds = null;
 
-            if (entity != null && entity.RenderSceneMesh != null)
+            foreach (var entity in selected)
             {
-                View.ViewportWindow.Viewport.FrameBox(entity.RenderSceneMesh.GetBounds(), offset, distance);
+                if (TryGetBounds(entity, out var entityBounds))
+                {
+                    bounds = bounds == null ? entityBounds : BoundingBox.Combine(bounds.Value, entityBounds);
+                }
+            }
+
+            if (bounds != null)
+            {
+                View.ViewportWindow.Viewport?.FrameBox(bounds.Value, offset, distance);
             }
         }
         else
         {
-            Smithbox.LogError<FrameAction>("No object selected.");
+            Smithbox.LogError<FrameAction>(LOC.Get("MODEL_Tools_Log_No_Object_Selected"));
         }
     }
 
     public void FrameCurrentEntity(Entity entity)
     {
-        var offset = CFG.Current.Viewport_Frame_Offset;
-        var distance = CFG.Current.Viewport_Frame_Distance;
+        var offset = CFG.Current.Viewport.Viewport_Frame_Offset;
+        var distance = CFG.Current.Viewport.Viewport_Frame_Distance;
 
-        if (entity != null && entity.RenderSceneMesh != null)
+        if (TryGetBounds(entity, out var bounds))
         {
-            View.ViewportWindow.Viewport.FrameBox(entity.RenderSceneMesh.GetBounds(), offset, distance);
+            View.ViewportWindow.Viewport?.FrameBox(bounds, offset, distance);
         }
+    }
+
+    /// <summary>
+    /// The bounds of an entity in the viewport. The model root has no mesh of its own, so it uses the bounds of the
+    /// whole model, which are only known once its meshes have loaded.
+    /// </summary>
+    private bool TryGetBounds(Entity entity, out BoundingBox bounds)
+    {
+        bounds = default;
+
+        if (entity == null)
+            return false;
+
+        if (entity.Container is ModelContainer container && entity == container.RootObject)
+        {
+            return container.TryGetMeshBounds(out bounds);
+        }
+
+        if (entity.RenderSceneMesh == null)
+            return false;
+
+        bounds = entity.RenderSceneMesh.GetBounds();
+
+        return true;
     }
 }

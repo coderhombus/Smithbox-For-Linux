@@ -6,48 +6,48 @@
   "Fields": [
     {
       "Field": "hp",
-      "Name": "",
+      "Name": "HP",
       "Description": "Durability until destruction (-1: indestructible)"
     },
     {
       "Field": "defense",
-      "Name": "",
+      "Name": "Defence",
       "Description": "Object attack power below this value causes no damage"
     },
     {
       "Field": "extRefTexId",
-      "Name": "",
-      "Description": ""
+      "Name": "External Texture ID",
+      "Description": "External texture file mAA/mAA_????.tpf, where AA is the area number. -1: none."
     },
     {
       "Field": "materialId",
-      "Name": "",
+      "Name": "Material ID",
       "Description": "Material ID. Treated the same as floor material. When it is -1, the behavior is the same as before."
     },
     {
       "Field": "animBreakIdMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Destruction Animation ID",
+      "Description": "Highest animation break ID: animation break IDs run from 0 to this value."
     },
     {
       "Field": "isSaveBreakState",
-      "Name": "",
-      "Description": "Whether to save the destruction state in save data"
+      "Name": "Save Destruction State",
+      "Description": "Saves the destruction state in the save data."
     },
     {
       "Field": "isBreakByPlayerCollide",
-      "Name": "",
-      "Description": "Will the object break by coming into contact with the player?"
+      "Name": "Is Broken by Player Collision",
+      "Description": "The object breaks when the player touches it."
     },
     {
       "Field": "isAnimBreak",
-      "Name": "",
-      "Description": ""
+      "Name": "Is Animated Destruction",
+      "Description": "ON: animation destruction. OFF: physics destruction."
     },
     {
       "Field": "isPenetrationBulletHit",
-      "Name": "",
-      "Description": "Will the penetrating bullet hit?"
+      "Name": "Is Hit by Penetrating Bullets",
+      "Description": "Penetrating bullets hit this object."
     },
     {
       "Field": "pad8",
@@ -56,22 +56,22 @@
     },
     {
       "Field": "isAttackBacklash",
-      "Name": "",
+      "Name": "Cause Weapon Bounce",
       "Description": "Whether to deflect the attack"
     },
     {
       "Field": "isDisableBreakForFirstAppear",
-      "Name": "",
-      "Description": "Broken at the initial appearance of the player?"
+      "Name": "Is Disable Destruction on First Appearance",
+      "Description": "ON: the object is not broken by the player's initial appearance."
     },
     {
       "Field": "isLadder",
-      "Name": "",
-      "Description": "Is it a ladder?"
+      "Name": "Is Ladder",
+      "Description": "Marks the object as a ladder."
     },
     {
       "Field": "isAnimPauseOnRemoPlay",
-      "Name": "",
+      "Name": "Is Animation Paused in Cutscene",
       "Description": "Whether to stop the animation during the movie"
     },
     {
@@ -81,217 +81,217 @@
     },
     {
       "Field": "isMoveObj",
-      "Name": "",
-      "Description": "Is it a moving object? "
+      "Name": "Is Moving Object",
+      "Description": "Marks the object as a moving object."
     },
     {
       "Field": "isRopeBridge",
-      "Name": "",
-      "Description": "Is it a suspension bridge object?"
+      "Name": "Is Rope Bridge",
+      "Description": "Marks the object as a rope (suspension) bridge."
     },
     {
       "Field": "isAddRigidImpulse_ByDamage",
-      "Name": "",
+      "Name": "Is Rigid Body affected by Damage Blow",
       "Description": "Whether the rigid body is blown away by damage"
     },
     {
       "Field": "isBreak_ByChrRide",
-      "Name": "",
-      "Description": "Will it break if a character rides it?"
+      "Name": "Is Destroyed by Riding Character",
+      "Description": "The object breaks when a character stands on it."
     },
     {
       "Field": "isBurn",
-      "Name": "",
-      "Description": "Will the object burn?"
+      "Name": "Is Flammable",
+      "Description": "The object can burn."
     },
     {
       "Field": "isBreakByEnemyCollide",
-      "Name": "",
+      "Name": "Is Destroyed by Enemy Collision",
       "Description": "Will the object break by coming into contact with Npc's"
     },
     {
       "Field": "defaultLodParamId",
-      "Name": "",
+      "Name": "Default LOD Param ID",
       "Description": "Default LOD parameter ID (-1: None)"
     },
     {
       "Field": "breakSfxId",
-      "Name": "",
+      "Name": "Destruction - SFX ID",
       "Description": "SFXID when destroying object (-1: default (810030))"
     },
     {
       "Field": "breakSfxCpId",
-      "Name": "",
+      "Name": "Destruction - Dummy Poly ID",
       "Description": "SFX generation position dummy poly ID when object is destroyed (-1: model center, -2: placement position)"
     },
     {
       "Field": "breakBulletBehaviorId",
-      "Name": "",
+      "Name": "Destruction - Bullet Behavior ID",
       "Description": "Bullet shot when the object breaks"
     },
     {
       "Field": "breakBulletCpId",
-      "Name": "",
+      "Name": "Destruction - Bullet Dummy Poly ID",
       "Description": "Dummypoly the bullet spawns from (-1: Placement position)"
     },
     {
       "Field": "breakFallHeight",
-      "Name": "",
+      "Name": "Fall Destruction Height",
       "Description": "Height at which the object breaks when falling (0: it does not break when falling)"
     },
     {
       "Field": "windEffectType_0",
-      "Name": "",
+      "Name": "Wind Effect Type - Pre-Destruction",
       "Description": "Wind effect type (before destruction)"
     },
     {
       "Field": "windEffectType_1",
-      "Name": "",
+      "Name": "Wind Effect Type - Post-Destruction",
       "Description": "Wind effect type (before destruction)"
     },
     {
       "Field": "camAvoidType",
-      "Name": "",
+      "Name": "Camera Avoidance Type",
       "Description": "What to do when an object blocks the camera and player"
     },
     {
       "Field": "windEffectRate_0",
-      "Name": "",
+      "Name": "Wind Coefficient - Pre-Destruction",
       "Description": "Wind coefficient (before destruction)"
     },
     {
       "Field": "windEffectRate_1",
-      "Name": "",
+      "Name": "Wind Coefficient - Post-Destruction",
       "Description": "Wind coefficient (before destruction)"
     },
     {
       "Field": "breakStopTime",
-      "Name": "",
+      "Name": "Destruction Stop time",
       "Description": "Time from when the rigid body is forcibly stopped after being destroyed (0 means no forced stop)"
     },
     {
       "Field": "burnTime",
-      "Name": "",
+      "Name": "Burn Time",
       "Description": "Burning time (seconds) (continues burning at 0)"
     },
     {
       "Field": "burnBraekRate",
-      "Name": "",
+      "Name": "Burn Destruction Rate",
       "Description": "Burnup threshold for switching to destructive state"
     },
     {
       "Field": "burnSfxId",
-      "Name": "",
+      "Name": "Burn - SFX ID [0]",
       "Description": "SFXID during combustion: 0 (-1: No SFX)"
     },
     {
       "Field": "burnSfxId_1",
-      "Name": "",
+      "Name": "Burn - SFX ID [1]",
       "Description": "SFXID during combustion: 1 (-1: No SFX)"
     },
     {
       "Field": "burnSfxId_2",
-      "Name": "",
+      "Name": "Burn - SFX ID [2]",
       "Description": "SFXID during combustion: 2 (-1: No SFX)"
     },
     {
       "Field": "burnSfxId_3",
-      "Name": "",
+      "Name": "Burn - SFX ID [3]",
       "Description": "SFXID during combustion: 3 (-1: No SFX)"
     },
     {
       "Field": "burnBulletBehaviorId",
-      "Name": "",
+      "Name": "Burn - Bullet Behavior ID [0]",
       "Description": "Bullet shot while the object is burning"
     },
     {
       "Field": "burnBulletBehaviorId_1",
-      "Name": "",
+      "Name": "Burn - Bullet Behavior ID [1]",
       "Description": "Bullet shot while the object is burning"
     },
     {
       "Field": "burnBulletBehaviorId_2",
-      "Name": "",
+      "Name": "Burn - Bullet Behavior ID [2]",
       "Description": "Bullet shot while the object is burning"
     },
     {
       "Field": "burnBulletBehaviorId_3",
-      "Name": "",
+      "Name": "Burn - Bullet Behavior ID [3]",
       "Description": "Bullet shot while the object is burning"
     },
     {
       "Field": "burnBulletInterval",
-      "Name": "",
+      "Name": "Burn - Bullet Interval",
       "Description": "Interval at which fire spread bullets are generated (frames)"
     },
     {
       "Field": "navimeshFlag",
-      "Name": "",
+      "Name": "Navimesh Flag",
       "Description": "Navmesh flag set from object"
     },
     {
       "Field": "collisionType",
-      "Name": "",
-      "Description": "Collision detection type"
+      "Name": "Collision Detection Type",
+      "Description": "Sets what the object's collision blocks, such as the camera, lock-on, damage and bullets."
     },
     {
       "Field": "burnBulletDelayTime",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time",
       "Description": "Time to delay fire spread bullet generation (seconds)"
     },
     {
       "Field": "burnSfxDelayTimeMin",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [0] (Minimum)",
       "Description": "Minimum SFX generation delay time during combustion for burnSfxId. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMin_1",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [1] (Minimum)",
       "Description": "Minimum SFX generation delay time during combustion for burnSfxId_1. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMin_2",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [2] (Minimum)",
       "Description": "Minimum SFX generation delay time during combustion for burnSfxId_2. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMin_3",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [3] (Minimum)",
       "Description": "Minimum SFX generation delay time during combustion for burnSfxId_3. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMax",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [0] (Maximum)",
       "Description": "Maximum SFX generation delay time during combustion for burnSfxId. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMax_1",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [1] (Maximum)",
       "Description": "Maximum SFX generation delay time during combustion for burnSfxId_1. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMax_2",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [2] (Maximum)",
       "Description": "Maximum SFX generation delay time during combustion for burnSfxId_2. Randomly determined between start and end time"
     },
     {
       "Field": "burnSfxDelayTimeMax_3",
-      "Name": "",
+      "Name": "Burn - Bullet Generation Delay Time [3] (Maximum)",
       "Description": "Maximum SFX generation delay time during combustion for burnSfxId_3. Randomly determined between start and end time"
     },
     {
       "Field": "BreakAiSoundID",
-      "Name": "",
+      "Name": "Destruction AI Sound ID",
       "Description": "AI sound ID generated when destroyed"
     },
     {
       "Field": "FragmentInvisibleWaitTime",
-      "Name": "",
+      "Name": "Debris Fragments - Wait Time",
       "Description": "Fragment material ID (-1: Do not hide)"
     },
     {
       "Field": "FragmentInvisibleTime",
-      "Name": "",
+      "Name": "Debris Fragments - Invisibility Time",
       "Description": "Time to hide fragments (seconds)"
     },
     {
@@ -301,113 +301,113 @@
     },
     {
       "Field": "RigidPenetrationScale_Soft",
-      "Name": "",
+      "Name": "Rigid Body Collision - Soft",
       "Description": "Rigid body soft contact settings Collision point distance coefficient [Soft]"
     },
     {
       "Field": "RigidPenetrationScale_Normal",
-      "Name": "",
+      "Name": "Rigid Body Collision - Normal",
       "Description": "Rigid body soft contact settings Collision point distance coefficient [Normal]"
     },
     {
       "Field": "RigidPenetrationScale_Hard",
-      "Name": "",
+      "Name": "Rigid Body Collision - Hard",
       "Description": "Rigid body soft contact settings Collision point distance factor [Hard]"
     },
     {
       "Field": "LandTouchSfxId",
-      "Name": "",
+      "Name": "Land Touch - SFX ID",
       "Description": "SFXID when touching terrain (-1: offset by terrain material)"
     },
     {
       "Field": "isDamageCover",
-      "Name": "",
-      "Description": "Whether or not to pass the damage to the opposite side when receiving damage (0: Pass, 1: Do not pass)"
+      "Name": "Is Damage blocked after Passing Through",
+      "Description": "ON: damage the object receives does not pass through to the other side. OFF: it passes through."
     },
     {
       "Field": "isUserPhysicForChrCollide",
-      "Name": "",
-      "Description": "After collision destruction, is it possible to perform Havok processing and re-destruction with the same shape?"
+      "Name": "Re-breakable After Collision Break",
+      "Description": "After a collision break, the object keeps its shape under Havok physics and can be broken again."
     },
     {
       "Field": "paintDecalTargetTextureSize",
-      "Name": "",
+      "Name": "Paint Decal Target Size",
       "Description": "Paint decal target size (0 to 4096, only powers of 2 allowed)"
     },
     {
       "Field": "lifeTime_forDC",
-      "Name": "",
+      "Name": "Dynamic Object Duration",
       "Description": "Time until the dynamically generated Obj disappears after being created (0: does not disappear)"
     },
     {
       "Field": "clothUpdateDist",
-      "Name": "",
+      "Name": "Cloth Update Distance from Camera",
       "Description": "Distance from the camera to update havokCloth (0: Always update)"
     },
     {
       "Field": "contactSeId",
-      "Name": "",
+      "Name": "Player Touch - SE ID",
       "Description": "ID of the SE that plays when touched by the local player you control (-1: does not play)"
     },
     {
       "Field": "breakLandingSfxId",
-      "Name": "",
+      "Name": "Landing Destruction - SFX ID",
       "Description": "Identifier of object material-dependent SFX that plays when it first lands after being destroyed (-1: does not occur)"
     },
     {
       "Field": "extHitSfx_S",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Small",
+      "Description": "Particle effect played together with the hit particle effect for small attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_M",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Medium",
+      "Description": "Particle effect played together with the hit particle effect for medium attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_L",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Large",
+      "Description": "Particle effect played together with the hit particle effect for large attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_LL",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Extra Large",
+      "Description": "Particle effect played together with the hit particle effect for extra large attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_LLL",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Huge",
+      "Description": "Particle effect played together with the hit particle effect for the largest attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "breakSfxOffsetX",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset X",
+      "Description": "X offset from the destruction particle dummy poly."
     },
     {
       "Field": "breakSfxOffsetY",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset Y",
+      "Description": "Y offset from the destruction particle dummy poly."
     },
     {
       "Field": "breakSfxOffsetZ",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset Z",
+      "Description": "Z offset from the destruction particle dummy poly."
     },
     {
       "Field": "isEnableWallJump",
-      "Name": "",
-      "Description": "Can the player wall jump off this object?"
+      "Name": "Allows Wall Jump",
+      "Description": "ON: wall jumps are possible off this object. Checked by the behaviour script."
     },
     {
       "Field": "doesStopPlayerDockedMove",
-      "Name": "",
-      "Description": "Whether to stop when it comes into contact with a PC that is docked and moving"
+      "Name": "Stops Player Docked Movement",
+      "Description": "ON: the object stops when it touches the player during docked movement."
     },
     {
       "Field": "isDisableEnvMapCapture",
-      "Name": "",
-      "Description": "Do not shoot when shooting an environment map"
+      "Name": "Exclude From Environment Map Capture",
+      "Description": "The object is left out when environment maps are captured."
     },
     {
       "Field": "pad_5",
@@ -416,18 +416,18 @@
     },
     {
       "Field": "autoDrawGroupPassPixel",
-      "Name": "",
-      "Description": "When generating an automatic drawing group, if more than this number of pixels are visible, a drawing group flag will be set. (-1: Default value. Defined in game.properties Draw.AutoDrawGroup.PassPixelNum)"
+      "Name": "Auto Draw Group Pass Pixels",
+      "Description": "When auto draw groups are generated, the draw group flag is set if more than this many pixels are visible. -1: default value."
     },
     {
       "Field": "autoDrawGroupDisableDepthWrite",
-      "Name": "",
-      "Description": "Set it on the door etc."
+      "Name": "Auto Draw Group: No Occlusion",
+      "Description": "The object does not occlude when auto draw groups are generated. Set on doors and similar objects."
     },
     {
       "Field": "useExpandVolume",
-      "Name": "",
-      "Description": "Use when you want to widen the visibility judgment in automatic drawing groups. Even though the 'visible judgment' is expanded, the occlusion by this model remains the same"
+      "Name": "Auto Draw Group: Use Expanded Box",
+      "Description": "Widens the visibility check of auto draw groups with an expanded bounding box. The object's own occlusion stays the same."
     },
     {
       "Field": "pad_6",
@@ -436,48 +436,48 @@
     },
     {
       "Field": "SpecialEffectId_InsideHit",
-      "Name": "",
-      "Description": "Special effect ID to be applied to the character within the hit. Valid only if the collision detection type is 'No camera, lock, or damage, Only damage, or Only damage, but no bullets.'"
+      "Name": "SpEffect for Characters Inside Hit",
+      "Description": "SpEffect applied to characters inside the object's collision. Only valid when the collision detection type lets no camera, lock-on or damage hit, lets only damage hit, or lets only damage but no bullets hit."
     },
     {
       "Field": "expandVolumeX_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +X direction and the expansion distance in the -X direction separately."
+      "Name": "Auto Draw Group: Expanded Box +X",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the +X direction. +X and -X are set separately."
     },
     {
       "Field": "expandVolumeX_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +X direction and the expansion distance in the -X direction separately."
+      "Name": "Auto Draw Group: Expanded Box -X",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the -X direction. +X and -X are set separately."
     },
     {
       "Field": "expandVolumeY_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the upward expansion distance and downward expansion distance separately"
+      "Name": "Auto Draw Group: Expanded Box +Y",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box upwards. Up and down are set separately."
     },
     {
       "Field": "expandVolumeY_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the upward expansion distance and downward expansion distance separately"
+      "Name": "Auto Draw Group: Expanded Box -Y",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box downwards. Up and down are set separately."
     },
     {
       "Field": "expandVolumeZ_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +Z direction and the expansion distance in the -Z direction separately."
+      "Name": "Auto Draw Group: Expanded Box +Z",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the +Z direction. +Z and -Z are set separately."
     },
     {
       "Field": "expandVolumeZ_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +Z direction and the expansion distance in the -Z direction separately."
+      "Name": "Auto Draw Group: Expanded Box -Z",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the -Z direction. +Z and -Z are set separately."
     },
     {
       "Field": "camDitherFadeMinDist",
-      "Name": "",
-      "Description": "Camera dither fade minimum distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade."
+      "Name": "Camera Dither Fade Min Distance",
+      "Description": "Minimum distance of the camera dither fade. In metres. Setting both the minimum and maximum distance to 0 disables the camera dither fade."
     },
     {
       "Field": "camDitherFadeMaxDist",
-      "Name": "",
-      "Description": "Maximum camera dither fade distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade."
+      "Name": "Camera Dither Fade Max Distance",
+      "Description": "Maximum distance of the camera dither fade. In metres. Setting both the minimum and maximum distance to 0 disables the camera dither fade."
     },
     {
       "Field": "pad_7",

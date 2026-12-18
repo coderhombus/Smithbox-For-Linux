@@ -27,12 +27,13 @@ public unsafe class OpenGLCompatGraphicsContext : IGraphicsContext
     {
         WindowCreateInfo windowCI = new()
         {
-            X = CFG.Current.GFX_Display_X,
-            Y = CFG.Current.GFX_Display_Y,
-            WindowWidth = CFG.Current.GFX_Display_Width,
-            WindowHeight = CFG.Current.GFX_Display_Height,
+            X = RenderSettings.Graphics.GFX_Display_X,
+            Y = RenderSettings.Graphics.GFX_Display_Y,
+            WindowWidth = RenderSettings.Graphics.GFX_Display_Width,
+            WindowHeight = RenderSettings.Graphics.GFX_Display_Height,
             WindowInitialState = WindowState.Maximized
         };
+        WindowPlacement.Sanitize(ref windowCI);
 
         SdlProvider.InitFlags = Sdl.InitVideo;
         SDL = SdlProvider.SDL.Value;
@@ -68,7 +69,7 @@ public unsafe class OpenGLCompatGraphicsContext : IGraphicsContext
         _context.SwapInterval(1);
         GL = new GL(_context);
 
-        _imGuiRenderer = new OpenGLImGuiRenderer(GL, CFG.Current.GFX_Display_Width, CFG.Current.GFX_Display_Height,
+        _imGuiRenderer = new OpenGLImGuiRenderer(GL, RenderSettings.Graphics.GFX_Display_Width, RenderSettings.Graphics.GFX_Display_Height,
             ColorSpaceHandling.Legacy);
     }
 
@@ -83,8 +84,12 @@ public unsafe class OpenGLCompatGraphicsContext : IGraphicsContext
         {
             _windowResized = false;
 
-            CFG.Current.GFX_Display_Width = width;
-            CFG.Current.GFX_Display_Height = height;
+            // A minimized window reports no area, which isn't a size to open with next time
+            if (width > 0 && height > 0)
+            {
+                RenderSettings.Graphics.GFX_Display_Width = width;
+                RenderSettings.Graphics.GFX_Display_Height = height;
+            }
 
             RecreateWindowFramebuffers();
 
@@ -96,8 +101,12 @@ public unsafe class OpenGLCompatGraphicsContext : IGraphicsContext
         if (_windowMoved)
         {
             _windowMoved = false;
-            CFG.Current.GFX_Display_X = x;
-            CFG.Current.GFX_Display_Y = y;
+
+            if (WindowPlacement.ShouldSavePosition(Window))
+            {
+                RenderSettings.Graphics.GFX_Display_X = x;
+                RenderSettings.Graphics.GFX_Display_Y = y;
+            }
         }
 
         GL.Viewport(0, 0, (uint)width, (uint)height);
@@ -112,6 +121,7 @@ public unsafe class OpenGLCompatGraphicsContext : IGraphicsContext
     public void Dispose()
     {
         //_imGuiRenderer?.Dispose();
+        GC.SuppressFinalize(this);
     }
 
     private void RecreateWindowFramebuffers()

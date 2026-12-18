@@ -1,5 +1,4 @@
 ﻿using Hexa.NET.ImGui;
-using Octokit;
 using StudioCore.Application;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Utilities;
@@ -38,21 +37,37 @@ public class ParamRowNameTool
         DisplayExportMenu();
     }
 
-    public void Display()
+    /// <summary>
+    /// The Tools window's Row Names tool: the Import and Export tabs, then the pages the other row name tools give it
+    /// (Edit, Generate), all in one tab bar
+    /// </summary>
+    public void Display(params ToolTab[] otherTabs)
     {
-        if (ImGui.CollapsingHeader($"{LOC.Get("PARAM_RowNames_Header")}##rowNamesHeader"))
+        if (!ToolSections.Header($"{LOC.Get("PARAM_RowNames_Header")}##rowNamesHeader"))
+            return;
+
+        ImGui.BeginChild("RowNameSection", ImGuiChildFlags.Borders);
+
+        if (ImGui.BeginTabBar("rowNameTabs"))
         {
-            ImGui.BeginChild("RowNameSection", ImGuiChildFlags.Borders);
-
-            ImGui.BeginTabBar("rowNameTabs");
-
             RowNameImportTab();
             RowNameExportTab();
 
-            ImGui.EndTabBar();
+            for (int i = 0; i < otherTabs.Length; i++)
+            {
+                var tab = otherTabs[i];
 
-            ImGui.EndChild();
+                if (tab.Visible && ImGui.BeginTabItem($"{tab.Label}##rowNameOtherTab{i}"))
+                {
+                    tab.Draw();
+                    ImGui.EndTabItem();
+                }
+            }
+
+            ImGui.EndTabBar();
         }
+
+        ImGui.EndChild();
     }
 
     public void RowNameImportTab()
@@ -175,12 +190,16 @@ public class ParamRowNameTool
                     // Selected Params
                     if (ImGui.MenuItem($"{LOC.Get("PARAM_RowNames_Language_Selected_Param")}##selectedParamsAction"))
                     {
+                        ImportLanguage = language.Name;
+                        ImportFolder = language.Folder;
                         StandardImportSelectedParam();
                     }
 
                     // All Params
                     if (ImGui.MenuItem($"{LOC.Get("PARAM_RowNames_Language_All_Params")}##allParamsAction"))
                     {
+                        ImportLanguage = language.Name;
+                        ImportFolder = language.Folder;
                         StandardImportAllParams();
                     }
 
@@ -245,7 +264,7 @@ public class ParamRowNameTool
 
             // Toggle: Replace Empty Names Only
             ImGui.Checkbox($"{LOC.Get("PARAM_RowNames_Checkbox_Replace_Empty_Names_Only")}##toggleEmptyNameImport", 
-                ref CFG.Current.Param_RowNameImport_ReplaceEmptyNamesOnly);
+                ref CFG.Current.ParamEditor.Param_RowNameImport_ReplaceEmptyNamesOnly);
             GUI.Tooltip(LOC.Get("PARAM_RowNames_Checkbox_Replace_Empty_Names_Only_TT"));
 
             ImGui.EndMenu();

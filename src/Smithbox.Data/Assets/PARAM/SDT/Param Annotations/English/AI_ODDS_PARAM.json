@@ -1,0 +1,513 @@
+{
+  "Param": "AI_ODDS_PARAM",
+  "Type": "AI_ODDS_PARAM",
+  "Name": "AI_ODDS_PARAM",
+  "Description": "AI action odds tables: per-action weights for an AI's action choice. Sekiro ships no file for this param, so it has no effect in Sekiro.",
+  "Fields": [
+    {
+      "Field": "act0",
+      "Name": "Action 0",
+      "Description": ""
+    },
+    {
+      "Field": "act1",
+      "Name": "Action 1",
+      "Description": ""
+    },
+    {
+      "Field": "act2",
+      "Name": "Action 2",
+      "Description": ""
+    },
+    {
+      "Field": "act3",
+      "Name": "Action 3",
+      "Description": ""
+    },
+    {
+      "Field": "act4",
+      "Name": "Action 4",
+      "Description": ""
+    },
+    {
+      "Field": "act5",
+      "Name": "Action 5",
+      "Description": ""
+    },
+    {
+      "Field": "act6",
+      "Name": "Action 6",
+      "Description": ""
+    },
+    {
+      "Field": "act7",
+      "Name": "Action 7",
+      "Description": ""
+    },
+    {
+      "Field": "act8",
+      "Name": "Action 8",
+      "Description": ""
+    },
+    {
+      "Field": "act9",
+      "Name": "Action 9",
+      "Description": ""
+    },
+    {
+      "Field": "act10",
+      "Name": "Action 10",
+      "Description": ""
+    },
+    {
+      "Field": "act11",
+      "Name": "Action 11",
+      "Description": ""
+    },
+    {
+      "Field": "act12",
+      "Name": "Action 12",
+      "Description": ""
+    },
+    {
+      "Field": "act13",
+      "Name": "Action 13",
+      "Description": ""
+    },
+    {
+      "Field": "act14",
+      "Name": "Action 14",
+      "Description": ""
+    },
+    {
+      "Field": "act15",
+      "Name": "Action 15",
+      "Description": ""
+    },
+    {
+      "Field": "act16",
+      "Name": "Action 16",
+      "Description": ""
+    },
+    {
+      "Field": "act17",
+      "Name": "Action 17",
+      "Description": ""
+    },
+    {
+      "Field": "act18",
+      "Name": "Action 18",
+      "Description": ""
+    },
+    {
+      "Field": "act19",
+      "Name": "Action 19",
+      "Description": ""
+    },
+    {
+      "Field": "act20",
+      "Name": "Action 20",
+      "Description": ""
+    },
+    {
+      "Field": "act21",
+      "Name": "Action 21",
+      "Description": ""
+    },
+    {
+      "Field": "act22",
+      "Name": "Action 22",
+      "Description": ""
+    },
+    {
+      "Field": "act23",
+      "Name": "Action 23",
+      "Description": ""
+    },
+    {
+      "Field": "act24",
+      "Name": "Action 24",
+      "Description": ""
+    },
+    {
+      "Field": "act25",
+      "Name": "Action 25",
+      "Description": ""
+    },
+    {
+      "Field": "act26",
+      "Name": "Action 26",
+      "Description": ""
+    },
+    {
+      "Field": "act27",
+      "Name": "Action 27",
+      "Description": ""
+    },
+    {
+      "Field": "act28",
+      "Name": "Action 28",
+      "Description": ""
+    },
+    {
+      "Field": "act29",
+      "Name": "Action 29",
+      "Description": ""
+    },
+    {
+      "Field": "act30",
+      "Name": "Action 30",
+      "Description": ""
+    },
+    {
+      "Field": "act31",
+      "Name": "Action 31",
+      "Description": ""
+    },
+    {
+      "Field": "act32",
+      "Name": "Action 32",
+      "Description": ""
+    },
+    {
+      "Field": "act33",
+      "Name": "Action 33",
+      "Description": ""
+    },
+    {
+      "Field": "act34",
+      "Name": "Action 34",
+      "Description": ""
+    },
+    {
+      "Field": "act35",
+      "Name": "Action 35",
+      "Description": ""
+    },
+    {
+      "Field": "act36",
+      "Name": "Action 36",
+      "Description": ""
+    },
+    {
+      "Field": "act37",
+      "Name": "Action 37",
+      "Description": ""
+    },
+    {
+      "Field": "act38",
+      "Name": "Action 38",
+      "Description": ""
+    },
+    {
+      "Field": "act39",
+      "Name": "Action 39",
+      "Description": ""
+    },
+    {
+      "Field": "act40",
+      "Name": "Action 40",
+      "Description": ""
+    },
+    {
+      "Field": "act41",
+      "Name": "Action 41",
+      "Description": ""
+    },
+    {
+      "Field": "act42",
+      "Name": "Action 42",
+      "Description": ""
+    },
+    {
+      "Field": "act43",
+      "Name": "Action 43",
+      "Description": ""
+    },
+    {
+      "Field": "act44",
+      "Name": "Action 44",
+      "Description": ""
+    },
+    {
+      "Field": "act45",
+      "Name": "Action 45",
+      "Description": ""
+    },
+    {
+      "Field": "act46",
+      "Name": "Action 46",
+      "Description": ""
+    },
+    {
+      "Field": "act47",
+      "Name": "Action 47",
+      "Description": ""
+    },
+    {
+      "Field": "act48",
+      "Name": "Action 48",
+      "Description": ""
+    },
+    {
+      "Field": "act49",
+      "Name": "Action 49",
+      "Description": ""
+    },
+    {
+      "Field": "act50",
+      "Name": "Action 50",
+      "Description": ""
+    },
+    {
+      "Field": "act51",
+      "Name": "Action 51",
+      "Description": ""
+    },
+    {
+      "Field": "act52",
+      "Name": "Action 52",
+      "Description": ""
+    },
+    {
+      "Field": "act53",
+      "Name": "Action 53",
+      "Description": ""
+    },
+    {
+      "Field": "act54",
+      "Name": "Action 54",
+      "Description": ""
+    },
+    {
+      "Field": "act55",
+      "Name": "Action 55",
+      "Description": ""
+    },
+    {
+      "Field": "act56",
+      "Name": "Action 56",
+      "Description": ""
+    },
+    {
+      "Field": "act57",
+      "Name": "Action 57",
+      "Description": ""
+    },
+    {
+      "Field": "act58",
+      "Name": "Action 58",
+      "Description": ""
+    },
+    {
+      "Field": "act59",
+      "Name": "Action 59",
+      "Description": ""
+    },
+    {
+      "Field": "act60",
+      "Name": "Action 60",
+      "Description": ""
+    },
+    {
+      "Field": "act61",
+      "Name": "Action 61",
+      "Description": ""
+    },
+    {
+      "Field": "act62",
+      "Name": "Action 62",
+      "Description": ""
+    },
+    {
+      "Field": "act63",
+      "Name": "Action 63",
+      "Description": ""
+    },
+    {
+      "Field": "act64",
+      "Name": "Action 64",
+      "Description": ""
+    },
+    {
+      "Field": "act65",
+      "Name": "Action 65",
+      "Description": ""
+    },
+    {
+      "Field": "act66",
+      "Name": "Action 66",
+      "Description": ""
+    },
+    {
+      "Field": "act67",
+      "Name": "Action 67",
+      "Description": ""
+    },
+    {
+      "Field": "act68",
+      "Name": "Action 68",
+      "Description": ""
+    },
+    {
+      "Field": "act69",
+      "Name": "Action 69",
+      "Description": ""
+    },
+    {
+      "Field": "act70",
+      "Name": "Action 70",
+      "Description": ""
+    },
+    {
+      "Field": "act71",
+      "Name": "Action 71",
+      "Description": ""
+    },
+    {
+      "Field": "act72",
+      "Name": "Action 72",
+      "Description": ""
+    },
+    {
+      "Field": "act73",
+      "Name": "Action 73",
+      "Description": ""
+    },
+    {
+      "Field": "act74",
+      "Name": "Action 74",
+      "Description": ""
+    },
+    {
+      "Field": "act75",
+      "Name": "Action 75",
+      "Description": ""
+    },
+    {
+      "Field": "act76",
+      "Name": "Action 76",
+      "Description": ""
+    },
+    {
+      "Field": "act77",
+      "Name": "Action 77",
+      "Description": ""
+    },
+    {
+      "Field": "act78",
+      "Name": "Action 78",
+      "Description": ""
+    },
+    {
+      "Field": "act79",
+      "Name": "Action 79",
+      "Description": ""
+    },
+    {
+      "Field": "act80",
+      "Name": "Action 80",
+      "Description": ""
+    },
+    {
+      "Field": "act81",
+      "Name": "Action 81",
+      "Description": ""
+    },
+    {
+      "Field": "act82",
+      "Name": "Action 82",
+      "Description": ""
+    },
+    {
+      "Field": "act83",
+      "Name": "Action 83",
+      "Description": ""
+    },
+    {
+      "Field": "act84",
+      "Name": "Action 84",
+      "Description": ""
+    },
+    {
+      "Field": "act85",
+      "Name": "Action 85",
+      "Description": ""
+    },
+    {
+      "Field": "act86",
+      "Name": "Action 86",
+      "Description": ""
+    },
+    {
+      "Field": "act87",
+      "Name": "Action 87",
+      "Description": ""
+    },
+    {
+      "Field": "act88",
+      "Name": "Action 88",
+      "Description": ""
+    },
+    {
+      "Field": "act89",
+      "Name": "Action 89",
+      "Description": ""
+    },
+    {
+      "Field": "act90",
+      "Name": "Action 90",
+      "Description": ""
+    },
+    {
+      "Field": "act91",
+      "Name": "Action 91",
+      "Description": ""
+    },
+    {
+      "Field": "act92",
+      "Name": "Action 92",
+      "Description": ""
+    },
+    {
+      "Field": "act93",
+      "Name": "Action 93",
+      "Description": ""
+    },
+    {
+      "Field": "act94",
+      "Name": "Action 94",
+      "Description": ""
+    },
+    {
+      "Field": "act95",
+      "Name": "Action 95",
+      "Description": ""
+    },
+    {
+      "Field": "act96",
+      "Name": "Action 96",
+      "Description": ""
+    },
+    {
+      "Field": "act97",
+      "Name": "Action 97",
+      "Description": ""
+    },
+    {
+      "Field": "act98",
+      "Name": "Action 98",
+      "Description": ""
+    },
+    {
+      "Field": "act99",
+      "Name": "Action 99",
+      "Description": ""
+    },
+    {
+      "Field": "pad0",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

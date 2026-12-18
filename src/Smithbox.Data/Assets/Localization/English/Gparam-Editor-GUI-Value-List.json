@@ -1,0 +1,164 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_ValueList_Header",
+      "Text": "Values"
+    },
+    {
+      "Key": "GPARAM_ValueList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_Show",
+      "Text": "Show Time of Day column"
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_Hide",
+      "Text": "Hide Time of Day column"
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_TT",
+      "Text": "Toggle the Time of Day column.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_Show",
+      "Text": "Show Information column"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_Hide",
+      "Text": "Hide TInformation column"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_TT",
+      "Text": "Toggle the Information column.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Header",
+      "Text": "Row"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Selectable",
+      "Text": "Row {0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_ID_Header",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_ID_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Time_of_Day_Header",
+      "Text": "Time of Day"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Time_of_Day_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Value_Header",
+      "Text": "Value"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Value_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Information_Header",
+      "Text": "Information"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Information_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_InfoCol_Type",
+      "Text": "Type: {0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Empty_Selectable",
+      "Text": " Empty"
+    },
+    {
+      "Key": "GPARAM_ValueList_Empty_Selectable_TT",
+      "Text": "Click to add a new value."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Duplicate_Header",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeID",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeOffset",
+      "Text": "Offset"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeTime",
+      "Text": "Time of Day"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeTime_TT",
+      "Text": "The copy's time of day. Keep the ID and pick another time to add a keyframe to that ID; if the ID already has a value at that time, the copy moves to the next free ID."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Dupe_Submit_Action",
+      "Text": "Submit"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Dupe_Submit_Action_TT",
+      "Text": "Duplicate the selected value row, using the ID below as the new ID."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Delete_Action",
+      "Text": "Delete"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Delete_Action_TT",
+      "Text": "Delete the value row."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_ID_Action",
+      "Text": "Copy ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_ID_Action_TT",
+      "Text": "Copy the value ID to the clipboard."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_Value_Action",
+      "Text": "Copy Value"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_Value_Action_TT",
+      "Text": "Copy the value to the clipboard."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_Header",
+      "Text": "Quick Target"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Local_Search",
+      "Text": "Target in Local Search"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Local_Search_TT",
+      "Text": "Fill the Local Search with this value's ID, group and field, to find it in the selected file."
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Global_Search",
+      "Text": "Target in Global Search"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Global_Search_TT",
+      "Text": "Fill the Global Search with this value's ID, group and field, to find it in every file in the project."
+    }
+  ]
+}

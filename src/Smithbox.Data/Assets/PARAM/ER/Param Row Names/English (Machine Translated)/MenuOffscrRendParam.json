@@ -1,0 +1,71 @@
+{
+  "Name": "MenuOffscrRendParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "For Character Creation Preview\u003CWhole Body\u003E"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "For Character Creation Preview\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "For Status Menu\u003CWhole Body\u003E"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "For Ranking Menu\u003CWhole Body\u003E"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "For Character Creation Grid\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "For Kick Menu\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "For Status Menu\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "For Ranking Menu\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "For Summon Sign\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "For Quit Game Confirmation Menu\u003CFace\u003E"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "For Profile Selection\u003CFace\u003E"
+      ]
+    }
+  ]
+}

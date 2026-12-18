@@ -1,0 +1,2153 @@
+{
+  "Name": "GrassTypeParam",
+  "Entries": [
+    {
+      "ID": 3,
+      "Entries": [
+        "Test Grass 1"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Test Grass 2"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Test Grass 3"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Test Grass 4"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Test Grass 5"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Test Grass 6"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "200 Port Area 01 Standard"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "170 Port Area 01 Sub"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Grass 9 Lawn Creation"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Grass 10"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Grass 11"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Grass 12"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Pebble (Old: Root)"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Thicket"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "Flower White"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Flower Yellow"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Thicket Tall"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Grass and Flower Mix (White)"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Grass and Flower Mix (Yellow)"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Vine Plant"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Grass 7 Lawn Creation_Polygon Cut Version"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Pebble (Plank)"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Pebble (Plank)_Density Level 5"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "Grass High Saturation"
+      ]
+    },
+    {
+      "ID": 27,
+      "Entries": [
+        "Dry Grass"
+      ]
+    },
+    {
+      "ID": 28,
+      "Entries": [
+        "Flower Yellow (Withered)"
+      ]
+    },
+    {
+      "ID": 29,
+      "Entries": [
+        "Flower White (Withered)"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Grassland Default"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "Tall Grass"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Water Plant"
+      ]
+    },
+    {
+      "ID": 37,
+      "Entries": [
+        "Grass 7 Dry Grass"
+      ]
+    },
+    {
+      "ID": 38,
+      "Entries": [
+        "Tree Test"
+      ]
+    },
+    {
+      "ID": 39,
+      "Entries": [
+        "Waterside Grass (Grass 8 Lawn Creation Old ID8) ※Quality Up Later via Model Replacement"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Lake Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Lake Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 42,
+      "Entries": [
+        "Altus Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 43,
+      "Entries": [
+        "Altus Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Plains Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Plains Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Snowfield Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 47,
+      "Entries": [
+        "Snowfield Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 48,
+      "Entries": [
+        "Volcano Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 49,
+      "Entries": [
+        "Volcano Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Basic A-1"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Basic Dense A-2"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "Basic Ear A-3"
+      ]
+    },
+    {
+      "ID": 53,
+      "Entries": [
+        "Altus Pampas Grass"
+      ]
+    },
+    {
+      "ID": 54,
+      "Entries": [
+        "Altus Grass"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "Altus Foundation"
+      ]
+    },
+    {
+      "ID": 56,
+      "Entries": [
+        "Old Battlefield_Skeletal Corpse"
+      ]
+    },
+    {
+      "ID": 57,
+      "Entries": [
+        "Old Battlefield_Unused"
+      ]
+    },
+    {
+      "ID": 58,
+      "Entries": [
+        "Old Battlefield_Unused"
+      ]
+    },
+    {
+      "ID": 59,
+      "Entries": [
+        "Generic Red Flower"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Spider Lily"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "Altus Reserved"
+      ]
+    },
+    {
+      "ID": 62,
+      "Entries": [
+        "Straw_Wood Chips"
+      ]
+    },
+    {
+      "ID": 63,
+      "Entries": [
+        "Potato Sack"
+      ]
+    },
+    {
+      "ID": 64,
+      "Entries": [
+        "Altus Fallen Leaves"
+      ]
+    },
+    {
+      "ID": 65,
+      "Entries": [
+        "Water Plant"
+      ]
+    },
+    {
+      "ID": 66,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Tutorial Coast Exclusive (48 Distance Extended)"
+      ]
+    },
+    {
+      "ID": 71,
+      "Entries": [
+        "Generic Flower Yellow"
+      ]
+    },
+    {
+      "ID": 72,
+      "Entries": [
+        "Generic Flower Orange"
+      ]
+    },
+    {
+      "ID": 73,
+      "Entries": [
+        "Generic Flower Purple"
+      ]
+    },
+    {
+      "ID": 74,
+      "Entries": [
+        "Generic Flower Pink"
+      ]
+    },
+    {
+      "ID": 75,
+      "Entries": [
+        "Generic Flower White"
+      ]
+    },
+    {
+      "ID": 76,
+      "Entries": [
+        "Generic Flower Red Black"
+      ]
+    },
+    {
+      "ID": 77,
+      "Entries": [
+        "Generic Flower Cyan"
+      ]
+    },
+    {
+      "ID": 78,
+      "Entries": [
+        "Generic Flower Gold"
+      ]
+    },
+    {
+      "ID": 79,
+      "Entries": [
+        "Generic Flower Black"
+      ]
+    },
+    {
+      "ID": 80,
+      "Entries": [
+        "Generic Flower Black Purple"
+      ]
+    },
+    {
+      "ID": 81,
+      "Entries": [
+        "Small World Tree Grass Small"
+      ]
+    },
+    {
+      "ID": 82,
+      "Entries": [
+        "Small World Tree Grass Large"
+      ]
+    },
+    {
+      "ID": 83,
+      "Entries": [
+        "Small World Tree Pampas Grass"
+      ]
+    },
+    {
+      "ID": 84,
+      "Entries": [
+        "Snow Mountain Grass Crystal"
+      ]
+    },
+    {
+      "ID": 85,
+      "Entries": [
+        "Generic Flower Poison Yellow"
+      ]
+    },
+    {
+      "ID": 89,
+      "Entries": [
+        "Altus Golden Flower"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Volcanic Region Base Grass (Per ID 42)"
+      ]
+    },
+    {
+      "ID": 91,
+      "Entries": [
+        "Volcano Region Tall Grass (Per ID 43)"
+      ]
+    },
+    {
+      "ID": 92,
+      "Entries": [
+        "Volcanic Region Pebbles (Per ID 218)"
+      ]
+    },
+    {
+      "ID": 93,
+      "Entries": [
+        "Volcano Region Tall Grass (Per ID 215)"
+      ]
+    },
+    {
+      "ID": 94,
+      "Entries": [
+        "Volcanic Region Low Grass (Per ID 216)"
+      ]
+    },
+    {
+      "ID": 95,
+      "Entries": [
+        "Volcanic Region Pampas Grass (Per ID 222)"
+      ]
+    },
+    {
+      "ID": 96,
+      "Entries": [
+        "Altus Water Grass"
+      ]
+    },
+    {
+      "ID": 97,
+      "Entries": [
+        "Altus Water Grass"
+      ]
+    },
+    {
+      "ID": 98,
+      "Entries": [
+        "Plains Region Early Weeds"
+      ]
+    },
+    {
+      "ID": 99,
+      "Entries": [
+        "Pebble Statue Fragment"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Block Gray (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Wood Scrap (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Ivy Leaves (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Block White (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Ivy Vine (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Pebble (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Fallen Leaves (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Wooden Plank (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Fruit (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Rope (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Book (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Straw (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Paper (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Mounded Sand (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Wood Chips (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Metal Tableware (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Grassland Default (Legacy Transplant of Open 30"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Small Castle Wall Block (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Fallen Leaves (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Human Bones (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Cave Icicle (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Cave Pebbles (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Cave Poison Swamp Mycelium (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Block Brown"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Cave Weeds (Legacy Map)"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Sand Clump_For Slope (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 126,
+      "Entries": [
+        "Sand Clump_For Wide Flat Area (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 127,
+      "Entries": [
+        "Generic Grass_Withered (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 128,
+      "Entries": [
+        "Sand Clump_For Underwater: Medium Size (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 129,
+      "Entries": [
+        "Sand Clump_Density Adjustment for Flat Surfaces (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "Pebble (Legacy Map: Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "Animal Bones (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "Wooden Plank (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 133,
+      "Entries": [
+        "Wood Chips (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 134,
+      "Entries": [
+        "Pebble (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 135,
+      "Entries": [
+        "Rope (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 136,
+      "Entries": [
+        "Small Castle Wall Block (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 137,
+      "Entries": [
+        "Manor_Grass (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 138,
+      "Entries": [
+        "Fallen Leaves (Legacy Map: Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 139,
+      "Entries": [
+        "Grass (Legacy Map: Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Grass (Legacy Map: Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 141,
+      "Entries": [
+        "Grass Fire Damage Ruins (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 142,
+      "Entries": [
+        "Pebble (Legacy Map Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 143,
+      "Entries": [
+        "Grass 9 Legacy Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 144,
+      "Entries": [
+        "Leyndell Grass (Leyndell)"
+      ]
+    },
+    {
+      "ID": 145,
+      "Entries": [
+        "Sand Clump_For Underwater: Medium Size (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 146,
+      "Entries": [
+        "Fern (Legacy: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 147,
+      "Entries": [
+        "Scorched Tree (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 148,
+      "Entries": [
+        "Vegetation Cluster (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 149,
+      "Entries": [
+        "Cave Pebbles_Low Density Version (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Cave Roots (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "Cave Pebbles (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 152,
+      "Entries": [
+        "Grass and Flower Mix Raya Lucaria (Purple)"
+      ]
+    },
+    {
+      "ID": 153,
+      "Entries": [
+        "Grass 9 Small Size Legacy Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 154,
+      "Entries": [
+        "Mycelium (Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 155,
+      "Entries": [
+        "Cave Pebbles_Sand (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 156,
+      "Entries": [
+        "Pebble_Fewer (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 157,
+      "Entries": [
+        "Interior_Tiny Pebble (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 158,
+      "Entries": [
+        "Interior_Paper (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 159,
+      "Entries": [
+        "Human Bones (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Horse Bones (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Cow Bones (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "Spore Grass (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 163,
+      "Entries": [
+        "Lichen, Grass, Moss (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 164,
+      "Entries": [
+        "Interior_Tiny Pebble (Legacy Map: Stormveil)"
+      ]
+    },
+    {
+      "ID": 165,
+      "Entries": [
+        "Wall-Side Rock_(Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 166,
+      "Entries": [
+        "Interior_Jar Shards (Legacy Map: Stormveil)"
+      ]
+    },
+    {
+      "ID": 167,
+      "Entries": [
+        "Moss (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 168,
+      "Entries": [
+        "Yahata Test Grass (Sparse)"
+      ]
+    },
+    {
+      "ID": 169,
+      "Entries": [
+        "Yahata Test Grass (Short)"
+      ]
+    },
+    {
+      "ID": 170,
+      "Entries": [
+        "Generic Grass (Height Up to Player Waist)"
+      ]
+    },
+    {
+      "ID": 171,
+      "Entries": [
+        "Yahata Test Grass (Red Grass)"
+      ]
+    },
+    {
+      "ID": 172,
+      "Entries": [
+        "Yahata Test Grass (Short Yellow Pampas Grass)"
+      ]
+    },
+    {
+      "ID": 173,
+      "Entries": [
+        "Yahata Test Grass (Long Yellow Pampas Grass)"
+      ]
+    },
+    {
+      "ID": 174,
+      "Entries": [
+        "Yahata Test Grass (White and Red Flowers)"
+      ]
+    },
+    {
+      "ID": 175,
+      "Entries": [
+        "Mushroom (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 176,
+      "Entries": [
+        "White Flower in the Hollow (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 177,
+      "Entries": [
+        "Cave Pebbles_Low Density Version_White (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 178,
+      "Entries": [
+        "Lichen (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 179,
+      "Entries": [
+        "Fallen Leaves (Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 180,
+      "Entries": [
+        "Fallen Leaves Small Size (Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 181,
+      "Entries": [
+        "Mycelium_Large (Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 182,
+      "Entries": [
+        "White Mushroom Colony Stray Type (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 183,
+      "Entries": [
+        "White Mushroom Tall Type (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 184,
+      "Entries": [
+        "White Mushroom Colony Dense Type (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 185,
+      "Entries": [
+        "Human Bones (Legacy Map: Volcano Prison)"
+      ]
+    },
+    {
+      "ID": 186,
+      "Entries": [
+        "Bone_With Mycelium (Underground Labyrinth_Ancestral Woods)"
+      ]
+    },
+    {
+      "ID": 187,
+      "Entries": [
+        "Pebble (Legacy Map: Volcano Prison)"
+      ]
+    },
+    {
+      "ID": 188,
+      "Entries": [
+        "Wall Grass 1 (Cliffside Tunnel)"
+      ]
+    },
+    {
+      "ID": 189,
+      "Entries": [
+        "Wall Grass 2 (Cliffside Tunnel)"
+      ]
+    },
+    {
+      "ID": 190,
+      "Entries": [
+        "Wall Grass 3 (Cliffside Tunnel)"
+      ]
+    },
+    {
+      "ID": 191,
+      "Entries": [
+        "Marika Ruins_Jar Shards (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 192,
+      "Entries": [
+        "Cave Pebbles_Red Sand (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 193,
+      "Entries": [
+        "Generic Vegetation (Leyndell)"
+      ]
+    },
+    {
+      "ID": 194,
+      "Entries": [
+        "Generic Vegetation B (Leyndell)"
+      ]
+    },
+    {
+      "ID": 195,
+      "Entries": [
+        "Descending Ruins Orange Flower"
+      ]
+    },
+    {
+      "ID": 196,
+      "Entries": [
+        "Descending Ruins White Flower"
+      ]
+    },
+    {
+      "ID": 197,
+      "Entries": [
+        "Descending Ruins Pampas Grass"
+      ]
+    },
+    {
+      "ID": 198,
+      "Entries": [
+        "White Flower in the Hollow_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 199,
+      "Entries": [
+        "White Flower in the Hollow_Poison Swamp Exclusive (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Generic Grass (Height Up to Player Shin): 169 Adjustment"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "New Vegetation 001"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "New Vegetation 002"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "New Vegetation 003"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "New Vegetation 004"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "New Vegetation 005"
+      ]
+    },
+    {
+      "ID": 206,
+      "Entries": [
+        "New Vegetation 006"
+      ]
+    },
+    {
+      "ID": 207,
+      "Entries": [
+        "New Vegetation 007"
+      ]
+    },
+    {
+      "ID": 208,
+      "Entries": [
+        "New Vegetation 008"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "New Vegetation 009"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "New Vegetation 010"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "New Vegetation 011"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "New Vegetation 012"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "New Vegetation 013"
+      ]
+    },
+    {
+      "ID": 214,
+      "Entries": [
+        "New Vegetation 014"
+      ]
+    },
+    {
+      "ID": 215,
+      "Entries": [
+        "Altus District"
+      ]
+    },
+    {
+      "ID": 216,
+      "Entries": [
+        "Altus District"
+      ]
+    },
+    {
+      "ID": 217,
+      "Entries": [
+        "Altus District"
+      ]
+    },
+    {
+      "ID": 218,
+      "Entries": [
+        "Altus District Rock Planned"
+      ]
+    },
+    {
+      "ID": 219,
+      "Entries": [
+        "Green-Type Grass (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Low Rich Grass (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "Mohawk Grass (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "Pampas Grass Altus"
+      ]
+    },
+    {
+      "ID": 225,
+      "Entries": [
+        "Pebble White_For Desert (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 226,
+      "Entries": [
+        "Root (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 227,
+      "Entries": [
+        "Rotten Grass"
+      ]
+    },
+    {
+      "ID": 228,
+      "Entries": [
+        "Withered Grass"
+      ]
+    },
+    {
+      "ID": 229,
+      "Entries": [
+        "Bone (Plains_Wasteland)"
+      ]
+    },
+    {
+      "ID": 230,
+      "Entries": [
+        "Underground Labyrinth Leyndell Natural Terrain Spot Red Grass"
+      ]
+    },
+    {
+      "ID": 232,
+      "Entries": [
+        "Underground Labyrinth Leyndell Natural Terrain Spot Pebble"
+      ]
+    },
+    {
+      "ID": 233,
+      "Entries": [
+        "Moss (Underground Labyrinth Leyndell)"
+      ]
+    },
+    {
+      "ID": 234,
+      "Entries": [
+        "Human Bones_Mud-Covered (Leyndell_Sewer Connection)"
+      ]
+    },
+    {
+      "ID": 235,
+      "Entries": [
+        "Pebble_Medium (Leyndell_Sewer Connection)"
+      ]
+    },
+    {
+      "ID": 236,
+      "Entries": [
+        "Pebble_Small (Leyndell_Sewer Connection)"
+      ]
+    },
+    {
+      "ID": 237,
+      "Entries": [
+        "Human Flesh_Fragment (Leyndell_Lower Level)"
+      ]
+    },
+    {
+      "ID": 238,
+      "Entries": [
+        "Rubble (Leyndell_Sewer Connection)"
+      ]
+    },
+    {
+      "ID": 239,
+      "Entries": [
+        "Pebble (Final Boss Room)"
+      ]
+    },
+    {
+      "ID": 240,
+      "Entries": [
+        "Small Snow Clump (Open Map: Snowfield)"
+      ]
+    },
+    {
+      "ID": 241,
+      "Entries": [
+        "Snowfield Region Short Weeds"
+      ]
+    },
+    {
+      "ID": 242,
+      "Entries": [
+        "Snowfield Region Withered Branch Grass"
+      ]
+    },
+    {
+      "ID": 243,
+      "Entries": [
+        "Snowfield Region Snow Grass"
+      ]
+    },
+    {
+      "ID": 244,
+      "Entries": [
+        "Pebble (Open Map: Snowfield)"
+      ]
+    },
+    {
+      "ID": 245,
+      "Entries": [
+        "Ice Shard (Open Map: Snowfield)"
+      ]
+    },
+    {
+      "ID": 246,
+      "Entries": [
+        "Human Bones (Snowfield)"
+      ]
+    },
+    {
+      "ID": 248,
+      "Entries": [
+        "Pebble_Medium_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 249,
+      "Entries": [
+        "Pebble_Small_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 250,
+      "Entries": [
+        "Moss_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 251,
+      "Entries": [
+        "Dry Grass_Large_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 252,
+      "Entries": [
+        "Dry Grass_Small_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 253,
+      "Entries": [
+        "Red Grass_Large_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 254,
+      "Entries": [
+        "Red Grass_Small_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 255,
+      "Entries": [
+        "Fallen Leaves_Golden (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 256,
+      "Entries": [
+        "Cave Pebbles (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 257,
+      "Entries": [
+        "Garden Vegetation_Purple Flower_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 258,
+      "Entries": [
+        "Garden Vegetation_Dry Grass_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 259,
+      "Entries": [
+        "Garden Vegetation_Waterside Grass_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 260,
+      "Entries": [
+        "Garden Vegetation_Yellow Flower_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 261,
+      "Entries": [
+        "Garden Vegetation_Water Grass_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 262,
+      "Entries": [
+        "Fallen Leaves_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 263,
+      "Entries": [
+        "Generic Vegetation (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 264,
+      "Entries": [
+        "Generic Vegetation_Tall (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 265,
+      "Entries": [
+        "Water Plant (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 266,
+      "Entries": [
+        "Water Plant (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 267,
+      "Entries": [
+        "Rotten Fallen Leaves (Leyndell Sewers)"
+      ]
+    },
+    {
+      "ID": 268,
+      "Entries": [
+        "Pebble_Small_White Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 269,
+      "Entries": [
+        "Pebble_Large_White (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 270,
+      "Entries": [
+        "Generic Vegetation_Water Bottom (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 271,
+      "Entries": [
+        "Flower (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 272,
+      "Entries": [
+        "Boss Area White Flower A (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 273,
+      "Entries": [
+        "Boss Area White Flower B (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 274,
+      "Entries": [
+        "Boss Area White Flower C (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 275,
+      "Entries": [
+        "Boss Area_Fallen Leaves (Rotten Great Tree)"
+      ]
+    },
+    {
+      "ID": 280,
+      "Entries": [
+        "Fallen Leaves Petrified (Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 281,
+      "Entries": [
+        "Grass Petrification (Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 282,
+      "Entries": [
+        "Grass Petrification (Descending Ruins)"
+      ]
+    },
+    {
+      "ID": 283,
+      "Entries": [
+        "Bone (Plains_Desert)"
+      ]
+    },
+    {
+      "ID": 284,
+      "Entries": [
+        "Snowfield Region Snow Grass 7 Modified"
+      ]
+    },
+    {
+      "ID": 285,
+      "Entries": [
+        "Golden Fallen Leaves (Legacy: Underground Labyrinth Leyndell)"
+      ]
+    },
+    {
+      "ID": 286,
+      "Entries": [
+        "Pebble\u002BSnow (Legacy: Underground Labyrinth Leyndell Ark)"
+      ]
+    },
+    {
+      "ID": 287,
+      "Entries": [
+        "Dry Grass (Legacy Map: Volcano Prison)"
+      ]
+    },
+    {
+      "ID": 288,
+      "Entries": [
+        "Blade (Legacy: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 289,
+      "Entries": [
+        "Crystal Fragment (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 290,
+      "Entries": [
+        "Bone_Armor_Bow (Plains_Desert)"
+      ]
+    },
+    {
+      "ID": 291,
+      "Entries": [
+        "Grass (Plains_Desert)"
+      ]
+    },
+    {
+      "ID": 292,
+      "Entries": [
+        "Grass_Low (Plains_Desert)"
+      ]
+    },
+    {
+      "ID": 293,
+      "Entries": [
+        "Cave Gravel (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 294,
+      "Entries": [
+        "Water Plant (Leyndell)"
+      ]
+    },
+    {
+      "ID": 295,
+      "Entries": [
+        "Boss Room_Petrified Corpse Cluster (Legacy Map: Volcano Prison)"
+      ]
+    },
+    {
+      "ID": 296,
+      "Entries": [
+        "Boss Room_Rock Cluster (Legacy Map: Volcano Prison)"
+      ]
+    },
+    {
+      "ID": 297,
+      "Entries": [
+        "Plains Deep Poison Swamp"
+      ]
+    },
+    {
+      "ID": 298,
+      "Entries": [
+        "Silver Vegetation (Legacy Map: Underground Labyrinth Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 299,
+      "Entries": [
+        "Ant Eggs (Legacy Map: Underground Labyrinth Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Standard Grass (Legacy Map: Stormveil Depths)"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Ant Eggs_For Wall (Legacy Map: Underground Labyrinth Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "Tall Grass (Leyndell)"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Generic Red Flower (Plains Church)"
+      ]
+    },
+    {
+      "ID": 304,
+      "Entries": [
+        "Cave Poison Swamp_Spore Grass"
+      ]
+    },
+    {
+      "ID": 305,
+      "Entries": [
+        "Fallen Leaves_Golden (Legacy Map: Leyndell)_B"
+      ]
+    },
+    {
+      "ID": 306,
+      "Entries": [
+        "Snow Mountain Generic Flower Light Blue"
+      ]
+    },
+    {
+      "ID": 307,
+      "Entries": [
+        "Snow Mountain Generic Flower Light Green"
+      ]
+    },
+    {
+      "ID": 308,
+      "Entries": [
+        "Human Bones (Legacy Map: Stormveil)"
+      ]
+    },
+    {
+      "ID": 309,
+      "Entries": [
+        "Drift Pile_Stone (Legacy Map: Stormveil)"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "Altus Pink"
+      ]
+    },
+    {
+      "ID": 311,
+      "Entries": [
+        "Golden Fallen Leaves (Legacy Map: Leyndell)"
+      ]
+    },
+    {
+      "ID": 312,
+      "Entries": [
+        "Snow Mountain Gold Flower"
+      ]
+    },
+    {
+      "ID": 313,
+      "Entries": [
+        "Snow Mountain Thorns"
+      ]
+    },
+    {
+      "ID": 314,
+      "Entries": [
+        "Snow Mountain Red Flower"
+      ]
+    },
+    {
+      "ID": 315,
+      "Entries": [
+        "Snow Mountain Red Flower"
+      ]
+    },
+    {
+      "ID": 316,
+      "Entries": [
+        "Snow Mountain Red Flower"
+      ]
+    },
+    {
+      "ID": 317,
+      "Entries": [
+        "Snow Mountain Red Flower Base"
+      ]
+    },
+    {
+      "ID": 318,
+      "Entries": [
+        "Thicket_Underground Labyrinth Leyndell"
+      ]
+    },
+    {
+      "ID": 319,
+      "Entries": [
+        "Meteorite Fragment (Small Base: Tunnel)"
+      ]
+    },
+    {
+      "ID": 320,
+      "Entries": [
+        "Mercury Vegetation (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 321,
+      "Entries": [
+        "Fallen Leaves_Mercury (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 322,
+      "Entries": [
+        "Mercury Vegetation (Legacy Map: Underground Labyrinth_Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 323,
+      "Entries": [
+        "Spore Grass (Legacy Map: Underground Labyrinth_Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 324,
+      "Entries": [
+        "Crystal Fragment (Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 325,
+      "Entries": [
+        "Glowing Flower Blue"
+      ]
+    },
+    {
+      "ID": 326,
+      "Entries": [
+        "Crystal Fragment"
+      ]
+    },
+    {
+      "ID": 327,
+      "Entries": [
+        "Altus White Flower"
+      ]
+    },
+    {
+      "ID": 328,
+      "Entries": [
+        "Glowing Flower Blue Plains"
+      ]
+    },
+    {
+      "ID": 329,
+      "Entries": [
+        "Faded Gold and Black"
+      ]
+    },
+    {
+      "ID": 330,
+      "Entries": [
+        "Altus Black Flower"
+      ]
+    },
+    {
+      "ID": 331,
+      "Entries": [
+        "Altus Yellow Flower"
+      ]
+    },
+    {
+      "ID": 332,
+      "Entries": [
+        "Altus Blue Flower"
+      ]
+    },
+    {
+      "ID": 333,
+      "Entries": [
+        "Altus Blue-Purple Flower"
+      ]
+    },
+    {
+      "ID": 334,
+      "Entries": [
+        "Altus Red Black Flower"
+      ]
+    },
+    {
+      "ID": 335,
+      "Entries": [
+        "Altus Faded Gold Flower"
+      ]
+    },
+    {
+      "ID": 336,
+      "Entries": [
+        "Altus Glowing Blue Flower"
+      ]
+    },
+    {
+      "ID": 337,
+      "Entries": [
+        "Cave Pebbles (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 338,
+      "Entries": [
+        "Generic Vegetation (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 339,
+      "Entries": [
+        "Water Plant (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 340,
+      "Entries": [
+        "Water Plant (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 342,
+      "Entries": [
+        "Leyndell Only_Altus Region Base 1 (Per ID 7)"
+      ]
+    },
+    {
+      "ID": 343,
+      "Entries": [
+        "Leyndell Exclusive Altus Region Base 2 (Per ID 8)"
+      ]
+    },
+    {
+      "ID": 344,
+      "Entries": [
+        "Cave Pebbles (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 345,
+      "Entries": [
+        "Dry Grass (Legacy Map: Underground Labyrinth_Leyndell)"
+      ]
+    },
+    {
+      "ID": 346,
+      "Entries": [
+        "Snow Mountain Generic Flower Yellow"
+      ]
+    },
+    {
+      "ID": 347,
+      "Entries": [
+        "Ice Fragment (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 348,
+      "Entries": [
+        "Ice Stalagmite (Small Base: Cave)"
+      ]
+    },
+    {
+      "ID": 349,
+      "Entries": [
+        "Noxtella Generic Vegetation (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 350,
+      "Entries": [
+        "Spore Grass (Legacy Map: Underground Labyrinth_Poison Swamp)"
+      ]
+    },
+    {
+      "ID": 351,
+      "Entries": [
+        "Lake Curse Type Flower"
+      ]
+    },
+    {
+      "ID": 352,
+      "Entries": [
+        "Dry Grass_Many (_Divine Tower)"
+      ]
+    },
+    {
+      "ID": 353,
+      "Entries": [
+        "Dry Grass_Few (Divine Tower)"
+      ]
+    },
+    {
+      "ID": 354,
+      "Entries": [
+        "Pebble (Divine Tower)"
+      ]
+    },
+    {
+      "ID": 355,
+      "Entries": [
+        "Crystal Fragment Medium (Lake Area)"
+      ]
+    },
+    {
+      "ID": 356,
+      "Entries": [
+        "Lichen, Grass, Moss (Underground Labyrinth Leyndell)"
+      ]
+    },
+    {
+      "ID": 357,
+      "Entries": [
+        "Moss (Underground Labyrinth Leyndell)"
+      ]
+    },
+    {
+      "ID": 358,
+      "Entries": [
+        "Lake Region Base 1 (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 359,
+      "Entries": [
+        "New Vegetation 002 (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 360,
+      "Entries": [
+        "New Vegetation 005 (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 361,
+      "Entries": [
+        "New Vegetation 007 (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 362,
+      "Entries": [
+        "New Vegetation 008 (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 363,
+      "Entries": [
+        "Cave Pebbles (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 364,
+      "Entries": [
+        "Sand Clump_For Wide Flat Area (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 365,
+      "Entries": [
+        "Sand Clump_For Underwater: Medium Size (Legacy Map: Raya Lucaria)"
+      ]
+    },
+    {
+      "ID": 366,
+      "Entries": [
+        "Original 123_Block Brown"
+      ]
+    },
+    {
+      "ID": 367,
+      "Entries": [
+        "Generic Vegetation (Legacy Map: Underground Labyrinth)"
+      ]
+    },
+    {
+      "ID": 407,
+      "Entries": [
+        "7 Performance Reduction"
+      ]
+    },
+    {
+      "ID": 408,
+      "Entries": [
+        "8 Performance Reduction"
+      ]
+    },
+    {
+      "ID": 442,
+      "Entries": [
+        "42 Performance Reduction"
+      ]
+    },
+    {
+      "ID": 443,
+      "Entries": [
+        "43 Performance Reduction"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "200 Port Area 01 Standard"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "170 Port Area 01 Sub"
+      ]
+    },
+    {
+      "ID": 502,
+      "Entries": [
+        "Generic Flower White"
+      ]
+    },
+    {
+      "ID": 503,
+      "Entries": [
+        "Test Grass 2"
+      ]
+    },
+    {
+      "ID": 1007,
+      "Entries": [
+        "Grass 7 Lawn Creation Old 7"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Grass 8 Lawn Creation Old 8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "Name": "WaypointParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "test"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Watering Hole"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Land Beside Watering Hole"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Inside Tower"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Mushroom"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "Camp"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_1",
+      "Field": "partIndex",
       "Name": "unknown_1",
       "Description": ""
     },
@@ -22,6 +22,11 @@
     {
       "Field": "healthPercentTrigger",
       "Name": "healthPercentTrigger",
+      "Description": ""
+    },
+    {
+      "Field": "pad_07",
+      "Name": "",
       "Description": ""
     },
     {

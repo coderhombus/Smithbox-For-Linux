@@ -1,0 +1,209 @@
+{
+  "Name": "MultiPlayCorrectionParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Do Not Delete"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Small Fry Default"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Strong Enemy Default"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Boss Default"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Field Boss Default"
+      ]
+    },
+    {
+      "ID": 203000,
+      "Entries": [
+        "Fertile Rennala"
+      ]
+    },
+    {
+      "ID": 203100,
+      "Entries": [
+        "Fertile Rennala (Post-HU)"
+      ]
+    },
+    {
+      "ID": 211000,
+      "Entries": [
+        "Maliketh the Black Blade"
+      ]
+    },
+    {
+      "ID": 212000,
+      "Entries": [
+        "Arbiter Malenia"
+      ]
+    },
+    {
+      "ID": 213000,
+      "Entries": [
+        "Margit the Fell Omen"
+      ]
+    },
+    {
+      "ID": 219000,
+      "Entries": [
+        "Collapsed Marika"
+      ]
+    },
+    {
+      "ID": 219200,
+      "Entries": [
+        "Collapsed Marika (Post-HU)"
+      ]
+    },
+    {
+      "ID": 305000,
+      "Entries": [
+        "Old Veteran General"
+      ]
+    },
+    {
+      "ID": 325000,
+      "Entries": [
+        "Tree Sentinel (Deformed)"
+      ]
+    },
+    {
+      "ID": 325100,
+      "Entries": [
+        "Tree Sentinel (Leader)"
+      ]
+    },
+    {
+      "ID": 325200,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)"
+      ]
+    },
+    {
+      "ID": 356000,
+      "Entries": [
+        "Godskin Priest"
+      ]
+    },
+    {
+      "ID": 357000,
+      "Entries": [
+        "Godskin Priest (Another)"
+      ]
+    },
+    {
+      "ID": 451000,
+      "Entries": [
+        "Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 452000,
+      "Entries": [
+        "Ancient Dragon"
+      ]
+    },
+    {
+      "ID": 465000,
+      "Entries": [
+        "The Desolator"
+      ]
+    },
+    {
+      "ID": 467000,
+      "Entries": [
+        "Ancestral Spirit"
+      ]
+    },
+    {
+      "ID": 468000,
+      "Entries": [
+        "Meteoric Iron Beast"
+      ]
+    },
+    {
+      "ID": 471000,
+      "Entries": [
+        "King of Ghouls"
+      ]
+    },
+    {
+      "ID": 472000,
+      "Entries": [
+        "Beast-Clad Godfrey"
+      ]
+    },
+    {
+      "ID": 472100,
+      "Entries": [
+        "Beast-Clad Godfrey (Post-HU)"
+      ]
+    },
+    {
+      "ID": 473000,
+      "Entries": [
+        "Radahn of the Scrawny Horse"
+      ]
+    },
+    {
+      "ID": 475000,
+      "Entries": [
+        "The Grafted King"
+      ]
+    },
+    {
+      "ID": 476000,
+      "Entries": [
+        "Giant"
+      ]
+    },
+    {
+      "ID": 480000,
+      "Entries": [
+        "Greater Demon"
+      ]
+    },
+    {
+      "ID": 491000,
+      "Entries": [
+        "King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 495000,
+      "Entries": [
+        "Night King\u0027s Kindred"
+      ]
+    },
+    {
+      "ID": 496000,
+      "Entries": [
+        "Night King\u0027s Kindred (Giant Skeleton)"
+      ]
+    },
+    {
+      "ID": 498000,
+      "Entries": [
+        "Deathbird"
+      ]
+    }
+  ]
+}

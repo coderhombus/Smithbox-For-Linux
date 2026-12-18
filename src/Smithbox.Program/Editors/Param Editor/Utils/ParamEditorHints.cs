@@ -6,7 +6,7 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class ParamEditorHints
 {
-    public static string SearchBarHint =
+    public static readonly string SearchBarHint =
         @"For help with regex or examples, consult the main help menu.
 This searchbar utilise Regex, and words surrounded by ! in commands indicate that a Regex expression may be used instead of plain text.
 All other words in capitals are parameters for the given command.
@@ -40,7 +40,7 @@ name Dagger && idrange 10000 Infinity (This searches for all rows with a name co
         {
             if (ParamEditor.ParamEditorScreen.EditorMode && canEdit) //remove this, editor mode should be called earlier
             {
-                ImGui.InputTextMultiline("", ref hint, 8196, new Vector2(720, 480));
+                ImGui.InputTextMultiline("", ref hint, 8196, new Vector2(720, 480) * DPI.UIScale());
                 if (ImGui.IsItemDeactivatedAfterEdit())
                     ret = true;
             }

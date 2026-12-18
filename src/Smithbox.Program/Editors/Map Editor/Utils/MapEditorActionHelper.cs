@@ -1,19 +1,141 @@
-﻿using SoulsFormats;
+﻿using Andre.Formats;
+using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Renderer;
+using StudioCore.Utilities;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using static StudioCore.Editors.MapEditor.DuplicateAction;
 
 namespace StudioCore.Editors.MapEditor;
+
+/// <summary>
+/// The IDs in use on a map, so that assigning IDs to many objects doesn't have to search the map for each one.
+/// Only valid while the objects of the map are not otherwise changing.
+/// </summary>
+public class UniqueIdCache
+{
+    public HashSet<long> EntityIDs;
+    public Dictionary<string, HashSet<int>> InstanceIDs;
+}
 
 /// <summary>
 /// For functions that multiple EntityActions make use of.
 /// </summary>
 public static class MapEditorActionHelper
 {
-    public static void SetUniqueEntityID(MapEditorView view, MsbEntity sel, MapContainer map)
+    public static void RandomiseRotation(MapEditorView view, MsbEntity sel, MapContainer map, RandomiseRotationDirection dir, float range)
+    {
+        var rand = new Random();
+        var rotAdd = (float)rand.NextDouble() * range;
+
+        Transform objT = sel.GetLocalTransform();
+
+        var rot_x = objT.EulerRotation.X;
+        var rot_y = objT.EulerRotation.Y;
+        var rot_z = objT.EulerRotation.Z;
+
+        var newRot = Transform.Default;
+
+        if (dir is RandomiseRotationDirection.X)
+        {
+            rot_x = objT.EulerRotation.X + rotAdd;
+        }
+
+        if (dir is RandomiseRotationDirection.Y)
+        {
+            rot_y = objT.EulerRotation.Y + rotAdd;
+        }
+
+        if (dir is RandomiseRotationDirection.Z)
+        {
+            rot_z = objT.EulerRotation.Z + rotAdd;
+        }
+
+        var newRotation = new Vector3(rot_x, rot_y, rot_z);
+
+        if (view.Project.Descriptor.ProjectType == ProjectType.DS2S || view.Project.Descriptor.ProjectType == ProjectType.DS2)
+        {
+            // All other map object types
+            sel.SetPropertyValue("Rotation", newRotation);
+
+            // Enemies
+            if (sel.WrappedObject is Param.Row row)
+            {
+                Param.Cell? ppx = row["RotationX"];
+                if (ppx != null)
+                {
+                    PropertyInfo pprop = ppx.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppx);
+
+                    pprop.SetValue(ppx, newRotation.X * Utils.Rad2Deg);
+                }
+
+                Param.Cell? ppy = row["RotationY"];
+                if (ppy != null)
+                {
+                    PropertyInfo pprop = ppy.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppy);
+
+                    pprop.SetValue(ppy, newRotation.Y * Utils.Rad2Deg - 180.0f);
+                }
+
+                Param.Cell? ppz = row["RotationZ"];
+                if (ppz != null)
+                {
+                    PropertyInfo pprop = ppz.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppz);
+
+                    pprop.SetValue(ppz, newRotation.Z * Utils.Rad2Deg);
+                }
+            }
+            else  if (sel.WrappedObject is MergedParamRow mergedRow)
+            {
+                Param.Cell? ppx = mergedRow["RotationX"];
+                if (ppx != null)
+                {
+                    PropertyInfo pprop = ppx.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppx);
+
+                    pprop.SetValue(ppx, newRotation.X * Utils.Rad2Deg);
+                }
+
+                Param.Cell? ppy = mergedRow["RotationY"];
+                if (ppy != null)
+                {
+                    PropertyInfo pprop = ppy.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppy);
+
+                    pprop.SetValue(ppy, newRotation.Y * Utils.Rad2Deg - 180.0f);
+                }
+
+                Param.Cell? ppz = mergedRow["RotationZ"];
+                if (ppz != null)
+                {
+                    PropertyInfo pprop = ppz.GetType().GetProperty("Value");
+
+                    var value = pprop.GetValue(ppz);
+
+                    pprop.SetValue(ppz, newRotation.Z * Utils.Rad2Deg);
+                }
+            }
+        }
+        else
+        {
+            sel.SetPropertyValue("Rotation", newRotation);
+        }
+    }
+
+    public static void SetUniqueEntityID(MapEditorView view, MsbEntity sel, MapContainer map, UniqueIdCache cache = null)
     {
         if (sel.WrappedObject is BTL.Light)
             return;
@@ -23,121 +145,96 @@ public static class MapEditorActionHelper
 
         if (view.Project.Descriptor.ProjectType is ProjectType.AC6)
         {
-            SetUniqueEntityID_AC6(view, sel, map);
+            SetUniqueEntityID_AC6(view, sel, map, cache);
         }
         else if (view.Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
         {
-            SetUniqueEntityID_ER(view, sel, map);
+            SetUniqueEntityID_ER(view, sel, map, cache);
         }
         else
         {
-            SetUniqueEntityID_Int(view, sel, map);
+            SetUniqueEntityID_Int(view, sel, map, cache);
         }
     }
 
-    public static void SetUniqueEntityID_AC6(MapEditorView view, MsbEntity sel, MapContainer map)
+    /// <summary>
+    /// Gets the Entity IDs in use on the map, which must not include the ID being replaced.
+    /// </summary>
+    private static HashSet<long> GetUsedEntityIDs(MapContainer map, UniqueIdCache cache)
     {
-        uint originalID = (uint)sel.GetPropertyValue("EntityID");
+        if (cache?.EntityIDs != null)
+            return cache.EntityIDs;
+
+        HashSet<long> vals = new();
+
+        foreach (var e in map?.Objects)
+        {
+            // Wherever the format keeps it (NR parts in EntityData, NR regions in Common_EntityID)
+            if (MsbEntityIds.TryGet(e.WrappedObject, out var id))
+                vals.Add(id);
+        }
+
+        if (cache != null)
+            cache.EntityIDs = vals;
+
+        return vals;
+    }
+
+    /// <summary>
+    /// Gets the first unused ID in the range, preferring those after the original ID. Returns 0 if the range is full.
+    /// </summary>
+    /// <param name="preferredMinId">IDs below this are only used if nothing else is free</param>
+    private static long FindUnusedID(HashSet<long> used, long originalID, long minId, long maxId, long preferredMinId = 0)
+    {
+        // Prefer IDs after the original ID first
+        for (var id = Math.Max(Math.Max(originalID + 1, minId), preferredMinId); id < maxId; id++)
+        {
+            if (!used.Contains(id))
+                return id;
+        }
+
+        // No match in preferred range, get first of possible values.
+        for (var id = minId; id < maxId; id++)
+        {
+            if (!used.Contains(id))
+                return id;
+        }
+
+        return 0;
+    }
+
+    public static void SetUniqueEntityID_AC6(MapEditorView view, MsbEntity sel, MapContainer map, UniqueIdCache cache = null)
+    {
+        uint originalID = MsbEntityIds.GetUInt(sel.WrappedObject);
 
         if (originalID == 0 )
             return;
 
-        sel.SetPropertyValue("EntityID", (uint)0);
+        MsbEntityIds.Set(sel.WrappedObject, 0);
 
-        HashSet<uint> vals = new();
-
-        foreach (var e in map?.Objects)
-        {
-            var val = PropFinderUtil.FindPropertyValue("EntityID", e.WrappedObject);
-            if (val == null)
-                continue;
-
-            uint entUint;
-            if (val is int entInt)
-                entUint = (uint)entInt;
-            else
-                entUint = (uint)val;
-
-            if (entUint == 0 || entUint == uint.MaxValue)
-                continue;
-
-            vals.Add(entUint);
-        }
-
-        var mapIdParts = map.Name.Replace("m", "").Split("_");
+        var vals = GetUsedEntityIDs(map, cache);
 
         uint minId = 100;
         uint maxId = 9999;
 
-        // Build base entity ID list
-        var baseVals = new HashSet<uint>();
-        for (uint i = minId; i < maxId; i++)
-        {
-            baseVals.Add(i);
-        }
+        var newID = (uint)FindUnusedID(vals, originalID, minId, maxId);
 
-        // Remove elements that are present in both hashsets, to get the list of unique IDs
-        baseVals.SymmetricExceptWith(vals);
-
-        bool hasMatch = false;
-        uint newID = 0;
-
-        // Prefer IDs after the original ID first
-        foreach (var entry in baseVals)
-        {
-            if (!hasMatch)
-            {
-                if (entry > originalID)
-                {
-                    newID = entry;
-                    hasMatch = true;
-                }
-            }
-            else
-            {
-                break;
-            }
-        }
-
-        // No match in preferred range, get first of possible values.
-        if (!hasMatch)
-        {
-            newID = baseVals.First();
-        }
-
-        sel.SetPropertyValue("EntityID", newID);
+        vals.Add(newID);
+        MsbEntityIds.Set(sel.WrappedObject, newID);
     }
 
-    public static void SetUniqueEntityID_ER(MapEditorView view, MsbEntity sel, MapContainer map)
+    public static void SetUniqueEntityID_ER(MapEditorView view, MsbEntity sel, MapContainer map, UniqueIdCache cache = null)
     {
-        uint originalID = (uint)sel.GetPropertyValue("EntityID");
+        uint originalID = MsbEntityIds.GetUInt(sel.WrappedObject);
 
         // Don't set entity ID if the original entity doesn't have one
         if (originalID == 0)
             return;
-        
-        sel.SetPropertyValue("EntityID", (uint)0);
 
-        HashSet<uint> vals = new();
+        MsbEntityIds.Set(sel.WrappedObject, 0);
 
         // For enemies, only fill vals with other enemy IDs, as ER enemies use 7 digits, not 8 like the other map objects
-        foreach (var e in map?.Objects)
-        {
-            var val = PropFinderUtil.FindPropertyValue("EntityID", e.WrappedObject);
-            if (val == null)
-                continue;
-
-            uint entUint;
-            if (val is int entInt)
-                entUint = (uint)entInt;
-            else
-                entUint = (uint)val;
-
-            if (entUint == 0 || entUint == uint.MaxValue)
-                continue;
-
-            vals.Add(entUint);
-        }
+        var vals = GetUsedEntityIDs(map, cache);
 
         var mapIdParts = map.Name.Replace("m", "").Split("_");
 
@@ -160,70 +257,23 @@ public static class MapEditorActionHelper
             maxId = uint.Parse($"20{mapIdParts[1]}{mapIdParts[2]}9999");
         }
 
-        // Build base entity ID list
-        var baseVals = new HashSet<uint>();
-        for (uint i = minId; i < maxId; i++)
-        {
-            baseVals.Add(i);
-        }
+        var newID = (uint)FindUnusedID(vals, originalID, minId, maxId);
 
-        // Remove elements that are present in both hashsets, to get the list of unique IDs
-        baseVals.SymmetricExceptWith(vals);
-
-        bool hasMatch = false;
-        uint newID = 0;
-
-        // Prefer IDs after the original ID first
-        foreach (var entry in baseVals)
-        {
-            if (!hasMatch)
-            {
-                if (entry > originalID)
-                {
-                    newID = entry;
-                    hasMatch = true;
-                }
-            }
-            else
-            {
-                break;
-            }
-        }
-
-        // No match in preferred range, get first of possible values.
-        if (!hasMatch)
-        {
-            newID = baseVals.First();
-        }
-
-        sel.SetPropertyValue("EntityID", newID);
+        vals.Add(newID);
+        MsbEntityIds.Set(sel.WrappedObject, newID);
     }
 
-    public static void SetUniqueEntityID_Int(MapEditorView view, MsbEntity sel, MapContainer map)
+    public static void SetUniqueEntityID_Int(MapEditorView view, MsbEntity sel, MapContainer map, UniqueIdCache cache = null)
     {
-        int originalID = (int)sel.GetPropertyValue("EntityID");
+        var originalID = (int)MsbEntityIds.Get(sel.WrappedObject);
 
         if (originalID == 0 || originalID == -1)
             return;
 
-        sel.SetPropertyValue("EntityID", -1);
-
-        HashSet<int> vals = new();
+        MsbEntityIds.Set(sel.WrappedObject, -1);
 
         // Get currently used Entity IDs
-        foreach (var e in map?.Objects)
-        {
-            var val = PropFinderUtil.FindPropertyValue("EntityID", e.WrappedObject);
-            if (val == null)
-                continue;
-
-            int entInt = (int)val;
-
-            if (entInt == 0 || entInt == int.MaxValue)
-                continue;
-
-            vals.Add(entInt);
-        }
+        var vals = GetUsedEntityIDs(map, cache);
 
         // Build set of all 'valid' Entity IDs
         var mapIdParts = map.Name.Replace("m", "").Split("_");
@@ -237,50 +287,13 @@ public static class MapEditorActionHelper
         minId = int.Parse($"{mapIdParts[0]}{part}0000");
         maxId = int.Parse($"{mapIdParts[0]}{part}9999");
 
-        var baseVals = new HashSet<int>();
-        for (int i = minId; i < maxId; i++)
-        {
-            baseVals.Add(i);
-        }
+        // This is to ignore the 4 digit Entity IDs used in some DS1 maps
+        var preferredMinId = view.Project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DS1R ? 10000 : 0;
 
-        baseVals.SymmetricExceptWith(vals);
+        var newID = (int)FindUnusedID(vals, originalID, minId, maxId, preferredMinId);
 
-        bool hasMatch = false;
-        int newID = 0;
-
-        // Prefer IDs after the original ID first
-        foreach (var entry in baseVals)
-        {
-            if (!hasMatch)
-            {
-                if (entry > originalID)
-                {
-                    newID = entry;
-                    hasMatch = true;
-
-                    // This is to ignore the 4 digit Entity IDs used in some DS1 maps
-                    if (view.Project.Descriptor.ProjectType == ProjectType.DS1 || view.Project.Descriptor.ProjectType == ProjectType.DS1R)
-                    {
-                        if (newID < 10000)
-                        {
-                            hasMatch = false;
-                        }
-                    }
-                }
-            }
-            else
-            {
-                break;
-            }
-        }
-
-        // No match in preferred range, get first of possible values.
-        if (!hasMatch)
-        {
-            newID = baseVals.First();
-        }
-
-        sel.SetPropertyValue("EntityID", newID);
+        vals.Add(newID);
+        MsbEntityIds.Set(sel.WrappedObject, newID);
     }
 
     public static void SetSelfPartNames(MapEditorView view, MsbEntity sel, MapContainer map)
@@ -463,102 +476,104 @@ public static class MapEditorActionHelper
         }
     }
 
-    public static void SetUniqueInstanceID(MapEditorView view, MsbEntity ent, MapContainer m)
+    public static void SetUniqueInstanceID(MapEditorView view, MsbEntity ent, MapContainer m, UniqueIdCache cache = null)
     {
         if (view.Project.Descriptor.ProjectType == ProjectType.ER)
         {
-            Dictionary<MapContainer, HashSet<MsbEntity>> mapPartEntities = new();
-
             if (ent.WrappedObject is MSBE.Part msbePart)
             {
-                if (mapPartEntities.TryAdd(m, new HashSet<MsbEntity>()))
-                {
-                    foreach (Entity tent in m.Objects)
-                    {
-                        if (ent.WrappedObject != null && tent.WrappedObject is MSBE.Part)
-                        {
-                            mapPartEntities[m].Add((MsbEntity)tent);
-                        }
-                    }
-                }
-
-                var newInstanceID = msbePart.InstanceID;
-                while (mapPartEntities[m].FirstOrDefault(e =>
-                           ((MSBE.Part)e.WrappedObject).ModelName == msbePart.ModelName
-                           && ((MSBE.Part)e.WrappedObject).InstanceID == newInstanceID) != null)
-                {
-                    newInstanceID++;
-                }
-
-                msbePart.InstanceID = newInstanceID;
-                mapPartEntities[m].Add(ent);
+                msbePart.InstanceID = GetUniqueInstanceID(m, cache, msbePart.ModelName, msbePart.InstanceID, GetInstanceKey_ER);
             }
         }
 
         if (view.Project.Descriptor.ProjectType == ProjectType.AC6)
         {
-            Dictionary<MapContainer, HashSet<MsbEntity>> mapPartEntities = new();
-
             if (ent.WrappedObject is MSB_AC6.Part msbPart)
             {
-                if (mapPartEntities.TryAdd(m, new HashSet<MsbEntity>()))
-                {
-                    foreach (Entity tent in m.Objects)
-                    {
-                        if (ent.WrappedObject != null && tent.WrappedObject is MSB_AC6.Part)
-                        {
-                            mapPartEntities[m].Add((MsbEntity)tent);
-                        }
-                    }
-                }
-
-                var newInstanceID = msbPart.TypeIndex;
-                while (mapPartEntities[m].FirstOrDefault(e => ((MSB_AC6.Part)e.WrappedObject).TypeIndex == newInstanceID) != null)
-                {
-                    newInstanceID++;
-                }
-
-                msbPart.TypeIndex = newInstanceID;
-                mapPartEntities[m].Add(ent);
+                msbPart.TypeIndex = GetUniqueInstanceID(m, cache, "", msbPart.TypeIndex, GetInstanceKey_AC6);
             }
         }
 
         if (view.Project.Descriptor.ProjectType == ProjectType.NR)
         {
-            Dictionary<MapContainer, HashSet<MsbEntity>> mapPartEntities = new();
-
             if (ent.WrappedObject is MSB_NR.Part msbNrPart)
             {
-                if (mapPartEntities.TryAdd(m, new HashSet<MsbEntity>()))
-                {
-                    foreach (Entity tent in m.Objects)
-                    {
-                        if (ent.WrappedObject != null && tent.WrappedObject is MSB_NR.Part)
-                        {
-                            mapPartEntities[m].Add((MsbEntity)tent);
-                        }
-                    }
-                }
-
-                var newInstanceID = msbNrPart.InstanceID;
-                while (mapPartEntities[m].FirstOrDefault(e =>
-                           ((MSB_NR.Part)e.WrappedObject).ModelName == msbNrPart.ModelName
-                           && ((MSB_NR.Part)e.WrappedObject).InstanceID == newInstanceID) != null)
-                {
-                    newInstanceID++;
-                }
-
-                msbNrPart.InstanceID = newInstanceID;
-                mapPartEntities[m].Add(ent);
+                msbNrPart.InstanceID = GetUniqueInstanceID(m, cache, msbNrPart.ModelName, msbNrPart.InstanceID, GetInstanceKey_NR);
             }
         }
+    }
+
+    private static (string Group, int ID)? GetInstanceKey_ER(object obj)
+    {
+        return obj is MSBE.Part part ? (part.ModelName, part.InstanceID) : null;
+    }
+
+    private static (string Group, int ID)? GetInstanceKey_AC6(object obj)
+    {
+        return obj is MSB_AC6.Part part ? ("", part.TypeIndex) : null;
+    }
+
+    private static (string Group, int ID)? GetInstanceKey_NR(object obj)
+    {
+        return obj is MSB_NR.Part part ? (part.ModelName, part.InstanceID) : null;
+    }
+
+    /// <summary>
+    /// Gets the next ID after the passed one that isn't used by another part of the group.
+    /// </summary>
+    private static int GetUniqueInstanceID(MapContainer m, UniqueIdCache cache, string group, int currentID,
+        Func<object, (string Group, int ID)?> getKey)
+    {
+        var usedIDs = cache?.InstanceIDs;
+
+        if (usedIDs == null)
+        {
+            usedIDs = new();
+
+            foreach (Entity tent in m.Objects)
+            {
+                if (getKey(tent.WrappedObject) is var (partGroup, id))
+                {
+                    GetInstanceGroup(usedIDs, partGroup).Add(id);
+                }
+            }
+
+            if (cache != null)
+                cache.InstanceIDs = usedIDs;
+        }
+
+        var used = GetInstanceGroup(usedIDs, group);
+
+        // A cached part is already on the map, and the cache may not have been built with it, so its own ID is skipped
+        var newInstanceID = cache != null ? currentID + 1 : currentID;
+        while (used.Contains(newInstanceID))
+        {
+            newInstanceID++;
+        }
+
+        used.Add(newInstanceID);
+
+        return newInstanceID;
+    }
+
+    private static HashSet<int> GetInstanceGroup(Dictionary<string, HashSet<int>> usedIDs, string group)
+    {
+        group ??= "";
+
+        if (!usedIDs.TryGetValue(group, out var used))
+        {
+            used = new();
+            usedIDs[group] = used;
+        }
+
+        return used;
     }
 
     public static void SetSpecificEntityGroupID(MapEditorView view, MsbEntity ent, MapContainer m)
     {
         if (view.Project.Descriptor.ProjectType == ProjectType.NR)
         {
-            var newID = (uint)CFG.Current.Prefab_SpecificEntityGroupID;
+            var newID = (uint)CFG.Current.MapEditor.Prefab_SpecificEntityGroupID;
             var added = false;
 
             var part = ent.WrappedObject as MSB_NR.Part;
@@ -585,7 +600,7 @@ public static class MapEditorActionHelper
         }
         else if (view.Project.Descriptor.ProjectType == ProjectType.AC6)
         {
-            var newID = (uint)CFG.Current.Prefab_SpecificEntityGroupID;
+            var newID = (uint)CFG.Current.MapEditor.Prefab_SpecificEntityGroupID;
             var added = false;
 
             var part = ent.WrappedObject as MSB_AC6.Part;
@@ -607,7 +622,7 @@ public static class MapEditorActionHelper
         }
         else if (view.Project.Descriptor.ProjectType == ProjectType.ER)
         {
-            var newID = (uint)CFG.Current.Prefab_SpecificEntityGroupID;
+            var newID = (uint)CFG.Current.MapEditor.Prefab_SpecificEntityGroupID;
             var added = false;
 
             var part = ent.WrappedObject as MSBE.Part;
@@ -629,7 +644,7 @@ public static class MapEditorActionHelper
         }
         else if (view.Project.Descriptor.ProjectType == ProjectType.DS3)
         {
-            var newID = CFG.Current.Prefab_SpecificEntityGroupID;
+            var newID = CFG.Current.MapEditor.Prefab_SpecificEntityGroupID;
             var added = false;
 
             var part = ent.WrappedObject as MSB3.Part;
@@ -651,7 +666,7 @@ public static class MapEditorActionHelper
         }
         else if (view.Project.Descriptor.ProjectType == ProjectType.SDT)
         {
-            var newID = CFG.Current.Prefab_SpecificEntityGroupID;
+            var newID = CFG.Current.MapEditor.Prefab_SpecificEntityGroupID;
             var added = false;
 
             var part = ent.WrappedObject as MSBS.Part;
@@ -690,12 +705,12 @@ public static class MapEditorActionHelper
 
     public static void ClearEntityID_UINT(MsbEntity sel, MapContainer map)
     {
-        sel.SetPropertyValue("EntityID", (uint)0);
+        MsbEntityIds.Set(sel.WrappedObject, 0);
     }
 
     public static void ClearEntityID_INT(MsbEntity sel, MapContainer map)
     {
-        sel.SetPropertyValue("EntityID", 0);
+        MsbEntityIds.Set(sel.WrappedObject, 0);
     }
 
     public static void ClearEntityGroupID(MapEditorView view, MsbEntity ent, MapContainer map)
@@ -779,7 +794,7 @@ public static class MapEditorActionHelper
         }
     }
 
-    public static Regex WithIndex = new Regex(@"^(.+)_(\d+)$");
+    public static readonly Regex WithIndex = new Regex(@"^(.+)_(\d+)$");
     public static void SetNameHandleDuplicate(MapContainer map, IEnumerable<MsbEntity> entities, MsbEntity target, string name)
     {
         var baseName = name;
@@ -808,23 +823,18 @@ public static class MapEditorActionHelper
 
         if (map.GetObjectByName(newName) is not null)
         {
-            try
+            // A postfix that isn't a number (or none) counts from 0: int.Parse used to throw here and the copy kept the
+            // duplicate name, which breaks references made by name
+            int.TryParse(postfixId, out var postId);
+
+            int count = postId;
+            do
             {
-                var postId = int.Parse(postfixId);
+                newName = $"{baseName}_{PadID(count)}";
 
-                int count = postId;
-                do
-                {
-                    newName = $"{baseName}_{PadID(count)}";
-
-                    count += 1;
-                }
-                while (map.GetObjectByName(newName) is not null || entities.Any(ent => ent.Name == newName));
+                count += 1;
             }
-            catch
-            {
-
-            }
+            while (map.GetObjectByName(newName) is not null || entities.Any(ent => ent.Name == newName));
         }
 
         if (target.WrappedObject is not BTL.Light)

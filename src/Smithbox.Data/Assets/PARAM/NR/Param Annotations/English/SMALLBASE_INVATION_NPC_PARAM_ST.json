@@ -2,32 +2,42 @@
   "Param": "SMALLBASE_INVATION_NPC_PARAM_ST",
   "Type": "SMALLBASE_INVATION_NPC_PARAM_ST",
   "Name": "SMALLBASE_INVATION_NPC_PARAM_ST",
-  "Description": "",
+  "Description": "Night invaders (enemy versions of the heroes) that can appear at sites. The site lottery draws them by weight, never two of the same hero in one draw.",
   "Fields": [
     {
-      "Field": "unknown_0",
+      "Field": "disableParam_NT",
+      "Name": "Disable Param - Network Test",
+      "Description": "When on, the row is left out of the network test build."
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableParamReserve2",
       "Name": "",
       "Description": ""
     },
     {
       "Field": "npcParamId",
       "Name": "NPC Param ID",
-      "Description": ""
+      "Description": "NpcParam row of the invader (e.g. 600030010 Night Assassin)."
     },
     {
       "Field": "npcThinkId",
       "Name": "NPC Think ID",
-      "Description": ""
+      "Description": "NpcThinkParam row (AI) of the invader (e.g. 600030000)."
     },
     {
       "Field": "charaInitParamId",
       "Name": "Character ID",
-      "Description": ""
+      "Description": "CharaInitParam of the invader. Its hero is used to avoid two invaders of the same hero in one draw."
     },
     {
-      "Field": "unknown_4",
-      "Name": "",
-      "Description": ""
+      "Field": "lotWeight",
+      "Name": "Lot Weight",
+      "Description": "Weight of this invader in the draw for a site's invader slots (only the low 16 bits count). 0: never drawn (it can still be placed when named directly by a pattern)."
     }
   ]
 }

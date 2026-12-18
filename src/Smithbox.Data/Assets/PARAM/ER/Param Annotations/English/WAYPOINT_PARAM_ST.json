@@ -2,32 +2,32 @@
   "Param": "WAYPOINT_PARAM_ST",
   "Type": "WAYPOINT_PARAM_ST",
   "Name": "WAYPOINT_PARAM_ST",
-  "Description": null,
+  "Description": "Appears unused by the game: nothing looks up this param.",
   "Fields": [
     {
       "Field": "attribute1",
       "Name": "Attribute [1]",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute2",
       "Name": "Attribute [2]",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute3",
       "Name": "Attribute [3]",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute4",
       "Name": "Attribute [4]",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "padding4",
-      "Name": "",
-      "Description": ""
+      "Name": "Padding",
+      "Description": "Padding."
     }
   ]
 }

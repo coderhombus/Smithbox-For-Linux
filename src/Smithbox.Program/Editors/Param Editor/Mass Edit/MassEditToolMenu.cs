@@ -1,16 +1,9 @@
 ﻿using Hexa.NET.ImGui;
-using Microsoft.Extensions.Logging;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
-using StudioCore.Logger;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Numerics;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.ParamEditor;
 
@@ -27,9 +20,18 @@ public class MassEditToolMenu
     public string NewScriptContents = "";
     public bool IsScriptCommon = true;
 
+    public bool DisplayQuickCommandSection = true;
+    public bool DisplayTemplateSection = true;
+
+    public int CurrentQuickCommandPage = 0;
+    public int QuickCommandPageCount = 1;
+
     public MassEditToolMenu(MassEdit parent)
     {
         Parent = parent;
+
+        Parent.State.QuickCommands = CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands;
+        UpdateQuickCommandPagination();
     }
 
     public void Display()
@@ -55,6 +57,15 @@ public class MassEditToolMenu
                 ImGui.EndTabItem();
             }
 
+            // Structured
+            if (ImGui.BeginTabItem($"{LOC.Get("PARAM_MassEdit_Tab_Structured")}##structuredTab"))
+            {
+                Parent.Structured.Display();
+
+                ImGui.EndTabItem();
+            }
+            GUI.Tooltip(LOC.Get("PARAM_MassEdit_Tab_Structured_TT"));
+
             ImGui.EndTabBar();
         }
     }
@@ -66,36 +77,62 @@ public class MassEditToolMenu
 
         // Input
         GUI.Spacer();
-        MassEditUtils.MassEditHeader(Parent, 
+        MassEditUtils.MassEditHeader(Parent,
             LOC.Get("PARAM_MassEdit_Header_Input"),
             LOC.Get("PARAM_MassEdit_Header_Input_TT"));
 
         GUI.MultilineTextInput("massEditInput", ref Parent.State.CurrentMenuInput);
 
-        GUI.MultiButtonInput("massEditActions", 
-            "massEditApply", 
+        GUI.MultiButtonInput("massEditActions",
+            "massEditApply",
             LOC.Get("PARAM_MassEdit_Action_Apply_Script"),
             LOC.Get("PARAM_MassEdit_Action_Apply_Script_TT"),
-            ApplyMassEditAction, 
+            ApplyMassEditAction,
 
-            "massEditClear", 
+            "massEditPreview",
+            LOC.Get("PARAM_MassEdit_Action_Preview_Script"),
+            LOC.Get("PARAM_MassEdit_Action_Preview_Script_TT"),
+            () => Parent.PreviewMassEdit(Parent.State.CurrentMenuInput),
+
+            "massEditClear",
             LOC.Get("PARAM_MassEdit_Action_Clear_Script"),
             LOC.Get("PARAM_MassEdit_Action_Clear_Script_TT"),
-            ClearMassEditInputAction);
+            ClearMassEditInputAction,
+
+            "addQuickCommand",
+            LOC.Get("PARAM_MassEdit_Action_Add_Quick_Command"),
+            LOC.Get("PARAM_MassEdit_Action_Add_Quick_Command_TT"),
+            AddQuickCommand);
+
+        // Quick Commands
+        GUI.Spacer();
+        GUI.ConditionalHeader(
+            LOC.Get("PARAM_MassEdit_Header_Quick_Commands"),
+            LOC.Get("PARAM_MassEdit_Header_Quick_Commands_TT"),
+            ref DisplayQuickCommandSection);
+
+        if (DisplayQuickCommandSection)
+        {
+            DisplayQuickCommands();
+        }
 
         // Templates
         GUI.Spacer();
-        GUI.SimpleHeader(
+        GUI.ConditionalHeader(
             LOC.Get("PARAM_MassEdit_Header_Templates"),
-            LOC.Get("PARAM_MassEdit_Header_Templates_TT"));
+            LOC.Get("PARAM_MassEdit_Header_Templates_TT"),
+            ref DisplayTemplateSection);
 
-        MassEditUtils.TemplateComboBox("massEditScripts", ref CurrentTemplate, ScriptList);
+        if (DisplayTemplateSection)
+        {
+            MassEditUtils.TemplateComboBox("massEditScripts", ref CurrentTemplate, ScriptList);
 
-        GUI.MultiButtonInput("massEditScriptActions",
-            "massEditScriptLoad", 
-            LOC.Get("PARAM_MassEdit_Action_Load_Script"),
-            LOC.Get("PARAM_MassEdit_Action_Load_Script_TT"),
-            LoadMassEditTemplate);
+            GUI.MultiButtonInput("massEditScriptActions",
+                "massEditScriptLoad",
+                LOC.Get("PARAM_MassEdit_Action_Load_Script"),
+                LOC.Get("PARAM_MassEdit_Action_Load_Script_TT"),
+                LoadMassEditTemplate);
+        }
 
         // Output
         GUI.Spacer();
@@ -117,6 +154,142 @@ public class MassEditToolMenu
     public void ClearMassEditInputAction()
     {
         Parent.State.CurrentMenuInput = "";
+    }
+
+    public void AddQuickCommand()
+    {
+        Parent.State.QuickCommands.Add(Parent.State.CurrentMenuInput);
+
+        CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands = Parent.State.QuickCommands;
+        CFG.TrySave();
+
+        UpdateQuickCommandPagination();
+    }
+
+    public void UpdateQuickCommandPagination()
+    {
+        var commandCount = Parent.State.QuickCommands.Count;
+
+        var pageCount = (commandCount + CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands_PageCount - 1) / CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands_PageCount;
+        if (pageCount < 1)
+            pageCount = 1;
+
+        QuickCommandPageCount = pageCount;
+    }
+
+    private string QuickCommandFilter = "";
+
+    private void DisplayQuickCommands()
+    {
+        if (Parent.State.QuickCommands.Count == 0)
+            return;
+
+        // Command Filter
+        ImGui.PushItemWidth(150 * DPI.UIScale());
+        ImGui.InputText("##commandFilter", ref QuickCommandFilter, 255);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            UpdateQuickCommandPagination();
+        }
+
+        ImGui.SameLine();
+
+        // Page Count Input
+        ImGui.PushItemWidth(100 * DPI.UIScale());
+        ImGui.InputInt("##pageCount", ref CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands_PageCount);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            UpdateQuickCommandPagination();
+        }
+        GUI.Tooltip(LOC.Get("PARAM_MassEdit_Page_Count_TT"));
+
+        ImGui.SameLine();
+
+        // Page Back
+        if (CurrentQuickCommandPage > 0)
+        {
+            if (ImGui.Button($"{Icons.ChevronLeft}##pageBack", DPI.IconButtonSize))
+            {
+                CurrentQuickCommandPage--;
+            }
+        }
+        else
+        {
+            ImGui.BeginDisabled();
+            if (ImGui.Button($"{Icons.ChevronLeft}##pageBack", DPI.IconButtonSize))
+            {
+            }
+            ImGui.EndDisabled();
+        }
+
+        ImGui.SameLine();
+
+        // Page Forward
+        if (QuickCommandPageCount > 0 && CurrentQuickCommandPage < QuickCommandPageCount - 1)
+        {
+            if (ImGui.Button($"{Icons.ChevronRight}##pageForward", DPI.IconButtonSize))
+            {
+                CurrentQuickCommandPage++;
+            }
+        }
+        else
+        {
+            ImGui.BeginDisabled();
+            if (ImGui.Button($"{Icons.ChevronRight}##pageForward", DPI.IconButtonSize))
+            {
+            }
+            ImGui.EndDisabled();
+        }
+
+        ImGui.SameLine();
+
+        // Current Page Hint
+        GUI.WrappedText(LOC.Get("PARAM_MassEdit_Current_Page", CurrentQuickCommandPage));
+
+        var pageIndex = CurrentQuickCommandPage;
+
+        for (int k = 0; k < CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands_PageCount; k++)
+        {
+            var index = (CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands_PageCount * pageIndex) + k;
+
+            if (Parent.State.QuickCommands.Count > index)
+            {
+                var commandName = Parent.State.QuickCommands.ElementAt(index);
+                if (commandName.Contains(";"))
+                {
+                    commandName = commandName.Split(";")[0];
+                }
+
+                if (!EditorFilters.IsMatch(QuickCommandFilter, commandName, false))
+                    continue;
+
+                if (ImGui.Button($"{Icons.Minus}##removeCommand{pageIndex}{index}", DPI.IconButtonSize))
+                {
+                    Parent.State.CommandToRemove = Parent.State.QuickCommands.ElementAt(index);
+                }
+
+                ImGui.SameLine();
+
+                if (ImGui.Button($"{commandName}##command{pageIndex}{index}", new Vector2(0, 20) * DPI.UIScale()))
+                {
+                    Parent.ExecuteMassEdit(
+                        Parent.State.QuickCommands.ElementAt(index),
+                        Parent.CurrentView.GetPrimaryBank(),
+                        Parent.CurrentView.Selection);
+                }
+            }
+        }
+
+        if (Parent.State.CommandToRemove != null)
+        {
+            Parent.State.QuickCommands.Remove(Parent.State.CommandToRemove);
+            Parent.State.CommandToRemove = null;
+
+            CFG.Current.ParamEditor.ParamEditor_MassEdit_QuickCommands = Parent.State.QuickCommands;
+            CFG.TrySave();
+
+            UpdateQuickCommandPagination();
+        }
     }
 
     private void DisplayTemplateMenu()
@@ -207,7 +380,7 @@ public class MassEditToolMenu
     {
         var projectScriptDir = Path.Combine(Parent.Editor.Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Scripts");
 
-        Process.Start("explorer.exe", projectScriptDir);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(projectScriptDir);
     }
 
     private void MassEditScriptSetup()
@@ -236,6 +409,13 @@ public class MassEditToolMenu
             return;
         }
 
+        // The name becomes the file name: a path in it (C:\x, ..\x) would write outside the scripts folder
+        if (!FilePathUtils.IsSafeFileName(NewScriptName))
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Invalid_File_Name", NewScriptName));
+            return;
+        }
+
         var scriptPath = Path.Combine(Parent.Editor.Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Scripts", $"{NewScriptName}.txt");
 
         // Check both so the name is unique everywhere
@@ -245,11 +425,9 @@ public class MassEditToolMenu
 
             try
             {
-                var fs = new FileStream(scriptPath, FileMode.Create);
-                var data = Encoding.ASCII.GetBytes(NewScriptContents);
-                fs.Write(data, 0, data.Length);
-                fs.Flush();
-                fs.Dispose();
+                // UTF-8 (ASCII turned any non-English text in the script, such as row names, into '?'), through a
+                // temp file, and the stream is never left open if the write fails
+                ConfigFiles.Write(scriptPath, NewScriptContents);
 
                 Smithbox.Log(this, LOC.Get("PARAM_MassEdit_Log_Saved_Template", filename, scriptPath));
             }

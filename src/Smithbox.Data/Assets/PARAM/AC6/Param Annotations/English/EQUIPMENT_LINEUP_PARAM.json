@@ -2,7 +2,7 @@
   "Param": "EQUIPMENT_LINEUP_PARAM",
   "Type": "EQUIPMENT_LINEUP_PARAM",
   "Name": "EQUIPMENT_LINEUP_PARAM",
-  "Description": "Determines the appearance of equipment in the shop menu.",
+  "Description": "Shop lineup: the parts sold in the Parts shop, with their price, unlock flag, category and acquisition condition.",
   "Fields": [
     {
       "Field": "equipId",
@@ -12,17 +12,17 @@
     {
       "Field": "price",
       "Name": "Purchase Cost",
-      "Description": "The purchase cost of the part in the Parts Menu."
+      "Description": "Shop price of the part. 0: cannot be sold."
     },
     {
       "Field": "eventFlag_forRelease",
       "Name": "Unlock Flag",
-      "Description": "The event flag required for this part to appear in the Parts menu."
+      "Description": "Event flag that puts the part on sale. 0: never on sale. Parts the player already owns count as released regardless."
     },
     {
       "Field": "equipType",
       "Name": "Part Category",
-      "Description": "The category this part appears under in the Parts menu."
+      "Description": "Kind of part Part ID refers to. Other values: the row gives no part."
     },
     {
       "Field": "pad_0",
@@ -31,13 +31,13 @@
     },
     {
       "Field": "isTrophyTarget",
-      "Name": "Is Achievement Target",
-      "Description": "Is part of the condition for the 'Obtain All Parts' achivement."
+      "Name": "Counts for All Parts Trophy",
+      "Description": "ON: the part counts toward the \"Obtain All Parts\" trophy."
     },
     {
       "Field": "rewardCondition",
       "Name": "Reward Condition",
-      "Description": "The reward condition to unlock this part with. Used for log hunter and mission rewards."
+      "Description": "UnlockParam_Equipment row ID whose condition grants this part as a reward. 0: not a reward part. Reward parts are never put on sale."
     },
     {
       "Field": "pad_1",

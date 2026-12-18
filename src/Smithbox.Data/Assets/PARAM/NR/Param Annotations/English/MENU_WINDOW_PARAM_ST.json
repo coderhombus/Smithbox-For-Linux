@@ -2,82 +2,77 @@
   "Param": "MENU_WINDOW_PARAM_ST",
   "Type": "MENU_WINDOW_PARAM_ST",
   "Name": "MENU_WINDOW_PARAM_ST",
-  "Description": "",
+  "Description": "Menu windows: open and close sounds and animation, icon, title text, line help and key guide texts, and the property layout used by shop-type menus.",
   "Fields": [
     {
       "Field": "unknown_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Its effect is not known."
     },
     {
       "Field": "soundOpen",
       "Name": "Opening Sound",
-      "Description": "Sound played when opening menu"
+      "Description": "Sound played when the menu opens. -1: none."
     },
     {
-      "Field": "soundUnk",
-      "Name": "Unknown Sound",
-      "Description": "Sound played in unknown scenario, typically same as closing sound"
+      "Field": "soundCloseAlt",
+      "Name": "Closing Sound (Alternate)",
+      "Description": "Sound played instead of Closing Sound when the window is closed with a particular close result (not the usual one; likely backing out). -1: none."
     },
     {
       "Field": "soundClose",
       "Name": "Closing Sound",
-      "Description": "Sound played when closing menu"
+      "Description": "Sound played when the menu closes. -1: none."
     },
     {
-      "Field": "unknown_4a",
-      "Name": "",
-      "Description": ""
+      "Field": "openCloseAnimType",
+      "Name": "Open/Close Animation",
+      "Description": "1: the window slides in and out. Other values: it fades in and out."
     },
     {
       "Field": "unknown_4b",
-      "Name": "",
-      "Description": ""
+      "Name": "Save Request on Close",
+      "Description": "When the window closes: 1 raises a request on the game manager (skipped if one was raised within the last minute), 2 raises a second, separately timed request as well.\n\nLikely an autosave request (not confirmed)."
     },
     {
       "Field": "unknown_4c",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown Window Value",
+      "Description": "Window setting that is 3 when the window has no row; its use is not established."
     },
     {
       "Field": "unknown_4d",
-      "Name": "",
-      "Description": ""
+      "Name": "Close by Input",
+      "Description": "1: a specific input (likely the button that closes all menus) closes this window."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon ID"
-    },
-    {
-      "Field": "unknown_5b",
-      "Name": "",
-      "Description": ""
+      "Description": "Menu icon shown with the window. -1: none."
     },
     {
       "Field": "textId",
-      "Name": "",
-      "Description": ""
+      "Name": "Title Text ID",
+      "Description": "Menu Text shown as the window's text. -1: none."
     },
     {
-      "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
+      "Field": "lineHelpTextId",
+      "Name": "Line Help Text ID",
+      "Description": "Line Help text shown with the window. -1: none."
     },
     {
       "Field": "menuPropertyLayoutParamId",
       "Name": "Menu Property Layout ID",
-      "Description": "Used in currency menus like Small Jar and Signboard"
+      "Description": "MenuPropertyLayoutParam row for the window's property layout. -1: none. Its effect is not established."
     },
     {
-      "Field": "unknown_9",
-      "Name": "",
-      "Description": ""
+      "Field": "keyGuideTextId1",
+      "Name": "Key Guide Text ID 1",
+      "Description": "Key Guide text shown with the window. -1: none."
     },
     {
-      "Field": "unknown_10",
-      "Name": "",
-      "Description": ""
+      "Field": "keyGuideTextId2",
+      "Name": "Key Guide Text ID 2",
+      "Description": "A second Key Guide text for the window. -1: none."
     }
   ]
 }

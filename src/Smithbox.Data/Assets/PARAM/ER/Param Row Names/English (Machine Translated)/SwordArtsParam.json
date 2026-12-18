@@ -1,0 +1,1163 @@
+{
+  "Name": "SwordArtsParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Test Data"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "No Skill"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Unarmed: Right Hand Skill Activation"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Midair Forward Flip Slam"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Piercing Thrust"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Piercing Katana"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Spinning Slash"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Spinning Sweep"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Charge"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Step-In\u002BUpward Slash"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Step-In\u002BSpin"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Drain Multi-Thrust"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Multi-Thrust"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Loop Flurry/Axe"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Loop Flurry/Halberd"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Combo Flurry"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Sumo Train"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Iai (Katana)"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Stance (Straight Sword)"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Step-In Upthrust"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Torch Attack"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Leaping Enchant Slash"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Two-Hit Sure Poison"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Baton Attack"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Black Knight Stance"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Storm Leap Downthrust"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Storm Spinning Sweep"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Double Slash"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Flail Barrage"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Funnel\u002BThrust"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Sacred)"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Gáe Bolg"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Mid-Range Projectile\u002BApproach"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "Blood Slash"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "Drain Attack"
+      ]
+    },
+    {
+      "ID": 207,
+      "Entries": [
+        "Lava Placement"
+      ]
+    },
+    {
+      "ID": 208,
+      "Entries": [
+        "Great Heal Strike"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "Gravity Pull"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Sonic Boom"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Earthquake"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "World Tree Earthquake"
+      ]
+    },
+    {
+      "ID": 214,
+      "Entries": [
+        "Flame Sweep\u002BWreathed Slash"
+      ]
+    },
+    {
+      "ID": 216,
+      "Entries": [
+        "Chain Lightning"
+      ]
+    },
+    {
+      "ID": 217,
+      "Entries": [
+        "Lightning Strike\u002BDownward Slash"
+      ]
+    },
+    {
+      "ID": 218,
+      "Entries": [
+        "Greatsword of Souls"
+      ]
+    },
+    {
+      "ID": 219,
+      "Entries": [
+        "Greatsword of Souls_Phase 2"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Vacuum Slash"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "Fire Tornado"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "Miquella\u0027s Halo"
+      ]
+    },
+    {
+      "ID": 223,
+      "Entries": [
+        "Fire Breath"
+      ]
+    },
+    {
+      "ID": 224,
+      "Entries": [
+        "Blood Throw"
+      ]
+    },
+    {
+      "ID": 225,
+      "Entries": [
+        "Phantom Double Slash"
+      ]
+    },
+    {
+      "ID": 226,
+      "Entries": [
+        "Phantom Throw"
+      ]
+    },
+    {
+      "ID": 227,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Frost)"
+      ]
+    },
+    {
+      "ID": 228,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Poison)"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Shield Bash"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Mighty Deflect"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "Parry"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Buckler Parry"
+      ]
+    },
+    {
+      "ID": 305,
+      "Entries": [
+        "Magic Parry"
+      ]
+    },
+    {
+      "ID": 306,
+      "Entries": [
+        "Projectile Parry"
+      ]
+    },
+    {
+      "ID": 307,
+      "Entries": [
+        "Remote Parry"
+      ]
+    },
+    {
+      "ID": 308,
+      "Entries": [
+        "Charge Bash"
+      ]
+    },
+    {
+      "ID": 309,
+      "Entries": [
+        "Light Wall Parry"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Piercing Shot"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "Rapid Fire"
+      ]
+    },
+    {
+      "ID": 402,
+      "Entries": [
+        "Power Shot"
+      ]
+    },
+    {
+      "ID": 404,
+      "Entries": [
+        "Homing Shot"
+      ]
+    },
+    {
+      "ID": 405,
+      "Entries": [
+        "Arc Shot"
+      ]
+    },
+    {
+      "ID": 406,
+      "Entries": [
+        "Arrow Rain"
+      ]
+    },
+    {
+      "ID": 407,
+      "Entries": [
+        "Unseen Shot"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "Stomp/Frost Stomp"
+      ]
+    },
+    {
+      "ID": 502,
+      "Entries": [
+        "Stomp/Storm"
+      ]
+    },
+    {
+      "ID": 503,
+      "Entries": [
+        "Kick"
+      ]
+    },
+    {
+      "ID": 504,
+      "Entries": [
+        "Special Roll"
+      ]
+    },
+    {
+      "ID": 505,
+      "Entries": [
+        "Single Area Skill"
+      ]
+    },
+    {
+      "ID": 506,
+      "Entries": [
+        "Hip Drop"
+      ]
+    },
+    {
+      "ID": 507,
+      "Entries": [
+        "Hip Drop\u002BMagic Projectile"
+      ]
+    },
+    {
+      "ID": 508,
+      "Entries": [
+        "Ground-Lifting Magic Projectile"
+      ]
+    },
+    {
+      "ID": 509,
+      "Entries": [
+        "Unarmed Earthquake"
+      ]
+    },
+    {
+      "ID": 600,
+      "Entries": [
+        "Concentrate"
+      ]
+    },
+    {
+      "ID": 601,
+      "Entries": [
+        "Greater Concentrate"
+      ]
+    },
+    {
+      "ID": 602,
+      "Entries": [
+        "Self-Harm/Curse"
+      ]
+    },
+    {
+      "ID": 603,
+      "Entries": [
+        "Oath of the Sun"
+      ]
+    },
+    {
+      "ID": 604,
+      "Entries": [
+        "Holy Enchant"
+      ]
+    },
+    {
+      "ID": 605,
+      "Entries": [
+        "Area Holy Enchant"
+      ]
+    },
+    {
+      "ID": 606,
+      "Entries": [
+        "Seppuku Enchant"
+      ]
+    },
+    {
+      "ID": 607,
+      "Entries": [
+        "Rock Enchant"
+      ]
+    },
+    {
+      "ID": 650,
+      "Entries": [
+        "Barbarian War Cry"
+      ]
+    },
+    {
+      "ID": 651,
+      "Entries": [
+        "Warrior War Cry"
+      ]
+    },
+    {
+      "ID": 652,
+      "Entries": [
+        "Ultrasonic War Cry"
+      ]
+    },
+    {
+      "ID": 653,
+      "Entries": [
+        "Troll\u0027s War Cry"
+      ]
+    },
+    {
+      "ID": 654,
+      "Entries": [
+        "Gladiator War Cry"
+      ]
+    },
+    {
+      "ID": 700,
+      "Entries": [
+        "Endure"
+      ]
+    },
+    {
+      "ID": 701,
+      "Entries": [
+        "Brief Invincibility"
+      ]
+    },
+    {
+      "ID": 702,
+      "Entries": [
+        "Sanctuary"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "Quickstep"
+      ]
+    },
+    {
+      "ID": 801,
+      "Entries": [
+        "Gehrman Step"
+      ]
+    },
+    {
+      "ID": 802,
+      "Entries": [
+        "Substitution Technique"
+      ]
+    },
+    {
+      "ID": 850,
+      "Entries": [
+        "Phantom Summon"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Eruption"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Bazooka Shield"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Flamethrower Shield"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Flute Magic (Soul Arrow)"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "Flute Magic (Homing Bullet)"
+      ]
+    },
+    {
+      "ID": 1005,
+      "Entries": [
+        "Flute Magic (Bomb)"
+      ]
+    },
+    {
+      "ID": 1006,
+      "Entries": [
+        "Lava Scatter"
+      ]
+    },
+    {
+      "ID": 1007,
+      "Entries": [
+        "Coiled Shield"
+      ]
+    },
+    {
+      "ID": 1008,
+      "Entries": [
+        "Moonlight Enchant"
+      ]
+    },
+    {
+      "ID": 1009,
+      "Entries": [
+        "Wind-Wreathed Thrust"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Banner Skill"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "Dragon Head"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "Force Sword"
+      ]
+    },
+    {
+      "ID": 1013,
+      "Entries": [
+        "Defense Debuff"
+      ]
+    },
+    {
+      "ID": 1014,
+      "Entries": [
+        "Vengeful Spirit Slash"
+      ]
+    },
+    {
+      "ID": 1015,
+      "Entries": [
+        "Emanuel\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 1016,
+      "Entries": [
+        "Blood Throw (Strong)"
+      ]
+    },
+    {
+      "ID": 1017,
+      "Entries": [
+        "Jeweled Sword"
+      ]
+    },
+    {
+      "ID": 1018,
+      "Entries": [
+        "Liquid Metal Sword"
+      ]
+    },
+    {
+      "ID": 1019,
+      "Entries": [
+        "Sword of Crystal and Flame"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "Corpse Sword"
+      ]
+    },
+    {
+      "ID": 1021,
+      "Entries": [
+        "Spire Sword"
+      ]
+    },
+    {
+      "ID": 1022,
+      "Entries": [
+        "Golden Tree Greatsword"
+      ]
+    },
+    {
+      "ID": 1023,
+      "Entries": [
+        "Tizona"
+      ]
+    },
+    {
+      "ID": 1024,
+      "Entries": [
+        "Death Throw"
+      ]
+    },
+    {
+      "ID": 1025,
+      "Entries": [
+        "Wolf-Headed Knight\u0027s Greatsword"
+      ]
+    },
+    {
+      "ID": 1026,
+      "Entries": [
+        "Ancient Lightning Thrusting Sword"
+      ]
+    },
+    {
+      "ID": 1027,
+      "Entries": [
+        "Margit\u0027s Sword of Death"
+      ]
+    },
+    {
+      "ID": 1028,
+      "Entries": [
+        "Malenia Flurry"
+      ]
+    },
+    {
+      "ID": 1029,
+      "Entries": [
+        "Transforming Hammer"
+      ]
+    },
+    {
+      "ID": 1030,
+      "Entries": [
+        "Grafted King\u0027s Greataxe"
+      ]
+    },
+    {
+      "ID": 1031,
+      "Entries": [
+        "Godfrey\u0027s Greataxe"
+      ]
+    },
+    {
+      "ID": 1032,
+      "Entries": [
+        "Radahn of the Scrawny Horse\u0027s Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 1033,
+      "Entries": [
+        "World-Breaking Greatsword"
+      ]
+    },
+    {
+      "ID": 1034,
+      "Entries": [
+        "Greater Demon Spear"
+      ]
+    },
+    {
+      "ID": 1035,
+      "Entries": [
+        "Liquid Metal Hammer"
+      ]
+    },
+    {
+      "ID": 1036,
+      "Entries": [
+        "Black Knife Assassin\u0027s Dagger"
+      ]
+    },
+    {
+      "ID": 1037,
+      "Entries": [
+        "Daughter Marika\u0027s Dagger"
+      ]
+    },
+    {
+      "ID": 1038,
+      "Entries": [
+        "Maliketh the Black Blade\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 1039,
+      "Entries": [
+        "Wheel Chainsaw"
+      ]
+    },
+    {
+      "ID": 1040,
+      "Entries": [
+        "Light Walker\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 1041,
+      "Entries": [
+        "Dark Walker\u0027s Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 1042,
+      "Entries": [
+        "Sword-Grafted Greatsword"
+      ]
+    },
+    {
+      "ID": 1043,
+      "Entries": [
+        "Katana of Desolation"
+      ]
+    },
+    {
+      "ID": 1044,
+      "Entries": [
+        "Blessed Great Hammer"
+      ]
+    },
+    {
+      "ID": 1045,
+      "Entries": [
+        "Red-Haired Whip"
+      ]
+    },
+    {
+      "ID": 1046,
+      "Entries": [
+        "Ringed Finger Hammer"
+      ]
+    },
+    {
+      "ID": 1047,
+      "Entries": [
+        "Stardust Flail"
+      ]
+    },
+    {
+      "ID": 1048,
+      "Entries": [
+        "Deathbird\u0027s Weapon"
+      ]
+    },
+    {
+      "ID": 1049,
+      "Entries": [
+        "Spiral Spear"
+      ]
+    },
+    {
+      "ID": 1050,
+      "Entries": [
+        "Spear of Ruin"
+      ]
+    },
+    {
+      "ID": 1051,
+      "Entries": [
+        "Cleanrot Knight\u0027s Scythe"
+      ]
+    },
+    {
+      "ID": 1052,
+      "Entries": [
+        "Grafted Spider Sword"
+      ]
+    },
+    {
+      "ID": 1053,
+      "Entries": [
+        "Gravestone Sword"
+      ]
+    },
+    {
+      "ID": 1054,
+      "Entries": [
+        "Cipher/Beam Saber"
+      ]
+    },
+    {
+      "ID": 1055,
+      "Entries": [
+        "Sword of Goujian"
+      ]
+    },
+    {
+      "ID": 1165,
+      "Entries": [
+        "Tree Sentinel Noble\u0027s Halberd"
+      ]
+    },
+    {
+      "ID": 1166,
+      "Entries": [
+        "Dragon Halberd"
+      ]
+    },
+    {
+      "ID": 1167,
+      "Entries": [
+        "Gargoyle (Maliketh Kin)\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 1168,
+      "Entries": [
+        "Cold Winter Scimitar"
+      ]
+    },
+    {
+      "ID": 1169,
+      "Entries": [
+        "Radahn of the Scrawny Horse\u0027s Greatbow"
+      ]
+    },
+    {
+      "ID": 1170,
+      "Entries": [
+        "Sacred Relic Sword"
+      ]
+    },
+    {
+      "ID": 1171,
+      "Entries": [
+        "Demon Blood Believer\u0027s Rapier"
+      ]
+    },
+    {
+      "ID": 1172,
+      "Entries": [
+        "Ghoul Children\u0027s Curved Sword"
+      ]
+    },
+    {
+      "ID": 1173,
+      "Entries": [
+        "Astel\u0027s Wing"
+      ]
+    },
+    {
+      "ID": 1174,
+      "Entries": [
+        "Solar Flare Shotel"
+      ]
+    },
+    {
+      "ID": 1175,
+      "Entries": [
+        "Hound of Bolas\u0027 Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 1176,
+      "Entries": [
+        "King\u0027s Mole\u0027s Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 1177,
+      "Entries": [
+        "Demon Blood Katana"
+      ]
+    },
+    {
+      "ID": 1178,
+      "Entries": [
+        "Moonveil"
+      ]
+    },
+    {
+      "ID": 1179,
+      "Entries": [
+        "Bloodblade Twinblade"
+      ]
+    },
+    {
+      "ID": 1180,
+      "Entries": [
+        "Twinblade of Fertility and Rot"
+      ]
+    },
+    {
+      "ID": 1181,
+      "Entries": [
+        "Esoteric Twinblade"
+      ]
+    },
+    {
+      "ID": 1182,
+      "Entries": [
+        "Sceptre of a Hundred Wisdoms"
+      ]
+    },
+    {
+      "ID": 1183,
+      "Entries": [
+        "Ghoul King\u0027s Sceptre"
+      ]
+    },
+    {
+      "ID": 1184,
+      "Entries": [
+        "Shrunken Head Flail"
+      ]
+    },
+    {
+      "ID": 1185,
+      "Entries": [
+        "Axe of Mercy"
+      ]
+    },
+    {
+      "ID": 1186,
+      "Entries": [
+        "War Hawk Axe"
+      ]
+    },
+    {
+      "ID": 1187,
+      "Entries": [
+        "Cleanrot Knight\u0027s Spear"
+      ]
+    },
+    {
+      "ID": 1188,
+      "Entries": [
+        "Giant-Crusher"
+      ]
+    },
+    {
+      "ID": 1189,
+      "Entries": [
+        "Saint\u0027s Scythe"
+      ]
+    },
+    {
+      "ID": 1190,
+      "Entries": [
+        "Veteran\u0027s Prosthesis"
+      ]
+    },
+    {
+      "ID": 1191,
+      "Entries": [
+        "Cipher Fist"
+      ]
+    },
+    {
+      "ID": 1192,
+      "Entries": [
+        "Watchdog Golem\u0027s Hammer"
+      ]
+    },
+    {
+      "ID": 1193,
+      "Entries": [
+        "World Tree Demon\u0027s Weapon"
+      ]
+    },
+    {
+      "ID": 1194,
+      "Entries": [
+        "Meteoric Beast Jaw"
+      ]
+    },
+    {
+      "ID": 1195,
+      "Entries": [
+        "Candlestick Torch"
+      ]
+    },
+    {
+      "ID": 1196,
+      "Entries": [
+        "Tree Sentinel Leader\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 1197,
+      "Entries": [
+        "Jellyfish"
+      ]
+    },
+    {
+      "ID": 1198,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights\u0027 Sword"
+      ]
+    },
+    {
+      "ID": 1199,
+      "Entries": [
+        "Moon Sceptre"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "Caped Greatsword"
+      ]
+    },
+    {
+      "ID": 1201,
+      "Entries": [
+        "Golden Order Flail"
+      ]
+    }
+  ]
+}

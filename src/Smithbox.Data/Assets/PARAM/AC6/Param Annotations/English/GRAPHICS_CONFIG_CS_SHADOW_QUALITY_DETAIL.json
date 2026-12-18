@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_SHADOW_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_SHADOW_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_SHADOW_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each shadow quality level.",
+  "Description": "Shadow map settings for each level of the Shadow Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "enabled",
@@ -11,13 +11,13 @@
     },
     {
       "Field": "maxFilterLevel",
-      "Name": "Shadow Filter",
-      "Description": "The shadow filter to use."
+      "Name": "Maximum Shadow Filter",
+      "Description": "The highest shadow filter quality allowed at this quality level."
     },
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
       "Field": "textureSizeScaler",
@@ -32,17 +32,17 @@
     {
       "Field": "textureMinSize",
       "Name": "Shadow Map: Minimum Resolution",
-      "Description": "The minimum resolution for a shadow map."
+      "Description": "The resolution is clamped to at least this value."
     },
     {
       "Field": "textureMaxSize",
       "Name": "Shadow Map: Maximum Resolution",
-      "Description": "The maximum resolution for a shadow map."
+      "Description": "The resolution is clamped to at most this value. Checked per cascade."
     },
     {
       "Field": "blurCountBias",
       "Name": "Shadow Map: Blur Count Bias",
-      "Description": "The shadow map blur count bias to apply (set count bias, unchanged at 0)."
+      "Description": "Bias added to the configured shadow map blur count. 0: unchanged."
     }
   ]
 }

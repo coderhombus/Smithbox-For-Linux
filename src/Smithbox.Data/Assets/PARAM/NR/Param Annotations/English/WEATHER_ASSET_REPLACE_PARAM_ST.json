@@ -2,27 +2,32 @@
   "Param": "WEATHER_ASSET_REPLACE_PARAM_ST",
   "Type": "WEATHER_ASSET_REPLACE_PARAM_ST",
   "Name": "WEATHER_ASSET_REPLACE_PARAM_ST",
-  "Description": "",
+  "Description": "Weather-dependent assets in sky maps. When a map with rows here loads, each of its assets whose model is listed in a row is shown only while the current weather (and asset limit ID) matches one of the rows listing it; other assets are unaffected.",
   "Fields": [
     {
       "Field": "mapId",
       "Name": "Map ID",
-      "Description": "Specify the map number in 8 digits. Only open and legacy celestial sphere placement maps can be specified"
+      "Description": "The sky map as 8 digits AABBCCDD (e.g. 10000099 for m10_00_00_99). Only rows with DD 99 are loaded (98 instead in an alternate game state); open-world rows need BB and CC 00 (60000099, 61000099)."
     },
     {
       "Field": "TransitionSrcWeather",
-      "Name": "Transition Source Weather",
-      "Description": "Specifies the assets that will be valid in this weather."
+      "Name": "Weather",
+      "Description": "The weather (WeatherParam row ID) in which this row's assets are shown."
     },
     {
-      "Field": "padding0",
-      "Name": "",
-      "Description": ""
+      "Field": "stateValue",
+      "Name": "State Value",
+      "Description": "Value passed on to the world when this row matches the current Map State Key and Transition Source Weather; values above 9999 are ignored. What it controls is not known."
     },
     {
-      "Field": "isFireAsh",
-      "Name": "Is Burning Ash",
-      "Description": "Specifies whether or not to adapt to the fire ash state of the map."
+      "Field": "mapStateKey",
+      "Name": "Map State Key",
+      "Description": "The row applies only while the current map state value equals this. Not a fire-ash flag."
+    },
+    {
+      "Field": "enableAssetId4To7",
+      "Name": "Use Asset ID [4]-[7]",
+      "Description": "When on, Asset ID [4]-[7] are used as well as [0]-[3]. When off, they are ignored."
     },
     {
       "Field": "padding1",
@@ -37,42 +42,42 @@
     {
       "Field": "AssetId0",
       "Name": "Asset ID [0]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999), matched against the map's asset parts. -1: none."
     },
     {
       "Field": "AssetId1",
       "Name": "Asset ID [1]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId2",
       "Name": "Asset ID [2]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId3",
       "Name": "Asset ID [3]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId4",
       "Name": "Asset ID [4]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId5",
       "Name": "Asset ID [5]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId6",
       "Name": "Asset ID [6]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "AssetId7",
       "Name": "Asset ID [7]",
-      "Description": "-1: Invalid Specify the asset ID to generate. AEG999_999 999999"
+      "Description": "Asset model shown in this weather (AEG999_999 -> 999999). -1: none."
     },
     {
       "Field": "reserved0",
@@ -81,7 +86,7 @@
     },
     {
       "Field": "CreateAssetLimitId0",
-      "Name": "Create Asset Limit ID [0]",
+      "Name": "Asset Limit ID",
       "Description": "ID for production restriction. -1: Unlimited. Generation is allowed only if it matches the generation limit ID in Map default parameter .xlsm (SEQ08921)."
     },
     {

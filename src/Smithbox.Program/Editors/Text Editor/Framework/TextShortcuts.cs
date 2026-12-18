@@ -1,8 +1,7 @@
 ﻿using Hexa.NET.ImGui;
-using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
-using static HKLib.hk2018.hkSerialize.CompatTypeParentInfo;
+using System.Linq;
 
 namespace StudioCore.Editors.TextEditor;
 
@@ -14,6 +13,11 @@ public class TextShortcuts
     private TextEditorScreen Editor;
     private ProjectEntry Project;
 
+    /// <summary>
+    /// Frames left before a Save requested while a text box was active runs (0 = none pending)
+    /// </summary>
+    private int PendingSaveFrames = 0;
+
     public TextShortcuts(TextEditorScreen editor, ProjectEntry project)
     {
         Editor = editor;
@@ -24,44 +28,73 @@ public class TextShortcuts
     {
         var activeView = Editor.ViewHandler.ActiveView;
 
-        // Save
+        // Save: every container with unsaved changes (marked *), not just the selected one.
+        // Global Replace, Language Sync and Import change many containers at once.
         if (InputManager.IsPressed(KeybindID.Save))
         {
-            Editor.Save();
+            if (ImGui.GetIO().WantTextInput || RtlTextInput.AnyActive)
+            {
+                // A text box is being edited. Its edit is only applied when the box is left,
+                // so saving now wrote the file without it (and the edit then landed unsaved).
+                // Leave the box so it commits, and save once the commit has run.
+                ImGuiP.ClearActiveID();
+                RtlTextInput.DeactivateAll();
+                PendingSaveFrames = 2;
+            }
+            else
+            {
+                PendingSaveFrames = 0;
+                Editor.SaveAll();
+            }
+        }
+        else if (PendingSaveFrames > 0)
+        {
+            // The box commits in the frame it's left or the one after; save on the second frame
+            PendingSaveFrames--;
+
+            if (PendingSaveFrames == 0)
+            {
+                Editor.SaveAll();
+            }
         }
 
         if (InputManager.IsPressed(KeybindID.Toggle_Tools_Menu))
         {
-            CFG.Current.Interface_TextEditor_ToolWindow = !CFG.Current.Interface_TextEditor_ToolWindow;
+            CFG.Current.Interface.Interface_TextEditor_ToolWindow = !CFG.Current.Interface.Interface_TextEditor_ToolWindow;
         }
+
+        // While a text box has keyboard focus (search bar, entry text, ID input),
+        // its keys belong to the text box: Delete, Ctrl+Z, Ctrl+D and Insert
+        // must not also act on the entry list.
+        if (ImGui.GetIO().WantTextInput || RtlTextInput.AnyActive)
+            return;
 
         if (activeView != null)
         {
-            // Undo
+            // Undo / Redo: each selects the entry it changed afterwards
             if (activeView.ActionManager.CanUndo())
             {
                 if (InputManager.IsPressed(KeybindID.Undo))
                 {
-                    activeView.ActionManager.UndoAction();
+                    activeView.UndoAndReveal();
                 }
 
                 if (InputManager.IsPressedOrRepeated(KeybindID.Undo_Repeat))
                 {
-                    activeView.ActionManager.UndoAction();
+                    activeView.UndoAndReveal();
                 }
             }
 
-            // Redo
             if (activeView.ActionManager.CanRedo())
             {
                 if (InputManager.IsPressed(KeybindID.Redo))
                 {
-                    activeView.ActionManager.RedoAction();
+                    activeView.RedoAndReveal();
                 }
 
                 if (InputManager.IsPressedOrRepeated(KeybindID.Redo_Repeat))
                 {
-                    activeView.ActionManager.RedoAction();
+                    activeView.RedoAndReveal();
                 }
             }
 
@@ -77,7 +110,7 @@ public class TextShortcuts
                 // Configurable Duplicate
                 if (InputManager.IsPressed(KeybindID.TextEditor_Configurable_Duplicate))
                 {
-                    ImGui.OpenPopup("textDuplicatePopup");
+                    activeView.TextDuplicatePopup.OpenRequested = true;
                 }
 
                 // Standard Duplicate
@@ -92,10 +125,27 @@ public class TextShortcuts
                     activeView.ActionHandler.DeleteEntries();
                 }
 
+                // Copy / Paste Entries
+                if (InputManager.IsPressed(KeybindID.Copy))
+                {
+                    activeView.ActionHandler.CopyEntries();
+                }
+
+                // Paste as New first: bindings match when their modifiers are held, without
+                // requiring the others to be up, so Ctrl+Shift+V also counts as Ctrl+V
+                if (InputManager.IsPressed(KeybindID.TextEditor_Paste_As_New_Entries))
+                {
+                    activeView.ActionHandler.PasteEntries(asNew: true);
+                }
+                else if (InputManager.IsPressed(KeybindID.Paste))
+                {
+                    activeView.ActionHandler.PasteEntries(asNew: false);
+                }
+
                 // Focus Selected Entry
                 if (InputManager.IsPressed(KeybindID.Jump))
                 {
-                    activeView.Selection.FocusFmgEntrySelection = true;
+                    activeView.TextEntryList.FocusSelection = true;
                 }
             }
         }
@@ -117,37 +167,27 @@ public class TextShortcuts
 
             var fmg = activeView.Selection.SelectedFmgWrapper.File;
 
-            // Select All
-            if (FocusManager.IsFocus(EditorFocusContext.TextEditor_EntryList))
+            multiselect.StoredEntries.Clear();
+
+            if (fmg != null)
             {
-                if (InputManager.IsPressed(KeybindID.SelectAll))
+                for (int j = 0; j < fmg.Entries.Count; j++)
                 {
-                    multiselect.StoredEntries.Clear();
+                    var tEntry = fmg.Entries[j];
 
-                    if (fmg != null)
+                    // Same check as the list itself, so hidden null entries aren't selected
+                    if (activeView.TextEntryList.IsEntryVisible(tEntry))
                     {
-                        for (int j = 0; j < fmg.Entries.Count; j++)
-                        {
-                            var tEntry = fmg.Entries[j];
-
-                            var input = activeView.TextEntryList.EntryListFilter;
-                            var exactMatch = activeView.TextEntryList.ExactEntryListFilter;
-
-                            var isMatch = EditorFilters.IsMatch(
-                                input, tEntry.ID.ToString(), exactMatch, tEntry.Text);
-
-                            // Ignore normal match if a special conditional commands has been used
-                            if (activeView.TextEntryList.UsedMatchCommands(input))
-                            {
-                                isMatch = activeView.TextEntryList.HandleMatchCommands(input, tEntry);
-                            }
-
-                            if (isMatch)
-                            {
-                                multiselect.StoredEntries.Add(j, tEntry);
-                            }
-                        }
+                        multiselect.StoredEntries.Add(j, tEntry);
                     }
+                }
+
+                // Give Delete/Duplicate a primary selection to work from
+                if (multiselect.StoredEntries.Count > 0 && activeView.Selection._selectedFmgEntryIndex == -1)
+                {
+                    var first = multiselect.StoredEntries.First();
+                    activeView.Selection._selectedFmgEntryIndex = first.Key;
+                    activeView.Selection._selectedFmgEntry = first.Value;
                 }
             }
         }
@@ -162,14 +202,7 @@ public class TextShortcuts
 
         if (activeView != null)
         {
-            // Copy Entry Contents
-            if (FocusManager.IsFocus(EditorFocusContext.TextEditor_EntryList))
-            {
-                if (InputManager.IsPressed(KeybindID.Copy))
-                {
-                    activeView.ActionHandler.CopyEntryTextToClipboard(CFG.Current.TextEditor_Text_Clipboard_Include_ID);
-                }
-            }
+            activeView.ActionHandler.CopyEntryTextToClipboard(CFG.Current.TextEditor.TextEditor_Text_Clipboard_Include_ID);
         }
     }
 }

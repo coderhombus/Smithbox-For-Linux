@@ -2,52 +2,52 @@
   "Param": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
   "Type": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
   "Name": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
-  "Description": null,
+  "Description": "Wwise RTPCs set from a character's movement. All rows with the same ID form one set, chosen by an ID taken from the character. Each row measures one value (Type), maps it from RTPC Minimum Value to RTPC Maximum Value onto 0-100 and sets the RTPC named by RTPC ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param: Network Test Version",
+      "Description": "Exclude this row from the network test build."
     },
     {
       "Field": "disableParam_Product",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param: Release Version",
+      "Description": "Excludes this row from the release build."
     },
     {
       "Field": "disableParamReserve1",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param: Reserve 1",
+      "Description": "Reserved package export flag."
     },
     {
       "Field": "disableParamReserve2",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param: Reserve 2",
+      "Description": "Reserved package export flag."
     },
     {
       "Field": "ParamType",
-      "Name": "",
-      "Description": ""
+      "Name": "Measured Value",
+      "Description": "Value fed to the RTPC. Other values give 0."
     },
     {
       "Field": "dmy",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
       "Field": "RTPC_ID",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC ID",
+      "Description": "Name of the Wwise RTPC (real-time parameter control) that this row sets."
     },
     {
       "Field": "RTPC_MinValue",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC Minimum Value",
+      "Description": "Measured value that maps to RTPC 0. Values beyond the range are clamped; a minimum above the maximum inverts the mapping."
     },
     {
       "Field": "RTPC_MaxValue",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC Maximum Value",
+      "Description": "Measured value that maps to RTPC 100. Values beyond the range are clamped."
     }
   ]
 }

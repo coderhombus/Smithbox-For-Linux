@@ -1,0 +1,1709 @@
+{
+  "Name": "NpcAiBehaviorProbability",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Category Classification"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Action Number"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Treat as Probability"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Melee Type_Attack Focused (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Melee Type_Attack Focused (Close Range)"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Melee Type_Attack Focused (Mid Range)"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Melee Type_Attack Focused (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Melee Type_Attack Focused (Long Range)"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Melee Type_Attack Focused_Two-Handing Focused (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Melee Type_Attack Focused_Two-Handing Focused (Close Range)"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Melee Type_Attack Focused_Two-Handing Focused (Mid Range)"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Melee Type_Attack Focused_Two-Handing Focused (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Melee Type_Attack Focused_Two-Handing Focused (Long Range)"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Melee Type_Positioning Focused (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "Melee Type_Positioning Focused (Close Range)"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Melee Type_Positioning Focused (Mid Range)"
+      ]
+    },
+    {
+      "ID": 33,
+      "Entries": [
+        "Melee Type_Positioning Focused (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 34,
+      "Entries": [
+        "Melee Type_Positioning Focused (Long Range)"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Melee Type_Positioning Focused_With Shield Poke (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Melee Type_Positioning Focused_With Shield Poke (Close Range)"
+      ]
+    },
+    {
+      "ID": 42,
+      "Entries": [
+        "Melee Type_Positioning Focused_With Shield Poke (Mid Range)"
+      ]
+    },
+    {
+      "ID": 43,
+      "Entries": [
+        "Melee Type_Positioning Focused_With Shield Poke (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Melee Type_Positioning Focused_With Shield Poke (Long Range)"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Melee Type_Positioning Focused_Wide Reach (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Melee Type_Positioning Focused_Wide Reach (Close Range)"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "Melee Type_Positioning Focused_Wide Reach (Mid Range)"
+      ]
+    },
+    {
+      "ID": 53,
+      "Entries": [
+        "Melee Type_Positioning Focused_Wide Reach (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 54,
+      "Entries": [
+        "Melee Type_Positioning Focused_Wide Reach (Long Range)"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Magic Type (More Long Range) (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Magic Type (More Long Range) (Close Range)"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Magic Type (More Long Range) (Mid Range)"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Magic Type (More Long Range) (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Magic Type (More Long Range) (Long Range)"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Magic Type (Mid Range) (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Magic Type (Mid Range) (Close Range)"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Magic Type (Mid Range) (Mid Range)"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Magic Type (Mid Range) (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Magic Type (Mid Range) (Long Range)"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Magic Type (More Close Range) (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Magic Type (More Close Range) (Close Range)"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Magic Type (More Close Range) (Mid Range)"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Magic Type (More Close Range) (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Magic Type (More Close Range) (Long Range)"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Ranged Type (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Ranged Type (Close Range)"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Ranged Type (Mid Range)"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Ranged Type (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "Ranged Type (Long Range)"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon (Close Range)"
+      ]
+    },
+    {
+      "ID": 502,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon (Mid Range)"
+      ]
+    },
+    {
+      "ID": 503,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 504,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon (Long Range)"
+      ]
+    },
+    {
+      "ID": 510,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon_Parry Capable (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 511,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon_Parry Capable (Close Range)"
+      ]
+    },
+    {
+      "ID": 512,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon_Parry Capable (Mid Range)"
+      ]
+    },
+    {
+      "ID": 513,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon_Parry Capable (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 514,
+      "Entries": [
+        "Sub_Left-Hand Melee Weapon_Parry Capable (Long Range)"
+      ]
+    },
+    {
+      "ID": 600,
+      "Entries": [
+        "Sub_Left Hand Ranged Weapon (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 601,
+      "Entries": [
+        "Sub_Left Hand Ranged Weapon (Close Range)"
+      ]
+    },
+    {
+      "ID": 602,
+      "Entries": [
+        "Sub_Left Hand Ranged Weapon (Mid Range)"
+      ]
+    },
+    {
+      "ID": 603,
+      "Entries": [
+        "Sub_Left Hand Ranged Weapon (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 604,
+      "Entries": [
+        "Sub_Left Hand Ranged Weapon (Long Range)"
+      ]
+    },
+    {
+      "ID": 700,
+      "Entries": [
+        "Sub_Left Hand Catalyst Weapon (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 701,
+      "Entries": [
+        "Sub_Left Hand Catalyst Weapon (Close Range)"
+      ]
+    },
+    {
+      "ID": 702,
+      "Entries": [
+        "Sub_Left Hand Catalyst Weapon (Mid Range)"
+      ]
+    },
+    {
+      "ID": 703,
+      "Entries": [
+        "Sub_Left Hand Catalyst Weapon (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 704,
+      "Entries": [
+        "Sub_Left Hand Catalyst Weapon (Long Range)"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "Sub_Left Hand Shield Weapon (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 801,
+      "Entries": [
+        "Sub_Left Hand Shield Weapon (Close Range)"
+      ]
+    },
+    {
+      "ID": 802,
+      "Entries": [
+        "Sub_Left Hand Shield Weapon (Mid Range)"
+      ]
+    },
+    {
+      "ID": 803,
+      "Entries": [
+        "Sub_Left Hand Shield Weapon (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 804,
+      "Entries": [
+        "Sub_Left Hand Shield Weapon (Long Range)"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Right Hand Spear, Left Hand Shield (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Right Hand Spear, Left Hand Shield (Close Range)"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Right Hand Spear, Left Hand Shield (Mid Range)"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Right Hand Spear, Left Hand Shield (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "Right Hand Spear, Left Hand Shield (Long Range)"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Right Hand Greatsword (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "Right Hand Greatsword (Close Range)"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "Right Hand Greatsword (Mid Range)"
+      ]
+    },
+    {
+      "ID": 1013,
+      "Entries": [
+        "Right Hand Greatsword (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 1014,
+      "Entries": [
+        "Right Hand Greatsword (Long Range)"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Has Skill: Close-Range Attack (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "Has Skill: Close-Range Attack (Close Range)"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "Has Skill: Close-Range Attack (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "Has Skill: Close-Range Attack (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "Has Skill: Close-Range Attack (Long Range)"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Has Skill: Mid-Range Attack (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2011,
+      "Entries": [
+        "Has Skill: Mid-Range Attack (Close Range)"
+      ]
+    },
+    {
+      "ID": 2012,
+      "Entries": [
+        "Has Skill: Mid-Range Attack (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2013,
+      "Entries": [
+        "Has Skill: Mid-Range Attack (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2014,
+      "Entries": [
+        "Has Skill: Mid-Range Attack (Long Range)"
+      ]
+    },
+    {
+      "ID": 2020,
+      "Entries": [
+        "Has Skill: Long-Range Attack (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2021,
+      "Entries": [
+        "Has Skill: Long-Range Attack (Close Range)"
+      ]
+    },
+    {
+      "ID": 2022,
+      "Entries": [
+        "Has Skill: Long-Range Attack (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2023,
+      "Entries": [
+        "Has Skill: Long-Range Attack (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2024,
+      "Entries": [
+        "Has Skill: Long-Range Attack (Long Range)"
+      ]
+    },
+    {
+      "ID": 2030,
+      "Entries": [
+        "Has Skill: Heal (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2031,
+      "Entries": [
+        "Has Skill: Heal (Close Range)"
+      ]
+    },
+    {
+      "ID": 2032,
+      "Entries": [
+        "Has Skill: Heal (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2033,
+      "Entries": [
+        "Has Skill: Heal (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2034,
+      "Entries": [
+        "Has Skill: Heal (Long Range)"
+      ]
+    },
+    {
+      "ID": 2040,
+      "Entries": [
+        "Has Skill: Buff (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2041,
+      "Entries": [
+        "Has Skill: Buff (Close Range)"
+      ]
+    },
+    {
+      "ID": 2042,
+      "Entries": [
+        "Has Skill: Buff (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2043,
+      "Entries": [
+        "Has Skill: Buff (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2044,
+      "Entries": [
+        "Has Skill: Buff (Long Range)"
+      ]
+    },
+    {
+      "ID": 2050,
+      "Entries": [
+        "Has Skill: Special Roll (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2051,
+      "Entries": [
+        "Has Skill: Special Roll (Close Range)"
+      ]
+    },
+    {
+      "ID": 2052,
+      "Entries": [
+        "Has Skill: Special Roll (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2053,
+      "Entries": [
+        "Has Skill: Special Roll (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2054,
+      "Entries": [
+        "Has Skill: Special Roll (Long Range)"
+      ]
+    },
+    {
+      "ID": 2060,
+      "Entries": [
+        "Has Skill: In-Place Dodge (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2061,
+      "Entries": [
+        "Has Skill: In-Place Dodge (Close Range)"
+      ]
+    },
+    {
+      "ID": 2062,
+      "Entries": [
+        "Has Skill: In-Place Dodge (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2063,
+      "Entries": [
+        "Has Skill: In-Place Dodge (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2064,
+      "Entries": [
+        "Has Skill: In-Place Dodge (Long Range)"
+      ]
+    },
+    {
+      "ID": 2070,
+      "Entries": [
+        "Has Skill: Parry (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2071,
+      "Entries": [
+        "Has Skill: Parry (Close Range)"
+      ]
+    },
+    {
+      "ID": 2072,
+      "Entries": [
+        "Has Skill: Parry (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2073,
+      "Entries": [
+        "Has Skill: Parry (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2074,
+      "Entries": [
+        "Has Skill: Parry (Long Range)"
+      ]
+    },
+    {
+      "ID": 2080,
+      "Entries": [
+        "Has Skill: Debuff (Point-Blank)"
+      ]
+    },
+    {
+      "ID": 2081,
+      "Entries": [
+        "Has Skill: Debuff (Close Range)"
+      ]
+    },
+    {
+      "ID": 2082,
+      "Entries": [
+        "Has Skill: Debuff (Mid Range)"
+      ]
+    },
+    {
+      "ID": 2083,
+      "Entries": [
+        "Has Skill: Debuff (Mid to Long Range)"
+      ]
+    },
+    {
+      "ID": 2084,
+      "Entries": [
+        "Has Skill: Debuff (Long Range)"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Enemy Is Guarding"
+      ]
+    },
+    {
+      "ID": 3100,
+      "Entries": [
+        "Enemy Is in Forced Sleep"
+      ]
+    },
+    {
+      "ID": 3500,
+      "Entries": [
+        "Ally HP Is 50% Or More Or No Allies Nearby"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Equip Load Type Is Overloaded"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Equip Load Type Is Heavy"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "Equip Load Type Is Medium"
+      ]
+    },
+    {
+      "ID": 4030,
+      "Entries": [
+        "Equip Load Type Is Light"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Still Has 50% or More HP"
+      ]
+    },
+    {
+      "ID": 4200,
+      "Entries": [
+        "Stamina Is 0 or Less"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Has No Close-Range Magic"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Has No Mid-Range Magic"
+      ]
+    },
+    {
+      "ID": 6020,
+      "Entries": [
+        "Has No Long-Range Magic"
+      ]
+    },
+    {
+      "ID": 6030,
+      "Entries": [
+        "Has No HP Recovery Magic"
+      ]
+    },
+    {
+      "ID": 6031,
+      "Entries": [
+        "Has No Ally HP Recovery Magic"
+      ]
+    },
+    {
+      "ID": 6040,
+      "Entries": [
+        "Has No Buff Magic"
+      ]
+    },
+    {
+      "ID": 6050,
+      "Entries": [
+        "Has No Debuff Magic"
+      ]
+    },
+    {
+      "ID": 6400,
+      "Entries": [
+        "No Close-Range Magic Castable with Right Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6410,
+      "Entries": [
+        "No Mid-Range Magic Castable with Right Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6420,
+      "Entries": [
+        "No Long-Range Magic Castable with Right Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6430,
+      "Entries": [
+        "No HP Recovery Magic Castable with Right Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6431,
+      "Entries": [
+        "No Ally HP Recovery Magic Castable with Right Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6440,
+      "Entries": [
+        "No Buff Magic Castable with Right Hand Catalyst (Including Buff Situation)"
+      ]
+    },
+    {
+      "ID": 6450,
+      "Entries": [
+        "No Debuff Magic Castable with Right Hand Catalyst (Including Debuff Situation)"
+      ]
+    },
+    {
+      "ID": 6600,
+      "Entries": [
+        "No Close-Range Magic Castable with Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6610,
+      "Entries": [
+        "No Mid-Range Magic Castable with Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6620,
+      "Entries": [
+        "No Long-Range Magic Castable with Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6630,
+      "Entries": [
+        "No HP Recovery Magic Castable with Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6631,
+      "Entries": [
+        "No Ally HP Recovery Magic Castable with Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 6640,
+      "Entries": [
+        "No Buff Magic Castable with Left Hand Catalyst (Including Buff Situation)"
+      ]
+    },
+    {
+      "ID": 6650,
+      "Entries": [
+        "No Debuff Magic Castable with Left Hand Catalyst (Including Debuff Situation)"
+      ]
+    },
+    {
+      "ID": 6800,
+      "Entries": [
+        "Right Hand Is Catalyst and Has No Castable Attack Magic"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "No Mesh at Rear"
+      ]
+    },
+    {
+      "ID": 7010,
+      "Entries": [
+        "No Mesh on Left/Right"
+      ]
+    },
+    {
+      "ID": 7800,
+      "Entries": [
+        "No Path to Target"
+      ]
+    },
+    {
+      "ID": 8000,
+      "Entries": [
+        "No Usable Throwable Items"
+      ]
+    },
+    {
+      "ID": 8010,
+      "Entries": [
+        "No Usable HP Recovery Items"
+      ]
+    },
+    {
+      "ID": 8020,
+      "Entries": [
+        "No Usable Buff Items"
+      ]
+    },
+    {
+      "ID": 8030,
+      "Entries": [
+        "No Usable Medicine Pack Items"
+      ]
+    },
+    {
+      "ID": 8040,
+      "Entries": [
+        "No Usable Debuff Items"
+      ]
+    },
+    {
+      "ID": 8400,
+      "Entries": [
+        "Right Hand R1 Shootable Arrows/No Bolts"
+      ]
+    },
+    {
+      "ID": 8401,
+      "Entries": [
+        "Right Hand R2 Shootable Arrows/No Bolts"
+      ]
+    },
+    {
+      "ID": 8410,
+      "Entries": [
+        "Left Hand R1 Shootable Arrows/No Bolts"
+      ]
+    },
+    {
+      "ID": 8411,
+      "Entries": [
+        "Left Hand R2 Shootable Arrows/No Bolts"
+      ]
+    },
+    {
+      "ID": 9000,
+      "Entries": [
+        "Can\u0027t Guard with L1"
+      ]
+    },
+    {
+      "ID": 9005,
+      "Entries": [
+        "Can\u0027t Immediately Use Evasion Skill"
+      ]
+    },
+    {
+      "ID": 9010,
+      "Entries": [
+        "Just Switched Weapon (Cooldown of 7sec Has Not Elapsed )"
+      ]
+    },
+    {
+      "ID": 9020,
+      "Entries": [
+        "Two-Handing Right Hand"
+      ]
+    },
+    {
+      "ID": 9021,
+      "Entries": [
+        "Two-Handing Left Hand"
+      ]
+    },
+    {
+      "ID": 9022,
+      "Entries": [
+        "Holding One-Handed"
+      ]
+    },
+    {
+      "ID": 9100,
+      "Entries": [
+        "Can Dual-Wield Attack With Left and Right Weapons"
+      ]
+    },
+    {
+      "ID": 9120,
+      "Entries": [
+        "Left Hand Skill Is Weapon Ash of War ( For L2 Attack Prohibition )"
+      ]
+    },
+    {
+      "ID": 9503,
+      "Entries": [
+        "During Cooldown After Skill Action"
+      ]
+    },
+    {
+      "ID": 9504,
+      "Entries": [
+        "During Cooldown After Debuff Action"
+      ]
+    },
+    {
+      "ID": 9506,
+      "Entries": [
+        "Roll"
+      ]
+    },
+    {
+      "ID": 9507,
+      "Entries": [
+        "During Cooldown After Firing Close-Range Magic"
+      ]
+    },
+    {
+      "ID": 9508,
+      "Entries": [
+        "During Cooldown After Firing Mid-Range Magic"
+      ]
+    },
+    {
+      "ID": 9509,
+      "Entries": [
+        "During Cooldown After Firing Long-Range Magic"
+      ]
+    },
+    {
+      "ID": 9510,
+      "Entries": [
+        "During Cooldown After Firing Radiant Heal"
+      ]
+    },
+    {
+      "ID": 9600,
+      "Entries": [
+        "Is Entourage Role"
+      ]
+    },
+    {
+      "ID": 9700,
+      "Entries": [
+        "Is Spectator Role"
+      ]
+    },
+    {
+      "ID": 15020,
+      "Entries": [
+        "For Personality Check Test_Has Special Effect 5020 [Aggressiveness]"
+      ]
+    },
+    {
+      "ID": 15021,
+      "Entries": [
+        "For Personality Check Test_Has Special Effect 5021 [Cautious]"
+      ]
+    },
+    {
+      "ID": 15022,
+      "Entries": [
+        "For Personality Check Test_Has Special Effect 5022 [Timid]"
+      ]
+    },
+    {
+      "ID": 15023,
+      "Entries": [
+        "For Personality Check Test_Has Special Effect 5023"
+      ]
+    },
+    {
+      "ID": 15024,
+      "Entries": [
+        "For Personality Check Test_Has Special Effect 5024"
+      ]
+    },
+    {
+      "ID": 15030,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18690 [_AI Adjustment Effect for Small Fry]"
+      ]
+    },
+    {
+      "ID": 15031,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18691 [Munou]"
+      ]
+    },
+    {
+      "ID": 15032,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18692 []"
+      ]
+    },
+    {
+      "ID": 15033,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18693 [Divine Tower NPC_First Half AI Adjustment]"
+      ]
+    },
+    {
+      "ID": 15034,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18694 [Divine Tower NPC_Second Half AI Adjustment]"
+      ]
+    },
+    {
+      "ID": 15035,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18695 [Guaranteed Two-Handed]"
+      ]
+    },
+    {
+      "ID": 15036,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18650 [Puppet A: Fallen Saint AI Adjustment]"
+      ]
+    },
+    {
+      "ID": 15037,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18651 [Puppet C: Jar Man AI Adjustment]"
+      ]
+    },
+    {
+      "ID": 15038,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18652 [Malenia\u0027s Daughter: Left Arm Only]"
+      ]
+    },
+    {
+      "ID": 15039,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18653 [Lord of a Hundred Wisdoms_Aggressive State]"
+      ]
+    },
+    {
+      "ID": 15040,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18654 [Lord of a Hundred Wisdoms_Normal State]"
+      ]
+    },
+    {
+      "ID": 15041,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18655 [Lord of a Hundred Wisdoms_Wait-and-See Evasion State]"
+      ]
+    },
+    {
+      "ID": 15042,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18656 [304_Scarred Knight_AI Adjustment\u002BMadness Disabled]"
+      ]
+    },
+    {
+      "ID": 15043,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18657 [344_Tragoth]"
+      ]
+    },
+    {
+      "ID": 15044,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18658 [Volcano Manor Request_Munou\u0027s Older Brother]"
+      ]
+    },
+    {
+      "ID": 15045,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18659 [Meat Cleaver NPC]"
+      ]
+    },
+    {
+      "ID": 15046,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18660 [355_Church 5-2NPC (Old Man Mask)]"
+      ]
+    },
+    {
+      "ID": 15047,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18661 [359_Raya Lucaria Knight]"
+      ]
+    },
+    {
+      "ID": 15048,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18662 [360_Survivor of the Roundtable\u0027s First Tarnished A]"
+      ]
+    },
+    {
+      "ID": 15049,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18663 [380_Survivor of the Roundtable\u0027s First Tarnished_B]"
+      ]
+    },
+    {
+      "ID": 15050,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18664 [327_Dragon Communion Warrior Woman]"
+      ]
+    },
+    {
+      "ID": 15051,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18665 [385_Base 1F Enemy]"
+      ]
+    },
+    {
+      "ID": 15052,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18666 [318_Host of Chaos (Chaos)]"
+      ]
+    },
+    {
+      "ID": 15053,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18667 [316_Academy Sorceress]"
+      ]
+    },
+    {
+      "ID": 15054,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18668 [356_Circular Plaza 2-1NPC]"
+      ]
+    },
+    {
+      "ID": 15055,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18669:[382_Open Snow Mountain Seaside Tower 5-1_Boss-Class]"
+      ]
+    },
+    {
+      "ID": 15056,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18670 [Radahn Festival Patches]"
+      ]
+    },
+    {
+      "ID": 15057,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 18671 [Two-Handing Sealed]"
+      ]
+    },
+    {
+      "ID": 15058,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 19384 [Beast Claw, Magnus]"
+      ]
+    },
+    {
+      "ID": 15060,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 19382 [Patch1.17_New Lucatiel]"
+      ]
+    },
+    {
+      "ID": 15061,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 19381 [Patch1.17_Gold Mask\u0027s First Disciple]"
+      ]
+    },
+    {
+      "ID": 15062,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effects 19381 and 190010 [Patch1.17_Gold Mask\u0027s First Disciple]"
+      ]
+    },
+    {
+      "ID": 15063,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effects 19381 and 190023 [Patch1.17_Gold Mask\u0027s First Disciple]"
+      ]
+    },
+    {
+      "ID": 15064,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 19380 [Patch1.17_Gold Mask\u0027s First Disciple_Opening Skill]"
+      ]
+    },
+    {
+      "ID": 15100,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018660 [Cave Boss_Opening Skill]"
+      ]
+    },
+    {
+      "ID": 15101,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018661 [Cave Boss_Two-Handing]"
+      ]
+    },
+    {
+      "ID": 15102,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018662 [Cave Boss_One-Handed]"
+      ]
+    },
+    {
+      "ID": 15103,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018663 [Plain Cleric_Close-In Action Probability UP]"
+      ]
+    },
+    {
+      "ID": 15104,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018664 [Shrine Bear_Two-Handed Start (Walk)]"
+      ]
+    },
+    {
+      "ID": 15105,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018665 [Shrine Bear_Two-Handed Start]"
+      ]
+    },
+    {
+      "ID": 15106,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018666 [Shrine Bear_One-Handed]"
+      ]
+    },
+    {
+      "ID": 15107,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018667 [Shrine Bear_Two-Handed]"
+      ]
+    },
+    {
+      "ID": 15108,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018668 [Shrine Dancer_: No One-Handed Use and Higher Skill Frequency]"
+      ]
+    },
+    {
+      "ID": 15109,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018672 [Miquella Group 1 Leader_]"
+      ]
+    },
+    {
+      "ID": 15110,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018673 [Miquella Group 2 Radahn Soldier_]"
+      ]
+    },
+    {
+      "ID": 15111,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018674 [Miquella Group 3 God-Man]"
+      ]
+    },
+    {
+      "ID": 15112,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018675 [Miquella Group 4 Lord of Blood Subordinate_]"
+      ]
+    },
+    {
+      "ID": 15113,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018676 [Miquella Group 5 Trina Faction]"
+      ]
+    },
+    {
+      "ID": 15114,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018677 [Miquella Group 6 Malenia Faction_]"
+      ]
+    },
+    {
+      "ID": 15115,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018678 [Miquella Group Plain Cleric]"
+      ]
+    },
+    {
+      "ID": 15116,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018679 [Miquella Group Plain Cleric_More Sacred Seals]"
+      ]
+    },
+    {
+      "ID": 15117,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018680 [Miquella Group Plain Cleric_Offense]"
+      ]
+    },
+    {
+      "ID": 15118,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018719 [Primordial God-Man_Normal State]"
+      ]
+    },
+    {
+      "ID": 15119,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018681 [Primordial God-Man_Wants Skill]"
+      ]
+    },
+    {
+      "ID": 15120,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018683 [Primordial God-Man_Post-HU Normal]"
+      ]
+    },
+    {
+      "ID": 15121,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018684 [Primordial God-Man_Phantom Normal]"
+      ]
+    },
+    {
+      "ID": 15122,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018685 [Primordial God-Man_Wants Weeping Sickness]"
+      ]
+    },
+    {
+      "ID": 15123,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018686 [Primordial God-Man_Weeping Sickness Phantom]"
+      ]
+    },
+    {
+      "ID": 15124,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018689 [Primordial God-Man_Wait and See]"
+      ]
+    },
+    {
+      "ID": 15125,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018690 [Finger Hunter\u0027s Assassin_Katana]"
+      ]
+    },
+    {
+      "ID": 15126,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018693 [Finger Hunter]"
+      ]
+    },
+    {
+      "ID": 15127,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018694_For Catalyst Weapon"
+      ]
+    },
+    {
+      "ID": 15128,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018695 [Shrine Master Swordsman_Skill High Frequency]"
+      ]
+    },
+    {
+      "ID": 15129,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018696 [Shrine Heavy Armor_Opening Skill]"
+      ]
+    },
+    {
+      "ID": 15130,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018697 [Dragon Communion Ahab]"
+      ]
+    },
+    {
+      "ID": 15131,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018698 [Finger Hunter\u0027s Assassin_Twins]"
+      ]
+    },
+    {
+      "ID": 15132,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018699 [God-Man Hunter]"
+      ]
+    },
+    {
+      "ID": 15133,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018700 [Normal Plain Cleric]"
+      ]
+    },
+    {
+      "ID": 15134,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018701 [Babel Upper Level Helper Slot]"
+      ]
+    },
+    {
+      "ID": 15135,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018702 [Miquella Group 4 Lord of Blood Subordinate_Bow]"
+      ]
+    },
+    {
+      "ID": 15136,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018703 [Jar-Making Village NPC]"
+      ]
+    },
+    {
+      "ID": 15137,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018704 [Abyssal Woods NPC]"
+      ]
+    },
+    {
+      "ID": 15138,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018705 [Beast Claw NPC]"
+      ]
+    },
+    {
+      "ID": 15139,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018706 [Highway Fort Church Front NPC]"
+      ]
+    },
+    {
+      "ID": 15140,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018707 [Miquella Group 1 Leader_]: Co-op"
+      ]
+    },
+    {
+      "ID": 15141,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018708 [Normal Plain Cleric]: Co-op"
+      ]
+    },
+    {
+      "ID": 15142,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018709 [Finger Hunter\u0027s Assassin_Katana_Counter Focused]"
+      ]
+    },
+    {
+      "ID": 15143,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018710 [Finger Hunter\u0027s Assassin_Twins_Counter Focused]"
+      ]
+    },
+    {
+      "ID": 15144,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018711 [Finger Hunter_Finger Bug Summon Limit]"
+      ]
+    },
+    {
+      "ID": 15145,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018712 [Shrine Dancer_Opening Skill]"
+      ]
+    },
+    {
+      "ID": 15146,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018713 [Shrine Master Swordsman_Wait and See]"
+      ]
+    },
+    {
+      "ID": 15147,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018714 [Shrine Master Swordsman_Normal Attack]"
+      ]
+    },
+    {
+      "ID": 15148,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018715 [Shrine Heavy Armor_Sword and Crossbow]"
+      ]
+    },
+    {
+      "ID": 15149,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018716 [Shrine Heavy Armor_Sword Two-Handed]"
+      ]
+    },
+    {
+      "ID": 15150,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018717 [Cave Boss_Skill Sealed]"
+      ]
+    },
+    {
+      "ID": 15151,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018718 [Miquella Group 1 Leader_Invasion Opening Wait and See]"
+      ]
+    },
+    {
+      "ID": 15152,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018720 [Finger Hunter]_Right After Finger Bug Summon"
+      ]
+    },
+    {
+      "ID": 15153,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018721 [Miquella Group 4 Lord of Blood Subordinate_Bow]__Flee"
+      ]
+    },
+    {
+      "ID": 15154,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018722 [Primordial God-Man_Normal State]_Slight Delay Before Skill Reactivation"
+      ]
+    },
+    {
+      "ID": 15155,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018724 [Dragon Communion Priest_Opening Buff]"
+      ]
+    },
+    {
+      "ID": 15156,
+      "Entries": [
+        "Selection Rate Adjustment_Has Special Effect 20018724 [Dragon Communion Priest]"
+      ]
+    }
+  ]
+}

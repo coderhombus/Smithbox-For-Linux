@@ -1,0 +1,488 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowWindow_Hint",
+      "Text": "Select a param to see its rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Title",
+      "Text": "Row List"
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_Hint",
+      "Text": "Search..."
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_TT",
+      "Text": "Search <{0}>"
+    },
+    {
+      "Key": "PARAM_RowWindow_Action_Go_To_TT",
+      "Text": "Scroll to the selected row.\nAction Shortcut: {0}\nPopup Shortcut: {1}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Visible",
+      "Text": "Visible"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Hidden",
+      "Text": "Hidden"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Hint",
+      "Text": "Toggle the background colour on modified rows.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Visible",
+      "Text": "Visible"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Hidden",
+      "Text": "Hidden"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Hint",
+      "Text": "Toggle FMG text on rows.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Col_ID",
+      "Text": "Id"
+    },
+    {
+      "Key": "PARAM_RowWindow_Select_Table_Group_Hint",
+      "Text": "Select a table group in the Table List to show its rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Col_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Row_Drag_TT",
+      "Text": "Row {0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy",
+      "Text": "Copy"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_TT",
+      "Text": "Shortcut: {0}\n\nCopy the selected rows to the clipboard."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Paste",
+      "Text": "Paste"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Paste_TT",
+      "Text": "Shortcut: {0}\n\nPaste the copied rows into the current param."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Delete_TT",
+      "Text": "Shortcut: {0}\n\nDelete the selected rows from the param."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Duplicate_Header",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateOffset",
+      "Text": "Offset"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateOffset_TT",
+      "Text": "The ID offset to apply when duplicating.\nSet to 0 for row-indexed params to duplicate as expected."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateAmount",
+      "Text": "Amount"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateAmount_TT",
+      "Text": "How many times to duplicate the selection."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateApply",
+      "Text": "Apply"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateApply_TT",
+      "Text": "Shortcut: {0}\n\nDuplicate the selected rows, incrementing the row ID automatically."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateTo_Header",
+      "Text": "Duplicate To"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateTo_Header_TT",
+      "Text": "Duplicate the selected rows into the chosen target param."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Jump_Header",
+      "Text": "Jump"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Value_Header",
+      "Text": "Value"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_MassEdit_Header",
+      "Text": "Mass Edit"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Revert_to_Default",
+      "Text": "Revert to Default"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Revert_to_Default_TT",
+      "Text": "Revert the field values of the selected rows to their vanilla values."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Command_Palette",
+      "Text": "Command Palette"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Command_Palette_TT",
+      "Text": "Open the floating command palette."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Autofill_Header",
+      "Text": "Autofill"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Autofill_Header_TT",
+      "Text": "Open the autofill menu."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Pinning_Header",
+      "Text": "Pinning"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Pin",
+      "Text": "Pin"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Pin_TT",
+      "Text": "Pin the selected rows to the top of the row list."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin",
+      "Text": "Unpin"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_TT",
+      "Text": "Unpin the selected rows from the top of the row list."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All",
+      "Text": "Unpin All"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_TT",
+      "Text": "Unpin all pinned rows in the current param."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_Params",
+      "Text": "Unpin All in All Params"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_Params_TT",
+      "Text": "Unpin all pinned rows in every param."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Edit_Applies_To_Selection",
+      "Text": "Applies to the {0} selected row(s) when you press Enter or click away."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Same_ID_Warning",
+      "Text": "All {0} selected rows will get this ID."
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_Match_Count",
+      "Text": "{0} / {1} rows"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Header",
+      "Text": "Offset reference fields by the duplicate offset:"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_None",
+      "Text": "This param has no reference fields to offset."
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Attack",
+      "Text": "Attack references"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Bullet",
+      "Text": "Bullet references"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Behavior",
+      "Text": "Behavior references"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_SpEffect",
+      "Text": "SpEffect references"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Source",
+      "Text": "Source references"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Offset_Zero",
+      "Text": "The offset is 0, so no reference fields will change."
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Preview",
+      "Text": "These fields will be offset by {0} (values of -1 are left unchanged):"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Search_Header",
+      "Text": "Search"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Comparison_Header",
+      "Text": "Comparison"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Set_Compare_Row",
+      "Text": "Set Compare Row"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Set_Compare_Row_TT",
+      "Text": "Set this row as the comparison row in the field window."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Compare_Row",
+      "Text": "Clear Compare Row"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Compare_Row_TT",
+      "Text": "Clear the comparison row."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Name_Manipulation_Header",
+      "Text": "Name Manipulation"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Adjust_Header",
+      "Text": "Adjust"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Inherit_Header",
+      "Text": "Inherit"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_Header",
+      "Text": "Replace"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Text_From_Name",
+      "Text": "Clear Text from Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Text_From_Name_TT",
+      "Text": "Clear the names of all selected rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Prepend_Text_To_Name",
+      "Text": "Prepend Text to Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Prepend_Text_To_Name_TT",
+      "Text": "Add text to the start of the names of all selected rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Postpend_Text_To_Name",
+      "Text": "Postpend Text to Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Postpend_Text_To_Name_TT",
+      "Text": "Add text to the end of the names of all selected rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Remove_Text_To_Name",
+      "Text": "Remove Text from Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Remove_Text_To_Name_TT",
+      "Text": "Remove text from the names of all selected rows."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Text_To_Apply_Input",
+      "Text": "Text to Apply"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Text_To_Apply_Input_TT",
+      "Text": "The text to add to the start or end of the existing name."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Proliferate_Name",
+      "Text": "Proliferate Name into Param Reference"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Proliferate_Name_TT",
+      "Text": "Copy this row's name to the rows referenced by the named field in this row."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Ref",
+      "Text": "Inherit Name from Field Param Reference"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Ref_TT",
+      "Text": "Use the name of the row referenced by the target field."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_FMG",
+      "Text": "Inherit Name from Field FMG Reference"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_FMG_TT",
+      "Text": "Use the name of the FMG entry referenced by the target field."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Alias",
+      "Text": "Inherit Name from Field Alias"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Alias_TT",
+      "Text": "Use the name of the alias referenced by the target field."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG",
+      "Text": "Inherit Name from Row FMG Reference"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG_TT",
+      "Text": "Use the name of the row's linked FMG entry."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_Field",
+      "Text": "Target Field"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_Field_TT",
+      "Text": "The internal name of the field the name actions target."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_String",
+      "Text": "Target String"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_String_TT",
+      "Text": "The text to target in the row name."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_String",
+      "Text": "Replacement String"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_String_TT",
+      "Text": "The text that replaces the targeted text in the row name."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Replace",
+      "Text": "Replace"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Replace_TT",
+      "Text": "Replace the target text in the selected rows' names with the replacement text."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Info_Header",
+      "Text": "Information"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID",
+      "Text": "Copy Row ID"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor",
+      "Text": "Open in Projectile Editor"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor_TT",
+      "Text": "Show this row in the Projectile Editor, which simulates what it fires, with its effects, in a 3D viewport."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor",
+      "Text": "Open in FaceGen Editor"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor_TT",
+      "Text": "Show this face in the FaceGen Editor, or, for a character row, the face it wears."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_TT",
+      "Text": "Copy the IDs of the selected rows to the clipboard, one per line."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_Name",
+      "Text": "Copy Row Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_Name_TT",
+      "Text": "Copy the names of the selected rows to the clipboard, one per line."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_And_Name",
+      "Text": "Copy Row ID and Name"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_And_Name_TT",
+      "Text": "Copy the IDs and names of the selected rows to the clipboard, one per line."
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Row_Selection_Count_TT",
+      "Text": "{0} rows selected."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Row_List",
+      "Text": "Row List"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action",
+      "Text": "Jump to Row"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action_TT",
+      "Text": "Jump to the selected row's position in the row list."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "Adds the modified filter to the search bar, or clears it if already present."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action",
+      "Text": "Filter by Added"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action_TT",
+      "Text": "Adds the added filter to the search bar, or clears it if already present."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background",
+      "Text": "Displayed Modified Background"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background_TT",
+      "Text": "If enabled, the modified state is represented by a green background rather than green text."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References",
+      "Text": "Displayed Text References"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References_TT",
+      "Text": "If enabled, FMG text associated with a row's ID is displayed as part of the row name."
+    }
+  ]
+}

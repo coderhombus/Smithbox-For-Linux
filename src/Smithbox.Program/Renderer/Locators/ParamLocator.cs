@@ -70,12 +70,23 @@ public static class ParamLocator
 
     public static string GetParamdefDir(ProjectEntry project)
     {
-        return Path.Join(GetParamAssetsDir(project), "Defs");
+        var srcFolder = GetParamAssetsDir(project);
+
+#if DEBUG
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+        {
+            srcFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(project)}");
+        }
+#endif
+
+        return Path.Join(srcFolder, "Defs");
     }
 
     public static string GetParammetaDir(ProjectEntry project)
     {
-        return Path.Join(GetParamAssetsDir(project), "Meta");
+        var srcFolder = GetParamAssetsDir(project);
+
+        return Path.Join(srcFolder, "Meta");
     }
 
     public static string GetMassEditScriptCommonDir()

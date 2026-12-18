@@ -38,11 +38,14 @@ public class DeleteAction
     /// </summary>
     public void OnContext()
     {
-        if (ImGui.Selectable("Delete"))
+        // Delete
+        var flags = View.GetEditableSelectionCount() > 0 ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled;
+
+        if (ImGui.Selectable($"{LOC.Get("MODEL_Tools_Action_Delete_Title")}##deleteAction", false, flags))
         {
             ApplyDelete();
         }
-        GUI.Tooltip($"Delete the currently selected model objects.\n\nShortcut: {InputManager.GetHint(KeybindID.Delete)}");
+        GUI.Tooltip($"{LOC.Get("MODEL_Tools_Action_Delete_Context_TT", InputManager.GetHint(KeybindID.Delete))}");
     }
 
     /// <summary>
@@ -50,21 +53,13 @@ public class DeleteAction
     /// </summary>
     public void OnMenu()
     {
-        if (ImGui.MenuItem("Delete", InputManager.GetHint(KeybindID.Delete)))
+        // Delete
+        if (ImGui.MenuItem($"{LOC.Get("MODEL_Tools_Action_Delete_Title")}##deleteAction",  InputManager.GetHint(KeybindID.Delete),
+            false, View.GetEditableSelectionCount() > 0))
         {
             ApplyDelete();
         }
-        GUI.Tooltip($"Delete the currently selected model objects.");
-    }
-
-    /// <summary>
-    /// Tool Window
-    /// </summary>
-    public void OnToolWindow()
-    {
-        var windowWidth = ImGui.GetWindowWidth();
-
-        // Not shown here
+        GUI.Tooltip(LOC.Get("MODEL_Tools_Action_Delete_Menu_TT"));
     }
 
     /// <summary>
@@ -75,12 +70,25 @@ public class DeleteAction
         if (View.Selection.SelectedModelWrapper == null)
             return;
 
-        if (View.Selection.SelectedModelWrapper.Container == null)
+        var container = View.Selection.SelectedModelWrapper.Container;
+
+        if (container == null)
             return;
 
-        if (View.ViewportSelection.IsSelection())
+        // The model root can't be deleted
+        var selection = ModelIndexRemapper.GetEditableSelection(View, container);
+
+        if (selection.Count > 0)
         {
-            var selection = View.ViewportSelection.GetFilteredSelection<ModelEntity>().ToList();
+            // Removing a material or node that is still referred to would leave those references dangling
+            var references = ModelIndexRemapper.FindBlockingReferences(container, selection);
+
+            if (references.Count > 0)
+            {
+                Smithbox.LogError<DeleteAction>(LOC.Get("MODEL_Action_Delete_Blocked",
+                    ModelIndexRemapper.DescribeReferences(references)));
+                return;
+            }
 
             var action = new DeleteModelObjectAction(View, Project, selection);
 
@@ -88,7 +96,7 @@ public class DeleteAction
         }
         else
         {
-            Smithbox.LogError<DeleteAction>("No object selected.");
+            Smithbox.LogError<DeleteAction>(LOC.Get("MODEL_Tools_Log_No_Object_Selected"));
         }
     }
 }

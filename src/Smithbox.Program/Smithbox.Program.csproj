@@ -1,26 +1,31 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>12</LangVersion>
     <Configurations>
-      Debug-linux;Release-linux;Debug;Release</Configurations>
+      Debug-win;Release-win;Debug-linux;Release-linux;Debug-osx;Release-osx;Debug;Release</Configurations>
     <RootNamespace>StudioCore</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.StartsWith('Debug'))">
-    <DefineConstants>DEBUG</DefineConstants>
+    <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>1701;1702;0169</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.StartsWith('Release'))">
-    <DefineConstants>RELEASE</DefineConstants>
+    <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DebugType>embedded</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <NoWarn>1701;1702;0169</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(Configuration.EndsWith('-win')) Or !$(Configuration.Contains('-'))">
+    <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.EndsWith('-linux'))">
@@ -28,9 +33,9 @@
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
-  <PropertyGroup Condition="!$(Configuration.Contains('-'))">
-    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
-    <PlatformTarget>x64</PlatformTarget>
+  <PropertyGroup Condition="$(Configuration.EndsWith('-osx'))">
+    <DefineConstants>$(DefineConstants);OSX</DefineConstants>
+    <PlatformTargets>arm64;x64</PlatformTargets>
   </PropertyGroup>
 
   <ItemGroup>
@@ -51,23 +56,8 @@
     <None Remove="Editors\Model Editor\Data\Models\**" />
   </ItemGroup>
 
-  <!-- The live param-reload / item-gib / AOB-scan code path is Win32-only:
-       it P/Invokes kernel32.dll and relies on ProcessMemoryUtilities.Net.
-       On Linux the ProcessMemoryUtilities.Net package is not restored and
-       these source files are excluded from compilation, so the feature is
-       unavailable there. -->
-  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
-    <Compile Remove="Memory\Kernel32.cs" />
-    <Compile Remove="Memory\Memory.cs" />
-    <Compile Remove="Memory\AOBScanner.cs" />
-    <Compile Remove="Memory\AOBReader.cs" />
-    <Compile Remove="Memory\RequestFileReload.cs" />
-    <Compile Remove="Editors\Param Editor\Tools\Memory\SoulsMemoryHandler.cs" />
-    <Compile Remove="Editors\Param Editor\Tools\Memory\ParamReloader.cs" />
-    <Compile Remove="Editors\Param Editor\Tools\Memory\ItemGib.cs" />
-  </ItemGroup>
-
   <ItemGroup>
+    <Compile Include="Editors\Map Editor\Enums\EditorDisplayType.cs" />
     <Compile Include="Editors\Map Editor\Enums\EditorVisibilityState.cs" />
     <Compile Include="Editors\Map Editor\Enums\EditorVisibilityType.cs" />
     <Compile Include="Editors\Map Editor\Enums\EntityFilterType.cs" />
@@ -81,12 +71,11 @@
     <Compile Include="Editors\Map Editor\Enums\MapContentViewType.cs" />
     <Compile Include="Editors\Map Editor\Enums\MapDuplicateToMapType.cs" />
     <Compile Include="Editors\Map Editor\Enums\MapEditorContext.cs" />
+    <Compile Include="Editors\Map Editor\Enums\MapFileType.cs" />
     <Compile Include="Editors\Map Editor\Enums\MapValidationType.cs" />
     <Compile Include="Editors\Map Editor\Enums\MsbEntityType.cs" />
-    <Compile Include="Editors\Map Editor\Enums\QueryMapListType.cs" />
     <Compile Include="Editors\Map Editor\Enums\QuerySelectionConditionLogic.cs" />
     <Compile Include="Editors\Map Editor\Enums\ReplicateSquareSideType.cs" />
-    <Compile Include="Editors\Map Editor\Enums\TargetMapGridType.cs" />
     <Compile Include="Editors\Map Editor\Enums\ViewportGridRootAxis.cs" />
     <Compile Include="Editors\Map Editor\Enums\ViewportTargetGridType.cs" />
     <Compile Include="Editors\Map Editor\Enums\WorldMapImageSource.cs" />
@@ -96,31 +85,41 @@
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
     <PackageReference Include="CsvHelper" Version="33.1.0" />
+    <PackageReference Include="DirectXTexNet" Version="1.0.7" />
     <PackageReference Include="DotNext.IO" Version="6.3.0" />
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" />
     <PackageReference Include="Hexa.NET.DirectXTex" Version="2.0.4" />
     <PackageReference Include="NativeFileDialogSharp" Version="0.6.0-alpha" />
-    <PackageReference Include="Octokit" Version="14.0.0" />
     <PackageReference Include="Pfim" Version="0.11.4" />
-    <PackageReference Include="ProcessMemoryUtilities.Net" Version="1.3.4" Condition="'$(OS)' == 'Windows_NT'" />
+    <PackageReference Include="ProcessMemoryUtilities.Net" Version="1.3.4" />
     <PackageReference Include="Silk.NET.OpenGL" Version="2.23.0" />
     <PackageReference Include="Silk.NET.SDL" Version="2.23.0" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="4.0.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.3" />
     <PackageReference Include="System.Drawing.Common" Version="10.0.9" />
     <PackageReference Include="Veldrid.ImageSharp" Version="4.9.0" />
     <PackageReference Include="Vortice.Vulkan" Version="1.8.12" />
+    <!-- Standalone D3D11 device for the Texture Editor's GPU BC6H/BC7 encoder (DirectXTex Compress4) -->
+    <PackageReference Include="Vortice.Direct3D11" Version="2.3.0" />
     <PackageReference Include="Vortice.VulkanMemoryAllocator" Version="1.4.6" />
     <PackageReference Include="Hexa.NET.ImGuizmo" Version="2.2.7" />
     <PackageReference Include="Hexa.NET.ImGui" Version="2.2.7" />
     <PackageReference Include="Hexa.NET.ImNodes" Version="2.2.7" />
     <PackageReference Include="Hexa.NET.ImPlot" Version="2.2.7" />
+    <PackageReference Include="Iced" Version="1.21.0" />
+    <!-- Lua runtime for the Behavior Editor's action script check (HavokScriptCheck) -->
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <!-- MCP server for AI assistants (Utilities/MCP) -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Kestrel for the MCP server (Soapstone's gRPC server already brings it in through Grpc.AspNetCore) -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Andre\Andre.IO\Andre.IO.csproj" />
-    <ProjectReference Include="..\Havok\HKLib.Reflection\Havok.HKLib.Reflection.csproj" />
-    <ProjectReference Include="..\Havok\HKLib.Serialization\Havok.HKLib.Serialization.csproj" />
-    <ProjectReference Include="..\Havok\HKLib\Havok.HKLib.csproj" />
-    <ProjectReference Include="..\Havok\HKX2\Havok.HKX2.csproj" />
+    <ProjectReference Include="..\Havok\Havok.Files\Havok.Files.csproj" />
     <ProjectReference Include="..\Andre\SoapstoneLib\SoapstoneLib\Andre.SoapstoneLib.csproj" />
     <ProjectReference Include="..\Andre\Andre.Formats\Andre.Formats.csproj" />
     <ProjectReference Include="..\Andre\SoulsFormats\SoulsFormats\Andre.SoulsFormats.csproj" />
@@ -131,21 +130,18 @@
     <ProjectReference Include="..\Veldrid\Veldrid.Utilities\Veldrid.Utilities.csproj" />
     <ProjectReference Include="..\Veldrid\Veldrid\Veldrid.csproj" />
     <ProjectReference Include="..\Tracy\Tracy.csproj" />
+    <ProjectReference Include="..\DSLuaDecompiler\LuaDecompilerCore\LuaDecompilerCore.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Editors\Animation Editor\Actions\Behavior\" />
-    <Folder Include="Editors\Animation Editor\Actions\TAE\" />
-    <Folder Include="Editors\Animation Editor\Data\TAE\" />
-    <Folder Include="Editors\Animation Editor\Enums\" />
-    <Folder Include="Editors\Animation Editor\Framework\TAE\" />
-    <Folder Include="Editors\Animation Editor\Tools\Behavior\" />
-    <Folder Include="Editors\Animation Editor\Tools\TAE\" />
     <Folder Include="Editors\File Browser\Actions\" />
     <Folder Include="Editors\File Browser\Data\" />
     <Folder Include="Editors\File Browser\Utils\" />
-    <Folder Include="Editors\Map Data Editor\JSON\" />
-    <Folder Include="Editors\Map Data Editor\Tools\" />
+    <Folder Include="Editors\Time Act Editor\Actions\" />
+    <Folder Include="Editors\Time Act Editor\Enums\" />
+    <Folder Include="Editors\Time Act Editor\JSON\" />
+    <Folder Include="Editors\Time Act Editor\Utils\" />
+    <Folder Include="Editors\Time Act Editor\Tools\" />
   </ItemGroup>
 
   <ItemGroup>

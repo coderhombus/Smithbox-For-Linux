@@ -53,18 +53,21 @@ public class StayParamFieldWindow
 
     public void DisplayTitle()
     {
-        GUI.SimpleHeader(
+        GUI.TitleHeader(
             LOC.Get("PARAM_SP_FieldWindow_Title"),
             LOC.Get("PARAM_SP_FieldWindow_Title_TT"));
     }
 
     private void DisplayHeader(bool isActiveView)
     {
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild("StayParamFieldListHeaderSection", searchHeight, ImGuiChildFlags.Borders);
+        ImGui.BeginChild("StayParamFieldListHeaderSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
         if (_searchFilterTerm != null)
         {
+            // Collapse / stretch toggle, shared with the other editors' search bars
+            ImGui.AlignTextToFramePadding();
+            EditorFilters.DisplaySearchbarSizeToggle();
+
             if (isActiveView && InputManager.IsPressed(KeybindID.ParamEditor_Focus_Searchbar))
             {
                 ImGui.SetKeyboardFocusHere();
@@ -72,6 +75,7 @@ public class StayParamFieldWindow
 
             // Field search
             ImGui.AlignTextToFramePadding();
+            EditorFilters.ApplySearchbarWidth();
             ImGui.InputTextWithHint("##fieldSearch", LOC.Get("PARAM_SP_FieldWindow_Search_Hint"), ref _searchFilterTerm,
                 255);
             GUI.Tooltip(
@@ -82,40 +86,54 @@ public class StayParamFieldWindow
 
             if (ImGui.Button($"{Icons.Book}"))
             {
-                if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Source)
+                if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Source)
                 {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
                 }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Community)
+                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Community)
                 {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
                 }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Source_Community)
+                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Source_Community)
                 {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
                 }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Community_Source)
+                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Community_Source)
                 {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
                 }
             }
 
             GUI.Tooltip(
-                LOC.Get("PARAM_SP_FieldWindow_FieldNameMode_Hint", LOC.Get(CFG.Current.ParamEditor_FieldNameMode.GetDisplayName())));
+                LOC.Get("PARAM_SP_FieldWindow_FieldNameMode_Hint", LOC.Get(CFG.Current.ParamEditor.ParamEditor_FieldNameMode.GetDisplayName())));
 
             // Toggle Field Padding
             ImGui.SameLine();
 
             if (ImGui.Button($"{Icons.Hubzilla}"))
             {
-                CFG.Current.ParamEditor_Field_List_Display_Padding = !CFG.Current.ParamEditor_Field_List_Display_Padding;
+                CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding = !CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding;
             }
 
             var fieldPaddingMode = LOC.Get("PARAM_SP_FieldWindow_FieldPadding_Visible");
-            if (!CFG.Current.ParamEditor_Field_List_Display_Padding)
+            if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding)
                 fieldPaddingMode = LOC.Get("PARAM_SP_FieldWindow_FieldPadding_Hidden");
 
             GUI.Tooltip(LOC.Get("PARAM_SP_FieldWindow_FieldPadding_Hint", fieldPaddingMode));
+
+            // Toggle: Display Vanilla Columns
+            GUI.DisplayToggleButton("stayVanillaColToggle", Icons.AddressBook,
+                ref CFG.Current.ParamEditor.Param_ShowVanillaColumn,
+                "PARAM_FieldWindow_VanillaCol_Hidden",
+                "PARAM_FieldWindow_VanillaCol_Visible",
+                "PARAM_FieldWindow_VanillaCol_Hint");
+
+            // Toggle: Display Modified Background
+            GUI.DisplayToggleButton("stayModifiedBackgroundToggle", Icons.Bars,
+                ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg,
+                "PARAM_FieldWindow_ModifiedBg_Hidden",
+                "PARAM_FieldWindow_ModifiedBg_Visible",
+                "PARAM_FieldWindow_ModifiedBg_Hint");
         }
 
         ImGui.EndChild();
@@ -136,13 +154,16 @@ public class StayParamFieldWindow
     // Default field display
     public void DisplayFlatTable(bool isActiveView, string activeParam, StructParam stayParam, ParamMeta meta, ParamAnnotationEntry annotations, ref int imguiId)
     {
+        // Vanilla Stay Param, for comparison
+        var vanillaStayParam = Project.Handler.ParamData.VanillaBank?.StayParams.GetValueOrDefault(activeParam);
+
         // Determine column count
-        var columnCount = 2;
+        var columnCount = CFG.Current.ParamEditor.Param_ShowVanillaColumn ? 3 : 2;
 
         // Field Table
         if (EditorTableUtils.ImGuiTableStdColumns("StayParamFieldsT", columnCount, false))
         {
-            List<string> fieldOrder = meta is { AlternateOrder: not null } && CFG.Current.ParamEditor_Field_List_Allow_Rearrangement
+            List<string> fieldOrder = meta is { AlternateOrder: not null } && CFG.Current.ParamEditor.ParamEditor_Field_List_Allow_Rearrangement
                 ? [.. meta.AlternateOrder]
                 : [];
 
@@ -155,7 +176,7 @@ public class StayParamFieldWindow
             }
 
             if (meta != null
-                && CFG.Current.ParamEditor_Field_List_Allow_Rearrangement
+                && CFG.Current.ParamEditor.ParamEditor_Field_List_Allow_Rearrangement
                 && (meta is { AlternateOrder: null } || meta.AlternateOrder.Count != fieldOrder.Count))
             {
                 meta.AlternateOrder = [.. fieldOrder];
@@ -175,7 +196,7 @@ public class StayParamFieldWindow
 
                 object newval = null;
 
-                if (!CFG.Current.ParamEditor_Field_List_Display_Padding && metaContext.IsPadding)
+                if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding && metaContext.IsPadding)
                 {
                     continue;
                 }
@@ -230,11 +251,28 @@ public class StayParamFieldWindow
                 //------------------------------
                 // Value Column
                 //------------------------------
+                var cellValue = field.Value;
+                var vanillaCellValue = vanillaStayParam?[field.Def.InternalName]?.Value;
+                var fieldDiff = ParamUtils.IsValueDiff(ref cellValue, ref vanillaCellValue, propType);
+
                 if (ImGui.TableNextColumn())
                 {
                     bool pushedStyle = false;
 
-                    if (metaContext.HasAnyReferenceElements())
+                    if (fieldDiff)
+                    {
+                        if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg)
+                        {
+                            ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ParamDiffBackgroundColor);
+                        }
+                        else
+                        {
+                            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Vanilla_Modified_Text);
+                        }
+
+                        pushedStyle = true;
+                    }
+                    else if (metaContext.HasAnyReferenceElements())
                     {
                         ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_IsRef_Text);
                         pushedStyle = true;
@@ -252,6 +290,18 @@ public class StayParamFieldWindow
                     {
                         ImGui.PopStyleColor();
                     }
+                }
+
+                //------------------------------
+                // Vanilla Stay Param Value Column
+                //------------------------------
+                if (CFG.Current.ParamEditor.Param_ShowVanillaColumn && ImGui.TableNextColumn())
+                {
+                    ImGui.AlignTextToFramePadding();
+
+                    var colValue = vanillaCellValue?.ToParamEditorString() ?? "";
+
+                    ImGui.InputText("##colval", ref colValue, 256, ImGuiInputTextFlags.ReadOnly);
                 }
 
                 var committed = ParentView.FieldInputHandler.UpdateProperty(field, 
@@ -278,7 +328,7 @@ public class StayParamFieldWindow
 
         if (!string.IsNullOrWhiteSpace(altName))
         {
-            switch (CFG.Current.ParamEditor_FieldNameMode)
+            switch (CFG.Current.ParamEditor.ParamEditor_FieldNameMode)
             {
                 case ParamFieldNameMode.Source:
                     printedName = internalName;

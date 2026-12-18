@@ -2,52 +2,52 @@
   "Param": "TANK_ARMOUR_PARAM",
   "Type": "TANK_ARMOUR_PARAM",
   "Name": "TANK_ARMOUR_PARAM",
-  "Description": "Defines params related to tank armor movement.",
+  "Description": "Tank leg armour tilt. Every row whose ID is the leg's TankBaseParam row ID tilts one armour joint by the height difference between the front and rear wheels of two wheel pairs.",
   "Fields": [
     {
       "Field": "baseBoneName",
       "Name": "Base Bone Name",
-      "Description": "Name of the base joint"
+      "Description": "Joint tilted by this row. The name is appended to the leg model's joint prefix."
     },
     {
       "Field": "beltBoneName",
       "Name": "Belt Bone Name",
-      "Description": "Name of the belt joint"
+      "Description": "Name of the belt (track) joint."
     },
     {
       "Field": "refSusAIndex_0",
-      "Name": "Wheel Tilt Index A",
-      "Description": "Wheel index for tilt calculation"
+      "Name": "Wheel Tilt Index A: Front",
+      "Description": "Front wheel of pair A. Wheel index = position of the wheel among the TankWheelParam rows with the same ID, from 0."
     },
     {
       "Field": "refSusAIndex_1",
-      "Name": "Wheel Tilt Index A",
-      "Description": "Wheel index for tilt calculation"
+      "Name": "Wheel Tilt Index A: Rear",
+      "Description": "Rear wheel of pair A. Wheel index = position of the wheel among the TankWheelParam rows with the same ID, from 0."
     },
     {
       "Field": "refSusBIndex_0",
-      "Name": "Wheel Tilt Index B",
-      "Description": "Wheel index for tilt calculation"
+      "Name": "Wheel Tilt Index B: Front",
+      "Description": "Front wheel of pair B. The larger of the A and B tilts is used."
     },
     {
       "Field": "refSusBIndex_1",
-      "Name": "Wheel Tilt Index B",
-      "Description": "Wheel index for tilt calculation"
+      "Name": "Wheel Tilt Index B: Rear",
+      "Description": "Rear wheel of pair B. The larger of the A and B tilts is used."
     },
     {
       "Field": "frontBackLength",
       "Name": "Suspension Distance",
-      "Description": "Length between suspensions, in meters."
+      "Description": "Front-to-rear distance used to turn the wheels' height difference into a tilt angle. In metres. The tilt is limited to ±2.5 degrees."
     },
     {
       "Field": "applyRate",
       "Name": "Application Rate %",
-      "Description": "The rate at which to apply these parameters."
+      "Description": "Multiplier on the tilt applied to the joint. 1: full tilt. 0: none."
     },
     {
       "Field": "BoneAxis",
       "Name": "Bone Axis",
-      "Description": "The axis on which to apply these parameters."
+      "Description": "Axis the joint tilts around."
     },
     {
       "Field": "pad7",

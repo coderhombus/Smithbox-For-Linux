@@ -7,42 +7,47 @@
     {
       "Field": "characterId",
       "Name": "Character ID",
-      "Description": "The character this affects."
+      "Description": "Character (model number, c0000 = player) whose parts this row defines; rows are grouped per character by Part Index."
     },
     {
-      "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Field": "partIndex",
+      "Name": "Part Index",
+      "Description": "Which of the character's breakable parts (0-6) this row defines. A character can have up to 7 rows, one per index; 7 or more: the row is ignored."
     },
     {
       "Field": "healthPercentDamage",
-      "Name": "Trigger Damage Rate",
-      "Description": "How much percent health to remove when triggered"
+      "Name": "Break Damage (% of Max HP)",
+      "Description": "When the marked part's damage threshold is used up, the character takes this % of its max HP as extra damage (0-255)."
     },
     {
       "Field": "healthPercentTrigger",
-      "Name": "Damage Amount to Trigger",
-      "Description": "How much percent health must be removed to trigger"
+      "Name": "Break Threshold (% of Max HP)",
+      "Description": "Damage to the marked part needed to break it, as % of the character's max HP (0-255)."
+    },
+    {
+      "Field": "pad_07",
+      "Name": "",
+      "Description": ""
     },
     {
       "Field": "damageTakenRate",
       "Name": "Damage Taken Rate",
-      "Description": "How much extra damage character takes when affected"
+      "Description": "Damage multiplier on hits to the marked part."
     },
     {
       "Field": "animationId",
-      "Name": "Animation ID",
-      "Description": "Animation to play when weak point triggers"
+      "Name": "Break Animation ID",
+      "Description": "Animation the character plays when the marked part breaks."
     },
     {
       "Field": "dummyPolyId",
       "Name": "Dummy Poly Id",
-      "Description": "Dummy poly the marking signal attaches to"
+      "Description": "Dummy poly of the part that the marking attaches to; hits are matched to the part by it."
     },
     {
       "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Stored with the part's state next to Dummy Poly ID. Its effect is not known."
     }
   ]
 }

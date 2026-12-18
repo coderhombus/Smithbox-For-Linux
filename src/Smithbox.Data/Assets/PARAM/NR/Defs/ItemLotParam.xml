@@ -512,28 +512,35 @@
     </Field>
     
     <!-- Pre 1.02 -->
-    <Field Def="dummy8 endPadding[66]" RemovedVersion="10200000"/>
+    <Field Def="dummy8 endPadding_100[2]" RemovedVersion="10100000"/>
+    <Field Def="dummy8 endPadding[66]" FirstVersion="10100000" RemovedVersion="10200000"/>
     
     <!-- Post 1.02 -->
     <Field Def="dummy8 midstPadding[2]" FirstVersion="10200000"/>
     
-    <Field Def="s32 lotActionButtonTypeA_01" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_02" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_03" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_04" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_05" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_06" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_07" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeA_08" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_01" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_02" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_03" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_04" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_05" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_06" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_07" FirstVersion="10200000"/>
-    <Field Def="s32 lotActionButtonTypeB_08" FirstVersion="10200000"/>
-    <Field Def="s32 unk_16" FirstVersion="10200000"/>
-    <Field Def="s32 unk_17" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId01" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId02" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId03" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId04" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId05" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId06" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId07" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemEnableFlagId08" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId01" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId02" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId03" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId04" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId05" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId06" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId07" FirstVersion="10200000"/>
+    <Field Def="s32 lotItemDisableFlagId08" FirstVersion="10200000"/>
+    <Field Def="u8 customWeaponAttachTableType01 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType02 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType03 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType04 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType05 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType06 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType07 = 255" FirstVersion="10200000" />
+    <Field Def="u8 customWeaponAttachTableType08 = 255" FirstVersion="10200000" />
   </Fields>
 </PARAMDEF>

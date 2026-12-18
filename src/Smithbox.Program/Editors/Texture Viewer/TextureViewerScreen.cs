@@ -3,6 +3,7 @@ using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace StudioCore.Editors.TextureViewer;
@@ -16,6 +17,9 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
     public TexShortcuts Shortcuts;
     public TexCommandQueue CommandQueue;
 
+    /// <summary>Textures copied with Copy, for Paste into any PC TPF in any view.</summary>
+    public List<TextureState> TextureClipboard = new();
+
     public TextureViewerScreen(ProjectEntry project)
     {
         Project = project;
@@ -26,7 +30,8 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
         Shortcuts = new TexShortcuts(this, Project);
     }
 
-    public string EditorName => "";
+    // Shown by the unsaved changes prompt
+    public string EditorName => LOC.Get("TEXVIEW_Texture_Viewer_Stub");
     public string CommandEndpoint => "texture";
     public string SaveType => "Texture";
     public string WindowName => "";
@@ -54,10 +59,19 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
 
             //OptionsMenu();
 
+            if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
+            {
+                ImGui.Separator();
+
+                ImGui.Text(LOC.Get("SYS_OpenGL_Texture_Viewer_Blocked"));
+            }
+
             ImGui.EndMenuBar();
         }
 
         var dsid = ImGui.GetID("DockSpace_TextureViewer");
+        GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.TexViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_TextureViewer);
 
         ViewHandler.HandleViews(dsid);
@@ -65,8 +79,10 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
 
     public void FileMenu()
     {
+        // File
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_File")}##fileMenuHeader"))
         {
+            // Save
             if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Save")}##saveAction", $"{InputManager.GetHint(KeybindID.Save)}"))
             {
                 Save();
@@ -80,6 +96,7 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
     {
         var activeView = ViewHandler.ActiveView;
 
+        // Edit
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Edit")}##editMenuHeader"))
         {
             if (activeView != null)
@@ -122,15 +139,21 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
         {
             if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_Menubar_Toggle_View_Properties")}##propertiesViewToggle"))
             {
-                CFG.Current.Interface_TextureViewer_Properties = !CFG.Current.Interface_TextureViewer_Properties;
+                CFG.Current.Interface.Interface_TextureViewer_Properties = !CFG.Current.Interface.Interface_TextureViewer_Properties;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextureViewer_Properties);
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_TextureViewer_Properties);
+
+            if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_Menubar_Toggle_View_Layout")}##layoutViewToggle"))
+            {
+                CFG.Current.Interface.Interface_TextureViewer_Layout = !CFG.Current.Interface.Interface_TextureViewer_Layout;
+            }
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_TextureViewer_Layout);
 
             if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_Menubar_Toggle_View_Tools")}##toolsViewToggle"))
             {
-                CFG.Current.Interface_TextureViewer_ToolWindow = !CFG.Current.Interface_TextureViewer_ToolWindow;
+                CFG.Current.Interface.Interface_TextureViewer_ToolWindow = !CFG.Current.Interface.Interface_TextureViewer_ToolWindow;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextureViewer_ToolWindow);
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_TextureViewer_ToolWindow);
 
             ImGui.Separator();
 
@@ -150,12 +173,46 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
         }
     }
 
+    /// <summary>
+    /// Writes every container with unsaved texture edits to the project (TextureBank.SaveAll), then the configuration.
+    /// </summary>
     public void Save()
     {
-        // Nothing
+        var bank = Project.Handler?.TextureData?.PrimaryBank;
+
+        if (bank != null && bank.HasUnsavedChanges)
+        {
+            bank.SaveAll();
+        }
+
+        // Menu movies edited in the GFx mode
+        if (bank?.Movies != null && bank.Movies.HasUnsavedChanges)
+        {
+            bank.Movies.SaveAll();
+        }
 
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
+    }
+
+    public void SaveAll()
+    {
+        Save();
+    }
+
+    // Matches what Save writes: every container with an edited TPF
+    public List<string> GetUnsavedFiles()
+    {
+        var bank = Project.Handler?.TextureData?.PrimaryBank;
+        var files = bank?.GetUnsavedFiles() ?? new();
+        if (bank?.Movies != null)
+            files.AddRange(bank.Movies.GetUnsavedFiles());
+        return files;
+    }
+
+    public void SaveUnsaved()
+    {
+        Save();
     }
 
     public void OnResourceLoaded(IResourceHandle handle, int tag)

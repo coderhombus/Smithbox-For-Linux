@@ -19,6 +19,10 @@ public class TextViewHandler
     public TextEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("TextEditorView");
+
     public TextEditorView ViewToClose = null;
 
     public TextViewHandler(TextEditorScreen editor, ProjectEntry project)
@@ -70,6 +74,7 @@ public class TextViewHandler
             TexViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -117,14 +122,14 @@ public class TextViewHandler
 
             displayTitle = $"{displayTitle} [{view.ViewIndex}]";
 
-            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f), ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f) * DPI.UIScale(), ImGuiCond.FirstUseEver);
 
             if (CountViews() == 1)
             {
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditor);
             if (ImGui.Begin($@"{displayTitle}###TextEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -149,11 +154,16 @@ public class TextViewHandler
                         }
                     }
 
-                    ImGui.EndMenu();
+                    // Closes BeginPopupContextItem (was EndMenu, which unbalanced ImGui's stack)
+                    ImGui.EndPopup();
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_TextEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_TextEditorView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

@@ -1,0 +1,1667 @@
+{
+  "Name": "MenuPropertySpecParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "----"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "[Item Common] Name"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "[Item Common] Description"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "[Item Common] Lore Text"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "[Item Common] Weight"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "[Item Common] Sort ID"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "[Item Common] Description 2"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "[Item Common] Held Count"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "[Item Common] Held Count_Max Value"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "[Item Common] Storage Count"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "[Item Common] Storage Count_Max Value"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "[Item Common] Required Runes"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "[Item Common] Souls Gained"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "[Item Common] Shop Lineup Name"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "[Item Common] Shop Lineup Description"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "[Item Common] Shop Lineup Lore"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "[Item Common] Set Sale Name"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "[Item Common] Material 1: Name"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "[Item Common] Material 1: Required Amount"
+      ]
+    },
+    {
+      "ID": 152,
+      "Entries": [
+        "[Item Common] Material 1: Held Count"
+      ]
+    },
+    {
+      "ID": 153,
+      "Entries": [
+        "[Item Common] Material 1: Description 2"
+      ]
+    },
+    {
+      "ID": 155,
+      "Entries": [
+        "[Item Common] Material 2: Name"
+      ]
+    },
+    {
+      "ID": 156,
+      "Entries": [
+        "[Item Common] Material 2: Required Amount"
+      ]
+    },
+    {
+      "ID": 157,
+      "Entries": [
+        "[Item Common] Material 2: Held Count"
+      ]
+    },
+    {
+      "ID": 158,
+      "Entries": [
+        "[Item Common] Material 2: Description 2"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "[Item Common] Material 3: Name"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "[Item Common] Material 3: Required Amount"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "[Item Common] Material 3: Held Count"
+      ]
+    },
+    {
+      "ID": 163,
+      "Entries": [
+        "[Item Common] Material 3: Description 2"
+      ]
+    },
+    {
+      "ID": 165,
+      "Entries": [
+        "[Item Common] Material 4: Name"
+      ]
+    },
+    {
+      "ID": 166,
+      "Entries": [
+        "[Item Common] Material 4: Required Amount"
+      ]
+    },
+    {
+      "ID": 167,
+      "Entries": [
+        "[Item Common] Material 4: Held Count"
+      ]
+    },
+    {
+      "ID": 168,
+      "Entries": [
+        "[Item Common] Material 4: Description 2"
+      ]
+    },
+    {
+      "ID": 199,
+      "Entries": [
+        "[Item Common] Name (Original Text)"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "[Tools] Consumption Type on Use"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "[Tools] Attribute Scaling Strength"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "[Tools] Attribute Scaling Dexterity"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "[Tools] Attribute Scaling Intelligence"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "[Tools] Attribute Scaling Faith"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "[Tools] Attribute Scaling Luck"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "[Tools] HP Cost"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "[Tools] FP Cost"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "[Tools] Pot Type"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "[Tools] Pot Items Held"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "[Tools] Pot Item Max Held"
+      ]
+    },
+    {
+      "ID": 223,
+      "Entries": [
+        "[Tools] Pot Item Craftable Count"
+      ]
+    },
+    {
+      "ID": 235,
+      "Entries": [
+        "[Tools] Required Player Level"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "[Weapon] Weapon Type"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "[Weapon] Attack Element"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "[Weapon] Ash of War Name"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "[Weapon] Attack Power: Physics"
+      ]
+    },
+    {
+      "ID": 311,
+      "Entries": [
+        "[Weapon] Attack Power: Magic"
+      ]
+    },
+    {
+      "ID": 312,
+      "Entries": [
+        "[Weapon] Attack Power: Flame"
+      ]
+    },
+    {
+      "ID": 313,
+      "Entries": [
+        "[Weapon] Attack Power: Lightning"
+      ]
+    },
+    {
+      "ID": 314,
+      "Entries": [
+        "[Weapon] Attack Power: Dark"
+      ]
+    },
+    {
+      "ID": 315,
+      "Entries": [
+        "[Weapon] Added Attack Power: Physics"
+      ]
+    },
+    {
+      "ID": 316,
+      "Entries": [
+        "[Weapon] Added Attack Power: Magic"
+      ]
+    },
+    {
+      "ID": 317,
+      "Entries": [
+        "[Weapon] Added Attack Power: Flame"
+      ]
+    },
+    {
+      "ID": 318,
+      "Entries": [
+        "[Weapon] Added Attack Power: Lightning"
+      ]
+    },
+    {
+      "ID": 319,
+      "Entries": [
+        "[Weapon] Added Attack Power: Dark"
+      ]
+    },
+    {
+      "ID": 320,
+      "Entries": [
+        "[Weapon] Range"
+      ]
+    },
+    {
+      "ID": 321,
+      "Entries": [
+        "[Weapon] Magic Power Correction"
+      ]
+    },
+    {
+      "ID": 322,
+      "Entries": [
+        "[Weapon] Critical"
+      ]
+    },
+    {
+      "ID": 326,
+      "Entries": [
+        "[Weapon] Special Effect: Plague"
+      ]
+    },
+    {
+      "ID": 327,
+      "Entries": [
+        "[Weapon] Special Effect: Instant Death"
+      ]
+    },
+    {
+      "ID": 328,
+      "Entries": [
+        "[Weapon] Special Effect: Sleep"
+      ]
+    },
+    {
+      "ID": 329,
+      "Entries": [
+        "[Weapon] Special Effect: Frenzy"
+      ]
+    },
+    {
+      "ID": 330,
+      "Entries": [
+        "[Weapon] Special Effect: Poison"
+      ]
+    },
+    {
+      "ID": 331,
+      "Entries": [
+        "[Weapon] Special Effect: Bleed"
+      ]
+    },
+    {
+      "ID": 332,
+      "Entries": [
+        "[Weapon] Special Effect: Sacred"
+      ]
+    },
+    {
+      "ID": 333,
+      "Entries": [
+        "[Weapon] Special Effect: Heresy"
+      ]
+    },
+    {
+      "ID": 334,
+      "Entries": [
+        "[Weapon] Special Effect: Frost"
+      ]
+    },
+    {
+      "ID": 338,
+      "Entries": [
+        "[Weapon] Sorcery Scaling"
+      ]
+    },
+    {
+      "ID": 339,
+      "Entries": [
+        "[Weapon] Incantation Scaling"
+      ]
+    },
+    {
+      "ID": 340,
+      "Entries": [
+        "[Weapon] Damage Negation Rate: Physics"
+      ]
+    },
+    {
+      "ID": 341,
+      "Entries": [
+        "[Weapon] Damage Negation Rate: Magic"
+      ]
+    },
+    {
+      "ID": 342,
+      "Entries": [
+        "[Weapon] Damage Negation Rate: Flame"
+      ]
+    },
+    {
+      "ID": 343,
+      "Entries": [
+        "[Weapon] Damage Negation Rate: Lightning"
+      ]
+    },
+    {
+      "ID": 344,
+      "Entries": [
+        "[Weapon] Damage Negation Rate: Dark"
+      ]
+    },
+    {
+      "ID": 345,
+      "Entries": [
+        "[Weapon] Added Damage Negation Rate: Physics"
+      ]
+    },
+    {
+      "ID": 346,
+      "Entries": [
+        "[Weapon] Added Damage Negation Rate: Magic"
+      ]
+    },
+    {
+      "ID": 347,
+      "Entries": [
+        "[Weapon] Added Damage Negation Rate: Flame"
+      ]
+    },
+    {
+      "ID": 348,
+      "Entries": [
+        "[Weapon] Added Damage Negation Rate: Lightning"
+      ]
+    },
+    {
+      "ID": 349,
+      "Entries": [
+        "[Weapon] Added Damage Negation Rate: Dark"
+      ]
+    },
+    {
+      "ID": 350,
+      "Entries": [
+        "[Weapon] Receiving Ability"
+      ]
+    },
+    {
+      "ID": 351,
+      "Entries": [
+        "[Weapon] Additive Receiving Ability"
+      ]
+    },
+    {
+      "ID": 360,
+      "Entries": [
+        "[Weapon] Required Attributes: Strength"
+      ]
+    },
+    {
+      "ID": 361,
+      "Entries": [
+        "[Weapon] Required Attributes: Dexterity"
+      ]
+    },
+    {
+      "ID": 362,
+      "Entries": [
+        "[Weapon] Required Attributes: Intelligence"
+      ]
+    },
+    {
+      "ID": 363,
+      "Entries": [
+        "[Weapon] Required Attributes: Faith"
+      ]
+    },
+    {
+      "ID": 364,
+      "Entries": [
+        "[Weapon] Required Attributes: Luck"
+      ]
+    },
+    {
+      "ID": 365,
+      "Entries": [
+        "[Weapon] Ability Unlock Stat Value: Strength"
+      ]
+    },
+    {
+      "ID": 366,
+      "Entries": [
+        "[Weapon] Ability Unlock Stat Value: Dexterity"
+      ]
+    },
+    {
+      "ID": 367,
+      "Entries": [
+        "[Weapon] Ability Unlock Stat Value: Intelligence"
+      ]
+    },
+    {
+      "ID": 368,
+      "Entries": [
+        "[Weapon] Ability Unlock Stat Value: Faith"
+      ]
+    },
+    {
+      "ID": 369,
+      "Entries": [
+        "[Weapon] Ability Unlock Stat Value: Luck"
+      ]
+    },
+    {
+      "ID": 370,
+      "Entries": [
+        "[Weapon] Attribute Scaling: Strength"
+      ]
+    },
+    {
+      "ID": 371,
+      "Entries": [
+        "[Weapon] Attribute Scaling: Dexterity"
+      ]
+    },
+    {
+      "ID": 372,
+      "Entries": [
+        "[Weapon] Attribute Scaling: Intelligence"
+      ]
+    },
+    {
+      "ID": 373,
+      "Entries": [
+        "[Weapon] Attribute Scaling: Faith"
+      ]
+    },
+    {
+      "ID": 374,
+      "Entries": [
+        "[Weapon] Attribute Scaling: Luck"
+      ]
+    },
+    {
+      "ID": 380,
+      "Entries": [
+        "[Weapon] Durability Current Value"
+      ]
+    },
+    {
+      "ID": 381,
+      "Entries": [
+        "[Weapon] Durability Max Value"
+      ]
+    },
+    {
+      "ID": 385,
+      "Entries": [
+        "[Weapon] Additional Effect 1 (Top-Aligned)"
+      ]
+    },
+    {
+      "ID": 386,
+      "Entries": [
+        "[Weapon] Additional Effect 2 (Top-Aligned)"
+      ]
+    },
+    {
+      "ID": 387,
+      "Entries": [
+        "[Weapon] Additional Effect 3 (Top-Aligned)"
+      ]
+    },
+    {
+      "ID": 388,
+      "Entries": [
+        "[Weapon] Additional Effect 4 (Top-Aligned)"
+      ]
+    },
+    {
+      "ID": 389,
+      "Entries": [
+        "[Weapon] Additional Effect 5 (Top-Aligned)"
+      ]
+    },
+    {
+      "ID": 390,
+      "Entries": [
+        "[Weapon] Skill Point Cost: L1"
+      ]
+    },
+    {
+      "ID": 391,
+      "Entries": [
+        "[Weapon] Skill FP Cost: L2"
+      ]
+    },
+    {
+      "ID": 392,
+      "Entries": [
+        "[Weapon] Skill FP Cost: R1"
+      ]
+    },
+    {
+      "ID": 393,
+      "Entries": [
+        "[Weapon] Skill FP Cost: R2"
+      ]
+    },
+    {
+      "ID": 395,
+      "Entries": [
+        "[Weapon] Unique Effect 1"
+      ]
+    },
+    {
+      "ID": 396,
+      "Entries": [
+        "[Weapon] Unique Effect 2"
+      ]
+    },
+    {
+      "ID": 397,
+      "Entries": [
+        "[Weapon] Unique Effect 3"
+      ]
+    },
+    {
+      "ID": 398,
+      "Entries": [
+        "[Weapon] Ash Effect 1"
+      ]
+    },
+    {
+      "ID": 399,
+      "Entries": [
+        "[Weapon] Ash Effect 2"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "[Armor] Defense: Physics"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "[Armor] Defense: Physics vs Strike"
+      ]
+    },
+    {
+      "ID": 402,
+      "Entries": [
+        "[Armor] Defense: Physics vs Slash"
+      ]
+    },
+    {
+      "ID": 403,
+      "Entries": [
+        "[Armor] Defense: Physics vs Pierce"
+      ]
+    },
+    {
+      "ID": 404,
+      "Entries": [
+        "[Armor] Defense: Magic"
+      ]
+    },
+    {
+      "ID": 405,
+      "Entries": [
+        "[Armor] Defense: Flame"
+      ]
+    },
+    {
+      "ID": 406,
+      "Entries": [
+        "[Armor] Defense: Lightning"
+      ]
+    },
+    {
+      "ID": 411,
+      "Entries": [
+        "[Armor] Resistance: Poison"
+      ]
+    },
+    {
+      "ID": 412,
+      "Entries": [
+        "[Armor] Resistance: Bleed"
+      ]
+    },
+    {
+      "ID": 413,
+      "Entries": [
+        "[Armor] Resistance: Curse"
+      ]
+    },
+    {
+      "ID": 414,
+      "Entries": [
+        "[Armor] Resistance: Plague"
+      ]
+    },
+    {
+      "ID": 415,
+      "Entries": [
+        "[Armor] Resistance: Frost"
+      ]
+    },
+    {
+      "ID": 416,
+      "Entries": [
+        "[Armor] Resistance: Sleep"
+      ]
+    },
+    {
+      "ID": 417,
+      "Entries": [
+        "[Armor] Resistance: Frenzy"
+      ]
+    },
+    {
+      "ID": 418,
+      "Entries": [
+        "[Armor] Poise"
+      ]
+    },
+    {
+      "ID": 420,
+      "Entries": [
+        "[Armor] Durability Current Value"
+      ]
+    },
+    {
+      "ID": 421,
+      "Entries": [
+        "[Armor] Durability Max Value"
+      ]
+    },
+    {
+      "ID": 430,
+      "Entries": [
+        "[Armor] Damage Negation: Physics"
+      ]
+    },
+    {
+      "ID": 431,
+      "Entries": [
+        "[Armor] Damage Negation: Physics vs Strike"
+      ]
+    },
+    {
+      "ID": 432,
+      "Entries": [
+        "[Armor] Damage Negation: Physics vs Slash"
+      ]
+    },
+    {
+      "ID": 433,
+      "Entries": [
+        "[Armor] Damage Negation: Physics vs Pierce"
+      ]
+    },
+    {
+      "ID": 434,
+      "Entries": [
+        "[Armor] Damage Negation: Magic"
+      ]
+    },
+    {
+      "ID": 435,
+      "Entries": [
+        "[Armor] Damage Negation: Flame"
+      ]
+    },
+    {
+      "ID": 436,
+      "Entries": [
+        "[Armor] Damage Negation: Lightning"
+      ]
+    },
+    {
+      "ID": 437,
+      "Entries": [
+        "[Armor] Damage Negation: Dark"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "[Spells] Spell Type"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "[Spells] Attack Element"
+      ]
+    },
+    {
+      "ID": 502,
+      "Entries": [
+        "[Spells] Slots Used"
+      ]
+    },
+    {
+      "ID": 503,
+      "Entries": [
+        "[Spells] Use Count"
+      ]
+    },
+    {
+      "ID": 504,
+      "Entries": [
+        "[Spells] Required Attributes Intelligence"
+      ]
+    },
+    {
+      "ID": 505,
+      "Entries": [
+        "[Spells] Required Attributes Faith"
+      ]
+    },
+    {
+      "ID": 506,
+      "Entries": [
+        "[Spells] Required Attributes Luck"
+      ]
+    },
+    {
+      "ID": 520,
+      "Entries": [
+        "[Spells] FP Cost"
+      ]
+    },
+    {
+      "ID": 521,
+      "Entries": [
+        "[Spells] FP Cost: Loop"
+      ]
+    },
+    {
+      "ID": 600,
+      "Entries": [
+        "[Arrow] Weapon Type"
+      ]
+    },
+    {
+      "ID": 601,
+      "Entries": [
+        "[Arrow] Attack Element"
+      ]
+    },
+    {
+      "ID": 610,
+      "Entries": [
+        "[Arrow] Attack Power: Physics"
+      ]
+    },
+    {
+      "ID": 611,
+      "Entries": [
+        "[Arrow] Attack Power: Magic"
+      ]
+    },
+    {
+      "ID": 612,
+      "Entries": [
+        "[Arrow] Attack Power: Flame"
+      ]
+    },
+    {
+      "ID": 613,
+      "Entries": [
+        "[Arrow] Attack Power: Lightning"
+      ]
+    },
+    {
+      "ID": 614,
+      "Entries": [
+        "[Arrow] Critical"
+      ]
+    },
+    {
+      "ID": 615,
+      "Entries": [
+        "[Arrow] Attack Power: Dark"
+      ]
+    },
+    {
+      "ID": 620,
+      "Entries": [
+        "[Arrow] Special Effect: Poison"
+      ]
+    },
+    {
+      "ID": 621,
+      "Entries": [
+        "[Arrow] Special Effect: Bleed"
+      ]
+    },
+    {
+      "ID": 622,
+      "Entries": [
+        "[Arrow] Special Effect: Sacred"
+      ]
+    },
+    {
+      "ID": 623,
+      "Entries": [
+        "[Arrow] Special Effect: Heresy"
+      ]
+    },
+    {
+      "ID": 624,
+      "Entries": [
+        "[Arrow] Special Effect: Frost"
+      ]
+    },
+    {
+      "ID": 700,
+      "Entries": [
+        "[Elixir] Material 1: Name"
+      ]
+    },
+    {
+      "ID": 701,
+      "Entries": [
+        "[Elixir] Material 1: Description"
+      ]
+    },
+    {
+      "ID": 702,
+      "Entries": [
+        "[Elixir] Material 1: Description 2"
+      ]
+    },
+    {
+      "ID": 710,
+      "Entries": [
+        "[Elixir] Material 2: Name"
+      ]
+    },
+    {
+      "ID": 711,
+      "Entries": [
+        "[Elixir] Material 2: Description"
+      ]
+    },
+    {
+      "ID": 712,
+      "Entries": [
+        "[Elixir] Material 2: Description 2"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "[Magic Stone] Alteration Content"
+      ]
+    },
+    {
+      "ID": 801,
+      "Entries": [
+        "[Magic Stone] Ash of War"
+      ]
+    },
+    {
+      "ID": 802,
+      "Entries": [
+        "[Magic Stone] Supported Weapon Types"
+      ]
+    },
+    {
+      "ID": 803,
+      "Entries": [
+        "[Magic Stone] Default Weapon Type"
+      ]
+    },
+    {
+      "ID": 810,
+      "Entries": [
+        "[Magic Stone] Effect 1"
+      ]
+    },
+    {
+      "ID": 811,
+      "Entries": [
+        "[Magic Stone] Effect 2"
+      ]
+    },
+    {
+      "ID": 820,
+      "Entries": [
+        "[Magic Stone] Skill FP Cost: L2"
+      ]
+    },
+    {
+      "ID": 821,
+      "Entries": [
+        "[Magic Stone] Skill FP Cost: R1"
+      ]
+    },
+    {
+      "ID": 822,
+      "Entries": [
+        "[Magic Stone] Skill FP Cost: R2"
+      ]
+    },
+    {
+      "ID": 900,
+      "Entries": [
+        "[Multiplayer] Cooperation Sign Rank"
+      ]
+    },
+    {
+      "ID": 901,
+      "Entries": [
+        "[Multiplayer] Hostile Sign Rank"
+      ]
+    },
+    {
+      "ID": 902,
+      "Entries": [
+        "[Multiplayer] Invasion A Rank"
+      ]
+    },
+    {
+      "ID": 903,
+      "Entries": [
+        "[Multiplayer] Invasion B Rank"
+      ]
+    },
+    {
+      "ID": 904,
+      "Entries": [
+        "[Multiplayer] Rescue Rank"
+      ]
+    },
+    {
+      "ID": 910,
+      "Entries": [
+        "[Multiplayer] Cooperation Sign Contribution"
+      ]
+    },
+    {
+      "ID": 911,
+      "Entries": [
+        "[Multiplayer] Hostile Sign Contribution"
+      ]
+    },
+    {
+      "ID": 912,
+      "Entries": [
+        "[Multiplayer] Invasion A Contribution"
+      ]
+    },
+    {
+      "ID": 913,
+      "Entries": [
+        "[Multiplayer] Invasion B Contribution"
+      ]
+    },
+    {
+      "ID": 914,
+      "Entries": [
+        "[Multiplayer] Rescue Contribution"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "[PC Basic] Name"
+      ]
+    },
+    {
+      "ID": 10001,
+      "Entries": [
+        "[PC Basic] Sex"
+      ]
+    },
+    {
+      "ID": 10002,
+      "Entries": [
+        "[PC Basic] Origin"
+      ]
+    },
+    {
+      "ID": 10003,
+      "Entries": [
+        "[PC Basic] Keepsake"
+      ]
+    },
+    {
+      "ID": 10004,
+      "Entries": [
+        "[PC Basic] Body Type"
+      ]
+    },
+    {
+      "ID": 10005,
+      "Entries": [
+        "[PC Basic] Face"
+      ]
+    },
+    {
+      "ID": 10006,
+      "Entries": [
+        "[PC Basic] Hairstyle"
+      ]
+    },
+    {
+      "ID": 10007,
+      "Entries": [
+        "[PC Basic] Hair and Eye Color"
+      ]
+    },
+    {
+      "ID": 10008,
+      "Entries": [
+        "[PC Basic] Level"
+      ]
+    },
+    {
+      "ID": 10009,
+      "Entries": [
+        "[PC Basic] Souls Held"
+      ]
+    },
+    {
+      "ID": 10010,
+      "Entries": [
+        "[PC Basic] Required Runes"
+      ]
+    },
+    {
+      "ID": 10011,
+      "Entries": [
+        "[PC Basic] Covenant"
+      ]
+    },
+    {
+      "ID": 10012,
+      "Entries": [
+        "[PC Basic] Age Group"
+      ]
+    },
+    {
+      "ID": 10013,
+      "Entries": [
+        "[PC Basic] Hollowing Level"
+      ]
+    },
+    {
+      "ID": 10014,
+      "Entries": [
+        "[PC Basic] Dragon Communion Cost Held"
+      ]
+    },
+    {
+      "ID": 10020,
+      "Entries": [
+        "[PC Basic] DLC Map Player Upgrade Level"
+      ]
+    },
+    {
+      "ID": 10021,
+      "Entries": [
+        "[PC Basic] DLC Map Buddy Upgrade Level"
+      ]
+    },
+    {
+      "ID": 10100,
+      "Entries": [
+        "[PC Tier 1] Vigor"
+      ]
+    },
+    {
+      "ID": 10101,
+      "Entries": [
+        "[PC Tier 1] Endurance"
+      ]
+    },
+    {
+      "ID": 10102,
+      "Entries": [
+        "[PC Tier 1] Memory"
+      ]
+    },
+    {
+      "ID": 10103,
+      "Entries": [
+        "[PC Tier 1] Strength"
+      ]
+    },
+    {
+      "ID": 10104,
+      "Entries": [
+        "[PC Tier 1] Dexterity"
+      ]
+    },
+    {
+      "ID": 10105,
+      "Entries": [
+        "[PC Tier 1] Vitality"
+      ]
+    },
+    {
+      "ID": 10106,
+      "Entries": [
+        "[PC Tier 1] Intelligence"
+      ]
+    },
+    {
+      "ID": 10107,
+      "Entries": [
+        "[PC Tier 1] Faith"
+      ]
+    },
+    {
+      "ID": 10108,
+      "Entries": [
+        "[PC Tier 1] Humanity"
+      ]
+    },
+    {
+      "ID": 10109,
+      "Entries": [
+        "[PC Tier 1] Luck"
+      ]
+    },
+    {
+      "ID": 10200,
+      "Entries": [
+        "[PC Tier 2] HP Current Value"
+      ]
+    },
+    {
+      "ID": 10201,
+      "Entries": [
+        "[PC Tier 2] HP Max Value"
+      ]
+    },
+    {
+      "ID": 10202,
+      "Entries": [
+        "[PC Tier 2] MP Current Value"
+      ]
+    },
+    {
+      "ID": 10203,
+      "Entries": [
+        "[PC Tier 2] MP Max Value"
+      ]
+    },
+    {
+      "ID": 10204,
+      "Entries": [
+        "[PC Tier 2] Stamina"
+      ]
+    },
+    {
+      "ID": 10205,
+      "Entries": [
+        "[PC Tier 2] Equip Load Current Value"
+      ]
+    },
+    {
+      "ID": 10206,
+      "Entries": [
+        "[PC Tier 2] Equip Load Max Value"
+      ]
+    },
+    {
+      "ID": 10207,
+      "Entries": [
+        "[PC Tier 2] Right Weapon 1 Attack Power"
+      ]
+    },
+    {
+      "ID": 10208,
+      "Entries": [
+        "[PC Tier 2] Right Weapon 2 Attack Power"
+      ]
+    },
+    {
+      "ID": 10209,
+      "Entries": [
+        "[PC Tier 2] Right Weapon 3 Attack Power"
+      ]
+    },
+    {
+      "ID": 10210,
+      "Entries": [
+        "[PC Tier 2] Left Weapon 1 Attack Power"
+      ]
+    },
+    {
+      "ID": 10211,
+      "Entries": [
+        "[PC Tier 2] Left Weapon 2 Attack Power"
+      ]
+    },
+    {
+      "ID": 10212,
+      "Entries": [
+        "[PC Tier 2] Left Weapon 3 Attack Power"
+      ]
+    },
+    {
+      "ID": 10213,
+      "Entries": [
+        "[PC Tier 2] Defense: Physics"
+      ]
+    },
+    {
+      "ID": 10214,
+      "Entries": [
+        "[PC Tier 2] Defense: Physics vs Strike"
+      ]
+    },
+    {
+      "ID": 10215,
+      "Entries": [
+        "[PC Tier 2] Defense: Physics vs Slash"
+      ]
+    },
+    {
+      "ID": 10216,
+      "Entries": [
+        "[PC Tier 2] Defense: Physics vs Pierce"
+      ]
+    },
+    {
+      "ID": 10217,
+      "Entries": [
+        "[PC Tier 2] Defense: Magic"
+      ]
+    },
+    {
+      "ID": 10218,
+      "Entries": [
+        "[PC Tier 2] Defense: Flame"
+      ]
+    },
+    {
+      "ID": 10219,
+      "Entries": [
+        "[PC Tier 2] Defense: Lightning"
+      ]
+    },
+    {
+      "ID": 10224,
+      "Entries": [
+        "[PC Tier 2] Memory Slots"
+      ]
+    },
+    {
+      "ID": 10225,
+      "Entries": [
+        "[PC Tier 2] Item Discovery"
+      ]
+    },
+    {
+      "ID": 10226,
+      "Entries": [
+        "[PC Tier 2] Load Ratio"
+      ]
+    },
+    {
+      "ID": 10228,
+      "Entries": [
+        "[PC Tier 2] Weight Class"
+      ]
+    },
+    {
+      "ID": 10229,
+      "Entries": [
+        "[PC Tier 2] Poise"
+      ]
+    },
+    {
+      "ID": 10242,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Physics"
+      ]
+    },
+    {
+      "ID": 10243,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Magic"
+      ]
+    },
+    {
+      "ID": 10244,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Flame"
+      ]
+    },
+    {
+      "ID": 10245,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Lightning"
+      ]
+    },
+    {
+      "ID": 10258,
+      "Entries": [
+        "[PC Tier 2] Defense: Dark"
+      ]
+    },
+    {
+      "ID": 10259,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Physics vs Strike"
+      ]
+    },
+    {
+      "ID": 10260,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Physics vs Slash"
+      ]
+    },
+    {
+      "ID": 10261,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Physics vs Pierce"
+      ]
+    },
+    {
+      "ID": 10262,
+      "Entries": [
+        "[PC Tier 2] Armor Damage Negation: Dark"
+      ]
+    },
+    {
+      "ID": 10270,
+      "Entries": [
+        "[PC Tier 2] Resistance: Poison"
+      ]
+    },
+    {
+      "ID": 10271,
+      "Entries": [
+        "[PC Tier 2] Resistance: Bleed"
+      ]
+    },
+    {
+      "ID": 10272,
+      "Entries": [
+        "[PC Tier 2] Resistance: Curse"
+      ]
+    },
+    {
+      "ID": 10273,
+      "Entries": [
+        "[PC Tier 2] Resistance: Plague"
+      ]
+    },
+    {
+      "ID": 10274,
+      "Entries": [
+        "[PC Tier 2] Resistance: Frost"
+      ]
+    },
+    {
+      "ID": 10275,
+      "Entries": [
+        "[PC Tier 2] Resistance: Sleep"
+      ]
+    },
+    {
+      "ID": 10276,
+      "Entries": [
+        "[PC Tier 2] Resistance: Frenzy"
+      ]
+    },
+    {
+      "ID": 10280,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Bleed"
+      ]
+    },
+    {
+      "ID": 10281,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Poison"
+      ]
+    },
+    {
+      "ID": 10282,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Plague"
+      ]
+    },
+    {
+      "ID": 10283,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Curse"
+      ]
+    },
+    {
+      "ID": 10284,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Frost"
+      ]
+    },
+    {
+      "ID": 10285,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Sleep"
+      ]
+    },
+    {
+      "ID": 10286,
+      "Entries": [
+        "[PC Tier 2] Armor Resistance: Frenzy"
+      ]
+    },
+    {
+      "ID": 20300,
+      "Entries": [
+        "[Sort] [Weapon] Attack Power: Total"
+      ]
+    },
+    {
+      "ID": 20301,
+      "Entries": [
+        "[Sort] [Weapon] Damage Negation Rate: Total"
+      ]
+    },
+    {
+      "ID": 20302,
+      "Entries": [
+        "[Sort] [Weapon] By Effect"
+      ]
+    },
+    {
+      "ID": 20303,
+      "Entries": [
+        "[Sort] [Weapon] Enhancement Level"
+      ]
+    },
+    {
+      "ID": 20400,
+      "Entries": [
+        "[Sort] [Armor] Damage Negation: Total"
+      ]
+    },
+    {
+      "ID": 20401,
+      "Entries": [
+        "[Sort] [Armor] Resistance: Total"
+      ]
+    },
+    {
+      "ID": 20600,
+      "Entries": [
+        "[Sort] [Arrow] Attack Power: Total"
+      ]
+    },
+    {
+      "ID": 20800,
+      "Entries": [
+        "[Sort] Acquisition Number"
+      ]
+    },
+    {
+      "ID": 20801,
+      "Entries": [
+        "[Sort] Item Type ID"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "[Label] Attribute Scaling"
+      ]
+    },
+    {
+      "ID": 30001,
+      "Entries": [
+        "[Label] Item Source"
+      ]
+    },
+    {
+      "ID": 39999,
+      "Entries": [
+        "[Label] [End]"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "[For PG] Held Count"
+      ]
+    }
+  ]
+}

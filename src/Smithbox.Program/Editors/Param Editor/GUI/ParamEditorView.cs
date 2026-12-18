@@ -6,7 +6,7 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.ParamEditor;
 
 
-public class ParamEditorView
+public class ParamEditorView : IEditorView
 {
     public ParamEditorScreen Editor;
     public ProjectEntry Project;
@@ -22,6 +22,8 @@ public class ParamEditorView
 
     public ParamRowDecorators RowDecorators;
     public ParamFieldDecorators FieldDecorators;
+    public RandomAppearPanel RandomAppearPanel;
+    public MapPlacementPanel MapPlacementPanel;
     public ParamFieldInput FieldInputHandler;
     public MassEdit MassEdit;
 
@@ -43,6 +45,8 @@ public class ParamEditorView
 
         RowDecorators = new ParamRowDecorators(editor, project, this);
         FieldDecorators = new ParamFieldDecorators(editor, project, this);
+        RandomAppearPanel = new RandomAppearPanel(this);
+        MapPlacementPanel = new MapPlacementPanel(this);
         FieldInputHandler = new ParamFieldInput(editor, project, this);
         MassEdit = new MassEdit(editor, project, this);
 
@@ -54,17 +58,38 @@ public class ParamEditorView
         ToolMenu = new ParamToolMenu(this, project);
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: Params, Tables, Rows and Fields as columns left to right
+    /// (Tables only takes room for params shown as table groups; Stay Param fields share the Fields column), and
+    /// the Tools window on the right. Once the layout exists it is left alone. Call right before ImGui.DockSpace.
+    /// The windows are named "&lt;label&gt;###paramEditor_...", so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.22f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.2f, out var paramsId, out var tablesRowsFieldsId);
+        DockLayout.Split(tablesRowsFieldsId, ImGuiDir.Left, 0.45f, out var tablesRowsId, out var fieldsId);
+        DockLayout.Split(tablesRowsId, ImGuiDir.Left, 0.5f, out var tablesId, out var rowsId);
+
+        DockLayout.Dock($"###paramEditor_ParamList_{viewIndex}", paramsId);
+        DockLayout.Dock($"###paramEditor_TableList_{viewIndex}", tablesId);
+        DockLayout.Dock($"###paramEditor_RowList_{viewIndex}", rowsId);
+        DockLayout.Dock($"###paramEditor_FieldList_{viewIndex}", fieldsId);
+        DockLayout.Dock($"###paramEditor_StayParam_FieldList_{viewIndex}", fieldsId);
+        DockLayout.Dock($"###paramEditor_ToolWindow_{viewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         var scrollTo = 0f;
 
         var activeParam = Selection.GetActiveParam();
         Param.Row activeRow = Selection.GetActiveRow();
-
-        if (ParamTableWindow.IsInTableGroupMode(activeParam))
-        {
-
-        }
 
         // Params
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
@@ -74,7 +99,7 @@ public class ParamEditorView
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
 
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            if (IsWindowActivated())
             {
                 FocusManager.SetFocus(EditorFocusContext.ParamEditor_ParamList);
                 Editor.ViewHandler.ActiveView = this;
@@ -86,7 +111,7 @@ public class ParamEditorView
         ImGui.End();
 
         // Tables
-        if (Editor.ViewHandler.ActiveView.Selection.ActiveStayParam == null)
+        if (Selection.ActiveStayParam == null)
         {
             if (ParamTableWindow.IsInTableGroupMode(activeParam))
             {
@@ -97,7 +122,7 @@ public class ParamEditorView
                     var width = ImGui.GetContentRegionAvail().X;
                     var height = ImGui.GetContentRegionAvail().Y;
 
-                    if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+                    if (IsWindowActivated())
                     {
                         FocusManager.SetFocus(EditorFocusContext.ParamEditor_TableList);
                         Editor.ViewHandler.ActiveView = this;
@@ -111,7 +136,7 @@ public class ParamEditorView
         }
 
         // Rows
-        if (Editor.ViewHandler.ActiveView.Selection.ActiveStayParam == null)
+        if (Selection.ActiveStayParam == null)
         {
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_ParamEditorView);
@@ -120,7 +145,7 @@ public class ParamEditorView
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;
 
-                if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+                if (IsWindowActivated())
                 {
                     FocusManager.SetFocus(EditorFocusContext.ParamEditor_RowList);
                     Editor.ViewHandler.ActiveView = this;
@@ -132,7 +157,7 @@ public class ParamEditorView
             ImGui.End();
         }
 
-        if (Editor.ViewHandler.ActiveView.Selection.ActiveStayParam == null)
+        if (Selection.ActiveStayParam == null)
         {
             // Fields
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
@@ -142,7 +167,7 @@ public class ParamEditorView
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;
 
-                if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+                if (IsWindowActivated())
                 {
                     FocusManager.SetFocus(EditorFocusContext.ParamEditor_FieldList);
                     Editor.ViewHandler.ActiveView = this;
@@ -155,7 +180,7 @@ public class ParamEditorView
         }
 
         // Stay Param: Fields
-        if (Editor.ViewHandler.ActiveView.Selection.ActiveStayParam != null)
+        if (Selection.ActiveStayParam != null)
         {
             // Fields
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
@@ -165,7 +190,7 @@ public class ParamEditorView
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;
 
-                if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+                if (IsWindowActivated())
                 {
                     FocusManager.SetFocus(EditorFocusContext.ParamEditor_StayParamFieldList);
                     Editor.ViewHandler.ActiveView = this;
@@ -178,24 +203,40 @@ public class ParamEditorView
         }
 
         // Tools
-        ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
-        ImGui.SetNextWindowClass(ref GUI.DockGroup_ParamEditorView);
-        if (ImGui.Begin($@"{LOC.Get("PARAM_Window_Tool_Window")}###paramEditor_ToolWindow_{viewIndex}", GUI.GetMainWindowFlags()))
+        if (CFG.Current.Interface.Interface_ParamEditor_ToolWindow)
         {
-            var width = ImGui.GetContentRegionAvail().X;
-            var height = ImGui.GetContentRegionAvail().Y;
-
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowClass(ref GUI.DockGroup_ParamEditorView);
+            if (ImGui.Begin($@"{LOC.Get("PARAM_Window_Tool_Window")}###paramEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
             {
-                FocusManager.SetFocus(EditorFocusContext.ParamEditor_Tools);
-                Editor.ViewHandler.ActiveView = this;
+                var width = ImGui.GetContentRegionAvail().X;
+                var height = ImGui.GetContentRegionAvail().Y;
+
+                if (IsWindowActivated())
+                {
+                    FocusManager.SetFocus(EditorFocusContext.ParamEditor_Tools);
+                    Editor.ViewHandler.ActiveView = this;
+                }
+
+                ToolMenu.Draw();
             }
 
-            ToolMenu.Draw();
+            ImGui.End();
         }
+    }
 
-        ImGui.End();
+    /// <summary>
+    /// Whether the current window (or a child of it) should make this the active view: it has keyboard focus,
+    /// or it was just clicked (left or right, so a right-click context menu also acts on this view).
+    /// This used to be "hovered", which made shortcuts act on whichever view the mouse was resting over.
+    /// </summary>
+    private static bool IsWindowActivated()
+    {
+        if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
+            return true;
 
+        return ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows)
+            && (ImGui.IsMouseClicked(ImGuiMouseButton.Left) || ImGui.IsMouseClicked(ImGuiMouseButton.Right));
     }
 
     public ParamData GetParamData()
@@ -213,4 +254,8 @@ public class ParamEditorView
         return Project.Handler.ParamData.VanillaBank;
     }
 
+    public void RefreshDecorators()
+    {
+        RowDecorators.Refresh();
+    }
 }

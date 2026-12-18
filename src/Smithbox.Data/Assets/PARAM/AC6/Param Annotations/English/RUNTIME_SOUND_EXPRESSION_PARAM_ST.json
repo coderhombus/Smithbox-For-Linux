@@ -2,67 +2,67 @@
   "Param": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
   "Type": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
   "Name": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
-  "Description": null,
+  "Description": "Runtime sound conditions evaluated during play. All rows sharing one ID form one expression; the rows are combined with brackets and AND/OR operators, and a row can also drive a sound RTPC from its measured value. RuntimeSoundExpressionParam_Pc is used for the player, _Npc for other characters.",
   "Fields": [
     {
       "Field": "Expression",
-      "Name": "",
-      "Description": ""
+      "Name": "Expression Operator",
+      "Description": "Bit flags: 4 opens a bracket before this row, 8 closes one after it, 1 and 2 are the AND/OR operators that join this row to the next."
     },
     {
       "Field": "RTPC_OnOff",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC Calculation",
+      "Description": "1: the value this row measures also sets the sound's RTPC, mapped onto 0-100 between RTPC Minimum Value and RTPC Maximum Value."
     },
     {
       "Field": "dmy3",
-      "Name": "",
-      "Description": ""
+      "Name": "Reserved",
+      "Description": "Padding."
     },
     {
       "Field": "Eval01_Condition",
-      "Name": "",
-      "Description": ""
+      "Name": "Evaluation 1: Condition",
+      "Description": "What to measure and how to test it. Codes come in groups of five per measurement: +1 passes when the value is at least the Minimum, +2 when it is at most the Maximum, +3 when it is between them, +4 when it is outside them. Some measurements use Dummy Poly A and B; angles are in degrees."
     },
     {
       "Field": "Eval01_MinValue",
-      "Name": "",
-      "Description": ""
+      "Name": "Evaluation 1: Minimum Value",
+      "Description": "Lower bound for the condition test (see Condition)."
     },
     {
       "Field": "Eval01_MaxValue",
-      "Name": "",
-      "Description": ""
+      "Name": "Evaluation 1: Maximum Value",
+      "Description": "Upper bound for the condition test (see Condition)."
     },
     {
       "Field": "Eval01_Dmypoly_A",
-      "Name": "",
-      "Description": ""
+      "Name": "Evaluation 1: Dummy Poly A",
+      "Description": "Dummy poly ID A used by evaluation 1."
     },
     {
       "Field": "Eval01_Dmypoly_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Evaluation 1: Dummy Poly B",
+      "Description": "Dummy poly ID B used by evaluation 1."
     },
     {
       "Field": "RTPC_MinValue",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC Minimum Value",
+      "Description": "Measured value that maps to RTPC 0. Values beyond the range are clamped; a minimum above the maximum inverts the mapping."
     },
     {
       "Field": "RTPC_MaxValue",
-      "Name": "",
-      "Description": ""
+      "Name": "RTPC Maximum Value",
+      "Description": "Measured value that maps to RTPC 100. Values beyond the range are clamped."
     },
     {
       "Field": "ConditionID",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition ID",
+      "Description": "ID of the condition whose fulfilment state is checked."
     },
     {
       "Field": "dmy4",
-      "Name": "",
-      "Description": ""
+      "Name": "Reserved",
+      "Description": "Padding."
     }
   ]
 }

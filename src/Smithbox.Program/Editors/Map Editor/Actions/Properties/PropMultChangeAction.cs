@@ -6,21 +6,42 @@ using System.Reflection;
 
 namespace StudioCore.Editors.MapEditor;
 
-public class PropMultChangeAction : ViewportAction
+public class PropMultChangeAction : ViewportAction, IMapHistoryItem
 {
     private MapEditorView View;
 
     private readonly HashSet<Entity> ChangedEnts = new();
     private readonly List<PropertyChange> Changes = new();
 
+    /// <summary>
+    /// The property changed on every object
+    /// </summary>
+    public string PropertyName { get; }
+
+    /// <summary>
+    /// The objects changed
+    /// </summary>
+    public IReadOnlyCollection<Entity> Entities => ChangedEnts;
+
+    public string Describe()
+    {
+        return LOC.Get("MAP_History_Set_Field", PropertyName, MapHistory.NameObjects(ChangedEnts));
+    }
+
     private bool UpdateRenderMesh = false;
+
+    private readonly List<Entity> ModelChangedEnts = new();
+    private LightAtlasEdit AtlasEdit;
 
     public PropMultChangeAction(MapEditorView view, PropertyInfo prop, HashSet<Entity> changedEnts, object newval,
         int index = -1, int classIndex = -1)
     {
         View = view;
+        PropertyName = prop.Name;
 
-        if(prop.Name == "ModelName")
+        var isModelChange = prop.Name == "ModelName";
+
+        if (isModelChange || CharacterComposition.IsAppearanceProperty(prop.Name))
         {
             UpdateRenderMesh = true;
         }
@@ -28,11 +49,6 @@ public class PropMultChangeAction : ViewportAction
         ChangedEnts = changedEnts;
         foreach (Entity o in changedEnts)
         {
-            if (prop.Name == "ModelName")
-            {
-                o.ModelName = newval.ToString();
-            }
-
             var propObj = PropFinderUtil.FindPropertyObject(prop, o.WrappedObject, index, classIndex, false);
             if (propObj != null)
             {
@@ -68,6 +84,11 @@ public class PropMultChangeAction : ViewportAction
                 }
 
                 Changes.Add(change);
+
+                if (isModelChange && !Equals(change.OldValue, newval))
+                {
+                    ModelChangedEnts.Add(o);
+                }
             }
         }
     }
@@ -105,19 +126,27 @@ public class PropMultChangeAction : ViewportAction
             e.Name = null;
             e.CachedAliasName = null;
 
-            if (UpdateRenderMesh)
+            if (UpdateRenderMesh && e is MsbEntity msbEnt)
             {
-                e.UpdateRenderModel();
-                if (e is MsbEntity msbEnt)
-                {
-                    msbEnt.AssignDrawable();
-                }
-
-                if (e.RenderSceneMesh != null)
-                {
-                    e.RenderSceneMesh.RenderSelectionOutline = true;
-                }
+                msbEnt.RefreshModel();
             }
+
+            // Only rebuilds if the grass fields have changed
+            (e as MsbEntity)?.RefreshGrass();
+            (e as MsbEntity)?.RefreshEdgePoints();
+            (e as MsbEntity)?.RefreshWalls();
+            (e as MsbEntity)?.RefreshLightShape();
+        }
+
+        MapContainer.MarkEntitiesDirty(ChangedEnts);
+
+        if (AtlasEdit == null)
+        {
+            AtlasEdit = LightAtlasEdit.ForModelChange(ModelChangedEnts);
+        }
+        else
+        {
+            AtlasEdit.Redo();
         }
 
         return ActionEvent.NoEvent;
@@ -156,26 +185,23 @@ public class PropMultChangeAction : ViewportAction
             e.Name = null;
             e.CachedAliasName = null;
 
-            if (UpdateRenderMesh)
+            if (UpdateRenderMesh && e is MsbEntity msbEnt)
             {
-                e.UpdateRenderModel();
-                if (e is MsbEntity msbEnt)
-                {
-                    msbEnt.AssignDrawable();
-                }
-                if (e.RenderSceneMesh != null)
-                {
-                    e.RenderSceneMesh.RenderSelectionOutline = true;
-                }
+                msbEnt.RefreshModel();
             }
+
+            // Only rebuilds if the grass fields have changed
+            (e as MsbEntity)?.RefreshGrass();
+            (e as MsbEntity)?.RefreshEdgePoints();
+            (e as MsbEntity)?.RefreshWalls();
+            (e as MsbEntity)?.RefreshLightShape();
         }
 
-        return ActionEvent.NoEvent;
-    }
+        MapContainer.MarkEntitiesDirty(ChangedEnts);
 
-    public override string GetEditMessage()
-    {
-        return "";
+        AtlasEdit?.Undo();
+
+        return ActionEvent.NoEvent;
     }
 
     private class PropertyChange

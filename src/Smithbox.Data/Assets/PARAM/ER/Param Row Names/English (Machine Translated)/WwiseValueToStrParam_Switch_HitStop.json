@@ -1,0 +1,23 @@
+{
+  "Name": "WwiseValueToStrParam_Switch_HitStop",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "None (Default Used When String Not Found)"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Present"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Wall Bounce"
+      ]
+    }
+  ]
+}

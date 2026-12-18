@@ -12,6 +12,8 @@ public class ModelToolWindow
 
     public ModelDataTransferTool DataTransferTool;
 
+    private ToolSections Sections = new();
+
     public ModelToolWindow(ModelEditorView view, ProjectEntry project)
     {
         View = view;
@@ -22,110 +24,124 @@ public class ModelToolWindow
 
     public void DisplayDropdown()
     {
-        if (ImGui.BeginMenu("Tools"))
-        {
-            DataTransferTool.DisplayDropdown();
+        // Tools
+        //if (ImGui.BeginMenu($"{LOC.Get("MODEL_ToolWindow_Tools_Header")}##toolsMenuHeader"))
+        //{
+        //    DataTransferTool.DisplayDropdown();
 
-            ImGui.EndMenu();
-        }
+        //    ImGui.EndMenu();
+        //}
     }
 
     public void Display()
     {
-        if (CFG.Current.Interface_ModelEditor_ScreenshotMode)
-            return;
+        Sections.Begin();
 
-        if (!CFG.Current.Interface_ModelEditor_ToolWindow)
-            return;
+        //********************************
+        // General
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
 
-        if (ImGui.BeginMenuBar())
+        View.HistoryTool.OnToolWindow();
+
+        //********************************
+        // Search & Edit
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "modelSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), View.LocalSearchTool.Display),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), View.GlobalSearchTool.Display));
+
+        View.MassEditTool.OnToolWindow();
+
+        //********************************
+        // Browse
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
+
+        // Used By: the map parts that use the model
+        View.ModelInstanceFinder.OnToolWindow();
+
+        //********************************
+        // Authoring
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
+
+        View.DummyTool.OnToolWindow();
+
+        if (View.GrassBuilderTool.CanUse())
         {
-            ViewMenu();
-
-            ImGui.EndMenuBar();
+            View.GrassBuilderTool.OnToolWindow();
         }
 
-        //if (CFG.Current.MaterialEditor_Tool_Data_Transfer)
-        //{
-        //    if (ImGui.CollapsingHeader("Data Transfer"))
-        //    {
-        //        DataTransferTool.Display();
-        //    }
-        //}
-
-        if (CFG.Current.Interface_ModelEditor_Tool_CreateAction)
+        if (View.EdgeEditorTool.CanUse())
         {
-            View.CreateAction.OnToolWindow();
+            View.EdgeEditorTool.OnToolWindow();
         }
 
-        if (CFG.Current.Interface_ModelEditor_Tool_ModelGridConfiguration)
+        View.CollisionTool.OnToolWindow();
+
+        View.VariantTool.OnToolWindow();
+
+        //********************************
+        // Preview
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+
+        View.ModelDisplayRotationTool.OnToolWindow();
+
+        View.ModelAnimationTool.OnToolWindow();
+
+        if (ToolSections.Header($"{LOC.Get("MODEL_AssetBrowser_Header")}##modelAssetBrowserHeader"))
         {
-            View.ModelGridTool.OnToolWindow();
+            View.AssetBrowserTool.Display();
         }
 
-        if (CFG.Current.Interface_ModelEditor_Tool_ModelInsight)
+        // Character Preview: what a player character wears, and which model masks show
+        ToolSections.TabbedTool(LOC.Get("MODEL_CharacterPreview_Header"), "modelCharacterPreviewTool",
+            new ToolTab(LOC.Get("MODEL_CharacterPreview_Tab_Equipment"), View.ModelCharacterPreview.DisplayContent),
+            new ToolTab(LOC.Get("MODEL_MaskToggler_Header"), View.ModelMaskToggler.DisplayContent));
+
+        //********************************
+        // Data
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        // Data Transfer, with the OBJ export as its last tab
+        DataTransferTool.OnToolWindow();
+
+        //********************************
+        // Validation
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+        View.VanillaCompareTool.OnToolWindow();
+
+        // Render Snapshots: a developer tool, for checking renderer changes against a baseline
+        if (CFG.Current.Developer.Developer_Enable_Tools)
         {
-            //View.ModelInsightMenu.OnToolWindow();
+            View.RenderSnapshotTool.OnToolWindow();
         }
 
-        if (CFG.Current.Interface_ModelEditor_Tool_ModelInstanceFinder)
-        {
-            View.ModelInstanceFinder.OnToolWindow();
-        }
+        //********************************
+        // Viewport
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
 
-        if (CFG.Current.Interface_ModelEditor_Tool_ModelMaskToggler)
-        {
-            View.ModelMaskToggler.OnToolWindow();
-        }
+        View.GridTool.OnToolWindow();
 
-        if (CFG.Current.Interface_ModelEditor_Tool_ResourceMonitor)
-        {
+        // Resource Monitor: a developer tool, for the renderer's loaded resources
+        if (CFG.Current.Developer.Developer_Enable_Tools)
             View.ResourceListTool.Display("modelEditor", View.Universe);
-        }
-    }
 
-    public void ViewMenu()
-    {
-        if (ImGui.BeginMenu("View"))
-        {
-            if (ImGui.MenuItem("Data Transfer"))
-            {
-                CFG.Current.MaterialEditor_Tool_Data_Transfer = !CFG.Current.MaterialEditor_Tool_Data_Transfer;
-            }
-            GUI.ShowActiveStatus(CFG.Current.MaterialEditor_Tool_Data_Transfer);
+        //********************************
+        // Rendering
+        //********************************
+        View.RenderingTool.OnToolWindow();
 
-            if (ImGui.MenuItem("Create"))
-            {
-                CFG.Current.Interface_ModelEditor_Tool_CreateAction = !CFG.Current.Interface_ModelEditor_Tool_CreateAction;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_Tool_CreateAction);
-
-            if (ImGui.MenuItem("Model Grid Configuration"))
-            {
-                CFG.Current.Interface_ModelEditor_Tool_ModelGridConfiguration = !CFG.Current.Interface_ModelEditor_Tool_ModelGridConfiguration;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_Tool_ModelGridConfiguration);
-
-            if (ImGui.MenuItem("Model Insight"))
-            {
-                CFG.Current.Interface_ModelEditor_Tool_ModelInsight = !CFG.Current.Interface_ModelEditor_Tool_ModelInsight;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_Tool_ModelInsight);
-
-            if (ImGui.MenuItem("Model Instance Finder"))
-            {
-                CFG.Current.Interface_ModelEditor_Tool_ModelInstanceFinder = !CFG.Current.Interface_ModelEditor_Tool_ModelInstanceFinder;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_Tool_ModelInstanceFinder);
-
-            if (ImGui.MenuItem("Model Mask Toggler"))
-            {
-                CFG.Current.Interface_ModelEditor_Tool_ModelMaskToggler = !CFG.Current.Interface_ModelEditor_Tool_ModelMaskToggler;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_Tool_ModelMaskToggler);
-
-            ImGui.EndMenu();
-        }
+        Sections.End();
     }
 }
 

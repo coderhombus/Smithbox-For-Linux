@@ -1,0 +1,940 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Editor_Stub",
+      "Text": "Map Editor"
+    },
+    {
+      "Key": "MAP_View_Toggle_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "MAP_Filter_Header",
+      "Text": "Filters"
+    },
+    {
+      "Key": "MAP_Filter_Header_FilterPresets",
+      "Text": "Filter Presets"
+    },
+    {
+      "Key": "MAP_Filter_Header_Region_Visibility",
+      "Text": "Region Types"
+    },
+    {
+      "Key": "MAP_Filter_Header_Collision_Visibility",
+      "Text": "Collisions"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility",
+      "Text": "Patrol Routes"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Display",
+      "Text": "Display"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Display_TT",
+      "Text": "Display the connections between patrol route nodes."
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear_TT",
+      "Text": "Hide the connections between patrol route nodes."
+    },
+    {
+      "Key": "MAP_Collision_Header_Low",
+      "Text": "Low Collision"
+    },
+    {
+      "Key": "MAP_Collision_Header_Low_TT",
+      "Text": "Show collision using the low-detail mesh.\nUsed for standard collision."
+    },
+    {
+      "Key": "MAP_Collision_Header_High",
+      "Text": "High Collision"
+    },
+    {
+      "Key": "MAP_Collision_Header_High_TT",
+      "Text": "Show collision using the high-detail mesh.\nUsed for IK."
+    },
+    {
+      "Key": "MAP_Collision_Header_Fall_Protection",
+      "Text": "Fall Protection Collision"
+    },
+    {
+      "Key": "MAP_Collision_Header_Fall_Protection_TT",
+      "Text": "Show collision using the fall protection mesh.\nUsed for enemy fall protection."
+    },
+    {
+      "Key": "MAP_Options_Header_Options",
+      "Text": "Options"
+    },
+    {
+      "Key": "MAP_Options_Header_MapList",
+      "Text": "Map List"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_Current",
+      "Text": "Unload Current"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_Current_TT",
+      "Text": "Unload the selected map."
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_All",
+      "Text": "Unload All"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_All_TT",
+      "Text": "Unload all loaded maps."
+    },
+    {
+      "Key": "MAP_Options_Dialog_Unload_Current",
+      "Text": "Unload the current map?"
+    },
+    {
+      "Key": "MAP_Options_Dialog_Confirm",
+      "Text": "Confirm"
+    },
+    {
+      "Key": "MAP_Options_Dialog_Unload_All",
+      "Text": "Unload all maps?"
+    },
+    {
+      "Key": "MAP_Universe_Save_Map_Unsupported",
+      "Text": "Saving maps isn't supported for {0}."
+    },
+    {
+      "Key": "MAP_Universe_Dialog_Unload_Unsaved",
+      "Text": "These maps have unsaved changes: {0}.\n\nYes: save them, then unload\nNo: unload and discard the changes\nCancel: keep them loaded"
+    },
+    {
+      "Key": "MAP_View_Dialog_Close_Unsaved",
+      "Text": "This view has maps with unsaved changes: {0}.\n\nYes: save them, then close the view\nNo: close the view and discard the changes\nCancel: keep the view open"
+    },
+    {
+      "Key": "MAP_Options_Header_List_Filters",
+      "Text": "List Filters"
+    },
+    {
+      "Key": "MAP_Options_Header_List_Filters_TT",
+      "Text": "Select a list filter to narrow the map list to a predefined set of maps."
+    },
+    {
+      "Key": "MAP_Options_ListFilter_MenuList_Header",
+      "Text": "Map List Filters"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Select",
+      "Text": "Select"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Select_TT",
+      "Text": "Select an existing list filter to apply to the map list."
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Clear_TT",
+      "Text": "Clear the current list filter and reset the map list."
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Create",
+      "Text": "Create"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Create_TT",
+      "Text": "Create a list filter. Filter terms support regular expressions."
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Edit_TT",
+      "Text": "Edit an existing list filter."
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Delete_TT",
+      "Text": "Delete an existing list filter."
+    },
+    {
+      "Key": "MAP_Options_Header_Display_Modes",
+      "Text": "Display Modes"
+    },
+    {
+      "Key": "MAP_Options_Header_Content_Display",
+      "Text": "Map Content Display Type"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Tree",
+      "Text": "Tree List"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Tree_TT",
+      "Text": "Display the content as a tree grouped by object type."
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Flat",
+      "Text": "Flat List"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Flat_TT",
+      "Text": "Display the content as a flat list."
+    },
+    {
+      "Key": "MAP_Options_Header_NameDisplay",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_TT",
+      "Text": "Display the internal map object name only."
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_Text",
+      "Text": "Internal and Text"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_Text_TT",
+      "Text": "Display the internal map object name, with the associated FMG name as the alias."
+    },
+    {
+      "Key": "MAP_SaveException_Error_Log",
+      "Text": "{0}\nSelect the referring map entity?"
+    },
+    {
+      "Key": "MAP_SaveException_Error_Log_Title",
+      "Text": "Failed to save map"
+    },
+    {
+      "Key": "MAP_SaveException_Error_MapEntity",
+      "Text": "Couldn't find map entity {0}."
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Header",
+      "Text": "Light Atlases"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Adjust_Toggle",
+      "Text": "Automatically adjust entries"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Adjust_Toggle_TT",
+      "Text": "When enabled, renaming a part also updates the name in any light atlas entry that points to it."
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Add_Toggle",
+      "Text": "Automatically add entries"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Add_Toggle_TT",
+      "Text": "When enabled, adding map pieces or objects to a map, or changing their model, creates light atlas entries for them, copying the properties of the last part with the same model. If no part in the map's light atlas has the model, no entry is added: either the model has its own lightmap, which the new parts share, or it has no lightmap in this map."
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Delete_Toggle",
+      "Text": "Automatically delete entries"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Delete_Toggle_TT",
+      "Text": "When enabled, deleting parts, moving them to another map or changing their model also deletes any light atlas entry that points to them."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry",
+      "Text": "Add Light Atlas Entry"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_TT",
+      "Text": "Add a light atlas entry for this part, so it is lit by one of the baked lightmaps its model has in this map. Only lightmaps that exist can be chosen: Smithbox can't bake new ones."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_File",
+      "Text": "File"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Reading",
+      "Text": "Reading the map's lightmaps..."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_None",
+      "Text": "{0} has no atlas lightmaps in {1} (bake {2}), so an entry would have nothing to light the part with. If the model has a lightmap of its own in this map, its parts already share it without an entry."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Close",
+      "Text": "Close"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas",
+      "Text": "Atlas"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas_TT",
+      "Text": "The atlas lightmaps of this model in this map."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region",
+      "Text": "Region"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_TT",
+      "Text": "The part of the atlas the new entry uses. Copying another part's region gives this part that part's baked light and shadows. The region can be changed afterwards in the entry's properties."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Whole",
+      "Text": "Whole texture"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_Of",
+      "Text": "{0} (offset {1}, scale {2})"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Existing",
+      "Text": "This part already has an entry in {0}. The game uses one entry per part."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Apply",
+      "Text": "Add"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Already_Loading",
+      "Text": "A map is already loading."
+    },
+    {
+      "Key": "MAP_Universe_Log_DS2_Params_Not_Ready_for_Map",
+      "Text": "Can't load DS2 maps until the params are loaded."
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Already_Loaded",
+      "Text": "The map is already loaded: {0}"
+    },
+    {
+      "Key": "MAP_Universe_Map_Load_Failed",
+      "Text": "Map load failed: {0}"
+    },
+    {
+      "Key": "MAP_Universe_DuplicateCheck_Hit",
+      "Text": "Duplicate EntityID: {0} is used by multiple regions, {1} and {2}."
+    },
+    {
+      "Key": "MAP_Window_Map_List",
+      "Text": "Map List"
+    },
+    {
+      "Key": "MAP_Window_Map_Contents",
+      "Text": "Map Contents"
+    },
+    {
+      "Key": "MAP_Window_Map_Content_Groups",
+      "Text": "Map Content Groups"
+    },
+    {
+      "Key": "MAP_Window_Properties",
+      "Text": "Properties"
+    },
+    {
+      "Key": "MAP_Window_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "MAP_Window_Left_Panel",
+      "Text": "Left Panel"
+    },
+    {
+      "Key": "MAP_Window_Right_Panel",
+      "Text": "Right Panel"
+    },
+    {
+      "Key": "MAP_Window_Map_Data",
+      "Text": "Map Data"
+    },
+    {
+      "Key": "MAP_List_Save_Failed_TT",
+      "Text": "The last save of this map failed:\n{0}\n\nIt stays marked until the map is saved."
+    },
+    {
+      "Key": "MAP_List_Loading_Marker",
+      "Text": "(Loading…)"
+    },
+    {
+      "Key": "MAP_List_Queued_Marker",
+      "Text": "(Queued)"
+    },
+    {
+      "Key": "MAP_List_Loading_Status",
+      "Text": "Loading {0}"
+    },
+    {
+      "Key": "MAP_List_Loading_Status_Queued",
+      "Text": "Loading {0} ({1} queued)"
+    },
+    {
+      "Key": "MAP_List_Loading_Batch",
+      "Text": "Loading {0} maps: {1} done"
+    },
+    {
+      "Key": "MAP_List_Loading_Batch_TT",
+      "Text": "Loading now: {0}\nQueued: {1}\nOnce all are loaded, the map you requested becomes the active map, unless you pick another in the meantime."
+    },
+    {
+      "Key": "MAP_List_Variation_Filter",
+      "Text": "Variation Filter"
+    },
+    {
+      "Key": "MAP_List_Variation_Filter_TT",
+      "Text": "Filter the map list by map variation (the tens digit of an m60 map ID's last segment).\n\nDungeons and other maps that aren't m60 tiles show unless Variation Maps Only is on."
+    },
+    {
+      "Key": "MAP_List_Variation_Filter_Active_TT",
+      "Text": "Filter the map list by map variation: the filter is hiding some maps.\n\nDungeons and other maps that aren't m60 tiles show unless Variation Maps Only is on."
+    },
+    {
+      "Key": "MAP_List_Variation_Only",
+      "Text": "Variation Maps Only"
+    },
+    {
+      "Key": "MAP_List_Variation_Only_TT",
+      "Text": "Hide the maps that aren't m60 variation tiles: dungeons, Roundtable Hold and the special _99 maps.\n\nLoaded maps always show."
+    },
+    {
+      "Key": "MAP_List_Variation_Base",
+      "Text": "Base (_0x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Mountaintop",
+      "Text": "Mountaintop (_1x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Crater",
+      "Text": "Crater (_2x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Rotted_Woods",
+      "Text": "Rotted Woods (_3x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Forsaken_Hollows",
+      "Text": "Forsaken Hollows (_4x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Noklateo",
+      "Text": "Noklateo (_5x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Show_All",
+      "Text": "Show All"
+    },
+    {
+      "Key": "MAP_List_Filter_Exact_Match_TT",
+      "Text": "When enabled, a term must equal the whole map ID, the whole map name, or one part of the ID between underscores (52 matches m60_52_55_00, 5 doesn't)."
+    },
+    {
+      "Key": "MAP_List_Search_Clear_TT",
+      "Text": "Clear the search."
+    },
+    {
+      "Key": "MAP_List_Match_Count",
+      "Text": "{0} of {1} unloaded maps shown"
+    },
+    {
+      "Key": "MAP_List_No_Matches",
+      "Text": "No unloaded maps match the search and filters."
+    },
+    {
+      "Key": "MAP_List_Variation_Hide_All",
+      "Text": "Hide All"
+    },
+    {
+      "Key": "MAP_List_BTL_Variant_All_TT",
+      "Text": "Viewport lights: only each map's _0000 BTL file is used where a map has several (_0000, _0001, ...), because the game uses one of them.\n\nClick to use the lights of all the map's BTL files."
+    },
+    {
+      "Key": "MAP_List_BTL_Variant_Default_TT",
+      "Text": "Viewport lights: the lights of all each map's BTL files are used.\n\nClick to use only the _0000 BTL file where a map has several (_0000, _0001, ...), because the game uses one of them."
+    },
+    {
+      "Key": "MAP_Tile_Outline_Show_TT",
+      "Text": "Show tile outlines: each loaded overworld tile's area is outlined in the viewport, with its map ID and name along the top edge. Small, medium and large tiles have their own colours.\n\nRight-click to change the colours."
+    },
+    {
+      "Key": "MAP_Tile_Outline_Hide_TT",
+      "Text": "Hide tile outlines.\n\nRight-click to change the colours."
+    },
+    {
+      "Key": "MAP_Tile_Outline_Colors_Header",
+      "Text": "Tile Outline Colours"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Small_Color",
+      "Text": "Small tile (_00, 256 m)"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Medium_Color",
+      "Text": "Medium tile (_01, 512 m)"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Large_Color",
+      "Text": "Large tile (_02, 1024 m)"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Show_TT",
+      "Text": "Show forbidden regions: the boxes from each loaded map's .mfr file. Inside a Save Limit box, the game doesn't save the player's position; inside a Multiplay Limit box, multiplayer is limited.\n\nThese boxes aren't MSB entries; they are for display only.\n\nRight-click to choose which types to show and their colours."
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Hide_TT",
+      "Text": "Hide forbidden regions.\n\nRight-click to choose which types to show and their colours."
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Options_Header",
+      "Text": "Forbidden Regions"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Save_Limit",
+      "Text": "Save Limit"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Multiplay_Limit",
+      "Text": "Multiplay Limit"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Read_Failed",
+      "Text": "Failed to read forbidden regions: {0}"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent",
+      "Text": "Load Adjacent"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North",
+      "Text": "North"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North_East",
+      "Text": "North-East"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_East",
+      "Text": "East"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South_East",
+      "Text": "South-East"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South",
+      "Text": "South"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South_West",
+      "Text": "South-West"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_West",
+      "Text": "West"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North_West",
+      "Text": "North-West"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_All",
+      "Text": "All Adjacent"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_TT",
+      "Text": "Load:\n{0}"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_None_TT",
+      "Text": "No tile of the same size to load there: it doesn't exist, or is already loaded."
+    },
+    {
+      "Key": "MAP_List_Load_Maps",
+      "Text": "Load Maps ({0})"
+    },
+    {
+      "Key": "MAP_List_Save_Maps",
+      "Text": "Save Maps ({0})"
+    },
+    {
+      "Key": "MAP_List_Unload_Maps",
+      "Text": "Unload Maps ({0})"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_IDs",
+      "Text": "Copy Map IDs ({0})"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_Names",
+      "Text": "Copy Map Names ({0})"
+    },
+    {
+      "Key": "MAP_List_Pin",
+      "Text": "Pin"
+    },
+    {
+      "Key": "MAP_List_Pin_Maps",
+      "Text": "Pin ({0})"
+    },
+    {
+      "Key": "MAP_List_Pin_TT",
+      "Text": "Keep this map in the Pinned section, above the unloaded maps, while it isn't loaded."
+    },
+    {
+      "Key": "MAP_List_Unpin",
+      "Text": "Unpin"
+    },
+    {
+      "Key": "MAP_List_Unpin_Maps",
+      "Text": "Unpin ({0})"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins",
+      "Text": "Clear Pins"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins_TT",
+      "Text": "Unpin every map."
+    },
+    {
+      "Key": "MAP_List_Pins_Read_Failed",
+      "Text": "Couldn't read the pinned maps from {0}."
+    },
+    {
+      "Key": "MAP_List_Pins_Write_Failed",
+      "Text": "Couldn't save the pinned maps to {0}."
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Load_Queued",
+      "Text": "{0} will load once the current load finishes."
+    },
+    {
+      "Key": "MAP_Universe_Log_Save_While_Loading",
+      "Text": "{0} is still loading, so it wasn't saved. Save it once the load finishes."
+    },
+    {
+      "Key": "MAP_Universe_Log_Unload_While_Loading",
+      "Text": "{0} is still loading, so it stays loaded. Unload it once the load finishes."
+    },
+    {
+      "Key": "MAP_Universe_Log_Close_View_While_Loading",
+      "Text": "This view is still loading maps, so it stays open. Close it once the loads finish."
+    },
+    {
+      "Key": "MAP_Universe_Log_Edit_While_Loading",
+      "Text": "Maps are loading, so editing, undo and redo are paused until the load finishes."
+    },
+    {
+      "Key": "MAP_List_Wait_For_Load_TT",
+      "Text": "Not available while the map is loading."
+    },
+    {
+      "Key": "MAP_Universe_Unload_Save_Incomplete",
+      "Text": "{0} still has unsaved changes after saving, so it stays loaded. Check the log for the file that failed."
+    },
+    {
+      "Key": "MAP_Delete_Dialog_Broken_References",
+      "Text": "{0} references to the objects being deleted will break, and the map won't save until they are fixed:\n\n{1}\n\nYes: delete and clear these references\nNo: delete and keep them\nCancel: don't delete"
+    },
+    {
+      "Key": "MAP_Move_Dialog_Broken_References",
+      "Text": "{0} references between the objects being moved and those staying will break, because references only work within a map:\n\n{1}\n\nYes: move and clear these references\nNo: move and keep them\nCancel: don't move"
+    },
+    {
+      "Key": "MAP_Move_Dialog_Name_Clash",
+      "Text": "{0} already has objects with these names, so the move wasn't made: name references could no longer tell them apart.\n\n{1}{2}\n\nRename the objects (with Referenced Rename on, so references are updated) and move them again."
+    },
+    {
+      "Key": "MAP_Move_Dialog_Name_Clash_More",
+      "Text": " and {0} more"
+    },
+    {
+      "Key": "MAP_Move_No_Target_BTL",
+      "Text": "The selection contains lights, but no BTL of the target map is selected."
+    },
+    {
+      "Key": "MAP_Rename_Name_Clash",
+      "Text": "\"{0}\" is already used by {1} in {2}, so the rename wasn't made: name references could no longer tell them apart."
+    },
+    {
+      "Key": "MAP_Rename_References_Will_Break",
+      "Text": "{0} references point at this name. Renaming here leaves them pointing at the old name, and the map won't save until they are fixed."
+    },
+    {
+      "Key": "MAP_Rename_Preview",
+      "Text": "{0} references in {1} objects will be updated."
+    },
+    {
+      "Key": "MAP_Rename_Preview_None",
+      "Text": "No references point at this name."
+    },
+    {
+      "Key": "MAP_Rename_Preview_More",
+      "Text": "… and {0} more"
+    },
+    {
+      "Key": "MAP_Rename_Enable_Referenced",
+      "Text": "Update references when renaming"
+    },
+    {
+      "Key": "MAP_Rename_Enable_Referenced_TT",
+      "Text": "Turn on Referenced Rename, so renaming an object also updates the name fields that point at it."
+    },
+    {
+      "Key": "MAP_SaveException_Missing_Reference",
+      "Text": "{0} refers to \"{2}\" in {1}, but no object with that name exists in the map, so the map can't be saved.\n\nYes: clear the reference\nNo: select {0}\nCancel: do nothing"
+    },
+    {
+      "Key": "MAP_SaveException_Reference_Cleared",
+      "Text": "Cleared {1} of {0}. Save again to write the map."
+    },
+    {
+      "Key": "MAP_Autosave_Failed",
+      "Text": "Autosave failed: {0}"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map",
+      "Text": "Active Map ({0})"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map_None",
+      "Text": "Active Map (none)"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map_TT",
+      "Text": "Follows the active map: the map of the last selected object, or the map picked in the Map List."
+    },
+    {
+      "Key": "MAP_Target_Picker_None",
+      "Text": "None"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Copy",
+      "Text": "Copy"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Copy_TT",
+      "Text": "Copy the selected map objects, to paste into the active map.\n\nShortcut: {0}"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Paste",
+      "Text": "Paste"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Paste_TT",
+      "Text": "Paste the copied map objects into the active map.\n\nShortcut: {0}"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Frame_Map",
+      "Text": "Frame Active Map"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Frame_Map_TT",
+      "Text": "Frame every visible object of the active map."
+    },
+    {
+      "Key": "MAP_Viewport_Context_Show_All",
+      "Text": "Show All Objects"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Show_All_TT",
+      "Text": "Make every object of the active map visible."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Nothing_Reorderable",
+      "Text": "Only parts, regions and events can be reordered."
+    },
+    {
+      "Key": "MAP_SessionPreview_Intro",
+      "Text": "Preview which assets and enemies one session places. Some maps pick a variation per session (the small bases, the Nightlord arenas), and a random slot from 0 to 99 is drawn each session for the map objects with a Random Appear Param. Map objects that the chosen session leaves out are hidden or ghosted. This only changes the view: nothing is saved."
+    },
+    {
+      "Key": "MAP_SessionPreview_Enable",
+      "Text": "Preview Session"
+    },
+    {
+      "Key": "MAP_SessionPreview_Enable_TT",
+      "Text": "Hide the map objects the session below wouldn't place.\n\nTurn it off to show every map object again. Your own visibility settings are kept either way."
+    },
+    {
+      "Key": "MAP_SessionPreview_Ghost",
+      "Text": "Ghost Instead of Hiding"
+    },
+    {
+      "Key": "MAP_SessionPreview_Ghost_TT",
+      "Text": "Draw the map objects the session wouldn't place as faded ghosts instead of hiding them, so you can still see where they are."
+    },
+    {
+      "Key": "MAP_SessionPreview_Status",
+      "Text": "{0} of {1} assets and enemies are not placed in this session."
+    },
+    {
+      "Key": "MAP_SessionPreview_Random_Header",
+      "Text": "Random Slot"
+    },
+    {
+      "Key": "MAP_SessionPreview_Random_Header_TT",
+      "Text": "Each session draws one slot from 0 to 99. A map object with a Random Appear Param ID is placed only if that RandomAppearParam row has the slot set."
+    },
+    {
+      "Key": "MAP_SessionPreview_No_RandomAppear",
+      "Text": "The project has no RandomAppearParam, so random slots can't be previewed."
+    },
+    {
+      "Key": "MAP_SessionPreview_Fixed_Slot",
+      "Text": "Use a Slot"
+    },
+    {
+      "Key": "MAP_SessionPreview_Fixed_Slot_TT",
+      "Text": "Filter by one random slot. When off, every map object with a Random Appear Param ID is shown, as if all slots were drawn at once."
+    },
+    {
+      "Key": "MAP_SessionPreview_Slot",
+      "Text": "Slot"
+    },
+    {
+      "Key": "MAP_SessionPreview_Slot_TT",
+      "Text": "The random slot of the session, 0 to 99."
+    },
+    {
+      "Key": "MAP_SessionPreview_Roll",
+      "Text": "Roll"
+    },
+    {
+      "Key": "MAP_SessionPreview_Roll_TT",
+      "Text": "Draw a random slot, as the game does at the start of a session."
+    },
+    {
+      "Key": "MAP_SessionPreview_Refresh",
+      "Text": "Refresh"
+    },
+    {
+      "Key": "MAP_SessionPreview_Refresh_TT",
+      "Text": "Read RandomAppearParam and LotResultSmallBaseAndSpot again, after editing them in the Param Editor."
+    },
+    {
+      "Key": "MAP_SessionPreview_Maps_Header",
+      "Text": "Map Variations"
+    },
+    {
+      "Key": "MAP_SessionPreview_Maps_Header_TT",
+      "Text": "The loaded maps with map objects that have a Variation. A map object with Variation -1 is placed in every session; otherwise only when the map's variation equals it."
+    },
+    {
+      "Key": "MAP_SessionPreview_No_Variations",
+      "Text": "No loaded map has map objects with a Variation."
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Map",
+      "Text": "Map"
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Variation",
+      "Text": "Variation"
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Placed",
+      "Text": "Placed"
+    },
+    {
+      "Key": "MAP_SessionPreview_Any",
+      "Text": "Any"
+    },
+    {
+      "Key": "MAP_SessionPreview_Value",
+      "Text": "{0} ({1} map objects)"
+    },
+    {
+      "Key": "MAP_SessionPreview_Value_Lots",
+      "Text": "{0} ({1} map objects, picked by {2} lot results)"
+    },
+    {
+      "Key": "MAP_SessionPreview_Variation_TT",
+      "Text": "The map's variation in the previewed session.\n\nSmall bases: the Variation ID a LotResultSmallBaseAndSpot row gives the base. Nightlord arenas (m16, m18, m19): the expedition target, plus 10 in m16_00 and m19_00 when the session flag is set. In those two maps an asset with Also Placed at Variation + 10 on counts for both values."
+    },
+    {
+      "Key": "MAP_SessionPreview_Not_Placed_TT",
+      "Text": "Not placed in the Session Preview's session."
+    },
+    { "Key": "MAP_SmallBase_Header", "Text": "Small Bases" },
+    { "Key": "MAP_SmallBase_Header_TT", "Text": "The small bases the map patterns attach at this region (LotResultSmallBaseAndSpot rows whose attach point has this entity ID), with the variation each gets and how many patterns do it." },
+    { "Key": "MAP_SmallBase_Entry", "Text": "{0}{1}, variation {2} ({3} patterns)" },
+    { "Key": "MAP_SmallBase_Preview", "Text": "Preview" },
+    { "Key": "MAP_SmallBase_Preview_TT", "Text": "Load the small base and show it at this region, with the Session Preview at variation {0}. Only the view changes: nothing is saved." },
+    { "Key": "MAP_SmallBase_Reset", "Text": "Reset" },
+    { "Key": "MAP_SmallBase_Reset_TT", "Text": "Put the small base back at its own origin." },
+    { "Key": "MAP_SmallBase_InPlace_Header", "Text": "Small Bases in Place" },
+    { "Key": "MAP_SmallBase_InPlace_Header_TT", "Text": "Loaded small bases, and where they are shown. A base is placed at a SmallBaseAttach region of an m60 tile, turned as the region is, and lowered by its MapDefaultInfoParam height offset. This moves the map in the view only." },
+    { "Key": "MAP_SmallBase_At", "Text": "at {0} in {1}" },
+    { "Key": "MAP_SmallBase_Place_At", "Text": "Place at attach point..." },
+    { "Key": "MAP_SmallBase_Place_At_TT", "Text": "The attach points the lot results place this base at, with its variation there and how many patterns do it. Pick one to load its tile and show the base there." },
+    { "Key": "MAP_SmallBase_Attach_Choice", "Text": "{0}: variation {1} ({2} patterns)" },
+    { "Key": "MAP_SmallBase_Not_Loaded", "Text": "Map {0} is not loaded." },
+    { "Key": "MAP_SmallBase_No_Region", "Text": "No region named {0} in {1}." },
+    { "Key": "MAP_SmallBase_Bad_Transform", "Text": "The transform of region {0} could not be read." },
+    { "Key": "MAP_SmallBase_Gave_Up", "Text": "Gave up placing {0} at {1}: the maps did not finish loading." },
+    { "Key": "MAP_SmallBase_Placed", "Text": "Showing {0} at {1} in {2}." },
+    { "Key": "MAP_Pattern_Header", "Text": "Map Pattern" },
+    { "Key": "MAP_Pattern_Header_TT", "Text": "Pick a map pattern to label the loaded attach regions it uses with the small base and variation it puts there. Load the m60 tiles (the large _02 tiles hold most attach regions) to see them." },
+    { "Key": "MAP_Pattern_None", "Text": "None" },
+    { "Key": "MAP_Pattern_Combo_TT", "Text": "The pattern whose sites are labelled." },
+    { "Key": "MAP_Pattern_Refresh_TT", "Text": "Read the lot result params again, after editing them in the Param Editor." },
+    { "Key": "MAP_Pattern_Shifting_Earth_TT", "Text": "The pattern's tiles are the m60 maps whose last part's tens digit is {0}." },
+    { "Key": "MAP_Pattern_Labelled", "Text": "{0} of the pattern's {1} sites are in loaded maps." },
+    { "Key": "MAP_Pattern_Labelled_TT", "Text": "A site is labelled when its attach region is in a loaded map." },
+    { "Key": "MAP_Pattern_Show_Labels", "Text": "Show Labels" },
+    { "Key": "MAP_Pattern_Show_Labels_TT", "Text": "Draw the small base and variation at each of the pattern's loaded attach regions." },
+    { "Key": "MAP_Pattern_Label", "Text": "{0}{1} (var {2})" },
+    { "Key": "MAP_Pattern_Place_Loaded", "Text": "Show Bases in Place" },
+    { "Key": "MAP_Pattern_Place_Loaded_TT", "Text": "Load every small base of the labelled sites and show each at its region, with the Session Preview at its variation." },
+    { "Key": "MAP_Pattern_Base_Twice", "Text": "{0} is placed more than once in this pattern; it is shown at its first site only." },
+    { "Key": "MAP_Variant_Header", "Text": "Variants of the Selection" },
+    { "Key": "MAP_Variant_Header_TT", "Text": "Make the selected assets and enemies part of a variation, or of a random pair." },
+    { "Key": "MAP_Variant_No_Selection", "Text": "Select assets or enemies with a Variation field to use these actions." },
+    { "Key": "MAP_Variant_Value", "Text": "Variation" },
+    { "Key": "MAP_Variant_Value_TT", "Text": "The Variation the actions set. -1 places the map objects in every session." },
+    { "Key": "MAP_Variant_Also_Plus10", "Text": "Also Placed at Variation + 10" },
+    { "Key": "MAP_Variant_Also_Plus10_TT", "Text": "Assets in m16_00 and m19_00: also set Also Placed at Variation + 10, so one asset serves both versions of the arena." },
+    { "Key": "MAP_Variant_Set", "Text": "Set Variation" },
+    { "Key": "MAP_Variant_Set_TT", "Text": "Set the Variation of the {0} selected map objects, in one undo step." },
+    { "Key": "MAP_Variant_Duplicate", "Text": "Duplicate as Variation" },
+    { "Key": "MAP_Variant_Duplicate_TT", "Text": "Duplicate the {0} selected map objects with the Duplicate tool's settings, and give the copies this Variation, in one undo step." },
+    { "Key": "MAP_Variant_Duplicate_History", "Text": "Duplicate {0} map objects as variation {1}" },
+    { "Key": "MAP_Variant_Random_Row", "Text": "Random Appear Row" },
+    { "Key": "MAP_Variant_Random_Row_TT", "Text": "The RandomAppearParam row the first selected map object gets. The second gets the row with the other slots." },
+    { "Key": "MAP_Variant_Split_Pair", "Text": "Split by Random Pair" },
+    { "Key": "MAP_Variant_Split_Pair_TT", "Text": "Put the first selected map object on the row and the second on its other half, so exactly one of them appears in each session." },
+    { "Key": "MAP_Variant_Split_Needs_Two", "Text": "Select exactly two map objects to split them by a random pair." },
+    { "Key": "MAP_Variant_Random_Missing", "Text": "RandomAppearParam has no row {0}." },
+    { "Key": "MAP_Variant_Random_No_Complement", "Text": "No RandomAppearParam row has exactly the slots row {0} doesn't. Make one with Make Complement Row in the Param Editor." },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle", "Text": "Display Map Data" },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF", "Text": "Close the Map Data window." },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON", "Text": "Open the Map Data window, which lists the MSB data of the selected map. It opens as a tab beside the viewport." },
+    { "Key": "MAP_MapList_GearMenu_BtlVariant_Toggle", "Text": "Display BTL Variants" },
+    { "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle", "Text": "Display Chalice Dungeons" },
+    { "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle_TT", "Text": "Toggles the display of chalice dungeon maps within the map list." },
+    { "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle", "Text": "Display Asset Prefabs" },
+    { "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle_TT", "Text": "Toggles the display of asset MSBs within the map list." },
+    { "Key": "MAP_MapList_GearMenu_MapInformation_Toggle", "Text": "Display Map Information" },
+    { "Key": "MAP_MapList_GearMenu_TileOutlines", "Text": "Tile Outlines" },
+    { "Key": "MAP_MapList_GearMenu_TileOutlines_Toggle", "Text": "Display Tile Outlines" },
+    { "Key": "MAP_MapList_GearMenu_ForbiddenRegions", "Text": "Forbidden Regions" },
+    { "Key": "MAP_MapList_GearMenu_ForbiddenRegions_Toggle", "Text": "Display Forbidden Regions" }
+  ]
+}

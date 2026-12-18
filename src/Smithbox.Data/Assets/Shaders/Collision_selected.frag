@@ -1,30 +1,23 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
 #extension GL_EXT_shader_16bit_storage : enable
 #extension GL_EXT_shader_explicit_arithmetic_types : enable
 layout(location = 0) in vec3 normal;
 layout(location = 1) in vec4 color;
 layout(location = 2) in vec3 view;
 layout(location = 3) flat in uint fsin_entityid;
+layout(location = 8) in vec3 fsin_clipPos;
 layout(location = 4) in vec2 fsin_barycentric;
 layout(location = 0) out vec4 fsout_color;
 
+// True when drawn into the HDR scene target, see SceneTarget.cs
+layout (constant_id = 97) const bool c_linearOutput = false;
+
 layout (constant_id = 99) const bool c_picking = false;
 
-struct sceneParams
-{
-	mat4 projection;
-	mat4 view;
-	vec4 eye;
-	vec4 lightDirection;
-	ivec4 curserPosition;
-	uint envmap;
-	
-	float ambientLightMult;
-	float directLightMult;
-	float indirectLightMult;
-	float emissiveMapMult;
-	float sceneBrightness;
-};
+#define MAX_SCENE_LIGHTS 16
+
+#include "SceneParams.glsl"
 
 layout(set = 0, binding = 0) uniform SceneParamBuffer
 {
@@ -90,6 +83,8 @@ float gridFactor(vec2 b, float width)
 
 void main()
 {
+	CAMERA_CLIP(fsin_clipPos);
+
 	if (c_picking)
 	{
 		ivec2 coord = ivec2(gl_FragCoord.xy - vec2(0.49, 0.49));
@@ -102,5 +97,9 @@ void main()
 	//fsout_color = vec4(diffuse, 1.0);
 	float grid = gridFactor(fsin_barycentric, 0.5);
 	vec3 col = diffuse * color.xyz * 0.8 + ambient * color.xyz * 0.2;
-	fsout_color = vec4(col * grid + (1.0 - grid) * vec3(1.0, 0.5, 0.0), 1.0);
+	fsout_color = vec4(col * grid + (1.0 - grid) * vec3(1.0, 0.5, 0.0), color.a * sceneparam.collisionOpacity);
+
+	// In the HDR target the tone map applies the gamma, so this display color is squared to linear light
+	if (c_linearOutput)
+		fsout_color.rgb *= fsout_color.rgb;
 }

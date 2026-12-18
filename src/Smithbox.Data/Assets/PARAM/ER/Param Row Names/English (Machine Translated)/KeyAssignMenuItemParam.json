@@ -1,0 +1,167 @@
+{
+  "Name": "KeyAssignMenuItemParam",
+  "Entries": [
+    {
+      "ID": 1,
+      "Entries": [
+        "Movement"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Movement Shift"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Movement (Front)"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Movement (Back)"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Movement (Left)"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Movement (Right)"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Backstep, Roll, Dash"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Jump"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Crouch/Stand Up"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Camera Control"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Camera Control, Change Lock-On Target (Top)"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Camera Control, Change Lock-On Target (Bottom)"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Camera Control, Change Lock-On Target (Left)"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Camera Control, Change Lock-On Target (Right)"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Camera Reset, Lock Target/Release"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Switch Weapon"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "Sorcery/Incantation Switch"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Switch Item"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Switch Right Hand Weapon"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Switch Left Hand Weapon"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Attack"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Attack (Right-Hand Weapon, Two-Handed Weapon)"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Heavy Attack (Right-Hand Weapon, Two-Handed Weapon)"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Guard (Left-Hand Weapon)"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Ash of War"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "Use Item"
+      ]
+    },
+    {
+      "ID": 27,
+      "Entries": [
+        "Event Action (Examine, Open etc.)"
+      ]
+    }
+  ]
+}

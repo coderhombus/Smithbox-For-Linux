@@ -1,0 +1,2321 @@
+{
+  "Name": "WorldMapPointParam",
+  "Entries": [
+    {
+      "ID": 78500,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 00 Leyndell EV Descent Point"
+      ]
+    },
+    {
+      "ID": 78501,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 01 After Great EV_Before Ruins"
+      ]
+    },
+    {
+      "ID": 78502,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 02 Great Gorge Entrance"
+      ]
+    },
+    {
+      "ID": 78503,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 03 Ice Lake"
+      ]
+    },
+    {
+      "ID": 78504,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 04 Church 5-1"
+      ]
+    },
+    {
+      "ID": 78505,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 05 Seaside Tower 5-1"
+      ]
+    },
+    {
+      "ID": 78506,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 06 Giant Graveyard Entrance"
+      ]
+    },
+    {
+      "ID": 78507,
+      "Entries": [
+        "Guidance of Grace Fire Giant\u0027s Forge 07 Giant Graveyard Upper Level"
+      ]
+    },
+    {
+      "ID": 78510,
+      "Entries": [
+        "Guidance of Grace Fort_After Veteran Defeated 00 Before Detached Fork"
+      ]
+    },
+    {
+      "ID": 78511,
+      "Entries": [
+        "Guidance of Grace Fort_After Veteran Defeated 01 Before Fort"
+      ]
+    },
+    {
+      "ID": 78520,
+      "Entries": [
+        "Guidance of Grace Snow Town 00 Snowfield Start"
+      ]
+    },
+    {
+      "ID": 78521,
+      "Entries": [
+        "Guidance of Grace Snow Town 01 Snowfield Center"
+      ]
+    },
+    {
+      "ID": 95100,
+      "Entries": [
+        "Guidance of Grace Stormveil 00 Starting Point"
+      ]
+    },
+    {
+      "ID": 95101,
+      "Entries": [
+        "Guidance of Grace Stormveil 01 First Church"
+      ]
+    },
+    {
+      "ID": 95102,
+      "Entries": [
+        "Guidance of Grace Stormveil 02 Before Checkpoint"
+      ]
+    },
+    {
+      "ID": 95103,
+      "Entries": [
+        "Guidance of Grace Stormveil 03 Blacksmith Hut"
+      ]
+    },
+    {
+      "ID": 95104,
+      "Entries": [
+        "Guidance of Grace Stormveil 04 Before Margit"
+      ]
+    },
+    {
+      "ID": 95110,
+      "Entries": [
+        "Guidance of Grace Fort 00 Before Great Bridge"
+      ]
+    },
+    {
+      "ID": 95111,
+      "Entries": [
+        "Guidance of Grace Fort 01 After Great Bridge"
+      ]
+    },
+    {
+      "ID": 95112,
+      "Entries": [
+        "Guidance of Grace Fort 02 Before Collapsed Wall"
+      ]
+    },
+    {
+      "ID": 95113,
+      "Entries": [
+        "Guidance of Grace Fort 03 Fort Interior 01"
+      ]
+    },
+    {
+      "ID": 95200,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 00 First Church"
+      ]
+    },
+    {
+      "ID": 95201,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 01 Before Sunken Forest"
+      ]
+    },
+    {
+      "ID": 95202,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 02 Sunken Forest_Before Ruins"
+      ]
+    },
+    {
+      "ID": 95203,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 03 Sunken Forest_Atop Large Floating Island"
+      ]
+    },
+    {
+      "ID": 95204,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 04 Before Sunken City"
+      ]
+    },
+    {
+      "ID": 95205,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 05 Curved Bridge"
+      ]
+    },
+    {
+      "ID": 95206,
+      "Entries": [
+        "Guidance of Grace Raya Lucaria 06 Before Raya Lucaria"
+      ]
+    },
+    {
+      "ID": 95210,
+      "Entries": [
+        "Guidance of Grace Great Elevator 00 Before Emblem Checkpoint"
+      ]
+    },
+    {
+      "ID": 95211,
+      "Entries": [
+        "Guidance of Grace Great Elevator 01 Church 2-4"
+      ]
+    },
+    {
+      "ID": 95212,
+      "Entries": [
+        "Guidance of Grace Great Elevator 02 Before Leyndell Elevator"
+      ]
+    },
+    {
+      "ID": 95220,
+      "Entries": [
+        "Guidance of Grace Lake Fort 00 Foot of the Bell Tower Cluster"
+      ]
+    },
+    {
+      "ID": 95221,
+      "Entries": [
+        "Guidance of Grace Lake Fort 01 Mist Sorcerer Tower Island"
+      ]
+    },
+    {
+      "ID": 95222,
+      "Entries": [
+        "Guidance of Grace Lake Fort 02 Before Royal Ruins"
+      ]
+    },
+    {
+      "ID": 95223,
+      "Entries": [
+        "Guidance of Grace Lake Fort 03 After Royal Ruins"
+      ]
+    },
+    {
+      "ID": 95224,
+      "Entries": [
+        "Guidance of Grace Lake Fort 03 Before Fort Main Gate"
+      ]
+    },
+    {
+      "ID": 95230,
+      "Entries": [
+        "Guidance of Grace Ranni\u0027s Tower Top Floor"
+      ]
+    },
+    {
+      "ID": 95300,
+      "Entries": [
+        "Guidance of Grace Leyndell 00 Before Carriage Cemetery"
+      ]
+    },
+    {
+      "ID": 95301,
+      "Entries": [
+        "Guidance of Grace Leyndell 01 Altus Entrance"
+      ]
+    },
+    {
+      "ID": 95302,
+      "Entries": [
+        "Guidance of Grace Leyndell 02 Road Fork"
+      ]
+    },
+    {
+      "ID": 95303,
+      "Entries": [
+        "Guidance of Grace Leyndell 03_Castle Wall Interior Plaza"
+      ]
+    },
+    {
+      "ID": 95304,
+      "Entries": [
+        "Guidance of Grace Leyndell 04 Great Battlefield Ruins"
+      ]
+    },
+    {
+      "ID": 95310,
+      "Entries": [
+        "Guidance of Grace Leyndell (Back Route) 00 Before Collapsed Bridge"
+      ]
+    },
+    {
+      "ID": 95311,
+      "Entries": [
+        "Guidance of Grace Leyndell (Back Route) 01 Windmill Village"
+      ]
+    },
+    {
+      "ID": 95350,
+      "Entries": [
+        "Guidance of Grace Volcano Prison 00 Below Viaduct"
+      ]
+    },
+    {
+      "ID": 95351,
+      "Entries": [
+        "Guidance of Grace Volcano Prison 01 Volcano Entrance"
+      ]
+    },
+    {
+      "ID": 95352,
+      "Entries": [
+        "Guidance of Grace Volcano Prison 02 Twin Mountain Hut"
+      ]
+    },
+    {
+      "ID": 95353,
+      "Entries": [
+        "Guidance of Grace Volcano Prison 03 Before Summit Plaza"
+      ]
+    },
+    {
+      "ID": 95400,
+      "Entries": [
+        "Guidance of Grace Malenia Church 00 Starting Point"
+      ]
+    },
+    {
+      "ID": 95401,
+      "Entries": [
+        "Guidance of Grace Malenia Church 01 Ruins 4-4"
+      ]
+    },
+    {
+      "ID": 95402,
+      "Entries": [
+        "Guidance of Grace Malenia Church 02 Smoldering Wall"
+      ]
+    },
+    {
+      "ID": 95403,
+      "Entries": [
+        "Guidance of Grace Malenia Church 03 Between Highway and Poison Swamp"
+      ]
+    },
+    {
+      "ID": 95404,
+      "Entries": [
+        "Guidance of Grace Malenia Church 04 Poison Swamp Exploration Start Point"
+      ]
+    },
+    {
+      "ID": 95405,
+      "Entries": [
+        "Guidance of Grace Malenia Church 06 Center of Poison Swamp"
+      ]
+    },
+    {
+      "ID": 95406,
+      "Entries": [
+        "Guidance of Grace Malenia Church 07 Plains Town"
+      ]
+    },
+    {
+      "ID": 95407,
+      "Entries": [
+        "Guidance of Grace Malenia Church 08 After Plains Town Cleared"
+      ]
+    },
+    {
+      "ID": 95410,
+      "Entries": [
+        "Guidance of Grace Radahn Desert 00 Starting Point"
+      ]
+    },
+    {
+      "ID": 95411,
+      "Entries": [
+        "Guidance of Grace Radahn Desert 01 Dragon Sacrifice Church"
+      ]
+    },
+    {
+      "ID": 95412,
+      "Entries": [
+        "Guidance of Grace Radahn Desert 02 Before Great Bridge"
+      ]
+    },
+    {
+      "ID": 95413,
+      "Entries": [
+        "Guidance of Grace Radahn Desert 03 Fort, Before Boss Room"
+      ]
+    },
+    {
+      "ID": 95414,
+      "Entries": [
+        "Guidance of Grace Radahn Desert 04 Site of Grace After Boss Defeat"
+      ]
+    },
+    {
+      "ID": 95600,
+      "Entries": [
+        "Guidance of Grace Underground Labyrinth Plains Leyndell Gargoyle Boss Room"
+      ]
+    },
+    {
+      "ID": 96100,
+      "Entries": [
+        "Catacombs 1-3 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96101,
+      "Entries": [
+        "Catacombs 1-3 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96102,
+      "Entries": [
+        "Catacombs 1-4 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96103,
+      "Entries": [
+        "Catacombs 1-4 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96104,
+      "Entries": [
+        "Catacombs 1-5 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96105,
+      "Entries": [
+        "Catacombs 1-5 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96106,
+      "Entries": [
+        "Catacombs 1-1 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96107,
+      "Entries": [
+        "Catacombs 1-1 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96108,
+      "Entries": [
+        "Catacombs 1-2 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96109,
+      "Entries": [
+        "Catacombs 1-2 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96200,
+      "Entries": [
+        "Catacombs 2-1 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96201,
+      "Entries": [
+        "Catacombs 2-1 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96202,
+      "Entries": [
+        "Catacombs 2-2 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96203,
+      "Entries": [
+        "Catacombs 2-2 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96204,
+      "Entries": [
+        "Catacombs 2-3 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96205,
+      "Entries": [
+        "Catacombs 2-3 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96300,
+      "Entries": [
+        "Catacombs 3-4 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96301,
+      "Entries": [
+        "Catacombs 3-4 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96302,
+      "Entries": [
+        "Catacombs 3-5 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96303,
+      "Entries": [
+        "Catacombs 3-5 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96304,
+      "Entries": [
+        "Catacombs 3-6 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96305,
+      "Entries": [
+        "Catacombs 3-6 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96400,
+      "Entries": [
+        "Catacombs 4-1 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96401,
+      "Entries": [
+        "Catacombs 4-1 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96402,
+      "Entries": [
+        "Catacombs 4-2 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96403,
+      "Entries": [
+        "Catacombs 4-2 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96404,
+      "Entries": [
+        "Catacombs 4-3 Direction Statue Laser"
+      ]
+    },
+    {
+      "ID": 96405,
+      "Entries": [
+        "Catacombs 4-3 Direction Statue"
+      ]
+    },
+    {
+      "ID": 96502,
+      "Entries": [
+        "Catacombs 5-2 Catacombs Direction Guide Light"
+      ]
+    },
+    {
+      "ID": 96503,
+      "Entries": [
+        "Catacombs 5-2 Catacombs Direction Statue"
+      ]
+    },
+    {
+      "ID": 96510,
+      "Entries": [
+        "Catacombs 5-3 Catacombs Direction Guide Light"
+      ]
+    },
+    {
+      "ID": 96511,
+      "Entries": [
+        "Catacombs 5-3 Catacombs Direction Statue"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "Open Green First Half Stormveil Castle"
+      ]
+    },
+    {
+      "ID": 110000,
+      "Entries": [
+        "Open Altus Leyndell"
+      ]
+    },
+    {
+      "ID": 111000,
+      "Entries": [
+        "Base"
+      ]
+    },
+    {
+      "ID": 130000,
+      "Entries": [
+        "Descending Ruins"
+      ]
+    },
+    {
+      "ID": 140000,
+      "Entries": [
+        "Open Lake First Half Raya Lucaria"
+      ]
+    },
+    {
+      "ID": 150000,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Rotten Great Tree Lower Level"
+      ]
+    },
+    {
+      "ID": 150001,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Rotten Great Tree Upper Level"
+      ]
+    },
+    {
+      "ID": 160000,
+      "Entries": [
+        "Open Altus Volcano Prison"
+      ]
+    },
+    {
+      "ID": 180000,
+      "Entries": [
+        "Open Green First Half Tutorial"
+      ]
+    },
+    {
+      "ID": 180001,
+      "Entries": [
+        "Open Green First Half Hero Statue (Tutorial Exit)"
+      ]
+    },
+    {
+      "ID": 300000,
+      "Entries": [
+        "Open Green Second Half Catacombs 1-1"
+      ]
+    },
+    {
+      "ID": 300100,
+      "Entries": [
+        "Open Green Second Half Catacombs 1-2"
+      ]
+    },
+    {
+      "ID": 300200,
+      "Entries": [
+        "Open Green First Half Catacombs 1-3"
+      ]
+    },
+    {
+      "ID": 300300,
+      "Entries": [
+        "Open Lake First Half Catacombs 2-2"
+      ]
+    },
+    {
+      "ID": 300400,
+      "Entries": [
+        "Open Green First Half Catacombs 1-5"
+      ]
+    },
+    {
+      "ID": 300500,
+      "Entries": [
+        "Open Lake First Half Catacombs 2-1"
+      ]
+    },
+    {
+      "ID": 300600,
+      "Entries": [
+        "Open Lake First Half Catacombs 2-3"
+      ]
+    },
+    {
+      "ID": 300700,
+      "Entries": [
+        "Open Altus Catacombs 3-5"
+      ]
+    },
+    {
+      "ID": 300800,
+      "Entries": [
+        "Open Altus Catacombs 3-1"
+      ]
+    },
+    {
+      "ID": 300900,
+      "Entries": [
+        "Open Altus Catacombs 3-2"
+      ]
+    },
+    {
+      "ID": 301000,
+      "Entries": [
+        "Open Altus Catacombs 3-3"
+      ]
+    },
+    {
+      "ID": 301100,
+      "Entries": [
+        "Open Green First Half Catacombs 1-4"
+      ]
+    },
+    {
+      "ID": 301200,
+      "Entries": [
+        "Open Altus Catacombs 3-4"
+      ]
+    },
+    {
+      "ID": 301300,
+      "Entries": [
+        "Open Altus Catacombs 3-6"
+      ]
+    },
+    {
+      "ID": 301400,
+      "Entries": [
+        "Open Plains First Half Catacombs 4-1"
+      ]
+    },
+    {
+      "ID": 301500,
+      "Entries": [
+        "Open Plains First Half Catacombs 4-2"
+      ]
+    },
+    {
+      "ID": 301600,
+      "Entries": [
+        "Open Plains First Half Catacombs 4-3"
+      ]
+    },
+    {
+      "ID": 301700,
+      "Entries": [
+        "Open Snow Mountain Catacombs 5-1"
+      ]
+    },
+    {
+      "ID": 301800,
+      "Entries": [
+        "Open Snow Mountain Catacombs 5-2"
+      ]
+    },
+    {
+      "ID": 301900,
+      "Entries": [
+        "Open Snow Mountain Catacombs 5-3"
+      ]
+    },
+    {
+      "ID": 302000,
+      "Entries": [
+        "Open Snow Mountain Catacombs 5-4"
+      ]
+    },
+    {
+      "ID": 310000,
+      "Entries": [
+        "Open Green Second Half Cave 1-3"
+      ]
+    },
+    {
+      "ID": 310100,
+      "Entries": [
+        "Open Green Second Half Cave 1-2"
+      ]
+    },
+    {
+      "ID": 310200,
+      "Entries": [
+        "Open Green First Half Cave 1-1"
+      ]
+    },
+    {
+      "ID": 310300,
+      "Entries": [
+        "Open Green First Half Cave 1-4"
+      ]
+    },
+    {
+      "ID": 310400,
+      "Entries": [
+        "Open Lake First Half Cave 2-1"
+      ]
+    },
+    {
+      "ID": 310500,
+      "Entries": [
+        "Open Lake First Half Cave 2-2"
+      ]
+    },
+    {
+      "ID": 310600,
+      "Entries": [
+        "Open Lake First Half Cave 2-3"
+      ]
+    },
+    {
+      "ID": 310700,
+      "Entries": [
+        "Open Altus Cave 3-1"
+      ]
+    },
+    {
+      "ID": 310900,
+      "Entries": [
+        "Open Altus Cave 3-2"
+      ]
+    },
+    {
+      "ID": 311000,
+      "Entries": [
+        "Open Plains First Half Cave 4-2"
+      ]
+    },
+    {
+      "ID": 311100,
+      "Entries": [
+        "Open Plains Second Half Cave 4-4"
+      ]
+    },
+    {
+      "ID": 311200,
+      "Entries": [
+        "Open Snow Mountain Cave 5-1"
+      ]
+    },
+    {
+      "ID": 311500,
+      "Entries": [
+        "Open Green First Half Cave 1-5"
+      ]
+    },
+    {
+      "ID": 311700,
+      "Entries": [
+        "Open Green First Half Cave 1-6"
+      ]
+    },
+    {
+      "ID": 311800,
+      "Entries": [
+        "Open Altus Cave 3-3"
+      ]
+    },
+    {
+      "ID": 311900,
+      "Entries": [
+        "Open Altus Cave 3-4"
+      ]
+    },
+    {
+      "ID": 312000,
+      "Entries": [
+        "Open Plains First Half Cave 4-3"
+      ]
+    },
+    {
+      "ID": 312100,
+      "Entries": [
+        "Open Plains First Half Cave 4-1"
+      ]
+    },
+    {
+      "ID": 312200,
+      "Entries": [
+        "Open Snow Mountain Cave 5-2"
+      ]
+    },
+    {
+      "ID": 320000,
+      "Entries": [
+        "Open Green Second Half Tunnel 1-1"
+      ]
+    },
+    {
+      "ID": 320100,
+      "Entries": [
+        "Open Green First Half Tunnel 1-2"
+      ]
+    },
+    {
+      "ID": 320200,
+      "Entries": [
+        "Open Lake First Half Tunnel 2-1"
+      ]
+    },
+    {
+      "ID": 320400,
+      "Entries": [
+        "Open Altus Tunnel 3-1"
+      ]
+    },
+    {
+      "ID": 320500,
+      "Entries": [
+        "Open Altus Tunnel 3-3"
+      ]
+    },
+    {
+      "ID": 320700,
+      "Entries": [
+        "Open Plains First Half Tunnel 4-1"
+      ]
+    },
+    {
+      "ID": 320800,
+      "Entries": [
+        "Open Plains First Half Tunnel 4-2"
+      ]
+    },
+    {
+      "ID": 321100,
+      "Entries": [
+        "Open Snow Mountain Tunnel 5-1"
+      ]
+    },
+    {
+      "ID": 341000,
+      "Entries": [
+        "Open Green First Half Divine Tower"
+      ]
+    },
+    {
+      "ID": 341100,
+      "Entries": [
+        "Open Lake First Half Inverted Tower"
+      ]
+    },
+    {
+      "ID": 341101,
+      "Entries": [
+        "Open Lake First Half Divine Tower"
+      ]
+    },
+    {
+      "ID": 341200,
+      "Entries": [
+        "Open Altus Tunnel 3-2"
+      ]
+    },
+    {
+      "ID": 341201,
+      "Entries": [
+        "Open Altus Divine Tower"
+      ]
+    },
+    {
+      "ID": 341300,
+      "Entries": [
+        "Open Plains Second Half Divine Tower 4"
+      ]
+    },
+    {
+      "ID": 341400,
+      "Entries": [
+        "Open Snow Mountain Divine Tower"
+      ]
+    },
+    {
+      "ID": 341500,
+      "Entries": [
+        "Crater Lake Divine Tower"
+      ]
+    },
+    {
+      "ID": 350000,
+      "Entries": [
+        "Open Altus Leyndell Underground Sewers"
+      ]
+    },
+    {
+      "ID": 392000,
+      "Entries": [
+        "Open Altus Cliffside Tunnel"
+      ]
+    },
+    {
+      "ID": 450000,
+      "Entries": [
+        "Leyndell Colosseum"
+      ]
+    },
+    {
+      "ID": 450100,
+      "Entries": [
+        "Limgrave Colosseum"
+      ]
+    },
+    {
+      "ID": 450200,
+      "Entries": [
+        "Caelid Colosseum"
+      ]
+    },
+    {
+      "ID": 61413200,
+      "Entries": [
+        "Open Green Second Half House 1-1"
+      ]
+    },
+    {
+      "ID": 61413300,
+      "Entries": [
+        "Open Green Second Half Church 1-1"
+      ]
+    },
+    {
+      "ID": 61413301,
+      "Entries": [
+        "Open Green Second Half Ruins 1-1"
+      ]
+    },
+    {
+      "ID": 61413500,
+      "Entries": [
+        "Open Green First Half Church 1-4"
+      ]
+    },
+    {
+      "ID": 61413800,
+      "Entries": [
+        "Open Green First Half House 1-4"
+      ]
+    },
+    {
+      "ID": 61423200,
+      "Entries": [
+        "Open Green Second Half Tower 1-3"
+      ]
+    },
+    {
+      "ID": 61423300,
+      "Entries": [
+        "Open Green Second Half Circular Ring 1-1"
+      ]
+    },
+    {
+      "ID": 61423400,
+      "Entries": [
+        "Open Green Second Half Ruins 1-2"
+      ]
+    },
+    {
+      "ID": 61423600,
+      "Entries": [
+        "First Church"
+      ]
+    },
+    {
+      "ID": 61423700,
+      "Entries": [
+        "Open Green First Half Ruins 1-6"
+      ]
+    },
+    {
+      "ID": 61423701,
+      "Entries": [
+        "Open Green First Half Circular Ring 1-3"
+      ]
+    },
+    {
+      "ID": 61423702,
+      "Entries": [
+        "Open Green First Half Checkpoint"
+      ]
+    },
+    {
+      "ID": 61423800,
+      "Entries": [
+        "Open Green First Half House 1-3"
+      ]
+    },
+    {
+      "ID": 61433100,
+      "Entries": [
+        "Open Green Second Half Fort"
+      ]
+    },
+    {
+      "ID": 61433301,
+      "Entries": [
+        "Open Green First Half Great Tree 2"
+      ]
+    },
+    {
+      "ID": 61433400,
+      "Entries": [
+        "Open Green Second Half Church 1-2"
+      ]
+    },
+    {
+      "ID": 61433401,
+      "Entries": [
+        "Open Green Second Half Ruins 1-3"
+      ]
+    },
+    {
+      "ID": 61433600,
+      "Entries": [
+        "Open Green First Half Ruins 1-5"
+      ]
+    },
+    {
+      "ID": 61443300,
+      "Entries": [
+        "Open Green Second Half Church 1-3"
+      ]
+    },
+    {
+      "ID": 61443302,
+      "Entries": [
+        "Open Green Second Half Village 1-1"
+      ]
+    },
+    {
+      "ID": 61443400,
+      "Entries": [
+        "Open Green First Half Great Bridge"
+      ]
+    },
+    {
+      "ID": 61443401,
+      "Entries": [
+        "Open Green Second Half Tower 1-2"
+      ]
+    },
+    {
+      "ID": 61443500,
+      "Entries": [
+        "Open Green First Half Circular Ring 1-2"
+      ]
+    },
+    {
+      "ID": 61443600,
+      "Entries": [
+        "Open Green First Half Ruins 1-4"
+      ]
+    },
+    {
+      "ID": 61443800,
+      "Entries": [
+        "Open Green First Half House 1-2"
+      ]
+    },
+    {
+      "ID": 61453300,
+      "Entries": [
+        "Open Green Second Half Sorcerer\u0027s Tower 1-1"
+      ]
+    },
+    {
+      "ID": 61453600,
+      "Entries": [
+        "Open Green First Half Crater"
+      ]
+    },
+    {
+      "ID": 61453700,
+      "Entries": [
+        "Entrance to Underground Labyrinth"
+      ]
+    },
+    {
+      "ID": 61453701,
+      "Entries": [
+        "Open Green First Half Ruins 1-7"
+      ]
+    },
+    {
+      "ID": 61453702,
+      "Entries": [
+        "Open Green First Half Great Tree 1"
+      ]
+    },
+    {
+      "ID": 61453900,
+      "Entries": [
+        "Open Green First Half Ruins 1-8"
+      ]
+    },
+    {
+      "ID": 61463600,
+      "Entries": [
+        "Open Green First Half Seaside Tower"
+      ]
+    },
+    {
+      "ID": 61463800,
+      "Entries": [
+        "Open Green First Half Church 1-5"
+      ]
+    },
+    {
+      "ID": 62334000,
+      "Entries": [
+        "Open Lake Second Half Sorcerer\u0027s Tower 2-6"
+      ]
+    },
+    {
+      "ID": 62334200,
+      "Entries": [
+        "Open Lake Second Half Circular Plaza 2-4"
+      ]
+    },
+    {
+      "ID": 62334300,
+      "Entries": [
+        "Open Lake First Half Small World Tree 2-1"
+      ]
+    },
+    {
+      "ID": 62334400,
+      "Entries": [
+        "Open Lake First Half House 2-4"
+      ]
+    },
+    {
+      "ID": 62334500,
+      "Entries": [
+        "Open Lake First Half Circular Plaza 2-2"
+      ]
+    },
+    {
+      "ID": 62334700,
+      "Entries": [
+        "Open Lake First Half Early Bell Tower Cluster"
+      ]
+    },
+    {
+      "ID": 62344100,
+      "Entries": [
+        "Open Lake Second Half Entrance to Underground Labyrinth 2-2"
+      ]
+    },
+    {
+      "ID": 62344200,
+      "Entries": [
+        "Open Lake Second Half Ruins 2-4"
+      ]
+    },
+    {
+      "ID": 62344300,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-1"
+      ]
+    },
+    {
+      "ID": 62344400,
+      "Entries": [
+        "Open Lake First Half Sunken City (Detached)"
+      ]
+    },
+    {
+      "ID": 62344800,
+      "Entries": [
+        "Open Lake First Half Ruins 2-2"
+      ]
+    },
+    {
+      "ID": 62345000,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-3"
+      ]
+    },
+    {
+      "ID": 62345001,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-4"
+      ]
+    },
+    {
+      "ID": 62345002,
+      "Entries": [
+        "Open Lake First Half Early Around Ranni\u0027s Tower"
+      ]
+    },
+    {
+      "ID": 62345100,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-5"
+      ]
+    },
+    {
+      "ID": 62354100,
+      "Entries": [
+        "Open Lake Second Half Ruins 2-5"
+      ]
+    },
+    {
+      "ID": 62354200,
+      "Entries": [
+        "Open Lake First Half Village 2-1"
+      ]
+    },
+    {
+      "ID": 62354201,
+      "Entries": [
+        "Open Lake Second Half Great Church"
+      ]
+    },
+    {
+      "ID": 62354400,
+      "Entries": [
+        "Open Lake First Half Church 2-3"
+      ]
+    },
+    {
+      "ID": 62354700,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-2"
+      ]
+    },
+    {
+      "ID": 62355000,
+      "Entries": [
+        "Open Lake First Half Fort"
+      ]
+    },
+    {
+      "ID": 62364100,
+      "Entries": [
+        "Open Lake First Half House 2-1"
+      ]
+    },
+    {
+      "ID": 62364300,
+      "Entries": [
+        "Open Lake First Half House 2-2"
+      ]
+    },
+    {
+      "ID": 62364900,
+      "Entries": [
+        "Open Lake First Half Church 2-4"
+      ]
+    },
+    {
+      "ID": 62365000,
+      "Entries": [
+        "Open Lake First Half Circular Plaza 2-3"
+      ]
+    },
+    {
+      "ID": 62374200,
+      "Entries": [
+        "Open Lake First Half Ruins 2-3"
+      ]
+    },
+    {
+      "ID": 62374400,
+      "Entries": [
+        "Open Lake First Half Sunken City"
+      ]
+    },
+    {
+      "ID": 62374600,
+      "Entries": [
+        "Open Lake First Half Church 2-2"
+      ]
+    },
+    {
+      "ID": 62374900,
+      "Entries": [
+        "Open Lake First Half Church 2-6"
+      ]
+    },
+    {
+      "ID": 62384100,
+      "Entries": [
+        "Open Lake First Half Circular Plaza 2-1"
+      ]
+    },
+    {
+      "ID": 62384200,
+      "Entries": [
+        "Open Lake First Half Tower 2-1"
+      ]
+    },
+    {
+      "ID": 62384500,
+      "Entries": [
+        "Open Lake First Half House 2-3"
+      ]
+    },
+    {
+      "ID": 62384600,
+      "Entries": [
+        "Open Lake First Half Entrance to Underground Labyrinth 2-1"
+      ]
+    },
+    {
+      "ID": 62384700,
+      "Entries": [
+        "Open Lake First Half Early Boulder Zone"
+      ]
+    },
+    {
+      "ID": 62384800,
+      "Entries": [
+        "Open Lake First Half Village 2-2"
+      ]
+    },
+    {
+      "ID": 62384801,
+      "Entries": [
+        "Open Lake First Half Small World Tree 2-2"
+      ]
+    },
+    {
+      "ID": 62384900,
+      "Entries": [
+        "Open Lake First Half Tower 2-2"
+      ]
+    },
+    {
+      "ID": 62393900,
+      "Entries": [
+        "Open Lake First Half Church 2-1"
+      ]
+    },
+    {
+      "ID": 62394100,
+      "Entries": [
+        "Open Lake First Half Ruins 2-1"
+      ]
+    },
+    {
+      "ID": 62394400,
+      "Entries": [
+        "Open Lake First Half Village 2-3"
+      ]
+    },
+    {
+      "ID": 62394800,
+      "Entries": [
+        "Open Lake First Half Sorcerer\u0027s Tower 2-7"
+      ]
+    },
+    {
+      "ID": 63355400,
+      "Entries": [
+        "Open Altus Volcano Side Seaside Tower 3-1"
+      ]
+    },
+    {
+      "ID": 63365100,
+      "Entries": [
+        "Open Altus Leyndell Side Perfume Ruins"
+      ]
+    },
+    {
+      "ID": 63365200,
+      "Entries": [
+        "Open Altus Volcano Side House 3-4"
+      ]
+    },
+    {
+      "ID": 63365203,
+      "Entries": [
+        "Open Altus Volcano Side House 3-7"
+      ]
+    },
+    {
+      "ID": 63375100,
+      "Entries": [
+        "Open Altus Leyndell Side Church 3-1"
+      ]
+    },
+    {
+      "ID": 63375200,
+      "Entries": [
+        "Open Altus Volcano Side Village 3-2"
+      ]
+    },
+    {
+      "ID": 63375400,
+      "Entries": [
+        "Open Altus Volcano Side Great Tree 3"
+      ]
+    },
+    {
+      "ID": 63385000,
+      "Entries": [
+        "Open Altus Leyndell Side Great Elevator"
+      ]
+    },
+    {
+      "ID": 63385100,
+      "Entries": [
+        "Open Altus Leyndell Side Ruins 3-3"
+      ]
+    },
+    {
+      "ID": 63385200,
+      "Entries": [
+        "Open Altus Volcano Side Submerged Ruins"
+      ]
+    },
+    {
+      "ID": 63385400,
+      "Entries": [
+        "Open Altus Volcano Side House 3-3"
+      ]
+    },
+    {
+      "ID": 63395000,
+      "Entries": [
+        "Open Altus Leyndell Side Circular Plaza 3-1"
+      ]
+    },
+    {
+      "ID": 63395200,
+      "Entries": [
+        "Open Altus Leyndell Side Church 3-2"
+      ]
+    },
+    {
+      "ID": 63395300,
+      "Entries": [
+        "Open Altus Leyndell Side Sorcerer\u0027s Tower 3-1"
+      ]
+    },
+    {
+      "ID": 63395400,
+      "Entries": [
+        "Open Altus Leyndell Side Fort"
+      ]
+    },
+    {
+      "ID": 63405200,
+      "Entries": [
+        "Open Altus Leyndell Side House 3-1"
+      ]
+    },
+    {
+      "ID": 63405300,
+      "Entries": [
+        "Open Altus Volcano Side Ruins 3-2"
+      ]
+    },
+    {
+      "ID": 63405500,
+      "Entries": [
+        "Open Altus Leyndell Side Windmill Hut 3-1"
+      ]
+    },
+    {
+      "ID": 63415300,
+      "Entries": [
+        "Open Altus Leyndell Side Ruins 3-1"
+      ]
+    },
+    {
+      "ID": 63415301,
+      "Entries": [
+        "Open Altus Leyndell Side Great Tree 1"
+      ]
+    },
+    {
+      "ID": 63415400,
+      "Entries": [
+        "Open Altus Leyndell Side Village 3-1"
+      ]
+    },
+    {
+      "ID": 63415500,
+      "Entries": [
+        "Open Altus Leyndell Side Windmill Hut 3-2"
+      ]
+    },
+    {
+      "ID": 63415501,
+      "Entries": [
+        "Open Altus Leyndell Side Windmill Hut 3-3"
+      ]
+    },
+    {
+      "ID": 63425400,
+      "Entries": [
+        "Open Altus Leyndell Side Tower 3-1"
+      ]
+    },
+    {
+      "ID": 63435000,
+      "Entries": [
+        "Open Altus Leyndell Side Church 3-3"
+      ]
+    },
+    {
+      "ID": 63435300,
+      "Entries": [
+        "Open Altus Leyndell Side House 3-2"
+      ]
+    },
+    {
+      "ID": 63445300,
+      "Entries": [
+        "Open Altus Leyndell Side Great Tree 2"
+      ]
+    },
+    {
+      "ID": 64464000,
+      "Entries": [
+        "Open Plains First Half Church 4-1"
+      ]
+    },
+    {
+      "ID": 64464001,
+      "Entries": [
+        "Open Plains First Half House 4-1"
+      ]
+    },
+    {
+      "ID": 64473800,
+      "Entries": [
+        "Open Plains First Half Ruins 4-2"
+      ]
+    },
+    {
+      "ID": 64473801,
+      "Entries": [
+        "Open Plains First Half Seaside Tower 4-1"
+      ]
+    },
+    {
+      "ID": 64474000,
+      "Entries": [
+        "Open Plains First Half Ruins 4-1"
+      ]
+    },
+    {
+      "ID": 64474001,
+      "Entries": [
+        "Open Plains First Half Small World Tree 4-1"
+      ]
+    },
+    {
+      "ID": 64474002,
+      "Entries": [
+        "Open Plains First Half Ruins 4-4"
+      ]
+    },
+    {
+      "ID": 64483600,
+      "Entries": [
+        "Open Plains First Half Church 4-2"
+      ]
+    },
+    {
+      "ID": 64483800,
+      "Entries": [
+        "Open Plains First Half Ruins 4-3"
+      ]
+    },
+    {
+      "ID": 64484100,
+      "Entries": [
+        "Open Plains Second Half House 4-2"
+      ]
+    },
+    {
+      "ID": 64493800,
+      "Entries": [
+        "Open Plains First Half Tower 4-1"
+      ]
+    },
+    {
+      "ID": 64493801,
+      "Entries": [
+        "Open Plains First Half Checkpoint"
+      ]
+    },
+    {
+      "ID": 64493900,
+      "Entries": [
+        "Open Plains Second Half Circular Plaza"
+      ]
+    },
+    {
+      "ID": 64494000,
+      "Entries": [
+        "Open Plains First Half Underground Labyrinth Entrance"
+      ]
+    },
+    {
+      "ID": 64503800,
+      "Entries": [
+        "Open Plains First Half House 4-3"
+      ]
+    },
+    {
+      "ID": 64503900,
+      "Entries": [
+        "Open Plains First Half Church 4-3"
+      ]
+    },
+    {
+      "ID": 64503901,
+      "Entries": [
+        "Open Plains First Half Ruined Town"
+      ]
+    },
+    {
+      "ID": 64513600,
+      "Entries": [
+        "Open Plains First Half Fort"
+      ]
+    },
+    {
+      "ID": 64513700,
+      "Entries": [
+        "Open Plains First Half Radahn Desert"
+      ]
+    },
+    {
+      "ID": 64513900,
+      "Entries": [
+        "Open Plains Second Half Seaside Tower 4-2"
+      ]
+    },
+    {
+      "ID": 64514000,
+      "Entries": [
+        "Open Plains First Half Small World Tree 4-2"
+      ]
+    },
+    {
+      "ID": 64514300,
+      "Entries": [
+        "Open Plains Second Half Descending Ruins Building"
+      ]
+    },
+    {
+      "ID": 64524100,
+      "Entries": [
+        "Open Plains Second Half Sorcerer\u0027s Tower 4-1"
+      ]
+    },
+    {
+      "ID": 65475500,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Ruins 5-3"
+      ]
+    },
+    {
+      "ID": 65475800,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Church 5-3"
+      ]
+    },
+    {
+      "ID": 65485700,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Snow Mountain Town"
+      ]
+    },
+    {
+      "ID": 65495300,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Ruins 5-1"
+      ]
+    },
+    {
+      "ID": 65495301,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Great Elevator"
+      ]
+    },
+    {
+      "ID": 65505600,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side House 5-1"
+      ]
+    },
+    {
+      "ID": 65505601,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Great Tree 2"
+      ]
+    },
+    {
+      "ID": 65505602,
+      "Entries": [
+        "Open Snow Mountain Snowfield Side Sorcerer\u0027s Tower 5-2"
+      ]
+    },
+    {
+      "ID": 65515300,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Church 5-2"
+      ]
+    },
+    {
+      "ID": 65515600,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Ruins 5-2"
+      ]
+    },
+    {
+      "ID": 65515700,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Fort"
+      ]
+    },
+    {
+      "ID": 65525500,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Tower 5-1"
+      ]
+    },
+    {
+      "ID": 65525600,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Great Tree 1"
+      ]
+    },
+    {
+      "ID": 65525700,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Sorcerer\u0027s Tower 5-1"
+      ]
+    },
+    {
+      "ID": 65535600,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Circular Plaza 5-1"
+      ]
+    },
+    {
+      "ID": 65545300,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Fire Giant\u0027s Forge"
+      ]
+    },
+    {
+      "ID": 65545500,
+      "Entries": [
+        "Open Snow Mountain Fire of the Giants Side Church 5-1"
+      ]
+    },
+    {
+      "ID": 66120100,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Lower Level Rune Eater Ruins"
+      ]
+    },
+    {
+      "ID": 66120102,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Upper Level Triangle Lake"
+      ]
+    },
+    {
+      "ID": 66120103,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Upper Level Marika Ruins"
+      ]
+    },
+    {
+      "ID": 66120104,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Upper Level Last Corridor"
+      ]
+    },
+    {
+      "ID": 66120200,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Marika Ruins 2"
+      ]
+    },
+    {
+      "ID": 66120201,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Marika Ruins 3"
+      ]
+    },
+    {
+      "ID": 66120202,
+      "Entries": [
+        "Underground Labyrinth Plains Lower Level Ancestral Spirit Boss Room Entrance Ruins"
+      ]
+    },
+    {
+      "ID": 66120203,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Ancestral Spirit Boss Room Entrance Ruins"
+      ]
+    },
+    {
+      "ID": 66120500,
+      "Entries": [
+        "Underground Labyrinth Plains Depths Greater"
+      ]
+    },
+    {
+      "ID": 66120700,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Marika Ruins 1"
+      ]
+    },
+    {
+      "ID": 80100000,
+      "Entries": [
+        "Gatekeeper_Stormveil_Stormveil Boss Room"
+      ]
+    },
+    {
+      "ID": 80100010,
+      "Entries": [
+        "Rogier_Stormveil_Church"
+      ]
+    },
+    {
+      "ID": 80100015,
+      "Entries": [
+        "Nepheli_Stormveil_Room Midway Along Curve Before Boss Room"
+      ]
+    },
+    {
+      "ID": 80100016,
+      "Entries": [
+        "Nepheli_Stormveil_Throne"
+      ]
+    },
+    {
+      "ID": 80110000,
+      "Entries": [
+        "Volcano Manor Request_Roundtable First Tarnished Group (Bernard)"
+      ]
+    },
+    {
+      "ID": 80110005,
+      "Entries": [
+        "Gold Mask Seeker_Leyndell_Near Colosseum"
+      ]
+    },
+    {
+      "ID": 80110510,
+      "Entries": [
+        "Gold Mask\u0027s Attendant_Leyndell_(Ash)"
+      ]
+    },
+    {
+      "ID": 80130000,
+      "Entries": [
+        "Jar Mayer_Descending Ruins"
+      ]
+    },
+    {
+      "ID": 80140010,
+      "Entries": [
+        "Lord of Plains Fort_Raya Lucaria_Boss Room"
+      ]
+    },
+    {
+      "ID": 80150001,
+      "Entries": [
+        "Malenia\u0027s Daughter_Rotten Great Tree_Above the Hollow"
+      ]
+    },
+    {
+      "ID": 80160011,
+      "Entries": [
+        "Volcano Manor Recruiter_Volcano Prison_In Volcano Prison"
+      ]
+    },
+    {
+      "ID": 80350005,
+      "Entries": [
+        "Dung Eater_Leyndell_Sewer 1"
+      ]
+    },
+    {
+      "ID": 80350006,
+      "Entries": [
+        "Dung Eater_Leyndell_Sewer 2"
+      ]
+    },
+    {
+      "ID": 80392000,
+      "Entries": [
+        "Volcano Manor Request_Tragoth (Patches)"
+      ]
+    },
+    {
+      "ID": 81413600,
+      "Entries": [
+        "Red-Eyed Merchant Mob 3_Green_Coast"
+      ]
+    },
+    {
+      "ID": 81413900,
+      "Entries": [
+        "Signpost Old Woman_Green_Green_Led to the Lake, Broken Bridge"
+      ]
+    },
+    {
+      "ID": 81423900,
+      "Entries": [
+        "Volcano Manor Request Target 1"
+      ]
+    },
+    {
+      "ID": 81433100,
+      "Entries": [
+        "Lord of the Peninsula Fort_Green_Green South Fort"
+      ]
+    },
+    {
+      "ID": 81433500,
+      "Entries": [
+        "Host of Chaos_Green_Under the Arch"
+      ]
+    },
+    {
+      "ID": 81433700,
+      "Entries": [
+        "Demi-Human Seamstress_Green_Plains Before Checkpoint"
+      ]
+    },
+    {
+      "ID": 81433900,
+      "Entries": [
+        "Jar Mayer_Green_Cliff Edge Across the Road from Dead-End Underground Tomb"
+      ]
+    },
+    {
+      "ID": 81443800,
+      "Entries": [
+        "Host of Chaos_Green_Upstream of River Flowing into Lake Agheel"
+      ]
+    },
+    {
+      "ID": 81443900,
+      "Entries": [
+        "D_Green_On the Way to the Village of Water Calling"
+      ]
+    },
+    {
+      "ID": 81443905,
+      "Entries": [
+        "Red-Eyed Merchant Mob 1_Green_Beyond Bridge Toward Plains"
+      ]
+    },
+    {
+      "ID": 81453400,
+      "Entries": [
+        "Lord\u0027s Daughter_Green_After Crossing Great Bridge and Starting Down Slope"
+      ]
+    },
+    {
+      "ID": 81453600,
+      "Entries": [
+        "Red-Eyed Merchant Mob 2_Green_Misty Forest"
+      ]
+    },
+    {
+      "ID": 81453800,
+      "Entries": [
+        "Watchtower Noble_Green_Atop Arch on Slope Leading to Mistwood"
+      ]
+    },
+    {
+      "ID": 81453900,
+      "Entries": [
+        "D_Green_Village of Water Calling"
+      ]
+    },
+    {
+      "ID": 81463900,
+      "Entries": [
+        "D\u0027s Info (Gate to Krang)"
+      ]
+    },
+    {
+      "ID": 82344200,
+      "Entries": [
+        "Nepheli_Lake_Lame Village Early Section, Under the Bridge"
+      ]
+    },
+    {
+      "ID": 82345020,
+      "Entries": [
+        "Academy Sorceress_Lake_Puppet Room"
+      ]
+    },
+    {
+      "ID": 82354200,
+      "Entries": [
+        "Ranni_Lake_Great Church"
+      ]
+    },
+    {
+      "ID": 82354205,
+      "Entries": [
+        "Lame Village NPC_Lake_End of Lame Village"
+      ]
+    },
+    {
+      "ID": 82354500,
+      "Entries": [
+        "Red-Eyed Merchant Mob 7_Lake_Raya Lucaria Curved Bridge"
+      ]
+    },
+    {
+      "ID": 82354600,
+      "Entries": [
+        "Host of Chaos_Beyond Raya Lucaria\u0027s Collapsed Bridge"
+      ]
+    },
+    {
+      "ID": 82355000,
+      "Entries": [
+        "Puppeteer_Lake_Lake Fort Church 2F"
+      ]
+    },
+    {
+      "ID": 82364400,
+      "Entries": [
+        "Signpost Old Woman_Lake_Lake_Beyond Bridge Before Raya Lucaria"
+      ]
+    },
+    {
+      "ID": 82364805,
+      "Entries": [
+        "Signpost Old Woman_Lake_Lake_Highway_Before Emblem Checkpoint"
+      ]
+    },
+    {
+      "ID": 82364900,
+      "Entries": [
+        "Red-Eyed Merchant Mob 8_Lake_Church 2-Slope Near 4"
+      ]
+    },
+    {
+      "ID": 82374205,
+      "Entries": [
+        "Volcano Manor Recruiter_Lake_Initial State"
+      ]
+    },
+    {
+      "ID": 82374400,
+      "Entries": [
+        "Munou_Lake_Sunken City"
+      ]
+    },
+    {
+      "ID": 82384100,
+      "Entries": [
+        "Lord\u0027s Daughter_Lake_Ruins 2-1 Waterside"
+      ]
+    },
+    {
+      "ID": 82384300,
+      "Entries": [
+        "Lord\u0027s Daughter_Lake_Near Collapsed Bridge Site of Grace"
+      ]
+    },
+    {
+      "ID": 82394400,
+      "Entries": [
+        "Jar Mayer_Lake_Atop Pot Village"
+      ]
+    },
+    {
+      "ID": 83355300,
+      "Entries": [
+        "Jar Mayer_Altus_Below Lava Waterfall"
+      ]
+    },
+    {
+      "ID": 83375400,
+      "Entries": [
+        "Bandit Chief_Altus_Just Before Stone Pillar Bridge"
+      ]
+    },
+    {
+      "ID": 83375405,
+      "Entries": [
+        "Red-Eyed Merchant Mob 11_Altus_Where Ladder Continues"
+      ]
+    },
+    {
+      "ID": 83385105,
+      "Entries": [
+        "Malenia\u0027s Daughter_Altus_Early Viewpoint"
+      ]
+    },
+    {
+      "ID": 83395300,
+      "Entries": [
+        "Volcano Manor Request Target 2"
+      ]
+    },
+    {
+      "ID": 83395405,
+      "Entries": [
+        "Bandit Chief_Altus_Altus Fort"
+      ]
+    },
+    {
+      "ID": 83405200,
+      "Entries": [
+        "Gold Mask\u0027s Attendant_Altus_Near Map Stele"
+      ]
+    },
+    {
+      "ID": 83405205,
+      "Entries": [
+        "Signpost Old Woman_Altus_Altus_Place Where Windmill Village and Volcano Prison Are Visible"
+      ]
+    },
+    {
+      "ID": 83405415,
+      "Entries": [
+        "Gold Mask Seeker_Altus_Atop Broken Bridge"
+      ]
+    },
+    {
+      "ID": 83435200,
+      "Entries": [
+        "Signpost Old Woman_Altus_Altus_Before Leyndell Stairs"
+      ]
+    },
+    {
+      "ID": 83445200,
+      "Entries": [
+        "Ruffian_Altus_Below Moat Inside Castle Wall"
+      ]
+    },
+    {
+      "ID": 84483805,
+      "Entries": [
+        "Red-Eyed Merchant Mob 12_Plains_Shore of Poison Swamp"
+      ]
+    },
+    {
+      "ID": 84483905,
+      "Entries": [
+        "Signpost Old Woman_Plains_Plains_Before the Smoldering Wall"
+      ]
+    },
+    {
+      "ID": 84493700,
+      "Entries": [
+        "Red-Eyed Merchant Mob 13_Plains_Near Map Stele"
+      ]
+    },
+    {
+      "ID": 84513610,
+      "Entries": [
+        "Lord of Plains Fort_Plains_Fort"
+      ]
+    },
+    {
+      "ID": 85495300,
+      "Entries": [
+        "Lord of a Hundred Wisdoms\u0027 Info (Grand Lift of Rold)"
+      ]
+    },
+    {
+      "ID": 85495301,
+      "Entries": [
+        "Lord of a Hundred Wisdoms\u0027 Info (Grand Lift of Rold)_Midpoint"
+      ]
+    },
+    {
+      "ID": 85505600,
+      "Entries": [
+        "Volcano Manor Request Target 3"
+      ]
+    },
+    {
+      "ID": 85515600,
+      "Entries": [
+        "Gold Mask Seeker_Snow Mountain_On Bridge"
+      ]
+    },
+    {
+      "ID": 85515620,
+      "Entries": [
+        "Red-Eyed Merchant Mob 16_Snow Mountain_Ruins 5-Back of 2"
+      ]
+    },
+    {
+      "ID": 86120100,
+      "Entries": [
+        "Red-Eyed Merchant Mob 18_Underground Labyrinth_Two-Story Ruins 1F"
+      ]
+    },
+    {
+      "ID": 86120200,
+      "Entries": [
+        "Wolf-Headed Warrior_Underground Labyrinth_Below Pillar at Cliff Edge"
+      ]
+    },
+    {
+      "ID": 86120205,
+      "Entries": [
+        "D (Danny)_Underground Labyrinth_Midway Along Marika Ruins 3 Waterway"
+      ]
+    },
+    {
+      "ID": 86120215,
+      "Entries": [
+        "Red-Eyed Merchant Mob 17_Underground Labyrinth_Beyond the Scaffold Crossing"
+      ]
+    },
+    {
+      "ID": 86120500,
+      "Entries": [
+        "Red-Eyed Merchant Mob 19_Underground Labyrinth_Inside Greater Demon Ruins"
+      ]
+    },
+    {
+      "ID": 86120520,
+      "Entries": [
+        "Battlefield Medic_Near Death/Death_Underground Labyrinth_Headquarters"
+      ]
+    }
+  ]
+}

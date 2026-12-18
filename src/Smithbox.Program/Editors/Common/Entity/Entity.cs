@@ -18,6 +18,32 @@ using PropChangeAction = StudioCore.Editors.MapEditor.PropChangeAction;
 namespace StudioCore.Editors.Common;
 
 /// <summary>
+/// A mesh marking an EDGE point, which is placed relative to its entity.
+/// </summary>
+public record EdgePointMesh(RenderableProxy Mesh, Matrix4x4 LocalTransform);
+
+/// <summary>
+/// A batch of the cells of a WALL file, which is placed relative to its collision part.
+/// The primitive is held so its geometry can be freed along with the mesh.
+/// </summary>
+public record WallMesh(RenderableProxy Mesh, DbgPrimWallCells Primitive);
+
+/// <summary>
+/// How a placement preview shows an entity: placed normally, hidden, or drawn as a ghost.
+/// </summary>
+public enum PlacementPreviewState
+{
+    Placed,
+    Hidden,
+    Ghosted
+}
+
+/// <summary>
+/// The model of a part placed by a prefab asset, which is placed relative to the prefab.
+/// </summary>
+public record PrefabMemberMesh(RenderableProxy Mesh, Matrix4x4 LocalTransform);
+
+/// <summary>
 /// A logical map object that can be either a part, region, event, or light. Uses reflection to access and update properties
 /// </summary>
 public class Entity : ISelectable, IDisposable
@@ -37,6 +63,19 @@ public class Entity : ISelectable, IDisposable
     private RenderableProxy _renderSceneMesh;
 
     /// <summary>
+    /// Internal. Associated collision mesh for the entity.
+    /// </summary>
+    private RenderableProxy _collisionSceneMesh;
+    private IReadOnlyList<RenderableProxy> _collisionLayerMeshes;
+    private RenderableProxy _selectionFillMesh;
+    private RenderableProxy _selectionWireMesh;
+    private IReadOnlyList<RenderableProxy> _grassSceneMeshes;
+    private IReadOnlyList<EdgePointMesh> _edgePointMeshes;
+    private IReadOnlyList<WallMesh> _wallMeshes;
+    private IReadOnlyList<PrefabMemberMesh> _prefabMemberMeshes;
+    private IReadOnlyList<PrefabMemberMesh> _prefabMemberCollisionMeshes;
+
+    /// <summary>
     /// Cached name for the entity.
     /// </summary>
     public string CachedAliasName;
@@ -45,6 +84,11 @@ public class Entity : ISelectable, IDisposable
     /// Internal. Bool to track if render scene mesh has been disposed of.
     /// </summary>
     private bool disposedValue;
+
+    /// <summary>
+    /// True once this entity has been disposed, such as by its map being unloaded.
+    /// </summary>
+    [XmlIgnore] public bool IsDisposed => disposedValue;
 
     /// <summary>
     /// Objects referencing the entity.
@@ -60,6 +104,11 @@ public class Entity : ISelectable, IDisposable
     /// Bool to track if Temporary Transform is used.
     /// </summary>
     private bool UseTempTransform;
+
+    /// <summary>
+    /// The transform of a gizmo drag in progress, for entities that draw it their own way
+    /// </summary>
+    protected Transform? ActiveTemporaryTransform => UseTempTransform ? TempTransform : null;
 
     private IUniverse Owner;
 
@@ -115,6 +164,11 @@ public class Entity : ISelectable, IDisposable
     [XmlIgnore] public virtual bool HasTransform => false;
 
     /// <summary>
+    /// The text displayed at this entity's position in the viewport. Null if it has none.
+    /// </summary>
+    [XmlIgnore] public virtual string ViewportLabel => null;
+
+    /// <summary>
     /// The associated render scene mesh for this entity.
     /// </summary>
     [XmlIgnore]
@@ -122,11 +176,305 @@ public class Entity : ISelectable, IDisposable
     {
         set
         {
+            // The outline lives on the proxy, so a replacement proxy must inherit it
+            var keepOutline = IsSelected || (_renderSceneMesh?.RenderSelectionOutline ?? false);
+
             _renderSceneMesh?.Dispose();
             _renderSceneMesh = value;
+
+            if (_renderSceneMesh != null && keepOutline)
+            {
+                _renderSceneMesh.RenderSelectionOutline = true;
+            }
+
             ApplyMeshState();
+
+            // ApplyMeshState skips entities without a transform (e.g. model meshes), so a new proxy would
+            // otherwise start visible even if this entity is hidden.
+            if (_renderSceneMesh != null)
+            {
+                _renderSceneMesh.Visible = IsRenderMeshVisible;
+            }
+
+            // Nothing is displayed for this entity any more, e.g. it has been deleted
+            if (value == null)
+            {
+                CollisionSceneMesh = null;
+                CollisionLayerMeshes = null;
+                SelectionFillMesh = null;
+                SelectionWireMesh = null;
+                GrassSceneMeshes = null;
+                EdgePointMeshes = null;
+                WallMeshes = null;
+                PrefabMemberMeshes = null;
+                PrefabMemberCollisionMeshes = null;
+            }
         }
         get => _renderSceneMesh;
+    }
+
+    /// <summary>
+    /// The meshes of the other collision types displayed alongside the render scene mesh, for collision parts
+    /// that display several at once (e.g. low and high). They all belong to this entity.
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<RenderableProxy> CollisionLayerMeshes
+    {
+        set
+        {
+            if (_collisionLayerMeshes != null)
+            {
+                foreach (RenderableProxy mesh in _collisionLayerMeshes)
+                {
+                    mesh.Dispose();
+                }
+            }
+
+            _collisionLayerMeshes = value;
+
+            if (_collisionLayerMeshes != null)
+            {
+                foreach (RenderableProxy mesh in _collisionLayerMeshes)
+                {
+                    mesh.RenderSelectionOutline = IsSelected;
+                }
+            }
+
+            ApplyMeshState();
+        }
+        get => _collisionLayerMeshes;
+    }
+
+    /// <summary>
+    /// The collision mesh displayed alongside the render scene mesh, for entities that have both (e.g. assets).
+    /// </summary>
+    [XmlIgnore]
+    public RenderableProxy CollisionSceneMesh
+    {
+        set
+        {
+            _collisionSceneMesh?.Dispose();
+            _collisionSceneMesh = value;
+
+            if (_collisionSceneMesh != null && IsSelected)
+            {
+                _collisionSceneMesh.RenderSelectionOutline = true;
+            }
+
+            ApplyMeshState();
+        }
+        get => _collisionSceneMesh;
+    }
+
+    /// <summary>
+    /// The grass meshes laid upon the render scene mesh, one per grass type used (e.g. map pieces and assets).
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<RenderableProxy> GrassSceneMeshes
+    {
+        set
+        {
+            if (_grassSceneMeshes != null)
+            {
+                foreach (RenderableProxy mesh in _grassSceneMeshes)
+                {
+                    mesh.Dispose();
+                }
+            }
+
+            _grassSceneMeshes = value;
+
+            ApplyMeshState();
+        }
+        get => _grassSceneMeshes;
+    }
+
+    /// <summary>
+    /// The meshes marking the EDGE points of this entity, each placed relative to it.
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<EdgePointMesh> EdgePointMeshes
+    {
+        set
+        {
+            if (_edgePointMeshes != null)
+            {
+                foreach (EdgePointMesh entry in _edgePointMeshes)
+                {
+                    entry.Mesh.Dispose();
+                }
+            }
+
+            _edgePointMeshes = value;
+
+            ApplyMeshState();
+        }
+        get => _edgePointMeshes;
+    }
+
+    /// <summary>
+    /// The meshes displaying the WALL file of this collision part, placed relative to it.
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<WallMesh> WallMeshes
+    {
+        set
+        {
+            if (_wallMeshes != null)
+            {
+                foreach (WallMesh entry in _wallMeshes)
+                {
+                    entry.Mesh.Dispose();
+                    entry.Primitive.Release();
+                }
+            }
+
+            _wallMeshes = value;
+
+            ApplyMeshState();
+        }
+        get => _wallMeshes;
+    }
+
+    /// <summary>
+    /// The models of the parts placed by a prefab asset, each placed relative to it. They all belong to this
+    /// entity, so the prefab is selected and moved as one.
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<PrefabMemberMesh> PrefabMemberMeshes
+    {
+        set
+        {
+            if (_prefabMemberMeshes != null)
+            {
+                foreach (PrefabMemberMesh entry in _prefabMemberMeshes)
+                {
+                    entry.Mesh.Dispose();
+                }
+            }
+
+            _prefabMemberMeshes = value;
+
+            SetPrefabMemberOutline(IsSelected);
+            ApplyMeshState();
+        }
+        get => _prefabMemberMeshes;
+    }
+
+    /// <summary>
+    /// The collision meshes of the parts placed by a prefab asset, each placed relative to it. Kept apart from
+    /// the member models, as they are only built while object collision is displayed.
+    /// </summary>
+    [XmlIgnore]
+    public IReadOnlyList<PrefabMemberMesh> PrefabMemberCollisionMeshes
+    {
+        set
+        {
+            if (_prefabMemberCollisionMeshes != null)
+            {
+                foreach (PrefabMemberMesh entry in _prefabMemberCollisionMeshes)
+                {
+                    entry.Mesh.Dispose();
+                }
+            }
+
+            _prefabMemberCollisionMeshes = value;
+
+            SetPrefabMemberOutline(IsSelected);
+            ApplyMeshState();
+        }
+        get => _prefabMemberCollisionMeshes;
+    }
+
+    /// <summary>
+    /// Every mesh placed relative to a prefab asset: the member models, then their collision.
+    /// </summary>
+    private IEnumerable<PrefabMemberMesh> AllPrefabMemberMeshes()
+    {
+        if (_prefabMemberMeshes != null)
+        {
+            foreach (PrefabMemberMesh entry in _prefabMemberMeshes)
+                yield return entry;
+        }
+
+        if (_prefabMemberCollisionMeshes != null)
+        {
+            foreach (PrefabMemberMesh entry in _prefabMemberCollisionMeshes)
+                yield return entry;
+        }
+    }
+
+    /// <summary>
+    /// The volume displayed alongside the render scene mesh while this entity is selected (e.g. regions).
+    /// </summary>
+    [XmlIgnore]
+    public RenderableProxy SelectionFillMesh
+    {
+        set
+        {
+            _selectionFillMesh?.Dispose();
+            _selectionFillMesh = value;
+
+            if (_selectionFillMesh != null && IsSelected)
+            {
+                _selectionFillMesh.RenderSelectionOutline = true;
+            }
+
+            ApplyMeshState();
+        }
+        get => _selectionFillMesh;
+    }
+
+    /// <summary>
+    /// Whether the selection fill mesh is displayed all the time instead of only while selected (e.g. placeholders).
+    /// </summary>
+    [XmlIgnore]
+    public bool FillAlwaysVisible { get; protected set; }
+
+    private bool IsFillVisible => IsShown && (IsSelected || FillAlwaysVisible);
+
+    /// <summary>
+    /// A wireframe displayed only while this entity is selected, for entities whose render scene mesh is not
+    /// an outline of their shape (e.g. fog volumes, which display the fog itself).
+    /// </summary>
+    [XmlIgnore]
+    public RenderableProxy SelectionWireMesh
+    {
+        set
+        {
+            _selectionWireMesh?.Dispose();
+            _selectionWireMesh = value;
+
+            if (_selectionWireMesh != null && IsSelected)
+            {
+                _selectionWireMesh.RenderSelectionOutline = true;
+            }
+
+            ApplyMeshState();
+        }
+        get => _selectionWireMesh;
+    }
+
+    private bool IsWireVisible => IsShown && IsSelected;
+
+    /// <summary>
+    /// Whether this entity is drawn as an icon while unselected instead of its render scene mesh (e.g. regions,
+    /// with the Region Icons viewport filter on). The mesh is then only drawn, and so only picked, while selected.
+    /// </summary>
+    [XmlIgnore]
+    public virtual bool ShowAsIcon => false;
+
+    private bool IsRenderMeshVisible => IsShown && (IsSelected || !ShowAsIcon);
+
+    /// <summary>
+    /// Shows or hides the render scene mesh after <see cref="ShowAsIcon"/> has changed.
+    /// </summary>
+    public void RefreshRenderMeshVisibility()
+    {
+        if (_renderSceneMesh != null)
+        {
+            _renderSceneMesh.Visible = IsRenderMeshVisible;
+        }
     }
 
     /// <summary>
@@ -198,12 +546,17 @@ public class Entity : ISelectable, IDisposable
     /// <summary>
     /// The drawgroups of this entity.
     /// </summary>
-    [XmlIgnore] public uint[] Drawgroups { get; set; }
+    [XmlIgnore] public uint[] DrawGroups { get; set; }
 
     /// <summary>
     /// The display groups of this entity.
     /// </summary>
-    [XmlIgnore] public uint[] Dispgroups { get; set; }
+    [XmlIgnore] public uint[] CollisionMasks { get; set; }
+
+    /// <summary>
+    /// The display groups of this entity.
+    /// </summary>
+    [XmlIgnore] public uint[] DisplayGroups { get; set; }
 
     /// <summary>
     /// The visibility of this entity.
@@ -215,15 +568,187 @@ public class Entity : ISelectable, IDisposable
         set
         {
             _EditorVisible = value;
-            if (RenderSceneMesh != null)
-            {
-                RenderSceneMesh.Visible = _EditorVisible;
-            }
+            ApplyVisibility();
 
             foreach (Entity child in Children)
             {
                 child.EditorVisible = _EditorVisible;
             }
+        }
+    }
+
+    private PlacementPreviewState _placement = PlacementPreviewState.Placed;
+
+    /// <summary>
+    /// What a placement preview (NR Session Preview) says about this entity. Kept apart from
+    /// <see cref="EditorVisible"/>, so the user's own visibility survives turning the preview off.
+    /// </summary>
+    [XmlIgnore]
+    public PlacementPreviewState PlacementPreview
+    {
+        get => _placement;
+        set
+        {
+            if (_placement == value)
+                return;
+
+            _placement = value;
+            ApplyVisibility();
+            UpdateFocusState();
+        }
+    }
+
+    /// <summary>
+    /// Whether the entity's meshes are drawn: visible to the user (or revealed by its selection) and not hidden
+    /// by a placement preview.
+    /// </summary>
+    private bool IsShown => (_EditorVisible || (IsSelected && RevealWhenSelected))
+        && _placement != PlacementPreviewState.Hidden;
+
+    /// <summary>
+    /// Whether this entity is drawn while selected even when hidden. <see cref="EditorVisible"/> is left as it is,
+    /// so the entity is hidden again once deselected.
+    /// </summary>
+    protected virtual bool RevealWhenSelected => false;
+
+    /// <summary>
+    /// Re-applies the visibility of the entity's meshes, e.g. after <see cref="RevealWhenSelected"/> has changed.
+    /// </summary>
+    public void RefreshVisibility()
+    {
+        ApplyVisibility();
+    }
+
+    private void ApplyVisibility()
+    {
+        {
+            if (RenderSceneMesh != null)
+            {
+                RenderSceneMesh.Visible = IsRenderMeshVisible;
+            }
+
+            if (CollisionSceneMesh != null)
+            {
+                CollisionSceneMesh.Visible = IsShown;
+            }
+
+            if (_collisionLayerMeshes != null)
+            {
+                foreach (RenderableProxy mesh in _collisionLayerMeshes)
+                {
+                    mesh.Visible = IsShown;
+                }
+            }
+
+            if (SelectionFillMesh != null)
+            {
+                SelectionFillMesh.Visible = IsFillVisible;
+            }
+
+            if (SelectionWireMesh != null)
+            {
+                SelectionWireMesh.Visible = IsWireVisible;
+            }
+
+            if (_grassSceneMeshes != null)
+            {
+                foreach (RenderableProxy mesh in _grassSceneMeshes)
+                {
+                    mesh.Visible = IsShown;
+                }
+            }
+
+            if (_edgePointMeshes != null)
+            {
+                foreach (EdgePointMesh entry in _edgePointMeshes)
+                {
+                    entry.Mesh.Visible = IsShown;
+                }
+            }
+
+            if (_wallMeshes != null)
+            {
+                foreach (WallMesh entry in _wallMeshes)
+                {
+                    entry.Mesh.Visible = IsShown;
+                }
+            }
+
+            foreach (PrefabMemberMesh entry in AllPrefabMemberMeshes())
+            {
+                entry.Mesh.Visible = IsShown;
+            }
+        }
+    }
+
+    /// <summary>
+    /// True if this entity belongs to a map that is out of focus.
+    /// </summary>
+    [XmlIgnore]
+    public bool IsFocusGhosted => (Container is MapContainer map && map.IsOutOfFocus) || _placement == PlacementPreviewState.Ghosted;
+
+    /// <summary>
+    /// Updates the meshes of this entity after the focused maps have changed.
+    /// </summary>
+    public void UpdateFocusState()
+    {
+        var ghosted = IsFocusGhosted;
+
+        if (_renderSceneMesh != null)
+        {
+            _renderSceneMesh.RenderFocusGhost = ghosted;
+        }
+
+        if (_collisionSceneMesh != null)
+        {
+            _collisionSceneMesh.RenderFocusGhost = ghosted;
+        }
+
+        if (_collisionLayerMeshes != null)
+        {
+            foreach (RenderableProxy mesh in _collisionLayerMeshes)
+            {
+                mesh.RenderFocusGhost = ghosted;
+            }
+        }
+
+        if (_selectionFillMesh != null)
+        {
+            _selectionFillMesh.RenderFocusGhost = ghosted;
+        }
+
+        if (_selectionWireMesh != null)
+        {
+            _selectionWireMesh.RenderFocusGhost = ghosted;
+        }
+
+        if (_grassSceneMeshes != null)
+        {
+            foreach (RenderableProxy mesh in _grassSceneMeshes)
+            {
+                mesh.RenderFocusGhost = ghosted;
+            }
+        }
+
+        if (_edgePointMeshes != null)
+        {
+            foreach (EdgePointMesh entry in _edgePointMeshes)
+            {
+                entry.Mesh.RenderFocusGhost = ghosted;
+            }
+        }
+
+        if (_wallMeshes != null)
+        {
+            foreach (WallMesh entry in _wallMeshes)
+            {
+                entry.Mesh.RenderFocusGhost = ghosted;
+            }
+        }
+
+        foreach (PrefabMemberMesh entry in AllPrefabMemberMeshes())
+        {
+            entry.Mesh.RenderFocusGhost = ghosted;
         }
     }
 
@@ -245,9 +770,32 @@ public class Entity : ISelectable, IDisposable
 
         UpdateRenderModel();
 
+        if (!_EditorVisible)
+        {
+            ApplyVisibility();
+        }
+
         if (RenderSceneMesh != null)
         {
             RenderSceneMesh.RenderSelectionOutline = true;
+        }
+
+        if (CollisionSceneMesh != null)
+        {
+            CollisionSceneMesh.RenderSelectionOutline = true;
+        }
+
+        SetCollisionLayerOutline(true);
+        SetPrefabMemberOutline(true);
+
+        if (SelectionFillMesh != null)
+        {
+            SelectionFillMesh.RenderSelectionOutline = true;
+        }
+
+        if (SelectionWireMesh != null)
+        {
+            SelectionWireMesh.RenderSelectionOutline = true;
         }
     }
 
@@ -257,9 +805,51 @@ public class Entity : ISelectable, IDisposable
 
         UpdateRenderModel();
 
+        if (!_EditorVisible)
+        {
+            ApplyVisibility();
+        }
+
         if (RenderSceneMesh != null)
         {
             RenderSceneMesh.RenderSelectionOutline = false;
+        }
+
+        if (CollisionSceneMesh != null)
+        {
+            CollisionSceneMesh.RenderSelectionOutline = false;
+        }
+
+        SetCollisionLayerOutline(false);
+        SetPrefabMemberOutline(false);
+
+        if (SelectionFillMesh != null)
+        {
+            SelectionFillMesh.RenderSelectionOutline = false;
+        }
+
+        if (SelectionWireMesh != null)
+        {
+            SelectionWireMesh.RenderSelectionOutline = false;
+        }
+    }
+
+    private void SetCollisionLayerOutline(bool outline)
+    {
+        if (_collisionLayerMeshes == null)
+            return;
+
+        foreach (RenderableProxy mesh in _collisionLayerMeshes)
+        {
+            mesh.RenderSelectionOutline = outline;
+        }
+    }
+
+    private void SetPrefabMemberOutline(bool outline)
+    {
+        foreach (PrefabMemberMesh entry in AllPrefabMemberMeshes())
+        {
+            entry.Mesh.RenderSelectionOutline = outline;
         }
     }
 
@@ -855,6 +1445,41 @@ public class Entity : ISelectable, IDisposable
     }
 
     /// <summary>
+    /// The local transform this object takes when the gizmo, started at <paramref name="original"/>, is dragged to
+    /// <paramref name="current"/>. Entities whose transforms nest can override this to work it out exactly.
+    /// </summary>
+    public virtual Transform ProjectGizmoDelta(Transform original, Transform current)
+    {
+        Transform objt = GetLocalTransform();
+        Transform rootT = GetRootTransform();
+
+        Quaternion deltaRot = current.Rotation * Quaternion.Inverse(original.Rotation);
+
+        Vector3 deltaPos = Vector3.Transform(
+            current.Position - original.Position,
+            Quaternion.Inverse(rootT.Rotation));
+
+        objt.Rotation = deltaRot * objt.Rotation;
+
+        // TODO: fix rotation gizmo being wrong due to root object transform node rotation
+        Vector3 rotateCenterOffset = Vector3.Transform(rootT.Position, rootT.Rotation);
+
+        Vector3 posdif = objt.Position - original.Position + rotateCenterOffset;
+
+        posdif = Vector3.Transform(
+            Vector3.Transform(posdif, Quaternion.Conjugate(original.Rotation)),
+            current.Rotation);
+
+        objt.Position = original.Position + posdif;
+        objt.Position += deltaPos - rotateCenterOffset;
+
+        Vector3 deltaScale = current.Scale / original.Scale;
+        objt.Scale *= deltaScale;
+
+        return objt;
+    }
+
+    /// <summary>
     /// Get root object's transform.
     /// </summary>
     public virtual Transform GetRootTransform()
@@ -1111,7 +1736,7 @@ public class Entity : ISelectable, IDisposable
     /// <summary>
     /// Get action for updating the Transform of this object.
     /// </summary>
-    public ViewportAction GetUpdateTransformAction(Transform newt, bool includeScale = false)
+    public virtual ViewportAction GetUpdateTransformAction(Transform newt, bool includeScale = false)
     {
         // Is param, e.g. DS2 enemy
         if (WrappedObject is Param.Row || WrappedObject is MergedParamRow)
@@ -1133,7 +1758,7 @@ public class Entity : ISelectable, IDisposable
         }
         else
         {
-            PropChangeAction act = new(WrappedObject);
+            PropChangeAction act = new(this, WrappedObject);
 
             // Position
             PropertyInfo prop = WrappedObject.GetType().GetProperty("Position");
@@ -1189,9 +1814,9 @@ public class Entity : ISelectable, IDisposable
 
     public ViewportAction ApplySavedPosition()
     {
-        PropChangeAction act = new(WrappedObject);
+        PropChangeAction act = new(this, WrappedObject);
         PropertyInfo prop = WrappedObject.GetType().GetProperty("Position");
-        act.AddPropertyChange(prop, CFG.Current.SavedPosition);
+        act.AddPropertyChange(prop, CFG.Current.MapEditor.SavedPosition);
 
         act.SetPostExecutionAction(undo =>
         {
@@ -1201,9 +1826,9 @@ public class Entity : ISelectable, IDisposable
     }
     public ViewportAction ApplySavedRotation()
     {
-        PropChangeAction act = new(WrappedObject);
+        PropChangeAction act = new(this, WrappedObject);
         PropertyInfo prop = WrappedObject.GetType().GetProperty("Rotation");
-        act.AddPropertyChange(prop, CFG.Current.SavedRotation);
+        act.AddPropertyChange(prop, CFG.Current.MapEditor.SavedRotation);
 
         act.SetPostExecutionAction(undo =>
         {
@@ -1214,9 +1839,9 @@ public class Entity : ISelectable, IDisposable
 
     public ViewportAction ApplySavedScale()
     {
-        PropChangeAction act = new(WrappedObject);
+        PropChangeAction act = new(this, WrappedObject);
         PropertyInfo prop = WrappedObject.GetType().GetProperty("Scale");
-        act.AddPropertyChange(prop, CFG.Current.SavedScale);
+        act.AddPropertyChange(prop, CFG.Current.MapEditor.SavedScale);
 
         act.SetPostExecutionAction(undo =>
         {
@@ -1235,7 +1860,8 @@ public class Entity : ISelectable, IDisposable
         var act = new ViewportCompoundAction(actions);
         act.SetPostExecutionAction((undo) =>
         {
-            if (this is MsbEntity msbEnt)
+            // ModelName changes are already handled by PropChangeAction (MsbEntity.RefreshModel)
+            if (propTarget != "ModelName" && this is MsbEntity msbEnt)
             {
                 msbEnt.AssignDrawable();
             }
@@ -1245,25 +1871,104 @@ public class Entity : ISelectable, IDisposable
     }
 
     /// <summary>
-    /// Updates entity's render groups (DrawGroups/DispGroups). Uses CollisionName references if possible.
+    /// The draw groups the viewport tests: DrawGroups itself, or the groups as the game's loader would leave them when
+    /// the Display Groups tool previews a loader mode.
+    /// </summary>
+    [XmlIgnore] public uint[] RenderDrawGroups { get; private set; }
+
+    /// <summary>
+    /// The map object whose group arrays DrawGroups and DisplayGroups are: this one, or the collision they're
+    /// inherited from through CollisionName.
+    /// </summary>
+    [XmlIgnore] public Entity RenderGroupOwner { get; private set; }
+
+    /// <summary>
+    /// The display groups matching RenderDrawGroups.
+    /// </summary>
+    [XmlIgnore] public uint[] RenderDisplayGroups { get; private set; }
+
+    /// <summary>
+    /// Whether no groups in RenderDrawGroups means never drawn (the loader previews where the game doesn't turn zero
+    /// groups into all groups) rather than always drawn.
+    /// </summary>
+    [XmlIgnore] public bool RenderZeroGroupsHidden { get; private set; }
+
+    /// <summary>
+    /// Whether this is a character placement (Player, Enemy, Dummy Enemy): drawn by the draw mask of a collision view
+    /// where map pieces and objects use a wider one (DS1R, `Draw Groups (DS1R, DS3) Analysis` §4.11).
+    /// </summary>
+    [XmlIgnore] public bool IsCharacterPart => WrappedObject != null
+        && (EntityHelper.IsPartPlayer(this) || EntityHelper.IsPartEnemy(this) || EntityHelper.IsPartDummyEnemy(this));
+
+    /// <summary>
+    /// Re-resolves the render groups and hands them to the meshes, without the rest of UpdateRenderModel.
+    /// </summary>
+    public void RefreshRenderGroups()
+    {
+        if (Owner is MapUniverse && HasRenderGroups)
+        {
+            // Resolve first: ApplyMeshState skips entities it doesn't draw, but the tool still reads their groups
+            UpdateDispDrawGroups();
+            ApplyMeshState();
+        }
+    }
+
+    /// <summary>
+    /// Updates entity's render groups (DrawGroups/DispGroups), then the groups the viewport tests.
     /// </summary>
     private void UpdateDispDrawGroups()
     {
-        RenderGroupRefName = "";
+        ResolveStoredGroups();
 
-        PropertyInfo myDrawProp = PropFinderUtil.FindProperty("DrawGroups", WrappedObject);
+        RenderDrawGroups = DrawGroups;
+        RenderDisplayGroups = DisplayGroups;
+        RenderZeroGroupsHidden = false;
+
+        if (DrawGroups != null && Owner is MapUniverse universe && universe.View?.DisplayGroupTool != null)
+        {
+            var (draw, display) = universe.View.DisplayGroupTool.ResolveRenderGroups(this);
+            RenderDrawGroups = draw ?? DrawGroups;
+            RenderDisplayGroups = display ?? DisplayGroups;
+            RenderZeroGroupsHidden = universe.View.DisplayGroupTool.ZeroGroupsHidden(this);
+        }
+
+        // DS1R / DS3: a collision with zero groups loads as group 0 (outside some hit filters); a character on it
+        // takes that (`Draw Groups (DS1R, DS3) Analysis` §4.1, §4.7)
+        var groupOwner = (RenderGroupOwner ?? this).WrappedObject;
+        RenderDrawGroups = StudioCore.Editors.MapEditor.DisplayGroupFields.CollisionZeroRule(groupOwner, RenderDrawGroups);
+        RenderDisplayGroups = StudioCore.Editors.MapEditor.DisplayGroupFields.CollisionZeroRule(groupOwner, RenderDisplayGroups);
+    }
+
+    /// <summary>
+    /// Finds the entity's stored render groups (DrawGroups/DispGroups). Uses CollisionName references if possible.
+    /// </summary>
+    private void ResolveStoredGroups()
+    {
+        RenderGroupRefName = "";
+        RenderGroupOwner = this;
+
+        var myDrawProp = PropFinderUtil.FindProperty("DrawGroups", WrappedObject);
         if (myDrawProp == null)
         {
             HasRenderGroups = false;
             return;
         }
-        PropertyInfo myDispProp = PropFinderUtil.FindProperty("DispGroups", WrappedObject);
-        myDispProp ??= PropFinderUtil.FindProperty("DisplayGroups", WrappedObject);
+
+        // DisplayGroups first: in SDT/ER/NR/DB_NT, "DispGroups" also names the unrelated DisplayGroupStruct array,
+        // which FindProperty would reach through the nested structs before the real display groups.
+        var myDispProp = PropFinderUtil.FindProperty("DisplayGroups", WrappedObject);
+        myDispProp ??= PropFinderUtil.FindProperty("DispGroups", WrappedObject);
+
+        var myColMaskProp = PropFinderUtil.FindProperty("CollisionMask", WrappedObject);
+
         PropertyInfo myCollisionNameProp = PropFinderUtil.FindProperty("CollisionName", WrappedObject);
         myCollisionNameProp ??= PropFinderUtil.FindProperty("CollisionPartName", WrappedObject);
 
+        // A connect collision's own groups are those of the map(s) it names, not its collision's (DS1R / DS3 have no
+        // NoRenderGroupInheritence on it: `Draw Groups (DS1R, DS3) Analysis` §5 C4)
         if (myDrawProp != null && myCollisionNameProp != null
-            && myCollisionNameProp.GetCustomAttribute<NoRenderGroupInheritence>() == null)
+            && myCollisionNameProp.GetCustomAttribute<NoRenderGroupInheritence>() == null
+            && !EntityHelper.IsPartConnectCollision(this))
         {
             // Found DrawGroups and CollisionName
             string collisionNameValue = (string)PropFinderUtil.FindPropertyValue(myCollisionNameProp, WrappedObject);
@@ -1278,15 +1983,20 @@ public class Entity : ISelectable, IDisposable
                     Entity colNameEnt = Container.GetObjectByName(collisionNameValue); // Get entity referenced by CollisionName
                     if (colNameEnt != null)
                     {
-                        // Get DrawGroups from CollisionName reference
-                        var colNamePropDraw = PropFinderUtil.FindProperty("DrawGroups", colNameEnt.WrappedObject);
-                        ;
-                        var colNamePropDisp = PropFinderUtil.FindProperty("DisplayGroups", colNameEnt.WrappedObject);
-                        ;
-                        colNamePropDisp ??= PropFinderUtil.FindProperty("DispGroups", colNameEnt.WrappedObject);
+                        RenderGroupOwner = colNameEnt;
 
-                        Drawgroups = (uint[])PropFinderUtil.FindPropertyValue(colNamePropDraw, colNameEnt.WrappedObject);
-                        Dispgroups = (uint[])PropFinderUtil.FindPropertyValue(colNamePropDisp, colNameEnt.WrappedObject);
+                        // The collision's groups by role: in ER's layout a character is drawn in the DisplayGroups
+                        // of the collision it stands on, whatever its own arrays (Draw Groups (ER) Analysis §3.4)
+                        var colNamePropColMask = PropFinderUtil.FindProperty("CollisionMask", colNameEnt.WrappedObject);
+
+                        (DrawGroups, DisplayGroups) = StudioCore.Editors.MapEditor.DisplayGroupFields.GroupArrays(
+                            colNameEnt.WrappedObject, EntityHelper.IsPartCollision(colNameEnt.WrappedObject));
+
+                        if (colNamePropColMask != null)
+                        {
+                            CollisionMasks = (uint[])PropFinderUtil.FindPropertyValue(colNamePropColMask, colNameEnt.WrappedObject);
+                        }
+
                         return;
                     }
 
@@ -1312,8 +2022,22 @@ public class Entity : ISelectable, IDisposable
         if (myDrawProp != null)
         {
             // Found Drawgroups, but no CollisionName reference
-            Drawgroups = (uint[])PropFinderUtil.FindPropertyValue(myDrawProp, WrappedObject);
-            Dispgroups = (uint[])PropFinderUtil.FindPropertyValue(myDispProp, WrappedObject);
+            DrawGroups = (uint[])PropFinderUtil.FindPropertyValue(myDrawProp, WrappedObject);
+            DisplayGroups = (uint[])PropFinderUtil.FindPropertyValue(myDispProp, WrappedObject);
+
+            // ER layout: a part is drawn in its DisplayGroups; a collision shows its DisplayGroupStruct groups (or its
+            // DisplayGroups when that is empty) while the player stands on it. DrawGroups only keeps characters active.
+            if (DisplayGroups != null && StudioCore.Editors.MapEditor.DisplayGroupFields.GroupsInDisplayArray(WrappedObject))
+            {
+                (DrawGroups, DisplayGroups) = StudioCore.Editors.MapEditor.DisplayGroupFields.GroupArrays(
+                    WrappedObject, EntityHelper.IsPartCollision(WrappedObject));
+            }
+
+            if (myColMaskProp != null)
+            {
+                CollisionMasks = (uint[])PropFinderUtil.FindPropertyValue(myColMaskProp, WrappedObject);
+            }
+
             return;
         }
         HasRenderGroups = false;
@@ -1334,15 +2058,72 @@ public class Entity : ISelectable, IDisposable
                     RenderSceneMesh.Dispose();
                     _renderSceneMesh = null;
                 }
+
+                if (CollisionSceneMesh != null)
+                {
+                    CollisionSceneMesh.Dispose();
+                    _collisionSceneMesh = null;
+                }
+
+                if (CollisionLayerMeshes != null)
+                {
+                    CollisionLayerMeshes = null;
+                }
+
+                if (SelectionFillMesh != null)
+                {
+                    SelectionFillMesh.Dispose();
+                    _selectionFillMesh = null;
+                }
+
+                if (SelectionWireMesh != null)
+                {
+                    SelectionWireMesh.Dispose();
+                    _selectionWireMesh = null;
+                }
+
+                if (GrassSceneMeshes != null)
+                {
+                    GrassSceneMeshes = null;
+                }
+
+                if (EdgePointMeshes != null)
+                {
+                    EdgePointMeshes = null;
+                }
+
+                if (WallMeshes != null)
+                {
+                    WallMeshes = null;
+                }
+
+                if (PrefabMemberMeshes != null)
+                {
+                    PrefabMemberMeshes = null;
+                }
+
+                if (PrefabMemberCollisionMeshes != null)
+                {
+                    PrefabMemberCollisionMeshes = null;
+                }
             }
 
             disposedValue = true;
         }
     }
+
+    public bool IsFreeformEntity = false;
+
     public virtual void UpdateRenderModel()
     {
-        if (!CFG.Current.Viewport_Enable_Rendering || !HasTransform)
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
             return;
+
+        if (!IsFreeformEntity)
+        {
+            if (!CFG.Current.Viewport.Viewport_Enable_Rendering || !HasTransform)
+                return;
+        }
 
         ApplyMeshState();
 
@@ -1357,10 +2138,16 @@ public class Entity : ISelectable, IDisposable
 
     private void ApplyMeshState()
     {
-        if (!CFG.Current.Viewport_Enable_Rendering || !HasTransform)
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
             return;
 
-        if (_renderSceneMesh == null)
+        if (!IsFreeformEntity)
+        {
+            if (!CFG.Current.Viewport.Viewport_Enable_Rendering || !HasTransform)
+                return;
+        }
+
+        if (_renderSceneMesh == null && _collisionSceneMesh == null)
             return;
 
         Matrix4x4 t = UseTempTransform ? TempTransform.WorldMatrix : GetLocalTransform().WorldMatrix;
@@ -1371,14 +2158,77 @@ public class Entity : ISelectable, IDisposable
             p = p.Parent;
         }
 
-        _renderSceneMesh.World = t;
-        _renderSceneMesh.Visible = _EditorVisible;
+        var useRenderGroups = Owner is MapUniverse && HasRenderGroups;
 
-        if (Owner is MapUniverse && HasRenderGroups)
+        if (useRenderGroups)
         {
             UpdateDispDrawGroups();
-            _renderSceneMesh.DrawGroups.AlwaysVisible = false;
-            _renderSceneMesh.DrawGroups.RenderGroups = Drawgroups;
+        }
+
+        ApplyProxyState(_renderSceneMesh, t, useRenderGroups, IsRenderMeshVisible);
+        ApplyProxyState(_collisionSceneMesh, t, useRenderGroups);
+        ApplyProxyState(_selectionFillMesh, t, useRenderGroups, IsFillVisible);
+        ApplyProxyState(_selectionWireMesh, t, useRenderGroups, IsWireVisible);
+
+        if (_collisionLayerMeshes != null)
+        {
+            foreach (RenderableProxy mesh in _collisionLayerMeshes)
+            {
+                ApplyProxyState(mesh, t, useRenderGroups);
+            }
+        }
+
+        if (_grassSceneMeshes != null)
+        {
+            foreach (RenderableProxy mesh in _grassSceneMeshes)
+            {
+                ApplyProxyState(mesh, t, useRenderGroups);
+            }
+        }
+
+        if (_edgePointMeshes != null)
+        {
+            foreach (EdgePointMesh entry in _edgePointMeshes)
+            {
+                ApplyProxyState(entry.Mesh, entry.LocalTransform * t, useRenderGroups);
+            }
+        }
+
+        if (_wallMeshes != null)
+        {
+            foreach (WallMesh entry in _wallMeshes)
+            {
+                ApplyProxyState(entry.Mesh, t, useRenderGroups);
+            }
+        }
+
+        foreach (PrefabMemberMesh entry in AllPrefabMemberMeshes())
+        {
+            ApplyProxyState(entry.Mesh, entry.LocalTransform * t, useRenderGroups);
+        }
+    }
+
+    private void ApplyProxyState(RenderableProxy proxy, Matrix4x4 world, bool useRenderGroups)
+    {
+        ApplyProxyState(proxy, world, useRenderGroups, IsShown);
+    }
+
+    private void ApplyProxyState(RenderableProxy proxy, Matrix4x4 world, bool useRenderGroups, bool visible)
+    {
+        if (proxy == null)
+            return;
+
+        proxy.World = world;
+        proxy.Visible = visible;
+        proxy.RenderFocusGhost = IsFocusGhosted;
+
+        if (useRenderGroups)
+        {
+            proxy.DrawGroups.AlwaysVisible = false;
+            proxy.DrawGroups.RenderGroups = RenderDrawGroups ?? DrawGroups;
+            proxy.DrawGroups.ZeroGroupsHidden = RenderZeroGroupsHidden;
+            proxy.DrawGroups.Scope = Container;
+            proxy.DrawGroups.IsCharacter = IsCharacterPart;
         }
     }
 

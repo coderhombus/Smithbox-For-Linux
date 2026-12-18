@@ -37,14 +37,14 @@ public class ParamReloader
     {
         var paramData = Project.Handler.ParamData;
 
-        if (CFG.Current.ParamReloader_Use_Latest_Offset)
+        if (CFG.Current.ParamEditor.ParamReloader_Use_Latest_Offset)
         {
             if (paramData.ParamReloaderOffsets != null &&
                 paramData.ParamReloaderOffsets.Groups != null)
             {
                 var entries = paramData.ParamReloaderOffsets.Groups.Select(entry => entry.exeVersion).ToArray();
 
-                CFG.Current.ParamReloader_Current_Offsets = entries.Count() - 1;
+                CFG.Current.ParamEditor.ParamReloader_Current_Offsets = entries.Count() - 1;
             }
         }
     }
@@ -53,6 +53,7 @@ public class ParamReloader
     {
         ProjectType.DS1,
         ProjectType.DS1R,
+        ProjectType.DS2S,
         ProjectType.SDT,
         ProjectType.DS3,
         ProjectType.ER,
@@ -89,7 +90,7 @@ public class ParamReloader
         // Param Reloader
         if (ParamReloadSupported(View.Project.Descriptor.ProjectType))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("PARAM_Tools_Reloader_Header")}##reloaderHeader"))
+            if (ToolSections.Header($"{LOC.Get("PARAM_Tools_Reloader_Header")}##reloaderHeader"))
             {
                 ImGui.BeginChild("ParamReloaderSection", ImGuiChildFlags.Borders);
 
@@ -167,10 +168,10 @@ public class ParamReloader
                     return;
                 }
 
-                Process[] processArray = Process.GetProcessesByName(offsets.exeName);
+                Process[] processArray = StudioCore.Platforms.PlatformServices.FindGameProcesses(offsets.exeName);
                 if (!processArray.Any())
                 {
-                    processArray = Process.GetProcessesByName(offsets.exeName.Replace(".exe", ""));
+                    processArray = StudioCore.Platforms.PlatformServices.FindGameProcesses(offsets.exeName.Replace(".exe", ""));
                 }
 
                 if (processArray.Any())
@@ -195,19 +196,17 @@ public class ParamReloader
     {
 
         List<Task> tasks = new();
+
+        // Per-map params of maps that are not loaded: reported once when reloading several params.
+        var skippedMapParams = 0;
+        string loadedMap = null;
+
         foreach (string param in paramNames)
         {
-            // Skip these for now: cause it to CTD due to type issue
-            if (param == "ThrustersLocomotionParam_PC" || param == "ThrustersParam_NPC")
-            {
-                Smithbox.LogError(this, LOC.Get("PARAM_Tools_Reloader_Invalid_Param", param));
-                continue;
-            }
-
             bool paramFound = false;
             foreach (GameOffsetBaseEntry paramRepo in offsets.Bases)
             {
-                if (!paramRepo.paramOffsets.TryGetValue(param, out int paramOffset) || param == null)
+                if (!paramRepo.TryGetParamOffset(param, out int paramOffset, out uint? paramMapId))
                 {
                     continue;
                 }
@@ -219,7 +218,9 @@ public class ParamReloader
                     nint paramRepositoryPtr = handler.GetBaseAddress();
                     if (paramRepo.ParamBaseAobPattern != null)
                     {
-                        if (!handler.TryFindOffsetFromAOB("ParamBase", paramRepo.ParamBaseAobPattern, paramRepo.ParamBaseAobRelativeOffsets, out int paramBase))
+                        // Key the cache by pattern: games with several bases (NR) have one AOB per base,
+                        // and a shared key would return the first base's offset for all of them.
+                        if (!handler.TryFindOffsetFromAOB($"ParamBase_{paramRepo.ParamBaseAobPattern}", paramRepo.ParamBaseAobPattern, paramRepo.ParamBaseAobRelativeOffsets, out int paramBase))
                         {
                             Smithbox.LogError(this, LOC.Get("PARAM_Tools_Reloader_Missing_AOB", param));
                             continue;
@@ -234,8 +235,28 @@ public class ParamReloader
 
                     if (offsets.type is ProjectType.DS1 or ProjectType.DS1R && param == "ThrowParam")
                     {
-                        // DS1 ThrowParam requires an additional offset.
-                        paramRepositoryPtr += 0x10;
+                        // DS1 ThrowParam sits in a separate repository, whose pointer is stored after
+                        // the main one: +0x10 in PTDE, +0x1E0 in DS1R (module+0x1C7E1E0, found by
+                        // Claude/Tools/Ds1rThrowParamProbe on 1.3.1.0).
+                        paramRepositoryPtr += offsets.type is ProjectType.DS1R ? 0x1E0 : 0x10;
+                    }
+
+                    // Per-map param: only write it into the game when its map is the loaded one.
+                    if (paramMapId != null && paramRepo.MapIdOffset != null)
+                    {
+                        var mapObject = handler.GetOuterPtr(offsets.Is64Bit, paramRepositoryPtr, paramRepo);
+                        uint loadedMapId = 0;
+                        handler.ReadProcessMemory(mapObject + paramRepo.MapIdOffset.Value, ref loadedMapId);
+                        loadedMap = GameOffsetBaseEntry.FormatMapId(loadedMapId);
+
+                        if (loadedMapId != paramMapId.Value)
+                        {
+                            if (paramNames.Length > 1)
+                                skippedMapParams++;
+                            else
+                                Smithbox.LogError(this, LOC.Get("PARAM_Tools_Reloader_Map_Not_Loaded", param, loadedMap));
+                            continue;
+                        }
                     }
 
                     tasks.Add(new Task(() =>
@@ -251,6 +272,11 @@ public class ParamReloader
             {
                 Smithbox.LogError(this, LOC.Get("PARAM_Tools_Reloader_Missing_Param_Offset", param));
             }
+        }
+
+        if (skippedMapParams > 0)
+        {
+            Smithbox.Log(this, LOC.Get("PARAM_Tools_Reloader_Map_Params_Skipped", skippedMapParams, loadedMap));
         }
 
         foreach (Task task in tasks)
@@ -500,21 +526,26 @@ public class ParamReloader
         {
             if (cell == null)
             {
-                throw new ArgumentException();
+                throw new ArgumentException("A cell is required unless flushing bits.", nameof(cell));
             }
+
+            // The value is boxed as its own type (byte, sbyte, short, ...): an unboxing cast such as
+            // (byte)(object)sbyte throws, so convert it, then use its two's complement bits. Only the
+            // field's BitSize bits are copied below, so a negative value (s8 x:2 = -1) writes 0b11.
+            var raw = unchecked((ulong)Convert.ToInt64(cell.Value.Value)) << bitFieldPos;
 
             BitArray cellValueBitArray = null;
             if (bits.Count == 8)
             {
-                cellValueBitArray = new BitArray(BitConverter.GetBytes((byte)cell.Value.Value << bitFieldPos));
+                cellValueBitArray = new BitArray(new[] { (byte)raw });
             }
             else if (bits.Count == 16)
             {
-                cellValueBitArray = new BitArray(BitConverter.GetBytes((ushort)cell.Value.Value << bitFieldPos));
+                cellValueBitArray = new BitArray(BitConverter.GetBytes((ushort)raw));
             }
             else if (bits.Count == 32)
             {
-                cellValueBitArray = new BitArray(BitConverter.GetBytes((uint)cell.Value.Value << bitFieldPos));
+                cellValueBitArray = new BitArray(BitConverter.GetBytes((uint)raw));
             }
             else
             {
@@ -530,12 +561,13 @@ public class ParamReloader
 
         if (bitFieldPos == bits.Count || flushBits)
         {
-            byte valueRead = 0;
-            memoryHandler.ReadProcessMemory(CellDataPtr, ref valueRead);
             var bitField = new byte[bits.Count / 8];
             bits.CopyTo(bitField, 0);
+            // Compare with the storage unit at its own width (it used to read one byte for all widths)
             if (bits.Count == 8)
             {
+                byte valueRead = 0;
+                memoryHandler.ReadProcessMemory(CellDataPtr, ref valueRead);
                 var bitbuffer = bitField[0];
                 if (valueRead != bitbuffer)
                 {
@@ -544,6 +576,8 @@ public class ParamReloader
             }
             else if (bits.Count == 16)
             {
+                ushort valueRead = 0;
+                memoryHandler.ReadProcessMemory(CellDataPtr, ref valueRead);
                 var bitbuffer = BitConverter.ToUInt16(bitField, 0);
                 if (valueRead != bitbuffer)
                 {
@@ -552,6 +586,8 @@ public class ParamReloader
             }
             else if (bits.Count == 32)
             {
+                uint valueRead = 0;
+                memoryHandler.ReadProcessMemory(CellDataPtr, ref valueRead);
                 var bitbuffer = BitConverter.ToUInt32(bitField, 0);
                 if (valueRead != bitbuffer)
                 {
@@ -660,9 +696,19 @@ public class ParamReloader
         var canHotReload = CanReloadMemoryParams(activeView.GetPrimaryBank());
         if (canHotReload)
         {
+            var bank = activeView.GetPrimaryBank();
+
+            // Only params with an offset entry: the rest (far model params, params outside the
+            // mapped repositories) would each log a missing-offset error. Reloading one of them
+            // individually still reports it.
+            // Per-map params (DS2S) match by prefix; the ones of maps that are not loaded are skipped at write time.
+            var offsets = GetGameOffsets();
+            bool Reloadable(string name) => offsets != null && offsets.Bases.Any(b => b.TryGetParamOffset(name, out _, out _));
+
             ReloadMemoryParams(
-                activeView.GetPrimaryBank(),
-                activeView.GetPrimaryBank().Params.Keys.ToArray());
+                bank,
+                bank.Params.Keys
+                    .Where(e => !bank.FarModelParams.ContainsKey(e) && Reloadable(e)).ToArray());
         }
         else
         {

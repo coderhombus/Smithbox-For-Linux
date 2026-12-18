@@ -1,4 +1,5 @@
-﻿// Tracy profiler interop for C#
+﻿#nullable enable annotations
+// Tracy profiler interop for C#
 // Requires TracyClient.dll to be present in current directory
 // You can build it by cloning https://github.com/wolfpld/tracy
 // and building it with BUILD_SHARED_LIBS=ON, TRACY_FIBERS=ON and TRACY_MANUAL_LIFETIME=ON
@@ -23,10 +24,10 @@ public unsafe class Profiler
         Environment.GetEnvironmentVariable("SMITHBOX_PROFILER") != "0";
 #endif
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_startup_profiler();
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_shutdown_profiler();
 
     public static void Startup()
@@ -44,41 +45,41 @@ public unsafe class Profiler
         EnableTracy = false;
     }
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ___tracy_c_zone_context ___tracy_emit_zone_begin(___tracy_source_location_data* srcloc,
         int active);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ___tracy_c_zone_context ___tracy_emit_zone_begin_callstack(
         ___tracy_source_location_data* srcloc, int depth, int active);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ___tracy_c_zone_context ___tracy_emit_zone_begin_alloc(ulong srcloc, int active);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ___tracy_c_zone_context ___tracy_emit_zone_begin_alloc_callstack(ulong srcloc, int depth,
         int active);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_zone_end(___tracy_c_zone_context ctx);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_zone_text(___tracy_c_zone_context ctx, string txt, ulong size);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_zone_name(___tracy_c_zone_context ctx, string txt, ulong size);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_zone_color(___tracy_c_zone_context ctx, uint color);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_zone_value(___tracy_c_zone_context ctx, ulong value);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ulong ___tracy_alloc_srcloc(uint line, string source, ulong sourceSz, string function,
         ulong functionSz);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern ulong ___tracy_alloc_srcloc_name(uint line, string source, ulong sourceSz,
         string function, ulong functionSz, string name, ulong nameSz);
 
@@ -202,10 +203,10 @@ public unsafe class Profiler
         ___tracy_emit_zone_end(ctx);
     }
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_fiber_enter(IntPtr namePtr);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_fiber_leave();
 
     private static readonly ConcurrentDictionary<string, IntPtr> s_fiberNamePtrs = new();
@@ -237,13 +238,13 @@ public unsafe class Profiler
         try { ___tracy_fiber_leave(); } catch { }
     }
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_frame_mark(string? name);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_frame_mark_start(string name);
 
-    [DllImport("TracyClient", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("TracyClient.dll", CallingConvention = CallingConvention.Cdecl)]
     private static extern void ___tracy_emit_frame_mark_end(string name);
 
     public static void TracyCFrameMark()

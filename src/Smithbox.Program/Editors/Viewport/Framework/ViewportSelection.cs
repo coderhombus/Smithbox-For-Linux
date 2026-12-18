@@ -1,4 +1,5 @@
 ﻿using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -135,6 +136,34 @@ public class ViewportSelection
     public HashSet<ISelectable> GetSelection()
     {
         return _selected;
+    }
+
+    public List<MsbEntity> GetEntitySelection()
+    {
+        var entities = new List<MsbEntity>();
+
+        foreach(var entry in _selected)
+        {
+            if(entry is MsbEntity msbEnt)
+            {
+                entities.Add(msbEnt);
+            }
+        }
+
+        return entities;
+    }
+
+    /// <summary>
+    /// Return the selected entities that are placed in a map. Models are excluded, as they exist for the names
+    /// that parts use, so they cannot be duplicated, deleted or moved independently. So are the map's structural
+    /// nodes: the map root, the group nodes for each file (BTL, AIP, MPW…), and the navmesh roots, which wrap the
+    /// whole NVA/NVVA file. None of these can be cloned, and copying or duplicating them would crash.
+    /// </summary>
+    public List<MsbEntity> GetPlacedEntities()
+    {
+        return GetFilteredSelection<MsbEntity>(e =>
+            e.Type is not (MsbEntityType.Models or MsbEntityType.MapRoot or MsbEntityType.Editor)
+            && e.WrappedObject is not SoulsFormats.NVA).ToList();
     }
 
     /// <summary>

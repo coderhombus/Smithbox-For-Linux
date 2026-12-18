@@ -15,47 +15,165 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class ParamRowOperations
 {
+    #region Set Row Name / ID
+    /// <summary>
+    /// Renames the given rows, as one undoable step.
+    /// The change is applied directly rather than through a mass-edit command string, so any name
+    /// works, including ones containing ';' or starting with '##', which the mass-edit grammar treats as syntax.
+    /// </summary>
+    public static bool SetRowName(ParamEditorView curView, IEnumerable<Param.Row> rows, string newName)
+    {
+        return SetRowName(curView.Editor, rows, newName);
+    }
+
+    /// <inheritdoc cref="SetRowName(ParamEditorView, IEnumerable{Param.Row}, string)"/>
+    public static bool SetRowName(ParamEditorScreen editor, IEnumerable<Param.Row> rows, string newName)
+    {
+        return SetRowProperty(editor, rows, nameof(Param.Row.Name), newName ?? "");
+    }
+
+    /// <summary>
+    /// Sets the ID of the given rows, as one undoable step. Several rows may end up sharing an ID; that is
+    /// intended for table-group params, where a group is a set of rows with the same ID.
+    /// </summary>
+    public static bool SetRowID(ParamEditorView curView, IEnumerable<Param.Row> rows, int newID)
+    {
+        return SetRowID(curView.Editor, rows, newID);
+    }
+
+    /// <inheritdoc cref="SetRowID(ParamEditorView, IEnumerable{Param.Row}, int)"/>
+    public static bool SetRowID(ParamEditorScreen editor, IEnumerable<Param.Row> rows, int newID)
+    {
+        return SetRowProperty(editor, rows, nameof(Param.Row.ID), newID);
+    }
+
+    private static bool SetRowProperty(ParamEditorScreen editor, IEnumerable<Param.Row> rows, string propertyName, object value)
+    {
+        var prop = typeof(Param.Row).GetProperty(propertyName);
+
+        // Only rows whose value actually changes, so an unchanged commit doesn't add an empty undo step
+        var actions = rows
+            .Where(row => row != null && !Equals(prop.GetValue(row), value))
+            .Select(row => (EditorAction)new PropertiesChangedAction(prop, -1, row, value))
+            .ToList();
+
+        if (actions.Count == 0)
+            return false;
+
+        // Refused while a save is running
+        if (!editor.ActionManager.ExecuteAction(new CompoundAction(actions)))
+            return false;
+
+        editor.Project.Handler.ParamData.RefreshParamDifferenceCacheTask();
+
+        return true;
+    }
+    #endregion
+
     #region Set Row to Default
     public static void SetRowToDefault(ParamEditorView curView)
     {
-        var curParamKey = curView.Selection.GetActiveParam();
+        SetRowToDefault(curView.Editor, curView.Selection.GetActiveParam(), curView.Selection.GetSelectedRows());
+    }
 
+    /// <summary>
+    /// Sets the values of the given rows of <paramref name="curParamKey"/> back to their vanilla values, as one
+    /// undoable step
+    /// </summary>
+    public static void SetRowToDefault(ParamEditorScreen editor, string curParamKey, IEnumerable<Param.Row> selectedRows)
+    {
         if (curParamKey == null)
             return;
 
-        Param baseParam = curView.GetPrimaryBank().Params[curParamKey];
-        Param vanillaParam = curView.GetVanillaBank().Params[curParamKey];
+        var paramData = editor.Project.Handler.ParamData;
 
-        if (baseParam == null)
+        if (!paramData.PrimaryBank.Params.TryGetValue(curParamKey, out Param baseParam) || baseParam == null)
             return;
 
-        if (vanillaParam == null)
+        if (!paramData.VanillaBank.Params.TryGetValue(curParamKey, out Param vanillaParam) || vanillaParam == null)
             return;
 
-        List<Param.Row> rows = curView.Selection.GetSelectedRows();
+        var rows = selectedRows?.Where(r => r != null).ToList();
 
-        List<Param.Row> rowsToInsert = new();
+        if (rows == null || rows.Count == 0)
+            return;
+
+        // Vanilla columns by field name, in case the two params' column lists differ
+        var vanillaColumns = new Dictionary<string, Param.Column>();
+
+        foreach (var vCol in vanillaParam.Columns)
+        {
+            vanillaColumns.TryAdd(vCol.Def.InternalName, vCol);
+        }
+
+        // Each row's values are set back to vanilla in place (the row keeps its name, its position and its object),
+        // so the selection, the Fields window and earlier undo steps all still refer to the row in the param.
+        // Replacing the row object instead left the selection holding a row that was no longer in the param.
+        List<EditorAction> actions = new();
 
         foreach (Param.Row bRow in rows)
         {
-            foreach (var vRow in vanillaParam.Rows)
+            var vRow = FindMatchingVanillaRow(baseParam, vanillaParam, bRow);
+
+            if (vRow == null)
+                continue;
+
+            foreach (var col in baseParam.Columns)
             {
-                if (vRow.ID == bRow.ID)
-                {
-                    Param.Row newrow = new(vRow, baseParam);
-                    newrow.Name = bRow.Name; // Keep the current name
-                    rowsToInsert.Add(newrow);
-                }
+                if (!vanillaColumns.TryGetValue(col.Def.InternalName, out var vCol))
+                    continue;
+
+                var vanillaValue = vRow[vCol].Value;
+
+                if (vanillaValue == null || vanillaValue.GetType() != col.ValueType)
+                    continue;
+
+                actions.AppendParamEditAction(bRow, (ParamEditorPseudoColumn.None, col), vanillaValue);
             }
         }
 
-        List<EditorAction> actions = new List<EditorAction>();
+        if (actions.Count == 0)
+            return;
 
-        actions.Add(new AddParamsAction(curView.Editor, baseParam, "legacystring", rowsToInsert, false, true, -1, 0, false));
+        editor.ActionManager.ExecuteAction(new CompoundAction(actions));
+        paramData.RefreshParamDifferenceCacheTask();
+    }
 
-        var compoundAction = new CompoundAction(actions);
+    /// <summary>
+    /// The vanilla row for <paramref name="row"/>: the vanilla row with the same ID, matched by occurrence when the
+    /// ID appears more than once (the second row with ID 100 matches the second vanilla row with ID 100).
+    /// </summary>
+    private static Param.Row FindMatchingVanillaRow(Param baseParam, Param vanillaParam, Param.Row row)
+    {
+        var occurrence = 0;
 
-        curView.Editor.ActionManager.ExecuteAction(compoundAction);
+        foreach (var r in baseParam.Rows)
+        {
+            if (r == row)
+                break;
+
+            if (r.ID == row.ID)
+                occurrence++;
+        }
+
+        Param.Row first = null;
+        var seen = 0;
+
+        foreach (var vRow in vanillaParam.Rows)
+        {
+            if (vRow.ID != row.ID)
+                continue;
+
+            first ??= vRow;
+
+            if (seen == occurrence)
+                return vRow;
+
+            seen++;
+        }
+
+        // Fewer vanilla rows with this ID than in the mod: fall back to the first one
+        return first;
     }
     #endregion
 
@@ -104,7 +222,7 @@ public static class ParamRowOperations
     #endregion
 
     #region Proliferate Name
-    public static void ProliferateRowName(ParamEditorView curView, string targetField)
+    public static void ProliferateRowName(ParamEditorView curView, string targetField, bool appendName, string appendPrefix)
     {
         if (targetField == null)
             return;
@@ -153,7 +271,17 @@ public static class ParamRowOperations
                     continue;
                 }
 
-                rf.Item2.Name = row.Name;
+                if(appendName)
+                {
+                    rf.Item2.Name = $"{rf.Item2.Name}{appendPrefix}{row.Name}";
+                }
+                else
+                {
+                    rf.Item2.Name = row.Name;
+                }
+
+                // The referenced row belongs to another param
+                ParamDirtyTracker.MarkDirty(rf.Item2);
             }
         }
 
@@ -166,7 +294,7 @@ public static class ParamRowOperations
     #endregion
 
     #region Inherit Row Name
-    public static void InheritRowName(ParamEditorView curView, string targetField)
+    public static void InheritRowName(ParamEditorView curView, string targetField, bool appendName, string appendPrefix)
     {
         if (targetField == null)
             return;
@@ -214,8 +342,20 @@ public static class ParamRowOperations
                     continue;
                 }
 
-                row.Name = rf.Item2.Name;
+                if(appendName)
+                {
+                    row.Name = $"{row.Name}{appendPrefix}{rf.Item2.Name}";
+                }
+                else
+                {
+                    row.Name = rf.Item2.Name;
+                }
             }
+        }
+
+        if (rows.Count > 0)
+        {
+            ParamDirtyTracker.MarkDirty(baseParam);
         }
 
         if (displayWarning)
@@ -227,7 +367,7 @@ public static class ParamRowOperations
     #endregion
 
     #region Inherit Row Name from FMG
-    public static void InheritRowNameFromFMG(ParamEditorView curView, string targetField)
+    public static void InheritRowNameFromFMG(ParamEditorView curView, string targetField, bool appendName, string appendPrefix)
     {
         if (targetField == null)
             return;
@@ -275,8 +415,20 @@ public static class ParamRowOperations
                     continue;
                 }
 
-                row.Name = result.Entry.Text;
+                if (appendName)
+                {
+                    row.Name = $"{row.Name}{appendPrefix}{result.Entry.Text}";
+                }
+                else
+                {
+                    row.Name = result.Entry.Text;
+                }
             }
+        }
+
+        if (rows.Count > 0)
+        {
+            ParamDirtyTracker.MarkDirty(baseParam);
         }
 
         if (displayWarning)
@@ -287,8 +439,48 @@ public static class ParamRowOperations
     }
     #endregion
 
+    #region Inherit Row Name from Row FMG
+    public static void InheritRowNameFromRowFMG(ParamEditorView curView, bool appendName, string appendPrefix)
+    {
+        var curParamKey = curView.Selection.GetActiveParam();
+
+        if (curParamKey == null)
+            return;
+
+        Param baseParam = curView.GetPrimaryBank().Params[curParamKey];
+
+        if (baseParam == null)
+            return;
+
+        List<Param.Row> rows = curView.Selection.GetSelectedRows();
+
+        var decorator = curView.RowDecorators.GetFmgRowDecorator(curParamKey);
+
+        foreach (Param.Row row in rows)
+        {
+            var fmgEntry = decorator.GetRowFmgEntry(row);
+            if (fmgEntry != null)
+            {
+                if (appendName)
+                {
+                    row.Name = $"{row.Name}{appendPrefix}{fmgEntry.Text}";
+                }
+                else
+                {
+                    row.Name = fmgEntry.Text;
+                }
+            }
+        }
+
+        if (rows.Count > 0)
+        {
+            ParamDirtyTracker.MarkDirty(baseParam);
+        }
+    }
+    #endregion
+
     #region Inherit Row Name from Alias
-    public static void InheritRowNameFromAlias(ParamEditorView curView, string targetField)
+    public static void InheritRowNameFromAlias(ParamEditorView curView, string targetField, bool appendName, string appendPrefix)
     {
         if (targetField == null)
             return;
@@ -334,7 +526,14 @@ public static class ParamRowOperations
                     var text = entry.ID.Substring(1);
                     if (text == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
@@ -346,7 +545,14 @@ public static class ParamRowOperations
                 {
                     if (entry.ID == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
@@ -358,7 +564,14 @@ public static class ParamRowOperations
                 {
                     if (entry.ID == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
@@ -370,7 +583,14 @@ public static class ParamRowOperations
                 {
                     if (entry.ID == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
@@ -382,7 +602,14 @@ public static class ParamRowOperations
                 {
                     if (entry.ID == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
@@ -394,11 +621,23 @@ public static class ParamRowOperations
                 {
                     if (entry.ID == $"{targetCell.Value}")
                     {
-                        row.Name = entry.Name;
+                        if (appendName)
+                        {
+                            row.Name = $"{row.Name}{appendPrefix}{entry.Name}";
+                        }
+                        else
+                        {
+                            row.Name = entry.Name;
+                        }
                         break;
                     }
                 }
             }
+        }
+
+        if (rows.Count > 0)
+        {
+            ParamDirtyTracker.MarkDirty(baseParam);
         }
 
         if (displayWarning)
@@ -410,7 +649,7 @@ public static class ParamRowOperations
     #endregion
 
     #region Adjust Row Name
-    public static void AdjustRowName(ParamEditorView curView, string adjustment, ParamRowNameAdjustType type)
+    public static void AdjustRowName(ParamEditorView curView, string adjustment, int insertIndex, ParamRowNameAdjustType type)
     {
         if (type != ParamRowNameAdjustType.Clear && string.IsNullOrEmpty(adjustment))
             return;
@@ -450,6 +689,11 @@ public static class ParamRowOperations
             if (type is ParamRowNameAdjustType.Clear)
             {
                 command = $"{command} ";
+            }
+            if (type is ParamRowNameAdjustType.Insert)
+            {
+                var newName = row.Name.Insert(insertIndex, adjustment);
+                command = $"{command}{newName}";
             }
 
             commands.Add(command);

@@ -2,17 +2,17 @@
   "Param": "ATTACHEFFECT_FILTER_CATEGORY_PARAM_ST",
   "Type": "ATTACHEFFECT_FILTER_CATEGORY_PARAM_ST",
   "Name": "ATTACHEFFECT_FILTER_CATEGORY_PARAM_ST",
-  "Description": "",
+  "Description": "Top-level categories of the relic effect filter menu.",
   "Fields": [
     {
       "Field": "textId",
-      "Name": "Category Name ID",
-      "Description": "The text ID to use for the name of the category."
+      "Name": "Category Text ID",
+      "Description": "Menu text shown for this top-level filter tab."
     },
     {
       "Field": "category",
       "Name": "Category ID",
-      "Description": "The ID of this category."
+      "Description": "Its effect is not known."
     }
   ]
 }

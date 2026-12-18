@@ -30,7 +30,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
         unpacker = param => new List<Param.Row>(param.Item2.Rows);
 
         filterList.Add("all", newCmd(new string[0],
-            LOC.Get("PARAM_RSE_All_TT"), 
+            LOC.Get("PARAM_RSE_All_TT"),
             noArgs(context =>
             {
                 return row => true;
@@ -38,12 +38,15 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             )));
 
         filterList.Add("modified", newCmd(new string[0],
-            LOC.Get("PARAM_RSE_Modified_TT"), 
+            LOC.Get("PARAM_RSE_Modified_TT"),
             noArgs(context =>
             {
                 var paramName = context.Item1.GetKeyForParam(context.Item2);
-                HashSet<int> cache = context.Item1.GetVanillaDiffRows(paramName);
-                return row => cache.Contains(row.ID);
+                // context.Item1 is the same bank that row belongs to (row is unpacked from
+                // context.Item2.Rows), so the cache's row instances can be matched directly -
+                // this also correctly distinguishes rows that share an ID.
+                HashSet<Param.Row> cache = context.Item1.GetVanillaDiffRows(paramName);
+                return row => cache.Contains(row);
             }
             )));
 
@@ -51,15 +54,30 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_AuxModified_TT"), noArgs(context =>
             {
                 var paramName = context.Item1.GetKeyForParam(context.Item2);
-                HashSet<int> cache = context.Item1.GetPrimaryDiffRows(paramName);
-                return row => cache.Contains(row.ID);
+                // Same-bank lookup, as above.
+                HashSet<Param.Row> cache = context.Item1.GetPrimaryDiffRows(paramName);
+                return row => cache.Contains(row);
+            }
+            )));
+
+        filterList.Add("modifiedfilter", newCmd(new string[0],
+            LOC.Get("PARAM_RSE_ModifiedFilter_TT"), noArgs(context =>
+            {
+                var paramName = context.Item1.GetKeyForParam(context.Item2);
+                // The filter only knows primary bank rows, so other banks match nothing.
+                // Inside the filter's own rules this returns null and matches nothing too.
+                HashSet<Param.Row> matched = context.Item1 == CurrentView.GetPrimaryBank()
+                    ? CurrentView.ToolMenu?.ModifiedFilter?.GetMatchedRows(paramName)
+                    : null;
+                return row => matched != null && matched.Contains(row);
             }
             )));
 
         filterList.Add("named", newCmd(new string[0],
             LOC.Get("PARAM_RSE_Named_TT"), (args, lenient) =>
             {
-                return noContext(row => row.Name != null || row.Name != "");
+                // Was "Name != null || Name != \"\"", which is true for every row
+                return noContext(row => !string.IsNullOrEmpty(row.Name));
             }));
 
         filterList.Add("selected", newCmd(new string[0],
@@ -70,7 +88,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 return noContext(row => selectedRows.Contains(row));
             }));
 
-        filterList.Add("added", newCmd(new string[0], 
+        filterList.Add("added", newCmd(new string[0],
             LOC.Get("PARAM_RSE_Added_TT"),
             noArgs(context =>
             {
@@ -80,8 +98,9 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     return row => true;
                 }
 
-                Param vanilParam = vBank.Params[paramName];
-                return row => vanilParam[row.ID] == null;
+                // One ID set per search, instead of scanning the vanilla param for every row
+                var vanillaIds = IdSet(vBank.Params[paramName]?.Rows);
+                return row => !vanillaIds.Contains(row.ID);
             }
             )));
 
@@ -95,12 +114,17 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     return row => true;
                 }
 
-                HashSet<int> pCache = pBank.GetVanillaDiffRows(paramName);
-                List<(HashSet<int>, HashSet<int>)> auxCaches = auxBanks.Select(x =>
-                    (x.Value.GetPrimaryDiffRows(paramName), x.Value.GetVanillaDiffRows(paramName))).ToList();
+                // pCache/auxCaches hold row instances owned by pBank/each aux bank
+                // respectively, while row may come from any bank in the unpacked stream, so
+                // these have to stay ID-based cross-bank comparisons rather than reference
+                // lookups.
+                // ID sets built once per search (a scan of each cache per row was rows x diff rows x banks)
+                HashSet<int> pIds = IdSet(pBank.GetVanillaDiffRows(paramName));
+                List<(HashSet<int> Primary, HashSet<int> Vanilla)> auxIds = auxBanks.Select(x =>
+                    (IdSet(x.Value.GetPrimaryDiffRows(paramName)), IdSet(x.Value.GetVanillaDiffRows(paramName)))).ToList();
                 return row =>
-                    !pCache.Contains(row.ID) &&
-                    auxCaches.Where(x => x.Item2.Contains(row.ID) && x.Item1.Contains(row.ID)).Count() == 1;
+                    !pIds.Contains(row.ID) &&
+                    auxIds.Count(x => x.Vanilla.Contains(row.ID) && x.Primary.Contains(row.ID)) == 1;
             }
             ), () => auxBanks.Count > 0));
 
@@ -109,28 +133,29 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             noArgs(context =>
             {
                 var paramName = context.Item1.GetKeyForParam(context.Item2);
-                HashSet<int> pCache = pBank.GetVanillaDiffRows(paramName);
-                List<(HashSet<int>, HashSet<int>)> auxCaches = auxBanks.Select(x =>
-                    (x.Value.GetPrimaryDiffRows(paramName), x.Value.GetVanillaDiffRows(paramName))).ToList();
+                // Cross-bank ID-based comparison - see the "mergeable" filter above.
+                HashSet<int> pIds = IdSet(pBank.GetVanillaDiffRows(paramName));
+                List<(HashSet<int> Primary, HashSet<int> Vanilla)> auxIds = auxBanks.Select(x =>
+                    (IdSet(x.Value.GetPrimaryDiffRows(paramName)), IdSet(x.Value.GetVanillaDiffRows(paramName)))).ToList();
                 return row =>
-                    (pCache.Contains(row.ID) ? 1 : 0) + auxCaches
-                        .Where(x => x.Item2.Contains(row.ID) && x.Item1.Contains(row.ID)).Count() > 1;
+                    (pIds.Contains(row.ID) ? 1 : 0)
+                        + auxIds.Count(x => x.Vanilla.Contains(row.ID) && x.Primary.Contains(row.ID)) > 1;
             }
             ), () => auxBanks.Count > 0));
 
-        filterList.Add("id", newCmd(new[] { 
-            LOC.Get("PARAM_RSE_ID_Hint_1")}, 
+        filterList.Add("id", newCmd(new[] {
+            LOC.Get("PARAM_RSE_ID_Hint_1")},
             LOC.Get("PARAM_RSE_ID_Hint"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0].ToLower()) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0].ToLower()) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(row => rx.IsMatch(row.ID.ToString()));
             }));
 
-        filterList.Add("idrange", newCmd(new[] { 
+        filterList.Add("idrange", newCmd(new[] {
             LOC.Get("PARAM_RSE_IdRange_Hint_1"),
             LOC.Get("PARAM_RSE_IdRange_Hint_2")},
-            LOC.Get("PARAM_RSE_IdRange_TT"), 
+            LOC.Get("PARAM_RSE_IdRange_TT"),
             (args, lenient) =>
             {
                 var floor = double.Parse(args[0]);
@@ -138,29 +163,29 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 return noContext(row => row.ID >= floor && row.ID <= ceil);
             }));
 
-        filterList.Add("name", newCmd(new[] { 
+        filterList.Add("name", newCmd(new[] {
             LOC.Get("PARAM_RSE_Name_Hint_1")},
-            LOC.Get("PARAM_RSE_Name_TT"), 
+            LOC.Get("PARAM_RSE_Name_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(row => rx.IsMatch(row.Name == null ? "" : row.Name));
             }));
 
-        filterList.Add("prop", newCmd(new[] { 
+        filterList.Add("prop", newCmd(new[] {
             LOC.Get("PARAM_RSE_Prop_Hint_1"),
             LOC.Get("PARAM_RSE_Prop_Hint_2")},
-            LOC.Get("PARAM_RSE_Prop_Hint_TT"), 
+            LOC.Get("PARAM_RSE_Prop_Hint_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return noContext(row =>
                 {
                     Param.Cell? cq = row[field];
                     if (cq == null)
                     {
-                        throw new Exception();
+                        throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                     }
 
                     Param.Cell c = cq.Value;
@@ -184,14 +209,14 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     Param.Cell? c = row[field];
                     if (c == null)
                     {
-                        throw new Exception();
+                        throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                     }
 
                     return Convert.ToDouble(c.Value.Value) >= floor && Convert.ToDouble(c.Value.Value) <= ceil;
                 });
             }));
 
-        filterList.Add("positive", newCmd(new[] { 
+        filterList.Add("positive", newCmd(new[] {
             LOC.Get("PARAM_RSE_Positive_Hint_1")},
             LOC.Get("PARAM_RSE_Positive_TT"),
             (args, lenient) =>
@@ -205,7 +230,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     Param.Cell? c = row[field];
                     if (c == null)
                     {
-                        throw new Exception();
+                        throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                     }
 
                     return Convert.ToDouble(c.Value.Value) > 0 && Convert.ToDouble(c.Value.Value) <= ceil;
@@ -226,42 +251,52 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     Param.Cell? c = row[field];
                     if (c == null)
                     {
-                        throw new Exception();
+                        throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                     }
 
                     return Convert.ToDouble(c.Value.Value) < 0 && Convert.ToDouble(c.Value.Value) >= floor;
                 });
             }));
 
-        filterList.Add("propref", newCmd(new[] { 
+        filterList.Add("propref", newCmd(new[] {
             LOC.Get("PARAM_RSE_PropRef_Hint_1"),
             LOC.Get("PARAM_RSE_PropRef_Hint_2")},
             LOC.Get("PARAM_RSE_PropRef_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return context =>
                 {
-                    var paramMeta = meta[context.Item2.AppliedParamdef];
+                    // A param without meta, or a field without references, has nothing to match
+                    meta.TryGetValue(context.Item2.AppliedParamdef, out var paramMeta);
+                    var fieldDef = context.Item2.AppliedParamdef.Fields.Find(f => f.InternalName.Equals(field));
+                    var refTypes = fieldDef != null ? paramMeta?.GetField(fieldDef)?.RefTypes : null;
 
-                    List<ParamRef> validFields = paramMeta
-                        .GetField(context.Item2.AppliedParamdef.Fields.Find(f => f.InternalName.Equals(field))).RefTypes
-                        .FindAll(p => pBank.Params.ContainsKey(p.ParamName));
+                    // Each referenced param's rows by ID, built once per search instead of a scan per row
+                    List<Dictionary<int, Param.Row>> referencedRows = (refTypes ?? new List<ParamRef>())
+                        .Where(p => pBank.Params.ContainsKey(p.ParamName))
+                        .Select(p => FirstRowById(pBank.Params[p.ParamName]))
+                        .ToList();
 
                     return row =>
                     {
                         Param.Cell? c = row[field];
                         if (c == null)
                         {
-                            throw new Exception();
+                            throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                         }
 
-                        var val = (int)c.Value.Value;
-                        foreach (ParamRef rt in validFields)
+                        // Reference fields aren't always int (uint, short...): convert rather than unbox
+                        long val = Convert.ToInt64(c.Value.Value);
+                        if (val < int.MinValue || val > int.MaxValue)
                         {
-                            Param.Row r = pBank.Params[rt.ParamName][val];
-                            if (r != null && rx.IsMatch(r.Name ?? ""))
+                            return false;
+                        }
+
+                        foreach (var rowsById in referencedRows)
+                        {
+                            if (rowsById.TryGetValue((int)val, out var r) && rx.IsMatch(r.Name ?? ""))
                             {
                                 return true;
                             }
@@ -294,12 +329,12 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 };
             }));
 
-        filterList.Add("fmg", newCmd(new[] { 
+        filterList.Add("fmg", newCmd(new[] {
             LOC.Get("PARAM_RSE_Fmg_Hint_1")},
             LOC.Get("PARAM_RSE_Fmg_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return context =>
                 {
                     var paramName = context.Item1.GetKeyForParam(context.Item2);
@@ -326,20 +361,22 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 };
             }));
 
-        filterList.Add("vanillaprop", newCmd(new[] { 
+        filterList.Add("vanillaprop", newCmd(new[] {
             LOC.Get("PARAM_RSE_VanillaProp_Hint_1"),
             LOC.Get("PARAM_RSE_VanillaProp_Hint_2")},
             LOC.Get("PARAM_RSE_VanillaProp_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return param =>
                 {
-                    Param vparam = vBank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2));
+                    // The other bank's rows by ID, built once per search (was a scan per row). A param the other bank
+                    // doesn't have matches nothing, instead of failing the whole search.
+                    Dictionary<int, Param.Row> otherRows = FirstRowById(vBank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2)));
                     return row =>
                     {
-                        Param.Row vrow = vparam[row.ID];
+                        otherRows.TryGetValue(row.ID, out Param.Row vrow);
                         if (vrow == null)
                         {
                             return false;
@@ -348,7 +385,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                         Param.Cell? cq = vrow[field];
                         if (cq == null)
                         {
-                            throw new Exception();
+                            throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                         }
 
                         Param.Cell c = cq.Value;
@@ -358,7 +395,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 };
             }));
 
-        filterList.Add("vanillaproprange", newCmd(new[] { 
+        filterList.Add("vanillaproprange", newCmd(new[] {
             LOC.Get("PARAM_RSE_VanillaPropRange_Hint_1"),
             LOC.Get("PARAM_RSE_VanillaPropRange_Hint_2"),
             LOC.Get("PARAM_RSE_VanillaPropRange_Hint_3")},
@@ -370,10 +407,12 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 var ceil = double.Parse(args[2]);
                 return param =>
                 {
-                    Param vparam = vBank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2));
+                    // The other bank's rows by ID, built once per search (was a scan per row). A param the other bank
+                    // doesn't have matches nothing, instead of failing the whole search.
+                    Dictionary<int, Param.Row> otherRows = FirstRowById(vBank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2)));
                     return row =>
                     {
-                        Param.Row vrow = vparam[row.ID];
+                        otherRows.TryGetValue(row.ID, out Param.Row vrow);
                         if (vrow == null)
                         {
                             return false;
@@ -382,7 +421,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                         Param.Cell? c = vrow[field];
                         if (c == null)
                         {
-                            throw new Exception();
+                            throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                         }
 
                         return Convert.ToDouble(c.Value.Value) >= floor && Convert.ToDouble(c.Value.Value) <= ceil;
@@ -390,14 +429,14 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                 };
             }));
 
-        filterList.Add("auxprop", newCmd(new[] { 
+        filterList.Add("auxprop", newCmd(new[] {
             LOC.Get("PARAM_RSE_AuxProp_Hint_1"),
             LOC.Get("PARAM_RSE_AuxProp_Hint_2"),
             LOC.Get("PARAM_RSE_AuxProp_Hint_3")},
             LOC.Get("PARAM_RSE_AuxProp_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[2], RegexOptions.IgnoreCase) : new Regex($@"^{args[2]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[2], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[2]}$");
                 var field = args[1];
                 ParamBank bank;
                 if (!auxBanks.TryGetValue(args[0], out bank))
@@ -408,10 +447,12 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
 
                 return param =>
                 {
-                    Param vparam = bank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2));
+                    // The other bank's rows by ID, built once per search (was a scan per row). A param the other bank
+                    // doesn't have matches nothing, instead of failing the whole search.
+                    Dictionary<int, Param.Row> otherRows = FirstRowById(bank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2)));
                     return row =>
                     {
-                        Param.Row vrow = vparam[row.ID];
+                        otherRows.TryGetValue(row.ID, out Param.Row vrow);
                         if (vrow == null)
                         {
                             return false;
@@ -420,7 +461,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                         Param.Cell? cq = vrow[field];
                         if (cq == null)
                         {
-                            throw new Exception();
+                            throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                         }
 
                         Param.Cell c = cq.Value;
@@ -438,9 +479,11 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_AuxPropRange_TT"),
             (args, lenient) =>
             {
-                var field = args[0];
-                var floor = double.Parse(args[1]);
-                var ceil = double.Parse(args[2]);
+                // Arguments: aux bank, field, min, max (the code used to read the bank name as the field name too,
+                // and the field name as the minimum, so the filter always failed)
+                var field = args[1];
+                var floor = double.Parse(args[2]);
+                var ceil = double.Parse(args[3]);
                 ParamBank bank;
                 if (!auxBanks.TryGetValue(args[0], out bank))
                 {
@@ -450,14 +493,21 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
 
                 return param =>
                 {
-                    Param vparam = bank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2));
+                    // The aux bank's rows by ID, built once per search (was a scan per row)
+                    Dictionary<int, Param.Row> otherRows = FirstRowById(bank.GetParamFromName(param.Item1.GetKeyForParam(param.Item2)));
                     return row =>
                     {
-                        Param.Row vrow = vparam[row.ID];
+                        // As in auxprop: a row the aux bank doesn't have doesn't match
+                        otherRows.TryGetValue(row.ID, out Param.Row vrow);
+                        if (vrow == null)
+                        {
+                            return false;
+                        }
+
                         Param.Cell? c = vrow[field];
                         if (c == null)
                         {
-                            throw new Exception();
+                            throw new Exception(LOC.Get("PARAM_SE_Error_Unknown_Field", field));
                         }
 
                         return Convert.ToDouble(c.Value.Value) >= floor && Convert.ToDouble(c.Value.Value) <= ceil;
@@ -513,29 +563,29 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     };
                 }));
 
-        filterList.Add("unique", newCmd(new string[] {  
-            LOC.Get("PARAM_RSE_Unique_Hint_1")}, 
-            LOC.Get("PARAM_RSE_Unique_TT"), 
+        filterList.Add("unique", newCmd(new string[] {
+            LOC.Get("PARAM_RSE_Unique_Hint_1")},
+            LOC.Get("PARAM_RSE_Unique_TT"),
             (args, lenient) =>
-        {
-            string field = args[0].Replace(@"\s", " ");
-            return (param) =>
             {
-                var col = param.Item2.GetCol(field);
-                if (!col.IsColumnValid())
+                string field = args[0].Replace(@"\s", " ");
+                return (param) =>
                 {
-                    throw new Exception(
-                        LOC.Get("PARAM_RSE_Unique_Error_Cannot_Find_Field", field));
-                }
+                    var col = param.Item2.GetCol(field);
+                    if (!col.IsColumnValid())
+                    {
+                        throw new Exception(
+                            LOC.Get("PARAM_RSE_Unique_Error_Cannot_Find_Field", field));
+                    }
 
-                var distribution = ParamUtils.GetParamValueDistribution(param.Item2.Rows, col);
-                var setOfDuped = distribution.Where((entry, linqi) => entry.Item2 > 1).Select((entry, linqi) => entry.Item1).ToHashSet();
-                return (row) =>
-                {
-                    return !setOfDuped.Contains(row.Get(col));
+                    var distribution = ParamUtils.GetParamValueDistribution(param.Item2.Rows, col);
+                    var setOfDuped = distribution.Where((entry, linqi) => entry.Item2 > 1).Select((entry, linqi) => entry.Item1).ToHashSet();
+                    return (row) =>
+                    {
+                        return !setOfDuped.Contains(row.Get(col));
+                    };
                 };
-            };
-        }));
+            }));
 
         defaultFilter = newCmd(new[] {
             LOC.Get("PARAM_RSE_Default_Hint_1")},
@@ -592,5 +642,32 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
                     }
                 };
             });
+    }
+
+    /// <summary>
+    /// The IDs of the rows, for per-row membership tests (null gives an empty set)
+    /// </summary>
+    private static HashSet<int> IdSet(IEnumerable<Param.Row> rows)
+    {
+        return rows == null ? new HashSet<int>() : rows.Select(r => r.ID).ToHashSet();
+    }
+
+    /// <summary>
+    /// The param's rows by ID, keeping the first row of each ID (what <c>param[id]</c> returns). A null param gives
+    /// an empty lookup.
+    /// </summary>
+    private static Dictionary<int, Param.Row> FirstRowById(Param param)
+    {
+        var rows = new Dictionary<int, Param.Row>();
+
+        if (param == null)
+            return rows;
+
+        foreach (var row in param.Rows)
+        {
+            rows.TryAdd(row.ID, row);
+        }
+
+        return rows;
     }
 }

@@ -2,37 +2,37 @@
   "Param": "FE_TEXT_EFFECT_PARAM_ST",
   "Type": "FE_TEXT_EFFECT_PARAM_ST",
   "Name": "FE_TEXT_EFFECT_PARAM_ST",
-  "Description": "",
+  "Description": "On-screen text banners: the HUD queue that shows them, how long they stay, and up to three text variants.",
   "Fields": [
     {
       "Field": "resId",
-      "Name": "Resource ID",
-      "Description": "Instance name of the menu resource. ID of TextEffect_X"
+      "Name": "Layout ID",
+      "Description": "Menu layout used for the banner: element TextEffect_<value> of the banner screen, which sets its look and animation."
     },
     {
-      "Field": "unknown_0",
-      "Name": "",
-      "Description": ""
+      "Field": "dispQueueIndex",
+      "Name": "Display Queue",
+      "Description": "Which of the HUD's text-effect queues the text is sent to (0-3)."
     },
     {
       "Field": "unknown_1",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "textId",
       "Name": "Text ID",
-      "Description": "Text ID to display (-1 No text)."
+      "Description": "Text shown in the banner, from the menu text. -1: no text."
     },
     {
       "Field": "seId",
-      "Name": "SE ID",
-      "Description": "Voice ID to play (-1 No SE)"
+      "Name": "Sound ID",
+      "Description": "Sound played with the banner (category m). 0 or less: none."
     },
     {
       "Field": "canMixMapName",
       "Name": "Display Simultaneously with Map Name",
-      "Description": "Whether to display at the same time as the map name"
+      "Description": "When a map name banner is waiting to be shown, it is shown together with this banner (and no longer waits). Off: the banner is shown alone."
     },
     {
       "Field": "pad2",
@@ -45,54 +45,19 @@
       "Description": ""
     },
     {
-      "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Field": "dispTime",
+      "Name": "Display Time",
+      "Description": "Seconds the text stays on screen before it ends. Negative: stays until the game closes it."
     },
     {
-      "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Field": "textId2",
+      "Name": "Text ID 2",
+      "Description": "Text used when the game shows the second variant of this effect. -1 falls back to Text ID."
     },
     {
-      "Field": "unknown_4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_5",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_8",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_9",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_10",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_11",
-      "Name": "",
-      "Description": ""
+      "Field": "textId3",
+      "Name": "Text ID 3",
+      "Description": "Text used when the game shows the third variant of this effect. -1 falls back to the second text."
     },
     {
       "Field": "pad4",

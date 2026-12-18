@@ -2,57 +2,57 @@
   "Param": "RAGDOLL_PARAM_ST",
   "Type": "RAGDOLL_PARAM_ST",
   "Name": "RAGDOLL_PARAM_ST",
-  "Description": null,
+  "Description": "Physics settings for the damage ragdoll: how strongly the ragdoll rigid bodies follow the animated pose, and their speed limits.",
   "Fields": [
     {
       "Field": "hierarchyGain",
       "Name": "Hierarchy Gain",
-      "Description": ""
+      "Description": "Lowering it will bring it closer to the original pose, while increasing it will make it squishier."
     },
     {
       "Field": "velocityDamping",
       "Name": "Velocity Damping",
-      "Description": ""
+      "Description": "The rate at which the ragdoll's movement speed is reduced. When it approaches 0, it returns slowly, and when it approaches 1, it returns suddenly."
     },
     {
       "Field": "accelGain",
       "Name": "Acceleration Gain",
-      "Description": ""
+      "Description": "Adjusts the acceleration of the rigid bodies. Lower values make the movement softer, higher values make it stiffer."
     },
     {
       "Field": "velocityGain",
       "Name": "Velocity Gain",
-      "Description": ""
+      "Description": "Adjusts the velocity of the rigid bodies. Lower values make the movement softer, higher values make it stiffer."
     },
     {
       "Field": "positionGain",
       "Name": "Position Gain",
-      "Description": ""
+      "Description": "Adjusts the movement position of the rigid bodies. Lower values make the movement softer, higher values make it stiffer."
     },
     {
       "Field": "maxLinerVelocity",
       "Name": "Max Linear Velocity",
-      "Description": ""
+      "Description": "Maximum movement speed of the rigid bodies."
     },
     {
       "Field": "maxAngularVelocity",
       "Name": "Max Angular Velocity",
-      "Description": ""
+      "Description": "Maximum angular velocity of the rigid bodies."
     },
     {
       "Field": "snapGain",
       "Name": "Snap Gain",
-      "Description": ""
+      "Description": "Adjusts how strongly the ragdoll is pulled back towards the original pose. Similar in effect to Position Gain."
     },
     {
       "Field": "enable",
       "Name": "Enable",
-      "Description": ""
+      "Description": "If ON, this part moves during the damage ragdoll."
     },
     {
       "Field": "partsHitMaskNo",
-      "Name": "",
-      "Description": ""
+      "Name": "Parts Hit Mask No.",
+      "Description": "Mask number for this body part. -1: mask disabled."
     },
     {
       "Field": "pad",

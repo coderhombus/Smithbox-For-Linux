@@ -1,7 +1,10 @@
 ﻿//--------------------------------------------------------------------------
 // 
-//  Copyright (c) Microsoft Corporation.  All rights reserved. 
-// 
+//  Copyright (c) Microsoft. All rights reserved.
+//  Licensed under the MIT license. Modified for Smithbox.
+//  Source: https://github.com/dotnet/samples/blob/main/csharp/parallel/ParallelExtensionsExtras/TaskSchedulers/QueuedTaskScheduler.cs
+//  See Licenses/THIRD-PARTY-NOTICES.txt for the license text.
+//
 //  File: QueuedTaskScheduler.cs
 //
 //--------------------------------------------------------------------------
@@ -29,6 +32,7 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     private static readonly ThreadLocal<bool> _taskProcessingThread = new();
 
     /// <summary>The collection of tasks to be executed on our custom threads.</summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "The worker threads may still be draining it after Dispose; the scheduler lives as long as the app")]
     private readonly BlockingCollection<Task> _blockingTaskQueue;
 
     /// <summary>
@@ -38,6 +42,7 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     private readonly int _concurrencyLevel;
 
     /// <summary>Cancellation token used for disposal.</summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "Dispose cancels it to stop the threads, which may still be reading it; the scheduler lives as long as the app")]
     private readonly CancellationTokenSource _disposeCancellation = new();
 
     /// <summary>The queue of tasks to process when using an underlying target scheduler.</summary>
@@ -84,10 +89,10 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     {
         // Validate arguments
         if (targetScheduler == null)
-            throw new ArgumentNullException("underlyingScheduler");
+            throw new ArgumentNullException(nameof(targetScheduler));
 
         if (maxConcurrencyLevel < 0)
-            throw new ArgumentOutOfRangeException("concurrencyLevel");
+            throw new ArgumentOutOfRangeException(nameof(maxConcurrencyLevel));
 
         // Initialize only those fields relevant to use an underlying scheduler.  We don't
         // initialize the fields relevant to using our own custom threads.
@@ -131,7 +136,7 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
         // Validates arguments (some validation is left up to the Thread type itself).
         // If the thread count is 0, default to the number of logical processors.
         if (threadCount < 0)
-            throw new ArgumentOutOfRangeException("concurrencyLevel");
+            throw new ArgumentOutOfRangeException(nameof(threadCount));
 
         if (threadCount == 0)
             _concurrencyLevel = Environment.ProcessorCount;
@@ -153,9 +158,9 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
             if (threadName != null)
                 _threads[i].Name = threadName + " (" + i + ")";
 
-#if WINDOWS
-            _threads[i].SetApartmentState(threadApartmentState);
-#endif //! else all MTA 
+            // Apartment state only exists on Windows; elsewhere every thread is MTA
+            if (OperatingSystem.IsWindows())
+                _threads[i].SetApartmentState(threadApartmentState);
         }
 
         // Start all of the threads

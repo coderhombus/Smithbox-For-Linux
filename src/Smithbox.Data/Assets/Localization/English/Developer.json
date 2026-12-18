@@ -49,6 +49,10 @@
       "Text": "Failed to read {0} as GPARAM for {1}."
     },
     {
+      "Key": "DEV_Tool_Gparam_Extract_Failed_Format_Find",
+      "Text": "Failed to find {0}"
+    },
+    {
       "Key": "DEV_Tool_Gparam_Extract_Failed_VFS_Read",
       "Text": "Failed to read {0} from VFS for {1}."
     },
@@ -73,10 +77,6 @@
       "Text": "Source Bytes: {0}"
     },
     {
-      "Key": "DEV_Tool_Source_Bytes",
-      "Text": "Source Bytes: {0}"
-    },
-    {
       "Key": "DEV_Tool_Write_Bytes",
       "Text": "Write Bytes: {0}"
     },
@@ -86,7 +86,7 @@
     },
     {
       "Key": "DEV_Tool_Enable_Param_Editor_Hint",
-      "Text": "Param Editor must be enabled to use this tool."
+      "Text": "Enable the Param Editor to use this tool."
     },
     {
       "Key": "DEV_Tool_Validate_Paramdef",
@@ -102,7 +102,7 @@
     },
     {
       "Key": "DEV_Tool_Validate_Padding_All_TT",
-      "Text": "Validate that there are no non-zero values within padding fields."
+      "Text": "Check that no padding field contains a non-zero value."
     },
     {
       "Key": "DEV_Tool_Validate_Padding_Selected",
@@ -110,15 +110,15 @@
     },
     {
       "Key": "DEV_Tool_Validate_Padding_Selected_TT",
-      "Text": "Validate that there are no non-zero values within padding fields."
+      "Text": "Check that no padding field contains a non-zero value."
     },
     {
       "Key": "DEV_Tool_Validate_Param_Task_PASS",
-      "Text": "The param validation has run."
+      "Text": "Param validation finished."
     },
     {
       "Key": "DEV_Tool_Validate_Param_Task_FAIL",
-      "Text": "The param validation has failed to run."
+      "Text": "Param validation failed to run."
     },
     {
       "Key": "DEV_Tool_Param_Validation_Non_Zero_Values",
@@ -130,7 +130,7 @@
     },
     {
       "Key": "DEV_Tool_Regulation_Version_Failed",
-      "Text": "Failed to get regulation version. Params might be corrupt."
+      "Text": "Failed to get the regulation version. The params might be corrupt."
     },
     {
       "Key": "DEV_Tool_Param_Def_Missing_For_Type",
@@ -138,7 +138,7 @@
     },
     {
       "Key": "DEV_Tool_Param_Type_Null",
-      "Text": "Param type is unexpectedly null."
+      "Text": "The param type is null."
     },
     {
       "Key": "DEV_Tool_Failed_To_Apply_Param_Def",
@@ -187,6 +187,62 @@
     {
       "Key": "DEV_Tool_Action_Generate_File_Dictionary_TT",
       "Text": ""
+    },
+    {
+      "Key": "DEV_Tool_Header_Output_Folder",
+      "Text": "Output Folder"
+    },
+    {
+      "Key": "DEV_Tool_Header_Output_Folder_TT",
+      "Text": "The folder the dump files are written to."
+    },
+    {
+      "Key": "DEV_Tool_Header_Material_Filter",
+      "Text": "Filter"
+    },
+    {
+      "Key": "DEV_Tool_Header_Material_Filter_TT",
+      "Text": "Only dump materials whose name or shader name contains this text. Leave empty to dump all materials."
+    },
+    {
+      "Key": "DEV_Tool_Action_Dump_Material_Definitions",
+      "Text": "Dump Material Definitions"
+    },
+    {
+      "Key": "DEV_Tool_Action_Dump_Material_Definitions_TT",
+      "Text": "Write how the current project's materials resolve to a JSON file, and a summary of their shaders to a TSV file."
+    },
+    {
+      "Key": "DEV_Tool_Dialog_Select_Folder",
+      "Text": "Select Folder"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_No_Project",
+      "Text": "Material dump skipped: the current project has no material data."
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_No_Output",
+      "Text": "Material dump skipped: select an output folder that exists."
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Done",
+      "Text": "Dumped {0} material definitions to {1}."
+    },
+    {
+      "Key": "DEV_Tool_Action_Generate_Texture_Groups",
+      "Text": "Generate Texture Groups"
+    },
+    {
+      "Key": "DEV_Tool_Action_Generate_Texture_Groups_TT",
+      "Text": "Read the current project's game shaders and write the UV group of each of their textures. The file belongs in Assets/Material Definitions."
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Groups_Done",
+      "Text": "Wrote the texture groups of {0} shaders to {1}."
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Failed",
+      "Text": "Failed to write the material dump to {0}."
     },
     {
       "Key": "DEV_Tool_Dialog_Select_File",
@@ -282,7 +338,7 @@
     },
     {
       "Key": "DEV_Tool_Server_Running",
-      "Text": "The server is {0}.\nIt is not accessible over the network, only to other programs on this computer.\nPlease restart the program for changes to take effect."
+      "Text": "The server is {0}.\nOnly other programs on this computer can access it, not the network.\nRestart Smithbox for changes to take effect."
     },
     {
       "Key": "DEV_Tool_Header_Export_Directory",
@@ -345,6 +401,10 @@
       "Text": "Resource Viewer"
     },
     {
+      "Key": "DEV_PNL_Tab_Material_Definition_Dumper",
+      "Text": "Material Definition Dumper"
+    },
+    {
       "Key": "DEV_PNL_Tab_File_Dictionary_Generator",
       "Text": "File Dictionary Generator"
     },
@@ -378,7 +438,7 @@
     },
     {
       "Key": "DEV_Param_Export_Table_Names_TT",
-      "Text": "Export the current table names for the current param directly to the Smithbox.Data folder."
+      "Text": "Export the table names of the current param to the Smithbox.Data folder."
     },
     {
       "Key": "DEV_Param_Log_Export_Row_Names",
@@ -386,7 +446,71 @@
     },
     {
       "Key": "DEV_Param_Export_Row_Names_TT",
-      "Text": "Export the current row names for the current param directly to the Smithbox.Data folder."
+      "Text": "Export the row names of the current param to the Smithbox.Data folder."
+    },
+    {
+      "Key": "DEV_Folder_Pick_Log",
+      "Text": "Select a folder: {0}"
+    },
+    {
+      "Key": "DEV_Folder_Pick_Cancelled",
+      "Text": "No folder selected ({0}), so nothing was done."
+    },
+    {
+      "Key": "DEV_Folder_Smithbox_Repo",
+      "Text": "the Smithbox source checkout (the folder holding src\\Smithbox.Data)"
+    },
+    {
+      "Key": "DEV_Folder_Havok_Behbnd",
+      "Text": "the folder holding c0000.behbnd.dcx (new_c0000.behbnd.dcx is written beside it)"
+    },
+    {
+      "Key": "DEV_Folder_Gparam_Annotations",
+      "Text": "the output folder for the GPARAM annotation files"
+    },
+    {
+      "Key": "DEV_Folder_DS2_Menu",
+      "Text": "the DS2 Scholar of the First Sin Game\\menu folder"
+    },
+    {
+      "Key": "DEV_Folder_Param_Annotations",
+      "Text": "the output folder for param annotations (a subfolder per game is made in it)"
+    },
+    {
+      "Key": "DEV_Folder_Param_Meta",
+      "Text": "the output folder for param meta, layouts and enums (a subfolder per game is made in it)"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Source",
+      "Text": "the unpacked game folder to build the file dictionary from"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Output",
+      "Text": "the output folder for new_dict.json"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Output",
+      "Text": "the output folder for the paramdef XML files"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Binary_Source",
+      "Text": "the folder of unpacked binary PARAMDEF files to convert"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Csv_Source",
+      "Text": "the folder of param CSV exports (ID, name) to convert to row names"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Output",
+      "Text": "the output folder for the row name JSON files"
+    },
+    {
+      "Key": "DEV_Folder_Thumbnail_Output",
+      "Text": "the MSB assets folder (src\\Smithbox.Data\\Assets\\MSB); thumbnails go in <game>\\Thumbnails under it"
+    },
+    {
+      "Key": "DEV_Folder_DS3_Mapstudio",
+      "Text": "a DS3 project's map\\mapstudio folder"
     }
   ]
 }

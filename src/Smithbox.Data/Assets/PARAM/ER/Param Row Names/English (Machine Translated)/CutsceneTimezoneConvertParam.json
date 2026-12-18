@@ -1,0 +1,47 @@
+{
+  "Name": "CutsceneTimezoneConvertParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Morning"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Daytime A"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Daytime B"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Evening"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Night"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Midnight A"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Midnight B"
+      ]
+    }
+  ]
+}

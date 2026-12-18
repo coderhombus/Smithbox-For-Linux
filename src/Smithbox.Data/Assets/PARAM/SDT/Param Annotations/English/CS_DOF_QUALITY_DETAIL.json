@@ -1,0 +1,28 @@
+{
+  "Param": "CS_DOF_QUALITY_DETAIL",
+  "Type": "CS_DOF_QUALITY_DETAIL",
+  "Name": "CS_DOF_QUALITY_DETAIL",
+  "Description": "Depth of field settings for each level of the Depth of Field graphics option, one row per level.",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "Depth of Field Enabled",
+      "Description": "Turns depth of field on for this level."
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "forceHiResoBlur",
+      "Name": "Force High Resolution Blur",
+      "Description": "Overrides the scene's high-resolution blur setting: -1 forces it off, 0 keeps the scene's setting, 1 forces it on."
+    },
+    {
+      "Field": "maxBlurLevel",
+      "Name": "Maximum Blur Level",
+      "Description": "Caps the blur quality level: 2 full quality, 1 one step lower, 0 lowest. A lower level set by the scene is kept."
+    }
+  ]
+}

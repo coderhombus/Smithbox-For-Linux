@@ -1,22 +1,15 @@
 ﻿using SoulsFormats;
-using StudioCore.Application;
 using StudioCore.Developer;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Editors.TextureViewer;
-using StudioCore.Editors.Viewport;
 using StudioCore.Memory;
 using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using Veldrid;
 using Vortice.Vulkan;
-using Rectangle = Veldrid.Rectangle;
 
 namespace StudioCore.Renderer;
 
@@ -26,42 +19,218 @@ namespace StudioCore.Renderer;
 /// </summary>
 public class TexturePool
 {
+    /// <summary>
+    ///     Hard upper bound for a pool. Texture indices are packed into 16 bit values in the material
+    ///     buffer (see <c>Material</c> and the flver shaders), so indices past this can't be addressed.
+    /// </summary>
+    public const uint MaxTextureCount = ushort.MaxValue + 1;
+
+    /// <summary>The TPF format of BC1 textures that hold data rather than color</summary>
+    private const byte LinearBC1Format = 108;
+
+    /// <summary>
+    ///     The TPF format of BC7 textures that hold color (diffuse, specular, lightmaps, skies) although their DDS header
+    ///     says UNORM. Only DS1R uses it, where it is the BC7 counterpart of its DXT1 color textures (formats 0 and 1),
+    ///     which are read as sRGB: both are authored to the same values (c1200's BC7 mane and DXT1 body). Read as UNORM,
+    ///     the color is about four times too bright once linear, and stacked alpha layers come out white.
+    /// </summary>
+    public const byte SrgbBC7Format = 38;
+
+    /// <summary>
+    ///     Number of Frame() ticks a freed slot / replaced texture is kept alive before its descriptor is
+    ///     reset and the GPU resource is destroyed. Must be larger than the number of frames in flight.
+    /// </summary>
+    private const int RetireDelayFrames = 5;
+
     private readonly object _allocationLock = new();
 
     private readonly FreeListAllocator _allocator;
-    private readonly object _disposalLock = new();
 
-    private readonly List<Texture> _disposalQueue = new();
+    // Guards _retired
+    private readonly object _disposalLock = new();
+    private readonly List<RetiredEntry> _retired = new();
+
+    // Guards _dirtySlots and _fullRebuildRequired
+    private readonly object _stateLock = new();
+    private HashSet<uint> _dirtySlots = new();
+    private bool _fullRebuildRequired = true;
+
     private readonly List<TextureHandle> _handles = new();
 
     private readonly ResourceLayout _poolLayout;
     private readonly string _resourceName;
-    private int _framesToDisposal;
     private ResourceSet _poolResourceSet;
 
-    public TexturePool(GraphicsDevice d, string name, uint poolsize)
+    // A pool can share its descriptor set with a second pool, as binding 1, so another kind of texture array
+    // doesn't need a descriptor set of its own. The owner keeps the set; the secondary only has slots.
+    private readonly TexturePool _owner;
+
+    /// <summary>
+    ///     The pool sharing this pool's descriptor set as binding 1, if any
+    /// </summary>
+    public TexturePool Secondary { get; }
+
+    // Scratch buffers for in-place descriptor updates (only touched from the render thread)
+    private uint[] _updateIndices = new uint[256];
+    private BindableResource[] _updateResources = new BindableResource[256];
+
+    private sealed class RetiredEntry
     {
+        public readonly int Slot; // -1 if only a texture (no pool slot) is being retired
+        public readonly Texture Texture;
+        public int Age;
+
+        public RetiredEntry(int slot, Texture texture)
+        {
+            Slot = slot;
+            Texture = texture;
+        }
+    }
+
+    /// <param name="secondaryName">If set, a second pool is made that shares this pool's descriptor set as binding 1</param>
+    public TexturePool(GraphicsDevice d, string name, uint poolsize, string secondaryName = null, uint secondarySize = 0)
+        : this(name, poolsize, null)
+    {
+        if (secondaryName != null)
+        {
+            Secondary = new TexturePool(secondaryName, secondarySize, this);
+        }
+
+        var elements = Secondary == null
+            ? new[] { LayoutElement(_resourceName, TextureCount) }
+            : new[] { LayoutElement(_resourceName, TextureCount), LayoutElement(Secondary._resourceName, Secondary.TextureCount) };
+
+        _poolLayout = d.ResourceFactory.CreateResourceLayout(new ResourceLayoutDescription(elements));
+    }
+
+    private TexturePool(string name, uint poolsize, TexturePool owner)
+    {
+        poolsize = Math.Min(poolsize, MaxTextureCount);
         _resourceName = name;
+        _owner = owner;
         TextureCount = poolsize;
         _allocator = new FreeListAllocator(poolsize);
         for (var i = 0; i < poolsize; i++)
         {
             _handles.Add(null);
         }
+    }
 
-        ResourceLayoutDescription layoutdesc = new(
-            new ResourceLayoutElementDescription(
-                _resourceName,
-                VkDescriptorType.SampledImage,
-                VkShaderStageFlags.Fragment,
-                VkDescriptorBindingFlags.UpdateAfterBind,
-                TextureCount));
-        _poolLayout = d.ResourceFactory.CreateResourceLayout(layoutdesc);
+    private static ResourceLayoutElementDescription LayoutElement(string name, uint count)
+    {
+        return new ResourceLayoutElementDescription(
+            name,
+            VkDescriptorType.SampledImage,
+            VkShaderStageFlags.Vertex | VkShaderStageFlags.Fragment,
+            // UpdateAfterBind lets us rewrite descriptors after the set is bound; UpdateUnusedWhilePending
+            // additionally lets us do so while earlier frames are still executing, provided they don't
+            // sample the element being rewritten.
+            VkDescriptorBindingFlags.UpdateAfterBind | VkDescriptorBindingFlags.UpdateUnusedWhilePending,
+            count);
     }
 
     public uint TextureCount { get; }
 
-    public bool DescriptorTableDirty { get; private set; }
+    /// <summary>
+    ///     How many of the pool's slots are in use.
+    /// </summary>
+    public int AllocatedTextureCount
+    {
+        get
+        {
+            lock (_stateLock)
+            {
+                return _handles.Count(h => h != null);
+            }
+        }
+    }
+
+    /// <summary>
+    ///     True while the pool has outstanding work: descriptors to write, or retired slots/textures that
+    ///     still need to age out. SceneRenderer polls this once per frame.
+    /// </summary>
+    public bool DescriptorTableDirty
+    {
+        get
+        {
+            if (Secondary != null && Secondary.DescriptorTableDirty)
+            {
+                return true;
+            }
+
+            lock (_stateLock)
+            {
+                if (_fullRebuildRequired || _dirtySlots.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            lock (_disposalLock)
+            {
+                return _retired.Count > 0;
+            }
+        }
+    }
+
+    /// <summary>
+    ///     True while textures that have been filled are still to be written into the descriptor set. Unlike
+    ///     <see cref="DescriptorTableDirty" />, retired textures ageing out don't count, as that is no loading.
+    /// </summary>
+    public bool HasPendingDescriptorWrites
+    {
+        get
+        {
+            if (Secondary != null && Secondary.HasPendingDescriptorWrites)
+            {
+                return true;
+            }
+
+            lock (_stateLock)
+            {
+                return _fullRebuildRequired || _dirtySlots.Count > 0;
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Queue a single descriptor to be rewritten next frame.
+    /// </summary>
+    internal void MarkSlotDirty(uint slot)
+    {
+        lock (_stateLock)
+        {
+            _dirtySlots.Add(slot);
+        }
+    }
+
+    /// <summary>
+    ///     Force the whole set to be recreated next frame. Only needed when a descriptor that may be in use
+    ///     by in-flight frames is replaced, since that can't safely be rewritten in place.
+    /// </summary>
+    internal void MarkFullRebuild()
+    {
+        lock (_stateLock)
+        {
+            _fullRebuildRequired = true;
+        }
+    }
+
+    private void RetireSlot(uint slot, Texture texture)
+    {
+        lock (_disposalLock)
+        {
+            _retired.Add(new RetiredEntry((int)slot, texture));
+        }
+    }
+
+    private void RetireTexture(Texture texture)
+    {
+        lock (_disposalLock)
+        {
+            _retired.Add(new RetiredEntry(-1, texture));
+        }
+    }
 
     private static VkFormat GetPixelFormatFromFourCC(string str)
     {
@@ -149,63 +318,26 @@ public class TexturePool
         }
     }
 
-    // From MonoGame.Framework/Graphics/Texture2D.cs and MonoGame.Framework/Graphics/TextureCube.cs
-    //private static (int ByteCount, Rectangle Rect) GetMipInfo(PixelFormat sf, int width, int height, int mip, bool isCubemap)
-    private static int GetMipInfo(VkFormat sf, int width, int height, int mip, bool isCubemap)
+    /// <summary>
+    /// Byte size of one mip level of a 2D surface. Each mip halves the dimensions, down to 1.
+    /// Block-compressed formats store whole blocks, so a partial block at the edge still takes a full block.
+    /// </summary>
+    private static int GetMipByteSize(VkFormat format, int width, int height, int mip)
     {
-        width = Math.Max(width >> mip, 1);
-        height = Math.Max(height >> mip, 1);
+        var mipWidth = Math.Max(width >> mip, 1);
+        var mipHeight = Math.Max(height >> mip, 1);
 
-        var formatTexelSize = (int)GetTexelSize(sf);
-
-        if (isCubemap)
+        if (!FormatHelpers.IsCompressedFormat(format))
         {
-            if (FormatHelpers.IsCompressedFormat(sf))
-            {
-                var roundedWidth = (width + 3) & ~0x3;
-                var roundedHeight = (height + 3) & ~0x3;
-
-                var byteCount = roundedWidth * roundedHeight * formatTexelSize / 16;
-
-                //return (byteCount, new Rectangle(0, 0, roundedWidth, roundedHeight));
-                return byteCount;
-            }
-            else
-            {
-                var byteCount = width * height * formatTexelSize;
-
-                return byteCount;
-                //return (byteCount, new Rectangle(0, 0, width, height));
-            }
+            return mipWidth * mipHeight * (int)FormatHelpers.GetSizeInBytes(format);
         }
 
-        if (FormatHelpers.IsCompressedFormat(sf))
-        {
-            int blockWidth, blockHeight;
-            FormatHelpers.GetBlockDimensions(sf, out blockWidth, out blockHeight);
+        FormatHelpers.GetBlockDimensions(format, out var blockWidth, out var blockHeight);
 
-            var blockWidthMinusOne = blockWidth - 1;
-            var blockHeightMinusOne = blockHeight - 1;
+        var blocksAcross = (mipWidth + blockWidth - 1) / blockWidth;
+        var blocksDown = (mipHeight + blockHeight - 1) / blockHeight;
 
-            var roundedWidth = (width + blockWidthMinusOne) & ~blockWidthMinusOne;
-            var roundedHeight = (height + blockHeightMinusOne) & ~blockHeightMinusOne;
-
-            Rectangle rect = new(0, 0, roundedWidth, roundedHeight);
-
-            int byteCount;
-
-            byteCount = roundedWidth * roundedHeight * formatTexelSize / (blockWidth * blockHeight);
-
-            //return (byteCount, rect);
-            return byteCount;
-        }
-        else
-        {
-            var byteCount = width * height * formatTexelSize;
-
-            //return (byteCount, new Rectangle(0, 0, width, height));
-            return byteCount;
-        }
+        return blocksAcross * blocksDown * (int)FormatHelpers.GetBlockSizeInBytes(format);
     }
 
     internal static int GetBlockSize(byte tpfTexFormat)
@@ -267,61 +399,224 @@ public class TexturePool
         return handle;
     }
 
+    /// <summary>
+    ///     Schedules the pool's descriptors to be brought up to date. Normally this only rewrites the
+    ///     descriptors that changed; the whole set is only recreated on first use or when an in-use
+    ///     descriptor was replaced.
+    /// </summary>
     public void RegenerateDescriptorTables()
     {
-        SceneRenderer.AddBackgroundUploadTask((d, cl) =>
+        // A secondary pool's descriptors live in its owner's set, which updates both
+        if (_owner != null)
         {
-            lock (_allocationLock)
+            _owner.RegenerateDescriptorTables();
+            return;
+        }
+
+        SceneRenderer.AddBackgroundUploadTask((d, cl) => UpdateDescriptorTable(d));
+    }
+
+    /// <summary>
+    ///     The descriptor work a pool has queued up, taken in one go so it can be applied to a shared set
+    /// </summary>
+    private sealed class PendingWork
+    {
+        public bool Rebuild;
+        public HashSet<uint> Dirty;
+        public List<RetiredEntry> Due;
+        public Texture Fallback;
+    }
+
+    /// <summary>
+    ///     The pool's default texture (handle 0), which every unused or not yet uploaded slot points at
+    /// </summary>
+    private Texture GetFallback()
+    {
+        lock (_allocationLock)
+        {
+            return _handles[0]?._texture;
+        }
+    }
+
+    private PendingWork TakeWork(Texture fallback)
+    {
+        var work = new PendingWork { Fallback = fallback };
+
+        lock (_stateLock)
+        {
+            work.Rebuild = _fullRebuildRequired;
+            _fullRebuildRequired = false;
+            work.Dirty = _dirtySlots;
+            _dirtySlots = new HashSet<uint>();
+        }
+
+        // Retired slots whose grace period is over: reset their descriptor to the fallback, then release.
+        lock (_disposalLock)
+        {
+            for (var i = _retired.Count - 1; i >= 0; i--)
             {
-                if (TextureCount == 0)
+                if (_retired[i].Age >= RetireDelayFrames)
                 {
-                    return;
+                    work.Due ??= new List<RetiredEntry>();
+                    work.Due.Add(_retired[i]);
+                    _retired.RemoveAt(i);
                 }
-
-                if (_poolLayout != null)
-                {
-                    //_poolLayout.Dispose();
-                }
-
-                if (_poolResourceSet != null)
-                {
-                    _poolResourceSet.Dispose();
-                }
-
-                //var layoutdesc = new ResourceLayoutDescription(
-                //    new ResourceLayoutElementDescription(_resourceName, ResourceKind.TextureReadOnly, ShaderStages.Fragment, TextureCount));
-                //_poolLayout = d.ResourceFactory.CreateResourceLayout(layoutdesc);
-
-                var resources = new BindableResource[TextureCount];
-                for (var i = 0; i < _handles.Count; i++)
-                {
-                    if (_handles[i] == null)
-                    {
-                        resources[i] = _handles[0]._texture;
-                        continue;
-                    }
-
-                    resources[_handles[i].TexHandle] = _handles[i]._texture;
-                    if (_handles[i]._texture == null)
-                    {
-                        resources[_handles[i].TexHandle] = _handles[0]._texture;
-                    }
-                }
-
-                _poolResourceSet =
-                    d.ResourceFactory.CreateResourceSet(new ResourceSetDescription(_poolLayout, resources));
-                DescriptorTableDirty = false;
             }
-        });
+        }
+
+        if (work.Due != null)
+        {
+            foreach (RetiredEntry e in work.Due)
+            {
+                if (e.Slot >= 0)
+                {
+                    work.Dirty.Add((uint)e.Slot);
+                }
+            }
+        }
+
+        return work;
+    }
+
+    /// <summary>
+    ///     Only once no descriptor references them anymore is it safe to destroy textures / reuse slots
+    /// </summary>
+    private void ReleaseDue(PendingWork work)
+    {
+        if (work.Due == null)
+        {
+            return;
+        }
+
+        foreach (RetiredEntry e in work.Due)
+        {
+            e.Texture?.Dispose();
+            if (e.Slot >= 0)
+            {
+                lock (_allocationLock)
+                {
+                    _allocator.Free((uint)e.Slot);
+                }
+            }
+        }
+    }
+
+    private void UpdateDescriptorTable(GraphicsDevice d)
+    {
+        if (TextureCount == 0)
+        {
+            return;
+        }
+
+        // The set can only be filled once every pool in it has its default texture. Until then nothing is
+        // consumed, so we stay dirty and retry.
+        Texture fallback = GetFallback();
+        Texture secondaryFallback = Secondary?.GetFallback();
+
+        if (fallback == null || (Secondary != null && secondaryFallback == null))
+        {
+            return;
+        }
+
+        PendingWork work = TakeWork(fallback);
+        PendingWork secondaryWork = Secondary?.TakeWork(secondaryFallback);
+
+        var rebuild = work.Rebuild || secondaryWork?.Rebuild == true || _poolResourceSet == null;
+
+        if (rebuild)
+        {
+            RebuildResourceSet(d, secondaryWork);
+        }
+        else
+        {
+            WriteDirtyDescriptors(_poolResourceSet, 0, work);
+
+            if (secondaryWork != null)
+            {
+                Secondary.WriteDirtyDescriptors(_poolResourceSet, 1, secondaryWork);
+            }
+        }
+
+        ReleaseDue(work);
+
+        if (secondaryWork != null)
+        {
+            Secondary.ReleaseDue(secondaryWork);
+        }
+    }
+
+    private void FillResources(BindableResource[] resources, int start, Texture fallback)
+    {
+        lock (_allocationLock)
+        {
+            for (var i = 0; i < TextureCount; i++)
+            {
+                resources[start + i] = _handles[i]?._texture ?? fallback;
+            }
+        }
+    }
+
+    private void RebuildResourceSet(GraphicsDevice d, PendingWork secondaryWork)
+    {
+        // The resources of each binding, one after another
+        var resources = new BindableResource[TextureCount + (Secondary?.TextureCount ?? 0)];
+
+        FillResources(resources, 0, GetFallback());
+        Secondary?.FillResources(resources, (int)TextureCount, secondaryWork.Fallback);
+
+        ResourceSet old = _poolResourceSet;
+        _poolResourceSet = d.ResourceFactory.CreateResourceSet(new ResourceSetDescription(_poolLayout, resources));
+        old?.Dispose();
+    }
+
+    private void WriteDirtyDescriptors(ResourceSet set, uint binding, PendingWork work)
+    {
+        var dirty = work.Dirty;
+        var fallback = work.Fallback;
+
+        if (dirty.Count == 0)
+        {
+            return;
+        }
+
+        if (_updateIndices.Length < dirty.Count)
+        {
+            var size = Math.Max(dirty.Count, _updateIndices.Length * 2);
+            _updateIndices = new uint[size];
+            _updateResources = new BindableResource[size];
+        }
+
+        var count = 0;
+        lock (_allocationLock)
+        {
+            foreach (var slot in dirty)
+            {
+                _updateIndices[count] = slot;
+                _updateResources[count] = _handles[(int)slot]?._texture ?? fallback;
+                count++;
+            }
+        }
+
+        set.UpdateSampledImages(binding, _updateIndices, _updateResources, count);
+
+        // Don't hold on to textures through the scratch buffer
+        Array.Clear(_updateResources, 0, count);
     }
 
     public ResourceLayout GetLayout()
     {
-        return _poolLayout;
+        return _owner?.GetLayout() ?? _poolLayout;
     }
 
     public void BindTexturePool(CommandList cl, uint slot)
     {
+        // A secondary pool is bound with its owner's set
+        if (_owner != null)
+        {
+            _owner.BindTexturePool(cl, slot);
+            return;
+        }
+
         if (_poolResourceSet != null)
         {
             cl.SetGraphicsResourceSet(slot, _poolResourceSet);
@@ -330,23 +625,12 @@ public class TexturePool
 
     public void CleanTexturePool()
     {
+        // Age retired slots/textures. They are released by UpdateDescriptorTable once old enough.
         lock (_disposalLock)
         {
-            _framesToDisposal++;
-            if (_framesToDisposal >= 5)
+            foreach (RetiredEntry e in _retired)
             {
-                _framesToDisposal = 0;
-
-                foreach (Texture t in _disposalQueue)
-                {
-                    t.Dispose();
-                }
-
-                _disposalQueue.Clear();
-            }
-            else
-            {
-                DescriptorTableDirty = true;
+                e.Age++;
             }
         }
 
@@ -381,9 +665,23 @@ public class TexturePool
         // Information
         public uint Width { get; set; }
         public uint Height { get; set; }
+
+        /// <summary>The depth of a volume, 1 for other textures</summary>
+        public uint Depth { get; set; } = 1;
+
+        public TexturePool Pool => _pool;
         public VkFormat Format { get; set; }
 
         public TPF.Texture TpfTexture { get; set; }
+
+        /// <summary>
+        /// Whether a texture is the position (_vat) or normal (_van) half of a vertex animation
+        /// </summary>
+        private static bool IsVertexAnimationTexture(string name)
+        {
+            return name.EndsWith("_vat", StringComparison.OrdinalIgnoreCase)
+                || name.EndsWith("_van", StringComparison.OrdinalIgnoreCase);
+        }
 
         public static bool IsTPFCube(TPF.Texture tex, TPF.TPFPlatform platform)
         {
@@ -396,16 +694,107 @@ public class TexturePool
             return tex.Type == TPF.TexType.Cubemap;
         }
 
-        public unsafe void FillWithTPF(GraphicsDevice d, CommandList cl, TPF.TPFPlatform platform, TPF.Texture tex,
-            string name)
+        /// <summary>
+        /// Whether a texture is a 3D volume, such as the GIIV irradiance volumes of the AC6, ER and NR envmaps
+        /// </summary>
+        public static bool IsTPFVolume(TPF.Texture tex, TPF.TPFPlatform platform)
         {
-            if (CFG.Current.Developer_Enable_Tools)
+            if (platform == TPF.TPFPlatform.PC)
             {
-                ResourceViewer.ProcessedTextures.Add(name);
-                ResourceViewer.TexConsumptionSize += tex.Bytes.Length;
+                return IsDDSVolume(new DDS(tex.Bytes));
             }
 
-            TpfTexture = tex;
+            return tex.Type == TPF.TexType.Volume;
+        }
+
+        private static bool IsDDSVolume(DDS dds)
+        {
+            return dds.header10?.resourceDimension == DDS.DIMENSION.TEXTURE3D
+                || (dds.dwCaps2 & DDS.DDSCAPS2.VOLUME) > 0;
+        }
+
+        /// <summary>
+        /// A TPF texture read and copied into a staging image, ready for <see cref="CommitPrepared"/>. Staging is null
+        /// when the texture can't be uploaded; its size and source are still given to the handle, as before.
+        /// </summary>
+        public sealed class PreparedTexture
+        {
+            internal TPF.Texture Tpf;
+            internal string Name;
+            internal uint Width, Height, Depth;
+            internal VkFormat? Format;
+            internal Texture Staging;
+            internal Texture Final;
+            internal TextureDescription Desc;
+            internal uint PaddedWidth, PaddedHeight;
+            internal bool IsCubemap;
+            internal int SourceLength;
+
+            /// <summary>Frees the staging image of an upload that won't be committed</summary>
+            public void Discard()
+            {
+                Staging?.Dispose();
+                Staging = null;
+                Final?.Dispose();
+                Final = null;
+            }
+        }
+
+        public void FillWithTPF(GraphicsDevice d, CommandList cl, TPF.TPFPlatform platform, TPF.Texture tex,
+            string name)
+        {
+            CommitPrepared(d, cl, PrepareTPF(d, platform, tex, name));
+        }
+
+        /// <summary>
+        /// The render thread's part of an upload: records the copy from the staging image to the GPU image and publishes
+        /// it. Cheap, unlike <see cref="PrepareTPF"/>, which reads the texture, copies its data and creates both images.
+        /// </summary>
+        public void CommitPrepared(GraphicsDevice d, CommandList cl, PreparedTexture prepared)
+        {
+            if (prepared == null)
+                return;
+
+            if (CFG.Current.Developer.Developer_Enable_Tools)
+            {
+                ResourceViewer.ProcessedTextures.Add(prepared.Name);
+                ResourceViewer.TexConsumptionSize += prepared.SourceLength;
+            }
+
+            TpfTexture = prepared.Tpf;
+            Width = prepared.Width;
+            Height = prepared.Height;
+            Depth = prepared.Depth;
+
+            if (prepared.Format is { } preparedFormat)
+            {
+                Format = preparedFormat;
+            }
+
+            if (prepared.Staging == null)
+                return;
+
+            var previousTexture = _texture;
+            _texture = prepared.Final;
+            prepared.Final = null;
+            cl.SetCheckpoint($"Upload texture {prepared.Name} ({prepared.PaddedWidth}x{prepared.PaddedHeight}, {_texture.Format})");
+            cl.CopyTexture(prepared.Staging, _texture);
+
+            prepared.Staging.Dispose();
+            prepared.Staging = null;
+
+            Resident = true;
+            PublishTexture(previousTexture);
+        }
+
+        /// <summary>
+        /// The costly part of an upload, safe on any thread: reads the DDS, copies its mips into a new staging
+        /// image and creates the GPU image (the GPU allocator is thread-safe, as for the geometry staging buffers filled by the loaders).
+        /// Nothing of the handle changes until <see cref="CommitPrepared"/>.
+        /// </summary>
+        public unsafe PreparedTexture PrepareTPF(GraphicsDevice d, TPF.TPFPlatform platform, TPF.Texture tex, string name)
+        {
+            var prepared = new PreparedTexture { Tpf = tex, Name = name, SourceLength = tex.Bytes.Length };
 
             DDS dds;
 
@@ -420,11 +809,30 @@ public class TexturePool
                 dds = new DDS(tex.Bytes);
             }
 
+            // PS3 TPF format 10 (Demon's Souls' A8R8G8B8, e.g. its env cubemaps): the Headerizer's DDS header calls it
+            // 24-bit RGB, but the deswizzled data is 4 bytes a pixel in A, R, G, B order. Reordered to R, G, B, A
+            // here, as the 24-bit branch below would otherwise drop it.
+            var ps3Argb = platform == TPF.TPFPlatform.PS3 && tex.Format == 10 &&
+                          dds.ddspf.dwFlags.HasFlag(DDS.DDPF.RGB) && dds.ddspf.dwRGBBitCount == 24;
+
+            if (ps3Argb)
+            {
+                bytes = Ps3ArgbToRgba(bytes.Span, dds.DataOffset);
+            }
+
             var width = (uint)dds.dwWidth;
             var height = (uint)dds.dwHeight;
 
-            Width = width;
-            Height = height;
+            prepared.Width = width;
+            prepared.Height = height;
+
+            var isVertexAnimation = IsVertexAnimationTexture(tex.Name);
+
+            // Volumes in the volume pool are uploaded as 3D images, with each mip's depth slices stored one after
+            // another. In the 2D pool, e.g. for the texture viewer, only the first slice is uploaded, as before.
+            var isVolume = IsDDSVolume(dds) && _pool == SceneRenderer.GlobalVolumeTexturePool;
+            var depth = isVolume ? (uint)Math.Max(1, dds.dwDepth) : 1u;
+            prepared.Depth = depth;
 
             VkFormat format;
 
@@ -436,29 +844,57 @@ public class TexturePool
                     // Reason: DeswizzleDDSBytesPS4RGBA throws index error when processing this DDS format
                     if (dds.header10.dxgiFormat == DDS.DXGI_FORMAT.R16G16B16A16_FLOAT)
                     {
-                        return;
+                        return prepared;
                     }
 
                     format = GetPixelFormatFromDXGI(dds.header10.dxgiFormat);
 
+                    // The TPF knows this BC7 texture is color, which its DDS header doesn't say
+                    if (format == VkFormat.Bc7UnormBlock && tex.Format == SrgbBC7Format)
+                    {
+                        format = VkFormat.Bc7SrgbBlock;
+                    }
+
                     //Smithbox.Log(this, $"header10 - {name}: {format}");
+                }
+                else if (ps3Argb)
+                {
+                    format = VkFormat.R8G8B8A8Srgb;
                 }
                 else
                 {
-                    if (dds.ddspf.dwFlags == (DDS.DDPF.RGB | DDS.DDPF.ALPHAPIXELS) &&
-                        dds.ddspf.dwRGBBitCount == 32)
+                    if (dds.ddspf.dwFlags.HasFlag(DDS.DDPF.RGB) && dds.ddspf.dwRGBBitCount == 32)
                     {
-                        format = VkFormat.R8G8B8A8Srgb;
+                        // The red mask gives the byte order: 0xFF is R, G, B, A, 0x00FF0000 is B, G, R, A (DS3's
+                        // systex CGrading0010 is the latter, X8R8G8B8 with no alpha)
+                        var bgra = dds.ddspf.dwRBitMask == 0x00FF0000;
+
+                        // Without ALPHAPIXELS the fourth byte is padding, so it is made opaque
+                        if (!dds.ddspf.dwFlags.HasFlag(DDS.DDPF.ALPHAPIXELS) || dds.ddspf.dwABitMask == 0)
+                        {
+                            bytes = WithOpaqueAlpha(bytes.Span, dds.DataOffset);
+                        }
+
+                        // Vertex animation textures hold data rather than color
+                        format = bgra
+                            ? (isVertexAnimation ? VkFormat.B8G8R8A8Unorm : VkFormat.B8G8R8A8Srgb)
+                            : (isVertexAnimation ? VkFormat.R8G8B8A8Unorm : VkFormat.R8G8B8A8Srgb);
                     }
                     else if (dds.ddspf.dwFlags == DDS.DDPF.RGB && dds.ddspf.dwRGBBitCount == 24)
                     {
                         format = VkFormat.R8G8B8A8Srgb;
                         // 24-bit formats are annoying for now
-                        return;
+                        return prepared;
                     }
                     else
                     {
                         format = GetPixelFormatFromFourCC(dds.ddspf.dwFourCC);
+
+                        // DDS can't say if BC1 is color data, so only the TPF knows this is a normal map
+                        if (format == VkFormat.Bc1RgbaSrgbBlock && tex.Format == LinearBC1Format)
+                        {
+                            format = VkFormat.Bc1RgbaUnormBlock;
+                        }
                     }
 
                     //Smithbox.Log(this, $"{name}: {format}");
@@ -469,10 +905,10 @@ public class TexturePool
                 Smithbox.LogError(this,
                     LOC.Get("REND_Texture_Load_Error", tex.Name, tex.Format), e);
 
-                return;
+                return prepared;
             }
 
-            Format = format;
+            prepared.Format = format;
 
             var curProject = Smithbox.Orchestrator.SelectedProject;
 
@@ -480,8 +916,19 @@ public class TexturePool
             {
                 var checkPow = true;
 
-                // Ignore the World Map textures
-                if (WorldMapTool.TextureExlusions.Contains(tex.Name))
+                // Their size is the vertex and frame count of the animation
+                if (isVertexAnimation)
+                {
+                    checkPow = false;
+                }
+
+                // Their size is the voxel count of the volume's box, a multiple of 4
+                if (isVolume)
+                {
+                    checkPow = false;
+                }
+
+                if (tex.Name.Contains("compass"))
                 {
                     checkPow = false;
                 }
@@ -498,12 +945,14 @@ public class TexturePool
                     checkPow = false;
                 }
 
-                if (checkPow)
+                // A size that isn't a power of two is fine as long as a block-compressed one is whole blocks: the image
+                // is padded to whole blocks below, but each mip's data is sized from the unpadded header, so the two
+                // only agree when the base size is a multiple of 4. Rejecting every other size left DS3's o389041
+                // (1120x840, 560x420 and 280x210 BC textures in its own TPF) untextured
+                if (checkPow && (!Utils.IsPowerTwo(width) || !Utils.IsPowerTwo(height)) &&
+                    FormatHelpers.IsCompressedFormat(format) && (width % 4 != 0 || height % 4 != 0))
                 {
-                    if (!Utils.IsPowerTwo(width) || !Utils.IsPowerTwo(height))
-                    {
-                        return;
-                    }
+                    return prepared;
                 }
             }
 
@@ -515,65 +964,171 @@ public class TexturePool
             var isCubemap = (dds.dwCaps2 & DDS.DDSCAPS2.CUBEMAP) > 0;
             var arrayCount = isCubemap ? 6u : 1;
 
+            // The header's mip count can't be trusted: the game's volumes and DDS files saved by image editors leave
+            // it as 0, and some files end before their mip chain does. A count of 0 is an invalid Vulkan image, and
+            // reading past the data throws mid-upload; both crashed the icon preview on DXT5 icons
+            var mipCount = GetUploadableMipCount(dds, format, depth, arrayCount, bytes.Length);
+
+            if (mipCount == 0)
+            {
+                Smithbox.LogError(this, $"Texture {name} has less data than its first mip needs, so it is not loaded.");
+                return prepared;
+            }
+
             TextureDescription desc = new();
             desc.Width = width;
             desc.Height = height;
-            desc.MipLevels = (uint)dds.dwMipMapCount;
+            desc.MipLevels = mipCount;
             desc.SampleCount = VkSampleCountFlags.Count1;
             desc.ArrayLayers = arrayCount;
-            desc.Depth = 1;
-            desc.Type = VkImageType.Image2D;
+            desc.Depth = depth;
+            desc.Type = isVolume ? VkImageType.Image3D : VkImageType.Image2D;
             desc.Usage = VkImageUsageFlags.None;
             desc.CreateFlags = VkImageCreateFlags.None;
             desc.Tiling = VkImageTiling.Linear;
             desc.Format = format;
 
-            // TODO: this is a hack to stop DXT5 saved icon files from crashing the program
-            // Really we need to fix the Veldrid workflow to properly handle them
-            // We need to use a staging buffer instead a linear image to do so.
-            var isDS2 = curProject.Descriptor.ProjectType is Application.ProjectType.DS2 or Application.ProjectType.DS2S;
-
-            // Block BC3 unless we are working with DS2, where it works correctly.
-            if (format is VkFormat.Bc3SrgbBlock && !isDS2)
-            {
-                return;
-            }
-
-            _staging = d.ResourceFactory.CreateTexture(desc);
+            var staging = d.ResourceFactory.CreateTexture(desc);
 
             //var paddedWidth = 0;
             //var paddedHeight = 0;
             var paddedSize = 0;
             var copyOffset = dds.DataOffset;
 
+            try
+            {
             for (var slice = 0; slice < arrayCount; slice++)
             {
-                for (uint level = 0; level < dds.dwMipMapCount; level++)
+                for (uint level = 0; level < mipCount; level++)
                 {
-                    MappedResource map = d.Map(_staging, MapMode.Write,
-                        ((uint)slice * (uint)dds.dwMipMapCount) + level);
-                    var mipInfo = GetMipInfo(format, dds.dwWidth, dds.dwHeight, (int)level, false);
-                    //paddedSize = mipInfo.ByteCount;
-                    paddedSize = mipInfo;
-                    Span<byte> dest = new(map.Data.ToPointer(), paddedSize);
-                    bytes.Span.Slice(copyOffset, paddedSize).CopyTo(dest);
+                    MappedResource map = d.Map(staging, MapMode.Write,
+                        ((uint)slice * mipCount) + level);
+                    var mipInfo = GetMipByteSize(format, dds.dwWidth, dds.dwHeight, (int)level);
+
+                    // A volume's mip is its depth slices one after another, as in the staging buffer
+                    var mipDepth = (int)Math.Max(1u, depth >> (int)level);
+                    paddedSize = mipInfo * mipDepth;
+
+                    var mipHeight = (int)Math.Max(1u, height >> (int)level);
+                    var rowSize = mipInfo / mipHeight;
+
+                    if (!isCompressed && map.RowPitch != rowSize)
+                    {
+                        // Rows of a linear image are padded unless their width happens to line up
+                        for (var row = 0; row < mipHeight * mipDepth; row++)
+                        {
+                            Span<byte> destRow = new((byte*)map.Data.ToPointer() + (row * map.RowPitch), rowSize);
+                            bytes.Span.Slice(copyOffset + (row * rowSize), rowSize).CopyTo(destRow);
+                        }
+                    }
+                    else
+                    {
+                        Span<byte> dest = new(map.Data.ToPointer(), paddedSize);
+                        bytes.Span.Slice(copyOffset, paddedSize).CopyTo(dest);
+                    }
+
                     copyOffset += paddedSize;
                 }
             }
+            }
+            catch
+            {
+                staging.Dispose();
+                throw;
+            }
 
-            desc.Usage = VkImageUsageFlags.Sampled;
-            desc.CreateFlags = isCubemap ? VkImageCreateFlags.CubeCompatible : VkImageCreateFlags.None;
-            desc.Tiling = VkImageTiling.Optimal;
-            desc.ArrayLayers = 1;
-            _texture = d.ResourceFactory.CreateTexture(desc);
-            _texture.Name = name;
-            cl.CopyTexture(_staging, _texture);
+            // The GPU image too: creating it can wait on the allocator, which the loaders' staging images keep busy
+            var finalDesc = desc;
+            finalDesc.Usage = VkImageUsageFlags.Sampled;
+            finalDesc.CreateFlags = isCubemap ? VkImageCreateFlags.CubeCompatible : VkImageCreateFlags.None;
+            finalDesc.Tiling = VkImageTiling.Optimal;
+            finalDesc.ArrayLayers = 1;
 
-            _staging.Dispose();
-            _staging = null;
+            try
+            {
+                prepared.Final = d.ResourceFactory.CreateTexture(finalDesc);
+                prepared.Final.Name = name;
+            }
+            catch
+            {
+                staging.Dispose();
+                throw;
+            }
 
-            Resident = true;
-            _pool.DescriptorTableDirty = true;
+            prepared.Staging = staging;
+            prepared.Desc = desc;
+            prepared.IsCubemap = isCubemap;
+            prepared.PaddedWidth = width;
+            prepared.PaddedHeight = height;
+
+            return prepared;
+        }
+
+        /// <summary>
+        /// How many mips of a DDS can be uploaded: at least 1, no more than the full chain for its size, and only the
+        /// levels its data holds in full (laid out slice by slice, each slice's mips in order, as the upload reads
+        /// them). 0 when not even the first mip is there.
+        /// </summary>
+        private static uint GetUploadableMipCount(DDS dds, VkFormat format, uint depth, uint arrayCount, int dataLength)
+        {
+            var declared = Math.Max(1, dds.dwMipMapCount);
+            var largest = Math.Max(Math.Max(dds.dwWidth, dds.dwHeight), (int)depth);
+            var fullChain = 1 + (int)Math.Floor(Math.Log2(Math.Max(1, largest)));
+            var count = Math.Min(declared, fullChain);
+
+            long available = dataLength - dds.DataOffset;
+            long perSlice = 0;
+
+            for (var level = 0; level < count; level++)
+            {
+                var mipDepth = Math.Max(1L, depth >> level);
+                var next = perSlice + GetMipByteSize(format, dds.dwWidth, dds.dwHeight, level) * mipDepth;
+
+                if (next * arrayCount > available)
+                {
+                    return (uint)level;
+                }
+
+                perSlice = next;
+            }
+
+            return (uint)count;
+        }
+
+        /// <summary>
+        /// A headerized PS3 format 10 texture's data, 4 bytes a pixel in A, R, G, B order, as R, G, B, A. The DDS
+        /// header before <paramref name="dataOffset" /> is copied as it is.
+        /// </summary>
+        private static byte[] Ps3ArgbToRgba(ReadOnlySpan<byte> source, int dataOffset)
+        {
+            var result = source.ToArray();
+
+            for (var i = dataOffset; i + 3 < result.Length; i += 4)
+            {
+                var a = source[i];
+                result[i] = source[i + 1];
+                result[i + 1] = source[i + 2];
+                result[i + 2] = source[i + 3];
+                result[i + 3] = a;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// A 32-bit DDS's data with the fourth byte of every pixel set to 255, for formats whose fourth byte is
+        /// padding (X8R8G8B8 and the like). The DDS header before <paramref name="dataOffset" /> is copied as it is.
+        /// </summary>
+        private static byte[] WithOpaqueAlpha(ReadOnlySpan<byte> source, int dataOffset)
+        {
+            var result = source.ToArray();
+
+            for (var i = dataOffset + 3; i < result.Length; i += 4)
+            {
+                result[i] = 0xFF;
+            }
+
+            return result;
         }
 
         public static void DeswizzleDDSBytesPS4(int width, int height, int offset, int offsetFactor, int Format,
@@ -778,6 +1333,17 @@ public class TexturePool
             }
         }
 
+        /// <summary>
+        /// A PS4 mip's stored size in one direction: whole 32 pixel tiles, rounded up to 32, or to the next power of two
+        /// (at least 32) for a texture whose size isn't one (see FillWithPS4TPF)
+        /// </summary>
+        private static uint PS4PaddedSize(uint size, bool pow2)
+        {
+            return pow2
+                ? Math.Max(32u, System.Numerics.BitOperations.RoundUpToPowerOf2(Math.Max(1u, size)))
+                : (uint)(Math.Ceiling(size / 32f) * 32f);
+        }
+
         public unsafe void FillWithPS4TPF(GraphicsDevice d, CommandList cl, TPF.TPFPlatform platform,
             TPF.Texture tex, string name)
         {
@@ -829,6 +1395,35 @@ public class TexturePool
             uint paddedHeight = 0;
             uint paddedSize = 0;
             uint copyOffset = 0;
+            var isCompressed = FormatHelpers.IsCompressedFormat(format);
+            byte[] deswizzled = null;
+
+            // Each mip is stored as whole 32x32 tiles, row-major over a padded width. For a power of two texture that is
+            // the size rounded to 32, but one that isn't (m25_carpet_621_a, 680x677) is padded to the next power of two
+            // in both directions (1024x1024: its data is that chain, byte for byte). Rounded to 32 instead, its tiles
+            // were read at the wrong pitch, a scramble of blocks that changed with the mip. The layout whose chain the
+            // data holds is used, the rounding to 32 where both fit or neither does
+            var pow2Layout = false;
+            if (isCompressed && tex.Format != 105)
+            {
+                long ChainSize(bool pow2)
+                {
+                    long total = 0;
+                    uint w = width, h = height;
+                    for (uint level = 0; level < mipCount; level++)
+                    {
+                        total += PS4PaddedSize(w, pow2) / 4 * (PS4PaddedSize(h, pow2) / 4) * blockSize;
+                        w = Math.Max(1u, w / 2);
+                        h = Math.Max(1u, h / 2);
+                    }
+
+                    return total * arrayCount;
+                }
+
+                var rounded = ChainSize(false);
+                var powered = ChainSize(true);
+                pow2Layout = rounded != tex.Bytes.Length && powered != rounded && powered <= tex.Bytes.Length;
+            }
 
             for (var slice = 0; slice < arrayCount; slice++)
             {
@@ -844,25 +1439,57 @@ public class TexturePool
                     }
                     else
                     {
-                        paddedWidth = (uint)(Math.Ceiling(currentWidth / 32f) * 32f);
-                        paddedHeight = (uint)(Math.Ceiling(currentHeight / 32f) * 32f);
+                        paddedWidth = PS4PaddedSize(currentWidth, pow2Layout);
+                        paddedHeight = PS4PaddedSize(currentHeight, pow2Layout);
                         paddedSize = (uint)(Math.Ceiling(paddedWidth / 4f) * Math.Ceiling(paddedHeight / 4f) *
                                             blockSize);
                     }
 
-                    var mipInfo = GetMipInfo(format, tex.Header.Width, tex.Header.Height, (int)level, false);
+                    var mipInfo = GetMipByteSize(format, tex.Header.Width, tex.Header.Height, (int)level);
 
                     MappedResource map = d.Map(_staging, MapMode.Write, ((uint)slice * mipCount) + level);
-                    //fixed (void* data = &tex.Bytes[copyOffset])
-                    //{
-                    //Unsafe.CopyBlock(map.Data.ToPointer(), data, (uint)paddedSize);
 
                     var texBytes = (Memory<byte>)tex.Bytes;
+                    var input = texBytes.Span.Slice((int)copyOffset, (int)paddedSize);
 
-                    DeswizzleDDSBytesPS4((int)currentWidth, (int)currentHeight, tex.Format, (int)blockSize,
-                        (int)paddedWidth, texBytes.Span.Slice((int)copyOffset, (int)paddedSize),
-                        new Span<byte>(map.Data.ToPointer(), mipInfo));
-                    //}
+                    if (isCompressed && tex.Format != 105)
+                    {
+                        // The deswizzle lays rows out at the padded (32 pixel) width, but a mip narrower than that
+                        // has fewer blocks a row: written straight to the mip, its rows interleaved with padding and
+                        // drew stripes on distant surfaces. Deswizzle to the padded layout, then copy out the mip
+                        var paddedRowBytes = (int)(paddedWidth / 4 * blockSize);
+                        var paddedRows = (int)(paddedHeight / 4);
+                        var paddedBytes = paddedRowBytes * paddedRows;
+
+                        if (deswizzled == null || deswizzled.Length < paddedBytes)
+                        {
+                            deswizzled = new byte[paddedBytes];
+                        }
+
+                        // At the padded size, so the tiles of a row are as many as the padded width holds
+                        var padded = deswizzled.AsSpan(0, paddedBytes);
+                        DeswizzleDDSBytesPS4((int)paddedWidth, (int)paddedHeight, tex.Format, (int)blockSize,
+                            (int)paddedWidth, input, padded);
+
+                        var mipWidth = Math.Max(1u, width >> (int)level);
+                        var mipHeight = Math.Max(1u, height >> (int)level);
+                        var rowBytes = (int)(((mipWidth + 3) / 4) * blockSize);
+                        var rows = (int)((mipHeight + 3) / 4);
+                        var destPitch = map.RowPitch >= rowBytes ? (int)map.RowPitch : rowBytes;
+                        var dest = (byte*)map.Data.ToPointer();
+
+                        for (var row = 0; row < rows && row < paddedRows; row++)
+                        {
+                            padded.Slice(row * paddedRowBytes, Math.Min(rowBytes, paddedRowBytes))
+                                .CopyTo(new Span<byte>(dest + (row * destPitch), rowBytes));
+                        }
+                    }
+                    else
+                    {
+                        DeswizzleDDSBytesPS4((int)currentWidth, (int)currentHeight, tex.Format, (int)blockSize,
+                            (int)paddedWidth, input, new Span<byte>(map.Data.ToPointer(), mipInfo));
+                    }
+
                     copyOffset += paddedSize;
 
                     if (currentWidth > 1)
@@ -881,6 +1508,7 @@ public class TexturePool
             desc.CreateFlags = isCubemap ? VkImageCreateFlags.CubeCompatible : VkImageCreateFlags.None;
             desc.Tiling = VkImageTiling.Optimal;
             desc.ArrayLayers = 1;
+            var previousTexture = _texture;
             _texture = d.ResourceFactory.CreateTexture(desc);
             _texture.Name = name;
             cl.CopyTexture(_staging, _texture);
@@ -889,7 +1517,7 @@ public class TexturePool
             _staging = null;
 
             Resident = true;
-            _pool.DescriptorTableDirty = true;
+            PublishTexture(previousTexture);
         }
 
         public unsafe void FillWithColor(GraphicsDevice d, Color c, string name)
@@ -919,12 +1547,11 @@ public class TexturePool
                 Unsafe.CopyBlock(map.Data.ToPointer(), data, 4);
             }
 
-            _pool.DescriptorTableDirty = true;
-
             SceneRenderer.AddBackgroundUploadTask((gd, cl) =>
             {
                 desc.Usage = VkImageUsageFlags.Sampled;
                 desc.Tiling = VkImageTiling.Optimal;
+                var previousTexture = _texture;
                 _texture = d.ResourceFactory.CreateTexture(desc);
                 _texture.Name = name;
                 cl.CopyTexture(_staging, _texture);
@@ -934,7 +1561,7 @@ public class TexturePool
                 _staging = null;
 
                 Resident = true;
-                _pool.DescriptorTableDirty = true;
+                PublishTexture(previousTexture);
             });
         }
 
@@ -968,14 +1595,13 @@ public class TexturePool
                 }
             }
 
-            _pool.DescriptorTableDirty = true;
-
             SceneRenderer.AddBackgroundUploadTask((gd, cl) =>
             {
                 desc.ArrayLayers = 1;
                 desc.Usage = VkImageUsageFlags.Sampled;
                 desc.CreateFlags = VkImageCreateFlags.CubeCompatible;
                 desc.Tiling = VkImageTiling.Optimal;
+                var previousTexture = _texture;
                 _texture = d.ResourceFactory.CreateTexture(desc);
                 cl.CopyTexture(_staging, _texture);
 
@@ -984,25 +1610,64 @@ public class TexturePool
                 _staging = null;
 
                 Resident = true;
-                _pool.DescriptorTableDirty = true;
+                PublishTexture(previousTexture);
+            });
+        }
+
+        /// <summary>
+        /// A 1x1x1 volume of one color, for the default of the volume pool
+        /// </summary>
+        public unsafe void FillWithColorVolume(GraphicsDevice d, Vector4 c)
+        {
+            TextureDescription desc = new();
+            desc.Width = 1;
+            desc.Height = 1;
+            desc.MipLevels = 1;
+            desc.SampleCount = VkSampleCountFlags.Count1;
+            desc.ArrayLayers = 1;
+            desc.Depth = 1;
+            desc.Type = VkImageType.Image3D;
+            desc.Usage = VkImageUsageFlags.None;
+            desc.CreateFlags = VkImageCreateFlags.None;
+            desc.Tiling = VkImageTiling.Linear;
+            desc.Format = VkFormat.R32G32B32A32Sfloat;
+            _staging = d.ResourceFactory.CreateTexture(desc);
+
+            var col = new float[] { c.X, c.Y, c.Z, c.W };
+            MappedResource map = d.Map(_staging, MapMode.Write, 0);
+            fixed (void* data = col)
+            {
+                Unsafe.CopyBlock(map.Data.ToPointer(), data, 16);
+            }
+
+            SceneRenderer.AddBackgroundUploadTask((gd, cl) =>
+            {
+                desc.Usage = VkImageUsageFlags.Sampled;
+                desc.Tiling = VkImageTiling.Optimal;
+                var previousTexture = _texture;
+                _texture = d.ResourceFactory.CreateTexture(desc);
+                cl.CopyTexture(_staging, _texture);
+
+                _staging.Dispose();
+                _staging = null;
+
+                Resident = true;
+                PublishTexture(previousTexture);
             });
         }
 
         public void FillWithGPUTexture(Texture texture)
         {
-            if (_texture != null)
-            {
-                _texture.Dispose();
-            }
-
+            var previousTexture = _texture;
             _texture = texture;
             Resident = true;
-            _pool.DescriptorTableDirty = true;
+            PublishTexture(previousTexture);
         }
 
         public void CreateRenderTarget(GraphicsDevice d, uint width, uint height, uint mips, uint layes,
             VkFormat format, VkImageUsageFlags usage)
         {
+            var previousTexture = _texture;
             _texture = d.ResourceFactory.CreateTexture(
                 TextureDescription.Texture2D(
                     width, height, mips, layes, format,
@@ -1010,7 +1675,26 @@ public class TexturePool
                     VkImageCreateFlags.None,
                     VkImageTiling.Optimal));
             Resident = true;
-            _pool.DescriptorTableDirty = true;
+            PublishTexture(previousTexture);
+        }
+
+        /// <summary>
+        ///     Tells the pool this handle's texture changed. A fresh handle only needs its own descriptor
+        ///     written. If the handle already had a texture, that descriptor may be sampled by frames that are
+        ///     still executing, so the whole set is recreated (the old one is retired by the device) and the
+        ///     old texture is destroyed after a grace period instead of immediately.
+        /// </summary>
+        private void PublishTexture(Texture previousTexture)
+        {
+            if (previousTexture != null && !ReferenceEquals(previousTexture, _texture))
+            {
+                _pool.RetireTexture(previousTexture);
+                _pool.MarkFullRebuild();
+            }
+            else
+            {
+                _pool.MarkSlotDirty(TexHandle);
+            }
         }
 
         public void Clean()
@@ -1035,32 +1719,23 @@ public class TexturePool
                     // TODO: dispose managed state (managed objects).
                 }
 
-                if (_texture != null)
-                {
-                    //_texture.Dispose();
-                    lock (_pool._disposalLock)
-                    {
-                        _pool._disposalQueue.Add(_texture);
-                        _pool._framesToDisposal = 0;
-                        _pool.DescriptorTableDirty = true;
-                    }
-
-                    _texture = null;
-                }
-
                 if (_staging != null)
                 {
                     _staging.Dispose();
                     _staging = null;
                 }
 
-                _pool._allocator.Free(TexHandle);
+                Texture texture = _texture;
+                _texture = null;
+
                 lock (_pool._allocationLock)
                 {
                     _pool._handles[(int)TexHandle] = null;
                 }
 
-                _pool.DescriptorTableDirty = true;
+                // The slot and texture are kept alive until frames that may still sample them have finished.
+                // The pool then points the descriptor back at the fallback, destroys the texture and frees the slot.
+                _pool.RetireSlot(TexHandle, texture);
 
                 disposedValue = true;
             }

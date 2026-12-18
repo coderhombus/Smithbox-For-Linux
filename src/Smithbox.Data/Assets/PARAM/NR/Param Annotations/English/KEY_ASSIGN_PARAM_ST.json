@@ -2,72 +2,107 @@
   "Param": "KEY_ASSIGN_PARAM_ST",
   "Type": "KEY_ASSIGN_PARAM_ST",
   "Name": "KEY_ASSIGN_PARAM_ST",
-  "Description": "",
+  "Description": "Default control bindings (KeyAssignParam_TypeA/B/C share this layout). The row ID is the game action (the Key of KeyAssignMenuItemParam); rows 0-53 are read when the controls are reset to default, and only one of the three presets is used, picked by the game itself.\n\nTypeA rows 26-53 are also the fixed keys a group 1 or 2 action is checked against when it's rebound on the keyboard (a clash marks it as a conflict). A missing row keeps the action's current binding.",
   "Fields": [
     {
       "Field": "padKeyId",
-      "Name": "Pad: Key ID",
-      "Description": "A key on a controller."
+      "Name": "Pad Button",
+      "Description": "Default controller button or stick direction of the action. 2900 and 2901 are the two face buttons that follow the system's confirm-button setting: 2900 becomes 2005 and 2901 becomes 2004, the other way round when the setting is reversed."
     },
     {
       "Field": "keyboardModifyKey",
-      "Name": "Keyboard: Modifier Key ID",
-      "Description": "A modifier key on a keyboard."
+      "Name": "Keyboard Modifier Key",
+      "Description": "Modifier key held together with Keyboard Key for the action."
     },
     {
       "Field": "keyboardKeyId",
-      "Name": "Keyboard: Key ID",
-      "Description": "A key on a keyboard."
+      "Name": "Keyboard Key",
+      "Description": "Default keyboard key of the action. -1: none (also skipped by the key configuration's conflict check)."
     },
     {
       "Field": "mouseModifyKey",
-      "Name": "Mouse: Modified Key ID",
-      "Description": "A modifier key on a mouse."
+      "Name": "Mouse Modifier Key",
+      "Description": "Modifier key held together with Mouse Button for the action."
     },
     {
       "Field": "mouseKeyId",
-      "Name": "Mouse: Key ID",
-      "Description": "A key on a mouse."
+      "Name": "Mouse Button",
+      "Description": "Default mouse button or wheel input of the action."
     },
     {
       "Field": "shortcutNameId",
-      "Name": "Name ID",
-      "Description": "The name to use for this key assignment."
+      "Name": "Name Text ID",
+      "Description": "Presumably the text (Menu Text) naming this action in the key settings; this is unconfirmed. -1: none."
     },
     {
       "Field": "shortcutHelpID",
-      "Name": "Description ID",
-      "Description": "The description to use for this key assignment."
+      "Name": "Help Text ID",
+      "Description": "Presumably the help text (Menu Text) for this action in the key settings; this is unconfirmed. -1: none."
     },
     {
-      "Field": "unknown_3a",
-      "Name": "",
-      "Description": ""
+      "Field": "conflictGroupMask",
+      "Name": "Conflict Group Mask",
+      "Description": "Bits 0-2 are groups of actions that cannot share a key (1 in-game, 2 menus, 4 map). Two bindings conflict in the key settings when their masks share a bit."
     },
     {
       "Field": "direction",
-      "Name": "Direction",
-      "Description": "For pad sticks. Works for both X and Y axes."
+      "Name": "Stick Direction",
+      "Description": "Stick direction of the action: 100 for forward, right and camera up; -100 for backward, left and camera down. Its effect is not known."
     },
     {
       "Field": "unknown_3c",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Its effect is not known. Possibly bit flags."
     },
     {
-      "Field": "unknown_3d",
-      "Name": "",
-      "Description": ""
+      "Field": "enableKeyConfig",
+      "Name": "Can Be Reassigned",
+      "Description": "Set: the binding can be changed in the key settings (on the devices allowed below). Clear: fixed."
     },
     {
-      "Field": "unkKey",
-      "Name": "Unknown Key",
-      "Description": ""
+      "Field": "unknown_3d_1",
+      "Name": "Unknown Flag",
+      "Description": "Its effect is not known."
+    },
+    {
+      "Field": "enablePadConfig",
+      "Name": "Reassignable on Pad",
+      "Description": "When on, the binding can be changed for the gamepad."
+    },
+    {
+      "Field": "enableKeyboardConfig",
+      "Name": "Reassignable on Keyboard",
+      "Description": "Set: the binding can be changed for the keyboard."
+    },
+    {
+      "Field": "enableMouseConfig",
+      "Name": "Reassignable on Mouse",
+      "Description": "When on, the binding can be changed for the mouse."
+    },
+    {
+      "Field": "useLinkedKeyPad",
+      "Name": "Pad: Use Linked Key",
+      "Description": "When on, the gamepad input of this action is taken from the row in Linked Key."
+    },
+    {
+      "Field": "useLinkedKeyKeyboard",
+      "Name": "Keyboard: Use Linked Key",
+      "Description": "When on, the keyboard input of this action is taken from the row in Linked Key. No row in the base game sets it, so it is untested."
+    },
+    {
+      "Field": "useLinkedKeyMouse",
+      "Name": "Mouse: Use Linked Key",
+      "Description": "When on, the mouse input of this action is taken from the row in Linked Key. No row in the base game sets it, so it is untested."
+    },
+    {
+      "Field": "linkedKeyId",
+      "Name": "Linked Key",
+      "Description": "Another row of this param whose binding is used for the devices whose Use Linked Key flag is set. -1: none."
     },
     {
       "Field": "sharedKey",
-      "Name": "Shared Pad Key",
-      "Description": "Pad action shared with this when holding Y/Triangle."
+      "Name": "Combined With Key",
+      "Description": "Row whose binding is pressed together with the combination modifier (row 123, which on the pad uses the Event Action button) to perform this action, e.g. Two-Hand RH Armament = modifier + row 117.\n\nUsed only while the modifier has a binding on the device; otherwise this row's own binding is used. -1: none."
     },
     {
       "Field": "reserved",

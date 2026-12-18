@@ -33,7 +33,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Enable_Auto_Load_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Enable_Auto_Load);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Enable_Auto_Load);
             }
         };
     }
@@ -51,7 +51,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Enable_Automatic_Auto_Load_Assignment_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Enable_Automatic_Auto_Load_Assignment);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Enable_Automatic_Auto_Load_Assignment);
             }
         };
     }
@@ -60,7 +60,7 @@ public class ProjectPrefs
     {
         return new PreferenceItem
         {
-            OrderID = 3,
+            OrderID = 4,
             Category = PreferenceCategory.Project,
             Spacer = true,
             InlineName = false,
@@ -72,7 +72,7 @@ public class ProjectPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Project_Default_Mod_Directory, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Project.Project_Default_Mod_Directory, 255);
 
                 ImGui.SameLine();
 
@@ -84,7 +84,7 @@ public class ProjectPrefs
 
                     if (result)
                     {
-                        CFG.Current.Project_Default_Mod_Directory = newProjectPath;
+                        CFG.Current.Project.Project_Default_Mod_Directory = newProjectPath;
                     }
                 }
             }
@@ -95,7 +95,7 @@ public class ProjectPrefs
     {
         return new PreferenceItem
         {
-            OrderID = 4,
+            OrderID = 5,
             Category = PreferenceCategory.Project,
             Spacer = true,
             InlineName = false,
@@ -107,7 +107,7 @@ public class ProjectPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Project_Default_Data_Directory, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Project.Project_Default_Data_Directory, 255);
 
                 ImGui.SameLine();
 
@@ -119,7 +119,7 @@ public class ProjectPrefs
 
                     if (result)
                     {
-                        CFG.Current.Project_Default_Data_Directory = newDataPath;
+                        CFG.Current.Project.Project_Default_Data_Directory = newDataPath;
                     }
                 }
             }
@@ -139,29 +139,11 @@ public class ProjectPrefs
             Description = "PREF_Project_Enable_Backup_Saves_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Enable_Backup_Saves);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Enable_Backup_Saves);
             }
         };
     }
     public static PreferenceItem Project_Scan_Directory_For_Additions()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 5,
-            Category = PreferenceCategory.Project,
-            Spacer = true,
-
-            Section = SectionCategory.General,
-
-            Title = "PREF_Project_Scan_Directory_For_Additions",
-            Description = "PREF_Project_Scan_Directory_For_Additions_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Scan_Directory_For_Additions);
-            }
-        };
-    }
-    public static PreferenceItem Project_Scan_Directory_Loose_Mode()
     {
         return new PreferenceItem
         {
@@ -171,11 +153,47 @@ public class ProjectPrefs
 
             Section = SectionCategory.General,
 
+            Title = "PREF_Project_Scan_Directory_For_Additions",
+            Description = "PREF_Project_Scan_Directory_For_Additions_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Scan_Directory_For_Additions);
+            }
+        };
+    }
+    public static PreferenceItem Project_Scan_Directory_Loose_Mode()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 7,
+            Category = PreferenceCategory.Project,
+            Spacer = true,
+
+            Section = SectionCategory.General,
+
             Title = "PREF_Project_Scan_Directory_Strict_Mode",
             Description = "PREF_Project_Scan_Directory_Strict_Mode_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Scan_Directory_Strict_Mode);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Scan_Directory_Strict_Mode);
+            }
+        };
+    }
+    public static PreferenceItem Project_VFS_Prefer_Loose_Files()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 8,
+            Category = PreferenceCategory.Project,
+            Spacer = true,
+
+            Section = SectionCategory.General,
+
+            Title = "PREF_Project_VFS_Prefer_Loose_Files",
+            Description = "PREF_Project_VFS_Prefer_Loose_Files_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_VFS_Prefer_Loose_Files);
             }
         };
     }
@@ -230,7 +248,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Enable_Automatic_Save_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Enable_Automatic_Save);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Enable_Automatic_Save);
             }
         };
     }
@@ -251,7 +269,7 @@ public class ProjectPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.SliderFloat("##inputValue", ref CFG.Current.Project_Automatic_Save_Interval, 5f, 3600f);
+                ImGui.SliderFloat("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Interval, 5f, 3600f);
             }
         };
     }
@@ -270,7 +288,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Automatic_Save_Include_Map_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Automatic_Save_Include_Map_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Include_Map_Editor);
             }
         };
     }
@@ -289,7 +307,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Automatic_Save_Include_Param_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Automatic_Save_Include_Param_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Include_Param_Editor);
             }
         };
     }
@@ -308,7 +326,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Automatic_Save_Include_Text_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Automatic_Save_Include_Text_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Include_Text_Editor);
             }
         };
     }
@@ -327,7 +345,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Automatic_Save_Include_Gparam_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Automatic_Save_Include_Gparam_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Include_Gparam_Editor);
             }
         };
     }
@@ -346,7 +364,7 @@ public class ProjectPrefs
             Description = "PREF_Project_Automatic_Save_Include_Material_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Project_Automatic_Save_Include_Material_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Automatic_Save_Include_Material_Editor);
             }
         };
     }
@@ -369,7 +387,7 @@ public class ProjectPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Project_ME3_Profile_Directory, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Project.Project_ME3_Profile_Directory, 255);
 
                 ImGui.SameLine();
 
@@ -381,70 +399,47 @@ public class ProjectPrefs
 
                     if (result)
                     {
-                        CFG.Current.Project_ME3_Profile_Directory = newDataPath;
+                        CFG.Current.Project.Project_ME3_Profile_Directory = newDataPath;
                     }
                 }
 
             }
         };
     }
-    #endregion
 
-    #region Data Overrides
-    public static PreferenceItem MapEditor_Use_PTDE_Collisions_In_DS1R_Projects()
+    public static PreferenceItem Project_ME3_Executable_Path()
     {
         return new PreferenceItem
         {
-            OrderID = 2,
-            Category = PreferenceCategory.Project,
-            Spacer = true,
-            DisplayRestrictions = new List<ProjectType>() { ProjectType.DS1R },
-
-            Section = SectionCategory.DataOverride,
-
-            Title = "PREF_MapEditor_Use_PTDE_Collisions_In_DS1R_Projects",
-            Description = "PREF_MapEditor_Use_PTDE_Collisions_In_DS1R_Projects_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.MapEditor_Use_PTDE_Collisions_In_DS1R_Projects);
-            }
-        };
-    }
-    public static PreferenceItem PTDE_Data_Path()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 3,
+            OrderID = 1,
             Category = PreferenceCategory.Project,
             Spacer = true,
             InlineName = false,
-            DisplayRestrictions = new List<ProjectType>() { ProjectType.DS1R },
 
-            Section = SectionCategory.DataOverride,
+            Section = SectionCategory.ModEngine3,
 
-            Title = "PREF_PTDE_Data_Path",
-            Description = "PREF_PTDE_Data_Path_TT",
+            Title = "PREF_Project_ME3_Executable_Path",
+            Description = "PREF_Project_ME3_Executable_Path_TT",
 
             Draw = () => {
-                ImGui.InputText("##inputValue", ref CFG.Current.PTDE_Data_Path, 255);
+                DPI.ApplyInputWidth();
+                ImGui.InputText("##inputValue", ref CFG.Current.Project.Project_ME3_Executable_Path, 255);
 
                 ImGui.SameLine();
 
-                if (ImGui.Button($"{LOC.Get("DIALOG_Select")}##ptdeGameDirectorySelect", DPI.SelectorButtonSize))
+                if (ImGui.Button($"{LOC.Get("DIALOG_Select")}##me3ExecutablePath", DPI.SelectorButtonSize))
                 {
-                    var ptdeDir = "";
-                    var result = PlatformUtils.Instance.OpenFolderDialog(
-                        LOC.Get("DIALOG_Select_Directory"), out ptdeDir);
+                    IReadOnlyList<string> filters = OperatingSystem.IsWindows() ? ["exe"] : [];
 
-                    if (result)
+                    if (PlatformUtils.Instance.OpenFileDialog(LOC.Get("DIALOG_Select"), filters, out var path))
                     {
-                        CFG.Current.PTDE_Data_Path = ptdeDir;
+                        CFG.Current.Project.Project_ME3_Executable_Path = path;
                     }
                 }
             }
         };
     }
-
     #endregion
+
 
 }

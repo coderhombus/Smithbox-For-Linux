@@ -1,0 +1,407 @@
+{
+  "Name": "WwiseValueToStrParam_Switch_PlayerEquipmentBottoms",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "For Default Leg Armor.Do Not Delete.This is Used if No Param"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Weapon Iron"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Wax"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Weapon Wood"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Weapon Flesh"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Shield Iron"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Shield Wood"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Iron"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Bug"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Armor Leather"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Flesh"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Flesh Weak Point"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Dragon Flesh"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Heavy Iron"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Cloth"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Humanity"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Fur"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Stone (Soft)"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Blade"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Rotten Flesh"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Ash"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Lava"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Wraith"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Crystal"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Liquid"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Bone"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Flame"
+      ]
+    },
+    {
+      "ID": 126,
+      "Entries": [
+        "Rock"
+      ]
+    },
+    {
+      "ID": 127,
+      "Entries": [
+        "Shield Stone"
+      ]
+    },
+    {
+      "ID": 128,
+      "Entries": [
+        "Tree"
+      ]
+    },
+    {
+      "ID": 129,
+      "Entries": [
+        "Shield Heavy Iron"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "Ghost White"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "Ghost Black"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "Ghost Enemy White"
+      ]
+    },
+    {
+      "ID": 133,
+      "Entries": [
+        "Ghost Enemy Black"
+      ]
+    },
+    {
+      "ID": 134,
+      "Entries": [
+        "Drool"
+      ]
+    },
+    {
+      "ID": 135,
+      "Entries": [
+        "Ghost White (For Guarding)"
+      ]
+    },
+    {
+      "ID": 136,
+      "Entries": [
+        "Ghost Black (For Guarding)"
+      ]
+    },
+    {
+      "ID": 137,
+      "Entries": [
+        "Ghost Enemy White (For Guarding)"
+      ]
+    },
+    {
+      "ID": 138,
+      "Entries": [
+        "Ghost Enemy Black (For Guarding)"
+      ]
+    },
+    {
+      "ID": 139,
+      "Entries": [
+        "None"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Eye Glint"
+      ]
+    },
+    {
+      "ID": 141,
+      "Entries": [
+        "Erosion"
+      ]
+    },
+    {
+      "ID": 142,
+      "Entries": [
+        "Maggot"
+      ]
+    },
+    {
+      "ID": 143,
+      "Entries": [
+        "Charcoal"
+      ]
+    },
+    {
+      "ID": 144,
+      "Entries": [
+        "Chain Mail"
+      ]
+    },
+    {
+      "ID": 145,
+      "Entries": [
+        "Bodily Fluid"
+      ]
+    },
+    {
+      "ID": 146,
+      "Entries": [
+        "Flesh (Living)"
+      ]
+    },
+    {
+      "ID": 147,
+      "Entries": [
+        "Flesh (Living)_Weak Point"
+      ]
+    },
+    {
+      "ID": 148,
+      "Entries": [
+        "Maggot Weak Point"
+      ]
+    },
+    {
+      "ID": 149,
+      "Entries": [
+        "Weapon Light Iron"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Weapon Medium Iron"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "Weapon Heavy Iron"
+      ]
+    },
+    {
+      "ID": 152,
+      "Entries": [
+        "Weapon Heavy Wood"
+      ]
+    },
+    {
+      "ID": 153,
+      "Entries": [
+        "Weapon Stone"
+      ]
+    },
+    {
+      "ID": 154,
+      "Entries": [
+        "Weapon Light Stone"
+      ]
+    },
+    {
+      "ID": 155,
+      "Entries": [
+        "Weapon Heavy Stone"
+      ]
+    },
+    {
+      "ID": 156,
+      "Entries": [
+        "Weapon Mercury"
+      ]
+    },
+    {
+      "ID": 157,
+      "Entries": [
+        "Weapon Crystal"
+      ]
+    },
+    {
+      "ID": 158,
+      "Entries": [
+        "Weapon Cipher"
+      ]
+    },
+    {
+      "ID": 159,
+      "Entries": [
+        "Weapon Ringed Finger"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Shield Light Iron"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Shield Heavy Wood"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "Shield Heavy Stone"
+      ]
+    },
+    {
+      "ID": 163,
+      "Entries": [
+        "Shield Crystal"
+      ]
+    },
+    {
+      "ID": 164,
+      "Entries": [
+        "Shield Spirit"
+      ]
+    },
+    {
+      "ID": 165,
+      "Entries": [
+        "Mercury (Hard)"
+      ]
+    }
+  ]
+}

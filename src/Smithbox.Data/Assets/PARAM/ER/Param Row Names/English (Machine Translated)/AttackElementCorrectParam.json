@@ -1,0 +1,959 @@
+{
+  "Name": "AttackElementCorrectParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Default (For Testing)"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Test: With Weapon, Turn Strength and Dexterity into Lightning"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "※※Unused※※ Fire Bottle"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "※※Unused※※ Lightning Bottle"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "※※Unused※※ Holy Water Bottle"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "※※Unused※※ Throwing Knife"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "※※Unused※※ Bone Knife"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "※※Unused※※ Poison Throwing Knife"
+      ]
+    },
+    {
+      "ID": 1013,
+      "Entries": [
+        "※※Unused※※ Kukri"
+      ]
+    },
+    {
+      "ID": 1014,
+      "Entries": [
+        "※※Unused※※ Crystal Knife"
+      ]
+    },
+    {
+      "ID": 1015,
+      "Entries": [
+        "※※Unused※※ Shotgun Knife"
+      ]
+    },
+    {
+      "ID": 1016,
+      "Entries": [
+        "※※Unused※※ Pebble"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "※※Unused※※ Dragonhead Stone"
+      ]
+    },
+    {
+      "ID": 1030,
+      "Entries": [
+        "※※Unused※※ Dragon Body Stone Lvl2"
+      ]
+    },
+    {
+      "ID": 1040,
+      "Entries": [
+        "※※Unused※※ Tethered Fire Bottle"
+      ]
+    },
+    {
+      "ID": 1041,
+      "Entries": [
+        "※※Unused※※ Fire Pot lv2"
+      ]
+    },
+    {
+      "ID": 1042,
+      "Entries": [
+        "※※Unused※※ Fire Pot lv2 B With Faith Scaling"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Weapon: Normal"
+      ]
+    },
+    {
+      "ID": 10005,
+      "Entries": [
+        "Weapon: Warrior Flame"
+      ]
+    },
+    {
+      "ID": 10013,
+      "Entries": [
+        "Weapon: Luck Type"
+      ]
+    },
+    {
+      "ID": 10100,
+      "Entries": [
+        "Luck→Element Scaling"
+      ]
+    },
+    {
+      "ID": 12000,
+      "Entries": [
+        "Weapon: Margit\u0027s Summoned Dagger"
+      ]
+    },
+    {
+      "ID": 12005,
+      "Entries": [
+        "Weapon: Margit\u0027s Summoned Dagger_Warrior Flame"
+      ]
+    },
+    {
+      "ID": 12013,
+      "Entries": [
+        "Weapon: Margit\u0027s Summoned Dagger_Luck Type"
+      ]
+    },
+    {
+      "ID": 13000,
+      "Entries": [
+        "Weapon: Sullivahn\u0027s Longbow"
+      ]
+    },
+    {
+      "ID": 15000,
+      "Entries": [
+        "Weapon: Blue Astora Straight Sword"
+      ]
+    },
+    {
+      "ID": 19000,
+      "Entries": [
+        "Golden Order Flail"
+      ]
+    },
+    {
+      "ID": 20000,
+      "Entries": [
+        "Staff_Intelligence"
+      ]
+    },
+    {
+      "ID": 20010,
+      "Entries": [
+        "Staff_Intelligence\u0026Faith"
+      ]
+    },
+    {
+      "ID": 20020,
+      "Entries": [
+        "Staff_Faith"
+      ]
+    },
+    {
+      "ID": 20030,
+      "Entries": [
+        "Staff_Intelligence\u0026Luck"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "Sacred Seal_Faith"
+      ]
+    },
+    {
+      "ID": 30010,
+      "Entries": [
+        "Sacred Seal_Faith\u0026Intelligence"
+      ]
+    },
+    {
+      "ID": 30020,
+      "Entries": [
+        "Sacred Seal_Faith\u0026Strength"
+      ]
+    },
+    {
+      "ID": 30030,
+      "Entries": [
+        "Sacred Seal_Faith\u0026Luck"
+      ]
+    },
+    {
+      "ID": 30040,
+      "Entries": [
+        "Sacred Seal_Faith\u0026Strength\u0026Dexterity\u0026Intelligence"
+      ]
+    },
+    {
+      "ID": 40000,
+      "Entries": [
+        "Miracle-Madness Throw"
+      ]
+    },
+    {
+      "ID": 42060,
+      "Entries": [
+        "Miracle-Holy Storm"
+      ]
+    },
+    {
+      "ID": 42070,
+      "Entries": [
+        "Miracle-Wrath of Gods"
+      ]
+    },
+    {
+      "ID": 42080,
+      "Entries": [
+        "Miracle-Released Force"
+      ]
+    },
+    {
+      "ID": 42300,
+      "Entries": [
+        "Miracle-Same Scale"
+      ]
+    },
+    {
+      "ID": 42310,
+      "Entries": [
+        "Miracle-Slightly Stronger Faith Scaling (World Tree General)"
+      ]
+    },
+    {
+      "ID": 42311,
+      "Entries": [
+        "Miracle-Stronger Faith Scaling (World Tree Royal Family)"
+      ]
+    },
+    {
+      "ID": 50000,
+      "Entries": [
+        "Generic Skill_All Correction Disabled"
+      ]
+    },
+    {
+      "ID": 50001,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 10%"
+      ]
+    },
+    {
+      "ID": 50002,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 20%"
+      ]
+    },
+    {
+      "ID": 50003,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 30%"
+      ]
+    },
+    {
+      "ID": 50004,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 40%"
+      ]
+    },
+    {
+      "ID": 50005,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 50%"
+      ]
+    },
+    {
+      "ID": 50006,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 60%"
+      ]
+    },
+    {
+      "ID": 50007,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 70%"
+      ]
+    },
+    {
+      "ID": 50008,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 80%"
+      ]
+    },
+    {
+      "ID": 50009,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 90%"
+      ]
+    },
+    {
+      "ID": 50010,
+      "Entries": [
+        "Generic Skill__Weapon Scaling Influence 100%"
+      ]
+    },
+    {
+      "ID": 50101,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 10"
+      ]
+    },
+    {
+      "ID": 50102,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 20"
+      ]
+    },
+    {
+      "ID": 50103,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 30"
+      ]
+    },
+    {
+      "ID": 50104,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 40"
+      ]
+    },
+    {
+      "ID": 50105,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 50"
+      ]
+    },
+    {
+      "ID": 50106,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 60"
+      ]
+    },
+    {
+      "ID": 50107,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 70"
+      ]
+    },
+    {
+      "ID": 50108,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 80"
+      ]
+    },
+    {
+      "ID": 50109,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 90"
+      ]
+    },
+    {
+      "ID": 50110,
+      "Entries": [
+        "Generic Skill__Overwrite All Correction Values 100"
+      ]
+    },
+    {
+      "ID": 51000,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Standard"
+      ]
+    },
+    {
+      "ID": 51010,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Heavy"
+      ]
+    },
+    {
+      "ID": 51020,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Keen"
+      ]
+    },
+    {
+      "ID": 51030,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Quality"
+      ]
+    },
+    {
+      "ID": 51040,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Flame"
+      ]
+    },
+    {
+      "ID": 51050,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Pyromancy"
+      ]
+    },
+    {
+      "ID": 51060,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Lightning"
+      ]
+    },
+    {
+      "ID": 51070,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Sacred"
+      ]
+    },
+    {
+      "ID": 51080,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Magic"
+      ]
+    },
+    {
+      "ID": 51090,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Arcane"
+      ]
+    },
+    {
+      "ID": 51100,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Frost"
+      ]
+    },
+    {
+      "ID": 51110,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Poison"
+      ]
+    },
+    {
+      "ID": 51120,
+      "Entries": [
+        "Generic Skill_Elemental Attack_Blood"
+      ]
+    },
+    {
+      "ID": 52000,
+      "Entries": [
+        "Generic Skill__Life-Stealing Fist"
+      ]
+    },
+    {
+      "ID": 200300,
+      "Entries": [
+        "Fire Pot"
+      ]
+    },
+    {
+      "ID": 200301,
+      "Entries": [
+        "Greater Fire Pot"
+      ]
+    },
+    {
+      "ID": 200302,
+      "Entries": [
+        "Greater Fire Pot B"
+      ]
+    },
+    {
+      "ID": 200320,
+      "Entries": [
+        "Lightning Pot"
+      ]
+    },
+    {
+      "ID": 200321,
+      "Entries": [
+        "Greater Lightning Pot"
+      ]
+    },
+    {
+      "ID": 200330,
+      "Entries": [
+        "Dung Pot"
+      ]
+    },
+    {
+      "ID": 200340,
+      "Entries": [
+        "Bug Pot"
+      ]
+    },
+    {
+      "ID": 200350,
+      "Entries": [
+        "Holy Water Pot"
+      ]
+    },
+    {
+      "ID": 200351,
+      "Entries": [
+        "Greater Holy Water Pot"
+      ]
+    },
+    {
+      "ID": 200360,
+      "Entries": [
+        "Frost Pot"
+      ]
+    },
+    {
+      "ID": 200370,
+      "Entries": [
+        "Poison Pot"
+      ]
+    },
+    {
+      "ID": 200400,
+      "Entries": [
+        "Tethered Fire Pot"
+      ]
+    },
+    {
+      "ID": 200420,
+      "Entries": [
+        "Tethered Lightning Pot"
+      ]
+    },
+    {
+      "ID": 200430,
+      "Entries": [
+        "Tethered Dung Pot"
+      ]
+    },
+    {
+      "ID": 200440,
+      "Entries": [
+        "Tethered Poison Pot"
+      ]
+    },
+    {
+      "ID": 200460,
+      "Entries": [
+        "Tethered Magic Pot"
+      ]
+    },
+    {
+      "ID": 200470,
+      "Entries": [
+        "Tethered Bug Jar"
+      ]
+    },
+    {
+      "ID": 200480,
+      "Entries": [
+        "Tethered Frost Pot"
+      ]
+    },
+    {
+      "ID": 200490,
+      "Entries": [
+        "Tethered Volcanic Gas Pot"
+      ]
+    },
+    {
+      "ID": 200510,
+      "Entries": [
+        "Tethered Holy Water Pot"
+      ]
+    },
+    {
+      "ID": 200600,
+      "Entries": [
+        "Volcanic Gas Pot"
+      ]
+    },
+    {
+      "ID": 200640,
+      "Entries": [
+        "Sleep Pot (Old Sleep Cloud)"
+      ]
+    },
+    {
+      "ID": 200650,
+      "Entries": [
+        "Throw (The Pursuers)"
+      ]
+    },
+    {
+      "ID": 200660,
+      "Entries": [
+        "Throw (Magic Pot)"
+      ]
+    },
+    {
+      "ID": 200661,
+      "Entries": [
+        "Throw (Greater Magic Pot)"
+      ]
+    },
+    {
+      "ID": 200670,
+      "Entries": [
+        "Plague Pot"
+      ]
+    },
+    {
+      "ID": 201700,
+      "Entries": [
+        "Throwing Knife"
+      ]
+    },
+    {
+      "ID": 201710,
+      "Entries": [
+        "Bone Knife"
+      ]
+    },
+    {
+      "ID": 201720,
+      "Entries": [
+        "Poison Throwing Knife"
+      ]
+    },
+    {
+      "ID": 201730,
+      "Entries": [
+        "Kukri"
+      ]
+    },
+    {
+      "ID": 201740,
+      "Entries": [
+        "Crystal Knife"
+      ]
+    },
+    {
+      "ID": 201750,
+      "Entries": [
+        "Shotgun Knife"
+      ]
+    },
+    {
+      "ID": 201760,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 201830,
+      "Entries": [
+        "Scattered Stone Throw_Explosive Stone (Small)"
+      ]
+    },
+    {
+      "ID": 201831,
+      "Entries": [
+        "Scattered Stone Throw_Multiple Explosive Stones (Large)"
+      ]
+    },
+    {
+      "ID": 201840,
+      "Entries": [
+        "Scattered Stone Throw_Poison Stone (Small)"
+      ]
+    },
+    {
+      "ID": 201841,
+      "Entries": [
+        "Scattered Stone Throw_Multiple Poison Stones (Large)"
+      ]
+    },
+    {
+      "ID": 203000,
+      "Entries": [
+        "Ancestral Spirit Magic (Breath)"
+      ]
+    },
+    {
+      "ID": 203010,
+      "Entries": [
+        "Curse Explosion"
+      ]
+    },
+    {
+      "ID": 203011,
+      "Entries": [
+        "Curse Explosion_Upper"
+      ]
+    },
+    {
+      "ID": 203020,
+      "Entries": [
+        "Prayer (Pillar of Light)"
+      ]
+    },
+    {
+      "ID": 203030,
+      "Entries": [
+        "Thrown Glintstone Bullet"
+      ]
+    },
+    {
+      "ID": 203050,
+      "Entries": [
+        "Hollow Miner\u0027s Gem Throw"
+      ]
+    },
+    {
+      "ID": 203051,
+      "Entries": [
+        "Hollow Miner\u0027s Gem Throw (Enhanced Version)"
+      ]
+    },
+    {
+      "ID": 203060,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 203070,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Large Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 203080,
+      "Entries": [
+        "Night Bell"
+      ]
+    },
+    {
+      "ID": 203510,
+      "Entries": [
+        "Perfume Magic (Horizontal Swing Attack)"
+      ]
+    },
+    {
+      "ID": 203580,
+      "Entries": [
+        "(Worm-Eaten Race\u0027s) Poison Pollen"
+      ]
+    },
+    {
+      "ID": 203610,
+      "Entries": [
+        "Acid Spray"
+      ]
+    },
+    {
+      "ID": 10010000,
+      "Entries": [
+        "Dark Staff"
+      ]
+    },
+    {
+      "ID": 10010010,
+      "Entries": [
+        "Dark Talisman"
+      ]
+    },
+    {
+      "ID": 10010020,
+      "Entries": [
+        "Dark Bell"
+      ]
+    },
+    {
+      "ID": 10010030,
+      "Entries": [
+        "Sorcery/Miracle Bell"
+      ]
+    },
+    {
+      "ID": 10041000,
+      "Entries": [
+        "Dragon Emissary\u0027s Curved Sword (Moonlight of the Waning Moon)_Skill One-Shot (Magic)"
+      ]
+    },
+    {
+      "ID": 10061700,
+      "Entries": [
+        "Old King of Eclipse\u0027s Greatsword (Blue)_Skill Stance Follow-Up R2 (Magic)"
+      ]
+    },
+    {
+      "ID": 10062700,
+      "Entries": [
+        "Twin Princes Combined Sword_Skill Stance Follow-Up R2 (Flame)"
+      ]
+    },
+    {
+      "ID": 10063200,
+      "Entries": [
+        "Moonlight Greatsword_Normal Charge (Magic)"
+      ]
+    },
+    {
+      "ID": 10063210,
+      "Entries": [
+        "Moonlight Greatsword_Skill One-Shot (Magic)"
+      ]
+    },
+    {
+      "ID": 10063400,
+      "Entries": [
+        "Final Boss Sword_Skill One-Shot (Flame)"
+      ]
+    },
+    {
+      "ID": 10062600,
+      "Entries": [
+        "Twin Princes (Elder Brother) Greatsword of_Skill Step-In (Flame)"
+      ]
+    },
+    {
+      "ID": 10071200,
+      "Entries": [
+        "Fire Demon_Skill One-Shot (Flame)"
+      ]
+    },
+    {
+      "ID": 10071100,
+      "Entries": [
+        "Dragon Guardian Knight\u0027s Axe_Skill One-Shot (Lightning)"
+      ]
+    },
+    {
+      "ID": 10081700,
+      "Entries": [
+        "Gargoyle\u0027s Torch_Skill Endure Follow-Up R2 (Flame)"
+      ]
+    },
+    {
+      "ID": 10081900,
+      "Entries": [
+        "Ash Demon Great Hammer_Skill Endure Follow-Up R2 (Flame)"
+      ]
+    },
+    {
+      "ID": 10091800,
+      "Entries": [
+        "Cardinal Order Spear (Faith to Physical)"
+      ]
+    },
+    {
+      "ID": 10091814,
+      "Entries": [
+        "Cardinal Order Spear (Faith to Physical): Sacred Follow-Up"
+      ]
+    },
+    {
+      "ID": 10091815,
+      "Entries": [
+        "Cardinal Order Spear (Faith to Physical): Hollow Derived"
+      ]
+    },
+    {
+      "ID": 10092200,
+      "Entries": [
+        "Dragon Hunter\u0027s Spear_Skill Charge (Lightning)"
+      ]
+    },
+    {
+      "ID": 10091100,
+      "Entries": [
+        "Gargoyle\u0027s Spear_Skill Charge R2 Follow-Up (Flame)"
+      ]
+    },
+    {
+      "ID": 10091600,
+      "Entries": [
+        "Storm King\u0027s Sword Spear_Skill One-Shot (Lightning)"
+      ]
+    },
+    {
+      "ID": 10101600,
+      "Entries": [
+        "Moonlight Witch\u0027s Spear_Skill One-Shot (Flame)"
+      ]
+    },
+    {
+      "ID": 10110300,
+      "Entries": [
+        "Demon of the Firelink\u0027s Knuckles_Skill Spin (Flame)"
+      ]
+    },
+    {
+      "ID": 10110310,
+      "Entries": [
+        "Demon of the Firelink\u0027s Knuckles_Skill Spin Follow-Up R2 (Flame)"
+      ]
+    },
+    {
+      "ID": 10131000,
+      "Entries": [
+        "Maggot Man\u0027s Staff (Luck to Magic)"
+      ]
+    },
+    {
+      "ID": 10131100,
+      "Entries": [
+        "Cardinal Council Great Staff (Faith to Magic)"
+      ]
+    },
+    {
+      "ID": 10131200,
+      "Entries": [
+        "Sulyvahn\u0027s Spear (Faith to Magic)"
+      ]
+    },
+    {
+      "ID": 10141300,
+      "Entries": [
+        "Sullivahn\u0027s Longbow_Skill One-Shot (Magic)"
+      ]
+    },
+    {
+      "ID": 10160400,
+      "Entries": [
+        "Pursuer\u0027s Dual Curved Swords_Right Hand (Magic)"
+      ]
+    },
+    {
+      "ID": 10160410,
+      "Entries": [
+        "Pursuer\u0027s Dual Curved Swords_Left Hand (Flame)"
+      ]
+    },
+    {
+      "ID": 10160420,
+      "Entries": [
+        "Pursuer\u0027s Dual Curved Swords_Left Hand (For Weapon Side Display)"
+      ]
+    }
+  ]
+}

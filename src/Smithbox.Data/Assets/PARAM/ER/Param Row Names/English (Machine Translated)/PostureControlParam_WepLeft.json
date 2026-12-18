@@ -1,0 +1,203 @@
+{
+  "Name": "PostureControlParam_WepLeft",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Standard"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Left Hand Scythe"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Left Hand Greatshield"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Left Hand Torch"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Left Hand Sword Type"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Left Hand Fist, Claw Type"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Left Hand Heavy Sword Type"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Left Hand Axe, Hammer Type"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Left Hand Twinblade"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Left Hand Dueling Shield"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Mount_Standard"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Mount_Left Hand Scythe"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Mount_Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Mount_Left Hand Greatshield"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Mount_Left Hand Torch"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Mount_Left Hand Sword Type"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Mount_Left Hand Fist, Claw Type"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Mount_Left Hand Heavy Sword Type"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Mount_Left Hand Axe, Hammer Type"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Mount_Left Hand Twinblade"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Mount_Left Hand Dueling Shield"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Crouch_Normal"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Crouch_Left Hand Scythe"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Crouch_Left Hand Catalyst"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Crouch_Left Hand Greatshield"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "Crouch_Left Hand Torch"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "Crouch_Left Hand Sword Type"
+      ]
+    },
+    {
+      "ID": 206,
+      "Entries": [
+        "Crouch_Left Hand Fist, Claw Type"
+      ]
+    },
+    {
+      "ID": 207,
+      "Entries": [
+        "Crouch_Left Hand Heavy Sword Type"
+      ]
+    },
+    {
+      "ID": 208,
+      "Entries": [
+        "Crouch_Left Hand Axe, Hammer Type"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "Crouch_Left Hand Twinblade"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Crouch_Left Hand Dueling Shield"
+      ]
+    }
+  ]
+}

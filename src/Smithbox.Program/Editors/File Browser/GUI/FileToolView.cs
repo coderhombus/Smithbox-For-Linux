@@ -20,64 +20,46 @@ public class FileToolView
     public FileEditorView View;
     public ProjectEntry Project;
 
-    public FileUnpackTool UnpackTool;
-    public FileExtractTool ExtractTool;
+    // Shared by all views (owned by FileBrowserScreen)
+    public FileUnpackerTool UnpackTool => View.Editor.UnpackTool;
+
+    public FileExporterTool ExtractTool;
+    public FileBinderSearchTool BinderSearchTool;
+
+    private ToolSections Sections = new();
 
     public FileToolView(FileEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
 
-        UnpackTool = new(view, project);
         ExtractTool = new(view, project);
+        BinderSearchTool = new(view, project);
     }
 
     public void Display()
     {
-        if (!CFG.Current.Interface_FileBrowser_ToolView)
-            return;
+        Sections.Begin();
 
-        if (ImGui.BeginMenuBar())
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        if (ToolSections.Header($"{LOC.Get("FILE_Tools_Binder_Search_Header")}##binderSearch"))
         {
-            ViewMenu();
-
-            ImGui.EndMenuBar();
+            BinderSearchTool.Display();
         }
 
-        if (CFG.Current.Interface_FileBrowser_Tool_GameUnpacker)
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        if (ToolSections.Header($"{LOC.Get("FILE_Tools_File_Unpacker_Header")}##fileUnpacker"))
         {
-            if (ImGui.CollapsingHeader("File Unpacker"))
-            {
-                UnpackTool.Display();
-            }
+            UnpackTool.Display();
         }
 
-        if (CFG.Current.Interface_FileBrowser_Tool_FileExtract)
+        if (ToolSections.Header($"{LOC.Get("FILE_Tools_File_Exporter_Header")}##fileExporter"))
         {
-            if (ImGui.CollapsingHeader("File Export"))
-            {
-                ExtractTool.Display();
-            }
+            ExtractTool.Display();
         }
-    }
 
-    public void ViewMenu()
-    {
-        if (ImGui.BeginMenu("View"))
-        {
-            if (ImGui.MenuItem("Unpacker"))
-            {
-                CFG.Current.Interface_FileBrowser_Tool_GameUnpacker = !CFG.Current.Interface_FileBrowser_Tool_GameUnpacker;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_FileBrowser_Tool_GameUnpacker);
-
-            if (ImGui.MenuItem("File Extract"))
-            {
-                CFG.Current.Interface_FileBrowser_Tool_FileExtract = !CFG.Current.Interface_FileBrowser_Tool_FileExtract;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_FileBrowser_Tool_FileExtract);
-
-            ImGui.EndMenu();
-        }
+        Sections.End();
     }
 }

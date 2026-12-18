@@ -1,0 +1,173 @@
+{
+  "Name": "WorldMapPieceParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Green 1"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Green 2"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Green 3"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Lake 1"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Lake 2"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Lake 3"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Altus 1"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Altus 2"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Altus 3"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Plains 1"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Plains 2"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Snow Mountain 1"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Snow Mountain 2"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Snow Mountain 3"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Snow Mountain 4"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Meteorite Lake"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Outer Sea 1 Southwest"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "Outer Sea 2 Northwest"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Outer Sea 3 Southeast"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Outer Sea 4 Northeast"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Outer Sea 5 North"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Initial Range"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Underground Poison Swamp 1"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Underground Poison Swamp 2"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Underground Plains 1"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Underground Plains 2"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Underground Leyndell 1"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Underground Leyndell 2"
+      ]
+    }
+  ]
+}

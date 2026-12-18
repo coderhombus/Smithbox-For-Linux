@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <sfxId_0  ParticleAlias="" />
+    <dmypolyId_0 />
+    <reserve_0 Padding="" />
+    <sfxId_1  ParticleAlias="" />
+    <dmypolyId_1 />
+    <reserve_1 Padding="" />
+    <sfxId_2  ParticleAlias="" />
+    <dmypolyId_2 />
+    <reserve_2 Padding="" />
+    <sfxId_3  ParticleAlias="" />
+    <dmypolyId_3 />
+    <reserve_3 Padding="" />
+    <sfxId_4  ParticleAlias="" />
+    <dmypolyId_4 />
+    <reserve_4 Padding="" />
+    <sfxId_5  ParticleAlias="" />
+    <dmypolyId_5 />
+    <reserve_5 Padding="" />
+    <sfxId_6  ParticleAlias="" />
+    <dmypolyId_6 />
+    <reserve_6 Padding="" />
+    <sfxId_7  ParticleAlias="" />
+    <dmypolyId_7 />
+    <isDisableIV IsBool="" />
+    <reserve_7 Padding="" />
+  </Field>
+</PARAMMETA>

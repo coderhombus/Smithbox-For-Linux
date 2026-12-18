@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <textId DefaultValue="-1" FmgRef="Tutorial_Text" />
+  </Field>
+</PARAMMETA>

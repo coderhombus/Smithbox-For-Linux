@@ -13,6 +13,10 @@
       "Text": "Loggers"
     },
     {
+      "Key": "PREF_Category_MCP_Server",
+      "Text": "MCP Server (AI Assistants)"
+    },
+    {
       "Key": "PREF_Category_Automatic_Save",
       "Text": "Automatic Save"
     },
@@ -27,6 +31,14 @@
     {
       "Key": "PREF_Category_UI_Fonts",
       "Text": "Fonts"
+    },
+    {
+      "Key": "PREF_Category_UI_Editor_Presentation",
+      "Text": "Editor Presentation"
+    },
+    {
+      "Key": "PREF_Category_UI_Editor_Rail",
+      "Text": "Editor Rail"
     },
     {
       "Key": "PREF_Category_UI_Theme",
@@ -55,6 +67,10 @@
     {
       "Key": "PREF_Category_Viewport_Filter_Presets",
       "Text": "Filter Presets"
+    },
+    {
+      "Key": "PREF_Category_Viewport_Resource_Loading",
+      "Text": "Resource Loading"
     },
     {
       "Key": "PREF_Category_MapEditor_General",
@@ -205,14 +221,6 @@
       "Text": "General"
     },
     {
-      "Key": "PREF_Category_MapDataEditor_General",
-      "Text": "General"
-    },
-    {
-      "Key": "PREF_Category_AnimEditor_General",
-      "Text": "General"
-    },
-    {
       "Key": "PREF_Menu_Header_Options",
       "Text": "Options"
     },
@@ -270,7 +278,7 @@
     },
     {
       "Key": "PREF_Tab_Texture_Viewer",
-      "Text": "Texture Viewer"
+      "Text": "Texture Editor"
     },
     {
       "Key": "PREF_Tab_Map_Data_Editor",
@@ -294,7 +302,7 @@
     },
     {
       "Key": "PREF_Action_Revert_All_TT",
-      "Text": "Reverts all preferences to their default value."
+      "Text": "Revert all preferences to their default values."
     },
     {
       "Key": "PREF_Menu_Header_Viewport",
@@ -306,7 +314,7 @@
     },
     {
       "Key": "PREF_Action_Viewport_General_TT",
-      "Text": "Reverts all preferences in the Viewport General section to their default value."
+      "Text": "Revert all Viewport General preferences to their default values."
     },
     {
       "Key": "PREF_Action_Viewport_Rendering",
@@ -314,7 +322,7 @@
     },
     {
       "Key": "PREF_Action_Viewport_Rendering_TT",
-      "Text": "Reverts all preferences in the Viewport Rendering section to their default value."
+      "Text": "Revert all Viewport Rendering preferences to their default values."
     },
     {
       "Key": "PREF_Action_Viewport_Model_Rendering",
@@ -322,7 +330,7 @@
     },
     {
       "Key": "PREF_Action_Viewport_Model_Rendering_TT",
-      "Text": "Reverts all preferences in the Viewport Model Rendering section to their default value."
+      "Text": "Revert all Viewport Model Rendering preferences to their default values."
     },
     {
       "Key": "PREF_Action_Viewport_Selection",
@@ -330,7 +338,7 @@
     },
     {
       "Key": "PREF_Action_Viewport_Selection_TT",
-      "Text": "Reverts all preferences in the Viewport Selection section to their default value."
+      "Text": "Revert all Viewport Selection preferences to their default values."
     },
     {
       "Key": "PREF_Action_Viewport_Coloring",
@@ -338,7 +346,7 @@
     },
     {
       "Key": "PREF_Action_Viewport_Coloring_TT",
-      "Text": "Reverts all preferences in the Viewport Coloring section to their default value."
+      "Text": "Revert all Viewport Colouring preferences to their default values."
     },
     {
       "Key": "PREF_Action_Viewport_Display_Preset",
@@ -346,11 +354,11 @@
     },
     {
       "Key": "PREF_Action_Viewport_Display_Preset_TT",
-      "Text": "Reverts all preferences in the Viewport Display Preset section to their default value."
+      "Text": "Revert all Viewport Display Preset preferences to their default values."
     },
     {
       "Key": "PREF_No_Preferences_Yet",
-      "Text": "No preferences yet for this editor."
+      "Text": "This editor has no preferences yet."
     }
   ]
 }

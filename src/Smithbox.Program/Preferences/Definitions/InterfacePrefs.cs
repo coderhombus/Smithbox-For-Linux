@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Numerics;
 
 namespace StudioCore.Preferences;
 
@@ -33,12 +34,14 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.SliderFloat("##inputValue", ref PreferencesUtil.TempScale, 0.5f, 4.0f);
+                // AlwaysClamp keeps a typed (ctrl+click) value inside the range: a scale of 0 would collapse the UI
+                ImGui.SliderFloat("##inputValue", ref PreferencesUtil.TempScale, CFG.MinUIScale, CFG.MaxUIScale, "%.2f",
+                    ImGuiSliderFlags.AlwaysClamp);
 
                 if (ImGui.IsItemDeactivatedAfterEdit())
                 {
-                    CFG.Current.Interface_UI_Scale = (float)Math.Round(PreferencesUtil.TempScale * 20) / 20;
-                    PreferencesUtil.TempScale = CFG.Current.Interface_UI_Scale;
+                    CFG.Current.Interface.Interface_UI_Scale = (float)Math.Round(PreferencesUtil.TempScale * 20) / 20;
+                    PreferencesUtil.TempScale = CFG.Current.Interface.Interface_UI_Scale;
                     DPI.UIScaleChanged?.Invoke(null, EventArgs.Empty);
                 }
 
@@ -46,8 +49,8 @@ public class InterfacePrefs
 
                 if (ImGui.Button("Reset", DPI.SelectorButtonSize))
                 {
-                    CFG.Current.Interface_UI_Scale = CFG.Default.Interface_UI_Scale;
-                    PreferencesUtil.TempScale = CFG.Current.Interface_UI_Scale;
+                    CFG.Current.Interface.Interface_UI_Scale = CFG.Default.Interface.Interface_UI_Scale;
+                    PreferencesUtil.TempScale = CFG.Current.Interface.Interface_UI_Scale;
                     DPI.UIScaleChanged?.Invoke(null, EventArgs.Empty);
                 }
             }
@@ -68,7 +71,7 @@ public class InterfacePrefs
             Description = "PREF_Interface_Scale_by_DPI_TT",
 
             Draw = () => {
-                ImGui.Checkbox($"##inputValue", ref CFG.Current.Interface_Scale_by_DPI);
+                ImGui.Checkbox($"##inputValue", ref CFG.Current.Interface.Interface_Scale_by_DPI);
 
                 if (ImGui.IsItemDeactivatedAfterEdit())
                 {
@@ -99,11 +102,12 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.SliderFloat("##inputValue", ref CFG.Current.Interface_Font_Size, 8.0f, 32.0f);
+                ImGui.SliderFloat("##inputValue", ref CFG.Current.Interface.Interface_Font_Size, CFG.MinFontSize, CFG.MaxFontSize, "%.0f",
+                    ImGuiSliderFlags.AlwaysClamp);
 
                 if (ImGui.IsItemDeactivatedAfterEdit())
                 {
-                    CFG.Current.Interface_Font_Size = (float)Math.Round(CFG.Current.Interface_Font_Size);
+                    CFG.Current.Interface.Interface_Font_Size = (float)Math.Round(CFG.Current.Interface.Interface_Font_Size);
                     DPI.UIScaleChanged?.Invoke(null, EventArgs.Empty);
                 }
             }
@@ -124,7 +128,7 @@ public class InterfacePrefs
             Description = "PREF_Interface_Alias_Wordwrap_General_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface_Alias_Wordwrap_General);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Alias_Wordwrap_General);
             }
         };
     }
@@ -143,7 +147,7 @@ public class InterfacePrefs
             Description = "PREF_Interface_Alias_Wordwrap_Map_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface_Alias_Wordwrap_Map_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
             }
         };
     }
@@ -161,7 +165,7 @@ public class InterfacePrefs
             Description = "PREF_Interface_Alias_Wordwrap_Model_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface_Alias_Wordwrap_Model_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
             }
         };
     }
@@ -179,7 +183,7 @@ public class InterfacePrefs
             Description = "PREF_Interface_Alias_Wordwrap_Animation_Editor_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface_Alias_Wordwrap_Animation_Editor);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Alias_Wordwrap_Animation_Editor);
             }
         };
     }
@@ -197,7 +201,224 @@ public class InterfacePrefs
             Description = "PREF_Interface_Allow_Window_Movement_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface_Allow_Window_Movement);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Allow_Window_Movement);
+            }
+        };
+    }
+
+    #endregion
+
+    #region Editor Rail
+    public static PreferenceItem Interface_Editor_Rail_Text_Labels()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.EditorRail,
+
+            Title = "PREF_Interface_Editor_Rail_Text_Labels",
+            Description = "PREF_Interface_Editor_Rail_Text_Labels_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Editor_Rail_Text_Labels);
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Editor_Rail_Icon_Scale()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.EditorRail,
+
+            Title = "PREF_Interface_Editor_Rail_Icon_Scale",
+            Description = "PREF_Interface_Editor_Rail_Icon_Scale_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                // AlwaysClamp keeps a typed (ctrl+click) value inside the range
+                ImGui.SliderFloat("##inputValue", ref CFG.Current.Interface.Interface_Editor_Rail_Icon_Scale,
+                    CFG.MinRailIconScale, CFG.MaxRailIconScale, "%.2f", ImGuiSliderFlags.AlwaysClamp);
+
+                ImGui.SameLine();
+
+                if (ImGui.Button($"{LOC.Get("PREF_Interface_Editor_Rail_Icon_Scale_Reset")}##resetRailIconScale",
+                        DPI.SelectorButtonSize))
+                {
+                    CFG.Current.Interface.Interface_Editor_Rail_Icon_Scale = CFG.Default.Interface.Interface_Editor_Rail_Icon_Scale;
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Editor_Rail_Order()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.EditorRail,
+
+            Title = "PREF_Interface_Editor_Rail_Order",
+            Description = "PREF_Interface_Editor_Rail_Order_TT",
+
+            Draw = () => {
+                ImGui.BeginDisabled(!EditorRail.HasCustomOrder);
+
+                if (ImGui.Button($"{LOC.Get("PREF_Interface_Editor_Rail_Order_Reset")}##resetRailOrder",
+                        DPI.SelectorButtonSize))
+                {
+                    EditorRail.ResetOrder();
+                }
+
+                ImGui.EndDisabled();
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Editor_Rail_Colors_Header()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 3,
+            Category = PreferenceCategory.Interface,
+            Spacer = false,
+
+            Section = SectionCategory.EditorRail,
+
+            Title = "PREF_Interface_Editor_Rail_Colors",
+            Description = "PREF_Interface_Editor_Rail_Colors_TT",
+        };
+    }
+
+    /// <summary>One color setting per editor, listed under <see cref="Interface_Editor_Rail_Colors_Header"/></summary>
+    public static List<PreferenceItem> Interface_Editor_Rail_Colors()
+    {
+        var items = new List<PreferenceItem>();
+        var order = 4;
+
+        foreach (var (id, labelKey) in EditorRail.AllEditors())
+        {
+            var editorId = id;
+
+            items.Add(new PreferenceItem
+            {
+                OrderID = order++,
+                Category = PreferenceCategory.Interface,
+                Spacer = false,
+                InlineName = true,
+
+                Section = SectionCategory.EditorRail,
+
+                // The editor's name, which also makes the row searchable by it
+                Title = labelKey,
+
+                Draw = () => {
+                    CFG.Current.Interface.Interface_Editor_Rail_Colors ??= new Dictionary<string, Vector3>();
+                    var colors = CFG.Current.Interface.Interface_Editor_Rail_Colors;
+
+                    var isSet = colors.TryGetValue(editorId, out var color);
+
+                    if (!isSet)
+                    {
+                        unsafe
+                        {
+                            var text = *ImGui.GetStyleColorVec4(ImGuiCol.Text);
+                            color = new Vector3(text.X, text.Y, text.Z);
+                        }
+                    }
+
+                    // The swatch edits live, so there is no typed value to lose on leaving it
+                    if (ImGui.ColorEdit3("##railColor", ref color,
+                            ImGuiColorEditFlags.NoInputs | ImGuiColorEditFlags.NoLabel))
+                    {
+                        colors[editorId] = color;
+                    }
+
+                    ImGui.SameLine();
+
+                    ImGui.BeginDisabled(!isSet);
+
+                    if (ImGui.Button($"{LOC.Get("PREF_Interface_Editor_Rail_Colors_Reset")}##railColorReset"))
+                        colors.Remove(editorId);
+
+                    ImGui.EndDisabled();
+                }
+            });
+        }
+
+        // Space after the list, as after other settings
+        if (items.Count > 0)
+            items[^1].Spacer = true;
+
+        return items;
+    }
+
+    #endregion
+
+    #region Editor Presentation
+    public static PreferenceItem Interface_Display_Title_Headers()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.EditorPresentation,
+
+            Title = "PREF_Interface_Display_Title_Headers",
+            Description = "PREF_Interface_Display_Title_Headers_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Display_Title_Headers);
+            }
+        };
+    }
+    public static PreferenceItem Interface_Display_Searchbar_Minimize()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.EditorPresentation,
+
+            Title = "PREF_Interface_Display_Searchbar_Minimize",
+            Description = "PREF_Interface_Display_Searchbar_Minimize_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Display_Searchbar_Minimize);
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Vanilla_Highlight()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.EditorPresentation,
+
+            Title = "PREF_Interface_Vanilla_Highlight",
+            Description = "PREF_Interface_Vanilla_Highlight_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Vanilla_Highlight);
             }
         };
     }
@@ -221,7 +442,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.English_Font, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.English_Font, 255);
 
                 ImGui.SameLine();
 
@@ -230,7 +451,40 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.English_Font = path;
+                        CFG.Current.Interface.English_Font = path;
+                        Smithbox.FontRebuildRequest = true;
+                    }
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Arabic_Font()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.Fonts,
+
+            Title = "PREF_Arabic_Font",
+            Description = "PREF_Arabic_Font_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Arabic_Font, 255);
+
+                ImGui.SameLine();
+
+                if (ImGui.Button($"{LOC.Get("PREF_Set_Font")}##setFontAction", DPI.SelectorButtonSize))
+                {
+                    PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
+                    if (File.Exists(path))
+                    {
+                        CFG.Current.Interface.Arabic_Font = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -242,7 +496,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 1,
+            OrderID = 2,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -254,7 +508,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Additional_Font_1, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Additional_Font_1, 255);
 
                 ImGui.SameLine();
 
@@ -263,7 +517,7 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.Additional_Font_1 = path;
+                        CFG.Current.Interface.Additional_Font_1 = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -275,7 +529,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 2,
+            OrderID = 3,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -287,7 +541,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Additional_Font_2, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Additional_Font_2, 255);
 
                 ImGui.SameLine();
 
@@ -296,7 +550,7 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.Additional_Font_2 = path;
+                        CFG.Current.Interface.Additional_Font_2 = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -308,7 +562,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 3,
+            OrderID = 4,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -320,7 +574,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Additional_Font_3, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Additional_Font_3, 255);
 
                 ImGui.SameLine();
 
@@ -329,7 +583,7 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.Additional_Font_3 = path;
+                        CFG.Current.Interface.Additional_Font_3 = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -341,7 +595,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 4,
+            OrderID = 5,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -353,7 +607,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Additional_Font_4, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Additional_Font_4, 255);
 
                 ImGui.SameLine();
 
@@ -362,7 +616,7 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.Additional_Font_4 = path;
+                        CFG.Current.Interface.Additional_Font_4 = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -374,7 +628,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 5,
+            OrderID = 6,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -386,7 +640,7 @@ public class InterfacePrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Additional_Font_5, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Additional_Font_5, 255);
 
                 ImGui.SameLine();
 
@@ -395,7 +649,7 @@ public class InterfacePrefs
                     PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
                     if (File.Exists(path))
                     {
-                        CFG.Current.Additional_Font_5 = path;
+                        CFG.Current.Interface.Additional_Font_5 = path;
                         Smithbox.FontRebuildRequest = true;
                     }
                 }
@@ -421,26 +675,28 @@ public class InterfacePrefs
             Description = "PREF_Theme_Selection_TT",
 
             Draw = () => {
-                var folder = ProjectUtils.GetThemeFolder();
-
-                var files = Directory.EnumerateFiles(folder);
-
-                var themeFiles = new List<string>();
-                foreach (var file in files)
-                {
-                    var filename = Path.GetFileNameWithoutExtension(file);
-                    themeFiles.Add(filename);
-                }
-
                 DPI.ApplyInputWidth();
                 if (ImGui.BeginCombo("##themeSelect", PreferencesUtil.CurrentThemeName))
                 {
+                    // Listed only while the list is open (it read the folder every frame), and a missing themes
+                    // folder gives an empty list rather than an exception
+                    var folder = ProjectUtils.GetThemeFolder();
+
+                    var themeFiles = new List<string>();
+                    if (Directory.Exists(folder))
+                    {
+                        foreach (var file in Directory.EnumerateFiles(folder))
+                        {
+                            themeFiles.Add(Path.GetFileNameWithoutExtension(file));
+                        }
+                    }
+
                     foreach (var entry in themeFiles)
                     {
                         if (ImGui.Selectable(entry, entry == PreferencesUtil.CurrentThemeName))
                         {
                             PreferencesUtil.CurrentThemeName = entry;
-                            CFG.Current.Interface_Selected_Theme = PreferencesUtil.CurrentThemeName;
+                            CFG.Current.Interface.Interface_Selected_Theme = PreferencesUtil.CurrentThemeName;
                             UI.LoadTheme(entry);
                         }
                     }
@@ -457,7 +713,7 @@ public class InterfacePrefs
 
                 if (ImGui.Button($"{LOC.Get("PREF_Theme_Open_Folder")}##themeOpenFolder", DPI.SelectorButtonSize))
                 {
-                    Process.Start("explorer.exe", Path.Join(AppContext.BaseDirectory, "Assets", "Themes")); 
+                    StudioCore.Platforms.PlatformServices.Current.OpenFolder(Path.Join(AppContext.BaseDirectory, "Assets", "Themes")); 
                 }
             }
         };
@@ -683,6 +939,19 @@ public class InterfacePrefs
                     $"{LOC.Get("PREF_CE_ImGui_Input_DiffCompare_Background")}##ImGui_Input_DiffCompare_Background",
                     ref UI.Current.ImGui_Input_DiffCompare_Background, flags);
 
+                // Vanilla Comparison
+                GUI.SimpleHeader(
+                    LOC.Get("PREF_Theme_Editor_Vanilla"),
+                    LOC.Get("PREF_Theme_Editor_Vanilla_TT"));
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Vanilla_Modified_Text")}##ImGui_Vanilla_Modified_Text",
+                    ref UI.Current.ImGui_Vanilla_Modified_Text, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Vanilla_Added_Text")}##ImGui_Vanilla_Added_Text",
+                    ref UI.Current.ImGui_Vanilla_Added_Text, flags);
+
                 // Backgrounds
                 GUI.SimpleHeader(
                     LOC.Get("PREF_Theme_Editor_Backgrounds"),
@@ -691,6 +960,10 @@ public class InterfacePrefs
                 ImGui.ColorEdit4(
                     $"{LOC.Get("PREF_CE_ParamRowDiffBackgroundColor")}##ParamRowDiffBackgroundColor",
                     ref UI.Current.ParamRowDiffBackgroundColor, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ParamRowModifiedFilterBackgroundColor")}##ParamRowModifiedFilterBackgroundColor",
+                    ref UI.Current.ParamRowModifiedFilterBackgroundColor, flags);
 
                 ImGui.ColorEdit4(
                     $"{LOC.Get("PREF_CE_ParamDiffBackgroundColor")}##ParamDiffBackgroundColor",
@@ -774,6 +1047,10 @@ public class InterfacePrefs
                     ref UI.Current.ImGui_PrimaryChanged_Text, flags);
 
                 ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_ModifiedFilter_Text")}##ImGui_ModifiedFilter_Text",
+                    ref UI.Current.ImGui_ModifiedFilter_Text, flags);
+
+                ImGui.ColorEdit4(
                     $"{LOC.Get("PREF_CE_ImGui_ParamRow_Text")}##ImGui_ParamRow_Text",
                     ref UI.Current.ImGui_ParamRow_Text, flags);
 
@@ -781,13 +1058,29 @@ public class InterfacePrefs
                     $"{LOC.Get("PREF_CE_ImGui_AliasName_Text")}##ImGui_AliasName_Text",
                     ref UI.Current.ImGui_AliasName_Text, flags);
 
-                ImGui.ColorEdit4(
-                    $"{LOC.Get("PREF_CE_ImGui_TextEditor_ModifiedTextEntry_Text")}##ImGui_TextEditor_ModifiedTextEntry_Text",
-                    ref UI.Current.ImGui_TextEditor_ModifiedTextEntry_Text, flags);
+                // The Text Editor's modified / unique entry colours, the Texture Editor's project-file colour and
+                // the Gparam Editor's previewable colour are gone: list colours are the shared Vanilla Comparison
+                // pair (previewable is a tooltip note). Their UI fields stay so saved themes still load.
 
                 ImGui.ColorEdit4(
-                    $"{LOC.Get("PREF_CE_ImGui_TextEditor_UniqueTextEntry_Text")}##ImGui_TextEditor_UniqueTextEntry_Text",
-                    ref UI.Current.ImGui_TextEditor_UniqueTextEntry_Text, flags);
+                    $"{LOC.Get("PREF_CE_ImGui_TextureEditor_ModifiedFile_Text")}##ImGui_TextureEditor_ModifiedFile_Text",
+                    ref UI.Current.ImGui_TextureEditor_ModifiedFile_Text, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_TextureEditor_Cell")}##ImGui_TextureEditor_Cell",
+                    ref UI.Current.ImGui_TextureEditor_Cell, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_TextureEditor_Cell_Hovered")}##ImGui_TextureEditor_Cell_Hovered",
+                    ref UI.Current.ImGui_TextureEditor_Cell_Hovered, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_TextureEditor_Cell_Selected")}##ImGui_TextureEditor_Cell_Selected",
+                    ref UI.Current.ImGui_TextureEditor_Cell_Selected, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_TextureEditor_Cell_Half")}##ImGui_TextureEditor_Cell_Half",
+                    ref UI.Current.ImGui_TextureEditor_Cell_Half, flags);
 
                 // Logger
                 GUI.SimpleHeader(

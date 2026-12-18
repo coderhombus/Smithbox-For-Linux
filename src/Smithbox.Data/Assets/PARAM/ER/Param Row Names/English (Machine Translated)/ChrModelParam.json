@@ -1,0 +1,1643 @@
+{
+  "Name": "ChrModelParam",
+  "Entries": [
+    {
+      "ID": 100,
+      "Entries": [
+        "Group Patrol Dummy Leader"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Carriage Dummy"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Catapult Dummy"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Site of Grace Dummy"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Wolf-Headed Warrior"
+      ]
+    },
+    {
+      "ID": 2030,
+      "Entries": [
+        "Fertile Rennala"
+      ]
+    },
+    {
+      "ID": 2031,
+      "Entries": [
+        "Fertile Rennala (Post-HU)"
+      ]
+    },
+    {
+      "ID": 2040,
+      "Entries": [
+        "Rennala\u0027s Children"
+      ]
+    },
+    {
+      "ID": 2041,
+      "Entries": [
+        "Rot Larva"
+      ]
+    },
+    {
+      "ID": 2050,
+      "Entries": [
+        "Ranni the Witch"
+      ]
+    },
+    {
+      "ID": 2051,
+      "Entries": [
+        "Ranni the Witch (Remains)"
+      ]
+    },
+    {
+      "ID": 2060,
+      "Entries": [
+        "World Worm (2 Fingers)"
+      ]
+    },
+    {
+      "ID": 2070,
+      "Entries": [
+        "World Worm (3 Fingers)"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Black Knife Assassin"
+      ]
+    },
+    {
+      "ID": 2110,
+      "Entries": [
+        "Maliketh the Black Blade"
+      ]
+    },
+    {
+      "ID": 2120,
+      "Entries": [
+        "Arbiter Malenia"
+      ]
+    },
+    {
+      "ID": 2130,
+      "Entries": [
+        "Margit the Fell Omen"
+      ]
+    },
+    {
+      "ID": 2131,
+      "Entries": [
+        "Margit the Fell Omen (Human Corpse)"
+      ]
+    },
+    {
+      "ID": 2140,
+      "Entries": [
+        "Omens"
+      ]
+    },
+    {
+      "ID": 2150,
+      "Entries": [
+        "Wisp"
+      ]
+    },
+    {
+      "ID": 2160,
+      "Entries": [
+        "Wedge Man (Male)"
+      ]
+    },
+    {
+      "ID": 2170,
+      "Entries": [
+        "Wedge Man (Female)"
+      ]
+    },
+    {
+      "ID": 2180,
+      "Entries": [
+        "Marika"
+      ]
+    },
+    {
+      "ID": 2190,
+      "Entries": [
+        "Collapsed Marika"
+      ]
+    },
+    {
+      "ID": 2191,
+      "Entries": [
+        "Collapsed Marika (Remains)"
+      ]
+    },
+    {
+      "ID": 2200,
+      "Entries": [
+        "Collapsed Marika (Post-HU)"
+      ]
+    },
+    {
+      "ID": 2270,
+      "Entries": [
+        "[FDP] Death-Stench Crab"
+      ]
+    },
+    {
+      "ID": 2271,
+      "Entries": [
+        "[FDP] Death-Stench Crab (Small)"
+      ]
+    },
+    {
+      "ID": 2272,
+      "Entries": [
+        "Death-Stench Crab (Death Element)"
+      ]
+    },
+    {
+      "ID": 2273,
+      "Entries": [
+        "Death-Stench Crab (Small) (Death Element)"
+      ]
+    },
+    {
+      "ID": 2274,
+      "Entries": [
+        "Death-Stench Crab (Homunculus)"
+      ]
+    },
+    {
+      "ID": 2275,
+      "Entries": [
+        "Death-Stench Crab (Small) (Homunculus)"
+      ]
+    },
+    {
+      "ID": 2276,
+      "Entries": [
+        "Death-Stench Crab (Instant Death Element)"
+      ]
+    },
+    {
+      "ID": 2277,
+      "Entries": [
+        "Death-Stench Crab (Small) (Instant Death Element)"
+      ]
+    },
+    {
+      "ID": 2500,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Lost Race_Soldier"
+      ]
+    },
+    {
+      "ID": 3010,
+      "Entries": [
+        "Lost Race_Knight"
+      ]
+    },
+    {
+      "ID": 3020,
+      "Entries": [
+        "Lost Race_Soldier (Greataxe)"
+      ]
+    },
+    {
+      "ID": 3050,
+      "Entries": [
+        "Old Veteran General"
+      ]
+    },
+    {
+      "ID": 3060,
+      "Entries": [
+        "Buried Skeleton (Large)"
+      ]
+    },
+    {
+      "ID": 3061,
+      "Entries": [
+        "Buried Skeleton (Great Beast)"
+      ]
+    },
+    {
+      "ID": 3070,
+      "Entries": [
+        "Man-Eating Hag"
+      ]
+    },
+    {
+      "ID": 3080,
+      "Entries": [
+        "Insect-Man Golem"
+      ]
+    },
+    {
+      "ID": 3100,
+      "Entries": [
+        "Bloodhound Vulture Knight"
+      ]
+    },
+    {
+      "ID": 3150,
+      "Entries": [
+        "Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 3160,
+      "Entries": [
+        "Rune Hunter Knight\u0027s Horse"
+      ]
+    },
+    {
+      "ID": 3170,
+      "Entries": [
+        "Wolf Rider"
+      ]
+    },
+    {
+      "ID": 3171,
+      "Entries": [
+        "Larger Wolf Rider"
+      ]
+    },
+    {
+      "ID": 3180,
+      "Entries": [
+        "Wolf Rider\u0027s Wolf"
+      ]
+    },
+    {
+      "ID": 3181,
+      "Entries": [
+        "Rune Wolf"
+      ]
+    },
+    {
+      "ID": 3200,
+      "Entries": [
+        "Red-Eyed Gypsy"
+      ]
+    },
+    {
+      "ID": 3201,
+      "Entries": [
+        "Red-Eyed Guardian"
+      ]
+    },
+    {
+      "ID": 3202,
+      "Entries": [
+        "Red-Eyed Gypsy (Burnt Corpse)"
+      ]
+    },
+    {
+      "ID": 3210,
+      "Entries": [
+        "Red-Eyed Gypsy\u0027s Donkey"
+      ]
+    },
+    {
+      "ID": 3250,
+      "Entries": [
+        "Tree Sentinel (Deformed)"
+      ]
+    },
+    {
+      "ID": 3251,
+      "Entries": [
+        "Tree Sentinel (Leader)"
+      ]
+    },
+    {
+      "ID": 3252,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)"
+      ]
+    },
+    {
+      "ID": 3300,
+      "Entries": [
+        "Marika\u0027s Direct Line"
+      ]
+    },
+    {
+      "ID": 3320,
+      "Entries": [
+        "Marika\u0027s Direct Line (Slime)"
+      ]
+    },
+    {
+      "ID": 3330,
+      "Entries": [
+        "Marika\u0027s Direct Line (Mother Slime)"
+      ]
+    },
+    {
+      "ID": 3350,
+      "Entries": [
+        "Crystal Tribe"
+      ]
+    },
+    {
+      "ID": 3360,
+      "Entries": [
+        "Ancestor Worshipper (Male)"
+      ]
+    },
+    {
+      "ID": 3361,
+      "Entries": [
+        "Ancestor Worshipper (Male)_Poison"
+      ]
+    },
+    {
+      "ID": 3370,
+      "Entries": [
+        "Ancestor Worshipper (Female)"
+      ]
+    },
+    {
+      "ID": 3371,
+      "Entries": [
+        "Ancestor Worshipper (Female)_Poison"
+      ]
+    },
+    {
+      "ID": 3400,
+      "Entries": [
+        "Gladiator"
+      ]
+    },
+    {
+      "ID": 3450,
+      "Entries": [
+        "Children of Radagon"
+      ]
+    },
+    {
+      "ID": 3451,
+      "Entries": [
+        "Children of Radagon (Scales)"
+      ]
+    },
+    {
+      "ID": 3460,
+      "Entries": [
+        "Children of Radagon (Lion)"
+      ]
+    },
+    {
+      "ID": 3470,
+      "Entries": [
+        "Frogman"
+      ]
+    },
+    {
+      "ID": 3471,
+      "Entries": [
+        "Frogman (Large)"
+      ]
+    },
+    {
+      "ID": 3500,
+      "Entries": [
+        "Buried Skeleton"
+      ]
+    },
+    {
+      "ID": 3510,
+      "Entries": [
+        "New Skeleton"
+      ]
+    },
+    {
+      "ID": 3550,
+      "Entries": [
+        "Demon Blood Believer"
+      ]
+    },
+    {
+      "ID": 3560,
+      "Entries": [
+        "Godskin Priest"
+      ]
+    },
+    {
+      "ID": 3570,
+      "Entries": [
+        "Godskin Priest (Another)"
+      ]
+    },
+    {
+      "ID": 3600,
+      "Entries": [
+        "Light Walker/Dark Walker"
+      ]
+    },
+    {
+      "ID": 3610,
+      "Entries": [
+        "Moon Attendants"
+      ]
+    },
+    {
+      "ID": 3620,
+      "Entries": [
+        "Moon Attendants (Tall)"
+      ]
+    },
+    {
+      "ID": 3630,
+      "Entries": [
+        "Moon Attendants (Fat)"
+      ]
+    },
+    {
+      "ID": 3640,
+      "Entries": [
+        "Moon Attendants (Unique)"
+      ]
+    },
+    {
+      "ID": 3650,
+      "Entries": [
+        "Worm-Eaten Race"
+      ]
+    },
+    {
+      "ID": 3660,
+      "Entries": [
+        "Rune Slave"
+      ]
+    },
+    {
+      "ID": 3661,
+      "Entries": [
+        "Rotten Hollow"
+      ]
+    },
+    {
+      "ID": 3662,
+      "Entries": [
+        "Rotten Hollow (Large)"
+      ]
+    },
+    {
+      "ID": 3664,
+      "Entries": [
+        "Tomb Shadow"
+      ]
+    },
+    {
+      "ID": 3665,
+      "Entries": [
+        "Rune Slave (Gatekeeper NPC)"
+      ]
+    },
+    {
+      "ID": 3666,
+      "Entries": [
+        "Gold Mask Beggar"
+      ]
+    },
+    {
+      "ID": 3670,
+      "Entries": [
+        "Cripple"
+      ]
+    },
+    {
+      "ID": 3700,
+      "Entries": [
+        "Perfumer Sorcerer"
+      ]
+    },
+    {
+      "ID": 3701,
+      "Entries": [
+        "Perfumer Sorcerer (Court)"
+      ]
+    },
+    {
+      "ID": 3702,
+      "Entries": [
+        "Glintstone Sorcerer"
+      ]
+    },
+    {
+      "ID": 3703,
+      "Entries": [
+        "Page"
+      ]
+    },
+    {
+      "ID": 3704,
+      "Entries": [
+        "Stray Glintstone Sorcerer"
+      ]
+    },
+    {
+      "ID": 3710,
+      "Entries": [
+        "Crystal Sorcerers (Blue)"
+      ]
+    },
+    {
+      "ID": 3720,
+      "Entries": [
+        "Crystal Sorcerers (Red)"
+      ]
+    },
+    {
+      "ID": 3730,
+      "Entries": [
+        "Sorcerer Orb"
+      ]
+    },
+    {
+      "ID": 3750,
+      "Entries": [
+        "Rune Eater"
+      ]
+    },
+    {
+      "ID": 3800,
+      "Entries": [
+        "Cleanrot Knights"
+      ]
+    },
+    {
+      "ID": 3810,
+      "Entries": [
+        "Rot Kindred"
+      ]
+    },
+    {
+      "ID": 3850,
+      "Entries": [
+        "Balloon Puppet Soldier"
+      ]
+    },
+    {
+      "ID": 3860,
+      "Entries": [
+        "Flying Puppet Soldier"
+      ]
+    },
+    {
+      "ID": 3900,
+      "Entries": [
+        "Giant\u0027s Fire Monk"
+      ]
+    },
+    {
+      "ID": 3901,
+      "Entries": [
+        "Giant\u0027s Fire Monk (Godskin Garb)"
+      ]
+    },
+    {
+      "ID": 3910,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk"
+      ]
+    },
+    {
+      "ID": 3950,
+      "Entries": [
+        "Children of the Ghouls"
+      ]
+    },
+    {
+      "ID": 3970,
+      "Entries": [
+        "Descendants of the Intelligent Beast"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Nazgul (Attendant)"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "Nazgul (Grub)"
+      ]
+    },
+    {
+      "ID": 4040,
+      "Entries": [
+        "Slug [FDP Small Eclipse Slug]"
+      ]
+    },
+    {
+      "ID": 4050,
+      "Entries": [
+        "Northern Mercenary"
+      ]
+    },
+    {
+      "ID": 4060,
+      "Entries": [
+        "Mercenary\u0027s Horse"
+      ]
+    },
+    {
+      "ID": 4070,
+      "Entries": [
+        "Wolf"
+      ]
+    },
+    {
+      "ID": 4071,
+      "Entries": [
+        "Wolf (Elite)"
+      ]
+    },
+    {
+      "ID": 4080,
+      "Entries": [
+        "Dog Rat"
+      ]
+    },
+    {
+      "ID": 4090,
+      "Entries": [
+        "Dog Rat (Large)"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Gray Demi-Human_Basic"
+      ]
+    },
+    {
+      "ID": 4101,
+      "Entries": [
+        "Gray Demi-Human_Basic (Elite)"
+      ]
+    },
+    {
+      "ID": 4110,
+      "Entries": [
+        "Gray Demi-Human_Small"
+      ]
+    },
+    {
+      "ID": 4120,
+      "Entries": [
+        "Gray Demi-Human_Berserker"
+      ]
+    },
+    {
+      "ID": 4130,
+      "Entries": [
+        "Gray Demi-Human King"
+      ]
+    },
+    {
+      "ID": 4140,
+      "Entries": [
+        "Snake-Snail"
+      ]
+    },
+    {
+      "ID": 4150,
+      "Entries": [
+        "Basilisk"
+      ]
+    },
+    {
+      "ID": 4160,
+      "Entries": [
+        "Hollow Dog (Large)"
+      ]
+    },
+    {
+      "ID": 4161,
+      "Entries": [
+        "Hollow Dog"
+      ]
+    },
+    {
+      "ID": 4162,
+      "Entries": [
+        "Hollow Dog (Large)_Descending Ruins"
+      ]
+    },
+    {
+      "ID": 4163,
+      "Entries": [
+        "Hollow Dog_Descending Ruins"
+      ]
+    },
+    {
+      "ID": 4164,
+      "Entries": [
+        "Hollow Dog (Large)_Blood Element"
+      ]
+    },
+    {
+      "ID": 4165,
+      "Entries": [
+        "Hollow Dog_Blood Element"
+      ]
+    },
+    {
+      "ID": 4166,
+      "Entries": [
+        "Hollow Dog (Large)_Rot"
+      ]
+    },
+    {
+      "ID": 4167,
+      "Entries": [
+        "Hollow Dog_Rot"
+      ]
+    },
+    {
+      "ID": 4170,
+      "Entries": [
+        "Writhing Carrion"
+      ]
+    },
+    {
+      "ID": 4171,
+      "Entries": [
+        "Writhing Carrion (Large)"
+      ]
+    },
+    {
+      "ID": 4180,
+      "Entries": [
+        "Spirit Jellyfish"
+      ]
+    },
+    {
+      "ID": 4190,
+      "Entries": [
+        "Scarab (Large)"
+      ]
+    },
+    {
+      "ID": 4191,
+      "Entries": [
+        "Scarab"
+      ]
+    },
+    {
+      "ID": 4192,
+      "Entries": [
+        "Scarab (Extra Large)"
+      ]
+    },
+    {
+      "ID": 4200,
+      "Entries": [
+        "Bat"
+      ]
+    },
+    {
+      "ID": 4201,
+      "Entries": [
+        "Crone Bat"
+      ]
+    },
+    {
+      "ID": 4210,
+      "Entries": [
+        "Storm Hawk"
+      ]
+    },
+    {
+      "ID": 4220,
+      "Entries": [
+        "Land Octopus"
+      ]
+    },
+    {
+      "ID": 4230,
+      "Entries": [
+        "Land Octopus (Small)"
+      ]
+    },
+    {
+      "ID": 4240,
+      "Entries": [
+        "Fingercreeper"
+      ]
+    },
+    {
+      "ID": 4241,
+      "Entries": [
+        "Fingercreeper (Large)"
+      ]
+    },
+    {
+      "ID": 4250,
+      "Entries": [
+        "Fingercreeper (Small)"
+      ]
+    },
+    {
+      "ID": 4260,
+      "Entries": [
+        "Watchdog Golem"
+      ]
+    },
+    {
+      "ID": 4270,
+      "Entries": [
+        "Old Lion of the Colosseum"
+      ]
+    },
+    {
+      "ID": 4280,
+      "Entries": [
+        "Jar Ant"
+      ]
+    },
+    {
+      "ID": 4281,
+      "Entries": [
+        "Jar Ant (Subspecies)"
+      ]
+    },
+    {
+      "ID": 4290,
+      "Entries": [
+        "Hound of Bolas"
+      ]
+    },
+    {
+      "ID": 4300,
+      "Entries": [
+        "Grave-Robbing Noble"
+      ]
+    },
+    {
+      "ID": 4310,
+      "Entries": [
+        "Wandering Royal Army [Dummy]"
+      ]
+    },
+    {
+      "ID": 4311,
+      "Entries": [
+        "Wandering Royal Army_Stormveil Faction"
+      ]
+    },
+    {
+      "ID": 4312,
+      "Entries": [
+        "Wandering Royal Army_Raya Lucaria Faction"
+      ]
+    },
+    {
+      "ID": 4313,
+      "Entries": [
+        "Wandering Royal Army_Leyndell Faction"
+      ]
+    },
+    {
+      "ID": 4314,
+      "Entries": [
+        "Wandering Royal Army_Plains Faction"
+      ]
+    },
+    {
+      "ID": 4315,
+      "Entries": [
+        "Wandering Royal Army_Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 4316,
+      "Entries": [
+        "Wandering Royal Army_Miquella Faction"
+      ]
+    },
+    {
+      "ID": 4321,
+      "Entries": [
+        "Wandering Lowly Soldier"
+      ]
+    },
+    {
+      "ID": 4340,
+      "Entries": [
+        "Pumpkin Head"
+      ]
+    },
+    {
+      "ID": 4341,
+      "Entries": [
+        "Pumpkin Head_Buddy"
+      ]
+    },
+    {
+      "ID": 4350,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman) [Dummy]"
+      ]
+    },
+    {
+      "ID": 4351,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Stormveil Faction"
+      ]
+    },
+    {
+      "ID": 4352,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Raya Lucaria Faction"
+      ]
+    },
+    {
+      "ID": 4353,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Leyndell Faction"
+      ]
+    },
+    {
+      "ID": 4354,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Plains Faction"
+      ]
+    },
+    {
+      "ID": 4355,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 4356,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Miquella Faction"
+      ]
+    },
+    {
+      "ID": 4358,
+      "Entries": [
+        "Wandering Royal Army (Elite Cavalryman)_Independent Faction"
+      ]
+    },
+    {
+      "ID": 4360,
+      "Entries": [
+        "Wandering Royal Army Horse [Dummy]"
+      ]
+    },
+    {
+      "ID": 4361,
+      "Entries": [
+        "Wandering Royal Army Horse_Stormveil Faction"
+      ]
+    },
+    {
+      "ID": 4362,
+      "Entries": [
+        "Wandering Royal Army Horse_Raya Lucaria Faction"
+      ]
+    },
+    {
+      "ID": 4363,
+      "Entries": [
+        "Wandering Royal Army Horse_Leyndell Faction"
+      ]
+    },
+    {
+      "ID": 4364,
+      "Entries": [
+        "Wandering Royal Army Horse_Plains Faction"
+      ]
+    },
+    {
+      "ID": 4365,
+      "Entries": [
+        "Wandering Royal Army Horse_Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 4368,
+      "Entries": [
+        "Wandering Royal Army Horse_Independent Faction"
+      ]
+    },
+    {
+      "ID": 4370,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier) [Dummy]"
+      ]
+    },
+    {
+      "ID": 4371,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Stormveil Faction"
+      ]
+    },
+    {
+      "ID": 4372,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Raya Lucaria Faction"
+      ]
+    },
+    {
+      "ID": 4373,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Leyndell Faction"
+      ]
+    },
+    {
+      "ID": 4374,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Plains Faction"
+      ]
+    },
+    {
+      "ID": 4375,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 4376,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Miquella Faction"
+      ]
+    },
+    {
+      "ID": 4377,
+      "Entries": [
+        "Wandering Royal Army (Foot Soldier)_Cave Soldier"
+      ]
+    },
+    {
+      "ID": 4380,
+      "Entries": [
+        "Destruction Believer (Meteor Callers)"
+      ]
+    },
+    {
+      "ID": 4381,
+      "Entries": [
+        "Destruction Believer (Fire Believer)"
+      ]
+    },
+    {
+      "ID": 4382,
+      "Entries": [
+        "Hollow Miner (Ore Carver)"
+      ]
+    },
+    {
+      "ID": 4383,
+      "Entries": [
+        "Hollow Miner (Gem Carver)"
+      ]
+    },
+    {
+      "ID": 4384,
+      "Entries": [
+        "Hollow Miner (Gem Carver/Large)"
+      ]
+    },
+    {
+      "ID": 4385,
+      "Entries": [
+        "Poison-Rot Believer"
+      ]
+    },
+    {
+      "ID": 4420,
+      "Entries": [
+        "Marsh Crayfish"
+      ]
+    },
+    {
+      "ID": 4421,
+      "Entries": [
+        "Frozen Crayfish"
+      ]
+    },
+    {
+      "ID": 4430,
+      "Entries": [
+        "Living Stone"
+      ]
+    },
+    {
+      "ID": 4440,
+      "Entries": [
+        "Land Squirt"
+      ]
+    },
+    {
+      "ID": 4441,
+      "Entries": [
+        "Land Squirt (Large)"
+      ]
+    },
+    {
+      "ID": 4442,
+      "Entries": [
+        "Land Squirt (Large)_Rot"
+      ]
+    },
+    {
+      "ID": 4450,
+      "Entries": [
+        "Walking Mausoleum"
+      ]
+    },
+    {
+      "ID": 4460,
+      "Entries": [
+        "Large Weapon Ganmen"
+      ]
+    },
+    {
+      "ID": 4470,
+      "Entries": [
+        "Rykard\u0027s Kidnapping Weapon"
+      ]
+    },
+    {
+      "ID": 4480,
+      "Entries": [
+        "Rune-Eating Flower"
+      ]
+    },
+    {
+      "ID": 4481,
+      "Entries": [
+        "Rune-Eating Flower (Offshoot)"
+      ]
+    },
+    {
+      "ID": 4482,
+      "Entries": [
+        "Rune-Eating Flower_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 4483,
+      "Entries": [
+        "Rune-Eating Flower (Offshoot)_Rotten Great Tree"
+      ]
+    },
+    {
+      "ID": 4490,
+      "Entries": [
+        "Living Jar"
+      ]
+    },
+    {
+      "ID": 4491,
+      "Entries": [
+        "Living Jar (Small)"
+      ]
+    },
+    {
+      "ID": 4492,
+      "Entries": [
+        "Living Jar (Extra Large)"
+      ]
+    },
+    {
+      "ID": 4500,
+      "Entries": [
+        "Wyvern"
+      ]
+    },
+    {
+      "ID": 4501,
+      "Entries": [
+        "Wyvern (Rot)"
+      ]
+    },
+    {
+      "ID": 4502,
+      "Entries": [
+        "Wyvern (Magic)"
+      ]
+    },
+    {
+      "ID": 4503,
+      "Entries": [
+        "Wyvern (Ice)"
+      ]
+    },
+    {
+      "ID": 4504,
+      "Entries": [
+        "Wyvern (Huge)"
+      ]
+    },
+    {
+      "ID": 4505,
+      "Entries": [
+        "Wyvern (Lesser)"
+      ]
+    },
+    {
+      "ID": 4510,
+      "Entries": [
+        "Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 4511,
+      "Entries": [
+        "Guardian\u0027s Descendant (Instant Death)"
+      ]
+    },
+    {
+      "ID": 4520,
+      "Entries": [
+        "Ancient Dragon"
+      ]
+    },
+    {
+      "ID": 4550,
+      "Entries": [
+        "Wild Dog Tyranno"
+      ]
+    },
+    {
+      "ID": 4560,
+      "Entries": [
+        "Crow Tyranno"
+      ]
+    },
+    {
+      "ID": 4561,
+      "Entries": [
+        "Crow Tyranno (Blood Element)"
+      ]
+    },
+    {
+      "ID": 4570,
+      "Entries": [
+        "Déraciné(Male)"
+      ]
+    },
+    {
+      "ID": 4580,
+      "Entries": [
+        "Déraciné(Female)"
+      ]
+    },
+    {
+      "ID": 4600,
+      "Entries": [
+        "Troll"
+      ]
+    },
+    {
+      "ID": 4601,
+      "Entries": [
+        "Troll (Royal Knight)"
+      ]
+    },
+    {
+      "ID": 4602,
+      "Entries": [
+        "Troll (Yeti)"
+      ]
+    },
+    {
+      "ID": 4603,
+      "Entries": [
+        "Troll (Tunnel)"
+      ]
+    },
+    {
+      "ID": 4604,
+      "Entries": [
+        "Troll (Old Man NPC)"
+      ]
+    },
+    {
+      "ID": 4620,
+      "Entries": [
+        "Predator of Stopped Time, Astel"
+      ]
+    },
+    {
+      "ID": 4630,
+      "Entries": [
+        "Runebear"
+      ]
+    },
+    {
+      "ID": 4640,
+      "Entries": [
+        "Serpent Spirit"
+      ]
+    },
+    {
+      "ID": 4650,
+      "Entries": [
+        "The Desolator"
+      ]
+    },
+    {
+      "ID": 4660,
+      "Entries": [
+        "Highroad Guardian"
+      ]
+    },
+    {
+      "ID": 4670,
+      "Entries": [
+        "Ancestral Spirit"
+      ]
+    },
+    {
+      "ID": 4680,
+      "Entries": [
+        "Meteoric Iron Beast"
+      ]
+    },
+    {
+      "ID": 4690,
+      "Entries": [
+        "Grafted Spider"
+      ]
+    },
+    {
+      "ID": 4710,
+      "Entries": [
+        "King of Ghouls"
+      ]
+    },
+    {
+      "ID": 4711,
+      "Entries": [
+        "King of Ghouls (Corpse)"
+      ]
+    },
+    {
+      "ID": 4720,
+      "Entries": [
+        "Beast-Clad Godfrey"
+      ]
+    },
+    {
+      "ID": 4721,
+      "Entries": [
+        "Beast-Clad Godfrey (Post-HU)"
+      ]
+    },
+    {
+      "ID": 4730,
+      "Entries": [
+        "Radahn of the Scrawny Horse"
+      ]
+    },
+    {
+      "ID": 4750,
+      "Entries": [
+        "The Grafted King"
+      ]
+    },
+    {
+      "ID": 4751,
+      "Entries": [
+        "The Grafted King (Human Corpse)"
+      ]
+    },
+    {
+      "ID": 4760,
+      "Entries": [
+        "Giant"
+      ]
+    },
+    {
+      "ID": 4770,
+      "Entries": [
+        "Leyndell Gargoyle"
+      ]
+    },
+    {
+      "ID": 4800,
+      "Entries": [
+        "Greater Demon"
+      ]
+    },
+    {
+      "ID": 4801,
+      "Entries": [
+        "Greater Demon (Human Corpse)"
+      ]
+    },
+    {
+      "ID": 4810,
+      "Entries": [
+        "World Tree Demon"
+      ]
+    },
+    {
+      "ID": 4811,
+      "Entries": [
+        "World Tree Demon (Rot)"
+      ]
+    },
+    {
+      "ID": 4820,
+      "Entries": [
+        "Wandering"
+      ]
+    },
+    {
+      "ID": 4910,
+      "Entries": [
+        "King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 4911,
+      "Entries": [
+        "King\u0027s Mole (Large)"
+      ]
+    },
+    {
+      "ID": 4950,
+      "Entries": [
+        "Night King\u0027s Kindred"
+      ]
+    },
+    {
+      "ID": 4960,
+      "Entries": [
+        "Night King\u0027s Kindred (Giant Skeleton)"
+      ]
+    },
+    {
+      "ID": 4980,
+      "Entries": [
+        "Deathbird"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "Wild Animal_Bird (Large)"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Wild Animal_Deer"
+      ]
+    },
+    {
+      "ID": 6031,
+      "Entries": [
+        "Wild Animal_Bear"
+      ]
+    },
+    {
+      "ID": 6040,
+      "Entries": [
+        "Wild Animal_Owl"
+      ]
+    },
+    {
+      "ID": 6050,
+      "Entries": [
+        "Wild Animal_Boar"
+      ]
+    },
+    {
+      "ID": 6060,
+      "Entries": [
+        "Wild Animal_Sheep"
+      ]
+    },
+    {
+      "ID": 6070,
+      "Entries": [
+        "Wild Animal_Sea Crow"
+      ]
+    },
+    {
+      "ID": 6072,
+      "Entries": [
+        "Wild Animal_Carrier Pigeon (Large)"
+      ]
+    },
+    {
+      "ID": 6080,
+      "Entries": [
+        "Wild Animal_Dragonfly"
+      ]
+    },
+    {
+      "ID": 6081,
+      "Entries": [
+        "Wild Animal_Dragonfly (Large)"
+      ]
+    },
+    {
+      "ID": 6082,
+      "Entries": [
+        "Wild Animal_Dragonfly (Huge)"
+      ]
+    },
+    {
+      "ID": 6090,
+      "Entries": [
+        "Wild Animal_Turtle"
+      ]
+    },
+    {
+      "ID": 6091,
+      "Entries": [
+        "Penitent Priest"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "Wild Animal_Springhare"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Buddy_Generic"
+      ]
+    },
+    {
+      "ID": 7100,
+      "Entries": [
+        "Buddy_Unique"
+      ]
+    },
+    {
+      "ID": 8000,
+      "Entries": [
+        "PC\u0027s Horse"
+      ]
+    },
+    {
+      "ID": 8100,
+      "Entries": [
+        "Ballista"
+      ]
+    },
+    {
+      "ID": 8101,
+      "Entries": [
+        "Ballista (Generic)"
+      ]
+    },
+    {
+      "ID": 8110,
+      "Entries": [
+        "Flamethrower"
+      ]
+    },
+    {
+      "ID": 8120,
+      "Entries": [
+        "Chariot"
+      ]
+    }
+  ]
+}

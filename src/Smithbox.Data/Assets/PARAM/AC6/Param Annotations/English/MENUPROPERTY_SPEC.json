@@ -2,62 +2,62 @@
   "Param": "MENUPROPERTY_SPEC",
   "Type": "MENUPROPERTY_SPEC",
   "Name": "MENUPROPERTY_SPEC",
-  "Description": "Determines the data sources for various menu elements.",
+  "Description": "Properties shown in menu stat panels and option menus. The row ID is the property ID; the row sets the caption, icon, help text, comparison, number format, edit control and how the value is read from params.",
   "Fields": [
     {
       "Field": "CaptionTextID",
       "Name": "Caption Text ID",
-      "Description": "The text ID to use for the caption for this element."
+      "Description": "Menu text shown as the property's label."
     },
     {
       "Field": "IconID",
       "Name": "Icon ID",
-      "Description": ""
+      "Description": "Icon shown beside the property. -1: no icon."
     },
     {
       "Field": "RequiredPropertyID",
-      "Name": "Required Property ID",
-      "Description": "The required proprerty ID for this element."
+      "Name": "Requirement Property ID",
+      "Description": "When set, this value is a requirement checked against the current value of the given property (not met when this value is higher), instead of being compared between items. 0: normal comparison."
     },
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": "Determines if a lower or higher value is considered beneficial when two values in UI are compared.\nExample: When comparing weapon stats (beneficial comparisons is blue, non-beneficial is red)."
+      "Description": "How the value is judged when two items are compared. Ignored when Requirement Property ID is set."
     },
     {
       "Field": "FormatType",
       "Name": "Format Type",
-      "Description": "The format type for this element."
+      "Description": "How the value is written in the menu.\n\nWith None, the format follows the value type (1 decimal for decimals, whole number otherwise). The ±number and hyphen options show a sign or placeholder text for zero or negative values. 30 picks the part spec text by the value (none text when below 0). 81 shows value x 100 + 500.\n\nAny value not listed makes the Menu Value Table Param rows starting at this ID turn values into texts."
     },
     {
       "Field": "AdhocCaption",
-      "Name": "Comment",
-      "Description": "The developer comment left for this element."
+      "Name": "Fallback Caption",
+      "Description": "Caption text written directly in the row; shown when Caption Text ID is 0 or less."
     },
     {
       "Field": "HelpTextID",
       "Name": "Description Text ID",
-      "Description": "The text ID to use for the description for this element."
+      "Description": "Help text for this property. Above 0: menu text entry. Below 0: entry with the same number from a second text set. 0: the caption is shown instead."
     },
     {
       "Field": "EditType",
-      "Name": "Edit Type",
-      "Description": "The edit type for this element."
+      "Name": "Edit Control",
+      "Description": "How the property is edited in option menus. With List selection, the choices come from the Menu Value Table Param rows given by Format Type. With Slider, the Slider fields apply."
     },
     {
       "Field": "EditParamBool",
-      "Name": "Slider: Is Looped",
-      "Description": "If ON, the slider will loop around."
+      "Name": "Slider: Wrap Around",
+      "Description": "When on, the slider likely wraps from one end to the other (for example Tilt -180 to 180 and Hue 0 to 360)."
     },
     {
       "Field": "IndexRefParamID",
-      "Name": "Index Reference Parameter ID",
-      "Description": "The index reference parameter for this element."
+      "Name": "Part Menu Display Value Index",
+      "Description": "Reads the value from the part's Menu Display - Value fields at this index (weapons 0 to 31; FCS 0 to 15). -1: not used. Used only when the X/Y extraction gives no value."
     },
     {
       "Field": "ExtractedParamOperaion",
       "Name": "Overall Operation Type",
-      "Description": "The operation to apply after the two extractions. X being extraction value 0, and Y being extraction value 1."
+      "Description": "How the X and Y values are combined. With None, only X is used. With X / Y, there is no value when Y is 0. If Y gives no value, the property has no value."
     },
     {
       "Field": "reserved1",
@@ -67,47 +67,47 @@
     {
       "Field": "EditParam2",
       "Name": "Slider: Adjustment Value",
-      "Description": "The amount the slider will adjust per tick."
+      "Description": "Amount the slider changes per step. Values below 1 count as 1."
     },
     {
       "Field": "EditParam0",
       "Name": "Slider: Minimum Value",
-      "Description": "The minimum value for the slider."
+      "Description": "Lowest value of the slider (Edit Control 2)."
     },
     {
       "Field": "EditParam1",
       "Name": "Slider: Maximum Value",
-      "Description": "The maximum value for the slider."
+      "Description": "Highest value of the slider (Edit Control 2). Above 0 it also caps the value shown for this property, e.g. in stat gauges."
     },
     {
       "Field": "extract0_Target",
       "Name": "X: Target Type",
-      "Description": "The parameters to be extracted."
+      "Description": "Param the X value is read from. With Booster, legs with a built-in booster use the legs' booster. The Hit Bullet options follow the weapon's hit bullet, then that bullet's own hit bullet, ending on the bullet or its Atk Param as the label says."
     },
     {
       "Field": "extract0_MemberType",
       "Name": "X: Primitive Type",
-      "Description": "The primitive type of the parameter to be extracted."
+      "Description": "Data type of the field read for X. Normally filled in automatically with X: Parameter Offset."
     },
     {
       "Field": "extract0_Operation",
       "Name": "X: Operation Type",
-      "Description": "The operation to apply to the extracted parameter value."
+      "Description": "Adjustment applied to the X value, using X: Constant 0 and X: Constant 1."
     },
     {
       "Field": "extract0_MemberTailOffset",
       "Name": "X: Parameter Offset",
-      "Description": "This points to the specific field within the target param pointed to by MENU_PROPERTY_EXTRACT_TARGET_TYPE.\n Convert the field value to hexidecimal, then minus the size of MENU_PROPERTY_EXTRACT_PRIMITIVE_TYPE to get the offset."
+      "Description": "Field read for X from the Target Type param, given as the byte position just past the end of the field (field start plus its type size). -1: no value. Normally filled in automatically."
     },
     {
       "Field": "extract0_Constant0",
       "Name": "X: Constant 0",
-      "Description": "This is the X value used when multiplying the passed parameter value."
+      "Description": "Multiplier (Operation 1) or numerator (Operation 2) for the X value."
     },
     {
       "Field": "extract0_Constant1",
       "Name": "X: Constant 1",
-      "Description": "This is the Y value used when adding to the passed parameter value."
+      "Description": "Amount added to the X value after Operation 1 or 2."
     },
     {
       "Field": "extract0_reserved",
@@ -117,32 +117,32 @@
     {
       "Field": "extract1_Target",
       "Name": "Y: Target Type",
-      "Description": "The parameters to be extracted."
+      "Description": "Param the Y value is read from; same values as X: Target Type. 0: no Y value."
     },
     {
       "Field": "extract1_MemberType",
       "Name": "Y: Primitive Type",
-      "Description": "The primitive type of the parameter to be extracted."
+      "Description": "Data type of the field read for Y. Normally filled in automatically with Y: Parameter Offset."
     },
     {
       "Field": "extract1_Operation",
       "Name": "Y: Operation Type",
-      "Description": "The operation to apply to the extracted parameter value."
+      "Description": "Adjustment applied to the Y value, using Y: Constant 0 and Y: Constant 1."
     },
     {
       "Field": "extract1_MemberTailOffset",
       "Name": "Y: Parameter Offset",
-      "Description": "This points to the specific field within the target param pointed to by MENU_PROPERTY_EXTRACT_TARGET_TYPE.\n Convert the field value to hexidecimal, then minus the size of MENU_PROPERTY_EXTRACT_PRIMITIVE_TYPE to get the offset."
+      "Description": "Field read for Y from the Target Type param, given as the byte position just past the end of the field (field start plus its type size). -1: no value. Normally filled in automatically."
     },
     {
       "Field": "extract1_Constant0",
       "Name": "Y: Constant 0",
-      "Description": "This is the X value used when multiplying the passed parameter value."
+      "Description": "Multiplier (Operation 1) or numerator (Operation 2) for the Y value."
     },
     {
       "Field": "extract1_Constant1",
       "Name": "Y: Constant 1",
-      "Description": "This is the Y value used when adding to the passed parameter value."
+      "Description": "Amount added to the Y value after Operation 1 or 2."
     },
     {
       "Field": "extract1_reserved",

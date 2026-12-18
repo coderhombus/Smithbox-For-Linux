@@ -23,8 +23,16 @@ public class MatDataTransferTool
 
     public void DisplayDropdown()
     {
-        if (ImGui.BeginMenu("Data Transfer"))
+        // Data Transfer
+        if (ImGui.BeginMenu($"{LOC.Get("MAT_Tools_DataTransfer_Header")}##dataTransferMenuHeader"))
         {
+            // Material Merge, in the tool window
+            if (ImGui.MenuItem($"{LOC.Get("MAT_Merge_Menu")}##materialMergeMenu"))
+                View.ToolView.MergeTool.RequestFocus();
+            GUI.Tooltip(LOC.Get("MAT_Merge_Menu_TT"));
+
+            ImGui.Separator();
+
             ImportMenu();
             ExportMenu();
 
@@ -48,11 +56,13 @@ public class MatDataTransferTool
     #region Import
     public void ImportTab()
     {
-        if (ImGui.BeginTabItem($"Import"))
+        // Import
+        if (ImGui.BeginTabItem($"{LOC.Get("MAT_Tools_DataTransfer_Tab_Import")}##importTab"))
         {
-            GUI.WrappedText("Use this section to import JSON data, applying the data to your current project.");
+            GUI.WrappedText(LOC.Get("MAT_Tools_DataTransfer_Import_Hint"));
 
-            // TODO
+            // Export and import are on each material, in the File List (MatDataTransfer)
+            ImGui.TextDisabled(LOC.Get("MAT_Transfer_Menu_Hint"));
 
             ImGui.EndTabItem();
         }
@@ -60,9 +70,11 @@ public class MatDataTransferTool
 
     public void ImportMenu()
     {
-        if (ImGui.BeginMenu("Import"))
+        // Import
+        if (ImGui.BeginMenu($"{LOC.Get("MAT_Tools_DataTransfer_Header_Import")}##importHeader"))
         {
-            // TODO
+            // Export and import are on each material, in the File List (MatDataTransfer)
+            ImGui.TextDisabled(LOC.Get("MAT_Transfer_Menu_Hint"));
 
             ImGui.EndMenu();
         }
@@ -72,11 +84,13 @@ public class MatDataTransferTool
     #region Export
     public void ExportTab()
     {
-        if (ImGui.BeginTabItem($"Export"))
+        // Export
+        if (ImGui.BeginTabItem($"{LOC.Get("MAT_Tools_DataTransfer_Tab_Export")}##exportTab"))
         {
-            GUI.WrappedText("Use this section to export JSON data from your current project.");
+            GUI.WrappedText(LOC.Get("MAT_Tools_DataTransfer_Export_Hint"));
 
-            // TODO
+            // Export and import are on each material, in the File List (MatDataTransfer)
+            ImGui.TextDisabled(LOC.Get("MAT_Transfer_Menu_Hint"));
 
             ImGui.EndTabItem();
         }
@@ -84,9 +98,23 @@ public class MatDataTransferTool
 
     public void ExportMenu()
     {
-        if (ImGui.BeginMenu("Export"))
+        // Export
+        if (ImGui.BeginMenu($"{LOC.Get("MAT_Tools_DataTransfer_Header_Export")}##exportHeader"))
         {
-            // TODO
+            // Every modified material, as one set for Material Merge
+            if (ImGui.MenuItem($"{LOC.Get("MAT_Transfer_Export_Modified")}##exportModified"))
+                MatDataTransfer.ExportModified(View, null);
+            GUI.Tooltip(LOC.Get("MAT_Transfer_Export_Modified_TT"));
+
+            var binder = View.Selection.SelectedBinder;
+            if (ImGui.MenuItem($"{LOC.Get("MAT_Transfer_Export_Modified_Binder", binder?.Name ?? "")}##exportModifiedBinder", "", false, binder != null))
+                MatDataTransfer.ExportModified(View, binder);
+            GUI.Tooltip(LOC.Get("MAT_Transfer_Export_Modified_Binder_TT"));
+
+            ImGui.Separator();
+
+            // Export and import of one material are on each material, in the File List (MatDataTransfer)
+            ImGui.TextDisabled(LOC.Get("MAT_Transfer_Menu_Hint"));
 
             ImGui.EndMenu();
         }

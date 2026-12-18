@@ -10,7 +10,7 @@ namespace StudioCore.Renderer;
 public class VulkanGraphicsContext : IGraphicsContext
 {
     private const bool UseRenderdoc = false;
-    public static RenderDoc RenderDocManager;
+    public static readonly RenderDoc RenderDocManager;
     private readonly bool _colorSrgb = false;
     private GraphicsDevice _gd;
 
@@ -40,23 +40,33 @@ public class VulkanGraphicsContext : IGraphicsContext
 
         WindowCreateInfo windowCI = new()
         {
-            X = CFG.Current.GFX_Display_X,
-            Y = CFG.Current.GFX_Display_Y,
-            WindowWidth = CFG.Current.GFX_Display_Width,
-            WindowHeight = CFG.Current.GFX_Display_Height,
+            X = RenderSettings.Graphics.GFX_Display_X,
+            Y = RenderSettings.Graphics.GFX_Display_Y,
+            WindowWidth = RenderSettings.Graphics.GFX_Display_Width,
+            WindowHeight = RenderSettings.Graphics.GFX_Display_Height,
             WindowInitialState = WindowState.Maximized
         };
+        WindowPlacement.Sanitize(ref windowCI);
+
         GraphicsDeviceOptions gdOptions = new(false, VkFormat.D32Sfloat, true, true, true, _colorSrgb);
 
 #if DEBUG
         gdOptions.Debug = true;
 #endif
 
-        VeldridStartup.CreateWindowAndGraphicsDevice(
-            windowCI,
-            gdOptions,
-            out _window,
-            out _gd);
+        _window = VeldridStartup.CreateWindow(ref windowCI);
+
+        // A window started minimized (such as from a shortcut set to run minimized) has no area, and a swapchain
+        // can't be created for it, so it is brought up before the graphics device is created
+        if (_window.WindowState == WindowState.Minimized)
+        {
+            _window.WindowState = WindowState.Maximized;
+            Sdl2Events.ProcessEvents();
+            _window.PumpEvents();
+        }
+
+        _gd = VeldridStartup.CreateGraphicsDevice(_window, gdOptions);
+
         _window.Resized += () => _windowResized = true;
         _window.Moved += p => _windowMoved = true;
 
@@ -64,8 +74,8 @@ public class VulkanGraphicsContext : IGraphicsContext
 
         ResourceFactory factory = _gd.ResourceFactory;
         _imGuiRenderer = new VulkanImGuiRenderer(_gd, _gd.SwapchainFramebuffer.OutputDescription,
-            CFG.Current.GFX_Display_Width,
-            CFG.Current.GFX_Display_Height, ColorSpaceHandling.Legacy);
+            RenderSettings.Graphics.GFX_Display_Width,
+            RenderSettings.Graphics.GFX_Display_Height, ColorSpaceHandling.Legacy);
     }
 
     public void Draw(ProjectOrchestrator projectManager)
@@ -85,8 +95,8 @@ public class VulkanGraphicsContext : IGraphicsContext
             if (width == 0 || height == 0)
                 return;
 
-            CFG.Current.GFX_Display_Width = width;
-            CFG.Current.GFX_Display_Height = height;
+            RenderSettings.Graphics.GFX_Display_Width = width;
+            RenderSettings.Graphics.GFX_Display_Height = height;
 
             _gd.ResizeMainWindow((uint)width, (uint)height);
             CommandList cl = _gd.ResourceFactory.CreateCommandList();
@@ -102,8 +112,12 @@ public class VulkanGraphicsContext : IGraphicsContext
         if (_windowMoved)
         {
             _windowMoved = false;
-            CFG.Current.GFX_Display_X = x;
-            CFG.Current.GFX_Display_Y = y;
+
+            if (WindowPlacement.ShouldSavePosition(_window))
+            {
+                RenderSettings.Graphics.GFX_Display_X = x;
+                RenderSettings.Graphics.GFX_Display_Y = y;
+            }
         }
 
         CommandList mainWindowCommandList = _gd.ResourceFactory.CreateCommandList(QueueType.Graphics);
@@ -116,6 +130,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         projectManager.Draw(_gd, mainWindowCommandList);
 
         Fence fence = SceneRenderer.Frame(mainWindowCommandList, false);
+
         mainWindowCommandList.SetFullViewport(0);
         mainWindowCommandList.SetFullScissorRects();
         _imGuiRenderer.Render(_gd, mainWindowCommandList);
@@ -123,6 +138,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         SceneRenderer.SubmitPostDrawCommandLists();
 
         _gd.SwapBuffers();
+
     }
 
     public void Dispose()
@@ -132,6 +148,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         MainWindowFramebuffer?.Dispose();
         //MainWindowResourceSet?.Dispose();
         _gd?.Dispose();
+        GC.SuppressFinalize(this);
     }
 
     private void RecreateWindowFramebuffers(CommandList cl)

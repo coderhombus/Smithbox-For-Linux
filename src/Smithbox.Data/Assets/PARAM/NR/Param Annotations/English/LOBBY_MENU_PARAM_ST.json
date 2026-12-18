@@ -2,57 +2,67 @@
   "Param": "LOBBY_MENU_PARAM_ST",
   "Type": "LOBBY_MENU_PARAM_ST",
   "Name": "LOBBY_MENU_PARAM_ST",
-  "Description": "",
+  "Description": "Destinations of the Roundtable Hold travel menu (Expeditions, Character Selection, Change Garb ...): names, map icons, warp points and the flags that show them or open their menu on arrival.",
   "Fields": [
     {
-      "Field": "unknown_0",
+      "Field": "disableParam_NT",
+      "Name": "Disable Param - Network Test",
+      "Description": "When on, the row is left out of the network test build."
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableParamReserve2",
       "Name": "",
       "Description": ""
     },
     {
       "Field": "nameId",
       "Name": "Name ID",
-      "Description": "The text to use for the name of this menu."
+      "Description": "Name of this destination (Menu Text) in the Roundtable select menu."
     },
     {
       "Field": "warpPointEntityId",
       "Name": "Warp Point Entity ID",
-      "Description": "Point Entity ID to warp to."
+      "Description": "Entity ID of the point the player is warped to. Also the map pin's position when Map Position Entity ID is 0."
     },
     {
       "Field": "menuAutoOpenEventFlag",
       "Name": "Menu Auto Open Event Flag",
-      "Description": "Flag to automatically open menu upon warping."
+      "Description": "By its name, the event flag that opens this destination's menu automatically after the warp (read through an accessor whose consumer was not followed). 0: none."
     },
     {
       "Field": "appearanceEventFlag",
       "Name": "Appearance Event Flag",
-      "Description": "Flag to display in Roundtable menu."
+      "Description": "The destination is listed in the select menu and on the map only while this event flag is on. 0: always."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon ID"
+      "Description": "Icon of the destination's pin on the Roundtable map. 0: no pin icon."
     },
     {
       "Field": "MapLayer",
-      "Name": "",
-      "Description": ""
+      "Name": "Is Underground Layer",
+      "Description": "1: the pin belongs to the map's lower layer."
     },
     {
       "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Flagged Warp Value",
+      "Description": "Passed to the warp when this destination is picked, but only while event flag 10000926 is on. What it changes is not known."
     },
     {
       "Field": "mapPositionEntityId",
       "Name": "Map Position Entity ID",
-      "Description": "Point Entity ID to place the map icon at."
+      "Description": "Entity ID that places the destination's map pin. 0: use Warp Point Entity ID."
     },
     {
       "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Its effect is not known."
     }
   ]
 }

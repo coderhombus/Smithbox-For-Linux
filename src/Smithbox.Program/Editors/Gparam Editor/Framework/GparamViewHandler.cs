@@ -20,6 +20,10 @@ public class GparamViewHandler
     public GparamEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("GparamEditorView");
+
     public GparamEditorView ViewToClose = null;
 
     public GparamViewHandler(GparamEditorScreen editor, ProjectEntry project)
@@ -35,13 +39,13 @@ public class GparamViewHandler
 
     public void DisplayMenu()
     {
-        if (ImGui.MenuItem("Add New View", false))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_New_View")}##addNewView", false))
         {
             AddView();
         }
 
         var canClose = CountViews() > 1;
-        if (ImGui.MenuItem("Close Current View", false, canClose))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_Current_View")}##closeCurrentView", false, canClose))
         {
             if (CountViews() > 1)
             {
@@ -74,6 +78,7 @@ public class GparamViewHandler
             TexViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -86,7 +91,14 @@ public class GparamViewHandler
             return false;
         }
 
+        // The map the view's viewport shows is its own, so it goes with it
+        view.Universe.UnloadMap();
+        view.Universe.Environment.Dispose();
+
         TexViews[view.ViewIndex] = null;
+
+        // Its render pipeline's queues would otherwise keep running every frame, and its GPU targets stay allocated
+        view.Dispose();
 
         if (view == ActiveView || ActiveView == null)
         {
@@ -94,6 +106,17 @@ public class GparamViewHandler
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Releases every view's viewport, for the project closing
+    /// </summary>
+    public void DisposeViews()
+    {
+        foreach (var view in TexViews)
+        {
+            view?.Dispose();
+        }
     }
 
     public int CountViews()
@@ -112,25 +135,26 @@ public class GparamViewHandler
                 continue;
             }
 
-            var displayTitle = "Active View";
+            var displayTitle = LOC.Get("EDITOR_Active_View");
 
             if (view != activeView)
             {
-                displayTitle = "Inactive View";
+                displayTitle = LOC.Get("EDITOR_Inactive_View");
             }
 
             displayTitle = $"{displayTitle} [{view.ViewIndex}]";
 
-            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f), ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f) * DPI.UIScale(), ImGuiCond.FirstUseEver);
 
             if (CountViews() == 1)
             {
-                displayTitle = "Active View";
+                displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_GparamEditor);
-            if (ImGui.Begin($@"{displayTitle}###GparamEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            // No background, as the viewport is drawn behind the windows
+            if (ImGui.Begin($@"{displayTitle}###GparamEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {
@@ -139,7 +163,7 @@ public class GparamViewHandler
 
                 if (ImGui.BeginPopupContextItem())
                 {
-                    if (ImGui.MenuItem("Add View"))
+                    if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_View")}##addView"))
                     {
                         AddNewView = true;
                     }
@@ -147,7 +171,7 @@ public class GparamViewHandler
                     // Don't let the user close if their is only 1 view
                     if (CountViews() > 1)
                     {
-                        if (ImGui.MenuItem("Close View"))
+                        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_View")}##closeView"))
                         {
                             ViewToClose = view;
                         }
@@ -157,7 +181,11 @@ public class GparamViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_GparamEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_GparamEditorView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

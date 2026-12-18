@@ -28,7 +28,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Annotations\{type}";
+        var annotationsRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Annotations");
+        if (annotationsRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(annotationsRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -74,7 +78,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Annotations\{type}";
+        var annotationsRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Annotations");
+        if (annotationsRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(annotationsRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -139,7 +147,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -218,7 +230,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
 
         if (!Directory.Exists(outputFolder))
@@ -267,7 +283,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -291,7 +311,8 @@ public static class ParamMetadata
 
             var output = SerializeToXmlWithoutAltNameAndWiki(meta);
 
-            File.WriteAllText(outputPath, output, Encoding.Unicode);
+            // UTF-8 (with BOM): UTF-16 files are treated as binary by git, so they show no diff
+            File.WriteAllText(outputPath, output, new UTF8Encoding(true));
         }
     }
 
@@ -325,6 +346,9 @@ public static class ParamMetadata
 
         if (!string.IsNullOrEmpty(meta.FieldLayout))
             self.SetAttribute("FieldLayout", meta.FieldLayout);
+
+        if (!string.IsNullOrEmpty(meta.Notice))
+            self.SetAttribute("Notice", meta.Notice);
 
         if (meta.AlternateOrder != null)
             self.SetAttribute("AlternativeOrder", string.Join(", ", meta.AlternateOrder));
@@ -499,11 +523,17 @@ public static class ParamMetadata
         }
 
         // Pretty-print
-        using var sw = new StringWriter();
+        // UTF-8 writer so the declaration says utf-8 (a plain StringWriter declares utf-16)
+        using var sw = new Utf8StringWriter();
         using var xw = XmlWriter.Create(sw, new XmlWriterSettings { Indent = true });
         doc.WriteTo(xw);
         xw.Flush();
         return sw.ToString();
+    }
+
+    private sealed class Utf8StringWriter : StringWriter
+    {
+        public override Encoding Encoding => Encoding.UTF8;
     }
 
     private static string SanitizeFieldName(string internalName)

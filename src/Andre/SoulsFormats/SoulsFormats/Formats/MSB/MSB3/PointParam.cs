@@ -312,7 +312,7 @@ namespace SoulsFormats
             /// <summary>
             /// Controls whether the event is present in different ceremonies. Maybe only used for Messages?
             /// </summary>
-            public uint MapStudioLayer { get; set; }
+            public uint MapStudioLayer { get; set; } = 0xFFFFFFFF;
 
             /// <summary>
             /// Center of the region.
@@ -337,6 +337,7 @@ namespace SoulsFormats
             /// <summary>
             /// Region is inactive unless this part is drawn; null for always active.
             /// </summary>
+            [MSBReference(ReferenceType = typeof(Part))]
             public string ActivationPartName { get; set; }
             public int ActivationPartIndex { get; set; }
 

@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
@@ -104,33 +104,33 @@ public class TextLanguageSyncTool
         {
             ImGui.Checkbox(
                 $"{LOC.Get("TEXT_LanguageSync_Checkbox_Include_Default")}##includeDefault",
-                ref CFG.Current.TextEditor_LanguageSync_IncludeDefaultEntries);
+                ref CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeDefaultEntries);
             GUI.Tooltip(LOC.Get("TEXT_LanguageSync_Checkbox_Include_Default_TT"));
 
             ImGui.Checkbox(
                 $"{LOC.Get("TEXT_LanguageSync_Checkbox_Include_Added")}##includeAdded",
-                ref CFG.Current.TextEditor_LanguageSync_IncludeUniqueEntries);
+                ref CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeUniqueEntries);
             GUI.Tooltip(LOC.Get("TEXT_LanguageSync_Checkbox_Include_Added_TT"));
 
             ImGui.Checkbox(
                 $"{LOC.Get("TEXT_LanguageSync_Checkbox_Include_Modified")}##includeModified",
-                ref CFG.Current.TextEditor_LanguageSync_IncludeModifiedEntries);
+                ref CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeModifiedEntries);
             GUI.Tooltip(LOC.Get("TEXT_LanguageSync_Checkbox_Include_Modified_TT"));
 
             ImGui.Checkbox(
                 $"{LOC.Get("TEXT_LanguageSync_Checkbox_Apply_Prefix")}##applyPrefix",
-                ref CFG.Current.TextEditor_Language_Sync_Apply_Prefix);
+                ref CFG.Current.TextEditor.TextEditor_Language_Sync_Apply_Prefix);
             GUI.Tooltip(LOC.Get("TEXT_LanguageSync_Checkbox_Apply_Prefix_TT"));
         }
 
-        if (CFG.Current.TextEditor_Language_Sync_Apply_Prefix)
+        if (CFG.Current.TextEditor.TextEditor_Language_Sync_Apply_Prefix)
         {
             GUI.Spacer();
             GUI.SimpleHeader(
                 LOC.Get("TEXT_LanguageSync_Header_Sync_Prefix"),
                 LOC.Get("TEXT_LanguageSync_Header_Sync_Prefix_TT"));
 
-            GUI.SinglelineTextInput("##prefixTextInput", ref CFG.Current.TextEditor_Language_Sync_Prefix);
+            GUI.SinglelineTextInput("##prefixTextInput", ref CFG.Current.TextEditor.TextEditor_Language_Sync_Prefix);
         }
 
         GUI.Spacer();
@@ -168,7 +168,7 @@ public class TextLanguageSyncTool
     {
         if (CurrentSourceLanguage is TextContainerCategory.None)
         {
-            Smithbox.LogError<TextLanguageSyncTool>(LOC.Get("No source language has been selected."));
+            Smithbox.LogError<TextLanguageSyncTool>(LOC.Get("TEXT_LanguageSync_No_Source_Language"));
             return; 
         }
 
@@ -212,7 +212,11 @@ public class TextLanguageSyncTool
             }
         }
 
-        var compandAction = new CompoundAction(actions);
+        // Nothing to sync: don't add an undo step that does nothing
+        if (actions.Count == 0)
+            return;
+
+        var compandAction = new FmgGroupedAction(actions);
         View.ActionManager.ExecuteAction(compandAction);
     }
 
@@ -239,21 +243,21 @@ public class TextLanguageSyncTool
 
                 if (proceed)
                 {
-                    if (CFG.Current.TextEditor_Language_Sync_Display_Primary_Only)
+                    if (CFG.Current.TextEditor.TextEditor_Language_Sync_Display_Primary_Only)
                     {
                         proceed = false;
 
-                        if (syncSrcWrapper.ContainerDisplayCategory == CFG.Current.TextEditor_Primary_Category)
+                        if (syncSrcWrapper.ContainerDisplayCategory == CFG.Current.TextEditor.TextEditor_Primary_Category)
                         {
                             proceed = true;
                         }
                     }
                 }
 
-                if (entry.Value.FmgWrappers == null)
-                {
-                    _ = Project.Handler.TextData.PrimaryBank.LoadFmgWrappersAsync(entry.Value);
-                }
+                // No preload here: this runs every frame while the menu is open, and an async
+                // load per frame would race on the same container. SyncLanguage loads both
+                // containers synchronously when the sync is actually run. (The old preload only
+                // fired on a null list, which BND containers never have, so it never ran.)
 
                 if (syncSrcWrapper.FmgWrappers == null)
                     proceed = false;
@@ -263,7 +267,7 @@ public class TextLanguageSyncTool
                 {
                     var displayName = syncSrcWrapper.FileEntry.Filename;
 
-                    if (CFG.Current.TextEditor_Container_List_Display_Community_Names)
+                    if (CFG.Current.TextEditor.TextEditor_Container_List_Display_Community_Names)
                     {
                         // To get nice DS2 names, apply the FMG display name stuff on the container level
                         if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
@@ -282,11 +286,14 @@ public class TextLanguageSyncTool
                     {
                         var actions = SyncLanguage(syncTargetWrapper, syncSrcWrapper, targetFmgId);
 
-                        var compandAction = new CompoundAction(actions);
-                        View.ActionManager.ExecuteAction(compandAction);
+                        if (actions.Count > 0)
+                        {
+                            var compandAction = new FmgGroupedAction(actions);
+                            View.ActionManager.ExecuteAction(compandAction);
+                        }
                     }
                     GUI.Tooltip(
-                        LOC.Get("TEXT_LanguageSync_Action_Sync_TT", selectableName));
+                        LOC.Get("TEXT_LanguageSync_Action_Sync_From_Category_TT", selectableName));
                 }
             }
 
@@ -295,9 +302,38 @@ public class TextLanguageSyncTool
         GUI.Tooltip(LOC.Get("TEXT_LanguageSync_Header_Sync_With_TT"));
     }
 
+    /// <summary>
+    /// The FMG IDs to sync: null for every FMG (no target given), otherwise the target FMG plus,
+    /// with grouping on, its associated FMGs. The group lookup works on the selected container,
+    /// which is the sync target whenever a single FMG is synced (from the file context menu).
+    /// </summary>
+    private HashSet<int> GetSyncFmgIds(TextContainerWrapper targetContainer, int targetFmgId)
+    {
+        if (targetFmgId == -1)
+            return null;
+
+        var ids = new HashSet<int> { targetFmgId };
+
+        if (CFG.Current.TextEditor.TextEditor_Text_Entry_Enable_Grouped_Entries &&
+            targetContainer == View.Selection.SelectedContainerWrapper)
+        {
+            // Every FMG of the group (up to 10 slots)
+            foreach (var (_, wrapper) in View.EntryGroupManager.GetGroupWrappers(targetFmgId))
+            {
+                ids.Add(wrapper.ID);
+            }
+        }
+
+        return ids;
+    }
+
     private List<EditorAction> SyncLanguage(TextContainerWrapper syncTargetContainerWrapper, TextContainerWrapper syncSrcContainerWrapper, int targetFmgId = -1)
     {
         List<EditorAction> actions = new();
+
+        var addedCount = 0;
+
+        var syncSrcDisplayName = LOC.Get(syncSrcContainerWrapper.ContainerDisplayCategory.GetDisplayName());
 
         if (syncTargetContainerWrapper.FmgWrappers == null || syncTargetContainerWrapper.FmgWrappers.Count == 0)
         {
@@ -309,13 +345,17 @@ public class TextLanguageSyncTool
             Project.Handler.TextData.PrimaryBank.LoadFmgWrappers(syncSrcContainerWrapper);
         }
 
+        // Syncing one FMG also syncs its associated title/summary/description/effect FMGs when
+        // grouping is on (it used to sync only the one FMG, leaving e.g. descriptions behind)
+        var targetFmgIds = GetSyncFmgIds(syncTargetContainerWrapper, targetFmgId);
+
         foreach (var syncTargetWrapper in syncTargetContainerWrapper.FmgWrappers)
         {
 
             foreach (var syncSrcWrapper in syncSrcContainerWrapper.FmgWrappers)
             {
-                if (targetFmgId == -1 && syncTargetWrapper.ID == syncSrcWrapper.ID
-                    || targetFmgId == syncTargetWrapper.ID && targetFmgId == syncSrcWrapper.ID)
+                if (syncTargetWrapper.ID == syncSrcWrapper.ID &&
+                    (targetFmgIds == null || targetFmgIds.Contains(syncTargetWrapper.ID)))
                 {
                     // Get the added/modified entries, comparing the sync source with its vanilla version
                     var vanillaSrcWrapper = GetVanillaSrcWrapper(syncSrcContainerWrapper, syncSrcWrapper);
@@ -324,29 +364,40 @@ public class TextLanguageSyncTool
                     {
                         var result = FmgDifferenceFinder.GetFmgDifferenceResult(View, vanillaSrcWrapper, syncSrcWrapper);
 
+                        var addedBeforeFmg = addedCount;
+
+                        // One ID map per target FMG (first entry wins), instead of a linear scan per source entry
+                        var targetById = new Dictionary<int, FMG.Entry>();
+                        foreach (var targetFmgEntry in syncTargetWrapper.File.Entries)
+                        {
+                            targetById.TryAdd(targetFmgEntry.ID, targetFmgEntry);
+                        }
+
                         foreach (var syncSrcEntry in syncSrcWrapper.File.Entries)
                         {
-                            var parentEntry = syncTargetWrapper.File.Entries.First();
-
                             // Addition
-                            if (CFG.Current.TextEditor_LanguageSync_IncludeUniqueEntries && result.AdditionCache.ContainsKey(syncSrcEntry.ID))
+                            if (CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeUniqueEntries && result.AdditionCache.ContainsKey(syncSrcEntry.ID))
                             {
                                 var newText = result.AdditionCache[syncSrcEntry.ID];
 
                                 // Guard against multiple usage, if the entry ID already exists, we can assume the addition has already occured
-                                if (!syncTargetWrapper.File.Entries.Any(e => e.ID == syncSrcEntry.ID))
+                                if (!targetById.ContainsKey(syncSrcEntry.ID))
                                 {
                                     var newEntry = new FMG.Entry(syncTargetWrapper.File, syncSrcEntry.ID, newText);
+                                    targetById[syncSrcEntry.ID] = newEntry;
+                                    addedCount++;
 
+                                    // newEntry's Parent is the target FMG, so it doubles as the source entry.
+                                    // (Using Entries.First() here threw on an empty target FMG.)
                                     actions.Add(
-                                        new AddFmgEntry(View, syncTargetContainerWrapper, parentEntry, newEntry, syncSrcEntry.ID));
+                                        new AddFmgEntry(View, syncTargetContainerWrapper, newEntry, newEntry, syncSrcEntry.ID));
                                 }
                                 // If already added, handle like a modified entry
                                 else
                                 {
-                                    var targetEntry = syncTargetWrapper.File.Entries.FirstOrDefault(e => e.ID == syncSrcEntry.ID);
+                                    targetById.TryGetValue(syncSrcEntry.ID, out var targetEntry);
 
-                                    if (targetEntry != null)
+                                    if (IsSyncChange(targetEntry, result.AdditionCache[syncSrcEntry.ID]))
                                     {
                                         actions.Add(
                                             new ChangeFmgEntryText(View, syncTargetContainerWrapper, targetEntry, result.AdditionCache[syncSrcEntry.ID], true));
@@ -354,22 +405,22 @@ public class TextLanguageSyncTool
                                 }
                             }
                             // Modified
-                            else if (CFG.Current.TextEditor_LanguageSync_IncludeModifiedEntries && result.ModifiedCache.ContainsKey(syncSrcEntry.ID))
+                            else if (CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeModifiedEntries && result.ModifiedCache.ContainsKey(syncSrcEntry.ID))
                             {
-                                var targetEntry = syncTargetWrapper.File.Entries.FirstOrDefault(e => e.ID == syncSrcEntry.ID);
+                                targetById.TryGetValue(syncSrcEntry.ID, out var targetEntry);
 
-                                if (targetEntry != null)
+                                if (IsSyncChange(targetEntry, result.ModifiedCache[syncSrcEntry.ID]))
                                 {
                                     actions.Add(
                                         new ChangeFmgEntryText(View, syncTargetContainerWrapper, targetEntry, result.ModifiedCache[syncSrcEntry.ID], true));
                                 }
                             }
                             // Any
-                            else if (CFG.Current.TextEditor_LanguageSync_IncludeDefaultEntries && result.DefaultCache.ContainsKey(syncSrcEntry.ID))
+                            else if (CFG.Current.TextEditor.TextEditor_LanguageSync_IncludeDefaultEntries && result.DefaultCache.ContainsKey(syncSrcEntry.ID))
                             {
-                                var targetEntry = syncTargetWrapper.File.Entries.FirstOrDefault(e => e.ID == syncSrcEntry.ID);
+                                targetById.TryGetValue(syncSrcEntry.ID, out var targetEntry);
 
-                                if (targetEntry != null)
+                                if (IsSyncChange(targetEntry, result.DefaultCache[syncSrcEntry.ID]))
                                 {
                                     actions.Add(
                                         new ChangeFmgEntryText(View, syncTargetContainerWrapper, targetEntry, result.DefaultCache[syncSrcEntry.ID], true));
@@ -377,20 +428,52 @@ public class TextLanguageSyncTool
                             }
                         }
 
-                        actions.Add(new SortFmgList(syncTargetWrapper));
+                        // Only when this FMG gained entries: the sort marks the FMG modified, so
+                        // adding it always put * on every target FMG even when nothing changed
+                        if (addedCount > addedBeforeFmg)
+                        {
+                            actions.Add(new SortFmgList(syncTargetWrapper));
+                        }
+                    }
+                    else
+                    {
+                        // Without the vanilla source there's nothing to diff against; say so
+                        // rather than reporting a successful sync that changed nothing
+                        Smithbox.LogWarning(this, LOC.Get("TEXT_LanguageSync_No_Vanilla_Source", syncSrcWrapper.Name, syncSrcDisplayName));
                     }
                 }
             }
         }
 
         var syncTargetDisplayName = LOC.Get(syncTargetContainerWrapper.ContainerDisplayCategory.GetDisplayName());
-        var syncSrcDisplayName = LOC.Get(syncSrcContainerWrapper.ContainerDisplayCategory.GetDisplayName());
+
+        var changedCount = actions.Count(a => a is ChangeFmgEntryText);
 
         Smithbox.Log(this,
-            LOC.Get("TEXT_LanguageSync_Sync_Operation_PASS",
-            syncTargetDisplayName, syncTargetContainerWrapper.FileEntry.Filename, syncSrcDisplayName));
+            LOC.Get("TEXT_LanguageSync_Sync_Operation_Counts",
+            syncTargetDisplayName, syncTargetContainerWrapper.FileEntry.Filename, syncSrcDisplayName, addedCount, changedCount));
 
         return actions;
+    }
+
+    /// <summary>
+    /// Whether syncing this text into the target entry would change it. Matching entries used
+    /// to get a change action anyway, which marked the target FMG modified for nothing.
+    /// Compares with the text the action writes, including the sync prefix when it is enabled.
+    /// </summary>
+    private static bool IsSyncChange(FMG.Entry targetEntry, string newText)
+    {
+        if (targetEntry == null)
+            return false;
+
+        var written = newText;
+
+        if (CFG.Current.TextEditor.TextEditor_Language_Sync_Apply_Prefix)
+        {
+            written = $"{CFG.Current.TextEditor.TextEditor_Language_Sync_Prefix}{newText}";
+        }
+
+        return targetEntry.Text != written;
     }
 
     public TextFmgWrapper GetVanillaSrcWrapper(TextContainerWrapper srcContainerWrapper, TextFmgWrapper srcWrapper)
@@ -410,6 +493,16 @@ public class TextLanguageSyncTool
         }
 
         if (vanillaContainer.Value == null)
+            return null;
+
+        // The vanilla bank only loads the primary language's FMGs at startup;
+        // load other languages on demand so syncing from them isn't a silent no-op.
+        if (vanillaContainer.Value.FmgWrappers == null || vanillaContainer.Value.FmgWrappers.Count == 0)
+        {
+            Project.Handler.TextData.VanillaBank.LoadFmgWrappers(vanillaContainer.Value);
+        }
+
+        if (vanillaContainer.Value.FmgWrappers == null)
             return null;
 
         var vanillaFmg = vanillaContainer.Value.FmgWrappers

@@ -2,67 +2,67 @@
   "Param": "NETWORK_AREA_PARAM_ST",
   "Type": "NETWORK_AREA_PARAM_ST",
   "Name": "NETWORK_AREA_PARAM_ST",
-  "Description": null,
+  "Description": "Per-area online settings inherited from earlier games: the size and offset of the online area cells, and switches for bloodstains, messages, ghosts, multiplayer and online searches.",
   "Fields": [
     {
       "Field": "cellSizeX",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Size - X",
+      "Description": "Size of an online area cell along X."
     },
     {
       "Field": "cellSizeY",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Size - Y",
+      "Description": "Size of an online area cell along Y."
     },
     {
       "Field": "cellSizeZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Size - Z",
+      "Description": "Size of an online area cell along Z."
     },
     {
       "Field": "cellOffsetX",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Offset - X",
+      "Description": "Offset of the online area cell grid along X."
     },
     {
       "Field": "cellOffsetY",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Offset - Y",
+      "Description": "Offset of the online area cell grid along Y."
     },
     {
       "Field": "cellOffsetZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Cell Offset - Z",
+      "Description": "Offset of the online area cell grid along Z."
     },
     {
       "Field": "enableBloodstain",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Bloodstain",
+      "Description": "Enables bloodstains and death phantoms in this area."
     },
     {
       "Field": "enableBloodMessage",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Blood Message",
+      "Description": "Enables player messages in this area."
     },
     {
       "Field": "enableGhost",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Ghost",
+      "Description": "Enables phantoms (ghosts) in this area."
     },
     {
       "Field": "enableMultiPlay",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Multiplayer",
+      "Description": "Enables multiplayer in this area."
     },
     {
       "Field": "enableRingSearch",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Ring Search",
+      "Description": "Whether this area is a target of ring searches (areas that helper spirits are summoned into)."
     },
     {
       "Field": "enableBreakInSearch",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Invasion Search",
+      "Description": "Whether this area is a target of invasion searches."
     },
     {
       "Field": "dummy",

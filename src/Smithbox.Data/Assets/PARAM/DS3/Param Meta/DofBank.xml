@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <farDofBegin />
+    <farDofEnd />
+    <farDofMul />
+    <pad_0 />
+    <nearDofBegin />
+    <nearDofEnd />
+    <nearDofMul />
+    <pad_1 />
+    <dispersionSq />
+  </Field>
+</PARAMMETA>

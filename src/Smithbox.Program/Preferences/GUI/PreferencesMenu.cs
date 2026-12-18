@@ -30,8 +30,7 @@ public class PreferencesMenu
     private List<PreferenceItem> GparamEditorPrefList = new();
     private List<PreferenceItem> MaterialEditorPrefList = new();
     private List<PreferenceItem> TextureViewerPrefList = new();
-    private List<PreferenceItem> MapDataEditorPrefList = new();
-    private List<PreferenceItem> AnimEditorPrefList = new();
+    private List<PreferenceItem> TimeActEditorPrefList = new();
 
     public PreferencesMenu()
     {
@@ -46,8 +45,7 @@ public class PreferencesMenu
         GparamEditorPrefList = SetupPrefList(GparamEditorPrefs.GetPrefType());
         MaterialEditorPrefList = SetupPrefList(MaterialEditorPrefs.GetPrefType());
         TextureViewerPrefList = SetupPrefList(TextureViewerPrefs.GetPrefType());
-        MapDataEditorPrefList = SetupPrefList(MapDataEditorPrefs.GetPrefType());
-        AnimEditorPrefList = SetupPrefList(AnimEditorPrefs.GetPrefType());
+        TimeActEditorPrefList = SetupPrefList(TimeActEditorPrefs.GetPrefType());
     }
 
     public List<PreferenceItem> SetupPrefList(Type targetPref)
@@ -58,18 +56,25 @@ public class PreferencesMenu
         var methods = targetPref.GetMethods(BindingFlags.Public | BindingFlags.Static)
         .Where(m => m.ReturnType == typeof(PreferenceItem) && m.GetParameters().Length == 0);
 
+        // Methods returning a list add one setting per item, for settings made per editor, per game, etc.
+        var listMethods = targetPref.GetMethods(BindingFlags.Public | BindingFlags.Static)
+        .Where(m => typeof(IEnumerable<PreferenceItem>).IsAssignableFrom(m.ReturnType) &&
+                    m.GetParameters().Length == 0);
+
         list = methods
             .Select(m => (PreferenceItem)m.Invoke(null, null))
+            .Concat(listMethods.SelectMany(m => (IEnumerable<PreferenceItem>)m.Invoke(null, null)))
             .OrderBy(s => s.Section)
             .ToList();
 
         return list;
     }
 
+    /// <summary>
+    /// The floating Preferences window, used where there is no Settings Editor (the updater and developer kit)
+    /// </summary>
     public void Draw()
     {
-        var curProject = Smithbox.Orchestrator.SelectedProject;
-
         if (IsDisplayed)
         {
             if (!InitialLayout)
@@ -81,293 +86,175 @@ public class PreferencesMenu
             // Preferences
             if (ImGui.Begin($"{LOC.Get("PREF_Window_Preferences")}###preferencesMenu", ref IsDisplayed, GUI.GetFloatingWindowFlags()))
             {
-                ImGui.BeginMenuBar();
-
-                // Options
-                if (ImGui.BeginMenu($"{LOC.Get("PREF_Menu_Header_Options")}##optionsMenuHeader"))
-                {
-                    // Save
-                    if (ImGui.MenuItem($"{LOC.Get("PREF_Menu_Save_Action")}##saveAction"))
-                    {
-                        CFG.Save();
-                        Smithbox.Log(this, LOC.Get("PREF_Preferences_Saved"), LogLevel.Information);
-                    }
-
-                    // Reset to Default
-                    if(ImGui.BeginMenu($"{LOC.Get("PREF_Menu_Revert_Action")}##revertAction"))
-                    {
-                        DisplayRevertOptions();
-
-                        ImGui.EndMenu();
-                    }
-
-
-                    ImGui.EndMenu();
-                }
-
-                ImGui.EndMenuBar();
-
-                DisplaySettingsSearch();
-
-                ImGui.BeginTabBar("settingsTabs");
-
-                if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_System")}##systemTab"))
-                {
-                    ImGui.BeginChild("systemPrefSection");
-
-                    DisplaySettings(SystemPrefList);
-
-                    ImGui.EndChild();
-
-                    ImGui.EndTabItem();
-                }
-
-                if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Project")}##projectTab"))
-                {
-                    ImGui.BeginChild("projectPrefSection");
-
-                    DisplaySettings(ProjectPrefList);
-
-                    ImGui.EndChild();
-
-                    ImGui.EndTabItem();
-                }
-
-                if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Interface")}##interfaceTab"))
-                {
-                    ImGui.BeginChild("interfacePrefSection");
-
-                    DisplaySettings(InterfacePrefList);
-
-                    ImGui.EndChild();
-
-                    ImGui.EndTabItem();
-                }
-
-                if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Viewport")}##viewportTab"))
-                {
-                    ImGui.BeginChild("viewportPrefSection");
-
-                    DisplaySettings(ViewportPrefList);
-
-                    ImGui.EndChild();
-
-                    ImGui.EndTabItem();
-                }
-
-                if (curProject != null && curProject.Handler != null && 
-                    curProject.Handler.MapEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Map_Editor")}##mapEditorTab"))
-                    {
-                        ImGui.BeginChild("mapEditorPrefSection");
-
-                        if (MapEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(MapEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.MapDataEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Map_Data_Editor")}##mapDataEditorTab"))
-                    {
-                        ImGui.BeginChild("mapDataEditorPrefSection");
-
-                        if (MapDataEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(MapDataEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.ModelEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Model_Editor")}##modelEditorTab"))
-                    {
-                        ImGui.BeginChild("modelEditorPrefSection");
-
-                        if (ModelEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(ModelEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.ParamEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Param_Editor")}##paramEditorTab"))
-                    {
-                        ImGui.BeginChild("paramEditorPrefSection");
-
-                        if (ParamEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(ParamEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.TextEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Text_Editor")}##textEditorTab"))
-                    {
-                        ImGui.BeginChild("textEditorPrefSection");
-
-                        if (TextEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(TextEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.GparamEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Graphics_Param_Editor")}##gparamEditorTab"))
-                    {
-                        ImGui.BeginChild("gparamEditorPrefSection");
-
-                        if (GparamEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(GparamEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.MaterialEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Material_Editor")}##materialEditorTab"))
-                    {
-                        ImGui.BeginChild("materialEditorPrefSection");
-
-                        if (MaterialEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(MaterialEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.TextureViewer != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Texture_Viewer")}##textureViewerTab"))
-                    {
-                        ImGui.BeginChild("textureViewerPrefSection");
-
-                        if (TextureViewerPrefList.Count > 0)
-                        {
-                            DisplaySettings(TextureViewerPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (curProject != null && curProject.Handler != null &&
-                    curProject.Handler.AnimEditor != null)
-                {
-                    if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Anim_Editor")}##animEditorTab"))
-                    {
-                        ImGui.BeginChild("animEditorPrefSection");
-
-                        if (AnimEditorPrefList.Count > 0)
-                        {
-                            DisplaySettings(AnimEditorPrefList);
-                        }
-                        else
-                        {
-                            ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                        }
-
-                        ImGui.EndChild();
-
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                ImGui.EndTabBar();
-
-
-                ImGui.End();
+                DrawMenuBar();
+                DrawContents();
             }
+
+            ImGui.End();
         }
 
         if (!IsDisplayed && _wasDisplayedLastFrame)
         {
-            CFG.Save();
-            Startup.Save();
-            Smithbox.Log(this, LOC.Get("PREF_Preferences_Saved"), LogLevel.Information);
+            SaveAll();
         }
 
         _wasDisplayedLastFrame = IsDisplayed;
+    }
+
+    /// <summary>
+    /// Saves the preferences and startup settings, as closing the Preferences window does
+    /// </summary>
+    public void SaveAll()
+    {
+        CFG.TrySave();
+        Startup.Save();
+        Smithbox.Log(this, LOC.Get("PREF_Preferences_Saved"), LogLevel.Information);
+    }
+
+    /// <summary>
+    /// The Options menu, drawn into the menu bar of the current window, which must have one
+    /// </summary>
+    public void DrawMenuBar()
+    {
+        if (!ImGui.BeginMenuBar())
+            return;
+
+        // Options
+        if (ImGui.BeginMenu($"{LOC.Get("PREF_Menu_Header_Options")}##optionsMenuHeader"))
+        {
+            // Save
+            if (ImGui.MenuItem($"{LOC.Get("PREF_Menu_Save_Action")}##saveAction"))
+            {
+                SavePreferences();
+            }
+
+            DisplayRevertItem(LOC.Get("PREF_Action_Revert_All"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndMenuBar();
+    }
+
+    /// <summary>
+    /// Saves the preferences, as the Save menu actions do
+    /// </summary>
+    public void SavePreferences()
+    {
+        CFG.TrySave();
+        Smithbox.Log(this, LOC.Get("PREF_Preferences_Saved"), LogLevel.Information);
+    }
+
+    /// <summary>
+    /// A menu item that reverts every preference to its default, drawn into the current menu. Asks before
+    /// reverting.
+    /// </summary>
+    public void DisplayRevertItem(string label)
+    {
+        if (ImGui.MenuItem($"{label}##revertAllPreferencesAction"))
+        {
+            var dialog = PlatformUtils.Instance.MessageBox(
+                LOC.Get("PREF_Action_Prompt"),
+                LOC.Get("SYS_Warning_Header"),
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (dialog is DialogResult.Yes)
+            {
+                CFGHelpers.ResetCurrentToDefault();
+            }
+        }
+        GUI.Tooltip(LOC.Get("PREF_Action_Revert_All_TT"));
+    }
+
+    /// <summary>
+    /// The search box and preference tabs, drawn into the current window
+    /// </summary>
+    public void DrawContents()
+    {
+        var curProject = Smithbox.Orchestrator?.SelectedProject;
+
+        DisplaySettingsSearch();
+
+        ImGui.BeginTabBar("settingsTabs");
+
+        if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_System")}##systemTab"))
+        {
+            ImGui.BeginChild("systemPrefSection");
+
+            DisplaySettings(SystemPrefList);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
+
+        if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Project")}##projectTab"))
+        {
+            ImGui.BeginChild("projectPrefSection");
+
+            DisplaySettings(ProjectPrefList);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
+
+        if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Interface")}##interfaceTab"))
+        {
+            ImGui.BeginChild("interfacePrefSection");
+
+            DisplaySettings(InterfacePrefList);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
+
+        if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Viewport")}##viewportTab"))
+        {
+            ImGui.BeginChild("viewportPrefSection");
+
+            DisplaySettings(ViewportPrefList);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
+
+        // Editor tabs are shown only when the editor is loaded and has preferences: an editor whose settings
+        // are all in its own windows has no tab
+        var handler = curProject?.Handler;
+
+        DisplayEditorTab(handler?.MapEditor != null, "PREF_Tab_Map_Editor", "mapEditor", MapEditorPrefList);
+        DisplayEditorTab(handler?.ModelEditor != null, "PREF_Tab_Model_Editor", "modelEditor", ModelEditorPrefList);
+        DisplayEditorTab(handler?.ParamEditor != null, "PREF_Tab_Param_Editor", "paramEditor", ParamEditorPrefList);
+        DisplayEditorTab(handler?.TextEditor != null, "PREF_Tab_Text_Editor", "textEditor", TextEditorPrefList);
+        DisplayEditorTab(handler?.GparamEditor != null, "PREF_Tab_Graphics_Param_Editor", "gparamEditor", GparamEditorPrefList);
+        DisplayEditorTab(handler?.MaterialEditor != null, "PREF_Tab_Material_Editor", "materialEditor", MaterialEditorPrefList);
+        DisplayEditorTab(handler?.TextureViewer != null, "PREF_Tab_Texture_Viewer", "textureViewer", TextureViewerPrefList);
+        DisplayEditorTab(handler?.TimeActEditor != null, "PREF_Tab_Time_Act_Editor", "timeActEditor", TimeActEditorPrefList);
+
+        ImGui.EndTabBar();
+    }
+
+    /// <summary>
+    /// A tab of one editor's preferences, skipped when the editor isn't loaded or has no preferences
+    /// </summary>
+    private void DisplayEditorTab(bool editorLoaded, string titleKey, string id, List<PreferenceItem> prefs)
+    {
+        if (!editorLoaded || prefs.Count == 0)
+            return;
+
+        if (ImGui.BeginTabItem($"{LOC.Get(titleKey)}##{id}Tab"))
+        {
+            ImGui.BeginChild($"{id}PrefSection");
+
+            DisplaySettings(prefs);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
     }
 
     private string searchFilter = "";
@@ -408,7 +295,8 @@ public class PreferencesMenu
         var filteredSettings = sectionGroup
             .Where(s => string.IsNullOrWhiteSpace(searchFilter) ||
                         LOC.Get(s.Title).Contains(searchFilter, StringComparison.OrdinalIgnoreCase) ||
-                        LOC.Get(s.Description).Contains(searchFilter, StringComparison.OrdinalIgnoreCase))
+                        (!string.IsNullOrEmpty(s.Description) &&
+                         LOC.Get(s.Description).Contains(searchFilter, StringComparison.OrdinalIgnoreCase)))
             .OrderBy(s => s.OrderID)
             .ToList();
 
@@ -452,7 +340,8 @@ public class PreferencesMenu
                 }
 
                 var displayName = LOC.Get(setting.Title);
-                var description = LOC.Get(setting.Description);
+                // A setting can leave its description out, such as one row of a per-editor list
+                var description = string.IsNullOrEmpty(setting.Description) ? "" : LOC.Get(setting.Description);
 
                 ImGui.PushID(setting.Title);
 
@@ -483,115 +372,6 @@ public class PreferencesMenu
 
                 ImGui.PopID();
             }
-        }
-    }
-
-    public void DisplayRevertOptions()
-    {
-        if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Revert_All")}##revertAllAction"))
-        {
-            var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-            if (dialog is DialogResult.Yes)
-            {
-                CFGHelpers.ResetCurrentToDefault();
-            }
-        }
-        GUI.Tooltip(
-            LOC.Get("PREF_Action_Revert_All_TT"));
-
-        // Add these to the user can revert these easily without reverting everything
-        if (ImGui.BeginMenu($"{LOC.Get("PREF_Menu_Header_Viewport")}##viewportMenuHeader"))
-        {
-            if(ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_General")}##viewportGeneralAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportGeneralCFG();
-                }
-            }
-            GUI.Tooltip(
-                LOC.Get("PREF_Action_Viewport_General_TT"));
-
-            if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_Rendering")}##viewportRenderingAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportRenderingCFG();
-                }
-            }
-            GUI.Tooltip(LOC.Get("PREF_Action_Viewport_Rendering_TT"));
-
-            if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_Model_Rendering")}##viewportModelRenderingAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportModelRenderingCFG();
-                }
-            }
-            GUI.Tooltip(LOC.Get("PREF_Action_Viewport_Model_Rendering_TT"));
-
-            if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_Selection")}##viewportSelectionAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportSelectionCFG();
-                }
-            }
-            GUI.Tooltip(LOC.Get("PREF_Action_Viewport_Selection_TT"));
-
-            if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_Coloring")}##viewportColoringAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportColoringCFG();
-                }
-            }
-            GUI.Tooltip(LOC.Get("PREF_Action_Viewport_Coloring_TT"));
-
-            if (ImGui.MenuItem($"{LOC.Get("PREF_Action_Viewport_Display_Preset")}##viewportDpAction"))
-            {
-                var dialog = PlatformUtils.Instance.MessageBox(
-                LOC.Get("PREF_Action_Prompt"),
-                LOC.Get("SYS_Warning_Header"),
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                if (dialog is DialogResult.Yes)
-                {
-                    PreferencesUtil.ResetViewportDisplayPresetCFG();
-                }
-            }
-            GUI.Tooltip(LOC.Get("PREF_Action_Viewport_Display_Preset_TT"));
-
-            ImGui.EndMenu();
         }
     }
 }

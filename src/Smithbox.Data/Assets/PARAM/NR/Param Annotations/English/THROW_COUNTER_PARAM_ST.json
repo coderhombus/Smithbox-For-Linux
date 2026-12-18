@@ -2,27 +2,27 @@
   "Param": "THROW_COUNTER_PARAM_ST",
   "Type": "THROW_COUNTER_PARAM_ST",
   "Name": "THROW_COUNTER_PARAM_ST",
-  "Description": "",
+  "Description": "Throw counters: matches the acting character and the other character, and gives each a script value while the counter is active.",
   "Fields": [
     {
-      "Field": "unknown_0",
-      "Name": "",
-      "Description": ""
+      "Field": "attackerCharacterId",
+      "Name": "Acting Character ID",
+      "Description": "The character that triggers the counter against the Character ID; both must match for the row to apply. 0 is the player."
     },
     {
       "Field": "characterId",
       "Name": "Character ID",
-      "Description": "The character this applies to."
+      "Description": "Character ID (model number) of the other character in the counter: the row applies when Acting Character ID and this both match."
     },
     {
       "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Acting Character Script Value",
+      "Description": "Value given to the acting character's behaviour script while the counter is active. Its effect there is not known."
     },
     {
       "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Script Value",
+      "Description": "Value given to the other character's (Character ID's) behaviour script while the counter is active. Its effect there is not known."
     }
   ]
 }

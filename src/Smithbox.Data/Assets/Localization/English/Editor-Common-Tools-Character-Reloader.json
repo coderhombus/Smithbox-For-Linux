@@ -1,0 +1,124 @@
+{
+  "Entries": [
+    {
+      "Key": "COMMON_CharacterReloader_Title",
+      "Text": "Character Reloader"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Hint",
+      "Text": "Reload characters in the running game, so changes to their files (behaviors, animations, Havok scripts, etc.) apply without a restart."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Not_Supported",
+      "Text": "The character reloader is not supported for this project type."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_Toggle_All_TT",
+      "Text": "Add all characters to the reload list."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_Clear_All_TT",
+      "Text": "Clear all characters from the reload list."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_List_Header",
+      "Text": "Characters to Reload"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_List_Header_TT",
+      "Text": "Characters included below are reloaded."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Reload_Characters",
+      "Text": "Reload Characters"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Reload_Characters_TT",
+      "Text": "Reload all the characters included above."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Detect_File_Changes",
+      "Text": "Enable File Watcher"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Detect_File_Changes_TT",
+      "Text": "When enabled, an included character reloads automatically when one of its project files is saved by another program."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Create_Watcher",
+      "Text": "Failed to create the file watcher."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Game_Process",
+      "Text": "Failed to reload character: the game isn't running, or Smithbox can't open its process."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_WorldChrMan_Not_Loaded",
+      "Text": "Failed to reload character: the game hasn't loaded into the world yet."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Request_Function_Not_Found",
+      "Text": "Failed to reload character: the RequestReloadChr pattern was not found in the game. The game version may not be supported."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Warning_Player_Flag_Not_Found",
+      "Text": "The player reload flag pattern was not found in the game, so player characters may not reload."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Log_Resolved",
+      "Text": "Character Reloader offsets {0}: WorldChrMan global {1}, RequestReloadChr {2}, player flag {3}, crash patch {4}"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Hot_Reload",
+      "Text": "Failed to reload character."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_WorldChrMan_Not_Found",
+      "Text": "Failed to reload character: the WorldChrMan pattern was not found in the game. The game version may not be supported."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Crash_Patch_Not_Found",
+      "Text": "Failed to reload character: the crash patch pattern was not found in the game. The game version may not be supported."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_No_Offsets",
+      "Text": "Failed to reload character: no Character Reloader offsets were found for this game."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Invalid_Offsets",
+      "Text": "Failed to reload character: the Character Reloader offsets for {0} are missing values or can't be read."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Read_Offsets",
+      "Text": "Failed to read Character Reloader offsets: {0}"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Warning_Version_Not_Listed",
+      "Text": "No Character Reloader offsets for game version {0}; using the offsets for {1}."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_No_Characters_Enabled",
+      "Text": "No characters are included."
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Log_Reloaded_Character",
+      "Text": "Requested reload of character {0}."
+    }
+  ]
+}

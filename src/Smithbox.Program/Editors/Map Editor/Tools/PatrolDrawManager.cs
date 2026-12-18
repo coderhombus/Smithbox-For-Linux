@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Components.Forms;
-using SoulsFormats;
+﻿using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
@@ -21,13 +20,29 @@ public class PatrolDrawManager
 
     private const float _verticalOffset = 0.8f;
 
+    public bool DisplayRoutes = false;
+
     private MapEditorView View;
 
-    private bool PatrolsVisualised = false;
+    /// <summary>
+    /// Whether the routes are drawn. Set by Generate and Clear, so the shortcut, the filter menu
+    /// and the tool window all see the same state.
+    /// </summary>
+    public bool IsVisible { get; private set; } = false;
 
     public PatrolDrawManager(MapEditorView view)
     {
         View = view;
+    }
+
+    public bool IsSupported()
+    {
+        if (View.Project.Descriptor.ProjectType is ProjectType.DS2S or ProjectType.DS2)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     public void OnShortcut()
@@ -37,16 +52,16 @@ public class PatrolDrawManager
 
         if (InputManager.IsPressed(KeybindID.MapEditor_Toggle_Patrol_Route_Visuals))
         {
-            if (!PatrolsVisualised)
+            if (!IsVisible)
             {
-                PatrolsVisualised = true;
                 Generate();
             }
             else
             {
                 Clear();
-                PatrolsVisualised = false;
             }
+
+            View.DelayPicking();
         }
     }
 
@@ -86,6 +101,8 @@ public class PatrolDrawManager
     public void Generate()
     {
         Clear();
+
+        IsVisible = true;
 
         foreach (var map in View.Project.Handler.MapData.PrimaryBank.Maps)
         {
@@ -261,5 +278,7 @@ public class PatrolDrawManager
             }
         }
         _drawEntities.Clear();
+
+        IsVisible = false;
     }
 }

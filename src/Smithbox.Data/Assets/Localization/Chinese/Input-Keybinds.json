@@ -409,14 +409,6 @@
       "Text": "将复制参数应用于选择。"
     },
     {
-      "Key": "KEY_MapEditor_Cycle_Render_Type",
-      "Text": "循环渲染类型"
-    },
-    {
-      "Key": "KEY_MapEditor_Cycle_Render_Type_TT",
-      "Text": "循环切换地图对象的渲染类型。"
-    },
-    {
       "Key": "KEY_MapEditor_Make_Dummy_Object",
       "Text": "将地图对象设置为虚拟对象"
     },
@@ -1007,30 +999,6 @@
     {
       "Key": "KEY_GparamEditor_Add_Missing_Fields_TT",
       "Text": "为当前选中的组添加所有缺失的字段。"
-    },
-    {
-      "Key": "KEY_GparamEditor_Execute_Quick_Edit",
-      "Text": "应用快速编辑"
-    },
-    {
-      "Key": "KEY_GparamEditor_Execute_Quick_Edit_TT",
-      "Text": "应用当前的快速编辑（如果已配置）。"
-    },
-    {
-      "Key": "KEY_GparamEditor_Generate_Quick_Edit",
-      "Text": "从选择生成快速编辑"
-    },
-    {
-      "Key": "KEY_GparamEditor_Generate_Quick_Edit_TT",
-      "Text": "根据当前选择填充快速编辑工具。"
-    },
-    {
-      "Key": "KEY_GparamEditor_Clear_Quick_Edit",
-      "Text": "清除快速编辑"
-    },
-    {
-      "Key": "KEY_GparamEditor_Clear_Quick_Edit_TT",
-      "Text": "清除快速编辑工具的输入。"
     },
     {
       "Key": "KEY_TextureViewer_Export_Texture",

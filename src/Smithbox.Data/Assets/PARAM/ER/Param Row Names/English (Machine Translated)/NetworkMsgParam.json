@@ -1,0 +1,443 @@
+{
+  "Name": "NetworkMsgParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Write Summon Sign With Password Set"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Start Establishing Session with Host (Host)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Start Establishing Session with Host (New Guest)"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Start Establishing Session with Host (Existing Guest)"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Session With Host Established (New Guest)"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Connection Target (Invasion Destination) Searching for"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Failed to Create Session"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Failed to Join Session"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Requesting Help as Host"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Connection Target (Destination) Searching for"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Host-New Guest"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Host-New Guest"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Host-New Guest"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Block List Check NG"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Block List Check NG"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Block List Check NG"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "New Guest Died"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "New Guest Died"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Timeout"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "Timeout"
+      ]
+    },
+    {
+      "ID": 152,
+      "Entries": [
+        "Timeout"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Generic Error"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Generic Error"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "Generic Error"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Guest A Summoned"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Guest A Summoned"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Guest A Summoned"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Guest A Summoned"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Guest A Met Success Condition"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Guest A Met Success Condition"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Guest A Met Success Condition"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "While Deactivated"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Guest A Met Success Condition 2"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "Guest A Met Success Condition 2"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "Guest A Met Success Condition 2"
+      ]
+    },
+    {
+      "ID": 223,
+      "Entries": [
+        "Guest A Met Failure Condition"
+      ]
+    },
+    {
+      "ID": 230,
+      "Entries": [
+        "Guest A Died"
+      ]
+    },
+    {
+      "ID": 231,
+      "Entries": [
+        "Guest A Died"
+      ]
+    },
+    {
+      "ID": 232,
+      "Entries": [
+        "Guest A Died"
+      ]
+    },
+    {
+      "ID": 233,
+      "Entries": [
+        "Guest A Died"
+      ]
+    },
+    {
+      "ID": 234,
+      "Entries": [
+        "Guest A Died"
+      ]
+    },
+    {
+      "ID": 240,
+      "Entries": [
+        "Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 241,
+      "Entries": [
+        "Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 242,
+      "Entries": [
+        "Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 244,
+      "Entries": [
+        "Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 250,
+      "Entries": [
+        "Host Sent Guest A Home"
+      ]
+    },
+    {
+      "ID": 251,
+      "Entries": [
+        "Host Sent Guest A Home"
+      ]
+    },
+    {
+      "ID": 252,
+      "Entries": [
+        "Host Sent Guest A Home"
+      ]
+    },
+    {
+      "ID": 260,
+      "Entries": [
+        "Host Death"
+      ]
+    },
+    {
+      "ID": 261,
+      "Entries": [
+        "Host Passed Boss Door"
+      ]
+    },
+    {
+      "ID": 262,
+      "Entries": [
+        "Host Passed Boss Door"
+      ]
+    },
+    {
+      "ID": 265,
+      "Entries": [
+        "Host Passed Boss Door"
+      ]
+    },
+    {
+      "ID": 270,
+      "Entries": [
+        "Guest A Left Due to Generic Error"
+      ]
+    },
+    {
+      "ID": 271,
+      "Entries": [
+        "Guest A Left Due to Generic Error"
+      ]
+    },
+    {
+      "ID": 272,
+      "Entries": [
+        "Guest A Left Due to Generic Error"
+      ]
+    },
+    {
+      "ID": 273,
+      "Entries": [
+        "Host Left Area"
+      ]
+    },
+    {
+      "ID": 280,
+      "Entries": [
+        "NPC Multiplayer Non-Host Guest A Died"
+      ]
+    },
+    {
+      "ID": 281,
+      "Entries": [
+        "NPC Multiplayer Non-Host Guest A Died"
+      ]
+    },
+    {
+      "ID": 282,
+      "Entries": [
+        "NPC Multiplayer Non-Host Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 283,
+      "Entries": [
+        "NPC Multiplayer Non-Host Guest A Returned Self"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Guest A Left Host: Preliminary Warning"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Guest A Left Host: Main Warning"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "Guest A Left Host: Return"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Guest A Left Host: Return"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "Resummon When Guest A Too Far From Host on Summon"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Brawl/Self Died in Co-op"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "Brawl/Other Died in Co-op"
+      ]
+    },
+    {
+      "ID": 402,
+      "Entries": [
+        "Brawl/Other Died in Co-op"
+      ]
+    },
+    {
+      "ID": 403,
+      "Entries": [
+        "Colosseum Quickmatch Start Notification Send Failed"
+      ]
+    },
+    {
+      "ID": 404,
+      "Entries": [
+        "Host Return Due to All Guests Leaving Colosseum"
+      ]
+    },
+    {
+      "ID": 410,
+      "Entries": [
+        "Waiting for Matchmaking"
+      ]
+    },
+    {
+      "ID": 411,
+      "Entries": [
+        "Waiting for Matchmaking"
+      ]
+    },
+    {
+      "ID": 999,
+      "Entries": [
+        "Invalid Value"
+      ]
+    }
+  ]
+}

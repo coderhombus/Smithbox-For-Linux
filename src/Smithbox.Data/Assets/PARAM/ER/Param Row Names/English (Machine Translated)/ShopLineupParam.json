@@ -1,0 +1,6485 @@
+{
+  "Name": "ShopLineupParam",
+  "Entries": [
+    {
+      "ID": 1,
+      "Entries": [
+        "Do Not Delete"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "290_Throwing Knife"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "292_Fire Pot"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "240_Goddess\u0027s Blessing"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "201000_Longsword"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100002,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 100004,
+      "Entries": [
+        "Buckler"
+      ]
+    },
+    {
+      "ID": 100009,
+      "Entries": [
+        "Host Conversion Cost"
+      ]
+    },
+    {
+      "ID": 100010,
+      "Entries": [
+        "Bird Jerky (Item Drop Rate UP)"
+      ]
+    },
+    {
+      "ID": 100011,
+      "Entries": [
+        "Hawk Feather"
+      ]
+    },
+    {
+      "ID": 100012,
+      "Entries": [
+        "Cestus"
+      ]
+    },
+    {
+      "ID": 100013,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100014,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100015,
+      "Entries": [
+        "Assassin_Arm"
+      ]
+    },
+    {
+      "ID": 100016,
+      "Entries": [
+        "Assassin_Legs"
+      ]
+    },
+    {
+      "ID": 100017,
+      "Entries": [
+        "Assassin_Light_Body"
+      ]
+    },
+    {
+      "ID": 100018,
+      "Entries": [
+        "Weapon Upgrade Material_Lv9 (Master Disc)"
+      ]
+    },
+    {
+      "ID": 100025,
+      "Entries": [
+        "Memory Slot Growth Item"
+      ]
+    },
+    {
+      "ID": 100026,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100050,
+      "Entries": [
+        "Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100051,
+      "Entries": [
+        "Magic Weapon"
+      ]
+    },
+    {
+      "ID": 100052,
+      "Entries": [
+        "Magic Shield"
+      ]
+    },
+    {
+      "ID": 100053,
+      "Entries": [
+        "Farron\u0027s Arrow Rain"
+      ]
+    },
+    {
+      "ID": 100054,
+      "Entries": [
+        "Spreading Light Wave"
+      ]
+    },
+    {
+      "ID": 100055,
+      "Entries": [
+        "Soul Missile"
+      ]
+    },
+    {
+      "ID": 100056,
+      "Entries": [
+        "Twisting Soul Spear"
+      ]
+    },
+    {
+      "ID": 100057,
+      "Entries": [
+        "Soul Spear"
+      ]
+    },
+    {
+      "ID": 100058,
+      "Entries": [
+        "Enhanced Soul Missile"
+      ]
+    },
+    {
+      "ID": 100059,
+      "Entries": [
+        "Great Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100060,
+      "Entries": [
+        "Farron\u0027s Short Arrow"
+      ]
+    },
+    {
+      "ID": 100061,
+      "Entries": [
+        "Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100062,
+      "Entries": [
+        "Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 100075,
+      "Entries": [
+        "Piercing Thrust"
+      ]
+    },
+    {
+      "ID": 100076,
+      "Entries": [
+        "Spinning Slash"
+      ]
+    },
+    {
+      "ID": 100077,
+      "Entries": [
+        "Quickstep"
+      ]
+    },
+    {
+      "ID": 100078,
+      "Entries": [
+        "Step-In\u002BUpward Slash"
+      ]
+    },
+    {
+      "ID": 100079,
+      "Entries": [
+        "Kick"
+      ]
+    },
+    {
+      "ID": 100080,
+      "Entries": [
+        "Warrior War Cry"
+      ]
+    },
+    {
+      "ID": 100081,
+      "Entries": [
+        "Endure"
+      ]
+    },
+    {
+      "ID": 100082,
+      "Entries": [
+        "Parry"
+      ]
+    },
+    {
+      "ID": 100083,
+      "Entries": [
+        "Sonic Boom"
+      ]
+    },
+    {
+      "ID": 100084,
+      "Entries": [
+        "Lava Placement"
+      ]
+    },
+    {
+      "ID": 100085,
+      "Entries": [
+        "Self-Harm/Curse"
+      ]
+    },
+    {
+      "ID": 100086,
+      "Entries": [
+        "Weapon Skill"
+      ]
+    },
+    {
+      "ID": 100100,
+      "Entries": [
+        "Boss Trauma Item_Margit"
+      ]
+    },
+    {
+      "ID": 100101,
+      "Entries": [
+        "Finger Missionary\u0027s Recipe (Green 1)"
+      ]
+    },
+    {
+      "ID": 100102,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100103,
+      "Entries": [
+        "Host Conversion Cost"
+      ]
+    },
+    {
+      "ID": 100104,
+      "Entries": [
+        "Trash"
+      ]
+    },
+    {
+      "ID": 100105,
+      "Entries": [
+        "Bird Jerky (Rune)"
+      ]
+    },
+    {
+      "ID": 100108,
+      "Entries": [
+        "Parrying Dagger"
+      ]
+    },
+    {
+      "ID": 100111,
+      "Entries": [
+        "Avoid Death Penalty"
+      ]
+    },
+    {
+      "ID": 100112,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100113,
+      "Entries": [
+        "Guidance Imitation (Seven-Color Stone Showing Direction)"
+      ]
+    },
+    {
+      "ID": 100114,
+      "Entries": [
+        "Shotgun Knife"
+      ]
+    },
+    {
+      "ID": 100115,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100116,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100117,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100118,
+      "Entries": [
+        "Shotgun Knife"
+      ]
+    },
+    {
+      "ID": 100119,
+      "Entries": [
+        "Estoc"
+      ]
+    },
+    {
+      "ID": 100120,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100121,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100122,
+      "Entries": [
+        "Wooden Shield Variant A5"
+      ]
+    },
+    {
+      "ID": 100126,
+      "Entries": [
+        "Turn Undead"
+      ]
+    },
+    {
+      "ID": 100127,
+      "Entries": [
+        "Holy Enchant"
+      ]
+    },
+    {
+      "ID": 100150,
+      "Entries": [
+        "Blue Emblem"
+      ]
+    },
+    {
+      "ID": 100155,
+      "Entries": [
+        "Crab"
+      ]
+    },
+    {
+      "ID": 100160,
+      "Entries": [
+        "Shrimp"
+      ]
+    },
+    {
+      "ID": 100175,
+      "Entries": [
+        "Invisible Arrow"
+      ]
+    },
+    {
+      "ID": 100176,
+      "Entries": [
+        "Lethal White Mist"
+      ]
+    },
+    {
+      "ID": 100177,
+      "Entries": [
+        "Soul Missile"
+      ]
+    },
+    {
+      "ID": 100185,
+      "Entries": [
+        "Thread Magic"
+      ]
+    },
+    {
+      "ID": 100200,
+      "Entries": [
+        "Baton Attack"
+      ]
+    },
+    {
+      "ID": 100201,
+      "Entries": [
+        "Mid-Range Projectile\u002BApproach"
+      ]
+    },
+    {
+      "ID": 100202,
+      "Entries": [
+        "Greatsword of Souls/Phase 2"
+      ]
+    },
+    {
+      "ID": 100225,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv1"
+      ]
+    },
+    {
+      "ID": 100226,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv2"
+      ]
+    },
+    {
+      "ID": 100227,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv3"
+      ]
+    },
+    {
+      "ID": 100228,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv4"
+      ]
+    },
+    {
+      "ID": 100229,
+      "Entries": [
+        "Farron Ring"
+      ]
+    },
+    {
+      "ID": 100250,
+      "Entries": [
+        "Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100251,
+      "Entries": [
+        "Spreading Light Wave"
+      ]
+    },
+    {
+      "ID": 100252,
+      "Entries": [
+        "Illuminating Light"
+      ]
+    },
+    {
+      "ID": 100275,
+      "Entries": [
+        "Enhanced Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100276,
+      "Entries": [
+        "Frost Bolt"
+      ]
+    },
+    {
+      "ID": 100277,
+      "Entries": [
+        "Frost Mist"
+      ]
+    },
+    {
+      "ID": 100278,
+      "Entries": [
+        "Magic Absorption"
+      ]
+    },
+    {
+      "ID": 100279,
+      "Entries": [
+        "Soul Spear"
+      ]
+    },
+    {
+      "ID": 100280,
+      "Entries": [
+        "Enhanced Soul Missile"
+      ]
+    },
+    {
+      "ID": 100281,
+      "Entries": [
+        "Great Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100282,
+      "Entries": [
+        "Farron\u0027s Short Arrow"
+      ]
+    },
+    {
+      "ID": 100283,
+      "Entries": [
+        "Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100284,
+      "Entries": [
+        "Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 100300,
+      "Entries": [
+        "Dress-Up NPC (Puppet)_Person A"
+      ]
+    },
+    {
+      "ID": 100301,
+      "Entries": [
+        "Dress-Up NPC (Puppet)_Person B"
+      ]
+    },
+    {
+      "ID": 100302,
+      "Entries": [
+        "Dress-Up NPC (Puppet)_Person C"
+      ]
+    },
+    {
+      "ID": 100310,
+      "Entries": [
+        "Dress-Up NPC (Puppet)_Event Slot"
+      ]
+    },
+    {
+      "ID": 100325,
+      "Entries": [
+        "Glintstone Craftsman\u0027s Recipe (Snow Mountain 2)"
+      ]
+    },
+    {
+      "ID": 100326,
+      "Entries": [
+        "Empty Pot_Upper"
+      ]
+    },
+    {
+      "ID": 100329,
+      "Entries": [
+        "Old Fang"
+      ]
+    },
+    {
+      "ID": 100330,
+      "Entries": [
+        "Owl Egg"
+      ]
+    },
+    {
+      "ID": 100334,
+      "Entries": [
+        "Magic Parry"
+      ]
+    },
+    {
+      "ID": 100335,
+      "Entries": [
+        "Absolution Item"
+      ]
+    },
+    {
+      "ID": 100336,
+      "Entries": [
+        "Rebirth Item"
+      ]
+    },
+    {
+      "ID": 100337,
+      "Entries": [
+        "Horn Sprout"
+      ]
+    },
+    {
+      "ID": 100338,
+      "Entries": [
+        "Frogman\u0027s Round Sword"
+      ]
+    },
+    {
+      "ID": 100339,
+      "Entries": [
+        "Leather Shield B"
+      ]
+    },
+    {
+      "ID": 100340,
+      "Entries": [
+        "Guidance Document to Amber Starlight"
+      ]
+    },
+    {
+      "ID": 100350,
+      "Entries": [
+        "Force"
+      ]
+    },
+    {
+      "ID": 100351,
+      "Entries": [
+        "Healing Gift"
+      ]
+    },
+    {
+      "ID": 100352,
+      "Entries": [
+        "Heal"
+      ]
+    },
+    {
+      "ID": 100353,
+      "Entries": [
+        "Poison Cure"
+      ]
+    },
+    {
+      "ID": 100354,
+      "Entries": [
+        "Lesser Fire Protection"
+      ]
+    },
+    {
+      "ID": 100355,
+      "Entries": [
+        "Lesser Magic Protection"
+      ]
+    },
+    {
+      "ID": 100356,
+      "Entries": [
+        "Ignition"
+      ]
+    },
+    {
+      "ID": 100357,
+      "Entries": [
+        "Fireball"
+      ]
+    },
+    {
+      "ID": 100358,
+      "Entries": [
+        "Medium Heal"
+      ]
+    },
+    {
+      "ID": 100359,
+      "Entries": [
+        "Lesser Lightning Protection"
+      ]
+    },
+    {
+      "ID": 100360,
+      "Entries": [
+        "Order\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 100361,
+      "Entries": [
+        "Order\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 100362,
+      "Entries": [
+        "Great Ignition"
+      ]
+    },
+    {
+      "ID": 100363,
+      "Entries": [
+        "Flame Jet"
+      ]
+    },
+    {
+      "ID": 100364,
+      "Entries": [
+        "Giant\u0027s Fireball"
+      ]
+    },
+    {
+      "ID": 100365,
+      "Entries": [
+        "Bursting Fireball (Fire Shotgun)"
+      ]
+    },
+    {
+      "ID": 100366,
+      "Entries": [
+        "Black Fireball"
+      ]
+    },
+    {
+      "ID": 100367,
+      "Entries": [
+        "Black Flame Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 100368,
+      "Entries": [
+        "Great Heal"
+      ]
+    },
+    {
+      "ID": 100369,
+      "Entries": [
+        "Poison/Bleed/Sleep Area Heal"
+      ]
+    },
+    {
+      "ID": 100370,
+      "Entries": [
+        "Stealth"
+      ]
+    },
+    {
+      "ID": 100371,
+      "Entries": [
+        "Darkness"
+      ]
+    },
+    {
+      "ID": 100372,
+      "Entries": [
+        "Ring of Order"
+      ]
+    },
+    {
+      "ID": 100373,
+      "Entries": [
+        "Cure All Status Ailments\u002BDispel Buffs/Debuffs"
+      ]
+    },
+    {
+      "ID": 100374,
+      "Entries": [
+        "Lightning Spear"
+      ]
+    },
+    {
+      "ID": 100375,
+      "Entries": [
+        "Lightning Nito Sword"
+      ]
+    },
+    {
+      "ID": 100376,
+      "Entries": [
+        "Lightning Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 100377,
+      "Entries": [
+        "Lightning Stake"
+      ]
+    },
+    {
+      "ID": 100378,
+      "Entries": [
+        "Surrounding Lightning"
+      ]
+    },
+    {
+      "ID": 100400,
+      "Entries": [
+        "Placed Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100401,
+      "Entries": [
+        "Soul Greatsword"
+      ]
+    },
+    {
+      "ID": 100402,
+      "Entries": [
+        "Soul Spear"
+      ]
+    },
+    {
+      "ID": 100403,
+      "Entries": [
+        "Enhanced Soul Missile"
+      ]
+    },
+    {
+      "ID": 100404,
+      "Entries": [
+        "Great Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100405,
+      "Entries": [
+        "Farron\u0027s Short Arrow"
+      ]
+    },
+    {
+      "ID": 100406,
+      "Entries": [
+        "Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 100407,
+      "Entries": [
+        "Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 100425,
+      "Entries": [
+        "Blessing of Light"
+      ]
+    },
+    {
+      "ID": 100426,
+      "Entries": [
+        "Great Ignition"
+      ]
+    },
+    {
+      "ID": 100428,
+      "Entries": [
+        "Flame Jet"
+      ]
+    },
+    {
+      "ID": 100429,
+      "Entries": [
+        "Giant\u0027s Fireball"
+      ]
+    },
+    {
+      "ID": 100430,
+      "Entries": [
+        "Bursting Fireball (Fire Shotgun)"
+      ]
+    },
+    {
+      "ID": 100431,
+      "Entries": [
+        "Black Fireball"
+      ]
+    },
+    {
+      "ID": 100432,
+      "Entries": [
+        "Black Flame Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 100433,
+      "Entries": [
+        "Great Heal"
+      ]
+    },
+    {
+      "ID": 100434,
+      "Entries": [
+        "Poison/Bleed/Sleep Area Heal"
+      ]
+    },
+    {
+      "ID": 100435,
+      "Entries": [
+        "Stealth"
+      ]
+    },
+    {
+      "ID": 100436,
+      "Entries": [
+        "Darkness"
+      ]
+    },
+    {
+      "ID": 100437,
+      "Entries": [
+        "Ring of Order"
+      ]
+    },
+    {
+      "ID": 100438,
+      "Entries": [
+        "Cure All Status Ailments\u002BDispel Buffs/Debuffs"
+      ]
+    },
+    {
+      "ID": 100439,
+      "Entries": [
+        "Lightning Spear"
+      ]
+    },
+    {
+      "ID": 100440,
+      "Entries": [
+        "Lightning Nito Sword"
+      ]
+    },
+    {
+      "ID": 100441,
+      "Entries": [
+        "Lightning Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 100442,
+      "Entries": [
+        "Lightning Stake"
+      ]
+    },
+    {
+      "ID": 100443,
+      "Entries": [
+        "Surrounding Lightning"
+      ]
+    },
+    {
+      "ID": 100025,
+      "Entries": [
+        "Memory Slot Growth Item"
+      ]
+    },
+    {
+      "ID": 100026,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100500,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 3_Elixir Flask Exploration Hint"
+      ]
+    },
+    {
+      "ID": 100501,
+      "Entries": [
+        "Item Crafting Unlock Item"
+      ]
+    },
+    {
+      "ID": 100502,
+      "Entries": [
+        "Fugitive Warrior\u0027s Recipe (Green 1)"
+      ]
+    },
+    {
+      "ID": 100503,
+      "Entries": [
+        "Fugitive Warrior\u0027s Recipe"
+      ]
+    },
+    {
+      "ID": 100504,
+      "Entries": [
+        "Finger Missionary\u0027s Recipe (Green 2)"
+      ]
+    },
+    {
+      "ID": 100505,
+      "Entries": [
+        "Host Conversion Cost"
+      ]
+    },
+    {
+      "ID": 100506,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 100507,
+      "Entries": [
+        "Throwing Knife"
+      ]
+    },
+    {
+      "ID": 100510,
+      "Entries": [
+        "Torch"
+      ]
+    },
+    {
+      "ID": 100511,
+      "Entries": [
+        "Leather Shield"
+      ]
+    },
+    {
+      "ID": 100513,
+      "Entries": [
+        "Telescope"
+      ]
+    },
+    {
+      "ID": 100514,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 13_Sellen\u0027s Location Hint"
+      ]
+    },
+    {
+      "ID": 100515,
+      "Entries": [
+        "Chain Mail_Head"
+      ]
+    },
+    {
+      "ID": 100516,
+      "Entries": [
+        "Chain Mail_Body"
+      ]
+    },
+    {
+      "ID": 100517,
+      "Entries": [
+        "Chain Mail_Arm"
+      ]
+    },
+    {
+      "ID": 100518,
+      "Entries": [
+        "Chain Mail_Legs"
+      ]
+    },
+    {
+      "ID": 100519,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100520,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100525,
+      "Entries": [
+        "Fugitive Warrior\u0027s Recipe (Green 2)"
+      ]
+    },
+    {
+      "ID": 100539,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 8_Falling Attack on Large Weapon Ganmen"
+      ]
+    },
+    {
+      "ID": 100540,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 100541,
+      "Entries": [
+        "Turtle Jerky"
+      ]
+    },
+    {
+      "ID": 100542,
+      "Entries": [
+        "Shortsword"
+      ]
+    },
+    {
+      "ID": 100543,
+      "Entries": [
+        "Red-Handled Halberd"
+      ]
+    },
+    {
+      "ID": 100544,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100545,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100546,
+      "Entries": [
+        "Bandit Gear_Light_Head"
+      ]
+    },
+    {
+      "ID": 100547,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 100550,
+      "Entries": [
+        "Perfumer\u0027s Recipe (Lake 3)"
+      ]
+    },
+    {
+      "ID": 100551,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe (Green 3)"
+      ]
+    },
+    {
+      "ID": 100552,
+      "Entries": [
+        "Beast Meat"
+      ]
+    },
+    {
+      "ID": 100553,
+      "Entries": [
+        "Beast Liver"
+      ]
+    },
+    {
+      "ID": 100554,
+      "Entries": [
+        "Chunk of Meat"
+      ]
+    },
+    {
+      "ID": 100557,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100560,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100561,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100562,
+      "Entries": [
+        "Sleep Flower"
+      ]
+    },
+    {
+      "ID": 100563,
+      "Entries": [
+        "Hand Axe"
+      ]
+    },
+    {
+      "ID": 100564,
+      "Entries": [
+        "Wooden Small Shield C"
+      ]
+    },
+    {
+      "ID": 100565,
+      "Entries": [
+        "Kite Shield (Colorful"
+      ]
+    },
+    {
+      "ID": 100566,
+      "Entries": [
+        "Sleep Arrow"
+      ]
+    },
+    {
+      "ID": 100567,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 100568,
+      "Entries": [
+        "Heavy Knight\u0027s Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 100575,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe (Green 2)"
+      ]
+    },
+    {
+      "ID": 100576,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 4_Tunnel Troll Weak Point Hint"
+      ]
+    },
+    {
+      "ID": 100585,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 10_Land Squirt\u0027s Weak Point"
+      ]
+    },
+    {
+      "ID": 100586,
+      "Entries": [
+        "Club"
+      ]
+    },
+    {
+      "ID": 100587,
+      "Entries": [
+        "Broadsword"
+      ]
+    },
+    {
+      "ID": 100588,
+      "Entries": [
+        "Iron Small Shield B"
+      ]
+    },
+    {
+      "ID": 100589,
+      "Entries": [
+        "Balloon Puppet Soldier\u0027s Bow"
+      ]
+    },
+    {
+      "ID": 100590,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100591,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100592,
+      "Entries": [
+        "Neutralizing Boluses"
+      ]
+    },
+    {
+      "ID": 100593,
+      "Entries": [
+        "Stanching Boluses"
+      ]
+    },
+    {
+      "ID": 100594,
+      "Entries": [
+        "Sleep Cure"
+      ]
+    },
+    {
+      "ID": 100595,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 100600,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100601,
+      "Entries": [
+        "Kukri"
+      ]
+    },
+    {
+      "ID": 100602,
+      "Entries": [
+        "Wooden Small Shield A"
+      ]
+    },
+    {
+      "ID": 100603,
+      "Entries": [
+        "Round Shield (Wooden Round Shield)"
+      ]
+    },
+    {
+      "ID": 100604,
+      "Entries": [
+        "HP Up"
+      ]
+    },
+    {
+      "ID": 100605,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 9_About the Boss of the Demi-Human Group"
+      ]
+    },
+    {
+      "ID": 100606,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 100607,
+      "Entries": [
+        "Bastard Sword"
+      ]
+    },
+    {
+      "ID": 100608,
+      "Entries": [
+        "Old Wandering Royal Army Crossbow"
+      ]
+    },
+    {
+      "ID": 100609,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100610,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100611,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100612,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100613,
+      "Entries": [
+        "Necromancer_Head"
+      ]
+    },
+    {
+      "ID": 100614,
+      "Entries": [
+        "Necromancer_Body"
+      ]
+    },
+    {
+      "ID": 100615,
+      "Entries": [
+        "Necromancer_Arm"
+      ]
+    },
+    {
+      "ID": 100616,
+      "Entries": [
+        "Necromancer_Legs"
+      ]
+    },
+    {
+      "ID": 100617,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 100618,
+      "Entries": [
+        "Weapon Upgrade Material_Lv2"
+      ]
+    },
+    {
+      "ID": 100625,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe (Lake)"
+      ]
+    },
+    {
+      "ID": 100626,
+      "Entries": [
+        "Estoc"
+      ]
+    },
+    {
+      "ID": 100627,
+      "Entries": [
+        "Kite Shield (Iron Type"
+      ]
+    },
+    {
+      "ID": 100628,
+      "Entries": [
+        "Astrologer_Head"
+      ]
+    },
+    {
+      "ID": 100629,
+      "Entries": [
+        "Astrologer_Body"
+      ]
+    },
+    {
+      "ID": 100630,
+      "Entries": [
+        "Astrologer_Arm"
+      ]
+    },
+    {
+      "ID": 100631,
+      "Entries": [
+        "Astrologer_Legs"
+      ]
+    },
+    {
+      "ID": 100632,
+      "Entries": [
+        "Grave Robber\u0027s Lantern"
+      ]
+    },
+    {
+      "ID": 100633,
+      "Entries": [
+        "Astrologer\u0027s Staff"
+      ]
+    },
+    {
+      "ID": 100634,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100635,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100636,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 100637,
+      "Entries": [
+        "Weapon Upgrade Material_Lv2"
+      ]
+    },
+    {
+      "ID": 100650,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 5_How to Enter the Walking Mausoleum"
+      ]
+    },
+    {
+      "ID": 100652,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100654,
+      "Entries": [
+        "Dark Red Grass"
+      ]
+    },
+    {
+      "ID": 100656,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100657,
+      "Entries": [
+        "Avoid Death Penalty"
+      ]
+    },
+    {
+      "ID": 100658,
+      "Entries": [
+        "Grave Robber\u0027s Lantern"
+      ]
+    },
+    {
+      "ID": 100659,
+      "Entries": [
+        "Empty Ash"
+      ]
+    },
+    {
+      "ID": 100660,
+      "Entries": [
+        "Zweihander"
+      ]
+    },
+    {
+      "ID": 100661,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100662,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100663,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100664,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100665,
+      "Entries": [
+        "Weapon Upgrade Material_Lv2"
+      ]
+    },
+    {
+      "ID": 100666,
+      "Entries": [
+        "Heavy Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 100667,
+      "Entries": [
+        "Heavy Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 100668,
+      "Entries": [
+        "Heavy Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 100669,
+      "Entries": [
+        "Heavy Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 100675,
+      "Entries": [
+        "Miquella Believer\u0027s Recipe"
+      ]
+    },
+    {
+      "ID": 100676,
+      "Entries": [
+        "Sleep Flower"
+      ]
+    },
+    {
+      "ID": 100678,
+      "Entries": [
+        "Chaos Fruit (Shabriri Grape)"
+      ]
+    },
+    {
+      "ID": 100680,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100681,
+      "Entries": [
+        "Empty Ash"
+      ]
+    },
+    {
+      "ID": 100682,
+      "Entries": [
+        "Avoid Death Penalty"
+      ]
+    },
+    {
+      "ID": 100686,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 12_Reversed Damage of Area Heal Magic"
+      ]
+    },
+    {
+      "ID": 100687,
+      "Entries": [
+        "Document\u0022About the Frenzied Flame Village\u0022"
+      ]
+    },
+    {
+      "ID": 100688,
+      "Entries": [
+        "Insect-Man Golem Ashes"
+      ]
+    },
+    {
+      "ID": 100689,
+      "Entries": [
+        "Sleep Arrow"
+      ]
+    },
+    {
+      "ID": 100690,
+      "Entries": [
+        "Meteor Bolt"
+      ]
+    },
+    {
+      "ID": 100691,
+      "Entries": [
+        "Dancing Swordsman_Head"
+      ]
+    },
+    {
+      "ID": 100692,
+      "Entries": [
+        "Dancing Swordsman_Body"
+      ]
+    },
+    {
+      "ID": 100693,
+      "Entries": [
+        "Dancing Swordsman_Arm"
+      ]
+    },
+    {
+      "ID": 100694,
+      "Entries": [
+        "Dancing Swordsman_Legs"
+      ]
+    },
+    {
+      "ID": 100695,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100696,
+      "Entries": [
+        "Puppet Room Guidance Document"
+      ]
+    },
+    {
+      "ID": 100700,
+      "Entries": [
+        "Fugitive Warrior\u0027s Recipe (Altus 2)"
+      ]
+    },
+    {
+      "ID": 100704,
+      "Entries": [
+        "Composite Bow"
+      ]
+    },
+    {
+      "ID": 100705,
+      "Entries": [
+        "Iron Small Shield A"
+      ]
+    },
+    {
+      "ID": 100706,
+      "Entries": [
+        "Heater Shield (Tree and River)"
+      ]
+    },
+    {
+      "ID": 100709,
+      "Entries": [
+        "Light Knight\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 100710,
+      "Entries": [
+        "Light Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 100711,
+      "Entries": [
+        "Light Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 100712,
+      "Entries": [
+        "Light Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 100713,
+      "Entries": [
+        "Light Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 100714,
+      "Entries": [
+        "Great Rune Activation Item"
+      ]
+    },
+    {
+      "ID": 100715,
+      "Entries": [
+        "Charm"
+      ]
+    },
+    {
+      "ID": 100716,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100717,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100718,
+      "Entries": [
+        "Bloodless Jerky (Poison/Plague Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 100719,
+      "Entries": [
+        "Bloodless Jerky (Bleed/Frost Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 100720,
+      "Entries": [
+        "Bloodless Jerky (Sleep/Madness Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 100725,
+      "Entries": [
+        "Empty Perfume Bottle"
+      ]
+    },
+    {
+      "ID": 100726,
+      "Entries": [
+        "Buff Great Arrow"
+      ]
+    },
+    {
+      "ID": 100727,
+      "Entries": [
+        "Tree Sentinel Leader\u0027s Torch"
+      ]
+    },
+    {
+      "ID": 100728,
+      "Entries": [
+        "Great Rune Activation Item"
+      ]
+    },
+    {
+      "ID": 100729,
+      "Entries": [
+        "Golden Sunflower"
+      ]
+    },
+    {
+      "ID": 100730,
+      "Entries": [
+        "Wandering Royal Army Elite Cavalry Shield"
+      ]
+    },
+    {
+      "ID": 100731,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100732,
+      "Entries": [
+        "World Tree Arrow (Old: Arrow of Death)"
+      ]
+    },
+    {
+      "ID": 100733,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100734,
+      "Entries": [
+        "Holy Bolt"
+      ]
+    },
+    {
+      "ID": 100735,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100736,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100737,
+      "Entries": [
+        "Petty Lord\u0027s Garb C_Light_Body"
+      ]
+    },
+    {
+      "ID": 100738,
+      "Entries": [
+        "Petty Lord\u0027s Garb B_Legs"
+      ]
+    },
+    {
+      "ID": 100739,
+      "Entries": [
+        "Persecuted Cleric_Head"
+      ]
+    },
+    {
+      "ID": 100740,
+      "Entries": [
+        "Persecuted Cleric_Legs"
+      ]
+    },
+    {
+      "ID": 100741,
+      "Entries": [
+        "Persecuted Cleric B_Body"
+      ]
+    },
+    {
+      "ID": 100742,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100743,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 18_\u0022Leyndell Underground Sewer Guidance Document\u0022"
+      ]
+    },
+    {
+      "ID": 100750,
+      "Entries": [
+        "Dragon Cult Recipe (Altus 2)"
+      ]
+    },
+    {
+      "ID": 100751,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 2_Catacombs 3-1/5-Hint for 1 Phantom Enemy"
+      ]
+    },
+    {
+      "ID": 100752,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 6_Hint for Seeing Through Black Knife Assassin Stealth"
+      ]
+    },
+    {
+      "ID": 100753,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100761,
+      "Entries": [
+        "Lightning Bolt"
+      ]
+    },
+    {
+      "ID": 100764,
+      "Entries": [
+        "Kite Shield (Black Knight Type"
+      ]
+    },
+    {
+      "ID": 100765,
+      "Entries": [
+        "Pebbles"
+      ]
+    },
+    {
+      "ID": 100766,
+      "Entries": [
+        "Heater Shield (Red Wing)"
+      ]
+    },
+    {
+      "ID": 100767,
+      "Entries": [
+        "Tower Shield (Relief"
+      ]
+    },
+    {
+      "ID": 100768,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100769,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100770,
+      "Entries": [
+        "Chain\u0026Surcoat_Blue_Body"
+      ]
+    },
+    {
+      "ID": 100771,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100775,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe (Volcano 1)"
+      ]
+    },
+    {
+      "ID": 100777,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100784,
+      "Entries": [
+        "Explosive Great Bolt"
+      ]
+    },
+    {
+      "ID": 100789,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100790,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100791,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100792,
+      "Entries": [
+        "Explosive Bolt"
+      ]
+    },
+    {
+      "ID": 100793,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100794,
+      "Entries": [
+        "Assassin Knight_Head"
+      ]
+    },
+    {
+      "ID": 100795,
+      "Entries": [
+        "Assassin Knight_Body"
+      ]
+    },
+    {
+      "ID": 100796,
+      "Entries": [
+        "Assassin Knight_Arm"
+      ]
+    },
+    {
+      "ID": 100797,
+      "Entries": [
+        "Assassin Knight_Legs"
+      ]
+    },
+    {
+      "ID": 100798,
+      "Entries": [
+        "Commoner\u0027s Garb_Head"
+      ]
+    },
+    {
+      "ID": 100801,
+      "Entries": [
+        "Poison Throwing Knife"
+      ]
+    },
+    {
+      "ID": 100802,
+      "Entries": [
+        "Scattered Stone Throw_Poison Stone (Small)"
+      ]
+    },
+    {
+      "ID": 100803,
+      "Entries": [
+        "Scattered Stone Throw_Multiple Poison Stones (Large)"
+      ]
+    },
+    {
+      "ID": 100813,
+      "Entries": [
+        "Plague Cure"
+      ]
+    },
+    {
+      "ID": 100814,
+      "Entries": [
+        "Malenia Butterfly"
+      ]
+    },
+    {
+      "ID": 100815,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100816,
+      "Entries": [
+        "Fire Arrow"
+      ]
+    },
+    {
+      "ID": 100817,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100825,
+      "Entries": [
+        "Perfumer\u0027s Recipe (Plains 4)"
+      ]
+    },
+    {
+      "ID": 100826,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100827,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 100837,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 11_Flying Enemies Can Be Shot Down with Gravity Magic"
+      ]
+    },
+    {
+      "ID": 100838,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100839,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100840,
+      "Entries": [
+        "Fire Bolt"
+      ]
+    },
+    {
+      "ID": 100841,
+      "Entries": [
+        "Barbarian_Head"
+      ]
+    },
+    {
+      "ID": 100842,
+      "Entries": [
+        "Barbarian_Body"
+      ]
+    },
+    {
+      "ID": 100843,
+      "Entries": [
+        "Barbarian_Arm"
+      ]
+    },
+    {
+      "ID": 100844,
+      "Entries": [
+        "Barbarian_Legs"
+      ]
+    },
+    {
+      "ID": 100845,
+      "Entries": [
+        "Chain\u0026Surcoat_Head"
+      ]
+    },
+    {
+      "ID": 100875,
+      "Entries": [
+        "Red-Eyed Merchant\u0027s Info 1_Hint for Cave Hidden by Magic Wall"
+      ]
+    },
+    {
+      "ID": 100876,
+      "Entries": [
+        "Empty Pot_Upper"
+      ]
+    },
+    {
+      "ID": 100877,
+      "Entries": [
+        "Empty Ash"
+      ]
+    },
+    {
+      "ID": 100878,
+      "Entries": [
+        "Pebbles"
+      ]
+    },
+    {
+      "ID": 100880,
+      "Entries": [
+        "Avoid Death Penalty"
+      ]
+    },
+    {
+      "ID": 100882,
+      "Entries": [
+        "Samurai_Head"
+      ]
+    },
+    {
+      "ID": 100883,
+      "Entries": [
+        "Samurai_Body"
+      ]
+    },
+    {
+      "ID": 100884,
+      "Entries": [
+        "Samurai_Arm"
+      ]
+    },
+    {
+      "ID": 100885,
+      "Entries": [
+        "Samurai_Legs"
+      ]
+    },
+    {
+      "ID": 100886,
+      "Entries": [
+        "Document\u0022About the Teleportation Gate\u0022"
+      ]
+    },
+    {
+      "ID": 100887,
+      "Entries": [
+        "Dragonslayer Resin"
+      ]
+    },
+    {
+      "ID": 100888,
+      "Entries": [
+        "Spiked Cestus"
+      ]
+    },
+    {
+      "ID": 100889,
+      "Entries": [
+        "Beast-Repellent Torch"
+      ]
+    },
+    {
+      "ID": 100890,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100891,
+      "Entries": [
+        "Poison Arrow"
+      ]
+    },
+    {
+      "ID": 100892,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100893,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100900,
+      "Entries": [
+        "Miquella Believer\u0027s Recipe"
+      ]
+    },
+    {
+      "ID": 100901,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100903,
+      "Entries": [
+        "Frost Cure"
+      ]
+    },
+    {
+      "ID": 100909,
+      "Entries": [
+        "Great Rune Activation Item"
+      ]
+    },
+    {
+      "ID": 100910,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100911,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100912,
+      "Entries": [
+        "Great Arrow"
+      ]
+    },
+    {
+      "ID": 100913,
+      "Entries": [
+        "Great Bolt"
+      ]
+    },
+    {
+      "ID": 100914,
+      "Entries": [
+        "Lightning Great Bolt"
+      ]
+    },
+    {
+      "ID": 100915,
+      "Entries": [
+        "Exiled Knight_Head"
+      ]
+    },
+    {
+      "ID": 100916,
+      "Entries": [
+        "Exiled Knight_Body"
+      ]
+    },
+    {
+      "ID": 100917,
+      "Entries": [
+        "Exiled Knight_Arm"
+      ]
+    },
+    {
+      "ID": 100918,
+      "Entries": [
+        "Exiled Knight_Legs"
+      ]
+    },
+    {
+      "ID": 100925,
+      "Entries": [
+        "Fugitive Warrior\u0027s Recipe (Underground Labyrinth 1)"
+      ]
+    },
+    {
+      "ID": 100926,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe (Snow Mountain)"
+      ]
+    },
+    {
+      "ID": 100928,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100935,
+      "Entries": [
+        "Spirit Arrow (Old: Homing Arrow)"
+      ]
+    },
+    {
+      "ID": 100936,
+      "Entries": [
+        "Rebirth Item"
+      ]
+    },
+    {
+      "ID": 100937,
+      "Entries": [
+        "Shotel"
+      ]
+    },
+    {
+      "ID": 100938,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 100939,
+      "Entries": [
+        "Normal Bolt"
+      ]
+    },
+    {
+      "ID": 100940,
+      "Entries": [
+        "Soap"
+      ]
+    },
+    {
+      "ID": 100941,
+      "Entries": [
+        "Larval Butterfly"
+      ]
+    },
+    {
+      "ID": 100950,
+      "Entries": [
+        "Weapon Smith\u0027s Recipe"
+      ]
+    },
+    {
+      "ID": 100951,
+      "Entries": [
+        "Perfumer\u0027s Recipe (Underground Labyrinth 2)"
+      ]
+    },
+    {
+      "ID": 100953,
+      "Entries": [
+        "Empty Ash"
+      ]
+    },
+    {
+      "ID": 100962,
+      "Entries": [
+        "Absolution Item"
+      ]
+    },
+    {
+      "ID": 100963,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 100964,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Large Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 100965,
+      "Entries": [
+        "Death Row Prisoner_Head"
+      ]
+    },
+    {
+      "ID": 100966,
+      "Entries": [
+        "Death Row Prisoner_Body"
+      ]
+    },
+    {
+      "ID": 100967,
+      "Entries": [
+        "Death Row Prisoner_Legs"
+      ]
+    },
+    {
+      "ID": 100976,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 100977,
+      "Entries": [
+        "Empty Ash"
+      ]
+    },
+    {
+      "ID": 100981,
+      "Entries": [
+        "Great Rune Activation Item"
+      ]
+    },
+    {
+      "ID": 100982,
+      "Entries": [
+        "Cracked Red Eye Orb"
+      ]
+    },
+    {
+      "ID": 100983,
+      "Entries": [
+        "Stanching Boluses"
+      ]
+    },
+    {
+      "ID": 100984,
+      "Entries": [
+        "Mohg\u0027s Rose"
+      ]
+    },
+    {
+      "ID": 100985,
+      "Entries": [
+        "Spirit Arrow (Old: Homing Arrow)"
+      ]
+    },
+    {
+      "ID": 100986,
+      "Entries": [
+        "Bleed Bolt"
+      ]
+    },
+    {
+      "ID": 101503,
+      "Entries": [
+        "Beast-Clad Godfrey_Head"
+      ]
+    },
+    {
+      "ID": 101504,
+      "Entries": [
+        "Beast-Clad Godfrey_Body"
+      ]
+    },
+    {
+      "ID": 101505,
+      "Entries": [
+        "Beast-Clad Godfrey_Arm"
+      ]
+    },
+    {
+      "ID": 101506,
+      "Entries": [
+        "Beast-Clad Godfrey_Legs"
+      ]
+    },
+    {
+      "ID": 101507,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Head"
+      ]
+    },
+    {
+      "ID": 101508,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Body"
+      ]
+    },
+    {
+      "ID": 101509,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Arm"
+      ]
+    },
+    {
+      "ID": 101510,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Legs"
+      ]
+    },
+    {
+      "ID": 101511,
+      "Entries": [
+        "Greater Demon_Body"
+      ]
+    },
+    {
+      "ID": 101512,
+      "Entries": [
+        "Fertile Rennala_Head"
+      ]
+    },
+    {
+      "ID": 101513,
+      "Entries": [
+        "Fertile Rennala_Body"
+      ]
+    },
+    {
+      "ID": 101514,
+      "Entries": [
+        "Fertile Rennala_Arm"
+      ]
+    },
+    {
+      "ID": 101515,
+      "Entries": [
+        "Fertile Rennala_Legs"
+      ]
+    },
+    {
+      "ID": 101516,
+      "Entries": [
+        "Maliketh the Black Blade_Head"
+      ]
+    },
+    {
+      "ID": 101517,
+      "Entries": [
+        "Maliketh the Black Blade_Body"
+      ]
+    },
+    {
+      "ID": 101518,
+      "Entries": [
+        "Maliketh the Black Blade_Arm"
+      ]
+    },
+    {
+      "ID": 101519,
+      "Entries": [
+        "Maliketh the Black Blade_Legs"
+      ]
+    },
+    {
+      "ID": 101520,
+      "Entries": [
+        "Arbiter Malenia_Head"
+      ]
+    },
+    {
+      "ID": 101521,
+      "Entries": [
+        "Arbiter Malenia_Body"
+      ]
+    },
+    {
+      "ID": 101522,
+      "Entries": [
+        "Arbiter Malenia_Arm"
+      ]
+    },
+    {
+      "ID": 101523,
+      "Entries": [
+        "Arbiter Malenia_Legs"
+      ]
+    },
+    {
+      "ID": 101524,
+      "Entries": [
+        "Margit the Fell Omen_Body"
+      ]
+    },
+    {
+      "ID": 101525,
+      "Entries": [
+        "Tree Sentinel (Noble)_Head"
+      ]
+    },
+    {
+      "ID": 101526,
+      "Entries": [
+        "Tree Sentinel (Noble)_Body"
+      ]
+    },
+    {
+      "ID": 101527,
+      "Entries": [
+        "Tree Sentinel (Noble)_Arm"
+      ]
+    },
+    {
+      "ID": 101528,
+      "Entries": [
+        "Tree Sentinel (Noble)_Legs"
+      ]
+    },
+    {
+      "ID": 101529,
+      "Entries": [
+        "Old Veteran General_Head"
+      ]
+    },
+    {
+      "ID": 101530,
+      "Entries": [
+        "Old Veteran General_Body"
+      ]
+    },
+    {
+      "ID": 101531,
+      "Entries": [
+        "Old Veteran General_Arm"
+      ]
+    },
+    {
+      "ID": 101532,
+      "Entries": [
+        "Old Veteran General_Legs"
+      ]
+    },
+    {
+      "ID": 101549,
+      "Entries": [
+        "Radahn Arrow"
+      ]
+    },
+    {
+      "ID": 101550,
+      "Entries": [
+        "Bloodhound Vulture Knight_Head"
+      ]
+    },
+    {
+      "ID": 101551,
+      "Entries": [
+        "Bloodhound Vulture Knight_Body"
+      ]
+    },
+    {
+      "ID": 101552,
+      "Entries": [
+        "Bloodhound Vulture Knight_Arm"
+      ]
+    },
+    {
+      "ID": 101553,
+      "Entries": [
+        "Bloodhound Vulture Knight_Legs"
+      ]
+    },
+    {
+      "ID": 101775,
+      "Entries": [
+        "Boss Soul_The Grafted King"
+      ]
+    },
+    {
+      "ID": 101776,
+      "Entries": [
+        "Boss Soul_Radahn of the Scrawny Horse"
+      ]
+    },
+    {
+      "ID": 101777,
+      "Entries": [
+        "Boss Soul_Margit the Fell Omen (True Type)"
+      ]
+    },
+    {
+      "ID": 101778,
+      "Entries": [
+        "Boss Soul_King of Ghouls"
+      ]
+    },
+    {
+      "ID": 101779,
+      "Entries": [
+        "Boss Soul_Arbiter Malenia"
+      ]
+    },
+    {
+      "ID": 101780,
+      "Entries": [
+        "Boss Soul_Fertile Rennala"
+      ]
+    },
+    {
+      "ID": 101781,
+      "Entries": [
+        "Boss Soul_Greater Demon"
+      ]
+    },
+    {
+      "ID": 101785,
+      "Entries": [
+        "Boss Soul_Maliketh the Black Blade"
+      ]
+    },
+    {
+      "ID": 101786,
+      "Entries": [
+        "Boss Soul_Beast-Clad Godfrey"
+      ]
+    },
+    {
+      "ID": 101787,
+      "Entries": [
+        "Boss Soul_Ancient Dragon"
+      ]
+    },
+    {
+      "ID": 101788,
+      "Entries": [
+        "Boss Soul_Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 101789,
+      "Entries": [
+        "Boss Soul_Giant"
+      ]
+    },
+    {
+      "ID": 101790,
+      "Entries": [
+        "Boss Soul_Ancestral Spirit"
+      ]
+    },
+    {
+      "ID": 101791,
+      "Entries": [
+        "Boss Soul_Collapsed Marika"
+      ]
+    },
+    {
+      "ID": 101792,
+      "Entries": [
+        "Boss Soul_Astel"
+      ]
+    },
+    {
+      "ID": 101800,
+      "Entries": [
+        "Rescue Trigger Item (Host)"
+      ]
+    },
+    {
+      "ID": 101801,
+      "Entries": [
+        "Rescue Trigger Item (Guest)"
+      ]
+    },
+    {
+      "ID": 101802,
+      "Entries": [
+        "Buddy Unlock Item"
+      ]
+    },
+    {
+      "ID": 101803,
+      "Entries": [
+        "Lone Wolf Ashes"
+      ]
+    },
+    {
+      "ID": 101804,
+      "Entries": [
+        "Physical Protection"
+      ]
+    },
+    {
+      "ID": 101805,
+      "Entries": [
+        "Greater Holy Protection"
+      ]
+    },
+    {
+      "ID": 101806,
+      "Entries": [
+        "Miquella Believer\u0027s Recipe (Altus)"
+      ]
+    },
+    {
+      "ID": 101807,
+      "Entries": [
+        "Retribution"
+      ]
+    },
+    {
+      "ID": 101808,
+      "Entries": [
+        "Weapon Upgrade Material_Lv1"
+      ]
+    },
+    {
+      "ID": 101809,
+      "Entries": [
+        "Weapon Upgrade Material_Lv2"
+      ]
+    },
+    {
+      "ID": 101810,
+      "Entries": [
+        "Hollow Miner\u0027s Gem Throw"
+      ]
+    },
+    {
+      "ID": 101811,
+      "Entries": [
+        "Weapon Upgrade Material_Lv3"
+      ]
+    },
+    {
+      "ID": 101812,
+      "Entries": [
+        "Weapon Upgrade Material_Lv4"
+      ]
+    },
+    {
+      "ID": 101813,
+      "Entries": [
+        "Scattered Stone Throw_Explosive Stone (Small)"
+      ]
+    },
+    {
+      "ID": 101814,
+      "Entries": [
+        "Weapon Upgrade Material_Lv5"
+      ]
+    },
+    {
+      "ID": 101815,
+      "Entries": [
+        "Weapon Upgrade Material_Lv6"
+      ]
+    },
+    {
+      "ID": 101816,
+      "Entries": [
+        "Weapon Upgrade Material_Lv7"
+      ]
+    },
+    {
+      "ID": 101817,
+      "Entries": [
+        "Weapon Upgrade Material_Lv8"
+      ]
+    },
+    {
+      "ID": 101818,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv1"
+      ]
+    },
+    {
+      "ID": 101819,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv2"
+      ]
+    },
+    {
+      "ID": 101820,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv3"
+      ]
+    },
+    {
+      "ID": 101821,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv4"
+      ]
+    },
+    {
+      "ID": 101822,
+      "Entries": [
+        "Crystal Shards"
+      ]
+    },
+    {
+      "ID": 101823,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv5"
+      ]
+    },
+    {
+      "ID": 101824,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv6"
+      ]
+    },
+    {
+      "ID": 101825,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv7"
+      ]
+    },
+    {
+      "ID": 101826,
+      "Entries": [
+        "Smithing Stone (Glowing)_Lv8"
+      ]
+    },
+    {
+      "ID": 101827,
+      "Entries": [
+        "Precious Pebble"
+      ]
+    },
+    {
+      "ID": 101828,
+      "Entries": [
+        "Glowing Smithing Stone LV8.5"
+      ]
+    },
+    {
+      "ID": 101829,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv1"
+      ]
+    },
+    {
+      "ID": 101830,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv2"
+      ]
+    },
+    {
+      "ID": 101831,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv3"
+      ]
+    },
+    {
+      "ID": 101832,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv4"
+      ]
+    },
+    {
+      "ID": 101833,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv5"
+      ]
+    },
+    {
+      "ID": 101834,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv6"
+      ]
+    },
+    {
+      "ID": 101835,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv7"
+      ]
+    },
+    {
+      "ID": 101836,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv8"
+      ]
+    },
+    {
+      "ID": 101837,
+      "Entries": [
+        "Buddy Upgrade Material_Normal_Lv9"
+      ]
+    },
+    {
+      "ID": 101838,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv1"
+      ]
+    },
+    {
+      "ID": 101839,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv2"
+      ]
+    },
+    {
+      "ID": 101840,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv3"
+      ]
+    },
+    {
+      "ID": 101841,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv4"
+      ]
+    },
+    {
+      "ID": 101842,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv5"
+      ]
+    },
+    {
+      "ID": 101843,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv6"
+      ]
+    },
+    {
+      "ID": 101844,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv7"
+      ]
+    },
+    {
+      "ID": 101845,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv8"
+      ]
+    },
+    {
+      "ID": 101846,
+      "Entries": [
+        "Buddy Upgrade Material_Upper_Lv9"
+      ]
+    },
+    {
+      "ID": 101847,
+      "Entries": [
+        "Thin Beast Bone"
+      ]
+    },
+    {
+      "ID": 101848,
+      "Entries": [
+        "Thick Beast Bone"
+      ]
+    },
+    {
+      "ID": 101849,
+      "Entries": [
+        "Beast Meat"
+      ]
+    },
+    {
+      "ID": 101850,
+      "Entries": [
+        "Chunk of Meat"
+      ]
+    },
+    {
+      "ID": 101851,
+      "Entries": [
+        "Turtle Neck Meat"
+      ]
+    },
+    {
+      "ID": 101852,
+      "Entries": [
+        "Neutralizing Boluses"
+      ]
+    },
+    {
+      "ID": 101853,
+      "Entries": [
+        "Stanching Boluses"
+      ]
+    },
+    {
+      "ID": 101854,
+      "Entries": [
+        "Frost Cure"
+      ]
+    },
+    {
+      "ID": 101855,
+      "Entries": [
+        "Sleep Cure"
+      ]
+    },
+    {
+      "ID": 101856,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 101857,
+      "Entries": [
+        "Destruction Believer\u0027s Stone Magic (Large Pebble Shot)"
+      ]
+    },
+    {
+      "ID": 101858,
+      "Entries": [
+        "Pebble"
+      ]
+    },
+    {
+      "ID": 101859,
+      "Entries": [
+        "Memory Slot Growth Item"
+      ]
+    },
+    {
+      "ID": 101860,
+      "Entries": [
+        "Consumable Key"
+      ]
+    },
+    {
+      "ID": 101861,
+      "Entries": [
+        "Great Rune Activation Item"
+      ]
+    },
+    {
+      "ID": 101862,
+      "Entries": [
+        "Disguise (Host)"
+      ]
+    },
+    {
+      "ID": 101863,
+      "Entries": [
+        "Disguise (Guest)"
+      ]
+    },
+    {
+      "ID": 101864,
+      "Entries": [
+        "Dagger"
+      ]
+    },
+    {
+      "ID": 101865,
+      "Entries": [
+        "Longsword"
+      ]
+    },
+    {
+      "ID": 101866,
+      "Entries": [
+        "Scimitar"
+      ]
+    },
+    {
+      "ID": 101867,
+      "Entries": [
+        "Battle Axe"
+      ]
+    },
+    {
+      "ID": 101868,
+      "Entries": [
+        "Mace"
+      ]
+    },
+    {
+      "ID": 101869,
+      "Entries": [
+        "Spear"
+      ]
+    },
+    {
+      "ID": 101870,
+      "Entries": [
+        "Rapier"
+      ]
+    },
+    {
+      "ID": 101871,
+      "Entries": [
+        "Guiding Sacred Seal"
+      ]
+    },
+    {
+      "ID": 101872,
+      "Entries": [
+        "Longbow"
+      ]
+    },
+    {
+      "ID": 101873,
+      "Entries": [
+        "Heater Shield"
+      ]
+    },
+    {
+      "ID": 101874,
+      "Entries": [
+        "Knight Gear_Head"
+      ]
+    },
+    {
+      "ID": 101875,
+      "Entries": [
+        "Knight Gear_Body"
+      ]
+    },
+    {
+      "ID": 101876,
+      "Entries": [
+        "Knight Gear_Arm"
+      ]
+    },
+    {
+      "ID": 101877,
+      "Entries": [
+        "Knight Gear_Legs"
+      ]
+    },
+    {
+      "ID": 101878,
+      "Entries": [
+        "Elixir Bottle"
+      ]
+    },
+    {
+      "ID": 101879,
+      "Entries": [
+        "Item Crafting Unlock Item"
+      ]
+    },
+    {
+      "ID": 101880,
+      "Entries": [
+        "Ash Swap Unlock Item"
+      ]
+    },
+    {
+      "ID": 101881,
+      "Entries": [
+        "Talisman Slot Growth Item"
+      ]
+    },
+    {
+      "ID": 101896,
+      "Entries": [
+        "Reverse-Grip Sword_Degraded Version"
+      ]
+    },
+    {
+      "ID": 101900,
+      "Entries": [
+        "The Grafted King_Grafted King\u0027s Greataxe"
+      ]
+    },
+    {
+      "ID": 101901,
+      "Entries": [
+        "The Grafted King_Dragon Fang"
+      ]
+    },
+    {
+      "ID": 101902,
+      "Entries": [
+        "Radahn_Radahn of the Scrawny Horse\u0027s Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 101903,
+      "Entries": [
+        "Radahn_Radahn of the Scrawny Horse\u0027s Bow"
+      ]
+    },
+    {
+      "ID": 101904,
+      "Entries": [
+        "Margit_True_Margit\u0027s Sword of Death"
+      ]
+    },
+    {
+      "ID": 101905,
+      "Entries": [
+        "Margit_True_Curse Explosion_Upper"
+      ]
+    },
+    {
+      "ID": 101906,
+      "Entries": [
+        "King of Ghouls_King of Ghouls\u0027 Sword"
+      ]
+    },
+    {
+      "ID": 101907,
+      "Entries": [
+        "King of Ghouls_Serpent Bullet"
+      ]
+    },
+    {
+      "ID": 101908,
+      "Entries": [
+        "Malenia_Malenia\u0027s Prosthetic Katana"
+      ]
+    },
+    {
+      "ID": 101909,
+      "Entries": [
+        "Malenia_Great Rot Magic"
+      ]
+    },
+    {
+      "ID": 101910,
+      "Entries": [
+        "Greater_Greater Demon Spear"
+      ]
+    },
+    {
+      "ID": 101911,
+      "Entries": [
+        "Greater_Single Magic_Salt Scatter"
+      ]
+    },
+    {
+      "ID": 101912,
+      "Entries": [
+        "Maliketh_Maliketh the Black Blade\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 101913,
+      "Entries": [
+        "Maliketh_Black Blade (Maliketh)"
+      ]
+    },
+    {
+      "ID": 101914,
+      "Entries": [
+        "Godfrey_Godfrey\u0027s Battle Axe"
+      ]
+    },
+    {
+      "ID": 101915,
+      "Entries": [
+        "Godfrey_Unarmed Earthquake Ash"
+      ]
+    },
+    {
+      "ID": 101916,
+      "Entries": [
+        "Ancient Dragon_Ancient Lightning Thrusting Sword"
+      ]
+    },
+    {
+      "ID": 101917,
+      "Entries": [
+        "Ancient Dragon_Ancient Dragon Breath"
+      ]
+    },
+    {
+      "ID": 101918,
+      "Entries": [
+        "Rennala_Moon Sceptre"
+      ]
+    },
+    {
+      "ID": 101919,
+      "Entries": [
+        "Rennala_Crystal Moon"
+      ]
+    },
+    {
+      "ID": 101920,
+      "Entries": [
+        "Guardian\u0027s Descendant_Twin Lightning Stakes"
+      ]
+    },
+    {
+      "ID": 101921,
+      "Entries": [
+        "Guardian\u0027s Descendant_Fallen Guardian Descendant\u0027s Magic"
+      ]
+    },
+    {
+      "ID": 101922,
+      "Entries": [
+        "Giant_Red-Haired Whip"
+      ]
+    },
+    {
+      "ID": 101923,
+      "Entries": [
+        "Giant_Firestorm"
+      ]
+    },
+    {
+      "ID": 101924,
+      "Entries": [
+        "Ancestral Spirit_Ancestor Worshipper\u0027s Special Weapon"
+      ]
+    },
+    {
+      "ID": 101925,
+      "Entries": [
+        "Ancestral Spirit_Ancestral Spirit Talisman"
+      ]
+    },
+    {
+      "ID": 101926,
+      "Entries": [
+        "Marika_Transforming Hammer"
+      ]
+    },
+    {
+      "ID": 101927,
+      "Entries": [
+        "Marika_Corpse Sword"
+      ]
+    },
+    {
+      "ID": 101928,
+      "Entries": [
+        "Astel_Stardust Flail"
+      ]
+    },
+    {
+      "ID": 101929,
+      "Entries": [
+        "Astel_Ground-Lifting Magic Projectile Ash"
+      ]
+    },
+    {
+      "ID": 101950,
+      "Entries": [
+        "Breath Flame"
+      ]
+    },
+    {
+      "ID": 101951,
+      "Entries": [
+        "Breath Ice"
+      ]
+    },
+    {
+      "ID": 101952,
+      "Entries": [
+        "Breath Glintstone"
+      ]
+    },
+    {
+      "ID": 101953,
+      "Entries": [
+        "Breath Rot"
+      ]
+    },
+    {
+      "ID": 101954,
+      "Entries": [
+        "Aerial Breath Flame"
+      ]
+    },
+    {
+      "ID": 101955,
+      "Entries": [
+        "Aerial Breath Ice"
+      ]
+    },
+    {
+      "ID": 101956,
+      "Entries": [
+        "Aerial Breath Glintstone"
+      ]
+    },
+    {
+      "ID": 101957,
+      "Entries": [
+        "Aerial Breath Rot"
+      ]
+    },
+    {
+      "ID": 101958,
+      "Entries": [
+        "Dragonclaw (Dragonclaw)"
+      ]
+    },
+    {
+      "ID": 101959,
+      "Entries": [
+        "Dragon Bite"
+      ]
+    },
+    {
+      "ID": 101960,
+      "Entries": [
+        "Breath Lava"
+      ]
+    },
+    {
+      "ID": 101961,
+      "Entries": [
+        "Great Breath Lava"
+      ]
+    },
+    {
+      "ID": 101962,
+      "Entries": [
+        "Dragon Roar"
+      ]
+    },
+    {
+      "ID": 101975,
+      "Entries": [
+        "Dragonclaw (Dragonclaw)"
+      ]
+    },
+    {
+      "ID": 101976,
+      "Entries": [
+        "Dragon Bite"
+      ]
+    },
+    {
+      "ID": 101980,
+      "Entries": [
+        "Dragon Bite"
+      ]
+    },
+    {
+      "ID": 110000,
+      "Entries": [
+        "Red Armor_Light_Head"
+      ]
+    },
+    {
+      "ID": 110001,
+      "Entries": [
+        "Red Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 110002,
+      "Entries": [
+        "Dragon Scale_Light_Body"
+      ]
+    },
+    {
+      "ID": 110003,
+      "Entries": [
+        "Perfumer Sorcerer (Court)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110004,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110005,
+      "Entries": [
+        "Glintstone Sorcerer B1_Light_Body"
+      ]
+    },
+    {
+      "ID": 110006,
+      "Entries": [
+        "Western Mendicant Monk_Light_Body"
+      ]
+    },
+    {
+      "ID": 110007,
+      "Entries": [
+        "Wolf-Headed Warrior_Light_Body"
+      ]
+    },
+    {
+      "ID": 110008,
+      "Entries": [
+        "Black Knife Assassin_Light_Body"
+      ]
+    },
+    {
+      "ID": 110009,
+      "Entries": [
+        "Bloodhound Vulture Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110010,
+      "Entries": [
+        "Page_Light_Body"
+      ]
+    },
+    {
+      "ID": 110011,
+      "Entries": [
+        "Rune Hunter Knight_Light_Head"
+      ]
+    },
+    {
+      "ID": 110012,
+      "Entries": [
+        "Rune Hunter Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110013,
+      "Entries": [
+        "Wolf Rider_Light_Body"
+      ]
+    },
+    {
+      "ID": 110014,
+      "Entries": [
+        "Red-Eyed Gypsy_Light_Body"
+      ]
+    },
+    {
+      "ID": 110015,
+      "Entries": [
+        "Tree Sentinel (Leader)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110016,
+      "Entries": [
+        "Tree Sentinel (Noble)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110017,
+      "Entries": [
+        "Marika\u0027s Direct Line_Light_Head"
+      ]
+    },
+    {
+      "ID": 110018,
+      "Entries": [
+        "Marika\u0027s Direct Line_Light_Body"
+      ]
+    },
+    {
+      "ID": 110019,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Head"
+      ]
+    },
+    {
+      "ID": 110020,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Body"
+      ]
+    },
+    {
+      "ID": 110021,
+      "Entries": [
+        "Gladiator_Light_Body"
+      ]
+    },
+    {
+      "ID": 110022,
+      "Entries": [
+        "Cleanrot Knights_Light_Head"
+      ]
+    },
+    {
+      "ID": 110023,
+      "Entries": [
+        "Cleanrot Knights_Light_Body"
+      ]
+    },
+    {
+      "ID": 110024,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110025,
+      "Entries": [
+        "King of a Hundred Wisdoms_Light_Body"
+      ]
+    },
+    {
+      "ID": 110026,
+      "Entries": [
+        "Twin Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 110029,
+      "Entries": [
+        "Persecuted Cleric_Light_Body"
+      ]
+    },
+    {
+      "ID": 110030,
+      "Entries": [
+        "Astrologer_Light_Body"
+      ]
+    },
+    {
+      "ID": 110031,
+      "Entries": [
+        "Fat Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 110032,
+      "Entries": [
+        "White-Haired Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 110033,
+      "Entries": [
+        "Exiled Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110034,
+      "Entries": [
+        "Army Medic Executioner_Light_Body"
+      ]
+    },
+    {
+      "ID": 110036,
+      "Entries": [
+        "Old Veteran General_Light_Body"
+      ]
+    },
+    {
+      "ID": 110037,
+      "Entries": [
+        "Hound of Bolas_Light_Body"
+      ]
+    },
+    {
+      "ID": 110038,
+      "Entries": [
+        "Man-Eating Hag_Light_Head"
+      ]
+    },
+    {
+      "ID": 110039,
+      "Entries": [
+        "Rune Slave_Light_Body"
+      ]
+    },
+    {
+      "ID": 110040,
+      "Entries": [
+        "Rune Slave C_Light_Body"
+      ]
+    },
+    {
+      "ID": 110041,
+      "Entries": [
+        "High Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110042,
+      "Entries": [
+        "Samurai_Light_Body"
+      ]
+    },
+    {
+      "ID": 110043,
+      "Entries": [
+        "Assassin Knight_Light_Head"
+      ]
+    },
+    {
+      "ID": 110044,
+      "Entries": [
+        "Assassin Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110045,
+      "Entries": [
+        "Saint B (Upper)_Light_Body"
+      ]
+    },
+    {
+      "ID": 110047,
+      "Entries": [
+        "Confessor\u0027s Robe_Light_Body"
+      ]
+    },
+    {
+      "ID": 110049,
+      "Entries": [
+        "Mercenary Swordsman_Light_Head"
+      ]
+    },
+    {
+      "ID": 110050,
+      "Entries": [
+        "Scarred Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110051,
+      "Entries": [
+        "Raya Lucaria Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 110052,
+      "Entries": [
+        "Sorcery Mercenary_Light_Body"
+      ]
+    },
+    {
+      "ID": 110053,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110054,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110055,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110056,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110057,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110058,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110059,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 110060,
+      "Entries": [
+        "Elite Page_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110061,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110062,
+      "Entries": [
+        "Armor of the Blessed_Light_Body"
+      ]
+    },
+    {
+      "ID": 110063,
+      "Entries": [
+        "Ranni (Light)_Body"
+      ]
+    },
+    {
+      "ID": 110064,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Light_Body"
+      ]
+    },
+    {
+      "ID": 110065,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Light_Body"
+      ]
+    },
+    {
+      "ID": 110066,
+      "Entries": [
+        "Yura\u0027s Robe_Light_Body"
+      ]
+    },
+    {
+      "ID": 110067,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Head"
+      ]
+    },
+    {
+      "ID": 110068,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Body"
+      ]
+    },
+    {
+      "ID": 110069,
+      "Entries": [
+        "Saint_Light_Body"
+      ]
+    },
+    {
+      "ID": 110084,
+      "Entries": [
+        "Light Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110085,
+      "Entries": [
+        "New Lucatiel_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 110100,
+      "Entries": [
+        "Beast-Clad Godfrey_Light_Body"
+      ]
+    },
+    {
+      "ID": 110101,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Light"
+      ]
+    },
+    {
+      "ID": 110102,
+      "Entries": [
+        "Greater Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 110103,
+      "Entries": [
+        "Maliketh the Black Blade_Light_Body"
+      ]
+    },
+    {
+      "ID": 110104,
+      "Entries": [
+        "Arbiter Malenia_Light_Body"
+      ]
+    },
+    {
+      "ID": 110200,
+      "Entries": [
+        "Red Armor_Head"
+      ]
+    },
+    {
+      "ID": 110201,
+      "Entries": [
+        "Red Armor_Body"
+      ]
+    },
+    {
+      "ID": 110202,
+      "Entries": [
+        "Dragon Scale_Body"
+      ]
+    },
+    {
+      "ID": 110203,
+      "Entries": [
+        "Perfumer Sorcerer (Court)_Body"
+      ]
+    },
+    {
+      "ID": 110204,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb)_Body"
+      ]
+    },
+    {
+      "ID": 110205,
+      "Entries": [
+        "Glintstone Sorcerer B1_Body"
+      ]
+    },
+    {
+      "ID": 110206,
+      "Entries": [
+        "Western Mendicant Monk_Body"
+      ]
+    },
+    {
+      "ID": 110207,
+      "Entries": [
+        "Wolf-Headed Warrior_Body"
+      ]
+    },
+    {
+      "ID": 110208,
+      "Entries": [
+        "Black Knife Assassin_Body"
+      ]
+    },
+    {
+      "ID": 110209,
+      "Entries": [
+        "Bloodhound Vulture Knight_Body"
+      ]
+    },
+    {
+      "ID": 110210,
+      "Entries": [
+        "Page_Body"
+      ]
+    },
+    {
+      "ID": 110211,
+      "Entries": [
+        "Rune Hunter Knight_Head"
+      ]
+    },
+    {
+      "ID": 110212,
+      "Entries": [
+        "Rune Hunter Knight_Body"
+      ]
+    },
+    {
+      "ID": 110213,
+      "Entries": [
+        "Wolf Rider_Body"
+      ]
+    },
+    {
+      "ID": 110214,
+      "Entries": [
+        "Red-Eyed Gypsy_Body"
+      ]
+    },
+    {
+      "ID": 110215,
+      "Entries": [
+        "Tree Sentinel (Leader)_Body"
+      ]
+    },
+    {
+      "ID": 110216,
+      "Entries": [
+        "Tree Sentinel (Noble)_Body"
+      ]
+    },
+    {
+      "ID": 110217,
+      "Entries": [
+        "Marika\u0027s Direct Line_Head"
+      ]
+    },
+    {
+      "ID": 110218,
+      "Entries": [
+        "Marika\u0027s Direct Line_Body"
+      ]
+    },
+    {
+      "ID": 110219,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Head"
+      ]
+    },
+    {
+      "ID": 110220,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Body"
+      ]
+    },
+    {
+      "ID": 110221,
+      "Entries": [
+        "Gladiator_Body"
+      ]
+    },
+    {
+      "ID": 110222,
+      "Entries": [
+        "Cleanrot Knights_Head"
+      ]
+    },
+    {
+      "ID": 110223,
+      "Entries": [
+        "Cleanrot Knights_Body"
+      ]
+    },
+    {
+      "ID": 110224,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Body"
+      ]
+    },
+    {
+      "ID": 110225,
+      "Entries": [
+        "King of a Hundred Wisdoms_Body"
+      ]
+    },
+    {
+      "ID": 110226,
+      "Entries": [
+        "Twin Armor_Body"
+      ]
+    },
+    {
+      "ID": 110229,
+      "Entries": [
+        "Persecuted Cleric B_Body"
+      ]
+    },
+    {
+      "ID": 110230,
+      "Entries": [
+        "Astrologer_Body"
+      ]
+    },
+    {
+      "ID": 110231,
+      "Entries": [
+        "Fat Armor_Body"
+      ]
+    },
+    {
+      "ID": 110232,
+      "Entries": [
+        "White-Haired Demon_Body"
+      ]
+    },
+    {
+      "ID": 110233,
+      "Entries": [
+        "Exiled Knight_Body"
+      ]
+    },
+    {
+      "ID": 110234,
+      "Entries": [
+        "Army Medic Executioner_Body"
+      ]
+    },
+    {
+      "ID": 110236,
+      "Entries": [
+        "Old Veteran General_Body"
+      ]
+    },
+    {
+      "ID": 110237,
+      "Entries": [
+        "Hound of Bolas_Body"
+      ]
+    },
+    {
+      "ID": 110238,
+      "Entries": [
+        "Man-Eating Hag_Head"
+      ]
+    },
+    {
+      "ID": 110239,
+      "Entries": [
+        "Rune Slave_Light_Body"
+      ]
+    },
+    {
+      "ID": 110240,
+      "Entries": [
+        "Rune Slave C_Body"
+      ]
+    },
+    {
+      "ID": 110241,
+      "Entries": [
+        "High Knight_Body"
+      ]
+    },
+    {
+      "ID": 110242,
+      "Entries": [
+        "Samurai_Body"
+      ]
+    },
+    {
+      "ID": 110243,
+      "Entries": [
+        "Assassin Knight_Head"
+      ]
+    },
+    {
+      "ID": 110244,
+      "Entries": [
+        "Assassin Knight_Body"
+      ]
+    },
+    {
+      "ID": 110245,
+      "Entries": [
+        "Saint B (Upper)_Body"
+      ]
+    },
+    {
+      "ID": 110247,
+      "Entries": [
+        "Confessor\u0027s Robe_Body"
+      ]
+    },
+    {
+      "ID": 110249,
+      "Entries": [
+        "Mercenary Swordsman_Head"
+      ]
+    },
+    {
+      "ID": 110250,
+      "Entries": [
+        "Scarred Knight_Body"
+      ]
+    },
+    {
+      "ID": 110251,
+      "Entries": [
+        "Raya Lucaria Knight_Body"
+      ]
+    },
+    {
+      "ID": 110252,
+      "Entries": [
+        "Sorcery Mercenary_Body"
+      ]
+    },
+    {
+      "ID": 110253,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Body"
+      ]
+    },
+    {
+      "ID": 110254,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Body"
+      ]
+    },
+    {
+      "ID": 110255,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Body"
+      ]
+    },
+    {
+      "ID": 110256,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Body"
+      ]
+    },
+    {
+      "ID": 110257,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Body"
+      ]
+    },
+    {
+      "ID": 110258,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Body"
+      ]
+    },
+    {
+      "ID": 110259,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Body"
+      ]
+    },
+    {
+      "ID": 110260,
+      "Entries": [
+        "Elite Page_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110261,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110262,
+      "Entries": [
+        "Armor of the Blessed_Body"
+      ]
+    },
+    {
+      "ID": 110263,
+      "Entries": [
+        "Ranni_Body"
+      ]
+    },
+    {
+      "ID": 110264,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Body"
+      ]
+    },
+    {
+      "ID": 110265,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Body"
+      ]
+    },
+    {
+      "ID": 110266,
+      "Entries": [
+        "Yura\u0027s Robe_Body"
+      ]
+    },
+    {
+      "ID": 110267,
+      "Entries": [
+        "Glintstone Sorcerer C_Head"
+      ]
+    },
+    {
+      "ID": 110268,
+      "Entries": [
+        "Glintstone Sorcerer C_Body"
+      ]
+    },
+    {
+      "ID": 110269,
+      "Entries": [
+        "Saint_Body"
+      ]
+    },
+    {
+      "ID": 110284,
+      "Entries": [
+        "Light Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 110285,
+      "Entries": [
+        "New Lucatiel_Head (HD)"
+      ]
+    },
+    {
+      "ID": 110300,
+      "Entries": [
+        "Beast-Clad Godfrey_Light_Body"
+      ]
+    },
+    {
+      "ID": 110301,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Light"
+      ]
+    },
+    {
+      "ID": 110302,
+      "Entries": [
+        "Greater Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 110303,
+      "Entries": [
+        "Maliketh the Black Blade_Light_Body"
+      ]
+    },
+    {
+      "ID": 110304,
+      "Entries": [
+        "Arbiter Malenia_Light_Body"
+      ]
+    },
+    {
+      "ID": 111000,
+      "Entries": [
+        "Red Armor_Light_Head"
+      ]
+    },
+    {
+      "ID": 111001,
+      "Entries": [
+        "Red Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 111002,
+      "Entries": [
+        "Dragon Scale_Light_Body"
+      ]
+    },
+    {
+      "ID": 111003,
+      "Entries": [
+        "Perfumer Sorcerer (Court)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111004,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111005,
+      "Entries": [
+        "Glintstone Sorcerer B1_Light_Body"
+      ]
+    },
+    {
+      "ID": 111006,
+      "Entries": [
+        "Western Mendicant Monk_Light_Body"
+      ]
+    },
+    {
+      "ID": 111007,
+      "Entries": [
+        "Wolf-Headed Warrior_Light_Body"
+      ]
+    },
+    {
+      "ID": 111008,
+      "Entries": [
+        "Black Knife Assassin_Light_Body"
+      ]
+    },
+    {
+      "ID": 111009,
+      "Entries": [
+        "Bloodhound Vulture Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111010,
+      "Entries": [
+        "Page_Light_Body"
+      ]
+    },
+    {
+      "ID": 111011,
+      "Entries": [
+        "Rune Hunter Knight_Light_Head"
+      ]
+    },
+    {
+      "ID": 111012,
+      "Entries": [
+        "Rune Hunter Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111013,
+      "Entries": [
+        "Wolf Rider_Light_Body"
+      ]
+    },
+    {
+      "ID": 111014,
+      "Entries": [
+        "Red-Eyed Gypsy_Light_Body"
+      ]
+    },
+    {
+      "ID": 111015,
+      "Entries": [
+        "Tree Sentinel (Leader)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111016,
+      "Entries": [
+        "Tree Sentinel (Noble)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111017,
+      "Entries": [
+        "Marika\u0027s Direct Line_Light_Head"
+      ]
+    },
+    {
+      "ID": 111018,
+      "Entries": [
+        "Marika\u0027s Direct Line_Light_Body"
+      ]
+    },
+    {
+      "ID": 111019,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Head"
+      ]
+    },
+    {
+      "ID": 111020,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Body"
+      ]
+    },
+    {
+      "ID": 111021,
+      "Entries": [
+        "Gladiator_Light_Body"
+      ]
+    },
+    {
+      "ID": 111022,
+      "Entries": [
+        "Cleanrot Knights_Light_Head"
+      ]
+    },
+    {
+      "ID": 111023,
+      "Entries": [
+        "Cleanrot Knights_Light_Body"
+      ]
+    },
+    {
+      "ID": 111024,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111025,
+      "Entries": [
+        "King of a Hundred Wisdoms_Light_Body"
+      ]
+    },
+    {
+      "ID": 111026,
+      "Entries": [
+        "Twin Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 111029,
+      "Entries": [
+        "Persecuted Cleric_Light_Body"
+      ]
+    },
+    {
+      "ID": 111030,
+      "Entries": [
+        "Astrologer_Light_Body"
+      ]
+    },
+    {
+      "ID": 111031,
+      "Entries": [
+        "Fat Armor_Light_Body"
+      ]
+    },
+    {
+      "ID": 111032,
+      "Entries": [
+        "White-Haired Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 111033,
+      "Entries": [
+        "Exiled Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111034,
+      "Entries": [
+        "Army Medic Executioner_Light_Body"
+      ]
+    },
+    {
+      "ID": 111036,
+      "Entries": [
+        "Old Veteran General_Light_Body"
+      ]
+    },
+    {
+      "ID": 111037,
+      "Entries": [
+        "Hound of Bolas_Light_Body"
+      ]
+    },
+    {
+      "ID": 111038,
+      "Entries": [
+        "Man-Eating Hag_Light_Head"
+      ]
+    },
+    {
+      "ID": 111039,
+      "Entries": [
+        "Rune Slave_Light_Body"
+      ]
+    },
+    {
+      "ID": 111040,
+      "Entries": [
+        "Rune Slave C_Light_Body"
+      ]
+    },
+    {
+      "ID": 111041,
+      "Entries": [
+        "High Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111042,
+      "Entries": [
+        "Samurai_Light_Body"
+      ]
+    },
+    {
+      "ID": 111043,
+      "Entries": [
+        "Assassin Knight_Light_Head"
+      ]
+    },
+    {
+      "ID": 111044,
+      "Entries": [
+        "Assassin Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111045,
+      "Entries": [
+        "Saint B (Upper)_Light_Body"
+      ]
+    },
+    {
+      "ID": 111047,
+      "Entries": [
+        "Confessor\u0027s Robe_Light_Body"
+      ]
+    },
+    {
+      "ID": 111049,
+      "Entries": [
+        "Mercenary Swordsman_Light_Head"
+      ]
+    },
+    {
+      "ID": 111050,
+      "Entries": [
+        "Scarred Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111051,
+      "Entries": [
+        "Raya Lucaria Knight_Light_Body"
+      ]
+    },
+    {
+      "ID": 111052,
+      "Entries": [
+        "Sorcery Mercenary_Light_Body"
+      ]
+    },
+    {
+      "ID": 111053,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111054,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111055,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111056,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111057,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111058,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111059,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Light_Body"
+      ]
+    },
+    {
+      "ID": 111060,
+      "Entries": [
+        "Elite Page_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111061,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111062,
+      "Entries": [
+        "Armor of the Blessed_Light_Body"
+      ]
+    },
+    {
+      "ID": 111063,
+      "Entries": [
+        "Ranni (Light)_Body"
+      ]
+    },
+    {
+      "ID": 111064,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Light_Body"
+      ]
+    },
+    {
+      "ID": 111065,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Light_Body"
+      ]
+    },
+    {
+      "ID": 111066,
+      "Entries": [
+        "Yura\u0027s Robe_Light_Body"
+      ]
+    },
+    {
+      "ID": 111067,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Head"
+      ]
+    },
+    {
+      "ID": 111068,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Body"
+      ]
+    },
+    {
+      "ID": 111069,
+      "Entries": [
+        "Saint_Light_Body"
+      ]
+    },
+    {
+      "ID": 111084,
+      "Entries": [
+        "Light Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111085,
+      "Entries": [
+        "New Lucatiel_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 111100,
+      "Entries": [
+        "Beast-Clad Godfrey_Light_Body"
+      ]
+    },
+    {
+      "ID": 111101,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Light"
+      ]
+    },
+    {
+      "ID": 111102,
+      "Entries": [
+        "Greater Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 111103,
+      "Entries": [
+        "Maliketh the Black Blade_Light_Body"
+      ]
+    },
+    {
+      "ID": 111104,
+      "Entries": [
+        "Arbiter Malenia_Light_Body"
+      ]
+    },
+    {
+      "ID": 111200,
+      "Entries": [
+        "Red Armor_Head"
+      ]
+    },
+    {
+      "ID": 111201,
+      "Entries": [
+        "Red Armor_Body"
+      ]
+    },
+    {
+      "ID": 111202,
+      "Entries": [
+        "Dragon Scale_Body"
+      ]
+    },
+    {
+      "ID": 111203,
+      "Entries": [
+        "Perfumer Sorcerer (Court)_Body"
+      ]
+    },
+    {
+      "ID": 111204,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb)_Body"
+      ]
+    },
+    {
+      "ID": 111205,
+      "Entries": [
+        "Glintstone Sorcerer B1_Body"
+      ]
+    },
+    {
+      "ID": 111206,
+      "Entries": [
+        "Western Mendicant Monk_Body"
+      ]
+    },
+    {
+      "ID": 111207,
+      "Entries": [
+        "Wolf-Headed Warrior_Body"
+      ]
+    },
+    {
+      "ID": 111208,
+      "Entries": [
+        "Black Knife Assassin_Body"
+      ]
+    },
+    {
+      "ID": 111209,
+      "Entries": [
+        "Bloodhound Vulture Knight_Body"
+      ]
+    },
+    {
+      "ID": 111210,
+      "Entries": [
+        "Page_Body"
+      ]
+    },
+    {
+      "ID": 111211,
+      "Entries": [
+        "Rune Hunter Knight_Head"
+      ]
+    },
+    {
+      "ID": 111212,
+      "Entries": [
+        "Rune Hunter Knight_Body"
+      ]
+    },
+    {
+      "ID": 111213,
+      "Entries": [
+        "Wolf Rider_Body"
+      ]
+    },
+    {
+      "ID": 111214,
+      "Entries": [
+        "Red-Eyed Gypsy_Body"
+      ]
+    },
+    {
+      "ID": 111215,
+      "Entries": [
+        "Tree Sentinel (Leader)_Body"
+      ]
+    },
+    {
+      "ID": 111216,
+      "Entries": [
+        "Tree Sentinel (Noble)_Body"
+      ]
+    },
+    {
+      "ID": 111217,
+      "Entries": [
+        "Marika\u0027s Direct Line_Head"
+      ]
+    },
+    {
+      "ID": 111218,
+      "Entries": [
+        "Marika\u0027s Direct Line_Body"
+      ]
+    },
+    {
+      "ID": 111219,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Head"
+      ]
+    },
+    {
+      "ID": 111220,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Body"
+      ]
+    },
+    {
+      "ID": 111221,
+      "Entries": [
+        "Gladiator_Body"
+      ]
+    },
+    {
+      "ID": 111222,
+      "Entries": [
+        "Cleanrot Knights_Head"
+      ]
+    },
+    {
+      "ID": 111223,
+      "Entries": [
+        "Cleanrot Knights_Body"
+      ]
+    },
+    {
+      "ID": 111224,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Body"
+      ]
+    },
+    {
+      "ID": 111225,
+      "Entries": [
+        "King of a Hundred Wisdoms_Body"
+      ]
+    },
+    {
+      "ID": 111226,
+      "Entries": [
+        "Twin Armor_Body"
+      ]
+    },
+    {
+      "ID": 111229,
+      "Entries": [
+        "Persecuted Cleric B_Body"
+      ]
+    },
+    {
+      "ID": 111230,
+      "Entries": [
+        "Astrologer_Body"
+      ]
+    },
+    {
+      "ID": 111231,
+      "Entries": [
+        "Fat Armor_Body"
+      ]
+    },
+    {
+      "ID": 111232,
+      "Entries": [
+        "White-Haired Demon_Body"
+      ]
+    },
+    {
+      "ID": 111233,
+      "Entries": [
+        "Exiled Knight_Body"
+      ]
+    },
+    {
+      "ID": 111234,
+      "Entries": [
+        "Army Medic Executioner_Body"
+      ]
+    },
+    {
+      "ID": 111236,
+      "Entries": [
+        "Old Veteran General_Body"
+      ]
+    },
+    {
+      "ID": 111237,
+      "Entries": [
+        "Hound of Bolas_Body"
+      ]
+    },
+    {
+      "ID": 111238,
+      "Entries": [
+        "Man-Eating Hag_Head"
+      ]
+    },
+    {
+      "ID": 111239,
+      "Entries": [
+        "Rune Slave_Light_Body"
+      ]
+    },
+    {
+      "ID": 111240,
+      "Entries": [
+        "Rune Slave C_Body"
+      ]
+    },
+    {
+      "ID": 111241,
+      "Entries": [
+        "High Knight_Body"
+      ]
+    },
+    {
+      "ID": 111242,
+      "Entries": [
+        "Samurai_Body"
+      ]
+    },
+    {
+      "ID": 111243,
+      "Entries": [
+        "Assassin Knight_Head"
+      ]
+    },
+    {
+      "ID": 111244,
+      "Entries": [
+        "Assassin Knight_Body"
+      ]
+    },
+    {
+      "ID": 111245,
+      "Entries": [
+        "Saint B (Upper)_Body"
+      ]
+    },
+    {
+      "ID": 111247,
+      "Entries": [
+        "Confessor\u0027s Robe_Body"
+      ]
+    },
+    {
+      "ID": 111249,
+      "Entries": [
+        "Mercenary Swordsman_Head"
+      ]
+    },
+    {
+      "ID": 111250,
+      "Entries": [
+        "Scarred Knight_Body"
+      ]
+    },
+    {
+      "ID": 111251,
+      "Entries": [
+        "Raya Lucaria Knight_Body"
+      ]
+    },
+    {
+      "ID": 111252,
+      "Entries": [
+        "Sorcery Mercenary_Body"
+      ]
+    },
+    {
+      "ID": 111253,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Body"
+      ]
+    },
+    {
+      "ID": 111254,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Body"
+      ]
+    },
+    {
+      "ID": 111255,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Body"
+      ]
+    },
+    {
+      "ID": 111256,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Body"
+      ]
+    },
+    {
+      "ID": 111257,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Body"
+      ]
+    },
+    {
+      "ID": 111258,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Body"
+      ]
+    },
+    {
+      "ID": 111259,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Body"
+      ]
+    },
+    {
+      "ID": 111260,
+      "Entries": [
+        "Elite Page_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111261,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111262,
+      "Entries": [
+        "Armor of the Blessed_Body"
+      ]
+    },
+    {
+      "ID": 111263,
+      "Entries": [
+        "Ranni_Body"
+      ]
+    },
+    {
+      "ID": 111264,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Body"
+      ]
+    },
+    {
+      "ID": 111265,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Body"
+      ]
+    },
+    {
+      "ID": 111266,
+      "Entries": [
+        "Yura\u0027s Robe_Body"
+      ]
+    },
+    {
+      "ID": 111267,
+      "Entries": [
+        "Glintstone Sorcerer C_Head"
+      ]
+    },
+    {
+      "ID": 111268,
+      "Entries": [
+        "Glintstone Sorcerer C_Body"
+      ]
+    },
+    {
+      "ID": 111269,
+      "Entries": [
+        "Saint_Body"
+      ]
+    },
+    {
+      "ID": 111284,
+      "Entries": [
+        "Light Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 111285,
+      "Entries": [
+        "New Lucatiel_Head (HD)"
+      ]
+    },
+    {
+      "ID": 111300,
+      "Entries": [
+        "Beast-Clad Godfrey_Light_Body"
+      ]
+    },
+    {
+      "ID": 111301,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Light"
+      ]
+    },
+    {
+      "ID": 111302,
+      "Entries": [
+        "Greater Demon_Light_Body"
+      ]
+    },
+    {
+      "ID": 111303,
+      "Entries": [
+        "Maliketh the Black Blade_Light_Body"
+      ]
+    },
+    {
+      "ID": 111304,
+      "Entries": [
+        "Arbiter Malenia_Light_Body"
+      ]
+    },
+    {
+      "ID": 112000,
+      "Entries": [
+        "Piercing Thrust"
+      ]
+    },
+    {
+      "ID": 112001,
+      "Entries": [
+        "Piercing Katana (Fang Thrust)"
+      ]
+    },
+    {
+      "ID": 112002,
+      "Entries": [
+        "Spinning Slash"
+      ]
+    },
+    {
+      "ID": 112003,
+      "Entries": [
+        "Multi-Thrust"
+      ]
+    },
+    {
+      "ID": 112004,
+      "Entries": [
+        "Combo Flurry"
+      ]
+    },
+    {
+      "ID": 112005,
+      "Entries": [
+        "Iai (Katana)"
+      ]
+    },
+    {
+      "ID": 112006,
+      "Entries": [
+        "Double Slash"
+      ]
+    },
+    {
+      "ID": 112008,
+      "Entries": [
+        "Quickstep"
+      ]
+    },
+    {
+      "ID": 112009,
+      "Entries": [
+        "Gehrman Step"
+      ]
+    },
+    {
+      "ID": 112010,
+      "Entries": [
+        "Midair Forward Flip Slam"
+      ]
+    },
+    {
+      "ID": 112011,
+      "Entries": [
+        "Step-In\u002BUpward Slash"
+      ]
+    },
+    {
+      "ID": 112012,
+      "Entries": [
+        "Step-In\u002BSpin"
+      ]
+    },
+    {
+      "ID": 112013,
+      "Entries": [
+        "Loop Flurry/Axe"
+      ]
+    },
+    {
+      "ID": 112014,
+      "Entries": [
+        "Earthquake"
+      ]
+    },
+    {
+      "ID": 112015,
+      "Entries": [
+        "Kick"
+      ]
+    },
+    {
+      "ID": 112016,
+      "Entries": [
+        "Hip Drop"
+      ]
+    },
+    {
+      "ID": 112017,
+      "Entries": [
+        "Unarmed Earthquake"
+      ]
+    },
+    {
+      "ID": 112018,
+      "Entries": [
+        "Barbarian War Cry"
+      ]
+    },
+    {
+      "ID": 112019,
+      "Entries": [
+        "Warrior War Cry"
+      ]
+    },
+    {
+      "ID": 112020,
+      "Entries": [
+        "Troll\u0027s War Cry"
+      ]
+    },
+    {
+      "ID": 112021,
+      "Entries": [
+        "Gladiator War Cry"
+      ]
+    },
+    {
+      "ID": 112022,
+      "Entries": [
+        "Endure"
+      ]
+    },
+    {
+      "ID": 112023,
+      "Entries": [
+        "Charge"
+      ]
+    },
+    {
+      "ID": 112024,
+      "Entries": [
+        "Stance (Straight Sword)"
+      ]
+    },
+    {
+      "ID": 112025,
+      "Entries": [
+        "Step-In Upthrust"
+      ]
+    },
+    {
+      "ID": 112026,
+      "Entries": [
+        "Loop Flurry/Halberd"
+      ]
+    },
+    {
+      "ID": 112027,
+      "Entries": [
+        "Storm Leap Downthrust"
+      ]
+    },
+    {
+      "ID": 112028,
+      "Entries": [
+        "Storm Spinning Sweep"
+      ]
+    },
+    {
+      "ID": 112029,
+      "Entries": [
+        "Sonic Boom"
+      ]
+    },
+    {
+      "ID": 112030,
+      "Entries": [
+        "Vacuum Slash"
+      ]
+    },
+    {
+      "ID": 112031,
+      "Entries": [
+        "Stomp/Storm"
+      ]
+    },
+    {
+      "ID": 112032,
+      "Entries": [
+        "Concentrate"
+      ]
+    },
+    {
+      "ID": 112033,
+      "Entries": [
+        "Greater Concentrate"
+      ]
+    },
+    {
+      "ID": 112034,
+      "Entries": [
+        "Sumo Train"
+      ]
+    },
+    {
+      "ID": 112035,
+      "Entries": [
+        "Lava Placement"
+      ]
+    },
+    {
+      "ID": 112036,
+      "Entries": [
+        "Flame Sweep\u002BWreathed Slash"
+      ]
+    },
+    {
+      "ID": 112037,
+      "Entries": [
+        "Fire Tornado"
+      ]
+    },
+    {
+      "ID": 112038,
+      "Entries": [
+        "Single Area Skill"
+      ]
+    },
+    {
+      "ID": 112039,
+      "Entries": [
+        "Chain Lightning"
+      ]
+    },
+    {
+      "ID": 112040,
+      "Entries": [
+        "Lightning Strike\u002BDownward Slash"
+      ]
+    },
+    {
+      "ID": 112041,
+      "Entries": [
+        "Rolling Attack/Special Roll"
+      ]
+    },
+    {
+      "ID": 112042,
+      "Entries": [
+        "Leaping Enchant Slash"
+      ]
+    },
+    {
+      "ID": 112043,
+      "Entries": [
+        "Baton Attack"
+      ]
+    },
+    {
+      "ID": 112044,
+      "Entries": [
+        "Funnel\u002BThrust"
+      ]
+    },
+    {
+      "ID": 112045,
+      "Entries": [
+        "Mid-Range Projectile\u002BApproach"
+      ]
+    },
+    {
+      "ID": 112046,
+      "Entries": [
+        "Gravity Pull"
+      ]
+    },
+    {
+      "ID": 112047,
+      "Entries": [
+        "Greatsword of Souls"
+      ]
+    },
+    {
+      "ID": 112048,
+      "Entries": [
+        "Greatsword of Souls/Phase 2"
+      ]
+    },
+    {
+      "ID": 112049,
+      "Entries": [
+        "Ground-Lifting Magic Projectile"
+      ]
+    },
+    {
+      "ID": 112050,
+      "Entries": [
+        "Rock Enchant"
+      ]
+    },
+    {
+      "ID": 112051,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Sacred)"
+      ]
+    },
+    {
+      "ID": 112052,
+      "Entries": [
+        "Great Heal Strike"
+      ]
+    },
+    {
+      "ID": 112053,
+      "Entries": [
+        "World Tree Earthquake"
+      ]
+    },
+    {
+      "ID": 112054,
+      "Entries": [
+        "Miquella\u0027s Halo"
+      ]
+    },
+    {
+      "ID": 112055,
+      "Entries": [
+        "Hip Drop\u002BMagic Projectile"
+      ]
+    },
+    {
+      "ID": 112056,
+      "Entries": [
+        "Oath of the Sun"
+      ]
+    },
+    {
+      "ID": 112057,
+      "Entries": [
+        "Holy Enchant"
+      ]
+    },
+    {
+      "ID": 112058,
+      "Entries": [
+        "Area Holy Enchant"
+      ]
+    },
+    {
+      "ID": 112059,
+      "Entries": [
+        "Ultrasonic War Cry"
+      ]
+    },
+    {
+      "ID": 112060,
+      "Entries": [
+        "Phantom Double Slash"
+      ]
+    },
+    {
+      "ID": 112061,
+      "Entries": [
+        "Phantom Throw"
+      ]
+    },
+    {
+      "ID": 112062,
+      "Entries": [
+        "Substitution Technique"
+      ]
+    },
+    {
+      "ID": 112063,
+      "Entries": [
+        "Phantom Summon"
+      ]
+    },
+    {
+      "ID": 112064,
+      "Entries": [
+        "Two-Hit Sure Poison"
+      ]
+    },
+    {
+      "ID": 112065,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Poison)"
+      ]
+    },
+    {
+      "ID": 112066,
+      "Entries": [
+        "Drain Multi-Thrust"
+      ]
+    },
+    {
+      "ID": 112067,
+      "Entries": [
+        "Blood Slash"
+      ]
+    },
+    {
+      "ID": 112068,
+      "Entries": [
+        "Drain Attack"
+      ]
+    },
+    {
+      "ID": 112069,
+      "Entries": [
+        "Blood Throw"
+      ]
+    },
+    {
+      "ID": 112070,
+      "Entries": [
+        "Self-Harm/Curse"
+      ]
+    },
+    {
+      "ID": 112071,
+      "Entries": [
+        "Seppuku Enchant"
+      ]
+    },
+    {
+      "ID": 112072,
+      "Entries": [
+        "Gáe Bolg"
+      ]
+    },
+    {
+      "ID": 112073,
+      "Entries": [
+        "Magic Attack\u002BEnchant (Frost)"
+      ]
+    },
+    {
+      "ID": 112074,
+      "Entries": [
+        "Stomp/Frost Stomp"
+      ]
+    },
+    {
+      "ID": 112075,
+      "Entries": [
+        "Weapon Skill"
+      ]
+    },
+    {
+      "ID": 112076,
+      "Entries": [
+        "Shield Bash"
+      ]
+    },
+    {
+      "ID": 112077,
+      "Entries": [
+        "Charge Bash"
+      ]
+    },
+    {
+      "ID": 112078,
+      "Entries": [
+        "Mighty Deflect"
+      ]
+    },
+    {
+      "ID": 112079,
+      "Entries": [
+        "Parry"
+      ]
+    },
+    {
+      "ID": 112080,
+      "Entries": [
+        "Magic Parry"
+      ]
+    },
+    {
+      "ID": 112081,
+      "Entries": [
+        "Projectile Parry"
+      ]
+    },
+    {
+      "ID": 112082,
+      "Entries": [
+        "Remote Parry"
+      ]
+    },
+    {
+      "ID": 112083,
+      "Entries": [
+        "Light Wall Parry"
+      ]
+    },
+    {
+      "ID": 112084,
+      "Entries": [
+        "Sanctuary"
+      ]
+    },
+    {
+      "ID": 112085,
+      "Entries": [
+        "Brief Invincibility"
+      ]
+    },
+    {
+      "ID": 112086,
+      "Entries": [
+        "Rapid Fire"
+      ]
+    },
+    {
+      "ID": 112087,
+      "Entries": [
+        "Power Shot"
+      ]
+    },
+    {
+      "ID": 112088,
+      "Entries": [
+        "Arc Shot"
+      ]
+    },
+    {
+      "ID": 112089,
+      "Entries": [
+        "Piercing Shot"
+      ]
+    },
+    {
+      "ID": 112090,
+      "Entries": [
+        "Homing Shot"
+      ]
+    },
+    {
+      "ID": 112091,
+      "Entries": [
+        "Arrow Rain"
+      ]
+    },
+    {
+      "ID": 600000,
+      "Entries": [
+        "Dagger"
+      ]
+    },
+    {
+      "ID": 600001,
+      "Entries": [
+        "Longsword"
+      ]
+    },
+    {
+      "ID": 600002,
+      "Entries": [
+        "Spear"
+      ]
+    },
+    {
+      "ID": 600003,
+      "Entries": [
+        "Mace"
+      ]
+    },
+    {
+      "ID": 600004,
+      "Entries": [
+        "Longbow"
+      ]
+    },
+    {
+      "ID": 600005,
+      "Entries": [
+        "Falchion"
+      ]
+    },
+    {
+      "ID": 600006,
+      "Entries": [
+        "Hand Axe"
+      ]
+    },
+    {
+      "ID": 600007,
+      "Entries": [
+        "Buckler"
+      ]
+    },
+    {
+      "ID": 600008,
+      "Entries": [
+        "Round Shield"
+      ]
+    },
+    {
+      "ID": 600009,
+      "Entries": [
+        "Dancing Swordsman_Helmet"
+      ]
+    },
+    {
+      "ID": 600010,
+      "Entries": [
+        "Dancing Swordsman_Armor"
+      ]
+    },
+    {
+      "ID": 600011,
+      "Entries": [
+        "Dancing Swordsman_Hand"
+      ]
+    },
+    {
+      "ID": 600012,
+      "Entries": [
+        "Dancing Swordsman_Leg"
+      ]
+    },
+    {
+      "ID": 600013,
+      "Entries": [
+        "Buddy Summon_Wolf"
+      ]
+    },
+    {
+      "ID": 600014,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 600015,
+      "Entries": [
+        "Item Crafting Recipe (Survival Type)"
+      ]
+    },
+    {
+      "ID": 600016,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 600017,
+      "Entries": [
+        "String"
+      ]
+    },
+    {
+      "ID": 600018,
+      "Entries": [
+        "Red-Eye Document (Sleep Cloud)"
+      ]
+    },
+    {
+      "ID": 600019,
+      "Entries": [
+        "Red-Eye Document (Throwing Knife)"
+      ]
+    },
+    {
+      "ID": 600020,
+      "Entries": [
+        "Crystal Shards"
+      ]
+    },
+    {
+      "ID": 600021,
+      "Entries": [
+        "Eating Flower Pollen"
+      ]
+    },
+    {
+      "ID": 600022,
+      "Entries": [
+        "Flower A3"
+      ]
+    },
+    {
+      "ID": 900000,
+      "Entries": [
+        "Vengeful Spirit Bullet"
+      ]
+    },
+    {
+      "ID": 900001,
+      "Entries": [
+        "Soul Arrow (Vengeful Spirit)"
+      ]
+    },
+    {
+      "ID": 900002,
+      "Entries": [
+        "Vengeful Spirit Slow Bullet"
+      ]
+    },
+    {
+      "ID": 900003,
+      "Entries": [
+        "Vengeful Spirit Laser"
+      ]
+    },
+    {
+      "ID": 900004,
+      "Entries": [
+        "Placed Vengeful Spirit"
+      ]
+    },
+    {
+      "ID": 900010,
+      "Entries": [
+        "Vengeful Spirit Bullet"
+      ]
+    },
+    {
+      "ID": 900011,
+      "Entries": [
+        "Soul Arrow (Vengeful Spirit)"
+      ]
+    },
+    {
+      "ID": 900012,
+      "Entries": [
+        "Vengeful Spirit Slow Bullet"
+      ]
+    },
+    {
+      "ID": 900013,
+      "Entries": [
+        "Vengeful Spirit Laser"
+      ]
+    },
+    {
+      "ID": 900014,
+      "Entries": [
+        "Placed Vengeful Spirit"
+      ]
+    },
+    {
+      "ID": 900020,
+      "Entries": [
+        "Vengeful Spirit Bullet"
+      ]
+    },
+    {
+      "ID": 900021,
+      "Entries": [
+        "Soul Arrow (Vengeful Spirit)"
+      ]
+    },
+    {
+      "ID": 900022,
+      "Entries": [
+        "Vengeful Spirit Slow Bullet"
+      ]
+    },
+    {
+      "ID": 900023,
+      "Entries": [
+        "Vengeful Spirit Laser"
+      ]
+    },
+    {
+      "ID": 900024,
+      "Entries": [
+        "Placed Vengeful Spirit"
+      ]
+    },
+    {
+      "ID": 900030,
+      "Entries": [
+        "Vengeful Spirit Bullet"
+      ]
+    },
+    {
+      "ID": 900031,
+      "Entries": [
+        "Soul Arrow (Vengeful Spirit)"
+      ]
+    },
+    {
+      "ID": 900032,
+      "Entries": [
+        "Vengeful Spirit Slow Bullet"
+      ]
+    },
+    {
+      "ID": 900033,
+      "Entries": [
+        "Vengeful Spirit Laser"
+      ]
+    },
+    {
+      "ID": 900034,
+      "Entries": [
+        "Placed Vengeful Spirit"
+      ]
+    },
+    {
+      "ID": 1600101,
+      "Entries": [
+        "Dagger"
+      ]
+    },
+    {
+      "ID": 1600102,
+      "Entries": [
+        "Longsword"
+      ]
+    },
+    {
+      "ID": 1600103,
+      "Entries": [
+        "Spear"
+      ]
+    },
+    {
+      "ID": 1600104,
+      "Entries": [
+        "Mace"
+      ]
+    },
+    {
+      "ID": 1600105,
+      "Entries": [
+        "Longbow"
+      ]
+    },
+    {
+      "ID": 1600106,
+      "Entries": [
+        "Falchion"
+      ]
+    },
+    {
+      "ID": 1600107,
+      "Entries": [
+        "Hand Axe"
+      ]
+    },
+    {
+      "ID": 1600108,
+      "Entries": [
+        "Buckler"
+      ]
+    },
+    {
+      "ID": 1600109,
+      "Entries": [
+        "Round Shield"
+      ]
+    },
+    {
+      "ID": 1600110,
+      "Entries": [
+        "Dancing Swordsman_Helmet"
+      ]
+    },
+    {
+      "ID": 1600111,
+      "Entries": [
+        "Dancing Swordsman_Armor"
+      ]
+    },
+    {
+      "ID": 1600112,
+      "Entries": [
+        "Dancing Swordsman_Hand"
+      ]
+    },
+    {
+      "ID": 1600113,
+      "Entries": [
+        "Dancing Swordsman_Leg"
+      ]
+    },
+    {
+      "ID": 1600114,
+      "Entries": [
+        "Buddy Summon_Wolf"
+      ]
+    },
+    {
+      "ID": 1600115,
+      "Entries": [
+        "Empty Pot"
+      ]
+    },
+    {
+      "ID": 1600116,
+      "Entries": [
+        "Item Crafting Recipe (Survival Type)"
+      ]
+    },
+    {
+      "ID": 1600117,
+      "Entries": [
+        "Standard Arrow"
+      ]
+    },
+    {
+      "ID": 1600118,
+      "Entries": [
+        "String"
+      ]
+    },
+    {
+      "ID": 1600119,
+      "Entries": [
+        "Red-Eye Document (Sleep Cloud)"
+      ]
+    },
+    {
+      "ID": 1600120,
+      "Entries": [
+        "Red-Eye Document (Throwing Knife)"
+      ]
+    },
+    {
+      "ID": 1600121,
+      "Entries": [
+        "Crystal Shards"
+      ]
+    },
+    {
+      "ID": 1600122,
+      "Entries": [
+        "Eating Flower Pollen"
+      ]
+    },
+    {
+      "ID": 1600123,
+      "Entries": [
+        "Flower A3"
+      ]
+    },
+    {
+      "ID": 1600401,
+      "Entries": [
+        "Grave-Robbing Noble\u0027s Staff"
+      ]
+    },
+    {
+      "ID": 1600402,
+      "Entries": [
+        "Guiding Sacred Seal"
+      ]
+    },
+    {
+      "ID": 1600403,
+      "Entries": [
+        "Beast Seal"
+      ]
+    },
+    {
+      "ID": 1600404,
+      "Entries": [
+        "Soul Arrow"
+      ]
+    },
+    {
+      "ID": 1600405,
+      "Entries": [
+        "Soul Thrusting Sword"
+      ]
+    },
+    {
+      "ID": 1600406,
+      "Entries": [
+        "Heal"
+      ]
+    },
+    {
+      "ID": 1600407,
+      "Entries": [
+        "Beast Incantation (Spear Wall)"
+      ]
+    },
+    {
+      "ID": 1600408,
+      "Entries": [
+        "Fire Breath"
+      ]
+    },
+    {
+      "ID": 1600409,
+      "Entries": [
+        "Helmet_Raya Lucaria Knight Light Gear"
+      ]
+    },
+    {
+      "ID": 1600410,
+      "Entries": [
+        "Armor_Raya Lucaria Knight Light Gear"
+      ]
+    },
+    {
+      "ID": 1600411,
+      "Entries": [
+        "Hand_Raya Lucaria Knight Light Gear"
+      ]
+    },
+    {
+      "ID": 1600412,
+      "Entries": [
+        "Leg_Raya Lucaria Knight Light Gear"
+      ]
+    },
+    {
+      "ID": 1600413,
+      "Entries": [
+        "Helmet_Barbarian"
+      ]
+    },
+    {
+      "ID": 1600414,
+      "Entries": [
+        "Armor_Barbarian"
+      ]
+    },
+    {
+      "ID": 1600415,
+      "Entries": [
+        "Hand_Barbarian"
+      ]
+    },
+    {
+      "ID": 1600416,
+      "Entries": [
+        "Leg_Barbarian"
+      ]
+    },
+    {
+      "ID": 1600417,
+      "Entries": [
+        "HP Up"
+      ]
+    },
+    {
+      "ID": 1600418,
+      "Entries": [
+        "Charge Attack Enhancement"
+      ]
+    },
+    {
+      "ID": 1600419,
+      "Entries": [
+        "Fire Arrow"
+      ]
+    },
+    {
+      "ID": 1600420,
+      "Entries": [
+        "Red-Eye Document (Mercenary Swordsman)"
+      ]
+    },
+    {
+      "ID": 9000000,
+      "Entries": [
+        "Boss Soul Use Item Test_0"
+      ]
+    },
+    {
+      "ID": 9000001,
+      "Entries": [
+        "Boss Soul Use Item Test_1"
+      ]
+    },
+    {
+      "ID": 9000002,
+      "Entries": [
+        "Boss Soul Use Item Test_2"
+      ]
+    },
+    {
+      "ID": 9000003,
+      "Entries": [
+        "Boss Soul Use Item Test_3"
+      ]
+    },
+    {
+      "ID": 9000004,
+      "Entries": [
+        "Boss Soul Use Item Test_4"
+      ]
+    },
+    {
+      "ID": 9001000,
+      "Entries": [
+        "Armor Exchange Test_0"
+      ]
+    },
+    {
+      "ID": 9001001,
+      "Entries": [
+        "Armor Exchange Test_1"
+      ]
+    },
+    {
+      "ID": 9001002,
+      "Entries": [
+        "Armor Exchange Test_2"
+      ]
+    },
+    {
+      "ID": 9001003,
+      "Entries": [
+        "Armor Exchange Test_3"
+      ]
+    },
+    {
+      "ID": 9001004,
+      "Entries": [
+        "Armor Exchange Test_4"
+      ]
+    }
+  ]
+}

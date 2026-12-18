@@ -2,12 +2,12 @@
   "Param": "PLAY_AREA_CREATE_PARAM_ST",
   "Type": "PLAY_AREA_CREATE_PARAM_ST",
   "Name": "PLAY_AREA_CREATE_PARAM_ST",
-  "Description": "",
+  "Description": "Shrinking-circle play areas: grid position, the event flags set when an area is chosen for Day 1 or Day 2, modifier conditions and boss placement.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Parameters marked with  are excluded in the NT version package."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,92 +22,92 @@
     {
       "Field": "areaNo",
       "Name": "Map ID: AA",
-      "Description": "The AA part of the MSB that this targets."
+      "Description": "Map area of the play-area centre (with Map ID BB/CC and Placement Position X/Z). Copied with the row into the play-area state."
     },
     {
       "Field": "gridXNo",
       "Name": "Map ID: BB",
-      "Description": "The BB part of the MSB that this targets."
+      "Description": "Map grid X of the play-area centre (see Map ID: AA)."
     },
     {
       "Field": "gridZNo",
       "Name": "Map ID: CC",
-      "Description": "The CC part of the MSB that this targets."
+      "Description": "Map grid Z of the play-area centre (see Map ID: AA)."
     },
     {
-      "Field": "pad",
-      "Name": "",
-      "Description": ""
+      "Field": "isForceFirstCirclePlacement",
+      "Name": "Force First Circle Placement",
+      "Description": "When on, the circle placement for this play area accepts its first candidate position without retrying, even when it fails the checks (map edge margin, max shrink speed).\n\nWhen off, up to 60 candidates are tried."
     },
     {
       "Field": "posX",
       "Name": "Placement Position: X",
-      "Description": ""
+      "Description": "X position in metres inside the map tile given by Map ID, for the play-area centre."
     },
     {
       "Field": "posZ",
       "Name": "Placement Position: Z",
-      "Description": ""
+      "Description": "Z position in metres inside the map tile given by Map ID, for the play-area centre."
     },
     {
       "Field": "day1Flag",
-      "Name": "Day 1 Flag",
-      "Description": ""
+      "Name": "Day 1 Selected Event Flag",
+      "Description": "Event flag set ON when the expedition starts and this play area is the Day 1 area. 0: none."
     },
     {
       "Field": "day2Flag",
-      "Name": "Day 2 Flag",
-      "Description": ""
+      "Name": "Day 2 Selected Event Flag",
+      "Description": "Event flag set ON when the expedition starts and this play area is the Day 2 area. 0: none."
     },
     {
       "Field": "requireModifier1",
       "Name": "Required Modifier: 1",
-      "Description": ""
+      "Description": "Modifier the area requires, used as an offline pattern lottery input; the game itself does not read it. Shifting Earth modifiers are 11 Mountaintop, 12 Crater, 13 Rotted Woods, 14 Great Hollow and 15 Noklateo. 0: none."
     },
     {
       "Field": "excludeModifier1",
       "Name": "Excluded Modifier: 1",
-      "Description": ""
+      "Description": "Modifier under which this area is not used (for example a Shifting Earth modifier, 11 to 15), used as an offline pattern lottery input; the game itself does not read it. 0: none."
     },
     {
       "Field": "excludeModifier2",
       "Name": "Excluded Modifier: 2",
-      "Description": ""
+      "Description": "Second excluded modifier, as Excluded Modifier: 1. The game does not appear to read it."
     },
     {
       "Field": "bossAttachPoint",
-      "Name": "Boss Attachment Point",
-      "Description": "The attach point for this entry."
+      "Name": "Night Boss Attach Point",
+      "Description": "SmallBaseAndSpotAttachPoint row where the night boss is placed when this is the Day 1 area."
     },
     {
       "Field": "connectColEntityId",
       "Name": "Connect Collision Entity ID",
-      "Description": ""
+      "Description": "Entity ID of a collision, stored in the map pattern when this is the Day 2 area. Its later use is not known."
     },
     {
       "Field": "requireModifier2",
       "Name": "Required Modifier: 2",
-      "Description": ""
+      "Description": "Second required modifier, as Required Modifier: 1. The game does not appear to read it."
     },
     {
       "Field": "unknown_12",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_13",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_14",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "extraBossAttachPoint",
-      "Name": "Extra Boss Attachment Point",
-      "Description": "The attach point for this entry."
+      "Name": "Extra Boss Attach Point",
+      "Description": "SmallBaseAndSpotAttachPoint row used when the map pattern has an extra boss and this is the Day 1 area."
     }
   ]
 }

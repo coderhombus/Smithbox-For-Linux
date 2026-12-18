@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.Viewport;
@@ -7,6 +8,7 @@ using System.Linq;
 using System.Numerics;
 using Veldrid;
 using Veldrid.Sdl2;
+using Veldrid.Utilities;
 using Vortice.Vulkan;
 
 namespace StudioCore.Editors.MapEditor;
@@ -25,10 +27,13 @@ public class MapViewportView
 
     public PlacementEntity PlacementOrb;
 
+    public readonly MapLightCollector LightCollector;
+
     public MapViewportView(MapEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
+        LightCollector = new MapLightCollector(view);
 
         view.Window = Smithbox.Instance._context.Window;
         view.Device = Smithbox.Instance._context.Device;
@@ -75,18 +80,32 @@ public class MapViewportView
 
     public void Update(float deltatime)
     {
+        LightCollector.Update();
+        View.EnemyAIVisualizationTool.Update();
+
+        // The viewport keeps its last focus and bounds whilst hidden (behind another tab of its dock node,
+        // such as Map Data), so it must not respond to input
+        if (View.IsViewportHidden)
+        {
+            ViewportUsingKeyboard = false;
+            return;
+        }
+
         foreach (var viewport in View.ViewportHandler.Viewports)
         {
             if (viewport == null)
                 continue;
 
-            if (viewport == View.ViewportHandler.ActiveViewport)
+            if (viewport.Viewport != null)
             {
-                ViewportUsingKeyboard = viewport.Viewport.Update(View.Window, deltatime);
-            }
-            else
-            {
-                viewport.Viewport.Update(View.Window, deltatime);
+                if (viewport == View.ViewportHandler.ActiveViewport)
+                {
+                    ViewportUsingKeyboard = viewport.Viewport.Update(View.Window, deltatime);
+                }
+                else
+                {
+                    viewport.Viewport.Update(View.Window, deltatime);
+                }
             }
         }
     }
@@ -107,6 +126,9 @@ public class MapViewportView
 
     public bool InputCaptured()
     {
+        if (View.IsViewportHidden)
+            return false;
+
         var activeViewport = View.ViewportHandler.ActiveViewport;
 
         if (activeViewport.Viewport != null)
@@ -138,7 +160,7 @@ public class MapViewportView
             Vector3 forwardNormalized = Vector3.Normalize(forward);
 
             // Calculate the position in front of the camera using configured distance
-            Vector3 placementPosition = cameraPosition + forwardNormalized * CFG.Current.PlacementOrb_Distance;
+            Vector3 placementPosition = cameraPosition + forwardNormalized * CFG.Current.MapEditor.PlacementOrb_Distance;
 
             return placementPosition;
         }
@@ -170,7 +192,7 @@ public class MapViewportView
             Vector3 forwardNormalized = Vector3.Normalize(forward);
 
             // Calculate the placement position 5 units in front
-            Vector3 placementPosition = cameraPosition + forwardNormalized * CFG.Current.PlacementOrb_Distance;
+            Vector3 placementPosition = cameraPosition + forwardNormalized * CFG.Current.MapEditor.PlacementOrb_Distance;
 
             // Reconstruct the rotation from the view matrix
             Vector3 up = new Vector3(cameraWorldMatrix.M21, cameraWorldMatrix.M22, cameraWorldMatrix.M23);
@@ -205,11 +227,29 @@ public class MapViewportView
 
         var curSelection = View.ViewportSelection.GetSelection();
 
-        if (curSelection.Count > 0)
+        if (curSelection.Count == 0)
         {
             if (ImGui.BeginPopup("Viewport Context Menu"))
             {
-                Entity targetedEnt = (Entity)curSelection.First();
+                EmptySelectionContextMenu();
+
+                ImGui.EndPopup();
+            }
+        }
+        else
+        {
+            if (ImGui.BeginPopup("Viewport Context Menu"))
+            {
+                // The items act on the whole selection; this entity only decides which are shown. A part or
+                // region is preferred, as most items apply to those, so a selection that starts with an event
+                // still offers them. The selection can also hold non-entities (a reference to an unloaded map),
+                // in which case the entity-specific items are skipped.
+                Entity targetedEnt = curSelection.OfType<Entity>().FirstOrDefault(e => e.WrappedObject is IMsbPart or IMsbRegion)
+                    ?? curSelection.OfType<Entity>().FirstOrDefault();
+
+                View.DuplicateToMapAction.OnClipboardContext(canCopy: true);
+
+                ImGui.Separator();
 
                 View.DuplicateAction.OnContext();
                 View.DeleteAction.OnContext();
@@ -221,12 +261,13 @@ public class MapViewportView
                 {
                     View.ScrambleAction.OnContext(targetedEnt);
                     View.ReplicateAction.OnContext(targetedEnt);
-                    View.RenderTypeAction.OnContext(targetedEnt);
 
                     ImGui.Separator();
 
                     View.FrameAction.OnContext(targetedEnt);
+                    View.GotoAction.OnContext();
                     View.PullToCameraAction.OnContext(targetedEnt);
+                    View.SnapToFloorAction.OnContext(targetedEnt);
                 }
 
                 ImGui.Separator();
@@ -255,6 +296,69 @@ public class MapViewportView
 
                 ImGui.EndPopup();
             }
+        }
+    }
+
+    /// <summary>
+    /// The context menu when nothing is selected: actions on the active map rather than on a selection
+    /// </summary>
+    private void EmptySelectionContextMenu()
+    {
+        var map = View.Selection.SelectedMapContainer;
+
+        View.CreateAction.OnMenu();
+
+        // Paste (N objects), and Paste into Source Map
+        View.DuplicateToMapAction.OnClipboardContext(canCopy: false);
+
+        ImGui.Separator();
+
+        if (ImGui.Selectable(LOC.Get("MAP_Viewport_Context_Frame_Map"), false,
+            map != null ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+        {
+            FrameMap(map);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Viewport_Context_Frame_Map_TT"));
+
+        if (ImGui.Selectable(LOC.Get("MAP_Viewport_Context_Show_All"), false,
+            map != null ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+        {
+            foreach (var entry in map.Objects)
+            {
+                entry.EditorVisible = true;
+            }
+        }
+        GUI.Tooltip(LOC.Get("MAP_Viewport_Context_Show_All_TT"));
+    }
+
+    /// <summary>
+    /// Frames the bounds of every drawn object of the map
+    /// </summary>
+    public void FrameMap(MapContainer map)
+    {
+        var viewport = View.ViewportHandler.ActiveViewport?.Viewport;
+
+        if (viewport == null || map == null)
+            return;
+
+        BoundingBox? bounds = null;
+
+        foreach (var ent in map.Objects)
+        {
+            if (ent.RenderSceneMesh == null || !ent.EditorVisible)
+                continue;
+
+            var box = ent.RenderSceneMesh.GetBounds();
+            bounds = bounds is BoundingBox b ? BoundingBox.Combine(b, box) : box;
+        }
+
+        if (bounds is BoundingBox all)
+        {
+            viewport.FrameBox(all, new Vector3());
+        }
+        else if (map.RootObject != null)
+        {
+            viewport.FramePosition(map.RootObject.GetLocalTransform().Position, 10f);
         }
     }
 }

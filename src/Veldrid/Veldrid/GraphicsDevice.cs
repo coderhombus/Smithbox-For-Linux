@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using Vortice.Vulkan;
 using static Vortice.Vulkan.Vulkan;
 using static Veldrid.VulkanUtil;
@@ -39,6 +40,9 @@ namespace Veldrid
         private VkPhysicalDeviceVulkan11Features _physicalDeviceFeatures11;
         private VkPhysicalDeviceVulkan12Features _physicalDeviceFeatures12;
         private VkPhysicalDeviceVulkan13Features _physicalDeviceFeatures13;
+        // Vulkan 1.2 device (e.g. Mesa Dozen on WSL2): synchronization2 and dynamic rendering come from their KHR extensions,
+        // the KHR entry points are used and maintenance4 (unused here) is not required
+        internal static bool UseKhr13;
         private VkPhysicalDeviceMemoryProperties _physicalDeviceMemProperties;
         private VkDevice _device;
         
@@ -85,6 +89,14 @@ namespace Veldrid
         internal VmaAllocator Allocator => _vmaAllocator;
         internal VkDescriptorPoolManager DescriptorPoolManager => _descriptorPoolManager;
         internal bool DebugLabelsEnabled => _debugLabelEnabled;
+
+        private DeviceLostDiagnostics _deviceLostDiagnostics;
+        internal DeviceLostDiagnostics DeviceLostDiagnostics => _deviceLostDiagnostics;
+
+        /// <summary>
+        /// Describes what the application was doing, for the report of a lost device.
+        /// </summary>
+        public static Func<string> DeviceLostContext { get; set; }
         public vkCreateMetalSurfaceEXT_t CreateMetalSurfaceEXT => _createMetalSurfaceEXT;
 
         private readonly object _submittedFencesLock = new();
@@ -100,7 +112,10 @@ namespace Veldrid
         
         internal struct PerFrameData
         {
-            public List<CommandBufferPool> CommandBufferPools;
+            // Command pools are externally synchronized in Vulkan (allocation and recording both draw on the pool),
+            // and command lists are taken from any thread (e.g. UpdateBuffer while a viewport is built in the
+            // background), so each thread gets its own set of pools for each frame, one per queue type
+            public ConcurrentDictionary<int, CommandBufferPool[]> CommandBufferPools;
             public List<BufferPool.Block> StagingBlocks;
             public BufferPool.Block DeviceStagingBlock;
             
@@ -115,13 +130,9 @@ namespace Veldrid
 
             public PerFrameData(GraphicsDevice device, int index)
             {
-                CommandBufferPools = new List<CommandBufferPool>();
+                CommandBufferPools = new ConcurrentDictionary<int, CommandBufferPool[]>();
                 StagingBlocks = new List<BufferPool.Block>();
                 DeviceStagingBlock = null;
-                for (int i = 0; i < (int)QueueType.QueueTypeCount; i++)
-                {
-                    CommandBufferPools.Add(new CommandBufferPool(device, device._queueFamilyIndices[i]));
-                }
 
                 DestroyedBuffers = new List<BufferInfo>();
                 DestroyedImages = new List<ImageInfo>();
@@ -140,16 +151,17 @@ namespace Veldrid
                     VkFence* fences = stackalloc VkFence[WaitFences.Count];
                     for (int i = 0; i < WaitFences.Count; i++)
                         fences[i] = WaitFences[i];
-                    vkWaitForFences(device._device, (uint)WaitFences.Count, fences, VkBool32.True, UInt64.MaxValue);
+                    CheckDeviceLost(vkWaitForFences(device._device, (uint)WaitFences.Count, fences, VkBool32.True, UInt64.MaxValue));
                     vkResetFences(device._device, (uint)WaitFences.Count, fences);
                     foreach (var fence in WaitFences)
                         device._availableSubmissionFences.Enqueue(fence);
                     WaitFences.Clear();
                 }
 
-                foreach (var pool in CommandBufferPools)
+                foreach (var pools in CommandBufferPools.Values)
                 {
-                    pool.Reset();
+                    foreach (var pool in pools)
+                        pool.Reset();
                 }
 
                 foreach (var block in StagingBlocks)
@@ -178,10 +190,24 @@ namespace Veldrid
 
             public void Destroy(GraphicsDevice device)
             {
-                foreach (var pool in CommandBufferPools)
+                foreach (var pools in CommandBufferPools.Values)
                 {
-                    pool.Dispose();
+                    foreach (var pool in pools)
+                        pool.Dispose();
                 }
+                CommandBufferPools.Clear();
+            }
+
+            public CommandBufferPool GetThreadPool(GraphicsDevice device, QueueType type)
+            {
+                var pools = CommandBufferPools.GetOrAdd(Environment.CurrentManagedThreadId, static (_, d) =>
+                {
+                    var created = new CommandBufferPool[(int)QueueType.QueueTypeCount];
+                    for (int i = 0; i < created.Length; i++)
+                        created[i] = new CommandBufferPool(d, d._queueFamilyIndices[i]);
+                    return created;
+                }, device);
+                return pools[(int)type];
             }
         }
 
@@ -202,7 +228,7 @@ namespace Veldrid
                 surface = VkSurfaceUtil.CreateSurface(this, _instance, scDesc.Value.Source);
             }
 
-            CreatePhysicalDevice();
+            CreatePhysicalDevice(surface);
             CreateLogicalDevice(surface, options.PreferStandardClipSpaceYDirection, vkOptions);
 
             var allocatorInfo = new VmaAllocatorCreateInfo
@@ -210,7 +236,7 @@ namespace Veldrid
                 physicalDevice = _physicalDevice,
                 device = _device,
                 instance = _instance,
-                vulkanApiVersion = VkVersion.Version_1_3
+                vulkanApiVersion = UseKhr13 ? VkVersion.Version_1_2 : VkVersion.Version_1_3
             };
             var result = Vma.vmaCreateAllocator(&allocatorInfo, out _vmaAllocator);
             CheckResult(result);
@@ -329,7 +355,12 @@ namespace Veldrid
         /// </summary>
         public uint StructuredBufferMinOffsetAlignment => GetStructuredBufferMinOffsetAlignmentCore();
 
-        internal uint GetUniformBufferMinOffsetAlignmentCore() 
+        /// <summary>
+        /// The largest width or height of a 2D texture this device can create.
+        /// </summary>
+        public uint MaxTextureDimension2D => _physicalDeviceProperties.limits.maxImageDimension2D;
+
+        internal uint GetUniformBufferMinOffsetAlignmentCore()
             => (uint)_physicalDeviceProperties.limits.minUniformBufferOffsetAlignment;
         internal uint GetStructuredBufferMinOffsetAlignmentCore()
             => (uint)_physicalDeviceProperties.limits.minStorageBufferOffsetAlignment;
@@ -414,10 +445,15 @@ namespace Veldrid
         /// </summary>
         public void NextFrame()
         {
-            _currentFrame++;
-            if (_currentFrame >= MaxFramesInFlight)
-                _currentFrame = 0;
-            _perFrameData[_currentFrame].Reset(this);
+            // The next frame's slot is reset before it becomes current. Other threads retire resources into the
+            // current slot at any time, and the reset frees everything in its lists straight away, as the work that
+            // used them has finished. Were the slot made current first, a resource retired during the reset would
+            // be freed at once, while the frame before, which may still be drawing with it, is in flight.
+            int next = _currentFrame + 1;
+            if (next >= MaxFramesInFlight)
+                next = 0;
+            _perFrameData[next].Reset(this);
+            Volatile.Write(ref _currentFrame, next);
         }
         
         /// <summary>
@@ -479,6 +515,7 @@ namespace Veldrid
         {
             Vortice.Vulkan.VkFence vkFence = fence.DeviceFence;
             VkResult result = vkWaitForFences(_device, 1, &vkFence, true, nanosecondTimeout);
+            CheckDeviceLost(result);
             return result == VkResult.Success;
         }
 
@@ -527,6 +564,7 @@ namespace Veldrid
             }
 
             VkResult result = vkWaitForFences(_device, (uint)fenceCount, fencesPtr, waitAll, nanosecondTimeout);
+            CheckDeviceLost(result);
             return result == VkResult.Success;
         }
 
@@ -576,11 +614,11 @@ namespace Veldrid
             object presentLock = _submitLock;
             lock (presentLock)
             {
-                vkQueuePresentKHR(_queues[(int)QueueType.Graphics], &presentInfo);
+                CheckDeviceLost(vkQueuePresentKHR(_queues[(int)QueueType.Graphics], &presentInfo));
                 if (vkSC.AcquireNextImage(_device, VkSemaphore.Null, vkSC.ImageAvailableFence))
                 {
                     VkFence fence = vkSC.ImageAvailableFence;
-                    vkWaitForFences(_device, 1, &fence, true, ulong.MaxValue);
+                    CheckDeviceLost(vkWaitForFences(_device, 1, &fence, true, ulong.MaxValue));
                     vkResetFences(_device, 1, &fence);
                 }
             }
@@ -628,7 +666,7 @@ namespace Veldrid
                 {
                     NextFrame();
                 }
-                vkDeviceWaitIdle(_device);
+                CheckDeviceLost(vkDeviceWaitIdle(_device));
             }
         }
 
@@ -1322,12 +1360,27 @@ namespace Veldrid
         protected void PlatformDispose()
         {
             WaitForIdle();
+
+            _mainSwapchain?.Dispose();
+            _stagingPool?.Dispose();
+
+            // Buffers and images are only queued for destruction by Dispose, and freed when their frame comes round
+            // again. The wait cycles through every frame, so what the swapchain and staging pool gave up is freed
+            // here, before the allocator and the device that own it are destroyed.
+            WaitForIdle();
+
+            foreach (PerFrameData frame in _perFrameData)
+            {
+                frame.Destroy(this);
+            }
+
+            _asyncTransferCommandListPool?.Dispose();
+
             foreach (VkFence fence in _availableSubmissionFences)
             {
                 vkDestroyFence(_device, fence, null);
             }
 
-            _mainSwapchain?.Dispose();
             if (_debugMessengerHandle != VkDebugUtilsMessengerEXT.Null)
             {
                 vkDestroyDebugUtilsMessengerEXT(_instance, _debugMessengerHandle, null);
@@ -1390,7 +1443,7 @@ namespace Veldrid
 
         internal CommandList GetCommandList(QueueType type)
         {
-            var buffer = _perFrameData[_currentFrame].CommandBufferPools[(int)type].GetCommandBuffer();
+            var buffer = _perFrameData[Volatile.Read(ref _currentFrame)].GetThreadPool(this, type).GetCommandBuffer();
             
             var ret = _commandListPool.Get();
             ret.Initialize(this, buffer, type);
@@ -1456,11 +1509,12 @@ namespace Veldrid
             
             lock (_submitLock)
             {
-                VkResult result = vkQueueSubmit2(queue, 1, &si, vkFence);
+                VkResult result = UseKhr13 ? vkQueueSubmit2KHR(queue, 1, &si, vkFence) : vkQueueSubmit2(queue, 1, &si, vkFence);
+                CheckDeviceLost(result);
                 CheckResult(result);
                 if (useExtraFence)
                 {
-                    result = vkQueueSubmit2(queue, 0, null, submissionFence);
+                    result = UseKhr13 ? vkQueueSubmit2KHR(queue, 0, null, submissionFence) : vkQueueSubmit2(queue, 0, null, submissionFence);
                     CheckResult(result);
                 }
                 _commandListPool.Recycle(cl);
@@ -1746,17 +1800,96 @@ namespace Veldrid
 
             string fullMessage = $"[{debugReportFlags}] ({type}) {name}: {message}";
 
+            // This is called from inside the Vulkan driver. An exception can't unwind through an
+            // UnmanagedCallersOnly frame, and throwing here ends the process at once with no crash log, so the
+            // error is only reported. The latest one is kept for the device lost report.
             if (debugReportFlags == VkDebugUtilsMessageSeverityFlagsEXT.Error)
             {
-                throw new VeldridException("A Vulkan validation error was encountered: " + fullMessage);
+                LastValidationError = fullMessage;
+                Interlocked.Increment(ref _validationErrorCount);
+                Console.WriteLine("A Vulkan validation error was encountered: " + fullMessage);
+                Debug.WriteLine("A Vulkan validation error was encountered: " + fullMessage);
+                return 0;
             }
 
             Console.WriteLine(fullMessage);
             return 0;
         }
 
-        private void CreatePhysicalDevice()
+        private static int _validationErrorCount;
+
+        /// <summary>
+        /// The latest Vulkan validation error, or null if there has been none. Only reported in debug builds.
+        /// </summary>
+        public static string LastValidationError { get; private set; }
+
+        /// <summary>
+        /// The number of Vulkan validation errors reported so far. Only reported in debug builds.
+        /// </summary>
+        public static int ValidationErrorCount => Volatile.Read(ref _validationErrorCount);
+
+        /// <summary>
+        /// Whether a GPU offers the given device extension.
+        /// </summary>
+        private static bool HasDeviceExtension(VkPhysicalDevice device, string name)
         {
+            uint extensionCount = 0;
+            vkEnumerateDeviceExtensionProperties(device, null, &extensionCount, null);
+            VkExtensionProperties* extensions = stackalloc VkExtensionProperties[(int)extensionCount];
+            vkEnumerateDeviceExtensionProperties(device, null, &extensionCount, extensions);
+
+            for (int i = 0; i < extensionCount; i++)
+            {
+                if (Util.GetString((byte*)extensions[i].extensionName) == name)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Whether a GPU can show images in the window: it has VK_KHR_swapchain, and a graphics and compute queue
+        /// family that can present to the surface, which is the queue CreateLogicalDevice needs.
+        /// </summary>
+        private static bool CanPresent(VkPhysicalDevice device, VkSurfaceKHR surface, out string reason)
+        {
+            if (!HasDeviceExtension(device, "VK_KHR_swapchain"))
+            {
+                reason = "no VK_KHR_swapchain";
+                return false;
+            }
+
+            uint familyCount = 0;
+            vkGetPhysicalDeviceQueueFamilyProperties2(device, &familyCount, null);
+            VkQueueFamilyProperties2* families = stackalloc VkQueueFamilyProperties2[(int)familyCount];
+            for (uint i = 0; i < familyCount; i++)
+            {
+                families[i] = new VkQueueFamilyProperties2();
+            }
+            vkGetPhysicalDeviceQueueFamilyProperties2(device, &familyCount, families);
+
+            const VkQueueFlags required = VkQueueFlags.Graphics | VkQueueFlags.Compute;
+            for (uint i = 0; i < familyCount; i++)
+            {
+                VkQueueFamilyProperties props = families[i].queueFamilyProperties;
+                if (props.queueCount == 0 || (props.queueFlags & required) != required)
+                    continue;
+
+                if (vkGetPhysicalDeviceSurfaceSupportKHR(device, i, surface, out VkBool32 supported) == VkResult.Success
+                    && supported)
+                {
+                    reason = null;
+                    return true;
+                }
+            }
+
+            reason = "no graphics queue can present to the window";
+            return false;
+        }
+
+        private void CreatePhysicalDevice(VkSurfaceKHR surface)
+        {
+            var skipped = new List<string>();
+
             uint deviceCount = 0;
             vkEnumeratePhysicalDevices(_instance, &deviceCount, null);
             if (deviceCount == 0)
@@ -1787,7 +1920,7 @@ namespace Veldrid
                 vkGetPhysicalDeviceProperties(device, out var physicalDeviceProperties);
                 string deviceName;
                 sbyte* utf8NamePtr = physicalDeviceProperties.deviceName;
-                deviceName = Encoding.UTF8.GetString((byte*)utf8NamePtr, (int)VK_MAX_PHYSICAL_DEVICE_NAME_SIZE);
+                deviceName = Encoding.UTF8.GetString((byte*)utf8NamePtr, (int)VK_MAX_PHYSICAL_DEVICE_NAME_SIZE).TrimEnd('\0');
 
                 var deviceVulkan13Features = new VkPhysicalDeviceVulkan13Features
                 {
@@ -1806,6 +1939,37 @@ namespace Veldrid
                 };
 
                 vkGetPhysicalDeviceFeatures2(device, &deviceFeatures);
+                bool khr13 = (uint)physicalDeviceProperties.apiVersion < (uint)VkVersion.Version_1_3;
+                if (khr13)
+                {
+                    // Only chain the feature structs of extensions the device offers
+                    var sync2 = new VkPhysicalDeviceSynchronization2Features();
+                    var dynRendering = new VkPhysicalDeviceDynamicRenderingFeatures();
+                    var imageRobustness = new VkPhysicalDeviceImageRobustnessFeatures();
+                    var features2 = new VkPhysicalDeviceFeatures2();
+                    void** chainEnd = &features2.pNext;
+                    if (HasDeviceExtension(device, "VK_KHR_synchronization2"))
+                    {
+                        *chainEnd = &sync2;
+                        chainEnd = &sync2.pNext;
+                    }
+                    if (HasDeviceExtension(device, "VK_KHR_dynamic_rendering"))
+                    {
+                        *chainEnd = &dynRendering;
+                        chainEnd = &dynRendering.pNext;
+                    }
+                    if (HasDeviceExtension(device, "VK_EXT_image_robustness"))
+                    {
+                        *chainEnd = &imageRobustness;
+                        chainEnd = &imageRobustness.pNext;
+                    }
+                    vkGetPhysicalDeviceFeatures2(device, &features2);
+                    deviceVulkan13Features.synchronization2 = sync2.synchronization2;
+                    deviceVulkan13Features.dynamicRendering = dynRendering.dynamicRendering;
+                    deviceVulkan13Features.maintenance4 = VkBool32.True;
+                    // From VK_EXT_image_robustness when offered, enabled in CreateLogicalDevice
+                    deviceVulkan13Features.robustImageAccess = imageRobustness.robustImageAccess;
+                }
                 vkGetPhysicalDeviceMemoryProperties(device, out var physicalDeviceMemProperties);
                 
                 // Check for required features
@@ -1813,10 +1977,16 @@ namespace Veldrid
                     deviceFeatures.features.drawIndirectFirstInstance != VkBool32.True ||
                     deviceFeatures.features.shaderInt64 != VkBool32.True ||
                     deviceFeatures.features.fragmentStoresAndAtomics != VkBool32.True)
+                {
+                    skipped.Add($"{deviceName}: missing core features");
                     continue;
+                }
                 if (deviceVulkan11Features.storageBuffer16BitAccess != VkBool32.True ||
                     deviceVulkan11Features.uniformAndStorageBuffer16BitAccess != VkBool32.True)
+                {
+                    skipped.Add($"{deviceName}: missing Vulkan 1.1 features");
                     continue;
+                }
                 if (
 #if !OSX
                     deviceVulkan12Features.drawIndirectCount != VkBool32.True || //! not supported by metal
@@ -1825,15 +1995,32 @@ namespace Veldrid
                     deviceVulkan12Features.descriptorBindingVariableDescriptorCount != VkBool32.True ||
                     deviceVulkan12Features.runtimeDescriptorArray != VkBool32.True ||
                     deviceVulkan12Features.descriptorBindingSampledImageUpdateAfterBind != VkBool32.True ||
+                    deviceVulkan12Features.descriptorBindingUpdateUnusedWhilePending != VkBool32.True ||
                     deviceVulkan12Features.shaderSampledImageArrayNonUniformIndexing != VkBool32.True)
+                {
+                    skipped.Add($"{deviceName}: missing Vulkan 1.2 features");
                     continue;
+                }
                 if (deviceVulkan13Features.synchronization2 != VkBool32.True ||
                     deviceVulkan13Features.dynamicRendering != VkBool32.True ||
                     deviceVulkan13Features.maintenance4 != VkBool32.True)
+                {
+                    skipped.Add($"{deviceName}: missing Vulkan 1.3 features");
                     continue;
-                
+                }
+
+                // A GPU that can't show images in the window would fail later in CreateLogicalDevice, where the
+                // next GPU would no longer be tried
+                if (surface != VkSurfaceKHR.Null && !CanPresent(device, surface, out string presentReason))
+                {
+                    skipped.Add($"{deviceName}: {presentReason}");
+                    continue;
+                }
+
                 // We found a physical device with the required features
                 _physicalDevice = device;
+                UseKhr13 = khr13;
+                _physicalDeviceProperties = physicalDeviceProperties;
                 _physicalDeviceMemProperties = physicalDeviceMemProperties;
                 _physicalDeviceFeatures = deviceFeatures.features;
                 _physicalDeviceFeatures11 = deviceVulkan11Features;
@@ -1843,7 +2030,8 @@ namespace Veldrid
             }
 
             throw new VeldridException(
-                "Could not find a supported GPU. Your GPU may be too old or your drivers may be out of date.");
+                "Could not find a supported GPU. Your GPU may be too old or your drivers may be out of date.\n" +
+                string.Join("\n", skipped));
         }
 
         private void CreateLogicalDevice(VkSurfaceKHR surface, bool preferStandardClipY, VulkanDeviceOptions options)
@@ -1944,6 +2132,9 @@ namespace Veldrid
 
             var deviceFeatures = new VkPhysicalDeviceFeatures
             {
+                // Out of range vertex fetches and storage buffer reads give back zeros or in-range data, rather than
+                // reading past the buffer and losing the device. A stray index or stale instance can then only draw wrong.
+                robustBufferAccess = _physicalDeviceFeatures.robustBufferAccess,
                 samplerAnisotropy = _physicalDeviceFeatures.samplerAnisotropy,
                 fillModeNonSolid = _physicalDeviceFeatures.fillModeNonSolid,
                 geometryShader = _physicalDeviceFeatures.geometryShader,
@@ -1974,6 +2165,7 @@ namespace Veldrid
                 descriptorIndexing = VkBool32.True,
                 descriptorBindingVariableDescriptorCount = VkBool32.True,
                 descriptorBindingSampledImageUpdateAfterBind = VkBool32.True,
+                descriptorBindingUpdateUnusedWhilePending = VkBool32.True,
                 runtimeDescriptorArray = VkBool32.True,
                 shaderSampledImageArrayNonUniformIndexing = VkBool32.True
             };
@@ -1982,10 +2174,34 @@ namespace Veldrid
             {
                 synchronization2 = VkBool32.True,
                 dynamicRendering = VkBool32.True,
-                maintenance4 = VkBool32.True
+                maintenance4 = VkBool32.True,
+                // robustBufferAccess doesn't cover images. With this a texelFetch outside the image gives back
+                // zeros rather than reading past it and losing the device, as a pool slot can briefly hold a
+                // smaller texture (the 1x1 default) than the shader expects while its descriptor is written.
+                robustImageAccess = _physicalDeviceFeatures13.robustImageAccess
             };
             deviceFeatures11.pNext = &deviceFeatures12;
-            deviceFeatures12.pNext = &deviceFeatures13;
+            var sync2Features = new VkPhysicalDeviceSynchronization2Features { synchronization2 = VkBool32.True };
+            var dynRenderingFeatures = new VkPhysicalDeviceDynamicRenderingFeatures { dynamicRendering = VkBool32.True, pNext = &sync2Features };
+            var imageRobustnessFeatures = new VkPhysicalDeviceImageRobustnessFeatures { robustImageAccess = VkBool32.True };
+            // The pNext of the last struct in the chain, where optional feature structs are added
+            void** featureChainEnd;
+            if (UseKhr13)
+            {
+                deviceFeatures12.pNext = &dynRenderingFeatures;
+                featureChainEnd = &sync2Features.pNext;
+                // On a Vulkan 1.2 device robustImageAccess comes from VK_EXT_image_robustness
+                if (_physicalDeviceFeatures13.robustImageAccess)
+                {
+                    *featureChainEnd = &imageRobustnessFeatures;
+                    featureChainEnd = &imageRobustnessFeatures.pNext;
+                }
+            }
+            else
+            {
+                deviceFeatures12.pNext = &deviceFeatures13;
+                featureChainEnd = &deviceFeatures13.pNext;
+            }
 
             uint propertyCount = 0;
             VkResult result = vkEnumerateDeviceExtensionProperties(_physicalDevice, null, &propertyCount, null);
@@ -1998,6 +2214,9 @@ namespace Veldrid
 
             bool hasMemReqs2 = false;
             bool hasDedicatedAllocation = false;
+            bool hasCheckpoints = false;
+            bool hasDeviceFault = false;
+            bool hasMemoryBudget = false;
             var extensionNames = new StackList<IntPtr>();
             for (int property = 0; property < propertyCount; property++)
             {
@@ -2006,6 +2225,11 @@ namespace Veldrid
                 {
                     extensionNames.Add((IntPtr)properties[property].extensionName);
                     requiredInstanceExtensions.Remove(extensionName);
+                }
+                else if (UseKhr13 && (extensionName == "VK_KHR_synchronization2" || extensionName == "VK_KHR_dynamic_rendering" ||
+                    (extensionName == "VK_EXT_image_robustness" && _physicalDeviceFeatures13.robustImageAccess)))
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
                 }
                 else if (preferStandardClipY && extensionName == "VK_KHR_maintenance1")
                 {
@@ -2025,6 +2249,24 @@ namespace Veldrid
                     requiredInstanceExtensions.Remove(extensionName);
                     hasDedicatedAllocation = true;
                 }
+                else if (extensionName == "VK_NV_device_diagnostic_checkpoints")
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasCheckpoints = true;
+                }
+                else if (extensionName == "VK_EXT_device_fault")
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasDeviceFault = true;
+                }
+                else if (extensionName == "VK_EXT_memory_budget")
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasMemoryBudget = true;
+                }
                 else if (requiredInstanceExtensions.Remove(extensionName))
                 {
                     extensionNames.Add((IntPtr)properties[property].extensionName);
@@ -2043,7 +2285,23 @@ namespace Veldrid
             {
                 layerNames.Add(CommonStrings.StandardValidationLayerName);
             }
-            
+
+            var deviceFaultFeatures = new VkPhysicalDeviceFaultFeaturesEXT();
+            if (hasDeviceFault)
+            {
+                var queriedFeatures = new VkPhysicalDeviceFeatures2 { pNext = &deviceFaultFeatures };
+                vkGetPhysicalDeviceFeatures2(_physicalDevice, &queriedFeatures);
+
+                hasDeviceFault = deviceFaultFeatures.deviceFault;
+                deviceFaultFeatures.deviceFaultVendorBinary = VkBool32.False;
+
+                if (hasDeviceFault)
+                {
+                    *featureChainEnd = &deviceFaultFeatures;
+                    featureChainEnd = &deviceFaultFeatures.pNext;
+                }
+            }
+
             var physicalDeviceFeatures2 = new VkPhysicalDeviceFeatures2
             {
                 features = deviceFeatures,
@@ -2071,6 +2329,9 @@ namespace Veldrid
             {
                 vkGetDeviceQueue(_device, _queueFamilyIndices[i], _queueIndices[i], out _queues[i]);
             }
+
+            _deviceLostDiagnostics = new DeviceLostDiagnostics(this, _queues, hasCheckpoints, hasDeviceFault, hasMemoryBudget);
+            DeviceLostReport = _deviceLostDiagnostics.GetReport;
 
             if (_debugLabelEnabled)
             {

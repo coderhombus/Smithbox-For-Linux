@@ -1,0 +1,467 @@
+{
+  "Name": "CalcCorrectGraph",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "0: None"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "1: Hard Stone"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "2: Sharp Stone"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "3: Vigor Stone"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "4: Dull Stone"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "5: Blade Stone"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "6: Spider Silk Steel Wire"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "7: Mercury Stone"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "8: Dragon Stone"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "9: Sticking Stone"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "10: Marrow Stone"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "11: Moonlight Stone"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "12: Moon Shadow Stone"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "13: Glimmerstone"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "14: Magic Shield Stone"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "15: Ore Spirit DS"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "16:ＤＳ"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Attack Power Up the Lower the Equip Load"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Attack Power Up the Heavier the Equip Load"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Max HP (Vigor)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Max MP (Mind)"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Defense (Soul Level)"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Max SA (Dexterity)"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Stamina (Endurance)"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Poison Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Plague Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Bleed Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Frost Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Sleep Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Madness Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Alteration (Curse) Resistance (Soul Level)"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Poison Resistance (Vigor)"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Plague Resistance (Vigor)"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Bleed Resistance (Endurance)"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Frost Resistance (Endurance)"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Sleep Resistance (Mind)"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Madness Resistance (Mind)"
+      ]
+    },
+    {
+      "ID": 126,
+      "Entries": [
+        "Alteration (Curse) Resistance (Spirit Sense)"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "Physical Defense (Strength)"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "Physical Defense (Vitality)"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "Magic Defense (Intelligence)"
+      ]
+    },
+    {
+      "ID": 133,
+      "Entries": [
+        "Fire Defense (Vigor)"
+      ]
+    },
+    {
+      "ID": 134,
+      "Entries": [
+        "Lightning Defense (Endurance)"
+      ]
+    },
+    {
+      "ID": 135,
+      "Entries": [
+        "Dark Defense (Luck)"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Drop Rate (Luck)"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Max Recovery Spot Refills"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Shield Stat Correction Physical Cut Rate"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Shield Stat Correction Element Cut Rate"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "Shield Stat Correction Resistance Cut Rate"
+      ]
+    },
+    {
+      "ID": 163,
+      "Entries": [
+        "Shield Stat Correction Stamina Cut Rate"
+      ]
+    },
+    {
+      "ID": 170,
+      "Entries": [
+        "Max Skill Points (Strength)"
+      ]
+    },
+    {
+      "ID": 171,
+      "Entries": [
+        "Max Skill Points (Dexterity)"
+      ]
+    },
+    {
+      "ID": 172,
+      "Entries": [
+        "Max Skill Points (Magic)"
+      ]
+    },
+    {
+      "ID": 173,
+      "Entries": [
+        "Max Skill Points (Miracle)"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Growth Soul Cost"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Fall Damage Base Value"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Fall Damage Weight Ratio Scaling"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Fall Damage Vigor Scaling"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "Fall Damage Dexterity Scaling"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Equip Load (Endurance)"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Level Sync: HP"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Level Sync: MP"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "Level Sync: Stamina"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Level Sync: Defense"
+      ]
+    },
+    {
+      "ID": 304,
+      "Entries": [
+        "Level Sync: Resistance Value"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "Level Sync: Weapon: Straight Sword"
+      ]
+    },
+    {
+      "ID": 320,
+      "Entries": [
+        "Level Sync: Weapon: Dagger"
+      ]
+    },
+    {
+      "ID": 330,
+      "Entries": [
+        "Level Sync: Weapon: Colossal Sword"
+      ]
+    },
+    {
+      "ID": 340,
+      "Entries": [
+        "Level Sync: Weapon: Bow"
+      ]
+    },
+    {
+      "ID": 341,
+      "Entries": [
+        "Level Sync: Weapon: Greatbow"
+      ]
+    },
+    {
+      "ID": 342,
+      "Entries": [
+        "Level Sync: Weapon: Crossbow"
+      ]
+    },
+    {
+      "ID": 350,
+      "Entries": [
+        "Level Sync: Weapon: Staff"
+      ]
+    },
+    {
+      "ID": 351,
+      "Entries": [
+        "Level Sync: Weapon: Talisman and Bell"
+      ]
+    },
+    {
+      "ID": 352,
+      "Entries": [
+        "Level Sync: Weapon: Pyromancy Flame"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Level Sync: Item: Throwing Knife"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "Level Sync: Item: Throwing Bottle"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "Enemy Search Level"
+      ]
+    }
+  ]
+}

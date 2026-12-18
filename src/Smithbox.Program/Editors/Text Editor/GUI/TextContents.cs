@@ -1,7 +1,12 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Utilities;
 using StudioCore.Editors.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
+using System.Text;
 
 namespace StudioCore.Editors.TextEditor;
 
@@ -13,10 +18,116 @@ public class TextContents
     private TextEditorView Parent;
     private ProjectEntry Project;
 
+    private TextReferenceLookup ReferenceLookup;
+
     public TextContents(TextEditorView view, ProjectEntry project)
     {
         Parent = view;
         Project = project;
+
+        ReferenceLookup = new TextReferenceLookup(view, project);
+    }
+
+    private static bool ShowReference => CFG.Current.TextEditor.TextEditor_Contents_Show_Reference;
+
+    /// <summary>
+    /// The bordered header strip under the title, as in the other panels. The panel has no actions,
+    /// so its header holds only the cog menu (its toggles live there)
+    /// </summary>
+    private void DisplayHeader()
+    {
+        ImGui.BeginChild("textEditor_Contents_Section_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+
+        CogMenu();
+
+        ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textContentsCogMenu"))
+            return;
+
+        // Contents
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Contents")}##contentsMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Text_Preview")}##textPreviewToggle",
+                ref CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview);
+            GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Text_Preview_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Reference")}##referenceToggle",
+                ref CFG.Current.TextEditor.TextEditor_Contents_Show_Reference);
+            GUI.Tooltip(LOC.Get("TEXT_Reference_Toggle_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        // Reference Source
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Reference_Source")}##referenceSourceMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("TEXT_Reference_Source_Vanilla")}##refVanilla", "",
+                CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla))
+            {
+                CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla = true;
+            }
+            GUI.Tooltip(LOC.Get("TEXT_Reference_Source_Vanilla_TT"));
+
+            foreach (var language in TextUtils.GetSupportedLanguages(Project))
+            {
+                var isCurrent = !CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla &&
+                    CFG.Current.TextEditor.TextEditor_Contents_Reference_Category == language;
+
+                if (ImGui.MenuItem($"{LOC.Get(language.GetDisplayName())}##ref{language}", "", isCurrent))
+                {
+                    CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla = false;
+                    CFG.Current.TextEditor.TextEditor_Contents_Reference_Category = language;
+                }
+            }
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("TEXT_Reference_Source_TT"));
+
+        ImGui.EndPopup();
+    }
+
+    private int ColumnCount => ShowReference ? 3 : 2;
+
+    private void SetupColumns()
+    {
+        ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed);
+        ImGui.TableSetupColumn("Contents", ImGuiTableColumnFlags.WidthStretch);
+
+        if (ShowReference)
+        {
+            ImGui.TableSetupColumn("Reference", ImGuiTableColumnFlags.WidthStretch);
+        }
+    }
+
+    /// <summary>
+    /// The read-only reference text for this row's entry, in the third column
+    /// </summary>
+    private void ReferenceCell(FMG.Entry entry)
+    {
+        if (!ShowReference)
+            return;
+
+        ImGui.TableSetColumnIndex(2);
+
+        if (entry != null && ReferenceLookup.TryGetReference(entry, out var referenceText))
+        {
+            ImGui.PushTextWrapPos(0f);
+            ImGui.TextUnformatted(referenceText ?? "<null>");
+            ImGui.PopTextWrapPos();
+
+            GUI.Tooltip(LOC.Get("TEXT_Reference_Cell_TT", ReferenceLookup.SourceLabel()));
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
+            ImGui.TextUnformatted(LOC.Get("TEXT_Reference_Not_Found", ReferenceLookup.SourceLabel()));
+            ImGui.PopStyleColor();
+        }
     }
 
     /// <summary>
@@ -24,9 +135,11 @@ public class TextContents
     /// </summary>
     public void Display()
     {
-        GUI.SimpleHeader(
+        GUI.TitleHeader(
             LOC.Get("TEXT_Contents_Header_Contents"),
             LOC.Get("TEXT_Contents_Header_Contents_TT"));
+
+        DisplayHeader();
 
         ImGui.BeginChild("FmgEntryContents", ImGuiChildFlags.Borders);
 
@@ -41,14 +154,37 @@ public class TextContents
     /// <summary>
     /// Group Editor: ID and Text edit inputs for all associated entries + the main one
     /// </summary>
+    // The entry group was rebuilt every frame (4 linear FMG scans). Reuse it until the
+    // selected entry, the selected FMG, or the text data changes.
+    private FMG.Entry _groupCacheEntry;
+    private TextFmgWrapper _groupCacheFmg;
+    private int _groupCacheVersion = -1;
+    private FmgEntryGroup _groupCache;
+
+    private FmgEntryGroup GetCachedEntryGroup(FMG.Entry entry)
+    {
+        var version = TextFinder.CurrentDataVersion;
+        var fmg = Parent.Selection.SelectedFmgWrapper;
+
+        if (_groupCache == null || _groupCacheEntry != entry || _groupCacheFmg != fmg || _groupCacheVersion != version)
+        {
+            _groupCache = Parent.EntryGroupManager.GetEntryGroup(entry);
+            _groupCacheEntry = entry;
+            _groupCacheFmg = fmg;
+            _groupCacheVersion = version;
+        }
+
+        return _groupCache;
+    }
+
     public void DisplayEditor()
     {
-        var fmgEntryGroup = Parent.EntryGroupManager.GetEntryGroup(Parent.Selection._selectedFmgEntry);
+        var fmgEntryGroup = GetCachedEntryGroup(Parent.Selection._selectedFmgEntry);
 
         if (fmgEntryGroup != null)
         {
             // Display normally if entry has no groups, or it has been disabled
-            if (!fmgEntryGroup.SupportsGrouping || !CFG.Current.TextEditor_Text_Entry_Enable_Grouped_Entries)
+            if (!fmgEntryGroup.SupportsGrouping || !CFG.Current.TextEditor.TextEditor_Text_Entry_Enable_Grouped_Entries)
             {
                 DisplayBasicTextInput(Parent.Selection._selectedFmgEntry);
             }
@@ -62,33 +198,165 @@ public class TextContents
     private int _idCache = -1;
     private string _textCache = "";
 
-    public void DisplayGroupedTextInput(FMG.Entry entry, FmgEntryGroup fmgEntryGroup)
+    /// <summary>
+    /// Buffer size for the text inputs, in UTF-8 bytes. A fixed 2000 truncated longer
+    /// entries as soon as they were edited (about 660 CJK characters).
+    /// </summary>
+    // Last refused ID change, shown under the ID field while that entry stays selected
+    private string _idError;
+    private FMG.Entry _idErrorEntry;
+
+    private void DisplayIdError()
     {
-        var windowWidth = ImGui.GetWindowWidth();
+        if (_idError == null)
+            return;
 
-        var textboxHeight = 32f;
-        var textboxWidth = ImGui.GetWindowWidth() * 0.92f;
-        var height = textboxHeight;
-
-        var selectedFmgWrapper = Parent.Selection.SelectedFmgWrapper;
-        var selectedEntry = Parent.Selection._selectedFmgEntry;
-
-        // We assume Title always exists
-        if (fmgEntryGroup.Title == null)
+        // Selecting another entry dismisses it
+        if (_idErrorEntry != Parent.Selection._selectedFmgEntry)
         {
+            _idError = null;
+            _idErrorEntry = null;
             return;
         }
 
-        if (ImGui.BeginTable($"fmgEditTableGrouped", 2, ImGuiTableFlags.SizingFixedFit))
-        {
-            ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Contents", ImGuiTableColumnFlags.WidthStretch);
-            //ImGui.TableHeadersRow();
+        GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, _idError);
+    }
 
-            // ID
-            if (fmgEntryGroup.Title != null)
+    /// <summary>
+    /// Hover readout of the text length; the byte count is what the input buffer limits.
+    /// </summary>
+    private static void ShowLengthTooltip(string id, string text)
+    {
+        if (!RtlTextInput.IsHovered(id))
+            return;
+
+        text ??= "";
+        GUI.Tooltip(LOC.Get("TEXT_Contents_Text_Length_TT", text.Length, Encoding.UTF8.GetByteCount(text)));
+    }
+
+    /// <summary>
+    /// Wrapped, markup-highlighted copy of the text under its box (the box itself can't wrap).
+    /// </summary>
+    private static void ShowPreview(string id, string text)
+    {
+        // Markup problems are shown whether or not the preview is
+        var warnings = TextMarkupPreview.GetWarnings(text);
+
+        if (warnings != null)
+        {
+            GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, warnings);
+        }
+
+        if (!CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview)
+            return;
+
+        TextMarkupPreview.Display(id, text);
+    }
+
+    /// <remarks>Also used by the Entry Creator's text boxes.</remarks>
+    internal static nuint GetEditBufferSize(string text)
+    {
+        var byteCount = Encoding.UTF8.GetByteCount(text ?? "");
+        return (nuint)Math.Max(2000, byteCount + 4096);
+    }
+
+    /// <summary>
+    /// Limit a text box's grown height to half the panel (at least 150px), so a long description
+    /// doesn't push the other fields off screen. The box scrolls inside past that.
+    /// </summary>
+    private static float CapBoxHeight(float height)
+    {
+        var max = Math.Max(150f * DPI.UIScale(), ImGui.GetWindowHeight() * 0.5f);
+
+        return Math.Min(height, max);
+    }
+
+    /// <summary>
+    /// Apply the committed text box edit to the entry. Skipped when the text ends up as it
+    /// was (typed then deleted again): that used to add an undo step and mark the file modified.
+    /// A null entry and an empty box count as the same, since the box shows null as "".
+    /// </summary>
+    private void CommitText(FMG.Entry target)
+    {
+        if (target == null)
+            return;
+
+        if (_textCache == (target.Text ?? ""))
+            return;
+
+        var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, target, _textCache);
+        Parent.ActionManager.ExecuteAction(action);
+    }
+
+    /// <summary>
+    /// Change the ID of the entry and, when grouped, its associated entries.
+    /// Returns without changing anything (and logs why) if the ID collides
+    /// and duplicate IDs aren't allowed.
+    /// </summary>
+    private void ApplyIdChange(List<FMG.Entry> targets, int newId)
+    {
+        targets = targets.Where(e => e != null).ToList();
+
+        if (targets.Count == 0 || targets.All(e => e.ID == newId))
+            return;
+
+        if (!CFG.Current.TextEditor.TextEditor_Text_Entry_Allow_Duplicate_ID)
+        {
+            // Check every FMG the change writes to, ignoring the entries being changed
+            foreach (var target in targets)
             {
-                var curId = fmgEntryGroup.Title.ID;
+                var others = Parent.ActionHandler.GetGroupFmgs(target);
+                var collision = others
+                    .SelectMany(f => f.Entries)
+                    .FirstOrDefault(e => e.ID == newId && !targets.Contains(e));
+
+                if (collision != null)
+                {
+                    var message = LOC.Get("TEXT_Contents_ID_Collision", newId, collision.Parent?.Name ?? "");
+                    Smithbox.LogWarning(this, message);
+
+                    // Also shown under the ID field, where the user is looking
+                    _idError = message;
+                    _idErrorEntry = Parent.Selection._selectedFmgEntry;
+                    return;
+                }
+            }
+        }
+
+        _idError = null;
+        _idErrorEntry = null;
+
+        var actions = new List<EditorAction>();
+
+        foreach (var target in targets)
+        {
+            actions.Add(new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, target, newId));
+        }
+
+        Parent.ActionManager.ExecuteAction(new FmgGroupedAction(actions));
+
+        // The ID change moves the entry to its sorted place; scroll the list to follow it
+        Parent.TextEntryList.FocusSelection = true;
+    }
+
+    /// <summary>
+    /// Group Editor: the ID, then one row per slot of the entry's group (up to 10, in the
+    /// definition's order, labelled by what the slot means). A slot without an entry yet
+    /// shows an Add button.
+    /// </summary>
+    public void DisplayGroupedTextInput(FMG.Entry entry, FmgEntryGroup fmgEntryGroup)
+    {
+        var windowWidth = ImGui.GetWindowWidth();
+        var textboxWidth = windowWidth * 0.92f;
+
+        if (ImGui.BeginTable($"fmgEditTableGrouped", ColumnCount, ImGuiTableFlags.SizingFixedFit))
+        {
+            SetupColumns();
+
+            // ID: shown from the title when it exists, otherwise from the selected entry
+            {
+                var idSource = fmgEntryGroup.Title ?? entry;
+                var curId = idSource.ID;
 
                 ImGui.TableNextRow();
                 ImGui.TableSetColumnIndex(0);
@@ -103,235 +371,61 @@ public class TextContents
                     _idCache = curId;
                 }
 
-                var idCommit = ImGui.IsItemDeactivatedAfterEdit();
-
-                // Update the ID if it was changed and the id input was exited
-                if (idCommit)
+                // Update the ID of every entry in the group once the input is exited
+                if (GUI.InputCommitted())
                 {
-                    var proceed = true;
+                    ApplyIdChange(fmgEntryGroup.Entries.Append(entry).Distinct().ToList(), _idCache);
+                }
 
-                    // If duplicate IDs are disallowed, then don't apply the ID action changes if there is a match
-                    if (!CFG.Current.TextEditor_Text_Entry_Allow_Duplicate_ID)
+                DisplayIdError();
+            }
+
+            for (int i = 0; i < fmgEntryGroup.Slots.Count; i++)
+            {
+                var slot = fmgEntryGroup.Slots[i];
+
+                ImGui.TableNextRow();
+                ImGui.TableSetColumnIndex(0);
+
+                // TextUnformatted: the label can come from the group file, and Text reads '%' as a format
+                ImGui.TextUnformatted(slot.Label);
+
+                ImGui.TableSetColumnIndex(1);
+
+                // No entry with this ID in the slot's FMG yet
+                if (slot.Entry == null)
+                {
+                    if (ImGui.Button($"{LOC.Get("TEXT_Contents_Add_Group_Entry", slot.Label)}##addGroupEntry{i}", DPI.HalfWidthButton(windowWidth, 24)))
                     {
-                        var parentFmg = fmgEntryGroup.Title.Parent;
-                        foreach (var fmgEntry in parentFmg.Entries)
-                        {
-                            if (fmgEntry.ID == _idCache)
-                            {
-                                proceed = false;
-                            }
-                        }
+                        Parent.ActionHandler.AddGroupEntry(slot, entry);
                     }
 
-                    if (proceed)
-                    {
-                        List<EditorAction> actions = new List<EditorAction>();
-
-                        if (fmgEntryGroup.Title != null)
-                        {
-                            actions.Add(new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Title, _idCache));
-                        }
-                        if (fmgEntryGroup.Summary != null)
-                        {
-                            actions.Add(new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Summary, _idCache));
-                        }
-                        if (fmgEntryGroup.Description != null)
-                        {
-                            actions.Add(new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Description, _idCache));
-                        }
-                        if (fmgEntryGroup.Effect != null)
-                        {
-                            actions.Add(new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Effect, _idCache));
-                        }
-
-                        var groupAction = new FmgGroupedAction(actions);
-                        Parent.ActionManager.ExecuteAction(groupAction);
-                    }
+                    continue;
                 }
-            }
 
-            // Title
-            if (fmgEntryGroup.Title != null)
-            {
-                var curText = fmgEntryGroup.Title.Text;
+                var curText = slot.Entry.Text ?? "";
 
-                if (curText == null)
-                    curText = "";
+                // A title is one line (growing for multi-line titles); other slots start taller
+                var height = slot.IsTitle
+                    ? CapBoxHeight(Math.Max(32f * DPI.UIScale(), ImGui.CalcTextSize(curText).Y + 16f * DPI.UIScale()))
+                    : CapBoxHeight(100 * DPI.UIScale() + ImGui.CalcTextSize(curText).Y);
 
-                height = 32 * DPI.UIScale();
+                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+                var textId = $"fmgTextInput_Slot{i}";
 
-                ImGui.TableNextRow();
-
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Title"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.InputTextMultiline($"##fmgTextInput_Title", ref curText, 2000, new Vector2(-1, height)))
+                if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
                 {
                     _textCache = curText;
                 }
 
-                var titleTextCommit = ImGui.IsItemDeactivatedAfterEdit();
+                var textCommit = RtlTextInput.Deactivated(textId);
+                ShowLengthTooltip(textId, curText);
+                ShowPreview($"slot{i}", curText);
+                ReferenceCell(slot.Entry);
 
-                // Title Text
-                if (fmgEntryGroup.Title != null && titleTextCommit)
+                if (textCommit)
                 {
-                    var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Title, _textCache);
-                    Parent.ActionManager.ExecuteAction(action);
-                }
-            }
-            else if (fmgEntryGroup.Title == null && fmgEntryGroup.SupportsTitle)
-            {
-                ImGui.TableNextRow();
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Title"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.Button($"{LOC.Get("TEXT_Contents_Add_Title_Entry")}##addTitleEntry", DPI.HalfWidthButton(windowWidth, 24)))
-                {
-                    Parent.ActionHandler.AddTitleEntry(selectedFmgWrapper, selectedEntry);
-                }
-            }
-
-            // Summary
-            if (fmgEntryGroup.Summary != null)
-            {
-                var curText = fmgEntryGroup.Summary.Text;
-
-                if (curText == null)
-                    curText = "";
-
-                height = (100 + ImGui.CalcTextSize(curText).Y) * DPI.UIScale();
-
-                ImGui.TableNextRow();
-
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Summary"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.InputTextMultiline($"##fmgTextInput_Summary", ref curText, 2000, new Vector2(-1, height)))
-                {
-                    _textCache = curText;
-                }
-
-                var summaryTextCommit = ImGui.IsItemDeactivatedAfterEdit();
-
-                if (fmgEntryGroup.Summary != null && summaryTextCommit)
-                {
-                    var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Summary, _textCache);
-                    Parent.ActionManager.ExecuteAction(action);
-                }
-            }
-            else if (fmgEntryGroup.Summary == null && fmgEntryGroup.SupportsSummary)
-            {
-                ImGui.TableNextRow();
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Summary"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.Button($"{LOC.Get("TEXT_Contents_Add_Summary_Entry")}##addSummaryEntry", DPI.HalfWidthButton(windowWidth, 24)))
-                {
-                    Parent.ActionHandler.AddSummaryEntry(selectedFmgWrapper, selectedEntry);
-                }
-            }
-
-            // Description
-            if (fmgEntryGroup.Description != null)
-            {
-                var curText = fmgEntryGroup.Description.Text;
-
-                if (curText == null)
-                    curText = "";
-
-                height = (100 + ImGui.CalcTextSize(curText).Y) * DPI.UIScale();
-
-                ImGui.TableNextRow();
-
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Description"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.InputTextMultiline($"##fmgTextInput_Description", ref curText, 2000, new Vector2(-1, height)))
-                {
-                    _textCache = curText;
-                }
-
-                var descriptionTextCommit = ImGui.IsItemDeactivatedAfterEdit();
-
-                if (fmgEntryGroup.Description != null && descriptionTextCommit)
-                {
-                    var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Description, _textCache);
-                    Parent.ActionManager.ExecuteAction(action);
-                }
-            }
-            else if (fmgEntryGroup.Description == null && fmgEntryGroup.SupportsDescription)
-            {
-                ImGui.TableNextRow();
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Description"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.Button($"{LOC.Get("TEXT_Contents_Add_Description_Entry")}##addDescriptionEntry", DPI.HalfWidthButton(windowWidth, 24)))
-                {
-                    Parent.ActionHandler.AddDescriptionEntry(selectedFmgWrapper, selectedEntry);
-                }
-            }
-
-            // Effect
-            if (fmgEntryGroup.Effect != null)
-            {
-                var curText = fmgEntryGroup.Effect.Text;
-
-                if (curText == null)
-                    curText = "";
-
-                height = (100 + ImGui.CalcTextSize(curText).Y) * DPI.UIScale();
-
-                ImGui.TableNextRow();
-
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Effect"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.InputTextMultiline($"##fmgTextInput_Effect", ref curText, 2000, new Vector2(-1, height)))
-                {
-                    _textCache = curText;
-                }
-
-                var effectTextCommit = ImGui.IsItemDeactivatedAfterEdit();
-
-                if (fmgEntryGroup.Effect != null && effectTextCommit)
-                {
-                    var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, fmgEntryGroup.Effect, _textCache);
-                    Parent.ActionManager.ExecuteAction(action);
-                }
-            }
-            else if (fmgEntryGroup.Effect == null && fmgEntryGroup.SupportsEffect)
-            {
-                ImGui.TableNextRow();
-                ImGui.TableSetColumnIndex(0);
-
-                ImGui.Text(LOC.Get("TEXT_Contents_Column_Header_Effect"));
-
-                ImGui.TableSetColumnIndex(1);
-
-                if (ImGui.Button($"{LOC.Get("TEXT_Contents_Add_Effect_Entry")}##addEffectEntry", DPI.HalfWidthButton(windowWidth, 24)))
-                {
-                    Parent.ActionHandler.AddEffectEntry(selectedFmgWrapper, selectedEntry);
+                    CommitText(slot.Entry);
                 }
             }
 
@@ -347,11 +441,9 @@ public class TextContents
         var textboxHeight = 100;
         var textboxWidth = ImGui.GetWindowWidth() * 0.92f;
 
-        if (ImGui.BeginTable($"fmgEditTableBasic", 2, ImGuiTableFlags.SizingFixedFit))
+        if (ImGui.BeginTable($"fmgEditTableBasic", ColumnCount, ImGuiTableFlags.SizingFixedFit))
         {
-            ImGui.TableSetupColumn("Title", ImGuiTableColumnFlags.WidthFixed);
-            ImGui.TableSetupColumn("Contents", ImGuiTableColumnFlags.WidthStretch);
-            //ImGui.TableHeadersRow();
+            SetupColumns();
 
             // ID
             var curId = entry.ID;
@@ -369,13 +461,15 @@ public class TextContents
                 _idCache = curId;
             }
 
-            var idCommit = ImGui.IsItemDeactivatedAfterEdit();
+            var idCommit = GUI.InputCommitted();
 
             if (idCommit)
             {
-                var action = new ChangeFmgEntryID(Parent, Parent.Selection.SelectedContainerWrapper, entry, _idCache);
-                Parent.ActionManager.ExecuteAction(action);
+                // Same duplicate-ID rule as grouped mode (this path had no check)
+                ApplyIdChange(new List<FMG.Entry> { entry }, _idCache);
             }
+
+            DisplayIdError();
 
             // Text
             var curText = entry.Text;
@@ -384,7 +478,7 @@ public class TextContents
             if (curText == null)
                 curText = "";
 
-            var height = (textboxHeight + ImGui.CalcTextSize(curText).Y) * DPI.UIScale();
+            var height = CapBoxHeight(textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(curText).Y);
 
             ImGui.TableNextRow();
 
@@ -394,16 +488,22 @@ public class TextContents
 
             ImGui.TableSetColumnIndex(1);
 
-            if (ImGui.InputTextMultiline($"##fmgTextInputBasic", ref curText, 2000, new Vector2(-1, height)))
+            // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+            const string textId = "fmgTextInputBasic";
+
+            if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
             {
                 _textCache = curText;
             }
 
-            var textCommit = ImGui.IsItemDeactivatedAfterEdit();
+            var textCommit = RtlTextInput.Deactivated(textId);
+            ShowLengthTooltip(textId, curText);
+            ShowPreview("basic", curText);
+            ReferenceCell(entry);
+
             if (textCommit)
             {
-                var action = new ChangeFmgEntryText(Parent, Parent.Selection.SelectedContainerWrapper, entry, _textCache);
-                Parent.ActionManager.ExecuteAction(action);
+                CommitText(entry);
             }
 
             ImGui.EndTable();

@@ -1,34 +1,28 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
 #extension GL_EXT_shader_16bit_storage : enable
 #extension GL_EXT_shader_explicit_arithmetic_types : enable
 layout(location = 0) in vec4 color;
 layout(location = 0) out vec4 fsout_color;
+
+// True when drawn into the HDR scene target, see SceneTarget.cs
+layout (constant_id = 97) const bool c_linearOutput = false;
 layout(location = 1) flat in uint fsin_entityid;
+layout(location = 8) in vec3 fsin_clipPos;
 
 layout (constant_id = 99) const bool c_picking = false;
 
-struct sceneParams
-{
-	mat4 projection;
-	mat4 view;
-	vec4 eye;
-	vec4 lightDirection;
-	ivec4 curserPosition;
-	uint envmap;
-	
-	float ambientLightMult;
-	float directLightMult;
-	float indirectLightMult;
-	float emissiveMapMult;
-	float sceneBrightness;
-    
-	float whiteTint;
-};
+#include "SceneParams.glsl"
 
 layout(set = 0, binding = 0) uniform SceneParamBuffer
 {
     sceneParams sceneparam;
 };
+
+// The wireframe view, built with WIREFRAME as SimpleFlver_wire, with SimpleFlver.geom before it
+#ifdef WIREFRAME
+#include "Wireframe.glsl"
+#endif
 
 struct updatePickingBuffer
 {
@@ -81,6 +75,17 @@ void UpdatePickingBuffer(ivec2 pos, uint64_t identity, float z)
 
 void main()
 {
+	CAMERA_CLIP(fsin_clipPos);
+
+#ifdef WIREFRAME
+	// Before the discard, as it takes derivatives
+	float wireCoverage = WireframeCoverage();
+	if (WireframeOnly() && !WireframeKeeps(wireCoverage))
+	{
+		discard;
+	}
+#endif
+
     if (c_picking)
 	{
 		ivec2 coord = ivec2(gl_FragCoord.xy - vec2(0.49, 0.49));
@@ -88,4 +93,12 @@ void main()
 	}
     
 	fsout_color = color;
+
+#ifdef WIREFRAME
+	fsout_color.rgb = WireframeOver(fsout_color.rgb, sceneparam.wireframeColor.rgb, wireCoverage);
+#endif
+
+	// In the HDR target the tone map applies the gamma, so this display color is squared to linear light
+	if (c_linearOutput)
+		fsout_color.rgb *= fsout_color.rgb;
 }

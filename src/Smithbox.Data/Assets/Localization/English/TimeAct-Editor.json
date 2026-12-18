@@ -1,0 +1,3821 @@
+{
+  "Entries": [
+    {
+      "Key": "TAE_Editor_Title",
+      "Text": "Time Act Editor"
+    },
+    {
+      "Key": "TAE_Editor_View_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "TAE_Universe_Model_Already_Loaded",
+      "Text": "Model '{0}' is already loaded."
+    },
+    {
+      "Key": "TAE_Editor_Source_Window",
+      "Text": "Time Act Sources"
+    },
+    {
+      "Key": "TAE_Editor_Selection_Window",
+      "Text": "Time Acts"
+    },
+    {
+      "Key": "TAE_Editor_Animation_Selection_Window",
+      "Text": "Animations"
+    },
+    {
+      "Key": "TAE_Editor_Graph_Window",
+      "Text": "Time Act Events"
+    },
+    {
+      "Key": "TAE_Editor_Properties_Window",
+      "Text": "Time Act Event Properties"
+    },
+    {
+      "Key": "TAE_Editor_Tool_Window",
+      "Text": "Tools"
+    },
+    {
+      "Key": "TAE_SourceWindow_List_Header",
+      "Text": "Sources"
+    },
+    {
+      "Key": "TAE_SourceWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Characters",
+      "Text": "Characters"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Objects",
+      "Text": "Objects"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Assets",
+      "Text": "Assets"
+    },
+    {
+      "Key": "TAE_SourceWindow_Scanning",
+      "Text": "Finding sources: {0} / {1}"
+    },
+    {
+      "Key": "TAE_SourceWindow_Open_In_Other_View",
+      "Text": "{0} is already open in view [{1}], so that view was brought forward. A source can only be open in one view at a time."
+    },
+    {
+      "Key": "TAE_SourceWindow_Open_In_Other_View_TT",
+      "Text": "Open in view [{0}]. Selecting it brings that view forward, because a source can only be open in one view at a time."
+    },
+    {
+      "Key": "TAE_SourceWindow_Action_Source_Name",
+      "Text": "{0} (Behavior)"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Behavior",
+      "Text": "Behavior"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Behavior_TT",
+      "Text": "The action time acts in the characters' behbnds (tae_action), next to their BHV state machines. Their animation IDs are action IDs, not animation clips, so nothing plays in the viewport."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Entry_Details",
+      "Text": "{0} ({1} animations)"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Entry_Details_Vanilla",
+      "Text": "{0} ({1} animations)\n{2}"
+    },
+    {
+      "Key": "TAE_Editor_Options_Vanilla_Markers",
+      "Text": "Vanilla Markers"
+    },
+    {
+      "Key": "TAE_Editor_Options_Vanilla_Markers_TT",
+      "Text": "Colour the time acts, animations and events that differ from the game's version: changed ones like the Param Editor's changed rows, and new ones like its added rows. Events get a mark in their corner. A * after a name still means unsaved."
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Same",
+      "Text": "Same as the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Modified",
+      "Text": "Changed from the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Added",
+      "Text": "Not in the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Reading",
+      "Text": "Reading the game's version..."
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Unknown",
+      "Text": "The game's version couldn't be read"
+    },
+    {
+      "Key": "TAE_Vanilla_Read_Failed",
+      "Text": "Failed to read the game's version of {0}, so it can't be compared or reverted."
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Failed",
+      "Text": "Failed to read the game's version of time act {0}."
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_TimeAct",
+      "Text": "Reverted time act {0} to the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Restored_Animations",
+      "Text": "Restored {0} of the game's animations to time act {1}"
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_Animation",
+      "Text": "Reverted animation {0} to the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_Events",
+      "Text": "Reverted {0} event(s) of animation {1} to the game's version"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_TimeAct",
+      "Text": "Revert to Vanilla"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_TimeAct_TT",
+      "Text": "Revert the whole time act to the game's version: its header and every animation. Only offered when the game has this time act and it has been changed. You can undo this, and it is written on save."
+    },
+    {
+      "Key": "TAE_Vanilla_Restore_Animations",
+      "Text": "Restore Removed Animations ({0})"
+    },
+    {
+      "Key": "TAE_Vanilla_Restore_Animations_TT",
+      "Text": "Restore the game's animations that this time act no longer has, under their own IDs. Select the time act first, because it must be read to find which are missing."
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Animation",
+      "Text": "Revert to Vanilla"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Animation_TT",
+      "Text": "Revert the animation to the game's version of the animation with this ID: its mini header, file name, events and event groups. Only offered when the game has it and it has been changed. You can undo this."
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Event",
+      "Text": "Revert to Vanilla"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Events",
+      "Text": "Revert {0} Events to Vanilla"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Event_TT",
+      "Text": "Revert the selected events that the game has in a changed form to the game's version: times, Unk04 and parameters. Events are matched with the game's by lining up the unchanged ones, then pairing the rest by type in order. New events aren't affected, and groups are left unchanged."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Reverse_Links_Shown_TT",
+      "Text": "The Imported By and Identical Events sections are shown below the animation and event properties. Click to hide them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Reverse_Links_Hidden_TT",
+      "Text": "The Imported By and Identical Events sections are hidden. Click to show them below the animation and event properties."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By",
+      "Text": "Imported By"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_TT",
+      "Text": "The animations in this source whose mini header points at this one. Import HKX plays this animation's motion. Import Other Anim also plays its events, so an edit here changes them too. Opening this reads every time act in the source."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_None",
+      "Text": "No animation of this source imports this one."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Count",
+      "Text": "{0} animation(s) import this one, {1} of them with its events."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Motion",
+      "Text": "(motion)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Events",
+      "Text": "(motion and events)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events",
+      "Text": "Identical Events"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_TT",
+      "Text": "Events in other animations of this source with the same type, Unk04 and parameters as this one. Useful to see how widely a shared event is used before changing it. Opening this reads every time act in the source."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Same_Times",
+      "Text": "Same times too"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Same_Times_TT",
+      "Text": "Only list events that also start and end at the same time. Ends past the end of the animation count as the same."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_None",
+      "Text": "No other event in this source is the same."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Count",
+      "Text": "{0} identical event(s) in {1} animation(s)."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Link_TT",
+      "Text": "Time act {0}. Click to go to it."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla",
+      "Text": "Vanilla"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_TT",
+      "Text": "How this compares with the game's own version, read from the game files."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_Revert",
+      "Text": "Revert"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_Revert_TT",
+      "Text": "Revert this to the game's version. You can undo this."
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Header",
+      "Text": "The header differs"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Modified",
+      "Text": "{0} animation(s) changed"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Added",
+      "Text": "{0} animation(s) not in the game"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Removed",
+      "Text": "{0} of the game's animation(s) removed"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Mini_Header",
+      "Text": "The mini header differs"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_File_Name",
+      "Text": "File name, game: {0}"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Groups",
+      "Text": "The event groups differ"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Modified",
+      "Text": "{0} event(s) changed"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Added",
+      "Text": "{0} event(s) not in the game"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Removed",
+      "Text": "{0} of the game's event(s) removed"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Value",
+      "Text": "{0}, game: {1}"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Bytes",
+      "Text": "{0} parameter byte(s) differ"
+    },
+    {
+      "Key": "TAE_History_Revert_Event",
+      "Text": "Revert {0} to vanilla"
+    },
+    {
+      "Key": "TAE_History_Revert_Events",
+      "Text": "Revert {0} events to vanilla"
+    },
+    {
+      "Key": "TAE_History_Revert_Animation",
+      "Text": "Revert animation to vanilla"
+    },
+    {
+      "Key": "TAE_History_Revert_TimeAct",
+      "Text": "Revert time act to vanilla"
+    },
+    {
+      "Key": "TAE_History_Restore_Animations",
+      "Text": "Restore {0} animation(s) from vanilla"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Source",
+      "Text": "Failed to read time act source: {0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_TimeAct",
+      "Text": "Failed to read time act: {0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Meta",
+      "Text": "Failed to read the time act meta: {0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Annotations",
+      "Text": "Failed to read the time act annotations: {0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Enum",
+      "Text": "Failed to read the time act enum: {0}"
+    },
+    {
+      "Key": "TAE_Data_Missing_Enum",
+      "Text": "The time act def {0} names an enum that doesn't exist: {1}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Template",
+      "Text": "Failed to read the time act template: {0}"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Markers",
+      "Text": "Show Effect and Sound Markers"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Markers_TT",
+      "Text": "Show a shape in the viewport where effects and sounds play, which grows over the event."
+    },
+    {
+      "Key": "TAE_Editor_Options_Attack_Capsules",
+      "Text": "Show Attack and Bullet Capsules"
+    },
+    {
+      "Key": "TAE_Editor_Options_Attack_Capsules_TT",
+      "Text": "Show the hit capsules of attack and bullet events in the viewport while they are active."
+    },
+    {
+      "Key": "TAE_Editor_Options_Apply_Root_Motion",
+      "Text": "Apply Root Motion"
+    },
+    {
+      "Key": "TAE_Editor_Options_Apply_Root_Motion_TT",
+      "Text": "Move and turn the model with the animation's root motion, as the character does in game. It returns to the start each time the animation loops."
+    },
+    {
+      "Key": "TAE_Editor_Options_Play_Event_Sounds",
+      "Text": "Play Event Sounds"
+    },
+    {
+      "Key": "TAE_Editor_Options_Play_Event_Sounds_TT",
+      "Text": "Play each sound event's sound when playback passes its start, using the banks the Sound Editor reads. Needs the Sound Editor enabled for the project, and uses its volume."
+    },
+    {
+      "Key": "TAE_Editor_Options_Root_Motion_Path",
+      "Text": "Display Root Motion Path"
+    },
+    {
+      "Key": "TAE_Editor_Options_Root_Motion_Path_TT",
+      "Text": "Show the animation's root motion path as a green line in the viewport, and the root's position and facing at the current time as a white arrow."
+    },
+    {
+      "Key": "TAE_Editor_Options_Display_Effects",
+      "Text": "Display Effects"
+    },
+    {
+      "Key": "TAE_Editor_Options_Display_Effects_TT",
+      "Text": "Play FFX events' effects in the viewport while they run, on the dummy poly they spawn on. One-shot effects run until they end; others stop at the end of their event. The FX Editor's Viewport Rendering options control which particle kinds are drawn and how bright they are."
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_No_Fx",
+      "Text": "Turn on the FX Editor for the project to show effect events."
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_Indexing",
+      "Text": "Reading the project's effects: {0} of {1} binders."
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_None",
+      "Text": "This animation has no effect events."
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_Status",
+      "Text": "{0} effect events: {1} running ({2} particles). {3} not in the project's effects."
+    },
+    {
+      "Key": "TAE_EventDisplay_On_Dummy",
+      "Text": "Displayed on dummy poly {0}."
+    },
+    {
+      "Key": "TAE_EventDisplay_On_Body",
+      "Text": "Displayed at the centre of the body."
+    },
+    {
+      "Key": "TAE_EventDisplay_Attack",
+      "Text": "BehaviorParam {0} -> AtkParam {1} ({2} hits)"
+    },
+    {
+      "Key": "TAE_EventDisplay_Bullet",
+      "Text": "BehaviorParam {0} -> Bullet {1}"
+    },
+    {
+      "Key": "TAE_EventDisplay_Not_An_Attack",
+      "Text": "BehaviorParam {0} doesn't point to an attack."
+    },
+    {
+      "Key": "TAE_EventDisplay_Not_A_Bullet",
+      "Text": "BehaviorParam {0} doesn't point to a bullet."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Attack_Row",
+      "Text": "AtkParam {0} doesn't exist."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Bullet_Row",
+      "Text": "Bullet {0} doesn't exist."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Params",
+      "Text": "The params aren't loaded, so this event can't be displayed."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Judge",
+      "Text": "This event has no behavior judge ID."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Weapon",
+      "Text": "This attack needs a weapon. Equip one with the Character Preview tool."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Behavior",
+      "Text": "No BehaviorParam row was found for behavior judge ID {0}."
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Npc",
+      "Text": "No NpcParam row was found for {0}."
+    },
+    {
+      "Key": "TAE_EventDisplay_Failed_To_Read_Weapon",
+      "Text": "Failed to read the dummy polys of {0}."
+    },
+    {
+      "Key": "TAE_Editor_Options_Auto_Play",
+      "Text": "Auto-Play Selected Animation"
+    },
+    {
+      "Key": "TAE_Editor_Options_Auto_Play_TT",
+      "Text": "Start playing an animation once it has been selected for half a second."
+    },
+    {
+      "Key": "TAE_Editor_Options_Outside_Playback",
+      "Text": "Display Frames Outside Playback"
+    },
+    {
+      "Key": "TAE_Editor_Options_Outside_Playback_TT",
+      "Text": "Also show the frames before the start and after the end of the animation in the event graph, so events that run past them are fully visible."
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Names",
+      "Text": "Display Event Name Column"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Names_TT",
+      "Text": "Show each track's name in a column on the left of the event graph."
+    },
+    {
+      "Key": "TAE_Editor_Save_Not_Supported",
+      "Text": "Time acts can't be saved for this game."
+    },
+    {
+      "Key": "TAE_Editor_Saved_Source",
+      "Text": "Saved time acts: {0}"
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Title",
+      "Text": "Saving Time Acts"
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Text",
+      "Text": "Writing the time acts with KRAK compression. This can take a while."
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "TAE_Editor_Save_Already_Running",
+      "Text": "The time acts are still being saved. Try again when the save finishes."
+    },
+    {
+      "Key": "TAE_Editor_Save_Krak_As_Deflate",
+      "Text": "Save KRAK as Deflate"
+    },
+    {
+      "Key": "TAE_Editor_Save_Krak_As_Deflate_TT",
+      "Text": "Write KRAK-compressed binders with deflate compression (DCX_DFLT 11000.44.9.15) instead. Elden Ring loads both, and deflate is much faster to write, but the files are larger than with KRAK."
+    },
+    {
+      "Key": "TAE_Editor_Background_Save_Failed",
+      "Text": "Failed to save the time acts."
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Group_Map",
+      "Text": "Failed to read the event group map: {0}"
+    },
+    {
+      "Key": "TAE_Editor_Edit_History",
+      "Text": "History"
+    },
+    {
+      "Key": "TAE_Editor_Edit_History_TT",
+      "Text": "Open the Edit History tool, which lists the edits you can undo and redo, and where each was made."
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_History",
+      "Text": "Edit History"
+    },
+    {
+      "Key": "TAE_HistoryTool_Header",
+      "Text": "Edit History"
+    },
+    {
+      "Key": "TAE_FiltersTool_Header",
+      "Text": "Filters"
+    },
+    {
+      "Key": "TAE_FiltersTool_Hint",
+      "Text": "What the editor shows and plays: the overlays drawn in the viewport, how the animation plays, and what the event graph and lists display."
+    },
+    {
+      "Key": "TAE_FiltersTool_Playback_Header",
+      "Text": "Playback"
+    },
+    {
+      "Key": "TAE_FiltersTool_Playback_Header_TT",
+      "Text": "How the selected animation plays."
+    },
+    {
+      "Key": "TAE_FiltersTool_Viewport_Header",
+      "Text": "Viewport"
+    },
+    {
+      "Key": "TAE_FiltersTool_Viewport_Header_TT",
+      "Text": "The overlays drawn over the model in the viewport."
+    },
+    {
+      "Key": "TAE_FiltersTool_Graph_Header",
+      "Text": "Event Graph"
+    },
+    {
+      "Key": "TAE_FiltersTool_Graph_Header_TT",
+      "Text": "What the event graph displays."
+    },
+    {
+      "Key": "TAE_FiltersTool_Lists_Header",
+      "Text": "Lists"
+    },
+    {
+      "Key": "TAE_FiltersTool_Lists_Header_TT",
+      "Text": "How the time act, animation and event lists mark their entries."
+    },
+    {
+      "Key": "TAE_HistoryTool_Hint",
+      "Text": "The edits made in this view, oldest first, with each one's source, time act and animation. Click an edit to go back to just before it, or click an undone (dimmed) edit to redo up to it. Undo and redo first open what they change, so you can see it."
+    },
+    {
+      "Key": "TAE_HistoryTool_Steps_Header",
+      "Text": "Edits ({0} of {1} applied)"
+    },
+    {
+      "Key": "TAE_HistoryTool_Steps_Header_TT",
+      "Text": "The highlighted edit is the latest applied. The history is kept when another source is opened, until the view is closed."
+    },
+    {
+      "Key": "TAE_HistoryTool_Empty",
+      "Text": "No edits have been made in this view yet."
+    },
+    {
+      "Key": "TAE_HistoryTool_Step_Undo_TT",
+      "Text": "Undo this edit and every edit after it."
+    },
+    {
+      "Key": "TAE_HistoryTool_Step_Redo_TT",
+      "Text": "Redo the undone edits up to and including this one."
+    },
+    {
+      "Key": "TAE_HistoryTool_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "TAE_HistoryTool_Actions_Header_TT",
+      "Text": "Undo or redo one edit, like the shortcuts."
+    },
+    {
+      "Key": "TAE_HistoryTool_Undo",
+      "Text": "Undo"
+    },
+    {
+      "Key": "TAE_HistoryTool_Undo_TT",
+      "Text": "Undo the latest edit, after opening what it changes."
+    },
+    {
+      "Key": "TAE_HistoryTool_Redo",
+      "Text": "Redo"
+    },
+    {
+      "Key": "TAE_HistoryTool_Redo_TT",
+      "Text": "Redo the next undone edit, after opening what it changes."
+    },
+    {
+      "Key": "TAE_HistoryTool_Viewport_Step",
+      "Text": "Move in the viewport"
+    },
+    {
+      "Key": "TAE_HistoryTool_Several",
+      "Text": "Several sources"
+    },
+    {
+      "Key": "TAE_History_Compound",
+      "Text": "{0} (+{1} more)"
+    },
+    {
+      "Key": "TAE_History_Mass_Edit",
+      "Text": "Mass edit ({0} changes)"
+    },
+    {
+      "Key": "TAE_History_Save_Check_Fixes",
+      "Text": "Save check fixes ({0})"
+    },
+    {
+      "Key": "TAE_History_Move_Event",
+      "Text": "Move {0}"
+    },
+    {
+      "Key": "TAE_History_Add_Event",
+      "Text": "Add {0}"
+    },
+    {
+      "Key": "TAE_History_Delete_Event",
+      "Text": "Delete {0}"
+    },
+    {
+      "Key": "TAE_History_Add_Events",
+      "Text": "Add {0} events"
+    },
+    {
+      "Key": "TAE_History_Delete_Events",
+      "Text": "Delete {0} events"
+    },
+    {
+      "Key": "TAE_History_Set_Parameter",
+      "Text": "Set {0} of {1} to {2}"
+    },
+    {
+      "Key": "TAE_History_Set_Bytes",
+      "Text": "Edit the raw bytes of {0}"
+    },
+    {
+      "Key": "TAE_History_Force_Template",
+      "Text": "Apply the {0} template to {1}"
+    },
+    {
+      "Key": "TAE_History_Add_Animation",
+      "Text": "Create animation"
+    },
+    {
+      "Key": "TAE_History_Delete_Animation",
+      "Text": "Delete animation"
+    },
+    {
+      "Key": "TAE_History_Sort_Animations",
+      "Text": "Sort animations by ID"
+    },
+    {
+      "Key": "TAE_History_Import_HKX",
+      "Text": "Import the HKX of {0}"
+    },
+    {
+      "Key": "TAE_History_Bake_Combo",
+      "Text": "Bake a combo of {1} steps into {0}"
+    },
+    {
+      "Key": "TAE_History_Add_TimeAct",
+      "Text": "Add time act {0}"
+    },
+    {
+      "Key": "TAE_History_Delete_TimeAct",
+      "Text": "Delete time act {0}"
+    },
+    {
+      "Key": "TAE_History_Rename_TimeAct",
+      "Text": "Rename time act {0} to {1}"
+    },
+    {
+      "Key": "TAE_History_Replace_TimeAct",
+      "Text": "Replace time act {0}"
+    },
+    {
+      "Key": "TAE_History_Set_Property",
+      "Text": "Set {0} to {1}"
+    },
+    {
+      "Key": "TAE_History_Set_Property_Unnamed",
+      "Text": "Change a property"
+    },
+    {
+      "Key": "TAE_History_Mass_Delete_Events",
+      "Text": "Mass delete {0} events in {1} animation(s)"
+    },
+    {
+      "Key": "TAE_History_Mass_Add_Events",
+      "Text": "Mass add {0} events to {1} animation(s)"
+    },
+    {
+      "Key": "TAE_History_Mass_Add_Animations",
+      "Text": "Mass add {0} animations to {1} time act(s)"
+    },
+    {
+      "Key": "TAE_History_Mass_Delete_Animations",
+      "Text": "Mass delete {0} animations from {1} time act(s)"
+    },
+    {
+      "Key": "TAE_SaveCheck_Unsorted_Animations",
+      "Text": "{0} {1}: the animations aren't in ID order, unlike every time act in the game. Fix: sort them by ID."
+    },
+    {
+      "Key": "TAE_SaveCheck_Duplicate_Animation_ID",
+      "Text": "{0} {1}: {3} animations share the ID of {2}, which no time act in the game does. Change the IDs by hand."
+    },
+    {
+      "Key": "TAE_SaveCheck_Ungrouped_Events",
+      "Text": "{0} {1}: {2} event(s) are outside the animation's event groups, which no animation in the game has. They can't be fixed automatically."
+    },
+    {
+      "Key": "TAE_SaveCheck_More_Issues",
+      "Text": "...and {0} more, listed in the log."
+    },
+    {
+      "Key": "TAE_SaveCheck_Dialog",
+      "Text": "{0} problem(s) were found in the time acts about to be saved, and {1} of them can be fixed automatically:\n\n{2}\n\nYes: fix what can be fixed, then save (you can undo the fixes).\nNo: save as they are.\nCancel: don't save."
+    },
+    {
+      "Key": "TAE_SaveCheck_Cancelled",
+      "Text": "Save cancelled because problems were found in the time acts."
+    },
+    {
+      "Key": "TAE_SaveCheck_Fixed",
+      "Text": "Fixed {0} problem(s) before saving."
+    },
+    {
+      "Key": "TAE_Editor_Save_Other_Sources_Unsaved",
+      "Text": "{0} other source(s) still have unsaved time act changes, because Save only writes the open source. Use Save All to write them: {1}"
+    },
+    {
+      "Key": "TAE_Editor_Failed_To_Save_Source",
+      "Text": "Failed to save time acts: {0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Animation_Header",
+      "Text": "Animations"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Animation_Header_TT",
+      "Text": "The animations of the selected time act."
+    },
+    {
+      "Key": "TAE_GraphWindow_Play",
+      "Text": "Play"
+    },
+    {
+      "Key": "TAE_GraphWindow_Pause",
+      "Text": "Pause"
+    },
+    {
+      "Key": "TAE_GraphWindow_Stop",
+      "Text": "Stop"
+    },
+    {
+      "Key": "TAE_GraphWindow_Loop",
+      "Text": "Loop"
+    },
+    {
+      "Key": "TAE_GraphWindow_Speed",
+      "Text": "Speed: %.2f"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_TT",
+      "Text": "Zoom the timeline. Hold Ctrl and scroll over the graph to zoom around the cursor.\n\nWith the cursor over the graph:\nLeft / Right: move the selected events one frame (ten with Shift), or step the playhead if none are selected.\nComma / Period: step the playhead one frame (ten with Shift).\nHome / End: go to the start or end of playback.\nHold Alt while dragging to move by fractions of a frame.\nRight-click a track name for its menu."
+    },
+    {
+      "Key": "TAE_GraphWindow_To_Start_TT",
+      "Text": "Go to the start of playback (Home)."
+    },
+    {
+      "Key": "TAE_GraphWindow_Previous_Frame_TT",
+      "Text": "Step back one frame, or ten with Shift (Comma)."
+    },
+    {
+      "Key": "TAE_GraphWindow_Next_Frame_TT",
+      "Text": "Step forward one frame, or ten with Shift (Period)."
+    },
+    {
+      "Key": "TAE_GraphWindow_To_End_TT",
+      "Text": "Go to the end of playback (End)."
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Fit_TT",
+      "Text": "Zoom to fit the whole timeline in the graph."
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Selection_TT",
+      "Text": "Zoom and scroll to the selected events."
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_Solo",
+      "Text": "Only [{0}] shown: show all"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_Hidden",
+      "Text": "{0} type(s) hidden: show all"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_TT",
+      "Text": "Some event types are hidden from the graph in every animation, from the track menu. Click to show them all again."
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapsed_Label",
+      "Text": "{0} (collapsed)"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Select_All",
+      "Text": "Select the {0} event(s) of this type"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapse",
+      "Text": "Collapse to one row"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Expand",
+      "Text": "Expand"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapse_TT",
+      "Text": "Draw every event of this type on one row, overlapping, to save space. Applies to every animation."
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Hide",
+      "Text": "Hide this type"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Hide_TT",
+      "Text": "Hide this type of event from the graph in every animation until you show it again. Hidden events can't be selected."
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Solo",
+      "Text": "Show only this type"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Unsolo",
+      "Text": "Show the other types again"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Solo_TT",
+      "Text": "Show only this type of event in every animation, to follow it across them."
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Show_All",
+      "Text": "Show all types"
+    },
+    {
+      "Key": "TAE_GraphWindow_Add_Event",
+      "Text": "Add Event"
+    },
+    {
+      "Key": "TAE_GraphWindow_Add_Event_Filter",
+      "Text": "Filter..."
+    },
+    {
+      "Key": "TAE_GraphWindow_Copy_Event",
+      "Text": "Copy Event"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Filter",
+      "Text": "Filter events..."
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Filter_TT",
+      "Text": "Events that don't match are drawn dimmer.\n\nField Value: events with a field whose name contains Field, set to Value. For example: SpEffectID 450\nField=Value: the same, for field names that contain spaces.\nValue: events with any field set to Value. For example: 450\nAny other text: events whose name contains it. For example: Invoke, or [96] for an event type.\n\nNumbers match by value, so you can search hex fields in decimal, and enum fields by name or number."
+    },
+    {
+      "Key": "TAE_GraphWindow_Select_All",
+      "Text": "Select All"
+    },
+    {
+      "Key": "TAE_GraphWindow_Copy_Events",
+      "Text": "Copy {0} Events"
+    },
+    {
+      "Key": "TAE_GraphWindow_Paste_Event",
+      "Text": "Paste Event"
+    },
+    {
+      "Key": "TAE_GraphWindow_Paste_Events",
+      "Text": "Paste {0} Events"
+    },
+    {
+      "Key": "TAE_GraphWindow_Duplicate_Event",
+      "Text": "Duplicate Event"
+    },
+    {
+      "Key": "TAE_GraphWindow_Duplicate_Events",
+      "Text": "Duplicate {0} Events"
+    },
+    {
+      "Key": "TAE_GraphWindow_Delete_Event",
+      "Text": "Delete Event"
+    },
+    {
+      "Key": "TAE_GraphWindow_Delete_Events",
+      "Text": "Delete {0} Events"
+    },
+    {
+      "Key": "TAE_GraphWindow_Frame",
+      "Text": "Frame: {0}"
+    },
+    {
+      "Key": "TAE_GraphWindow_No_Clip",
+      "Text": "No animation clip to display."
+    },
+    {
+      "Key": "TAE_GraphWindow_Read_Only",
+      "Text": "Read-only: time acts can't be saved for this game."
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Read_Only",
+      "Text": "Read-only: events imported from {0}."
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Missing",
+      "Text": "Read-only: events imported from {0}, which isn't in this source."
+    },
+    {
+      "Key": "TAE_GraphWindow_Go_To_Source",
+      "Text": "Go to Source Animation ({0})"
+    },
+    {
+      "Key": "TAE_GraphWindow_Go_To_Source_TT",
+      "Text": "Open the animation these events belong to, in {0}, where you can edit them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Source_Link",
+      "Text": "Source Animation"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Source_Missing",
+      "Text": "{0} (not in this source)"
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Read_Only_TT",
+      "Text": "This animation's mini header is Import Other Anim, so it plays the events of the animation it imports.\nEdit them in that animation, or change the mini header to Standard to give this animation its own events."
+    },
+    {
+      "Key": "TAE_GraphWindow_No_Templates",
+      "Text": "No event templates are available for this game."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Start_Time",
+      "Text": "Start Time"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_End_Time",
+      "Text": "End Time"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Template",
+      "Text": "No template fits event type {0}, so its parameters are edited as raw bytes. Each row keeps its length, because the game reads a fixed size for each type."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Time_To_End",
+      "Text": "to the end"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Time_TT",
+      "Text": "Type a time in seconds (0.5), or in frames followed by f (15f). The frame in brackets is for display only and can be left in when editing. An end time of exactly 100 makes the event last until the end of the animation; any other time, including longer ones, is kept as entered."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Invalid_Time",
+      "Text": "'{0}' isn't a valid time for {1}. Type seconds (0.5) or frames (15f)."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Unk04",
+      "Text": "Unk04"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Unk04_TT",
+      "Text": "An unknown value stored with every event, after its times. New events copy it from another event of the same type in the animation."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group",
+      "Text": "Event Group"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Value",
+      "Text": "Type {0}, data {1} ({2} event(s))"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_TT",
+      "Text": "The event's group in this animation. It is shown but can't be edited, because the meaning of group types and data isn't well enough known. In the game's files, the group type often differs from the event's own type."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Data_Type",
+      "Text": "Data type: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Cutscene",
+      "Text": "Cutscene entity: {0} {1}_{2}, area {3}, block {4}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_None",
+      "Text": "None"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_None_TT",
+      "Text": "The event is outside the animation's event groups, which no animation in the game has. Saving warns about it."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Empty",
+      "Text": "This event has no parameter data."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Invalid",
+      "Text": "'{0}' isn't {1} bytes of hex, so the row was left unchanged."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Row_TT",
+      "Text": "Type this row's bytes in hex, with or without spaces. How each four bytes are read:"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Header",
+      "Text": "Apply the {0} template anyway"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Unreadable",
+      "Text": "The template can't read this event, even past its fixed values, so it can't be applied: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Summary",
+      "Text": "Applying it would change {0} byte(s): {1} where the template writes a fixed value, and {2} past the end of the template, which would be dropped."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Offset",
+      "Text": "Offset"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Field",
+      "Text": "Field"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_File",
+      "Text": "File"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Template",
+      "Text": "Template"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Dropped",
+      "Text": "(past the template, dropped)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Fixed",
+      "Text": "{0} (fixed value)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_More",
+      "Text": "...and {0} more byte(s)."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Warning",
+      "Text": "The event is then edited and saved through the template, so the bytes above are lost when the time act is saved. Use this to try a template on this event. You can undo it until then."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Apply",
+      "Text": "Apply template"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Applied",
+      "Text": "Applied the {0} template to the event, changing {1} byte(s)."
+    },
+    {
+      "Key": "TAE_TemplateFit_No_Template",
+      "Text": "The event def has no template for event type {0}."
+    },
+    {
+      "Key": "TAE_TemplateFit_Mismatch",
+      "Text": "The {0} template doesn't write this event back exactly: at byte {1}, the file has {2} but the template writes {3} (event {4} bytes, template {5}). It stays as raw bytes so nothing is lost on save."
+    },
+    {
+      "Key": "TAE_TemplateFit_Failed",
+      "Text": "The {0} template couldn't read this event: {1}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Invalid_Value",
+      "Text": "'{0}' isn't a valid {1} value."
+    },
+    {
+      "Key": "TAE_SelectionWindow_List_Header",
+      "Text": "Time Acts"
+    },
+    {
+      "Key": "TAE_SelectionWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_PropertiesWindow_List_Header",
+      "Text": "Properties"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Header",
+      "Text": "View"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Character_Preview",
+      "Text": "Character Preview"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Mask_Toggler",
+      "Text": "Model Mask Toggler"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Resource_Monitor",
+      "Text": "Resource Monitor"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Local_Search",
+      "Text": "Local Search"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Global_Search",
+      "Text": "Global Search"
+    },
+    {
+      "Key": "TAE_SearchTool_Local_Hint",
+      "Text": "Find animations and events in the selected source by name, property, field and value. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. Click a result to jump to it."
+    },
+    {
+      "Key": "TAE_SearchTool_Global_Hint",
+      "Text": "Find animations and events in every source in the project by name, property, field and value. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. Click a result to open its source and jump to it."
+    },
+    {
+      "Key": "TAE_SearchTool_Global_Scanning",
+      "Text": "The sources are still being found ({0} / {1}), so a search now won't cover them all."
+    },
+    {
+      "Key": "TAE_SearchTool_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "TAE_SearchTool_Searching",
+      "Text": "Searching {0}..."
+    },
+    {
+      "Key": "TAE_SearchTool_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_SearchTool_Cancel_TT",
+      "Text": "Stop the search. Results found so far are kept."
+    },
+    {
+      "Key": "TAE_SearchTool_Search_TT",
+      "Text": "Run the search. Leaving an input after changing it, or pressing Enter in it, does the same."
+    },
+    {
+      "Key": "TAE_SearchTool_Clear_TT",
+      "Text": "Clear the inputs and the results."
+    },
+    {
+      "Key": "TAE_SearchTool_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "TAE_SearchTool_Options_Header_TT",
+      "Text": "How the inputs are matched."
+    },
+    {
+      "Key": "TAE_SearchTool_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "TAE_SearchTool_Actions_Header_TT",
+      "Text": "Run the search, or start over."
+    },
+    {
+      "Key": "TAE_SearchTool_Progress_Header",
+      "Text": "Progress"
+    },
+    {
+      "Key": "TAE_SearchTool_Progress_Header_TT",
+      "Text": "The search runs in the background. Results are listed as they are found."
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Header",
+      "Text": "Results"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Header_TT",
+      "Text": "Click a result to jump to it. The filter narrows the list without searching again."
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Filtered",
+      "Text": "({0} shown)"
+    },
+    {
+      "Key": "TAE_SearchTool_Failed",
+      "Text": "The search failed."
+    },
+    {
+      "Key": "TAE_SearchTool_TimeAct_Failed",
+      "Text": "Failed to search {1} of {0}."
+    },
+    {
+      "Key": "TAE_SearchTool_No_Source",
+      "Text": "Select a source to search."
+    },
+    {
+      "Key": "TAE_SearchTool_Scope",
+      "Text": "Scope"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_TT",
+      "Text": "Search only the selected time act, or every time act in the selected source."
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_Current",
+      "Text": "Current Time Act"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_All",
+      "Text": "All Time Acts"
+    },
+    {
+      "Key": "TAE_SearchTool_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "TAE_SearchTool_Animation_TT",
+      "Text": "Match the animation name and alias, or its property values: ID, file name and the animation it imports."
+    },
+    {
+      "Key": "TAE_SearchTool_Event",
+      "Text": "Event"
+    },
+    {
+      "Key": "TAE_SearchTool_Event_TT",
+      "Text": "Match the event type ID or name."
+    },
+    {
+      "Key": "TAE_SearchTool_Field",
+      "Text": "Field"
+    },
+    {
+      "Key": "TAE_SearchTool_Field_TT",
+      "Text": "Match the internal or annotated name of an event field, including the start and end times. Without an event, animation properties are also matched."
+    },
+    {
+      "Key": "TAE_SearchTool_Value",
+      "Text": "Value"
+    },
+    {
+      "Key": "TAE_SearchTool_Value_TT",
+      "Text": "Match the value of any event field or animation property, or the name of an enum value. When a field is also given, the value must be in that field."
+    },
+    {
+      "Key": "TAE_SearchTool_Exact",
+      "Text": "Exact Match"
+    },
+    {
+      "Key": "TAE_SearchTool_Exact_TT",
+      "Text": "Inputs must equal the text instead of being contained in it. Numbers are compared as numbers, so 1 finds 1.0."
+    },
+    {
+      "Key": "TAE_SearchTool_Search",
+      "Text": "Search"
+    },
+    {
+      "Key": "TAE_SearchTool_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "TAE_SearchTool_Results",
+      "Text": "{0} results"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Truncated",
+      "Text": "More than {0} results; only the first {0} are shown. Narrow the search to see the rest."
+    },
+    {
+      "Key": "TAE_SearchTool_Jump_TT",
+      "Text": "Jump to this result."
+    },
+    {
+      "Key": "TAE_SearchTool_Stale_Result",
+      "Text": "The search result no longer exists. Search again."
+    },
+    {
+      "Key": "TAE_Data_Setup_Primary_Bank_FAIL",
+      "Text": "Failed to set up the primary bank."
+    },
+    {
+      "Key": "TAE_Data_Setup_Primary_Bank_PASS",
+      "Text": "Set up the primary bank."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Duplicate_TT",
+      "Text": "Add a copy of this time act under the next free category. The binder is updated when the source is saved."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Delete_TT",
+      "Text": "Remove this time act. The binder is updated when the source is saved."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Export",
+      "Text": "Export"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Export_TT",
+      "Text": "Write this time act as a .tae file, including unsaved changes, to a folder named after its source in the export folder.\nExport folder: {0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Set_Export_Folder",
+      "Text": "Set Export Folder"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Set_Export_Folder_TT",
+      "Text": "Select the folder to export time acts to.\nExport folder: {0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Open_Export_Folder",
+      "Text": "Open Export Folder"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Export_Folder_Unset",
+      "Text": "None"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Select_Export_Folder",
+      "Text": "Select Time Act Export Folder"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Overwrite_File",
+      "Text": "{0} already exists. Overwrite it?"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Duplicated",
+      "Text": "Duplicated time act {0} as {1}."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Exported",
+      "Text": "Exported time act: {0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Export_Failed",
+      "Text": "Failed to export time act: {0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Rename",
+      "Text": "Rename"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Rename_TT",
+      "Text": "The time act's new name, in the format {0}. The number is the category of its animations, so no other time act can use it.\nIt is renamed when you press Enter or leave the field. The binder is updated when the source is saved."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Renamed",
+      "Text": "Renamed time act {0} to {1}."
+    },
+    {
+      "Key": "TAE_Name_Invalid_Mask",
+      "Text": "The name must be in the format {0}, where X is a digit."
+    },
+    {
+      "Key": "TAE_Name_Already_Exists",
+      "Text": "{0} is already used by another time act."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Import",
+      "Text": "Import"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Import_TT",
+      "Text": "Add a .tae file to this source. If the file name is a free time act name, it is kept; if it is already in use, you can replace that time act. Otherwise, it goes in the next free category. The binder is updated when the source is saved."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Action_Source_Disabled_TT",
+      "Text": "Not available for an action time act: the behbnd holds one, under a fixed binder ID and name, and its animation IDs have no clips. You can edit its events."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Select_Import_File",
+      "Text": "Select Time Act File"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Import_Replace",
+      "Text": "{0} already exists.\n\nYes: replace {0} with the imported file.\nNo: add it under the next free name instead."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Imported",
+      "Text": "Imported {0} as time act {1}."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Import_Failed",
+      "Text": "Failed to read the time act file: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Header",
+      "Text": "Time Act: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Header_TT",
+      "Text": "The properties of the selected time act's header."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_TimeAct",
+      "Text": "TAE"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_Event",
+      "Text": "Event"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_TimeAct_Selected",
+      "Text": "No time act is selected."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Animation_Selected",
+      "Text": "No animation is selected."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Event_Selected",
+      "Text": "No event is selected."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Multiple_Events_Same_Type",
+      "Text": "{0} events of the same type are selected. The first event's values are shown, and changes apply to all of them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Multiple_Events_Different_Type",
+      "Text": "{0} events of different types are selected. Only the first is shown, and changes apply only to it."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_TT",
+      "Text": "Parameter names: {0}\nClick to switch to: {1}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_Annotation",
+      "Text": "Display Annotation Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_Internal",
+      "Text": "Display Internal Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Obsolete_Fields_Shown_TT",
+      "Text": "Obsolete parameters are shown, dimmed.\nClick to hide them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Obsolete_Fields_Hidden_TT",
+      "Text": "Obsolete parameters are hidden.\nClick to show them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Internal_Name",
+      "Text": "Internal Name: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Annotation_Name",
+      "Text": "Annotation Name: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Obsolete",
+      "Text": "Obsolete: the game doesn't read this value."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Alias_Not_Found",
+      "Text": "No alias"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_More_Rows",
+      "Text": "+{0} more (right-click)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_Unnamed_Row",
+      "Text": "{0}: Unnamed Row"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_Link_TT",
+      "Text": "The behavior rows this judge ID can pick, best match first. For c0000, the first row follows the weapon held in the viewport.\nCtrl+click to go to the first row, Ctrl+Shift+click to open it in a new view, or right-click to go to any of them."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Info_Header",
+      "Text": "Information"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_No_Annotation_Name",
+      "Text": "No annotation name."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_No_Description",
+      "Text": "No description."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Copy_Internal_Name",
+      "Text": "Copy Internal Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Copy_Annotation_Name",
+      "Text": "Copy Annotation Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Default",
+      "Text": "Default: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Reset_To_Default",
+      "Text": "Reset to Default ({0})"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Invalid_Default",
+      "Text": "The default value {0} in the meta isn't a valid {1}."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Header",
+      "Text": "Animation: {0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Header_TT",
+      "Text": "The properties of the selected animation."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Event_Count",
+      "Text": "Events"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Event_Count_TT",
+      "Text": "The number of events in the animation."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID_TT",
+      "Text": "The animation's ID, which sets its name and motion. For player characters, this is the ID within the time act's category. No other animation in the time act can use it."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID_In_Use",
+      "Text": "Another animation in this time act already uses animation ID {0}."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_File_Name",
+      "Text": "File Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_File_Name_TT",
+      "Text": "The animation file name stored with the animation. Its use is unknown, and it is left out of the file when empty."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Type",
+      "Text": "Type"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Type_TT",
+      "Text": "Standard animations play their own motion, or import it from another animation's HKX. Import animations take both the motion and all events from another animation.\nChanging the type resets the values below."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Standard",
+      "Text": "Standard"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Import",
+      "Text": "Import Other Animation"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Loop_By_Default",
+      "Text": "Loop By Default"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Loop_By_Default_TT",
+      "Text": "Loop the animation by default. Only relevant for animations not controlled by ESD or HKS, such as ObjAct animations."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Imports_HKX",
+      "Text": "Imports HKX"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Imports_HKX_TT",
+      "Text": "Take the motion from the HKX of the animation in Import HKX Source."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_HKX_Source",
+      "Text": "Import HKX Source"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_HKX_Source_TT",
+      "Text": "The full ID of the animation whose HKX is used. Only used if Imports HKX is ticked."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Allow_Delay_Load",
+      "Text": "Allow Delay Load"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Allow_Delay_Load_TT",
+      "Text": "Allow the animation to load from a delay-load anibnd, such as the c0000_cXXXX.anibnd player throw anibnds."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_From",
+      "Text": "Import From"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_From_TT",
+      "Text": "The full ID of the animation whose motion and events are used."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Unknown",
+      "Text": "Unknown"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Unknown_TT",
+      "Text": "An unknown value, usually -1."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format",
+      "Text": "Format"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format_TT",
+      "Text": "The game format the time act is written in. It can't be changed, because it sets the layout of the rest of the file."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format_Big_Endian",
+      "Text": "{0} (Big Endian)"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Animation_Count",
+      "Text": "Animations"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Animation_Count_TT",
+      "Text": "The number of animations in the time act."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_ID_TT",
+      "Text": "The ID stored in the time act's header. It is separate from its name and binder ID, which renaming changes."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Flags",
+      "Text": "Flags"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Flags_TT",
+      "Text": "Eight bytes of unknown flags, in hex. Spaces between the bytes are optional."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Event_Bank",
+      "Text": "Event Bank"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Event_Bank_TT",
+      "Text": "The set of events the time act uses. This can vary within a game, and often differs for objects."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Skeleton_Name",
+      "Text": "Skeleton Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Skeleton_Name_TT",
+      "Text": "The .hkt skeleton file the time act refers to. Leave empty to write no name."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Sib_Name",
+      "Text": "SIB Name"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Sib_Name_TT",
+      "Text": "The .sib file the time act refers to. Leave empty to write no name."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Invalid_Value",
+      "Text": "'{0}' isn't a valid value for {1}."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Import_Wrong_Format",
+      "Text": "Can't import {0}: it is in the {1} format, but this source uses {2}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Create",
+      "Text": "Create"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Create_TT",
+      "Text": "Add an empty animation after the selected one, under the next free ID."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Duplicate_TT",
+      "Text": "Add a copy of this animation and its events after it, under the next free ID. Its HKX file isn't copied."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Copy",
+      "Text": "Copy"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Copy_TT",
+      "Text": "Copy this animation and its events, to paste into any time act in the project, in any view. Event copies in the graph are kept separately, so you can hold both at once."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste",
+      "Text": "Paste"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste_Named",
+      "Text": "Paste {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste_TT",
+      "Text": "Add the copied animation to this time act under its own ID, or the next free ID if that is taken. Its HKX file isn't copied, so the copy plays the motion its ID or mini header points to in this source."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Change_ID",
+      "Text": "Change ID"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Change_ID_TT",
+      "Text": "Change this animation's ID. The list stays in ID order, and the name and motion follow the new ID."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Copied",
+      "Text": "Copied animation {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Pasted",
+      "Text": "Pasted animation {0} from {1} as {2}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Paste_Byte_Order",
+      "Text": "Animation {0} can't be pasted into {1}, because their event parameters use a different byte order."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Paste_Import_Missing",
+      "Text": "Pasted animation {0} plays the motion of {1}, which {2} doesn't have. Change its mini header, or it will have no motion in game."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Title",
+      "Text": "Change Animation ID"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Text",
+      "Text": "New ID for {0}:"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Input_TT",
+      "Text": "The ID within this time act, as in the Properties ID field. Press Enter to apply, or Escape to cancel."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Becomes",
+      "Text": "Becomes {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Confirm",
+      "Text": "Change"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Confirm_TT",
+      "Text": "Change the ID. You can undo this."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Changed_ID",
+      "Text": "Changed animation {0} to {1}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Delete_TT",
+      "Text": "Remove this animation from the time act. Its HKX file is kept."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Sort",
+      "Text": "Sort"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Sort_TT",
+      "Text": "Sort the animations by ID, the order the game stores them in."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Import_HKX",
+      "Text": "Import HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Import_HKX_TT",
+      "Text": "Import a .hkx file as this animation's motion, stored under its own ID. It replaces the existing file, or is added to the container that holds the other animations in its category. The container is updated when the source is saved."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_HKX",
+      "Text": "Export HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_HKX_TT",
+      "Text": "Write the .hkx file this animation plays to a hkx folder inside its source's folder in the export folder. An animation that imports another exports the imported file. Unsaved imports are included.\nExport folder: {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_All_HKX",
+      "Text": "Export All HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_All_HKX_TT",
+      "Text": "Write the .hkx files of every animation in the filtered list to a hkx folder inside its source's folder in the export folder. Animations that import the same file share it.\nExport folder: {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Created",
+      "Text": "Created animation {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Duplicated",
+      "Text": "Duplicated animation {0} as {1}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Deleted",
+      "Text": "Deleted animation {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Sorted",
+      "Text": "Sorted the animations of {0} by ID."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Select_Import_File",
+      "Text": "Select Animation HKX File"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Import_Replace",
+      "Text": "{0} already has a HKX file. Replace it with the imported file?"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Failed",
+      "Text": "Failed to read the animation file: {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Shared_Set",
+      "Text": "{0} has no HKX files of its own, because it plays another character's animations. Import the file into that character instead."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Imported",
+      "Text": "Imported {0} as the HKX file of {1}. It is written to {2} when the source is saved."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Uses_Other",
+      "Text": "{0} imports the motion of {1}, so it keeps playing that motion until you turn off the import in its properties."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Read_Failed",
+      "Text": "Failed to read the animation containers of {0}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_No_Animation_File",
+      "Text": "No HKX file was found for {0}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Overwrite_Files",
+      "Text": "{0} of the HKX files already exist in {1}. Overwrite them?"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Exported",
+      "Text": "Exported animation file: {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Exported_All",
+      "Text": "Exported {0} animation files to {1}."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Export_Failed",
+      "Text": "Failed to export animation file: {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_TT",
+      "Text": "Aliases: {0}\nClick to change to: {1}\nYou can still search for hidden aliases in the filter."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Wrap",
+      "Text": "Display and Wrap"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Truncate",
+      "Text": "Display and Truncate"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Hide",
+      "Text": "Hide"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Mass_Edit",
+      "Text": "Mass Edit"
+    },
+    {
+      "Key": "TAE_MassEditTool_Header",
+      "Text": "Mass Edit"
+    },
+    {
+      "Key": "TAE_MassEditTool_Hint",
+      "Text": "Find animations or events in the selected source, or in every source, with the filter below, then change every match at once. Leave any part of the filter empty to match everything in the scope."
+    },
+    {
+      "Key": "TAE_MassEditTool_Not_Supported",
+      "Text": "Time acts can't be saved for this game, so they can't be mass edited."
+    },
+    {
+      "Key": "TAE_MassEditTool_No_Source",
+      "Text": "Select a source to mass edit its time acts."
+    },
+    {
+      "Key": "TAE_MassEditTool_No_Template",
+      "Text": "There are no event templates for this game."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Header",
+      "Text": "Scope"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Header_TT",
+      "Text": "Where to look for the animations or events to edit."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Selected_Events",
+      "Text": "Selected Events"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Selected_Events_TT",
+      "Text": "Only the events selected in the graph."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Animation",
+      "Text": "Current Animation"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Animation_TT",
+      "Text": "The selected animation."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_TimeAct",
+      "Text": "Current Time Act"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_TimeAct_TT",
+      "Text": "Every animation in the selected time act."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Source",
+      "Text": "Current Source"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Source_TT",
+      "Text": "Every time act in the selected source."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_Events",
+      "Text": "Select one or more events in the graph to use this scope."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_Animation",
+      "Text": "Select an animation to use this scope."
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_TimeAct",
+      "Text": "Select a time act to use this scope."
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Header",
+      "Text": "Target"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Header_TT",
+      "Text": "Whether the edit applies to events or to whole animations."
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Events",
+      "Text": "Events"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Animations",
+      "Text": "Animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Animation_Header",
+      "Text": "Animation"
+    },
+    {
+      "Key": "TAE_MassEditTool_Animation_Header_TT",
+      "Text": "Match an animation's name, alias or properties. Leave empty to match every animation."
+    },
+    {
+      "Key": "TAE_MassEditTool_Any_Hint",
+      "Text": "Any"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header",
+      "Text": "Event Type"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header_TT",
+      "Text": "The event type to match. Pick one from the list, or type in the list to match events by name or ID as text."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header_Animations_TT",
+      "Text": "Only match animations that have an event of this type. Pick one from the list, or type in the list to match events by name or ID as text."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Filter_Hint",
+      "Text": "Type to filter..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Filter_TT",
+      "Text": "Narrow the list of event types. With the option below, you can also use the text as the filter itself."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Any",
+      "Text": "Any event type"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Match_Text",
+      "Text": "Any type whose name or ID matches \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Match_Text_TT",
+      "Text": "Match the text against each event's name and ID, like the search, instead of picking a single type."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Text_Preview",
+      "Text": "Name or ID contains \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Text_Exact_Preview",
+      "Text": "Name or ID is \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Conditions_Header",
+      "Text": "Conditions"
+    },
+    {
+      "Key": "TAE_MassEditTool_Conditions_Header_TT",
+      "Text": "Conditions on the target's fields. Every condition must be met. Pick an event type above to choose from its parameters."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_TT",
+      "Text": "The field to check. A picked field is matched exactly; a typed field name is matched as text, so it can match fields of several event types."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Filter_Hint",
+      "Text": "Type to filter..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Filter_TT",
+      "Text": "Narrow the list of fields. With the option below, you can also use the text as a field name to match."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Any",
+      "Text": "Any field"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Match_Text",
+      "Text": "Any field whose name matches \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Match_Text_TT",
+      "Text": "Match the text against each field's internal and annotated names."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Text_Preview",
+      "Text": "Field name contains \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Text_Exact_Preview",
+      "Text": "Field name is \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Pick_Event_Type",
+      "Text": "Pick an event type to choose from its parameters."
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Contains",
+      "Text": "contains"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Contains_TT",
+      "Text": "The value contains the text, or the name of its enum entry does."
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Equals_TT",
+      "Text": "The value is the same. Numbers are compared as numbers, so 1 matches 1.0 but not 10."
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Not_Equals_TT",
+      "Text": "The value isn't the same. Numbers are compared as numbers."
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Between",
+      "Text": "between"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Between_TT",
+      "Text": "The value is a number within the range, inclusive. Either end can be empty."
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Number_TT",
+      "Text": "The value is a number, compared with the one given."
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_TT",
+      "Text": "The value to compare with. Leave empty to match any value."
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Typed_TT",
+      "Text": "The value to compare with, as a {0}. Leave empty to match any value."
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Between_TT",
+      "Text": "The ends of the range. Either end can be empty."
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Low_Hint",
+      "Text": "From"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_High_Hint",
+      "Text": "To"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Any",
+      "Text": "Any value"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_True",
+      "Text": "True"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_False",
+      "Text": "False"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_On",
+      "Text": "On (1)"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Off",
+      "Text": "Off (0)"
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Add",
+      "Text": "Add Condition"
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Add_TT",
+      "Text": "Add a condition. Every condition must be met."
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Remove_TT",
+      "Text": "Remove this condition."
+    },
+    {
+      "Key": "TAE_MassEditTool_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "TAE_MassEditTool_Options_Header_TT",
+      "Text": "How the typed text is matched."
+    },
+    {
+      "Key": "TAE_MassEditTool_Exact",
+      "Text": "Exact Match"
+    },
+    {
+      "Key": "TAE_MassEditTool_Exact_TT",
+      "Text": "Typed text must equal what it is matched against, not just be part of it."
+    },
+    {
+      "Key": "TAE_MassEditTool_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "TAE_MassEditTool_Actions_Header_TT",
+      "Text": "Find the matches of the filter."
+    },
+    {
+      "Key": "TAE_MassEditTool_Find",
+      "Text": "Find"
+    },
+    {
+      "Key": "TAE_MassEditTool_Find_TT",
+      "Text": "Find everything in the scope that matches the filter."
+    },
+    {
+      "Key": "TAE_MassEditTool_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "TAE_MassEditTool_Clear_TT",
+      "Text": "Clear the filter and the matches."
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Header",
+      "Text": "Progress"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Header_TT",
+      "Text": "The progress of the find."
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress",
+      "Text": "{0} / {1} time acts"
+    },
+    {
+      "Key": "TAE_MassEditTool_Finding",
+      "Text": "Finding in {0}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_MassEditTool_Cancel_TT",
+      "Text": "Stop the find. Matches found so far are kept."
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Header",
+      "Text": "Matches"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Header_TT",
+      "Text": "Everything the edit applies to. Click a match to jump to it."
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Events",
+      "Text": "{0} events in {1} animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Animations",
+      "Text": "{0} animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Filtered",
+      "Text": "({0} shown)"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Stale",
+      "Text": "The filter or selection changed after you clicked Find. Click Find again to update the matches."
+    },
+    {
+      "Key": "TAE_MassEditTool_Jump_TT",
+      "Text": "Jump to this match."
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Header",
+      "Text": "Action"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Header_TT",
+      "Text": "What to do to the matches."
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_Animations_Not_Supported",
+      "Text": "Editing animations isn't supported for this target."
+    },
+    {
+      "Key": "TAE_MassEditTool_Steps_Header",
+      "Text": "Steps"
+    },
+    {
+      "Key": "TAE_MassEditTool_Steps_Header_TT",
+      "Text": "The changes to make to each matched event, in order. Each step works on the result of the step before."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Pick_Field",
+      "Text": "Pick a field..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Field_TT",
+      "Text": "The field to change. The list contains the times and the parameters of the event types among the matches."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Times",
+      "Text": "Start and End Time"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Event_Count",
+      "Text": "(in {0} events)"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Pick_Value",
+      "Text": "Pick a value..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_TT",
+      "Text": "The value the step uses."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_Typed_TT",
+      "Text": "The value the step uses. Set takes a {0}, like the Properties window; the other operations take a plain number."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_Hint",
+      "Text": "Value"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Factor_Hint",
+      "Text": "Factor"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames_Hint",
+      "Text": "Frames"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Seconds_Hint",
+      "Text": "Seconds"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames",
+      "Text": "Frames"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames_TT",
+      "Text": "Whether the time is in frames (30 per second) instead of seconds."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Add",
+      "Text": "Add Step"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Add_TT",
+      "Text": "Add a step, applied after the ones above."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Remove_TT",
+      "Text": "Remove this step."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set",
+      "Text": "set to"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_TT",
+      "Text": "Replace the value."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Add",
+      "Text": "add"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Add_TT",
+      "Text": "Add to the value."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Subtract",
+      "Text": "subtract"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Subtract_TT",
+      "Text": "Subtract from the value."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Multiply",
+      "Text": "multiply by"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Multiply_TT",
+      "Text": "Multiply the value. Whole numbers are rounded."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Divide",
+      "Text": "divide by"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Divide_TT",
+      "Text": "Divide the value. Whole numbers are rounded."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Least",
+      "Text": "at least"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Least_TT",
+      "Text": "Raise the value to this if it is lower."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Most",
+      "Text": "at most"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Most_TT",
+      "Text": "Lower the value to this if it is higher."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Reset",
+      "Text": "reset to default"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Reset_TT",
+      "Text": "Set the field's usual value, like the Properties window's reset."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Toggle",
+      "Text": "toggle"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Toggle_TT",
+      "Text": "Turn the value on if it is off, or off if it is on."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Shift",
+      "Text": "shift by"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Shift_TT",
+      "Text": "Move the event earlier or later, keeping its length."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Scale",
+      "Text": "scale by"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Scale_TT",
+      "Text": "Multiply both times, stretching or squeezing the event and its distance from the start."
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_Length",
+      "Text": "set length to"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_Length_TT",
+      "Text": "Move the end time so the event lasts this long."
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Header",
+      "Text": "Changes"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Header_TT",
+      "Text": "Every change the edit will make. Apply makes exactly these changes as one action, which a single undo reverses."
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_No_Steps",
+      "Text": "Pick a field in a step to see the changes it makes."
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Summary",
+      "Text": "{0} changes to {1} events in {2} animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Unchanged",
+      "Text": "{0} events already have these values and are left unchanged."
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Skipped",
+      "Text": "{0} events can't be edited and will be left unchanged:"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Skipped_More",
+      "Text": "... and {0} more"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Stale",
+      "Text": "The filter or selection changed after you clicked Find. Click Find again before applying."
+    },
+    {
+      "Key": "TAE_MassEditTool_Apply",
+      "Text": "Apply"
+    },
+    {
+      "Key": "TAE_MassEditTool_Apply_TT",
+      "Text": "Make the changes listed below. A single undo reverses them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied",
+      "Text": "Applied the edit to {0} events."
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Stale",
+      "Text": "{0} events changed after the preview was made, and were left unchanged."
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Find_Again",
+      "Text": "Click Find again to make another edit."
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Log",
+      "Text": "Mass edit applied to {0} events. {1} events changed after the preview and were left unchanged."
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Template",
+      "Text": "No template fits this event exactly, so its parameters can't be edited"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Field",
+      "Text": "The event type has no field {0}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Value",
+      "Text": "\"{0}\" isn't a valid {1}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Number",
+      "Text": "\"{0}\" isn't a number"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Not_Number",
+      "Text": "The field isn't a number"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Out_Of_Range",
+      "Text": "{0} is out of range for a {1}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Divide_By_Zero",
+      "Text": "Can't divide by zero"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Default",
+      "Text": "The field has no default value"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_End_Before_Start",
+      "Text": "The end time would be before the start time"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Operator",
+      "Text": "The operation doesn't apply to this field"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Find",
+      "Text": "Find"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Find_TT",
+      "Text": "Choose what to edit: the scope, the target and the filter."
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Edit_TT",
+      "Text": "Choose what to change in the matches, preview the changes, and apply them."
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_No_Matches",
+      "Text": "Click Find in the Find tab to choose what to edit."
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_Finding",
+      "Text": "Still finding matches ({0} so far). You can build the edit once the find finishes."
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deletions_Header",
+      "Text": "Deletions"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deletions_Header_TT",
+      "Text": "Everything Delete will remove: every match. A single undo restores them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Nothing",
+      "Text": "There are no matches to delete."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Summary_Events",
+      "Text": "{0} events in {1} animations will be deleted."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Summary_Animations",
+      "Text": "{0} animations will be deleted, with the {1} events in them."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Events_TT",
+      "Text": "Delete every matched event. A single undo restores them all in place."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Animations_TT",
+      "Text": "Delete every matched animation and its events. A single undo restores them all in place."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Confirm_Title",
+      "Text": "Delete Animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Confirm_Text",
+      "Text": "Delete {0} animations and the {1} events in them? A single undo restores them."
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Cancel_TT",
+      "Text": "Leave the animations unchanged."
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Events",
+      "Text": "Deleted {0} events."
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Animations",
+      "Text": "Deleted {0} animations."
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Stale",
+      "Text": "{0} matches no longer existed when you clicked Delete, and were skipped."
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Events_Log",
+      "Text": "Mass edit deleted {0} events. {1} matches no longer existed and were skipped."
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Animations_Log",
+      "Text": "Mass edit deleted {0} animations. {1} matches no longer existed and were skipped."
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Create",
+      "Text": "Create"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Event_Header",
+      "Text": "New Event"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Event_Header_TT",
+      "Text": "The type of event to add."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Pick_Event_Type",
+      "Text": "Pick an event type..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Pick_Event",
+      "Text": "Pick the type of event to add."
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Header",
+      "Text": "Placement"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Header_TT",
+      "Text": "Where the new events go."
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Animation",
+      "Text": "In each matched animation"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Animation_TT",
+      "Text": "Add one event to each matched animation, at the given times."
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Event",
+      "Text": "Alongside each matched event"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Event_TT",
+      "Text": "Add one event next to each matched event, at its times shifted by the given offsets."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Times_Header",
+      "Text": "Times"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Times_Header_TT",
+      "Text": "When the new events start and end. Empty counts as 0."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Offsets_Header_TT",
+      "Text": "How far the new events start and end from the start and end of each matched event. Empty counts as 0, which gives the same times."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Hint",
+      "Text": "Start"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Hint",
+      "Text": "End"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_TT",
+      "Text": "When the new events start."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_TT",
+      "Text": "When the new events end."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Offset_Hint",
+      "Text": "Start offset"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Offset_Hint",
+      "Text": "End offset"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Offset_TT",
+      "Text": "Added to the start time of each matched event. Negative values start earlier."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Offset_TT",
+      "Text": "Added to the end time of each matched event. Negative values end earlier."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Options_Header_TT",
+      "Text": "Whether to skip places that already have the event."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing",
+      "Text": "Skip where it already exists"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing_Type_TT",
+      "Text": "Skip animations that already have an event of this type."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing_Same_TT",
+      "Text": "Skip places that already have an event of this type at the same times."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Parameters_Header",
+      "Text": "Parameters"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Parameters_Header_TT",
+      "Text": "The new events start with each field's default value. Steps here can set or change any of them."
+    },
+    {
+      "Key": "TAE_MassEditTool_Creations_Header",
+      "Text": "New Events"
+    },
+    {
+      "Key": "TAE_MassEditTool_Creations_Header_TT",
+      "Text": "Every event Create will add. A single undo removes them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Invalid_Times",
+      "Text": "The times must be numbers."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Summary",
+      "Text": "{0} events will be added to {1} animations."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create",
+      "Text": "Create"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_TT",
+      "Text": "Add the events listed below. A single undo removes them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Created",
+      "Text": "Added {0} events to {1} animations."
+    },
+    {
+      "Key": "TAE_MassEditTool_Created_Stale",
+      "Text": "{0} places changed after the preview was made, and were left out."
+    },
+    {
+      "Key": "TAE_MassEditTool_Created_Log",
+      "Text": "Mass edit added {0} events to {1} animations. {2} places changed after the preview and were left out."
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Has_Type",
+      "Text": "The animation already has an event of this type"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Has_Same_Event",
+      "Text": "An event of this type is already there at the same times"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_All_Sources",
+      "Text": "All Sources"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_All_Sources_TT",
+      "Text": "Every time act in every source in the project. Sources that aren't open are read for the find, and only those with matches are kept. This can take a while."
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Sources",
+      "Text": "across {0} sources"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Sources",
+      "Text": "{0} / {1} sources"
+    },
+    {
+      "Key": "TAE_MassEditTool_Global_Undo_Warning",
+      "Text": "This edit spans sources. You can undo it until another source is selected, because the undo history is then cleared."
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Save_All",
+      "Text": "The edited sources are marked as changed. Use File > {0} to save them all, because Save only saves the selected source."
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Other_Templates",
+      "Text": "This source uses other event templates, which don't have this event type"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Summary_Animations",
+      "Text": "{0} changes to {1} animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Animation_Field",
+      "Text": "The animation has no {0}, because its mini header is the other type"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Header",
+      "Text": "What to Create"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Header_TT",
+      "Text": "Whether to add events to the matched animations, or to copy the animations."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Events",
+      "Text": "New events in the animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Copies",
+      "Text": "Copies of the animations"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Header",
+      "Text": "ID Offset"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Header_TT",
+      "Text": "Each copy takes its animation's ID plus this value. The file name is renamed to match, like Duplicate for a single animation."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Hint",
+      "Text": "Offset"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Options_Header_TT",
+      "Text": "What to do when the new ID is already in use."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Next_Free",
+      "Text": "Use the next free ID"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Next_Free_TT",
+      "Text": "When the new ID is taken, the copy takes the next free ID. Otherwise, the animation is skipped."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicates_Header",
+      "Text": "Copies"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicates_Header_TT",
+      "Text": "Every copy Create will make, from its animation to its new ID. A single undo removes them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Invalid_Offset",
+      "Text": "The ID offset must be a whole number."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Summary",
+      "Text": "{0} animations will be copied."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_TT",
+      "Text": "Make the copies listed below, with their events. A single undo removes them all."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicated",
+      "Text": "Made {0} copies."
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicated_Log",
+      "Text": "Mass edit made {0} animation copies. {1} changed after the preview and were left out."
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_ID_In_Use",
+      "Text": "The new ID is already in use"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Negative_ID",
+      "Text": "The new ID would be {0}, below zero"
+    },
+    {
+      "Key": "TAE_SearchTool_Send_To_Mass_Edit",
+      "Text": "Send to Mass Edit"
+    },
+    {
+      "Key": "TAE_SearchTool_Send_To_Mass_Edit_TT",
+      "Text": "Fill in the Mass Edit filter from this search and find the results there, so you can edit, delete or add to them all at once."
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Combo_Builder",
+      "Text": "Combo Builder"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Header",
+      "Text": "Combo Builder"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Hint",
+      "Text": "Play a list of animations in sequence to see what a combo looks like. Each step is selected in turn, so the events follow along."
+    },
+    {
+      "Key": "TAE_ComboBuilder_No_Source",
+      "Text": "Select a time act source to build a combo for it."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Header",
+      "Text": "Add"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Header_TT",
+      "Text": "You can also add animations from the animation list's context menu."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Selected",
+      "Text": "Add Selected Animation"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Selected_TT",
+      "Text": "Add the selected animation to the end of the combo."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Steps_Header",
+      "Text": "Steps"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Steps_Header_TT",
+      "Text": "The combo's animations, in playback order. Each source keeps its own combo for the session."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Empty",
+      "Text": "The combo is empty. Add an animation to start it."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Start",
+      "Text": "Start"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_End",
+      "Text": "End"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Start_TT",
+      "Text": "The frame the step starts playing from."
+    },
+    {
+      "Key": "TAE_ComboBuilder_End_TT",
+      "Text": "The frame at which the step cuts to the next one, such as where the attack can be cancelled. -1 plays the clip to the end. Not used while the step cuts at a cancel window."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Cut",
+      "Text": "Cut"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_TT",
+      "Text": "The cancel window the step cuts to the next one at: the step ends where this action flag's window opens.\nEnd Frame uses the End column instead."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_None",
+      "Text": "End Frame"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_Missing",
+      "Text": "{0} (not in animation)"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_No_Flags",
+      "Text": "This animation has no action flags."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_TT",
+      "Text": "The frame the step cuts to the next one at.\nCancel: where the action flag's own window opens.\nEarly: where an ActivateJumpTableEarly event opens it sooner.\nThe one in use is highlighted."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Clip_End",
+      "Text": "Clip end"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Normal",
+      "Text": "Cancel: {0}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Early",
+      "Text": "Early: {0}{1}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play_From_TT",
+      "Text": "Play the combo from this step."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Move_Up_TT",
+      "Text": "Move this step earlier in the combo."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Move_Down_TT",
+      "Text": "Move this step later in the combo."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Remove_TT",
+      "Text": "Remove this step from the combo."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Options_Header_TT",
+      "Text": "How the combo plays."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Loop",
+      "Text": "Loop Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Loop_TT",
+      "Text": "Restart the combo when the last step ends."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Early",
+      "Text": "Apply Early Cancels"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Early_TT",
+      "Text": "Cut a step where an ActivateJumpTableEarly event opens its cancel window early, rather than where the window itself opens.\nThe start of the event is used: the earliest it can open, however its JumpTable2ID_ToJudgeHowEarly would judge it."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Actions_Header_TT",
+      "Text": "Selecting another animation while the combo plays stops it."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play",
+      "Text": "Play Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play_TT",
+      "Text": "Play the combo from the first step."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Stop",
+      "Text": "Stop Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Stop_TT",
+      "Text": "Stop the combo and pause on the current frame."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Clear",
+      "Text": "Clear Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Clear_TT",
+      "Text": "Remove every step from the combo."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Loading",
+      "Text": "Loading step {0} of {1}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Playing",
+      "Text": "Playing step {0} of {1}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Paused",
+      "Text": "Paused on step {0} of {1}. Click Play to resume."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Cut",
+      "Text": "Cuts at frame {0}, where its cancel window opens."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Cut_Early",
+      "Text": "Cuts at frame {0}, {1} frames sooner from the early cancel."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Animation_Not_Found",
+      "Text": "Combo Builder: animation {0} wasn't found, so it was skipped."
+    },
+    {
+      "Key": "TAE_ComboBuilder_No_Animations_Found",
+      "Text": "Combo Builder: none of the combo's animations were found."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake",
+      "Text": "Bake Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_TT",
+      "Text": "Bake the combo into a new animation, with one HKX file that plays every step as the combo does (crossfades and root motion included) and the steps' events moved to where each step starts.\n\nA copy of the HKX file is also written to the export folder."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Title",
+      "Text": "Bake Combo"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Text",
+      "Text": "Bake the {0} steps of the combo into a new animation of {1}, under this ID:"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_ID_TT",
+      "Text": "The ID of the new animation. It can't be one the time act already uses."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Becomes",
+      "Text": "Becomes {0}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Note",
+      "Text": "The HKX file is written when the source is saved, and only plays in the viewport after that. Root motion is baked without the editor's root motion scale."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Confirm",
+      "Text": "Bake"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Confirm_TT",
+      "Text": "Add the new animation and its HKX file. One undo takes both back."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Replace",
+      "Text": "{0} already has a HKX file. Replace it with the baked combo?"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_No_Model",
+      "Text": "Combo Builder: the model's animations haven't loaded, so the combo can't be baked. Play the combo once, then try again."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Animation_Missing",
+      "Text": "Combo Builder: step {0} ({1}) wasn't found, so the combo can't be baked."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Clip_Missing",
+      "Text": "Combo Builder: step {0} ({1}) has no HKX clip that could be read, so the combo can't be baked."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Additive",
+      "Text": "Combo Builder: step {0} ({1}) is an additive clip, which has no pose of its own to bake."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Failed",
+      "Text": "Combo Builder: failed to bake the combo into {0}."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Done",
+      "Text": "Combo Builder: baked {0} steps into {1} ({2} frames, {3}). The HKX file goes into {4} when the source is saved."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_No_Root_Motion",
+      "Text": "Combo Builder: none of the steps' clips move the character, so the baked animation keeps the first step's root motion."
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Export_Skipped",
+      "Text": "Combo Builder: the copy of the baked HKX file wasn't exported."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Add_To_Combo",
+      "Text": "Add to Combo"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Add_To_Combo_TT",
+      "Text": "Add this animation to the end of the combo in the Combo Builder tool."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip",
+      "Text": "Edit in Animation Editor"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip_TT",
+      "Text": "Opens this character in the Animation Editor with this animation's clip selected, to adjust its motion."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip_Unavailable",
+      "Text": "The Animation Editor isn't enabled for this project (Project > Configure), or this game has no clip writer, or this is an action time act."
+    },
+    { "Key": "TAE_AnimationWindow_Context_Register", "Text": "Register in Behavior..." },
+    { "Key": "TAE_AnimationWindow_Context_Register_TT", "Text": "Open the character's behavior in the Behavior Editor and preview the clips this animation needs in the selectors (CMSGs) with its ID. Nothing changes until you apply it there." },
+    { "Key": "TAE_SelectionWindow_Context_Register", "Text": "Register Time Act in Behavior..." },
+    { "Key": "TAE_SelectionWindow_Context_Register_TT", "Text": "Open the character's behavior in the Behavior Editor and preview the clips that every animation of this time act needs in the selectors (CMSGs) with its ID. Nothing changes until you apply it there." },
+    { "Key": "TAE_Register_Not_Character", "Text": "Only a character's time acts have a behavior." },
+    { "Key": "TAE_Register_No_Behavior_Editor", "Text": "Needs the Behavior Editor. Enable it in the project settings." },
+    { "Key": "TAE_Register_Unsupported_Game", "Text": "Register in Behavior supports Elden Ring, Nightreign, Dark Souls III and Sekiro." },
+    { "Key": "TAE_Register_No_Behavior", "Text": "{0} has no behbnd." },
+    { "Key": "TAE_Register_Load_Failed", "Text": "Register in Behavior: couldn't read time act {0}." },
+    { "Key": "TAE_History_Duplicate_TimeAct_Files", "Text": "Duplicate time act {0} as {1} ({2} animation files)" },
+    { "Key": "TAE_Duplicate_Files_Done", "Text": "{0}: copied {1} animation files to its category, pointed {2} imports at the copies, kept {3} files the category already had, and couldn't find {4} files. The files are written when the time act is saved." },
+    { "Key": "TAE_Duplicate_Files_Shared_Set", "Text": "{0} plays another character's animations, so the duplicated time act doesn't get its own animation files." },
+    {
+      "Key": "TAE_Command_Select_Source_Scanning",
+      "Text": "{0} isn't listed in the Time Act Editor yet, because its sources are still being found. Try again in a moment."
+    },
+    {
+      "Key": "TAE_Command_Select_Source_Missing",
+      "Text": "{0} has no time acts in the Time Act Editor."
+    },
+    {
+      "Key": "TAE_Command_Select_Animation_Missing",
+      "Text": "{1} has no time act entry for {0}."
+
+    },
+    {
+      "Key": "TAE_Command_Retime_Imported",
+      "Text": "{0} imports its events from another animation, so they weren't retimed. Retime that animation's events instead."
+    },
+    {
+      "Key": "TAE_Command_Retime_Done",
+      "Text": "Retimed the events of {0} to match its edited clip: {1} moved, {2} removed (they would no longer play). Save the time acts to keep it; undo takes it back."
+    },
+    {
+      "Key": "TAE_Command_Copy_Exists",
+      "Text": "{0} already has a time act entry, so none was made."
+    },
+    {
+      "Key": "TAE_Command_Copy_No_Time_Act",
+      "Text": "There is no time act for category {1}, so no entry was made for {0}. Add the time act first."
+    },
+    {
+      "Key": "TAE_Command_Copy_Done",
+      "Text": "Made a time act entry for {0} from {1} ({2} events) in {3}. Save the time acts to keep it; undo takes it back."
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Imported",
+      "Text": "{0} imports its events from another animation, so no event was added to it. Add it to that animation instead."
+    },
+    {
+      "Key": "TAE_Command_Add_Event_No_Template",
+      "Text": "The game's time act templates have no event {0}, so it wasn't added."
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Field",
+      "Text": "{0} doesn't fit the event's first field {1}, so it wasn't added."
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Done",
+      "Text": "Added {0} to {1} from {2} s to {3} s. Save the time acts to keep it; undo takes it back."
+    },
+    {
+      "Key": "TAE_History_Retime_Events",
+      "Text": "Retime events of {0} to its clip"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Speed",
+      "Text": "Event Speed: x{0}"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Speed_TT",
+      "Text": "The {0} event at the current time changes the animation's playback speed, multiplying the speed set next to this. Turn off Speed Events in the Simulation tool to play at the set speed only."
+    },
+    {
+      "Key": "TAE_SimulationTool_Header",
+      "Text": "Simulation"
+    },
+    {
+      "Key": "TAE_SimulationTool_Hint",
+      "Text": "What the animation's events do to the preview, as they would in game. You can turn off each simulation to check one thing at a time."
+    },
+    {
+      "Key": "TAE_SimulationTool_Simulations_Header",
+      "Text": "Simulations"
+    },
+    {
+      "Key": "TAE_SimulationTool_Simulations_Header_TT",
+      "Text": "The kinds of event the preview acts on. Each event's kind is set by its Simulation in the game's time act meta."
+    },
+    {
+      "Key": "TAE_SimulationTool_Speed_Events",
+      "Text": "Speed Events"
+    },
+    {
+      "Key": "TAE_SimulationTool_Speed_Events_TT",
+      "Text": "Speed up or slow down playback while events that change the animation speed (such as AnimSpeedGradient) are active."
+    },
+    {
+      "Key": "TAE_SimulationTool_State_Info",
+      "Text": "StateInfo"
+    },
+    {
+      "Key": "TAE_SimulationTool_State_Info_TT",
+      "Text": "Only play events with a StateInfo while that state is ticked under States. When off, they all play."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Header",
+      "Text": "Root Motion"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Header_TT",
+      "Text": "How much of the animation's root motion is applied to the model and its path. 1 is as in the animation. Only the preview changes."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Ground",
+      "Text": "Ground"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Ground_TT",
+      "Text": "Scale how far the model moves along the ground. Ctrl+click to type a value."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Up",
+      "Text": "Up"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Up_TT",
+      "Text": "Scale how far the model moves up and down, as in a jump. Ctrl+click to type a value."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Turn",
+      "Text": "Turn"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Turn_TT",
+      "Text": "Scale how far the model turns. Ctrl+click to type a value."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Reset",
+      "Text": "Reset"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Reset_TT",
+      "Text": "Reset all three to 1."
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Off",
+      "Text": "Apply Root Motion is off in Filters, so only the path changes."
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Header",
+      "Text": "States"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Header_TT",
+      "Text": "The StateInfos that this animation's events depend on. Untick a state to see how the animation plays when the character isn't in it. Events that won't play are hatched in the event graph."
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Off",
+      "Text": "StateInfo is off, so every event plays."
+    },
+    {
+      "Key": "TAE_SimulationTool_States_None",
+      "Text": "No event in this animation has a StateInfo."
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Enable_All",
+      "Text": "Enable All"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Enable_All_TT",
+      "Text": "Tick every state again, including states turned off in other animations."
+    },
+    {
+      "Key": "TAE_SimulationTool_Model_Masks",
+      "Text": "Model Masks"
+    },
+    {
+      "Key": "TAE_SimulationTool_Model_Masks_TT",
+      "Text": "Show and hide the meshes of model masks changed by events (such as ChangeChrDrawMask, HideModelMask and ShowModelMask). A player's model leaves out the meshes its armour hides, so events can't show those."
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapons",
+      "Text": "Weapons"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapons_TT",
+      "Text": "Hold a player's weapons as the events say: two-handed by SetWeaponStyle, moved to another place (such as sheathed) by OverrideWeaponModelLocations, and hidden by HideEquippedWeapon. The places come from each weapon's WepAbsorpPosParam row."
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Header",
+      "Text": "Weapon Style"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Header_TT",
+      "Text": "How a player holds their weapons when the animation starts. A SetWeaponStyle event in the animation changes it from its start."
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_TT",
+      "Text": "The weapon style the animation starts with. Two-handing moves that weapon to its both-hands position and hangs the other on the body."
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_One_Hand",
+      "Text": "One-Handed"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Right_Both",
+      "Text": "Two-Handing Right Weapon"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Left_Both",
+      "Text": "Two-Handing Left Weapon"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Now",
+      "Text": "A SetWeaponStyle event has set the style to {0} at the current time."
+    },
+    {
+      "Key": "TAE_SimulationTool_Turning",
+      "Text": "Turning"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turning_TT",
+      "Text": "While a SetTurnSpeed event is active, turn the character toward the target angle under Turning, at the event's turn speed in degrees per second, as it tracks its target in game."
+    },
+    {
+      "Key": "TAE_SimulationTool_Rumble_Cam",
+      "Text": "Rumble Cam"
+    },
+    {
+      "Key": "TAE_SimulationTool_Rumble_Cam_TT",
+      "Text": "Shake the viewport camera when playback passes rumble cam events. A local one fades with the camera's distance from its dummy poly, so zooming out reduces it."
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Header",
+      "Text": "Turning"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Header_TT",
+      "Text": "The character's target position, for SetTurnSpeed events. A cyan arrow in the viewport points to it while the animation has such an event."
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Target",
+      "Text": "Target Angle"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Target_TT",
+      "Text": "The target's direction, in degrees from the character's facing at the start of the animation. Positive values turn the same way as positive root motion. Ctrl+click to type a value."
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Status",
+      "Text": "Turned {0} degrees toward the target by the current time."
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_None",
+      "Text": "No SetTurnSpeed event in this animation."
+    },
+    {
+      "Key": "TAE_Rumble_Failed_To_Read",
+      "Text": "Failed to read rumble cam {0}."
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Anims",
+      "Text": "Additive Animations"
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Anims_TT",
+      "Text": "While SetAdditiveAnim events are active, play their additive animation over the animation at the event's weight. The animation ID is the event's AnimType plus the AnimationBase in the game's time act meta (40000 in the later games)."
+    },
+    {
+      "Key": "TAE_SimulationTool_Blending",
+      "Text": "Blending"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blending_TT",
+      "Text": "Crossfade each Combo Builder step from the previous one over the length of its Blend event, as in game."
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_On_Change",
+      "Text": "Blend When Changing Animation"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_On_Change_TT",
+      "Text": "Also crossfade from the previous animation when you pick another one in the list. Off by default, because the first frames of the animation you're editing would show a mix of the two."
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_Status",
+      "Text": "Crossfading from the previous animation: {0}% of it remains."
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Status",
+      "Text": "Additive animations playing: {0}"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Header",
+      "Text": "Behavior"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Header_TT",
+      "Text": "The clips the character's behavior file plays together with this animation."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Layers",
+      "Text": "Behavior Layers"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Layers_TT",
+      "Text": "Finds this animation in the character's behavior file and plays the layers and blends beside it as the game does: always-on layers such as eye blinks, the Nightreign heroes' idle poses, and arm and face poses, each limited to its bones. Weights and choices come from the behavior's variables at their starting values, which you can change below."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Loading",
+      "Text": "Reading the character's behavior..."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_None",
+      "Text": "The character's behavior doesn't play this animation."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Path",
+      "Text": "Played in {0} by: {1}"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Under",
+      "Text": "(under the animation)"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Masked",
+      "Text": "(some bones)"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_No_Clip",
+      "Text": "(no animation file)"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_No_Layers",
+      "Text": "No layers play with this animation at these variable values."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Variables",
+      "Text": "Variables"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Variables_TT",
+      "Text": "The behavior variables that set these layers' weights and choices. In game, scripts and the game change them as it plays; set a value to see its effect (for example IndexHero picks the Nightreign hero, and PoseAnime_Addtive_UpperBody, _LeftLeg and _RightLeg turn on the hero's idle pose). Kept until the project is closed."
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Reset",
+      "Text": "Reset Variables"
+    },
+    {
+      "Key": "TAE_BehaviorLayers_Read_Failed",
+      "Text": "Failed to read the behavior of {0}."
+    },
+    {
+      "Key": "TAE_BehaviorLayers_File_Read_Failed",
+      "Text": "Failed to read behavior file {0} of {1}."
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity",
+      "Text": "Opacity"
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity_TT",
+      "Text": "Fade the model from a SetOpacityKeyframe event's start opacity to its end opacity, and keep it at the end opacity after the event until the animation restarts. A faded model is drawn blended, so it casts no shadow and screen space effects leave it out."
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity_Status",
+      "Text": "The model is at {0}% opacity at the current time."
+    },
+    {
+      "Key": "TAE_SimulationTool_Assume_SpEffects",
+      "Text": "Assume SpEffect Conditions Met"
+    },
+    {
+      "Key": "TAE_SimulationTool_Assume_SpEffects_TT",
+      "Text": "Play additive animation events that only play while the character has a SpEffect (their SpEffectID_Exist is set) as if it does. When off, they are skipped."
+    },
+    {
+      "Key": "TAE_EventDisplay_Throw_Range",
+      "Text": "Throw reach (ThrowParam {0}): {1:0.00} m, within {2:0} degrees of facing. The other character's facing difference must be {3} degrees."
+    },
+    {
+      "Key": "TAE_EventDisplay_Throw_No_Range",
+      "Text": "A throw (throwFlag 2), but no ThrowParam row has {0} as its thrower."
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_Header",
+      "Text": "Floor"
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_Header_TT",
+      "Text": "The floor material the character stands on, for effects that depend on it (such as SpawnFFX_FloorDetermined: dust on sand, splashes in water)."
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_TT",
+      "Text": "The floor material, by its HitMtrlParam row. A floor-determined effect event's FFXID picks one of this floor's effects through FootSfxParam."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic",
+      "Text": "Magic"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_TT",
+      "Text": "Make cast events (CastHighlightedMagic) cast the magic picked below: its bullets fly from the event's dummy poly in the character's facing direction, as simulated by the Projectile Editor."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Header",
+      "Text": "Magic"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Header_TT",
+      "Text": "The magic the character casts at a cast event (CastHighlightedMagic). The bullets fly using the Projectile Editor's simulation settings (gravity, ground collision, the wall and the target), with the character's floor as the ground."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_None",
+      "Text": "None"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Filter",
+      "Text": "Filter by ID or name"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_More",
+      "Text": "More rows match. Refine the filter to see them."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Row_TT",
+      "Text": "The {0} row a cast event casts."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Charged",
+      "Text": "Charged"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Charged_TT",
+      "Text": "Cast the magic's charged slots (consumeType 1) instead of its normal ones. Magic without charged slots casts its normal ones either way."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Flight",
+      "Text": "Latest cast: {0} bullets over {1} seconds."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Effects",
+      "Text": "Bullet effects: {0} running of {1}, {2} not in the FX bank."
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Warnings",
+      "Text": "The simulation differs from the rows: {0}"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic",
+      "Text": "Casts magic {0}, firing bullets {1}."
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_None",
+      "Text": "No magic picked. Pick one in the Simulation tool."
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Param",
+      "Text": "This game has no magic param."
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Row",
+      "Text": "No {0} row {1}."
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Bullets",
+      "Text": "Magic {0} fires no bullets."
+    },
+    {
+      "Key": "TAE_Header_Scroll_To_Selected",
+      "Text": "Scroll to Selected"
+    },
+    {
+      "Key": "TAE_Header_Export_Folder_Menu",
+      "Text": "Export Folder"
+    },
+    {
+      "Key": "TAE_SourceWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the open source, switching to its tab."
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases",
+      "Text": "Wrap Aliases"
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases_TT",
+      "Text": "Wrap long aliases onto more lines instead of cutting them off. The Model Editor's source list uses this setting too."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the selected time act."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the selected animation."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Menu",
+      "Text": "Aliases"
+    },
+    {
+      "Key": "TAE_GraphWindow_Graph_Menu",
+      "Text": "Graph"
+    },
+    {
+      "Key": "TAE_GraphWindow_Playback_Menu",
+      "Text": "Playback"
+    },
+    {
+      "Key": "TAE_GraphWindow_View_Menu",
+      "Text": "View"
+    },
+    {
+      "Key": "TAE_GraphWindow_Loop_TT",
+      "Text": "Start the animation again when it reaches the end."
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Fit",
+      "Text": "Zoom to Fit"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Selection",
+      "Text": "Zoom to Selection"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Tracks",
+      "Text": "Show All Tracks"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Names_Menu",
+      "Text": "Parameter Names"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields",
+      "Text": "Hide Obsolete Parameters"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields_TT",
+      "Text": "Hide the parameters the game no longer uses. When shown, they are dimmed."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links",
+      "Text": "Show Imported By and Identical Events"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links_TT",
+      "Text": "Show the Imported By and Identical Events sections below the animation and event properties."
+    },
+    {
+      "Key": "TAE_Viewport_Display_Menu",
+      "Text": "Display"
+    }
+  ]
+}

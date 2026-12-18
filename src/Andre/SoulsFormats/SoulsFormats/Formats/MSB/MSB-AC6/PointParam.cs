@@ -132,7 +132,7 @@ namespace SoulsFormats
             public List<Region.NaviGeneration> NaviGenerations { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Top-down map image capture areas (offline tool data; not read by the game).
             /// </summary>
             public List<Region.TopdownView> TopdownViews { get; set; }
 
@@ -538,9 +538,10 @@ namespace SoulsFormats
             public Vector3 Rotation { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// The region's ID: the game keeps the map's regions in a table keyed by it (140278D20) and takes the largest
+            /// (141761480). As MSBE.Region.RegionID.
             /// </summary>
-            public int Unk2C { get; set; }
+            public int RegionID { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -552,18 +553,13 @@ namespace SoulsFormats
             /// </summary>
             private long childListOffset { get; set; }
 
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public int Unk78 { get; set; }
+            // Header +40/+44: no region getter reads them (MSBE reads +44 as MapStudioLayer; AC6 does not).
+            private int Unk78 { get; set; }
+            private int Unk7C { get; set; }
 
             /// <summary>
-            /// Unknown.
-            /// </summary>
-            public int Unk7C { get; set; }
-
-            /// <summary>
-            /// Unknown.
+            /// Regions listed by the header +30 list (no read found; the +38 list is read). Empty in every retail MSB except
+            /// the GarageCamera lanes, where it holds the reverse of ChildRegionNames (each point names the point before it).
             /// </summary>
             [MSBReference(ReferenceType = typeof(Region))]
             public string[] ParentRegionNames { get; set; }
@@ -571,7 +567,7 @@ namespace SoulsFormats
             private short[] ParentListIndices { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Regions listed by the header +38 list, which the game reads; empty in every retail MSB except composite shapes.
             /// </summary>
             [MSBReference(ReferenceType = typeof(Region))]
             public string[] ChildRegionNames { get; set; }
@@ -625,31 +621,23 @@ namespace SoulsFormats
             public sbyte UnkC08 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Allows multiple regions to be identified by the same entity ID; read by index (0-7) for points param version
+            /// 0x29 and later (14155E500). Only the first is set in retail (AiTarget 7000, EntryPoint 73xx).
             /// </summary>
-            public int EntityGroupID { get; set; }
-
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public int UnkC10 { get; set; }
-
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public int UnkC28 { get; set; }
+            public int[] EntityGroupIDs { get; set; }
 
             private protected Region(string name)
             {
                 Name = name;
                 Shape = new MSB.Shape.Point();
-                Unk2C = -1;
+                RegionID = -1;
 
                 ParentRegionNames = new string[0];
                 ChildRegionNames = new string[0];
 
                 ParentListIndices = new short[0];
                 ChildListIndices = new short[0];
+                EntityGroupIDs = new int[8];
 
                 Unk78 = -1;
                 Unk7C = -1;
@@ -662,6 +650,9 @@ namespace SoulsFormats
             {
                 var region = (Region)MemberwiseClone();
                 region.Shape = Shape.DeepCopy();
+                region.EntityGroupIDs = (int[])EntityGroupIDs.Clone();
+                region.ParentRegionNames = (string[])ParentRegionNames.Clone();
+                region.ChildRegionNames = (string[])ChildRegionNames.Clone();
                 DeepCopyTo(region);
                 return region;
             }
@@ -678,7 +669,7 @@ namespace SoulsFormats
                 MSB.ShapeType shapeType = br.ReadEnum32<MSB.ShapeType>();
                 Position = br.ReadVector3();
                 Rotation = br.ReadVector3();
-                Unk2C = br.ReadInt32();
+                RegionID = br.ReadInt32();
 
                 parentListOffset = br.ReadInt64();
                 childListOffset = br.ReadInt64();
@@ -721,14 +712,7 @@ namespace SoulsFormats
                 UnkC08 = br.ReadSByte();
                 br.AssertByte(new byte[1]);
                 br.AssertInt16((short)-1);
-                EntityGroupID = br.ReadInt32();
-                UnkC10 = br.ReadInt32();
-                br.AssertInt32(new int[1]);
-                br.AssertInt32(new int[1]);
-                br.AssertInt32(new int[1]);
-                br.AssertInt32(new int[1]);
-                br.AssertInt32(new int[1]);
-                UnkC28 = br.ReadInt32();
+                EntityGroupIDs = br.ReadInt32s(8);
                 br.AssertInt32(new int[1]);
 
                 // Type
@@ -773,7 +757,7 @@ namespace SoulsFormats
                 bw.WriteUInt32((uint)Shape.Type);
                 bw.WriteVector3(Position);
                 bw.WriteVector3(Rotation);
-                bw.WriteInt32(Unk2C);
+                bw.WriteInt32(RegionID);
 
                 bw.ReserveInt64("IndexListOffset30");
                 bw.ReserveInt64("IndexListOffset38");
@@ -816,14 +800,7 @@ namespace SoulsFormats
                 bw.WriteSByte(UnkC08);
                 bw.WriteByte((byte)0);
                 bw.WriteInt16((short)-1);
-                bw.WriteInt32(EntityGroupID);
-                bw.WriteInt32(UnkC10);
-                bw.WriteInt32(0);
-                bw.WriteInt32(0);
-                bw.WriteInt32(0);
-                bw.WriteInt32(0);
-                bw.WriteInt32(0);
-                bw.WriteInt32(UnkC28);
+                bw.WriteInt32s(EntityGroupIDs);
                 bw.WriteInt32(0);
 
                 if (Type >= RegionType.MufflingBox || Type == RegionType.Other)
@@ -1015,18 +992,19 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A point where a player can invade your world.
+            /// An event trigger area (namelist 侵入判定 "intrusion check"), not an invasion point. armoredcore6.exe has no
+            /// type-specific reader: the typed getter 14155E880 has no callers and no point collector is asked for type 1.
+            /// Events reach it by entity ID or group through the generic area registry: 3[2] IF In/Outside Area
+            /// (140A93DC0, evaluator 140A93F20 → 140AFD0E0), which treats a region disabled by 2003[1008] (wrapper +60h)
+            /// as neither inside nor outside.
             /// </summary>
             public class EntryPoint : Region
             {
                 private protected override RegionType Type => RegionType.EntryPoint;
                 private protected override bool HasTypeData => true;
 
-                /// <summary>
-                /// Unknown.
-                /// Always 0.
-                /// </summary>
-                public int Priority { get; set; }
+                // +00: not seen read by armoredcore6.exe; 0 on every retail entry point.
+                private int Priority { get; set; }
 
                 /// <summary>
                 /// Creates an EntryPoint with default values.
@@ -1047,7 +1025,11 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The capture point of an env map / irradiance volume. EnvMapEffectBox regions find their point by number:
+            /// the box's FixedEnvMapNumber when 0 or more, else its EnvMapNumber, against the point's EnvMapNumber (older MSBs,
+            /// version below 50, used the last three digits of the name, Env_PointNNN). When the box has UseIrradianceVolume
+            /// set, the point's fields fill the irradiance volume capture settings (the GX debug menu's
+            /// "IrradianceVolume Capture Param"); otherwise the defaults are used.
             /// </summary>
             public class EnvMapPoint : Region
             {
@@ -1055,49 +1037,75 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Size of one irradiance volume voxel (GX: Voxel Size Basis). Clamped to 0.001 - 1000.
                 /// </summary>
-                public float EnvMapPoint_UnkT00 { get; set; }
+                public float VoxelSizeBasis { get; set; } = 22f;
 
                 /// <summary>
-                /// Unknown.
+                /// Number of light bounces of the irradiance capture (GX: Bounce Num). Default 2 without a point.
                 /// </summary>
-                public int EnvMapPoint_UnkT04 { get; set; }
+                public int BounceNum { get; set; } = 4;
 
                 /// <summary>
-                /// Unknown.
+                /// Light ID in the map's light bank used as both the directional and the sky light of the capture
+                /// (GX: Dir Light Id, Sky Light Id). Negative values become 0. Was asserted -1; -1 on every retail point.
                 /// </summary>
-                public byte EnvMapPoint_UnkT0C { get; set; }
+                public int LightID { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Not read by the game.
                 /// </summary>
-                public byte EnvMapPoint_UnkT0D { get; set; }
+                private byte EnvMapPoint_UnkT0C { get; set; } = 1;
 
                 /// <summary>
-                /// Unknown.
+                /// Not read by the game.
                 /// </summary>
-                public byte EnvMapPoint_UnkT0F { get; set; }
+                private byte EnvMapPoint_UnkT0D { get; set; } = 1;
 
                 /// <summary>
-                /// Unknown.
+                /// Sets a capture setting to 3 when on, 1 when off (3 is also the value without a point). Meaning not traced.
                 /// </summary>
-                public float EnvMapPoint_UnkT10 { get; set; }
+                public byte EnvMapPoint_UnkT0F { get; set; } = 1;
 
                 /// <summary>
-                /// Unknown.
+                /// Scale of the directional light in the capture (GX: Dir Light Scale). Default 1.
                 /// </summary>
-                public int EnvMapPoint_UnkT18 { get; set; }
+                public float DirLightScale { get; set; } = 1f;
 
                 /// <summary>
-                /// Unknown.
+                /// Scale of the sky light in the capture (GX: Sky Light Scale). Default 1. Was asserted 1.
                 /// </summary>
-                public int EnvMapPoint_UnkT1C { get; set; }
+                public float SkyLightScale { get; set; } = 1f;
 
                 /// <summary>
-                /// Unknown.
+                /// Not read by the game.
                 /// </summary>
-                public int EnvMapPoint_UnkT20 { get; set; }
+                private int EnvMapPoint_UnkT18 { get; set; } = 8389120;
+
+                /// <summary>
+                /// Not read by the game (bytes 0x1C-0x1E; byte 0x1F is <see cref="EnvMapPoint_UnkT1F"/>).
+                /// </summary>
+                private byte EnvMapPoint_UnkT1C { get; set; } = 0;
+
+                /// <summary>
+                /// Not read by the game.
+                /// </summary>
+                private byte EnvMapPoint_UnkT1D { get; set; } = 3;
+
+                /// <summary>
+                /// Not read by the game.
+                /// </summary>
+                private byte EnvMapPoint_UnkT1E { get; set; } = 6;
+
+                /// <summary>
+                /// A flag passed to the irradiance volume capture settings. Meaning not traced.
+                /// </summary>
+                public byte EnvMapPoint_UnkT1F { get; set; } = 1;
+
+                /// <summary>
+                /// The number EnvMapEffectBox regions use to find this point (the game reads it as a short).
+                /// </summary>
+                public int EnvMapNumber { get; set; }
 
                 /// <summary>
                 /// Creates an EnvMapPoint with default values.
@@ -1108,49 +1116,56 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    EnvMapPoint_UnkT00 = br.ReadSingle();
-                    EnvMapPoint_UnkT04 = br.ReadInt32();
-                    br.AssertInt32(-1);
+                    VoxelSizeBasis = br.ReadSingle();
+                    BounceNum = br.ReadInt32();
+                    LightID = br.ReadInt32();
                     EnvMapPoint_UnkT0C = br.ReadByte();
                     EnvMapPoint_UnkT0D = br.ReadByte();
                     br.AssertByte((byte)1);
                     EnvMapPoint_UnkT0F = br.ReadByte();
-                    EnvMapPoint_UnkT10 = br.ReadSingle();
-                    br.AssertSingle(1f);
+                    DirLightScale = br.ReadSingle();
+                    SkyLightScale = br.ReadSingle();
                     EnvMapPoint_UnkT18 = br.ReadInt32();
-                    EnvMapPoint_UnkT1C = br.ReadInt32();
+                    EnvMapPoint_UnkT1C = br.ReadByte();
+                    EnvMapPoint_UnkT1D = br.ReadByte();
+                    EnvMapPoint_UnkT1E = br.ReadByte();
+                    EnvMapPoint_UnkT1F = br.ReadByte();
 
                     if(MSB_AC6.CurrentVersion >= 52)
                     {
-                        EnvMapPoint_UnkT20 = br.ReadInt32();
+                        EnvMapNumber = br.ReadInt32();
                         br.AssertInt32(new int[1]);
                     }
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteSingle(EnvMapPoint_UnkT00);
-                    bw.WriteInt32(EnvMapPoint_UnkT04);
-                    bw.WriteInt32(-1);
+                    bw.WriteSingle(VoxelSizeBasis);
+                    bw.WriteInt32(BounceNum);
+                    bw.WriteInt32(LightID);
                     bw.WriteByte(EnvMapPoint_UnkT0C);
                     bw.WriteByte(EnvMapPoint_UnkT0D);
                     bw.WriteByte((byte)1);
                     bw.WriteByte(EnvMapPoint_UnkT0F);
-                    bw.WriteSingle(EnvMapPoint_UnkT10);
-                    bw.WriteSingle(1f);
+                    bw.WriteSingle(DirLightScale);
+                    bw.WriteSingle(SkyLightScale);
                     bw.WriteInt32(EnvMapPoint_UnkT18);
-                    bw.WriteInt32(EnvMapPoint_UnkT1C);
+                    bw.WriteByte(EnvMapPoint_UnkT1C);
+                    bw.WriteByte(EnvMapPoint_UnkT1D);
+                    bw.WriteByte(EnvMapPoint_UnkT1E);
+                    bw.WriteByte(EnvMapPoint_UnkT1F);
 
                     if (MSB_AC6.CurrentVersion >= 52)
                     {
-                        bw.WriteInt32(EnvMapPoint_UnkT20);
+                        bw.WriteInt32(EnvMapNumber);
                         bw.WriteInt32(0);
                     }
                 }
             }
 
             /// <summary>
-            /// An area where a sound plays.
+            /// A placed sound emitter: the map sound manager plays Wwise event Play_ + type letter + 9-digit ID at the
+            /// region, with a Sphere radius or Box half-size as the emitter volume (other shapes play as a point).
             /// </summary>
             public class Sound : Region
             {
@@ -1158,12 +1173,12 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// The category of the sound.
+                /// The sound type: the event name's letter, from the exe table "acfopsmvxbiyzegd" (0 a, 14 g).
                 /// </summary>
                 public int SoundType { get; set; }
 
                 /// <summary>
-                /// The ID of the sound.
+                /// The ID of the sound (the event name's 9 digits).
                 /// </summary>
                 public int SoundID { get; set; }
 
@@ -1171,13 +1186,25 @@ namespace SoulsFormats
                 /// References to other regions used to build a composite shape.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Region))]
-                public string[] ChildRegionNames { get; set; }
+                public new string[] ChildRegionNames { get; set; }
                 private int[] ChildRegionIndices { get; set; }
+
+                /// <summary>
+                /// If true, the map sound manager creates the sound switched off (entry flag cleared, 141251C54);
+                /// EMEVD 2010[03] Set Map Sound State with the region's Entity ID switches it on.
+                /// </summary>
+                public bool StartDisabled { get; set; }
+
+                /// <summary>
+                /// If true, the emitter uses acoustic preset 1 "occlusion only" instead of preset 0 "no occlusion /
+                /// reverb" (14124F2F0 → table 144CB98E0; debug label "遮蔽対象か").
+                /// </summary>
+                public bool EnableOcclusion { get; set; }
 
                 /// <summary>
                 /// Creates a Sound with default values.
                 /// </summary>
-                public Sound() : base($"{nameof(Region)}: {nameof(Sound)}") 
+                public Sound() : base($"{nameof(Region)}: {nameof(Sound)}")
                 {
                     ChildRegionNames = new string[16];
                 }
@@ -1195,7 +1222,10 @@ namespace SoulsFormats
                     SoundType = br.ReadInt32();
                     SoundID = br.ReadInt32();
                     ChildRegionIndices = br.ReadInt32s(16);
-                    br.AssertInt32(new int[1]);
+                    StartDisabled = br.ReadBoolean();
+                    EnableOcclusion = br.ReadBoolean();
+                    br.AssertByte(0);
+                    br.AssertByte(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
@@ -1203,7 +1233,10 @@ namespace SoulsFormats
                     bw.WriteInt32(SoundType);
                     bw.WriteInt32(SoundID);
                     bw.WriteInt32s(ChildRegionIndices);
-                    bw.WriteInt32(0);
+                    bw.WriteBoolean(StartDisabled);
+                    bw.WriteBoolean(EnableOcclusion);
+                    bw.WriteByte(0);
+                    bw.WriteByte(0);
                 }
 
                 internal override void GetNames(Entries entries)
@@ -1222,7 +1255,12 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A point where a particle effect can play.
+            /// A map effect: a looping FXR effect placed at the region's position and rotation (the shape is not used).
+            /// Init 14120FCF0 copies the activation part's display groups (part +50h, 141549F10) as the effect's groups and
+            /// sets the enabled flag (object +48h bit 27) when StartDisabled is 0; create 14120F080 reads EffectID (→ object
+            /// +354h), the region transform (14155E700) and the activation part's Gparam LightId ([part+70h]+0, with the
+            /// MsbResCap map ID +850h), and requests the effect through 1416246F0 (EffectID −1 skips it). Event scripts
+            /// switch it with Spawn / Delete Map SFX (2006[02] / 2006[01]) by EntityID.
             /// </summary>
             public class SFX : Region
             {
@@ -1230,14 +1268,19 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// The ID of the particle effect FFX.
+                /// The ID of the FXR effect.
                 /// </summary>
                 public int EffectID { get; set; }
 
                 /// <summary>
-                /// If true, the effect is off by default until enabled by event scripts.
+                /// If non-zero, the effect is off until an event script spawns it (read as a byte by 14120FCF0).
                 /// </summary>
-                public int StartDisabled { get; set; }
+                public byte StartDisabled { get; set; }
+
+                // +05..+07: not read by armoredcore6.exe; 0 in every retail MSB.
+                private byte UnkT05 { get; set; }
+                private byte UnkT06 { get; set; }
+                private byte UnkT07 { get; set; }
 
                 /// <summary>
                 /// Creates an SFX with default values.
@@ -1249,18 +1292,28 @@ namespace SoulsFormats
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     EffectID = br.ReadInt32();
-                    StartDisabled = br.ReadInt32();
+                    StartDisabled = br.ReadByte();
+                    UnkT05 = br.ReadByte();
+                    UnkT06 = br.ReadByte();
+                    UnkT07 = br.ReadByte();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(EffectID);
-                    bw.WriteInt32(StartDisabled);
+                    bw.WriteByte(StartDisabled);
+                    bw.WriteByte(UnkT05);
+                    bw.WriteByte(UnkT06);
+                    bw.WriteByte(UnkT07);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A wind effect: a map SFX object (the same 360h-byte object as SFX, type 5, in the map's SFX array) that
+            /// plays EffectID at the region's position and rotation (create 14120F35A), with the WindAreaName region as
+            /// its area (update 14120E5B0). The effect shows while the activation part's draw groups are displayed
+            /// (setup 14120FCF0; no part: always) and the object is enabled; EMEVD Spawn / Delete Map SFX find it by
+            /// EntityID (141218360 / 141218330). The region's own shape is not read.
             /// </summary>
             public class WindSFX : Region
             {
@@ -1268,7 +1321,7 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// ID of the effect FFX.
+                /// ID of the effect FFX (stored on the SFX object at +354h).
                 /// </summary>
                 public int EffectID { get; set; }
 
@@ -1278,6 +1331,13 @@ namespace SoulsFormats
                 [MSBReference(ReferenceType = typeof(Region))]
                 public string WindAreaName { get; set; }
                 public int WindAreaIndex;
+
+                /// <summary>
+                /// When 0 or more, sent to the created effect as a value (14268DBC0: effect control +170h, flag +16Ch; no
+                /// other caller, so which effect value it is is not known). Below 0 (every retail region: -1) keeps the
+                /// effect's own value. Was asserted -1.
+                /// </summary>
+                public float UnkT08 { get; set; } = -1f;
 
                 /// <summary>
                 /// Creates a WindSFX with default values.
@@ -1290,7 +1350,7 @@ namespace SoulsFormats
                 {
                     EffectID = br.ReadInt32();
                     WindAreaIndex = br.ReadInt32();
-                    br.AssertSingle(-1f);
+                    UnkT08 = br.ReadSingle();
                     br.AssertInt32(new int[1]);
                 }
 
@@ -1298,7 +1358,7 @@ namespace SoulsFormats
                 {
                     bw.WriteInt32(EffectID);
                     bw.WriteInt32(WindAreaIndex);
-                    bw.WriteSingle(-1f);
+                    bw.WriteSingle(UnkT08);
                     bw.WriteInt32(0);
                 }
 
@@ -1316,7 +1376,10 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An environment map region: a Box that lights what is inside it with the map's baked env maps (the
+            /// GILM####_##_rem specular and _iem diffuse cubemaps) and, with UseIrradianceVolume, its GIIV####_## irradiance
+            /// volume. Set up per box and per bake by 1412D04D0 (texture reload 1412D2210), which fills an EnvMapRegion param
+            /// (debug menu labels at 14240BFA5..14240C803) and registers it (1412CE0E0 → 142403F70). Non-Box shapes are skipped.
             /// </summary>
             public class EnvMapEffectBox : Region
             {
@@ -1324,69 +1387,95 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Distance from camera required before enabling envmap. 0 = always enabled.
+                /// EnvMapRegion "Draw Distance": the box is drawn while the camera is within this distance. 0 or less: a
+                /// distance worked out from the box's size (142403C40).
                 /// </summary>
                 public float EnableDist { get; set; }
 
                 /// <summary>
-                /// Distance it takes for an envmap to fully transition into view.
+                /// EnvMapRegion "Fade Distance": the blend from the box faces inwards. Values under 0.1 are raised to 0.1.
                 /// </summary>
                 public float TransitionDist { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// EnvMapRegion "Parallax Corrected Area: Enable" (non-zero = on); Elden Ring's ApplyParallaxCorrection.
+                /// Was asserted 0.
                 /// </summary>
-                public byte EnvMapEffectBox_UnkT09 { get; set; }
+                public byte ParallaxCorrection { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// EnvMapRegion "Priority" (was UnkT09).
                 /// </summary>
-                public byte EnvMapEffectBox_UnkT0A { get; set; }
+                public byte Priority { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// When 0 or more, replaces EnvMapNumber for the textures and volume, and registers the region as
+                /// "FixedRegionId" with this number (was the UnkT0A / UnkT0B bytes, read as one value). -1: none.
                 /// </summary>
-                public byte EnvMapEffectBox_UnkT0B { get; set; }
+                public short FixedEnvMapNumber { get; set; } = -1;
 
                 /// <summary>
-                /// Strength of specular light in region.
+                /// Moves the box's -X / -Y / -Z faces outwards by these amounts. Was asserted 0.
                 /// </summary>
-                public float SpecularLightMult { get; set; }
+                public Vector3 BoundsExpandNegative { get; set; }
 
                 /// <summary>
-                /// Strength of direct light emitting from EnvironmentMapPoint.
+                /// Moves the box's +X / +Y / +Z faces outwards by these amounts. Was asserted 0.
                 /// </summary>
-                public float PointLightMult { get; set; }
+                public Vector3 BoundsExpandPositive { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// EnvMapRegion "Specular Color Scale".
                 /// </summary>
-                public short EnvMapEffectBox_UnkT2C { get; set; }
+                public float SpecularLightMult { get; set; } = 1f;
 
                 /// <summary>
-                /// Affects lighting with other fields when true. Possibly normalizes light when false.
+                /// EnvMapRegion "Diffuse Color Scale" (was PointLightMult).
                 /// </summary>
-                public byte IsModifyLight { get; set; }
+                public float DiffuseLightMult { get; set; } = 1f;
 
                 /// <summary>
-                /// Unknown.
+                /// Sets "Enable Specular" / "Enable Diffuse": 0 both, 1 diffuse only, 2 specular only; other values keep
+                /// both. Also decides whether the _rem / _iem cubemaps are loaded (was UnkT2C).
                 /// </summary>
-                public byte EnvMapEffectBox_UnkT2F { get; set; }
+                public byte EnvMapComponents { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// EnvMapRegion "EmphasisHighlight" (non-zero = on); 0 in every retail box (was UnkT2D).
                 /// </summary>
-                public short EnvMapEffectBox_UnkT30 { get; set; }
+                public byte EmphasisHighlight { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Loads the box's GIIV irradiance volume and gives the region the matching EnvMapPoint's volume settings
+                /// (was IsModifyLight).
                 /// </summary>
-                public short EnvMapEffectBox_UnkT32 { get; set; }
+                public byte UseIrradianceVolume { get; set; } = 1;
+
+                /// <summary>
+                /// EnvMapRegion "Exclude Search" (non-zero = on) (was UnkT2F).
+                /// </summary>
+                public byte ExcludeSearch { get; set; }
+
+                /// <summary>
+                /// When 0 or more, a second EnvMapRegion is registered with this number and Exclude Search on (MSB version
+                /// 0x27 or later; was UnkT30). -1: none.
+                /// </summary>
+                public short AdditionalEnvMapNumber { get; set; } = -1;
+
+                /// <summary>
+                /// The env map number: the GILM / GIIV texture number and the EnvMapPoint the box uses (MSB version 0x32 or
+                /// later; older versions take it from an "env_box" name; was UnkT32).
+                /// </summary>
+                public short EnvMapNumber { get; set; }
 
                 /// <summary>
                 /// Creates an EnvMapEffectBox with default values.
                 /// </summary>
-                public EnvMapEffectBox() : base($"{nameof(Region)}: {nameof(EnvMapEffectBox)}") { }
+                public EnvMapEffectBox() : base($"{nameof(Region)}: {nameof(EnvMapEffectBox)}")
+                {
+                    TransitionDist = 5f;
+                    Priority = 20;
+                }
 
                 internal EnvMapEffectBox(BinaryReaderEx br) : base(br) { }
 
@@ -1394,23 +1483,19 @@ namespace SoulsFormats
                 {
                     EnableDist = br.ReadSingle();
                     TransitionDist = br.ReadSingle();
-                    br.AssertByte(new byte[1]);
-                    EnvMapEffectBox_UnkT09 = br.ReadByte();
-                    EnvMapEffectBox_UnkT0A = br.ReadByte();
-                    EnvMapEffectBox_UnkT0B = br.ReadByte();
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
+                    ParallaxCorrection = br.ReadByte();
+                    Priority = br.ReadByte();
+                    FixedEnvMapNumber = br.ReadInt16();
+                    BoundsExpandNegative = br.ReadVector3();
+                    BoundsExpandPositive = br.ReadVector3();
                     SpecularLightMult = br.ReadSingle();
-                    PointLightMult = br.ReadSingle();
-                    EnvMapEffectBox_UnkT2C = br.ReadInt16();
-                    IsModifyLight = br.ReadByte();
-                    EnvMapEffectBox_UnkT2F = br.ReadByte();
-                    EnvMapEffectBox_UnkT30 = br.ReadInt16();
-                    EnvMapEffectBox_UnkT32 = br.ReadInt16();
+                    DiffuseLightMult = br.ReadSingle();
+                    EnvMapComponents = br.ReadByte();
+                    EmphasisHighlight = br.ReadByte();
+                    UseIrradianceVolume = br.ReadByte();
+                    ExcludeSearch = br.ReadByte();
+                    AdditionalEnvMapNumber = br.ReadInt16();
+                    EnvMapNumber = br.ReadInt16();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                 }
@@ -1419,30 +1504,28 @@ namespace SoulsFormats
                 {
                     bw.WriteSingle(EnableDist);
                     bw.WriteSingle(TransitionDist);
-                    bw.WriteByte((byte)0);
-                    bw.WriteByte(EnvMapEffectBox_UnkT09);
-                    bw.WriteByte(EnvMapEffectBox_UnkT0A);
-                    bw.WriteByte(EnvMapEffectBox_UnkT0B);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
+                    bw.WriteByte(ParallaxCorrection);
+                    bw.WriteByte(Priority);
+                    bw.WriteInt16(FixedEnvMapNumber);
+                    bw.WriteVector3(BoundsExpandNegative);
+                    bw.WriteVector3(BoundsExpandPositive);
                     bw.WriteSingle(SpecularLightMult);
-                    bw.WriteSingle(PointLightMult);
-                    bw.WriteInt16(EnvMapEffectBox_UnkT2C);
-                    bw.WriteByte(IsModifyLight);
-                    bw.WriteByte(EnvMapEffectBox_UnkT2F);
-                    bw.WriteInt16(EnvMapEffectBox_UnkT30);
-                    bw.WriteInt16(EnvMapEffectBox_UnkT32);
+                    bw.WriteSingle(DiffuseLightMult);
+                    bw.WriteByte(EnvMapComponents);
+                    bw.WriteByte(EmphasisHighlight);
+                    bw.WriteByte(UseIrradianceVolume);
+                    bw.WriteByte(ExcludeSearch);
+                    bw.WriteInt16(AdditionalEnvMapNumber);
+                    bw.WriteInt16(EnvMapNumber);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The area of a wind effect: a WindSFX names it by WindAreaIndex (a global region index, looked up without a
+            /// type check, 14120E5B0 → 141557A30), and the region's shape (Sphere / Cylinder / Box; others skipped) and
+            /// world transform become the effect's area (14268DEF0 / 14268DE20 / 14268DE80). No other read of type 18.
             /// </summary>
             public class WindPlacement : Region
             {
@@ -1463,7 +1546,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// An area where sound is muffled.
+            /// A Wwise spatial audio room (exe CSSoundSpatialRoom): a Box whose walls are sent to Wwise as reflective
+            /// geometry ("Geometry_%04d"), with reverb / occlusion / reflection settings. The type data at +18 points to
+            /// the room block at +20; getters 14157A270..14157A6D0 read it (version ≥ 0x21, +38..+44 version ≥ 0x26).
             /// </summary>
             public class MufflingBox : Region
             {
@@ -1471,34 +1556,65 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// The room's number (getter 14157A200): names its Wwise geometry "Geometry_%04d" and is part of the room's
+                /// Wwise ID (200,000,000 + number, high dword from the owner).
                 /// </summary>
-                public int MufflingBox_UnkT00 { get; set; }
+                public int BoxNumber { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// WwiseValueToStrParam_ReverbAuxBusType row (param index 0xF0, getter 14157A390; no caller found).
                 /// </summary>
-                public int MufflingBox_UnkT20 { get; set; }
+                public int ReverbAuxBusType { get; set; } = 2;
 
                 /// <summary>
-                /// Unknown.
+                /// Reverb level in percent (getter 14157A350 divides by 100; shown as "ReverbLv" in the debug display).
                 /// </summary>
-                public float MufflingBox_UnkT24 { get; set; }
+                public float ReverbLevel { get; set; } = 100f;
 
                 /// <summary>
-                /// Unknown.
+                /// Occlusion in percent (getter 14157A4F0 / 100): the transmission loss of the room's Wwise wall surfaces
+                /// (debug "Occlusion").
                 /// </summary>
-                public float MufflingBox_UnkT28 { get; set; }
+                public float Occlusion { get; set; } = 20f;
 
                 /// <summary>
-                /// Unknown.
+                /// WwiseValueToStrParam_ReflectTextureType row (param index 0xF2, getter 14157A310): the acoustic texture
+                /// of the room's Wwise wall surfaces.
                 /// </summary>
-                public int MufflingBox_UnkT2C { get; set; }
+                public int ReflectTextureType { get; set; } = 1;
 
                 /// <summary>
-                /// Unknown.
+                /// WwiseValueToStrParam_ReflectAuxBusType row (param index 0xF1, getter 14157A270). 0 in retail.
                 /// </summary>
-                public float MufflingBox_UnkT34 { get; set; }
+                public int ReflectAuxBusType { get; set; }
+
+                /// <summary>
+                /// Reflection level in percent (getter 14157A2D0 / 100; debug "ReflectLv").
+                /// </summary>
+                public float ReflectLevel { get; set; } = 100f;
+
+                /// <summary>
+                /// When set (getter 14157A6D0, byte), the room's walls are not built at load (141249700 returns early);
+                /// they are built (141249CA0) while the listener is inside the box and removed when it leaves (141248F70).
+                /// 0 in retail.
+                /// </summary>
+                public byte BuildWallsOnEntry { get; set; }
+
+                /// <summary>
+                /// Replace the Box's Width / Depth / Height when above 0 (getter 14157A400 returns half of each); −1 keeps
+                /// the shape's size.
+                /// </summary>
+                public float OverrideWidth { get; set; } = -1f;
+
+                /// <summary>
+                /// See <see cref="OverrideWidth"/>.
+                /// </summary>
+                public float OverrideDepth { get; set; } = -1f;
+
+                /// <summary>
+                /// See <see cref="OverrideWidth"/>.
+                /// </summary>
+                public float OverrideHeight { get; set; } = -1f;
 
                 /// <summary>
                 /// Creates a MufflingBox with default values.
@@ -1509,54 +1625,99 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    MufflingBox_UnkT00 = br.ReadInt32();
+                    BoxNumber = br.ReadInt32();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt64(32L);
-                    MufflingBox_UnkT20 = br.ReadInt32();
-                    MufflingBox_UnkT24 = br.ReadSingle();
-                    MufflingBox_UnkT28 = br.ReadSingle();
-                    MufflingBox_UnkT2C = br.ReadInt32();
-                    br.AssertInt32(new int[1]);
-                    MufflingBox_UnkT34 = br.ReadSingle();
-                    br.AssertInt32(new int[1]);
-                    br.AssertSingle(-1f);
-                    br.AssertSingle(-1f);
-                    br.AssertSingle(-1f);
+                    ReverbAuxBusType = br.ReadInt32();
+                    ReverbLevel = br.ReadSingle();
+                    Occlusion = br.ReadSingle();
+                    ReflectTextureType = br.ReadInt32();
+                    ReflectAuxBusType = br.ReadInt32();
+                    ReflectLevel = br.ReadSingle();
+                    BuildWallsOnEntry = br.ReadByte();
+                    br.AssertByte(0);
+                    br.AssertInt16(0);
+                    OverrideWidth = br.ReadSingle();
+                    OverrideDepth = br.ReadSingle();
+                    OverrideHeight = br.ReadSingle();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(MufflingBox_UnkT00);
+                    bw.WriteInt32(BoxNumber);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt64(32L);
-                    bw.WriteInt32(MufflingBox_UnkT20);
-                    bw.WriteSingle(MufflingBox_UnkT24);
-                    bw.WriteSingle(MufflingBox_UnkT28);
-                    bw.WriteInt32(MufflingBox_UnkT2C);
-                    bw.WriteInt32(0);
-                    bw.WriteSingle(MufflingBox_UnkT34);
-                    bw.WriteInt32(0);
-                    bw.WriteSingle(-1f);
-                    bw.WriteSingle(-1f);
-                    bw.WriteSingle(-1f);
+                    bw.WriteInt32(ReverbAuxBusType);
+                    bw.WriteSingle(ReverbLevel);
+                    bw.WriteSingle(Occlusion);
+                    bw.WriteInt32(ReflectTextureType);
+                    bw.WriteInt32(ReflectAuxBusType);
+                    bw.WriteSingle(ReflectLevel);
+                    bw.WriteByte(BuildWallsOnEntry);
+                    bw.WriteByte(0);
+                    bw.WriteInt16(0);
+                    bw.WriteSingle(OverrideWidth);
+                    bw.WriteSingle(OverrideDepth);
+                    bw.WriteSingle(OverrideHeight);
                 }
             }
 
             /// <summary>
-            /// An entrance to a muffling box.
+            /// The exe's CSMsbPointOcclusionPortal: a Wwise spatial audio portal (an opening between two rooms). At map
+            /// load the sound manager (141241542 → 141247350) calls AK::SpatialAudio::SetPortal with the region's
+            /// transform, an extent from its shape (half-sizes; a Point gives 3 on every axis, 14155E3E0), enabled, and
+            /// the front / back rooms below, then SetPortalObstructionAndOcclusion. Same layout as MSBE OcclusionPortal.
+            /// Retail: one portal (m50_50_00_00).
             /// </summary>
             public class MufflingPortal : Region
             {
                 private protected override RegionType Type => RegionType.MufflingPortal;
                 private protected override bool HasTypeData => true;
+
+                /// <summary>
+                /// Getter 14157AD70: only formats the portal's debug name "Portal_box%04d". MSBE: the owning box's number.
+                /// </summary>
+                public int BoxNumber { get; set; }
+
+                /// <summary>
+                /// Getter 14157AF10 (version ≥ 0x21): the portal's Wwise ID = (map key &lt;&lt; 32) + 400,000,000 + value.
+                /// </summary>
+                public int PortalID { get; set; }
+
+                /// <summary>
+                /// Getter 14157AE80: the portal's front room, Wwise room ID (map key &lt;&lt; 32) + 100,000,000 + value.
+                /// </summary>
+                public int FrontRoomNumber { get; set; }
+
+                /// <summary>
+                /// +28: no getter.
+                /// </summary>
+                private int UnkT28 { get; set; }
+
+                /// <summary>
+                /// +2C: getter 14157AEE0 exists but has no caller.
+                /// </summary>
+                private int UnkT2C { get; set; }
+
+                /// <summary>
+                /// Getter 14157AEB0: the back room, as <see cref="FrontRoomNumber"/>; 0 or less uses the Outdoors room
+                /// (141242E40, "Room_Outdoors").
+                /// </summary>
+                public int BackRoomNumber { get; set; }
+
+                /// <summary>
+                /// Getter 14157AE10 (version ≥ 0x23): percent; when 0 or more, value / 100 is passed as both the
+                /// obstruction and the occlusion of SetPortalObstructionAndOcclusion. −1 (retail) skips the call.
+                /// </summary>
+                public int ObstructionOcclusion { get; set; } = -1;
 
                 /// <summary>
                 /// Creates a MufflingPortal with default values.
@@ -1567,41 +1728,42 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    br.AssertInt32(new int[1]);
+                    BoxNumber = br.ReadInt32();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt64(32L);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(new int[1]);
-                    br.AssertInt32(-1);
+                    PortalID = br.ReadInt32();
+                    FrontRoomNumber = br.ReadInt32();
+                    UnkT28 = br.ReadInt32();
+                    UnkT2C = br.ReadInt32();
+                    BackRoomNumber = br.ReadInt32();
+                    ObstructionOcclusion = br.ReadInt32();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(0);
+                    bw.WriteInt32(BoxNumber);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt64(32L);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(-1);
+                    bw.WriteInt32(PortalID);
+                    bw.WriteInt32(FrontRoomNumber);
+                    bw.WriteInt32(UnkT28);
+                    bw.WriteInt32(UnkT2C);
+                    bw.WriteInt32(BackRoomNumber);
+                    bw.WriteInt32(ObstructionOcclusion);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A box that overrides the reverb and the outdoor / indoor sound state while the player is inside.
+            /// Same layout as MSBE.Region.SoundRegion. Only Box shapes are used.
             /// </summary>
             public class SoundOverride : Region
             {
@@ -1609,14 +1771,16 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Reverb type while inside, sent to the Wwise ReverbType and RoomType RTPCs (range 0-8; 16 or more is
+                /// ignored) and turns off auto reverb. -1 leaves it unchanged.
                 /// </summary>
-                public sbyte SoundOverride_UnkT00 { get; set; }
+                public sbyte ReverbType { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Wwise OutdoorIndoor / OutdoorIndoorForEnv state while inside: 0 Outdoor, 1 IndoorHalf, 2 IndoorAll.
+                /// -1 (or any other value) leaves it unchanged.
                 /// </summary>
-                public sbyte SoundOverride_UnkT03 { get; set; }
+                public sbyte OutdoorIndoorType { get; set; }
 
                 /// <summary>
                 /// Creates a SoundOverride with default values.
@@ -1627,10 +1791,10 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    SoundOverride_UnkT00 = br.ReadSByte();
+                    ReverbType = br.ReadSByte();
                     br.AssertByte(new byte[1]);
                     br.AssertByte(new byte[1]);
-                    SoundOverride_UnkT03 = br.ReadSByte();
+                    OutdoorIndoorType = br.ReadSByte();
                     br.AssertInt32(-1);
                     br.AssertInt32(-1);
                     br.AssertInt32(new int[1]);
@@ -1642,10 +1806,10 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteSByte(SoundOverride_UnkT00);
+                    bw.WriteSByte(ReverbType);
                     bw.WriteByte((byte)0);
                     bw.WriteByte((byte)0);
-                    bw.WriteSByte(SoundOverride_UnkT03);
+                    bw.WriteSByte(OutdoorIndoorType);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(0);
@@ -1657,7 +1821,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A point along an NPC patrol path.
+            /// A walk point of a PatrolRoute event. The route setup (1406430E0) copies each point's +0 and +4 into the
+            /// route's walk point record (140628C80: +20 action ID, +24 turn type, labelled SetActionId / SetTurnType in the
+            /// exe's debug text). A Sphere shape's radius is read for the point's inside test (140643EB0, Lua IsInsideMovePoint).
             /// </summary>
             public class Patrol : Region
             {
@@ -1665,14 +1831,19 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// The action at this move point; AI scripts get it with the Lua function GetMovePointActionId (1406378F0,
+                /// -1 when the index is out of range). No retail AI script calls it. As MSBE.Region.PatrolRoute.ActionID.
+                /// -1 or 0 in retail.
                 /// </summary>
-                public int Patrol_UnkT00 { get; set; }
+                public int ActionID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// How the AI turns at this point (debug label 旋回タイプ). 0: smooth patrol (なめらか巡回), the route
+                /// is blended through the point. 1: quick turn (クイックターン). Read as a byte by the move goals through
+                /// 140637960; any other value (retail -1) gets neither the smoothing nor the quick turn.
+                /// Retail: 0 ×1372, -1 ×492, 1 ×172.
                 /// </summary>
-                public sbyte Patrol_UnkT04 { get; set; }
+                public sbyte TurnType { get; set; }
 
                 /// <summary>
                 /// Creates a Patrol with default values.
@@ -1683,8 +1854,8 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    Patrol_UnkT00 = br.ReadInt32();
-                    Patrol_UnkT04 = br.ReadSByte();
+                    ActionID = br.ReadInt32();
+                    TurnType = br.ReadSByte();
                     br.AssertByte(new byte[1]);
                     br.AssertByte(new byte[1]);
                     br.AssertByte(new byte[1]);
@@ -1692,8 +1863,8 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(Patrol_UnkT00);
-                    bw.WriteSByte(Patrol_UnkT04);
+                    bw.WriteInt32(ActionID);
+                    bw.WriteSByte(TurnType);
                     bw.WriteByte((byte)0);
                     bw.WriteByte((byte)0);
                     bw.WriteByte((byte)0);
@@ -1701,7 +1872,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A marker shown on the HUD / mission map at the region's position (getters 14156CC50..14156CDC0).
+            /// Turned on and off by EMEVD 2003[1000] Change Target Marker Enable State through the region's EntityID or
+            /// one of its EntityGroupIDs (handler 140B00A60, only when UnkT00 is 1).
             /// </summary>
             public class FeMapDisplay : Region
             {
@@ -1709,29 +1882,27 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown
+                /// Marker mode. 0: never listed. 1: target marker (event-controlled; UnkT02 and UnkT03 apply).
+                /// Any other value is listed with kind = this value and icon type 1. 1 on all retail regions but one (2).
                 /// </summary>
                 public byte FeMapDisplay_UnkT00 { get; set; }
 
-                /// <summary>
-                /// Unknown
-                /// </summary>
-                public byte FeMapDisplay_UnkT01 { get; set; }
+                // +01: getter 14156CCC0 (returns it when UnkT00 is 2 or 4) has no caller; 1 on all retail regions but one.
+                private byte FeMapDisplay_UnkT01 { get; set; }
 
                 /// <summary>
-                /// Unknown
+                /// Marker icon type, used when UnkT00 is 1 (otherwise 1). Values 2 to 7 are left out of one marker list
+                /// (140D12560). Retail: 101, 102, 104, 1.
                 /// </summary>
                 public byte FeMapDisplay_UnkT02 { get; set; }
 
                 /// <summary>
-                /// Unknown
+                /// When UnkT00 is 1 and this is set, the region's name is passed as the marker's label (14156CDC0).
                 /// </summary>
                 public byte FeMapDisplay_UnkT03 { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public int FeMapDisplay_UnkT04 { get; set; }
+                // +04: getter 14156CD70 (returns it when UnkT00 is 1) has no caller; 0 everywhere but one region (99961000).
+                private int FeMapDisplay_UnkT04 { get; set; }
 
                 /// <summary>
                 /// Creates a MapPoint with default values.
@@ -1764,7 +1935,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The mission's operational area (combat area): a box the player is tested against. EMEVD 3[29] IF In
+            /// Combat Area (140A8E5C0) reads 0 inside the box, 1 inside the box grown by both margin sets, 2 elsewhere.
+            /// Only Box shapes count (141579AA0), and an area disabled by 2003[1008] never counts as inside.
             /// </summary>
             public class OperationalArea : Region
             {
@@ -1772,39 +1945,40 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set A, horizontal: added to every side of the box (141579A10, 141579950). Applied only
+                /// when the area's runtime mode (wrapper +68h, 141573B30) is 1 or 2, and always in the warning box.
                 /// </summary>
                 public float OperationalArea_UnkT00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set A, upward: added to the top of the box.
                 /// </summary>
                 public float OperationalArea_UnkT04 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set A, downward: added below the bottom of the box.
                 /// </summary>
                 public float OperationalArea_UnkT08 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set B, horizontal: with set A, the warning band on every side (141579950). Also read on
+                /// its own by the HUD-side area system (getter 141579420, 140D1E880).
                 /// </summary>
-                public float OperationalArea_UnkT0C { get; set; }
+                public float OperationalArea_UnkT0C { get; set; } = 150;
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set B, upward.
                 /// </summary>
-                public float OperationalArea_UnkT10 { get; set; }
+                public float OperationalArea_UnkT10 { get; set; } = 150;
 
                 /// <summary>
-                /// Unknown.
+                /// Margin set B, downward.
                 /// </summary>
-                public float OperationalArea_UnkT14 { get; set; }
+                public float OperationalArea_UnkT14 { get; set; } = 150;
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public int OperationalArea_UnkT18 { get; set; }
+                // +18: no read in the OperationalArea getter unit (141579200..141579C80) or its consumers; 0 on all
+                // retail regions but one (m01_01_30_00, 1).
+                private int OperationalArea_UnkT18 { get; set; }
 
                 /// <summary>
                 /// Creates a OperationalArea with default values.
@@ -1858,7 +2032,8 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An AI destination point (CSMsbPointAiDest): found by the AI Lua bindings SearchAiDestinationPoint / Ex / Shoot
+            /// and claimed with ReserveAiDestinationPoint.
             /// </summary>
             public class AiTarget : Region
             {
@@ -1866,17 +2041,17 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Point type (AIDestPoint_Type: 0 Snipe, 1 Cover, 2 Shield, 3 Defence, 4 Search, 5 Shoot); a search matches this or UnkT01.
                 /// </summary>
                 public byte AiTarget_UnkT00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Secondary point type, matched the same way as UnkT00.
                 /// </summary>
                 public byte AiTarget_UnkT01 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// For Shoot points: entity ID of the target character, matched by SearchAiDestinationPointShoot.
                 /// </summary>
                 public int AiTarget_UnkT04 { get; set; }
 
@@ -1905,7 +2080,10 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// Wwise ambient sound area (namelist wwise環境音). While the listener is in one, its environment ID drives the
+            /// Wwise game parameters Env_Region_1st / Env_Region_2nd (type 0) or Env_Wind_1st / Env_Wind_2nd (type 1):
+            /// the sound object's callback 14163A800 (registered on the point repository) collects up to two IDs per type,
+            /// and 141643210 writes them through 141658A70 / 141658AA0 to RTPC slots 13-16 (range 0-99, 0 when absent).
             /// </summary>
             public class WwiseEnvironmentSound : Region
             {
@@ -1913,14 +2091,16 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Which pair of Wwise game parameters the region feeds: 0 Env_Region (regional ambience), 1 Env_Wind (wind).
+                /// Other values are ignored. The exe's MSB debug table calls it point_wwise_env_sound_env_type (環境タイプ).
                 /// </summary>
-                public byte WwiseEnvironmentSound_UnkT00 { get; set; }
+                public byte EnvType { get; set; }
 
                 /// <summary>
-                /// Unknown. May be: WwiseValuetoStrParam_RuntimeReflectTextType or WwiseValuetoStrParam_Material
+                /// The value written to the Env_Region / Env_Wind game parameter (clamped to 0-99). The exe's MSB debug table
+                /// calls it point_wwise_env_sound_env_id (環境ID).
                 /// </summary>
-                public byte WwiseEnvironmentSound_UnkT01 { get; set; }
+                public byte EnvID { get; set; }
 
                 /// <summary>
                 /// Creates an WwiseEnvironmentSound with default values.
@@ -1931,21 +2111,23 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    WwiseEnvironmentSound_UnkT00 = br.ReadByte();
-                    WwiseEnvironmentSound_UnkT01 = br.ReadByte();
+                    EnvType = br.ReadByte();
+                    EnvID = br.ReadByte();
                     br.AssertInt16(new short[1]);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteByte(WwiseEnvironmentSound_UnkT00);
-                    bw.WriteByte(WwiseEnvironmentSound_UnkT01);
+                    bw.WriteByte(EnvType);
+                    bw.WriteByte(EnvID);
                     bw.WriteInt16((short)0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// Generation bounds of the map's flying navigation (nav volume): the volume's grid is the box's world AABB
+            /// (exact in 14 of 18 retail maps). Not read by armoredcore6.exe (no typed lookup or collector for type 45).
+            /// No type data.
             /// </summary>
             public class NaviGeneration : Region
             {
@@ -1966,7 +2148,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The area FromSoftware's tools capture as a top-down image of the map (namelist 上面図撮影領域). Not read by the game.
             /// </summary>
             public class TopdownView : Region
             {
@@ -1987,7 +2169,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A region attached to a character's dummy poly (exe 141763310 / 1417631B0); its world transform follows the character.
             /// </summary>
             public class CharacterFollowing : Region
             {
@@ -1995,42 +2177,42 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Entity ID of the followed character (resolved like EMEVD IDs, 140AD4950).
                 /// </summary>
                 public int CharacterFollowing_UnkT00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Dummy poly ID on the character; if missing, the character's own transform is used.
                 /// </summary>
                 public int CharacterFollowing_UnkT04 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Offset X from the dummy poly, in its frame.
                 /// </summary>
                 public float CharacterFollowing_UnkT08 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Offset Y from the dummy poly, in its frame.
                 /// </summary>
                 public float CharacterFollowing_UnkT0C { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Offset Z from the dummy poly, in its frame.
                 /// </summary>
                 public float CharacterFollowing_UnkT10 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Rotation offset X from the dummy poly, in degrees.
                 /// </summary>
                 public float CharacterFollowing_UnkT14 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Rotation offset Y from the dummy poly, in degrees.
                 /// </summary>
                 public float CharacterFollowing_UnkT18 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Rotation offset Z from the dummy poly, in degrees.
                 /// </summary>
                 public float CharacterFollowing_UnkT1C { get; set; }
 
@@ -2067,7 +2249,10 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A volume that marks the navmesh faces inside it as Obstacle, Impassable or High Cost for enemy pathing.
+            /// At map load (exe 14143C3E0) each type-49 region with a Sphere, Cylinder or Box shape becomes a Havok
+            /// hkaiPointCloudSilhouetteGenerator (a navmesh cutter) keyed by RegionID; Change Area Enable State
+            /// (EMEVD 2003[1008]) flips its enabled flag (14155FAD0 → 1414180E0).
             /// </summary>
             public class NavmeshCostControl : Region
             {
@@ -2075,30 +2260,48 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown. Probably Navigation Weighting?
+                /// Read as a byte: 1 Obstacle (cutter material 0x8), 2 Impassable (0xFFFFFFFF, cut out), 3 High Cost
+                /// (0x200000); any other value builds no cutter. The same mapping as AssetGeometryParam navimeshFlag.
                 /// </summary>
-                public int NavmeshCostControl_UnkT00 { get; set; }
+                public byte NavmeshCostControl_UnkT00 { get; set; }
+
+                // +01..+03: never read (the loader reads only the byte at +00); 0 on every retail region.
+                private byte NavmeshCostControl_UnkT01 { get; set; }
+                private byte NavmeshCostControl_UnkT02 { get; set; }
+                private byte NavmeshCostControl_UnkT03 { get; set; }
 
                 /// <summary>
                 /// Creates an NavmeshCostControl with default values.
                 /// </summary>
-                public NavmeshCostControl() : base($"{nameof(Region)}: {nameof(NavmeshCostControl)}") { }
+                public NavmeshCostControl() : base($"{nameof(Region)}: {nameof(NavmeshCostControl)}")
+                {
+                    // Impassable, as on 218 of 227 retail regions (0 would build no cutter)
+                    NavmeshCostControl_UnkT00 = 2;
+                }
 
                 internal NavmeshCostControl(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    NavmeshCostControl_UnkT00 = br.ReadInt32();
+                    NavmeshCostControl_UnkT00 = br.ReadByte();
+                    NavmeshCostControl_UnkT01 = br.ReadByte();
+                    NavmeshCostControl_UnkT02 = br.ReadByte();
+                    NavmeshCostControl_UnkT03 = br.ReadByte();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(NavmeshCostControl_UnkT00);
+                    bw.WriteByte(NavmeshCostControl_UnkT00);
+                    bw.WriteByte(NavmeshCostControl_UnkT01);
+                    bw.WriteByte(NavmeshCostControl_UnkT02);
+                    bw.WriteByte(NavmeshCostControl_UnkT03);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// An unused arena area (namelist アリーナ制圧領域, "arena control area"). armoredcore6.exe has no typed read of
+            /// type 50 (no ptgetters getter; typerange 32 finds no point lookup or collector call with it). One retail
+            /// region (m01_40_00_00, Cylinder, Entity ID 0). The type data is one int, asserted 0.
             /// </summary>
             public class ArenaControl : Region
             {
@@ -2124,7 +2327,12 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An arena respawn point (namelist アリーナ出現位置, "arena appearance position"). The one reader is the
+            /// respawn picker 141112BC0: it collects every type-51 point (141571540 with 33h) whose map matches the
+            /// respawning character's and whose EntityID % 10000 is not 401..499, and sorts them into three buckets by
+            /// distance to the other characters (NetworkParam row 0 +6C ArenaEneNoRespawnDist, +70
+            /// ArenaFriPrioritizeDist, +74 ArenaFriNoRespawnDist). Caller 141111469 warps the character to the chosen
+            /// point's position and Y rotation + pi. The type data is one int, asserted 0.
             /// </summary>
             public class ArenaAppearance : Region
             {
@@ -2150,7 +2358,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A point on a garage camera lane (type 52). Points are chained by ChildRegionNames (the parent list holds the
+            /// reverse links); one point per lane has EntityID 101600 + the GarageCameraAnimParam laneCamPointIdx. Retail: 16 in
+            /// m00_10_00_00. The exe reader was not found (MSB Research.md §6b).
             /// </summary>
             public class GarageCamera : Region
             {
@@ -2158,12 +2368,12 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Not traced; one value per lane (-0.2 on lane 1, -1 elsewhere).
                 /// </summary>
                 public float GarageCamera_UnkT00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Not traced; one value per lane (2 on the high lanes 3 and 4, 3 elsewhere).
                 /// </summary>
                 public float GarageCamera_UnkT04 { get; set; }
 
@@ -2190,7 +2400,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An area AI characters can't jump into or out of (ジャンプエッジ通行制限領域). The AI jump-edge check
+            /// (140532860) refuses a jump whose two ends are split by an enabled region of this type (wrapper +60h == 0),
+            /// in the maps of both ends. No type data (TypeOffset 0 in retail).
             /// </summary>
             public class JumpEdgeRestriction : Region
             {
@@ -2211,7 +2423,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The origin of an arena cutscene (カットシーン再生ポイント, cutscene playback point): when the game plays an
+            /// arena or versus intro / outro cutscene it collects every enabled region of this type, takes the one whose
+            /// PlaybackPointID matches the requested ID, and plays the cutscene relative to its position and rotation.
             /// </summary>
             public class CutscenePlayback : Region
             {
@@ -2219,9 +2433,10 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Which cutscene request uses this point: 100 versus team A intro, 101 versus team B intro,
+                /// 200 single-player arena start and end. No other value is requested by the game.
                 /// </summary>
-                public int CutscenePlayback_UnkT00 { get; set; }
+                public int PlaybackPointID { get; set; }
 
                 /// <summary>
                 /// Creates an CutscenePlayback with default values.
@@ -2232,19 +2447,21 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    CutscenePlayback_UnkT00 = br.ReadInt32();
+                    PlaybackPointID = br.ReadInt32();
                     br.AssertInt32(new int[1]);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(CutscenePlayback_UnkT00);
+                    bw.WriteInt32(PlaybackPointID);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// An area where the map's fall prevention walls (the f collision files) are left out (落下防止壁削除).
+            /// Not read by the game (no typed getter, no 37h type test in either .text section); most likely an input to
+            /// the offline wall generator, like ER's FallPreventionRemoval. Type data: two ints, asserted 0.
             /// </summary>
             public class FallPreventionWallRemoval : Region
             {
@@ -2272,7 +2489,10 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A jump pad area. Condition switch 1407D6AC0 case 22 (category 39) asks whether the character is inside
+            /// any region of this type; jump state 138 (高度指定ジャンプ（マップ指定）) takes the first one in repo order
+            /// holding the character (1407AA210 / visitor 14079F3B0) and passes JumpSpecifyAltParamID to the jump
+            /// setup 14083C460. The enable flag (wrapper +60h) is not read.
             /// </summary>
             public class BigJump : Region
             {
@@ -2280,7 +2500,8 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// JumpSpecifyAltParam row for the jump; a row field below 0 keeps the normal jump value, a missing
+                /// row keeps all of them.
                 /// </summary>
                 public int JumpSpecifyAltParamID { get; set; }
 
@@ -2305,7 +2526,10 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Other.
+            /// A general-purpose region for event scripts (type -1). The exe has no type-specific code for it: no typed
+            /// getter, and no lookup or collector asks for type -1. It is reached through its entity ID / groups (EMEVD
+            /// 3[2] areas, 2004[41] warps, 2000[7] event arguments, 2006[3] SFX...) or by name from Generator,
+            /// PatrolRoute and MapGimmick events. 26 retail regions carry 8 zero bytes of type data, kept for the round trip.
             /// </summary>
             public class Other : Region
             {

@@ -6,173 +6,173 @@
   "Fields": [
     {
       "Field": "logicId",
-      "Name": "",
+      "Name": "Logic ID",
       "Description": "Determines what logic script the Npc uses"
     },
     {
       "Field": "battleGoalID",
-      "Name": "",
+      "Name": "Battle Goal ID",
       "Description": "Determines what battle script the Npc uses"
     },
     {
       "Field": "eye_dist_perceive",
-      "Name": "",
+      "Name": "Vision - Distance (Recognition)",
       "Description": "Visual search range (recognition)"
     },
     {
       "Field": "eye_ang_upper_perceive",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Recognition)",
       "Description": "View range upward angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_bottom_perceive",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Recognition)",
       "Description": "View range downward angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_left_perceive",
-      "Name": "",
+      "Name": "Vision - Left Angle (Recognition)",
       "Description": "View range left angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_right_perceive",
-      "Name": "",
+      "Name": "Vision - Right Angle (Recognition)",
       "Description": "View range right angle (deg) (recognition)"
     },
     {
       "Field": "eye_BackOffsetDist_perceive",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (recognition)"
+      "Name": "Vision - Origin Back Offset (Recognition)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_perceive",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (recognition)"
+      "Name": "Vision - Cut Distance (Recognition)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "corpse_eye_dist_rate",
-      "Name": "",
-      "Description": "Search range when searching for corpses. Multiples eye_dist_normal"
+      "Name": "Vision - Corpse Search Distance Rate",
+      "Description": "Sight range when searching for corpses, as a percentage of Vision - Distance (Normal)."
     },
     {
       "Field": "CorpseTargetForgetTime",
-      "Name": "",
-      "Description": "Time to forget the corpse target."
+      "Name": "Corpse - Search Forget Time",
+      "Description": "Seconds before a corpse target is forgotten."
     },
     {
       "Field": "BackHomeLife_OnHitEneWal",
-      "Name": "",
-      "Description": ""
+      "Name": "Back Home Time on Touching Enemy Wall",
+      "Description": "When the NPC hits an enemy wall (a boundary that blocks enemies), the common AI scripts make it return home for this many seconds. 0: no reaction."
     },
     {
       "Field": "SightTargetForgetTime",
-      "Name": "",
+      "Name": "Vision - Search Forget Time",
       "Description": "Time to forget the visual target."
     },
     {
       "Field": "idAttackCannotMove",
-      "Name": "",
+      "Name": "Blocked Movement - Attack ID",
       "Description": "Animation that plays when the Npc cannot move passed on object"
     },
     {
       "Field": "ear_dist",
-      "Name": "",
+      "Name": "Listen - Distance",
       "Description": "Hearing distance, if an AI sound is within the hearing radius the enemy will hear the sound"
     },
     {
       "Field": "callHelp_ActionAnimId",
-      "Name": "",
+      "Name": "Call Help - Reply Action ID",
       "Description": "Action played when responding"
     },
     {
       "Field": "callHelp_CallActionId",
-      "Name": "",
+      "Name": "Call Help - Call Action ID",
       "Description": "Action played when calling friends"
     },
     {
       "Field": "eye_dist_normal",
-      "Name": "",
+      "Name": "Vision - Distance (Normal)",
       "Description": "Visual search range (normal)"
     },
     {
       "Field": "BackHome_GuardActId",
-      "Name": "",
-      "Description": ""
+      "Name": "Guard action ID when returning home",
+      "Description": "Action number to perform when looking at the target when returning home (intended for use in guarding, 0 disables)"
     },
     {
       "Field": "ear_soundcut_dist",
-      "Name": "",
+      "Name": "Listen - Sound Cutoff Distance",
       "Description": "Distance at which to reduce the size of the sound source. Sounds below this distance will not be heard."
     },
     {
       "Field": "nose_dist",
-      "Name": "",
+      "Name": "Smell - Distance",
       "Description": "Npc will enter combat when an enemy is within this range"
     },
     {
       "Field": "maxBackhomeDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Retreat Home - Max Distance",
+      "Description": "Metres from home (or its move point) beyond which the NPC stops fighting and goes home; with Back to Home Stuck Act 1 it walks back and fades to its start position. 9999: effectively never. A SpEffect can override it."
     },
     {
       "Field": "backhomeDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Retreat Home - Distance",
+      "Description": "Metres from home beyond which the NPC only keeps fighting targets within Retreat Home - Battle Distance; otherwise it returns or does its failed-path action. A SpEffect can override it."
     },
     {
       "Field": "backhomeBattleDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Retreat Home - Battle Distance",
+      "Description": "Beyond Retreat Home - Distance, the NPC still fights a target closer than this many metres. A SpEffect can override it."
     },
     {
       "Field": "nonBattleActLife",
-      "Name": "",
-      "Description": ""
+      "Name": "Non-Battle Act Duration when in Combat",
+      "Description": "Seconds of non-battle behaviour (going home) the common AI scripts run when the NPC gives up beyond Retreat Home - Max Distance."
     },
     {
       "Field": "BackHome_LookTargetTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Retreat Home - Look for Target Time",
+      "Description": "Seconds to keep watching the target while returning home. Available to scripts (GetExcelParam) but no Elden Ring script reads it; no other reader found."
     },
     {
       "Field": "BackHome_LookTargetDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Retreat Home - Look for Target Distance",
+      "Description": "Distance (m) within which the NPC watches the target while returning home. Available to scripts (GetExcelParam) and overridable by a SpEffect, but no Elden Ring script reads it."
     },
     {
       "Field": "SoundTargetForgetTime",
-      "Name": "",
-      "Description": "Time to forget the sound target."
+      "Name": "Listen - Search Forget Time",
+      "Description": "Seconds before a heard sound target is forgotten."
     },
     {
       "Field": "BattleStartDist",
-      "Name": "",
+      "Name": "Battle - Start Distance",
       "Description": "Combat start distance, must but within the vision cone"
     },
     {
       "Field": "callHelp_MyPeerId",
-      "Name": "",
+      "Name": "Call Help - My Peer ID",
       "Description": "Your friend group id"
     },
     {
       "Field": "callHelp_CallPeerId",
-      "Name": "",
+      "Name": "Call Help - Call Peer ID",
       "Description": "Companion group ID to call friends"
     },
     {
       "Field": "targetSys_DmgEffectRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Target System - Damage Effect Rate",
+      "Description": "Percentage of the damage taken from a character that counts toward choosing it as the target. 100: full; 0: damage doesn't affect targeting."
     },
     {
       "Field": "TeamAttackEffectivity",
-      "Name": "",
+      "Name": "Team Attack Effectivity",
       "Description": "A value for determining the number of simultaneous attackers in a team. Each enemy adds their value to a pool and when that value exceeds 100 Npc aggresion is reduced via AI"
     },
     {
       "Field": "useWanderedOffPathInterrupt",
-      "Name": "",
-      "Description": ""
+      "Name": "Use Off-Path Interrupt",
+      "Description": "ON: raises an interrupt in the AI script when the NPC leaves its path and re-paths more than a set number of times within a set period."
     },
     {
       "Field": "pad8",
@@ -181,113 +181,113 @@
     },
     {
       "Field": "disableDark",
-      "Name": "",
-      "Description": "Sight and Battle start disatnce will not be affected by darkness?"
+      "Name": "Disable Darkness Modifier",
+      "Description": "ON: sight range and battle start distance are not affected by darkness."
     },
     {
       "Field": "goalAction_ToCautionIndicationTarget",
-      "Name": "",
+      "Name": "Goal Action - To Caution (Presence)",
       "Description": "Goal action: The target became alert due to the detection of the presence position."
     },
     {
       "Field": "callHelp_CallValidMinDistTarget",
-      "Name": "",
+      "Name": "Call Help - Valid Target Min Distance",
       "Description": "If it's closer than this value, you can't call a friend."
     },
     {
       "Field": "callHelp_CallValidRange",
-      "Name": "",
+      "Name": "Call Help - Valid Target Range",
       "Description": "If the friend is farther than this value, it will not be called."
     },
     {
       "Field": "callHelp_ForgetTimeByArrival",
-      "Name": "",
-      "Description": "Time to respond"
+      "Name": "Call Help - Forget Time by Arrival",
+      "Description": "Seconds after answering a call for help before the NPC forgets it."
     },
     {
       "Field": "callHelp_MinWaitTime",
-      "Name": "",
+      "Name": "Call Help - Min Wait Time",
       "Description": "Minimum time in the first waiting goal of the responding goal [101=>10.1sec]"
     },
     {
       "Field": "callHelp_MaxWaitTime",
-      "Name": "",
+      "Name": "Call Help - Max Wait Time",
       "Description": "Maximum time in first waiting goal of responding goal [101=>10.1sec]"
     },
     {
       "Field": "goalAction_ToCaution",
-      "Name": "",
+      "Name": "Goal Action - To Caution (Sound)",
       "Description": "Goal Action: The target is alerted by normal sound detection."
     },
     {
       "Field": "goalAction_ToFind",
-      "Name": "",
+      "Name": "Goal Action - To Search (Sound)",
       "Description": "Goal Action: Target is spotted"
     },
     {
       "Field": "callHelp_ReplyBehaviorType",
-      "Name": "",
+      "Name": "Call Help - Reply Behavior Type",
       "Description": "Action type to target position after response"
     },
     {
       "Field": "disablePathMove",
-      "Name": "",
-      "Description": "Ignore navmesh, even if one is present?"
+      "Name": "Disable Path Move",
+      "Description": "ON: when ordered to move along a path, the NPC moves straight toward its destination instead of following the path."
     },
     {
       "Field": "skipArrivalVisibleCheck",
-      "Name": "",
-      "Description": "Do you want to skip arrival determination by line of sight? When set to On, arrival judgment is performed even if the line of sight is not passing."
+      "Name": "Skip Arrival Visibility Check",
+      "Description": "ON: arrival is judged even without line of sight to the destination."
     },
     {
       "Field": "thinkAttr_doAdmirer",
-      "Name": "",
-      "Description": ""
+      "Name": "Think Attribute - Do Admirer",
+      "Description": "When on, the NPC takes part in surrounding the target (admirer role) instead of always attacking; read by many battle scripts through GetExcelParam and DoAdmirer_ThinkAttr."
     },
     {
       "Field": "enableNaviFlg_Edge",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Edge",
+      "Description": "Meant to allow navmesh cliff edges."
     },
     {
       "Field": "enableNaviFlg_LargeSpace",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Large Space",
+      "Description": "Meant to allow wide-space navmesh."
     },
     {
       "Field": "enableNaviFlg_Ladder",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Ladder",
+      "Description": "When on, the NPC may path over ladders and periodically looks for ladders to use."
     },
     {
       "Field": "enableNaviFlg_Hole",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Hole",
+      "Description": "Meant to allow navmesh holes."
     },
     {
       "Field": "enableNaviFlg_Door",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Door",
+      "Description": "Meant to allow navmesh doors."
     },
     {
       "Field": "enableNaviFlg_InSideWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Ignore Navmesh Wall",
+      "Description": "Meant to allow navmesh inside walls."
     },
     {
       "Field": "enableNaviFlg_Underfloor",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Underfloor",
+      "Description": "ON: the NPC can pass navmesh nodes flagged Underfloor. Default: OFF."
     },
     {
       "Field": "enableNaviFlg_Edge_Ordinary",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Cliff Edge",
+      "Description": "Meant to allow cliff edges outside battle."
     },
     {
       "Field": "enableNaviFlg_Jump",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Jump",
+      "Description": "ON: the NPC can pass navmesh nodes flagged Jump. Default: OFF."
     },
     {
       "Field": "enableNaviFlg_pad",
@@ -301,88 +301,88 @@
     },
     {
       "Field": "eye_ang_upper_normal",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Normal)",
       "Description": "View range upward angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_bottom_normal",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Normal)",
       "Description": "View range downward angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_left_normal",
-      "Name": "",
+      "Name": "Vision - Left Angle (Normal)",
       "Description": "View range left angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_right_normal",
-      "Name": "",
+      "Name": "Vision - Right Angle (Normal)",
       "Description": "View range right angle (deg) (normal)"
     },
     {
       "Field": "aroundTargetIncrementPoint",
-      "Name": "",
+      "Name": "Discovery Points per Second (Peripheral)",
       "Description": "The amount of discovery points incremented every second when you are in the peripheral vision cone"
     },
     {
       "Field": "platoonReplyTime",
-      "Name": "",
+      "Name": "Platoon - Reply Time",
       "Description": "Platoon reaction delay time [sec]"
     },
     {
       "Field": "platoonReplyAddRandomTime",
-      "Name": "",
+      "Name": "Platoon - Reply Add Random Time",
       "Description": "Platoon reaction additional random time [sec]"
     },
     {
       "Field": "eye_dist_around",
-      "Name": "",
+      "Name": "Vision - Distance (Peripheral)",
       "Description": "Visual search range (peripheral)"
     },
     {
       "Field": "eye_ang_upper_around",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Peripheral)",
       "Description": "View range upward angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_bottom_around",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Peripheral)",
       "Description": "View range downward angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_left_around",
-      "Name": "",
+      "Name": "Vision - Left Angle (Peripheral)",
       "Description": "View range left angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_right_around",
-      "Name": "",
+      "Name": "Vision - Right Angle (Peripheral)",
       "Description": "View range right angle (deg) (peripheral)"
     },
     {
       "Field": "eye_BackOffsetDist_around",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (peripheral)"
+      "Name": "Vision - Origin Back Offset (Peripheral)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_around",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (peripheral)"
+      "Name": "Vision - Cut Distance (Peripheral)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "ignoreStealthTime",
-      "Name": "",
+      "Name": "Vision - Forced Target Recognition Time",
       "Description": "Disable the target's stealth function (line-of-sight raycast check, visual cut) until you lose sight of the enemy continuously for the set time. [sec]"
     },
     {
       "Field": "IndicationTargetForgetTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Presence - Search Forget Time",
+      "Description": "Seconds before a sensed presence position is forgotten."
     },
     {
       "Field": "IndicationTargetIncrementPoint",
-      "Name": "",
-      "Description": ""
+      "Name": "Presence - Discovery Points per Second",
+      "Description": "Discovery points gained per second from a sensed presence position."
     },
     {
       "Field": "pad4",
@@ -391,22 +391,22 @@
     },
     {
       "Field": "eye_BackOffsetDist_normal",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (normal)"
+      "Name": "Vision - Origin Back Offset (Normal)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_normal",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (normal)"
+      "Name": "Vision - Cut Distance (Normal)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "actTypeOnFailedPath",
-      "Name": "",
+      "Name": "Act Type on Failed Path",
       "Description": "Default action type to be performed when reaching the end point of the alternative path when the path search fails"
     },
     {
       "Field": "goalAction_ToCautionImportant",
-      "Name": "",
+      "Name": "Goal Action - Target Alerted by Important Sound",
       "Description": "Goal action: The target became alert due to the detection of an important sound."
     },
     {
@@ -416,13 +416,13 @@
     },
     {
       "Field": "actTypeOnNonBtlFailedPath",
-      "Name": "",
+      "Name": "Act Type on Non-BTL Failed Path",
       "Description": "When the target is [None], the action to take after rewriting the current location to the nest"
     },
     {
       "Field": "skipRaycastWhenAroundSearch",
-      "Name": "",
-      "Description": ""
+      "Name": "Vision - Skip Raycast (Peripheral)",
+      "Description": "ON: peripheral vision search does not use a line-of-sight raycast."
     },
     {
       "Field": "pad7",
@@ -431,28 +431,28 @@
     },
     {
       "Field": "goalAction_ToCautionCorpseTarget",
-      "Name": "",
+      "Name": "Goal Action - To Caution (Corpse)",
       "Description": "Goal Action: Target is put on alert due to the discovery of a dead body"
     },
     {
       "Field": "disableLocalSteering",
-      "Name": "",
+      "Name": "Disable Local Steering",
       "Description": "Disables an Npc's ability to move around other Npc's"
     },
     {
       "Field": "goalAction_ToDisappear",
-      "Name": "",
-      "Description": "Goal Action: Lost Target"
+      "Name": "Goal Action - Target Lost",
+      "Description": "What the AI does when the NPC loses sight of its target."
     },
     {
       "Field": "changeStateAction_ToNormal",
-      "Name": "",
+      "Name": "Change State Action - To Normal",
       "Description": "Action when transitioning to normal state"
     },
     {
       "Field": "MemoryTargetForgetTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Time to Forget Target",
+      "Description": "Seconds before a remembered (no longer perceived) target is forgotten."
     },
     {
       "Field": "pad3",

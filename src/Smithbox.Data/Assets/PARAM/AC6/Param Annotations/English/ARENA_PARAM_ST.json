@@ -12,7 +12,7 @@
     {
       "Field": "category",
       "Name": "Display Category",
-      "Description": "Display tab"
+      "Description": "Arena list this opponent appears in, which also picks the list's header text."
     },
     {
       "Field": "reserved",
@@ -22,12 +22,12 @@
     {
       "Field": "rewardTokenID",
       "Name": "Reward Token ID",
-      "Description": "ID of reward parts token"
+      "Description": "PartsTokenParam ID granted the first time this opponent is defeated, and shown as the reward in the arena menu. 0: none."
     },
     {
       "Field": "rankTextID",
       "Name": "Rank Text ID",
-      "Description": "Menu text ID for rank display"
+      "Description": "Menu text ID shown as the rank."
     },
     {
       "Field": "ranker_accountParamID",
@@ -42,22 +42,22 @@
     {
       "Field": "ranker_npcParamID",
       "Name": "NPC Param ID",
-      "Description": "NpcParam row ID; opponent's stats."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "ranker_thinkParamID",
       "Name": "NPC Think Param ID",
-      "Description": "NpcThinkParam row ID; opponent's AI."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "firstReward_cash",
       "Name": "Initial COAM Reward",
-      "Description": "Money granted on first completion."
+      "Description": "Money paid and shown as the reward for the first win against this opponent."
     },
     {
       "Field": "firstReward_osExp",
       "Name": "Initial OST Reward",
-      "Description": "OS Tuning reward granted on first completion."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "firstReward_reserved",
@@ -67,12 +67,12 @@
     {
       "Field": "rematchReward_cash",
       "Name": "Repeat COAM Reward",
-      "Description": "Money granted on repeat completions."
+      "Description": "Money paid and shown as the reward for later wins against this opponent."
     },
     {
       "Field": "rematchReward_osExp",
       "Name": "Repeat OST Reward",
-      "Description": "OS Tuning reward granted on repeat completions."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "rematchReward_reserved",
@@ -92,7 +92,7 @@
     {
       "Field": "rankIconID",
       "Name": "Rank Texture ID",
-      "Description": "Texture ID defined in the SB_ArenaRank layout."
+      "Description": "Rank icon ID: texture ID defined in the SB_ArenaRank layout."
     },
     {
       "Field": "endCutsceneId",

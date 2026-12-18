@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>12</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Configurations>Debug;Release;Debug-linux;Release-linux</Configurations>
+    <Configurations>Debug-win;Release-win;Debug-linux;Release-linux;Debug-osx;Release-osx;Debug;Release</Configurations>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.StartsWith('Debug'))">
@@ -18,19 +18,43 @@
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$(Configuration.EndsWith('-linux')) Or !$(Configuration.Contains('-'))">
+  <PropertyGroup Condition="$(Configuration.EndsWith('-win')) Or !$(Configuration.Contains('-'))">
+    <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(Configuration.EndsWith('-linux'))">
     <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(Configuration.EndsWith('-osx'))">
+    <DefineConstants>$(DefineConstants);OSX</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\SoulsFormats\SoulsFormats\Andre.SoulsFormats.csproj" />
     <ProjectReference Include="..\Andre.Core\Andre.Core.csproj" />
+    <None Remove="bhd5_decrypt_rust.dll" />
   </ItemGroup>
 
-  <!-- Optional fast native RSA decryption for BHD5 archives.
-       The Rust source lives under native/bhd5-decrypt-rust/ and can be built
-       for Linux with cargo (release profile), then place
-       libbhd5_decrypt_rust.so next to the Smithbox executable.
-       When the library is absent the managed DecryptSlow fallback is used. -->
+  <!-- The native BHD decryptor is a Windows DLL and is only used on Windows (BinderArchive falls back to managed code) -->
+  <ItemGroup Condition="$(Configuration.EndsWith('-win')) Or !$(Configuration.Contains('-'))">
+    <AdditionalFiles Include="bhd5_decrypt_rust.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </AdditionalFiles>
+  </ItemGroup>
+
+  <!-- Copies the Rust dll from the cargo target dir to the base dir, if it exists -->
+  <Target Name="CopyRustDllIfPresent" BeforeTargets="Build">
+    <PropertyGroup>
+      <RustTargetDir>native\bhd5-decrypt-rust\target\release\</RustTargetDir>
+      <RustDllPath>$(RustTargetDir)bhd5_decrypt_rust.dll</RustDllPath>
+    </PropertyGroup>
+    
+    <ItemGroup>
+      <RustDll Include="$(RustDllPath)" Condition="Exists('$(RustDllPath)')" />
+    </ItemGroup>
+    
+    <Copy SourceFiles="@(RustDll)" DestinationFolder="$(MSBuildProjectDirectory)" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

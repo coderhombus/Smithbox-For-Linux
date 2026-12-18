@@ -19,6 +19,10 @@ public class FileViewHandler
     public FileEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("FileBrowserView");
+
     public FileEditorView ViewToClose = null;
 
     public FileViewHandler(FileBrowserScreen editor, ProjectEntry project)
@@ -34,13 +38,13 @@ public class FileViewHandler
 
     public void DisplayMenu()
     {
-        if (ImGui.MenuItem("Add New View", false))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_New_View")}##addNewView", false))
         {
             AddView();
         }
 
         var canClose = CountViews() > 1;
-        if (ImGui.MenuItem("Close Current View", false, canClose))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_Current_View")}##closeCurrentView", false, canClose))
         {
             if (CountViews() > 1)
             {
@@ -73,6 +77,7 @@ public class FileViewHandler
             FileViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -111,23 +116,23 @@ public class FileViewHandler
                 continue;
             }
 
-            var displayTitle = "Active View";
+            var displayTitle = LOC.Get("EDITOR_Active_View");
 
             if (view != activeView)
             {
-                displayTitle = "Inactive View";
+                displayTitle = LOC.Get("EDITOR_Inactive_View");
             }
 
             displayTitle = $"{displayTitle} [{view.ViewIndex}]";
 
-            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f), ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f) * DPI.UIScale(), ImGuiCond.FirstUseEver);
 
             if (CountViews() == 1)
             {
-                displayTitle = "Active View";
+                displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_FileBrowser);
             if (ImGui.Begin($@"{displayTitle}###FileBrowserView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -138,7 +143,7 @@ public class FileViewHandler
 
                 if (ImGui.BeginPopupContextItem())
                 {
-                    if (ImGui.MenuItem("Add View"))
+                    if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_View")}##addView"))
                     {
                         AddNewView = true;
                     }
@@ -146,17 +151,21 @@ public class FileViewHandler
                     // Don't let the user close if their is only 1 view
                     if (CountViews() > 1)
                     {
-                        if (ImGui.MenuItem("Close View"))
+                        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_View")}##closeView"))
                         {
                             ViewToClose = view;
                         }
                     }
 
-                    ImGui.EndMenu();
+                    ImGui.EndPopup();
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_fileBrowser_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_FileBrowserView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

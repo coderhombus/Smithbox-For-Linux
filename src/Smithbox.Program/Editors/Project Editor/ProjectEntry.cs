@@ -1,17 +1,20 @@
-﻿using Hexa.NET.ImGui;
-using Microsoft.Extensions.Logging;
+﻿#nullable enable
 using StudioCore.Editors.Common;
 using StudioCore.Editors.GparamEditor;
+using StudioCore.Editors.BehaviorEditor;
+using StudioCore.Editors.EmevdEditor;
+using StudioCore.Editors.EsdEditor;
+using StudioCore.Editors.FxEditor;
+using StudioCore.Editors.HavokEditor;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.MaterialEditor;
+using StudioCore.Utilities;
+using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ModelEditor;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Editors.TextEditor;
 using StudioCore.Logger;
-using StudioCore.Utilities;
-using System;
-using System.IO;
-using System.Threading.Tasks;
+using StudioCore.Renderer;
 using Veldrid;
 using Veldrid.Sdl2;
 
@@ -19,11 +22,16 @@ namespace StudioCore.Application;
 
 public class ProjectEntry
 {
-    public ProjectDescriptor Descriptor;
+    // Filled when the project is created or loaded, before any use
+    public ProjectDescriptor Descriptor = null!;
 
-    public ProjectVFS VFS;
-    public ProjectFileLocator Locator;
-    public ProjectEditorHandler Handler;
+    /// <summary>What sets the project's game apart (its file layout and so on)</summary>
+    public GameProfile Profile => GameProfile.For(Descriptor.ProjectType);
+
+    // Created by project initialization; null before it and after Dispose (callers check Initialized)
+    public ProjectVFS VFS = null!;
+    public ProjectFileLocator Locator = null!;
+    public ProjectEditorHandler Handler = null!;
 
     // State
     public bool Initialized = false;
@@ -33,6 +41,18 @@ public class ProjectEntry
 
     public bool IsSelected = false;
 
+    /// <summary>
+    /// Initialized only for another project's comparison data (see <see cref="ProjectOrchestrator.LoadAuxiliaryProject"/>),
+    /// with only some of its editors. Not offered as an open project.
+    /// </summary>
+    public bool IsAuxiliary = false;
+
+    /// <summary>
+    /// Fully loaded and listed under Active Projects. Several projects can be active at once; the selected one is
+    /// the one the editors show.
+    /// </summary>
+    public bool IsActive => Initialized && !IsAuxiliary;
+
     public int AutomaticSaveInterval = 60;
     public DateTime _nextAutoSaveTime = DateTime.MinValue;
 
@@ -40,58 +60,41 @@ public class ProjectEntry
 
     public void Draw(GraphicsDevice device, CommandList cl)
     {
-        if (Handler != null)
+        // The Project Editor covers the host area, so the last editor's viewport would render unseen behind it
+        var editorShown = Smithbox.Orchestrator?.ResolveActiveEditor() != null;
+
+        if (Handler != null && !editorShown)
         {
-            if (Handler.MapEditorStub != null)
-                Handler.MapEditorStub.Draw(device, cl);
+            ModelPreviewCache.Draw(this);
+            MeshPreviewRenderer.Draw();
+        }
+        else if (Handler != null)
+        {
+            EditorStub.Draw(Handler, device, cl);
 
-            if (Handler.ModelEditorStub != null)
-                Handler.ModelEditorStub.Draw(device, cl);
-
-            if (Handler.AnimEditorStub != null)
-                Handler.AnimEditorStub.Draw(device, cl);
+            ModelPreviewCache.Draw(this);
+            MeshPreviewRenderer.Draw();
         }
     }
 
-    public unsafe void Update(float dt)
+    /// <param name="activeEditor">The editor the editor host shows, or null when the Project Editor is shown</param>
+    /// <param name="commands">This frame's editor command, already used to pick <paramref name="activeEditor"/></param>
+    public void Update(float dt, EditorEntry? activeEditor, string[]? commands)
     {
-        var commands = EditorCommandQueue.GetNextCommand();
-
-        if (Handler != null)
+        // Only the shown editor is drawn, as only the selected tab was when the editors were docked tabs
+        if (Handler != null && activeEditor != null)
         {
-            if (Handler.MapEditorStub != null)
-                Handler.MapEditorStub.Display(dt, commands);
-
-            if (Handler.ModelEditorStub != null)
-                Handler.ModelEditorStub.Display(dt, commands);
-
-            if (Handler.TextEditorStub != null)
-                Handler.TextEditorStub.Display(dt, commands);
-
-            if (Handler.ParamEditorStub != null)
-                Handler.ParamEditorStub.Display(dt, commands);
-
-            if (Handler.GparamEditorStub != null)
-                Handler.GparamEditorStub.Display(dt, commands);
-
-            if (Handler.MaterialEditorStub != null)
-                Handler.MaterialEditorStub.Display(dt, commands);
-
-            if (Handler.TextureViewerStub != null)
-                Handler.TextureViewerStub.Display(dt, commands);
-
-            if (Handler.FileBrowserStub != null)
-                Handler.FileBrowserStub.Display(dt, commands);
-
-            if (Handler.AnimEditorStub != null)
-                Handler.AnimEditorStub.Display(dt, commands);
-
-            if (Handler.MapDataEditorStub != null)
-                Handler.MapDataEditorStub.Display(dt, commands);
+            activeEditor.Display(Handler, dt, commands);
         }
 
+        // Map and model loads run in the background: their queues and finished selections are handled whichever
+        // editor is shown
+        Handler?.MapEditor?.ProcessLoadQueues();
+        Handler?.ModelEditor?.ProcessLoadQueues();
+        Handler?.TimeActEditor?.ProcessLoadQueues();
+
         // Auto-Save
-        AutomaticSaveInterval = (int)CFG.Current.Project_Automatic_Save_Interval;
+        AutomaticSaveInterval = (int)CFG.Current.Project.Project_Automatic_Save_Interval;
 
         // Do this so we don't auto-save at init
         if (!AutomaticSaveSetup)
@@ -110,43 +113,78 @@ public class ProjectEntry
     {
         if (Handler != null)
         {
-            if (Handler.MapEditorStub != null)
-                Handler.MapEditorStub.EditorResized(window, device);
-
-            if (Handler.ModelEditorStub != null)
-                Handler.ModelEditorStub.EditorResized(window, device);
-
-            if (Handler.AnimEditorStub != null)
-                Handler.AnimEditorStub.EditorResized(window, device);
+            EditorStub.EditorResized(Handler, window, device);
         }
     }
 
+    /// <summary>
+    /// Checks the descriptor can be initialized, logging why not.
+    /// </summary>
+    public bool ValidateForInit()
+    {
+        return ValidateForInit(out _);
+    }
+
+    /// <param name="reason">Why the project can't be initialized, or null if it can.</param>
+    public bool ValidateForInit([System.Diagnostics.CodeAnalysis.NotNullWhen(false)] out string? reason)
+    {
+        reason = null;
+
+        if (Descriptor.ProjectType is ProjectType.Undefined)
+            reason = LOC.Get("PROJECT_Setup_Failed_Init_Undefined_Type");
+        else if (!Directory.Exists(Descriptor.ProjectPath))
+            reason = LOC.Get("PROJECT_Setup_Failed_Init_Bad_Project_Path", Descriptor.ProjectPath);
+        else if (!Directory.Exists(Descriptor.DataPath))
+            reason = LOC.Get("PROJECT_Setup_Failed_Init_Bad_Data_Path", Descriptor.DataPath);
+
+        if (reason == null)
+            return true;
+
+        Smithbox.LogError(this, reason, LogPriority.High);
+
+        return false;
+    }
+
+    // One initialization at a time: a second one (Param Compare picked twice, a compare and a merge on the same
+    // project, Load clicked during a compare load) disposed and replaced VFS/Handler under the first, which then
+    // filled the new handler or read a disposed file system. The second now waits for the first, then runs.
+    private readonly SemaphoreSlim _initGate = new(1, 1);
+
     public async Task<bool> Init(Action<ProjectLoadProgress> reportProgress, bool silent = false, ProjectInitType initType = ProjectInitType.ProjectDefined)
     {
-        // Sanity checks
-        if(Descriptor.ProjectType is ProjectType.Undefined)
+        await _initGate.WaitAsync();
+
+        try
         {
-            Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Undefined_Type"));
-
-            return false;
+            return await InitCore(reportProgress, silent, initType);
         }
-
-        if(!Directory.Exists(Descriptor.ProjectPath))
+        finally
         {
-            Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Bad_Project_Path", Descriptor.ProjectPath));
-
-            return false;
+            _initGate.Release();
         }
+    }
 
-        if (!Directory.Exists(Descriptor.DataPath))
-        {
-            Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Bad_Data_Path", Descriptor.DataPath));
-
+    private async Task<bool> InitCore(Action<ProjectLoadProgress> reportProgress, bool silent, ProjectInitType initType)
+    {
+        if (!ValidateForInit())
             return false;
-        }
+
+        // Re-initializing (a reload, or an auxiliary project loaded again) replaces the previous parts, so release them
+        Dispose();
 
         Initialized = false;
         IsInitializing = true;
+
+        // Everything above stays on the caller's thread: Dispose releases the previous editors' viewports, GPU meshes,
+        // audio device and preview cache, which belong to the main thread. The rest (constructing the parts, mounting
+        // the game archives) is file work, and ran on the UI thread until the first real await, freezing the program
+        // while the archive headers were read. Nothing draws or updates this project until Initialized is set, and
+        // the work that has to happen on the main thread afterwards already goes through RunOnMainThread.
+        await Task.Yield();
+
+        // Project load log (LoadTrace): kept on disk, so a load that closes the program still shows where it stopped
+        var traceName = $"Project \"{Descriptor.ProjectName}\" ({Descriptor.ProjectType}, {initType}{(silent ? ", silent" : "")})";
+        LoadTrace.Write($"{traceName}: init start");
 
 
         VFS = new(this);
@@ -172,13 +210,21 @@ public class ProjectEntry
             });
         }
 
+        LoadTrace.Write($"{traceName}: VFS start");
+
         try
         {
             VFS.Initialize();
         }
         catch (Exception e)
         {
+            // Without a file system every later stage fails and the editors open empty, so the load is reported as
+            // failed (the caller shows the failure popup) instead of carrying on
             Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Failed_VFS_Setup"), e);
+            LoadTrace.Write($"{traceName}: VFS threw {e.GetType().Name}: {e.Message}");
+
+            IsInitializing = false;
+            return false;
         }
 
         if (!silent)
@@ -193,7 +239,7 @@ public class ProjectEntry
 
         try
         {
-            Handler.InitStubs();
+            Handler.InitHost();
         }
         catch (Exception e)
         {
@@ -209,6 +255,8 @@ public class ProjectEntry
                 Percent = 0.2f
             });
         }
+
+        LoadTrace.Write($"{traceName}: locator start");
 
         try
         {
@@ -231,14 +279,24 @@ public class ProjectEntry
             });
         }
 
+        LoadTrace.Write($"{traceName}: data start");
+        LoadTrace.StartMemorySampling();
+
         try
         {
             await Handler.InitializeData(initType, silent);
         }
         catch (Exception e)
         {
+            LoadTrace.Write($"{traceName}: data threw {e.GetType().Name}: {e.Message}");
             Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Failed_Project_Data_Setup"), e);
         }
+        finally
+        {
+            LoadTrace.StopMemorySampling();
+        }
+
+        LoadTrace.Write($"{traceName}: editors start");
 
         IsLoadingData = false;
         IsCreatingEditors = true;
@@ -266,6 +324,8 @@ public class ProjectEntry
         Initialized = true;
         IsInitializing = false;
 
+        LoadTrace.Write($"{traceName}: init done");
+
         if (!silent)
         {
             reportProgress?.Invoke(new()
@@ -279,12 +339,151 @@ public class ProjectEntry
         return true;
     }
 
+    #region Unsaved Changes
+    /// <summary>
+    /// The alias types changed in the Project Metadata editor since they were last saved. Set by
+    /// <see cref="ProjectAliasMenu"/>, which saves one alias type at a time.
+    /// </summary>
+    public HashSet<ProjectAliasType> UnsavedAliasTypes = new();
+
+    /// <summary>
+    /// Whether the param enums were changed in the Project Metadata editor since they were last saved
+    /// </summary>
+    public bool HasUnsavedEnums;
+
+    /// <summary>
+    /// The editors of this project, for the unsaved changes prompt. Empty unless the project is active.
+    /// </summary>
+    public IEnumerable<EditorScreen> GetEditors()
+    {
+        if (!IsActive || Handler == null)
+            yield break;
+
+        EditorScreen[] editors =
+        [
+            Handler.MapEditor,
+            Handler.ModelEditor,
+            Handler.TimeActEditor,
+            Handler.ParamEditor,
+            Handler.TextEditor,
+            Handler.GparamEditor,
+            Handler.MaterialEditor,
+            Handler.HavokEditor,
+            Handler.FxEditor,
+            Handler.CutsceneEditor,
+            Handler.AnimationEditor,
+            Handler.ProjectileEditor,
+            Handler.FaceGenEditor,
+            Handler.BehaviorEditor,
+            Handler.EmevdEditor,
+            Handler.EsdEditor,
+            Handler.SoundEditor,
+            Handler.TextureViewer,
+            Handler.FileBrowser,
+        ];
+
+        foreach (var editor in editors)
+        {
+            if (editor != null)
+                yield return editor;
+        }
+    }
+
+    /// <summary>
+    /// Whether the project configuration form holds edits of this project not yet applied with Update
+    /// </summary>
+    public bool HasUnsavedConfiguration()
+    {
+        var menu = Smithbox.Orchestrator?.ProjectEditor?.ConfigureMenu;
+
+        return menu != null && menu.Project == this && menu.HasUnsavedChanges();
+    }
+
+    /// <summary>
+    /// The editors with unsaved changes, and the files each lists
+    /// </summary>
+    /// <param name="includeConfiguration">Also the configuration form's unapplied edits, for actions that lose them
+    /// (exit and unload). Checked even for a project that isn't loaded, as the form edits those too.</param>
+    public List<UnsavedEditor> GetUnsavedChanges(bool includeConfiguration = false)
+    {
+        var result = new List<UnsavedEditor>();
+
+        if (includeConfiguration && HasUnsavedConfiguration())
+        {
+            var menu = Smithbox.Orchestrator.ProjectEditor.ConfigureMenu;
+
+            AddUnsaved(result, LOC.Get("UNSAVED_Configuration"),
+                () => HasUnsavedConfiguration() ? [LOC.Get("UNSAVED_Configuration_File")] : new List<string>(),
+                () => menu.ApplyWithoutReload());
+        }
+
+        foreach (var editor in GetEditors())
+        {
+            var screen = editor;
+
+            // Some names carry an ImGui id ("Material Editor##MaterialEditor"), which would hide the prompt's file count
+            var name = screen.EditorName ?? "";
+            var idStart = name.IndexOf("##", StringComparison.Ordinal);
+            if (idStart >= 0)
+                name = name[..idStart];
+
+            AddUnsaved(result, name, () => screen.GetUnsavedFiles(), () => screen.SaveUnsaved());
+        }
+
+        // The alias and enum editors are shared by every project, so their edits are kept on the project
+        if (IsActive)
+        {
+            var metadata = Smithbox.Orchestrator?.ProjectEditor;
+
+            if (metadata != null)
+            {
+                AddUnsaved(result, LOC.Get("UNSAVED_Metadata_Aliases"),
+                    () => UnsavedAliasTypes.Select(e => LOC.Get(e.GetDisplayName())).OrderBy(e => e).ToList(),
+                    () => metadata.AliasMenu.SaveUnsavedLocal(this));
+
+                AddUnsaved(result, LOC.Get("UNSAVED_Metadata_Enums"),
+                    () => HasUnsavedEnums ? [LOC.Get("UNSAVED_Metadata_Enums_File")] : new List<string>(),
+                    () => metadata.EnumMenu.SaveUnsavedLocal(this));
+            }
+        }
+
+        return result;
+    }
+
+    private void AddUnsaved(List<UnsavedEditor> result, string name, Func<List<string>> getFiles, Action save)
+    {
+        List<string> files;
+
+        try
+        {
+            files = getFiles();
+        }
+        catch (Exception e)
+        {
+            // A failed check must not stop the prompt, or the app couldn't be closed
+            Smithbox.LogError(this, LOC.Get("UNSAVED_Check_Failed", name), e);
+            return;
+        }
+
+        if (files is { Count: > 0 })
+            result.Add(new UnsavedEditor(name, files, save));
+    }
+
+    /// <summary>
+    /// True while a save started by the unsaved changes prompt is still running in any editor
+    /// </summary>
+    public bool IsSavingUnsaved()
+    {
+        return GetEditors().Any(e => e.IsSavingUnsaved);
+    }
+    #endregion
+
     #region Automatic Save
     private bool AutomaticSaveSetup = false;
 
     private void PerformAutoSave()
     {
-        if (CFG.Current.Project_Enable_Automatic_Save)
+        if (CFG.Current.Project.Project_Enable_Automatic_Save)
         {
             if (Handler != null)
             {
@@ -292,7 +491,7 @@ public class ProjectEntry
                 {
                     Smithbox.Log(this, LOC.Get("PROJECT_Setup_AutoSave_Triggered"));
 
-                    if (CFG.Current.Project_Automatic_Save_Include_Map_Editor)
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Map_Editor)
                     {
                         if (Handler.MapEditor != null && Handler.FocusedEditor is MapEditorScreen)
                         {
@@ -300,7 +499,7 @@ public class ProjectEntry
                         }
                     }
 
-                    if (CFG.Current.AutomaticSave_ModelEditor)
+                    if (CFG.Current.Project.AutomaticSave_ModelEditor)
                     {
                         if (Handler.ModelEditor != null && Handler.FocusedEditor is ModelEditorScreen)
                         {
@@ -308,33 +507,68 @@ public class ProjectEntry
                         }
                     }
 
-                    if (CFG.Current.Project_Automatic_Save_Include_Param_Editor && Handler.FocusedEditor is ParamEditorScreen)
+                    // The Projectile Editor edits the Param Editor's params, so they are saved while it is shown too.
+                    // The FaceGen Editor is left out: its param edits are saved only when the user saves them.
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Param_Editor &&
+                        Handler.FocusedEditor is ParamEditorScreen
+                            or StudioCore.Editors.ProjectileEditor.ProjectileEditorScreen)
                     {
                         if (Handler.ParamEditor != null)
                         {
                             Handler.ParamEditor.Save(true);
                         }
                     }
-                    if (CFG.Current.Project_Automatic_Save_Include_Text_Editor && Handler.FocusedEditor is TextEditorScreen)
+
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Text_Editor && Handler.FocusedEditor is TextEditorScreen)
                     {
                         if (Handler.TextEditor != null)
                         {
-                            Handler.TextEditor.Save(true);
+                            // All changed containers, matching the Text Editor's Save keybind
+                            Handler.TextEditor.SaveAll(true);
                         }
                     }
-                    if (CFG.Current.Project_Automatic_Save_Include_Gparam_Editor && Handler.FocusedEditor is GparamEditorScreen)
+
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Gparam_Editor && Handler.FocusedEditor is GparamEditorScreen)
                     {
                         if (Handler.GparamEditor != null)
                         {
                             Handler.GparamEditor.Save(true);
                         }
                     }
-                    if (CFG.Current.Project_Automatic_Save_Include_Material_Editor && Handler.FocusedEditor is MaterialEditorScreen)
+
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Material_Editor && Handler.FocusedEditor is MaterialEditorScreen)
                     {
                         if (Handler.MaterialEditor != null)
                         {
                             Handler.MaterialEditor.Save(true);
                         }
+                    }
+
+                    // Gated by HavokEditor_Allow_Automatic_Save within the editor
+                    if (Handler.FocusedEditor is HavokEditorScreen)
+                    {
+                        if (Handler.HavokEditor != null)
+                        {
+                            Handler.HavokEditor.SaveAll(true);
+                        }
+                    }
+
+                    // Gated by FxEditor_Allow_Automatic_Save within the editor
+                    if (Handler.FocusedEditor is FxEditorScreen)
+                    {
+                        Handler.FxEditor?.SaveAll(true);
+                    }
+
+                    // Gated by BehaviorEditor_Allow_Automatic_Save within the editor
+                    if (Handler.FocusedEditor is BehaviorEditorScreen)
+                    {
+                        Handler.BehaviorEditor?.Save(true);
+                    }
+
+                    // Gated by EmevdEditor_Allow_Automatic_Save within the editor
+                    if (Handler.FocusedEditor is EmevdEditorScreen)
+                    {
+                        Handler.EmevdEditor?.Save(true);
                     }
                 }
                 catch (Exception ex)
@@ -349,48 +583,7 @@ public class ProjectEntry
     #region Setup DLLS
     public void SetupDLLs()
     {
-        if (Descriptor.ProjectType is ProjectType.SDT or ProjectType.ER)
-        {
-            var rootDllPath = Path.Join(Descriptor.DataPath, "liboo2corelinux64.so.6");
-            var projectDllPath = Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.6");
-
-            if (File.Exists(rootDllPath))
-            {
-                if (!File.Exists(projectDllPath))
-                {
-                    File.Copy(rootDllPath, projectDllPath);
-                }
-            }
-        }
-
-        if (Descriptor.ProjectType is ProjectType.AC6)
-        {
-            var rootDllPath = Path.Join(Descriptor.DataPath, "liboo2corelinux64.so.8");
-            var projectDllPath = Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.8");
-
-            if (File.Exists(rootDllPath))
-            {
-                if (!File.Exists(projectDllPath))
-                {
-                    File.Copy(rootDllPath, projectDllPath);
-                }
-            }
-        }
-
-
-        if (Descriptor.ProjectType is ProjectType.NR)
-        {
-            var rootDllPath = Path.Join(Descriptor.DataPath, "liboo2corelinux64.so.9");
-            var projectDllPath = Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.9");
-
-            if (File.Exists(rootDllPath))
-            {
-                if (!File.Exists(projectDllPath))
-                {
-                    File.Copy(rootDllPath, projectDllPath);
-                }
-            }
-        }
+        OodleSetup.CopyFromGameDirectory(Descriptor.DataPath);
     }
     #endregion
 
@@ -401,12 +594,16 @@ public class ProjectEntry
         Locator?.Dispose();
         VFS?.Dispose();
 
-        Handler = null;
-        Locator = null;
-        VFS = null;
+        Handler = null!;
+        Locator = null!;
+        VFS = null!;
 
         Initialized = false;
         IsInitializing = false;
+
+        // The edited aliases and enums were held by the data just released
+        UnsavedAliasTypes.Clear();
+        HasUnsavedEnums = false;
     }
     #endregion
 }

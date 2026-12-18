@@ -17,10 +17,10 @@ public static class PropInfo_ReferencesTo
 
         var scale = DPI.UIScale();
 
-        ImGui.Separator();
-        ImGui.Text("References:");
-        ImGui.Separator();
-        GUI.Tooltip("The current selection references these map objects.");
+        if (!MapPropertySections.Header(MapPropertySections.ReferencesKey,
+            LOC.Get("MAP_Properties_References_Header"), LOC.Get("MAP_Properties_References_Header_TT"),
+            firstEnt.References.Sum(m => m.Value.Count(n => n is Entity))))
+            return;
 
         var windowWidth = ImGui.GetWindowWidth();
 
@@ -119,14 +119,14 @@ public static class PropInfo_ReferencesTo
                         {
                             if (ImGui.Selectable("Load Map"))
                             {
-                                view.Universe.LoadMap(mapid);
+                                view.Universe.LoadMap(mapid, true);
                             }
                         }
                         else
                         {
                             if (ImGui.Selectable("Unload Map"))
                             {
-                                view.Universe.UnloadMap(mapid);
+                                view.Universe.RequestUnloadMap(mapid);
                             }
                         }
 

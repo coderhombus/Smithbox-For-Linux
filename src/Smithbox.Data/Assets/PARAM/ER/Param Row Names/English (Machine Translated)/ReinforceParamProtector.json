@@ -1,0 +1,107 @@
+{
+  "Name": "ReinforceParamProtector",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Normal"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Normal\u002B1"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Normal\u002B2"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Normal\u002B3"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Normal\u002B4"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Normal\u002B5"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Normal\u002B6"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Normal\u002B7"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Normal\u002B8"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Normal\u002B9"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Normal\u002B10"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Special"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Special\u002B1"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Special\u002B2"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Special\u002B3"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Special\u002B4"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Special\u002B5"
+      ]
+    }
+  ]
+}

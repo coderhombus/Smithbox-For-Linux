@@ -2,172 +2,182 @@
   "Param": "MANUAL_MAP_PATTERN_INFO_ST",
   "Type": "MANUAL_MAP_PATTERN_INFO_ST",
   "Name": "MANUAL_MAP_PATTERN_INFO_ST",
-  "Description": "",
+  "Description": "Hand-made map patterns. All rows of a pattern share the Pattern ID.\n\nRow Type 0: header row (play areas and night bosses).\nRow Type 1: site row (which small-base map goes on which attach point).\nRow Type 2: flag row (event flags and modifiers).",
   "Fields": [
     {
-      "Field": "unknown_0",
+      "Field": "disableParam_NT",
+      "Name": "Disable Param - Network Test",
+      "Description": "Set: the row is left out of the network test build."
+    },
+    {
+      "Field": "disableParamReserve1",
       "Name": "",
       "Description": ""
     },
     {
-      "Field": "unknown_1",
+      "Field": "disableParamReserve2",
       "Name": "",
       "Description": ""
     },
     {
-      "Field": "unknown_2a",
-      "Name": "",
-      "Description": ""
+      "Field": "patternId",
+      "Name": "Pattern ID",
+      "Description": "The pattern this row belongs to; the header row's own ID."
+    },
+    {
+      "Field": "rowType",
+      "Name": "Row Type",
+      "Description": "0: the pattern's header (play areas, night bosses). 1: a site (attach point, small-base map, variation, invaders). 2: event flags and modifiers."
     },
     {
       "Field": "unknown_2b",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_2c",
-      "Name": "",
-      "Description": ""
+      "Field": "isInvasionSite",
+      "Name": "Is Invasion Site",
+      "Description": "Row Type 1: when on, this site gets the invaders in Invasion NPC 1 and 2. At most two sites per pattern get invaders; further flagged sites are ignored."
     },
     {
-      "Field": "unknown_3",
-      "Name": "Night 1 Boss Area",
-      "Description": ""
+      "Field": "playArea1",
+      "Name": "Night 1 Play Area ID",
+      "Description": "Header rows: the play area of night 1."
     },
     {
-      "Field": "unknown_4",
-      "Name": "Night 2 Boss Area",
-      "Description": ""
+      "Field": "playArea2",
+      "Name": "Night 2 Play Area ID",
+      "Description": "Header rows: the play area of night 2."
     },
     {
-      "Field": "unknown_5",
-      "Name": "Map Attach Point",
-      "Description": ""
+      "Field": "attachId",
+      "Name": "Attach Point ID",
+      "Description": "Site rows: the attach point the small-base map is placed on."
     },
     {
-      "Field": "unknown_6",
-      "Name": "Map Tile",
-      "Description": ""
+      "Field": "smallBaseMapId",
+      "Name": "Small Base Map ID",
+      "Description": "Site rows: the small-base map placed at the attach point."
     },
     {
-      "Field": "unknown_7a",
-      "Name": "",
-      "Description": ""
+      "Field": "mapIndex",
+      "Name": "Map Index",
+      "Description": "Site rows: which of the small-base map's alternative maps is used (as LotResultSmallBaseAndSpot's Map Index)."
     },
     {
-      "Field": "unknown_7b",
-      "Name": "",
-      "Description": ""
+      "Field": "variationId",
+      "Name": "Variation ID",
+      "Description": "Site rows: the small-base map's variation (as LotResultSmallBaseAndSpot's Variation ID)."
     },
     {
       "Field": "eventFlag1",
-      "Name": "Event Flag",
-      "Description": ""
+      "Name": "Event Flag 1",
+      "Description": "Row Type 2: event flag of pair 1, applied with Modifier ID 1 like a LotResultMapPatternFlag row of the pattern (e.g. 7600-7605 Shifting Earth). 0: none."
     },
     {
       "Field": "eventFlag2",
       "Name": "Event Flag 2",
-      "Description": ""
+      "Description": "Row Type 2: event flag of pair 2, applied with Modifier ID 2. 0: none."
     },
     {
       "Field": "eventFlag3",
       "Name": "Event Flag 3",
-      "Description": ""
+      "Description": "Row Type 2: event flag of pair 3, applied with Modifier ID 3. 0: none."
     },
     {
       "Field": "eventFlag4",
       "Name": "Event Flag 4",
-      "Description": ""
+      "Description": "Row Type 2: event flag of pair 4, applied with Modifier ID 4. 0: none."
     },
     {
       "Field": "eventFlag5",
       "Name": "Event Flag 5",
-      "Description": ""
+      "Description": "Row Type 2: event flag of pair 5, applied with Modifier ID 5. 0: none."
     },
     {
-      "Field": "unknown_12",
-      "Name": "",
-      "Description": ""
+      "Field": "eventFlag6",
+      "Name": "Event Flag 6",
+      "Description": "Row Type 2: event flag of pair 6, applied with Modifier ID 6. 0: none."
     },
     {
-      "Field": "unknown_13",
-      "Name": "",
-      "Description": ""
+      "Field": "eventFlag7",
+      "Name": "Event Flag 7",
+      "Description": "Row Type 2: event flag of pair 7, applied with Modifier ID 7. 0: none."
     },
     {
-      "Field": "unknown_14",
-      "Name": "",
-      "Description": ""
+      "Field": "eventFlag8",
+      "Name": "Event Flag 8",
+      "Description": "Row Type 2: event flag of pair 8, applied with Modifier ID 8. 0: none."
     },
     {
       "Field": "modifierId",
-      "Name": "Modifier ID",
-      "Description": ""
+      "Name": "Modifier ID 1",
+      "Description": "Row Type 2: modifier of pair 1; it joins the pattern's active modifiers. A pair with Event Flag 1 and this both 0 is skipped. 0: none."
     },
     {
-      "Field": "unknown_16",
+      "Field": "modifierId2",
       "Name": "Modifier ID 2",
-      "Description": ""
+      "Description": "Row Type 2: modifier of pair 2 (with Event Flag 2), as Modifier ID 1."
     },
     {
-      "Field": "unknown_17",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId3",
+      "Name": "Modifier ID 3",
+      "Description": "Row Type 2: modifier of pair 3, as Modifier ID 1."
     },
     {
-      "Field": "unknown_18",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId4",
+      "Name": "Modifier ID 4",
+      "Description": "Row Type 2: modifier of pair 4, as Modifier ID 1."
     },
     {
-      "Field": "unknown_19",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId5",
+      "Name": "Modifier ID 5",
+      "Description": "Row Type 2: modifier of pair 5, as Modifier ID 1."
     },
     {
-      "Field": "unknown_20",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId6",
+      "Name": "Modifier ID 6",
+      "Description": "Row Type 2: modifier of pair 6, as Modifier ID 1."
     },
     {
-      "Field": "unknown_21",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId7",
+      "Name": "Modifier ID 7",
+      "Description": "Row Type 2: modifier of pair 7, as Modifier ID 1."
     },
     {
-      "Field": "unknown_22",
-      "Name": "",
-      "Description": ""
+      "Field": "modifierId8",
+      "Name": "Modifier ID 8",
+      "Description": "Row Type 2: modifier of pair 8, as Modifier ID 1."
     },
     {
-      "Field": "unknown_23a",
-      "Name": "Night 1 Boss",
-      "Description": ""
+      "Field": "bossId1",
+      "Name": "Night 1 Boss ID",
+      "Description": "Header rows: the night 1 boss."
     },
     {
-      "Field": "unknown_23b",
-      "Name": "Night 2 Boss",
-      "Description": ""
+      "Field": "bossId2",
+      "Name": "Night 2 Boss ID",
+      "Description": "Header rows: the night 2 boss."
     },
     {
-      "Field": "unknown_24",
-      "Name": "",
-      "Description": ""
+      "Field": "invasionNpcId1",
+      "Name": "Invasion NPC 1",
+      "Description": "Site rows: an invading NPC placed with this site."
     },
     {
-      "Field": "unknown_25",
-      "Name": "",
-      "Description": ""
+      "Field": "invasionNpcId2",
+      "Name": "Invasion NPC 2",
+      "Description": "Site rows: a second invading NPC placed with this site."
     },
     {
-      "Field": "unknown_26a",
-      "Name": "Extra Night 1 Boss",
-      "Description": ""
+      "Field": "extraBossId1",
+      "Name": "Extra Night 1 Boss ID",
+      "Description": "Header rows: an extra night 1 boss."
     },
     {
-      "Field": "unknown_26b",
-      "Name": "Extra Night 2 Boss",
-      "Description": ""
+      "Field": "extraBossId2",
+      "Name": "Extra Night 2 Boss ID",
+      "Description": "Header rows: an extra night 2 boss."
     }
   ]
 }

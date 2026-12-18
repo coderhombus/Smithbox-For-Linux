@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_PasteMenu_",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PasteMenu_Checkbox_Select_New_Rows",
+      "Text": "Select new rows after paste"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Checkbox_Paste_After_Selection",
+      "Text": "Paste after selection"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Row_Title",
+      "Text": "Row"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Offset_Title",
+      "Text": "Offset"
+    },
+    {
+      "Key": "PARAM_PasteMenu_No_Selection_Exists",
+      "Text": "Nothing is selected."
+    },
+    {
+      "Key": "PARAM_PasteMenu_Action_Submit",
+      "Text": "Submit"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Clipboard_Empty",
+      "Text": "No rows have been copied."
+    },
+    {
+      "Key": "PARAM_PasteMenu_Target",
+      "Text": "Paste {0} row(s) into {1}"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Different_Param",
+      "Text": "These rows were copied from {0}, but {1} is selected. Rows can only be pasted into the param they were copied from."
+    },
+    {
+      "Key": "PARAM_PasteMenu_Action_Go_To_Param",
+      "Text": "Go to {0}"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Invalid_Number",
+      "Text": "Row and Offset must be whole numbers."
+    },
+    {
+      "Key": "PARAM_PasteMenu_ID_Out_Of_Range",
+      "Text": "The resulting row IDs would be outside the valid ID range."
+    },
+    {
+      "Key": "PARAM_PasteMenu_Resulting_ID",
+      "Text": "New row ID: {0} (if taken, the next free ID is used)"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Resulting_IDs",
+      "Text": "New row IDs: {0} to {1} (any taken ID moves to the next free one)"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Occurences",
+      "Text": "Occurences of {0}"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Action_Sort_Value",
+      "Text": "Sort (value)"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Action_Sort_Count",
+      "Text": "Sort (count)"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Times",
+      "Text": " times"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Failed",
+      "Text": "The statistics popup buttons failed."
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Value_Count",
+      "Text": "Value"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Count",
+      "Text": "   Count"
+    }
+  ]
+}

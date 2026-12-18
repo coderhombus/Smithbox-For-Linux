@@ -7,13 +7,25 @@ namespace StudioCore.Editors.MapEditor;
 /// <summary>
 ///     Copies values from one array to another without affecting references.
 /// </summary>
-public class PropArrayCopyAction : ViewportAction
+public class PropArrayCopyAction : ViewportAction, IMapHistoryItem
 {
+    public string Describe()
+    {
+        return Owner != null
+            ? LOC.Get("MAP_History_Copy_Array", MapHistory.NameObject(Owner))
+            : LOC.Get("MAP_History_Copy_Array_No_Object");
+    }
+
     private readonly List<PropertyChange> Changes = new();
     private Action<bool> PostExecutionAction;
 
-    public PropArrayCopyAction(Array source, Array target)
+    // The entity whose data holds the target array, marked as modified on execute and undo so the map is saved
+    private readonly Entity Owner;
+
+    public PropArrayCopyAction(Array source, Array target, Entity owner = null)
     {
+        Owner = owner;
+
         for (var i = 0; i < target.Length; i++)
         {
             PropertyChange change = new()
@@ -57,6 +69,8 @@ public class PropArrayCopyAction : ViewportAction
             change.ChangedObj.SetValue(change.NewVal, change.ArrayIndex);
         }
 
+        MapContainer.MarkEntityDirty(Owner);
+
         if (PostExecutionAction != null)
         {
             PostExecutionAction.Invoke(false);
@@ -72,17 +86,14 @@ public class PropArrayCopyAction : ViewportAction
             change.ChangedObj.SetValue(change.OldVal, change.ArrayIndex);
         }
 
+        MapContainer.MarkEntityDirty(Owner);
+
         if (PostExecutionAction != null)
         {
             PostExecutionAction.Invoke(true);
         }
 
         return ActionEvent.NoEvent;
-    }
-
-    public override string GetEditMessage()
-    {
-        return "";
     }
 
     private class PropertyChange

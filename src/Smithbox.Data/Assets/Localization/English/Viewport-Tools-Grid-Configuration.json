@@ -1,0 +1,320 @@
+{
+  "Entries": [
+    {
+      "Key": "VIEWPORT_GridConfig_Header",
+      "Text": "Grid Configuration"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Primary_Grid_Header",
+      "Text": "Primary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Primary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Secondary_Grid_Header",
+      "Text": "Secondary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Secondary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Tertiary_Grid_Header",
+      "Text": "Tertiary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Tertiary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Toggle_Grid_Visibility",
+      "Text": "Toggle Grid Visibility"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Toggle_Grid_Visibility_TT",
+      "Text": "Show or hide the selected grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Position_Header",
+      "Text": "Grid Position"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Position_Header_TT",
+      "Text": "The grid's position."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_X",
+      "Text": "X"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_X_TT",
+      "Text": "The grid's position on the X axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Y_TT",
+      "Text": "The grid's position on the Y axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Z",
+      "Text": "Z"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Z_TT",
+      "Text": "The grid's position on the Z axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Rotation_Header",
+      "Text": "Grid Rotation"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Rotation_Header_TT",
+      "Text": "The grid's rotation."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_X",
+      "Text": "X"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_X_TT",
+      "Text": "The grid's rotation on the X axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Y_TT",
+      "Text": "The grid's rotation on the Y axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Z",
+      "Text": "Z"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Z_TT",
+      "Text": "The grid's rotation on the Z axis."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grids_Header",
+      "Text": "Grids"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grids_Header_TT",
+      "Text": "The grids of this editor. Tick a grid to show it, and click its name to edit it below."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Visible_TT",
+      "Text": "Show this grid in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Grid_TT",
+      "Text": "Edit this grid. Holding Ctrl while dragging the gizmo snaps to the grid being edited."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Moving_TT",
+      "Text": "The gizmo is moving this grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Snap_TT",
+      "Text": "Holding Ctrl while dragging the gizmo snaps to this grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Width_Label",
+      "Text": "Width: {0}"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Follow_Camera",
+      "Text": "Follow Camera"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Follow_Camera_TT",
+      "Text": "Keep the drawn part of this grid centred under the camera, so it never runs out however far you travel. Grid Size then sets how far it reaches from the camera.\n\nThe lines and axes stay where the grid's position puts them, and snapping is unchanged."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Placement_Header",
+      "Text": "Grid Placement"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Placement_Header_TT",
+      "Text": "Move and rotate the grid in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid",
+      "Text": "Move Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Stop_Move_Grid",
+      "Text": "Stop Moving Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_TT",
+      "Text": "Toggle grid movement mode. While active, the viewport gizmo is placed at the centre of this grid and moves or rotates the grid instead of the selection.\n\nUse the gizmo's translate and rotate modes to switch between moving and rotating. Grid moves can't be undone."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_To_Selection",
+      "Text": "Move Grid to Selection"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_To_Selection_TT",
+      "Text": "Move the centre of this grid to the selection."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Align_Grid_To_Selection",
+      "Text": "Align Grid to Selection"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Align_Grid_To_Selection_TT",
+      "Text": "Rotate this grid to match the selection's rotation."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Position",
+      "Text": "Reset Position"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Position_TT",
+      "Text": "Move this grid to the world origin."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Rotation",
+      "Text": "Reset Rotation"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Rotation_TT",
+      "Text": "Clear this grid's rotation."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Move_Grid_Hidden_Warning",
+      "Text": "This grid is hidden, so the gizmo is moving the selection."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Header",
+      "Text": "Grid Color"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Header_TT",
+      "Text": "The grid's colour."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Input_TT",
+      "Text": "The colour of the grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Header",
+      "Text": "Grid Square Size"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Header_TT",
+      "Text": "The size of the grid's squares."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Input_TT",
+      "Text": "The size of one grid square."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size",
+      "Text": "Grid Size"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size_TT",
+      "Text": "The grid's size."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size_Input_TT",
+      "Text": "The number of grid squares on each side of the grid's centre."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Shared_Header",
+      "Text": "All Grids"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Shared_Header_TT",
+      "Text": "Settings shared by every grid in every editor."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Major_Line_Interval",
+      "Text": "Major Line Interval"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Major_Line_Interval_TT",
+      "Text": "The number of grid squares between major lines. Major lines are drawn brighter and stay visible further away than other lines.\n\nSet to 0 or 1 to disable major lines."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Display_Axis_Lines",
+      "Text": "Display Axis Lines"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Display_Axis_Lines_TT",
+      "Text": "Draw the grid's own X axis in red and Z axis in blue through its centre, so its orientation is visible after rotating it."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Opacity",
+      "Text": "Opacity"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Opacity_TT",
+      "Text": "The opacity of the grid lines."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Hidden_Opacity",
+      "Text": "Hidden Opacity"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Hidden_Opacity_TT",
+      "Text": "Show the parts of the grid hidden behind geometry, at this fraction of the grid's opacity.\n\nSet to 0 to hide them as normal."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Line_Width",
+      "Text": "Line Width"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Line_Width_TT",
+      "Text": "Scale the width of the grid lines. At 1, lines are 1 pixel wide, major lines 1.5 and axis lines 2."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Fade_Distance",
+      "Text": "Fade Distance"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Fade_Distance_TT",
+      "Text": "The distance from the camera at which the grid has fully faded out. The fade starts at half this distance.\n\nSet to 0 to disable the fade."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Primary_Grid_Action",
+      "Text": "View Primary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Primary_Grid_Action_TT",
+      "Text": "Show the configuration of the Primary Grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Secondary_Grid_Action",
+      "Text": "View Secondary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Secondary_Grid_Action_TT",
+      "Text": "Show the configuration of the Secondary Grid."
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Tertiary_Grid_Action",
+      "Text": "View Tertiary Grid"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Tertiary_Grid_Action_TT",
+      "Text": "Show the configuration of the Tertiary Grid."
+    }
+  ]
+}

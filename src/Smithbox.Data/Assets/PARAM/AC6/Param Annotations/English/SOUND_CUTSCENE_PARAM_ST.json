@@ -2,67 +2,67 @@
   "Param": "SOUND_CUTSCENE_PARAM_ST",
   "Type": "SOUND_CUTSCENE_PARAM_ST",
   "Name": "SOUND_CUTSCENE_PARAM_ST",
-  "Description": null,
+  "Description": "Sound settings for cutscenes: BGM states set when a cutscene starts and ends, the sounds played when it ends or is skipped, and its reverb. The row ID is the cutscene ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param - Network Test",
+      "Description": "Marks rows left out of the Network Test build."
     },
     {
       "Field": "disableParam_Product",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param - Product",
+      "Description": "When on, this row is excluded from the release build."
     },
     {
       "Field": "disableParamReserve1",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param - Reserve 1",
+      "Description": "Reserved for package export flags."
     },
     {
       "Field": "disableParamReserve2",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Param - Reserve 2",
+      "Description": "Reserved for package export flags."
     },
     {
       "Field": "OneShotBgmBehaviorOnStart",
-      "Name": "",
-      "Description": ""
+      "Name": "One-Shot BGM Behaviour on Start",
+      "Description": "Read when the cutscene starts: 1 and 2 switch the one-shot BGM state off and on (the state is reset when the cutscene ends); any other value leaves it unchanged. The audible effect was not traced."
     },
     {
       "Field": "BossBattleStateOnEnd",
-      "Name": "",
-      "Description": ""
+      "Name": "Boss Battle BGM State on End",
+      "Description": "Value set on the BGM state BossBattleState when the cutscene ends."
     },
     {
       "Field": "BgmEnemyTypeOnStart",
-      "Name": "",
-      "Description": ""
+      "Name": "BGM ID State on Start",
+      "Description": "Value set on the BGM state Bgm_ID when the cutscene starts."
     },
     {
       "Field": "BgmEnemyTypeOnEnd",
-      "Name": "",
-      "Description": ""
+      "Name": "BGM ID State on End",
+      "Description": "Value set on the BGM state Bgm_ID when the cutscene ends."
     },
     {
       "Field": "PostPlaySeId",
-      "Name": "",
-      "Description": ""
+      "Name": "End Sound ID",
+      "Description": "Sound (category p) played when the cutscene ends normally. -1: none."
     },
     {
       "Field": "PostPlaySeIdForSkip",
-      "Name": "",
-      "Description": ""
+      "Name": "End Sound ID (Skipped)",
+      "Description": "Sound (category p) played instead of End Sound ID when the player skips the cutscene. -1: none."
     },
     {
       "Field": "EnterMapMuteStopTimeOnDrawCutscene",
-      "Name": "",
-      "Description": ""
+      "Name": "Map Entry Mute - Lift After Seconds",
+      "Description": "When the cutscene plays while the sound is still muted from entering the map, the mute is lifted after the cutscene has been showing for this many seconds. Below 0: the cutscene doesn't lift it."
     },
     {
       "Field": "ReverbType",
-      "Name": "",
-      "Description": ""
+      "Name": "Reverb Type",
+      "Description": "Reverb type used while the cutscene plays. Overrides the map's default reverb and the automatic reverb (same type numbers as MapDefaultInfoParam and SoundAutoReverbSelectParam)."
     },
     {
       "Field": "reserved",

@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map",
+      "Text": "View in Map"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Bonfire_TT",
+      "Text": "Load the map this bonfire is in and select the bonfire's Enemy map object, ready to frame."
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Lamp_TT",
+      "Text": "Load the map this lamp is in and select the lamp's Enemy map object, ready to frame."
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Boss_TT",
+      "Text": "Load the map this boss is in and select the boss's Enemy map object, ready to frame."
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model",
+      "Text": "View Model"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model_TT",
+      "Text": "Load and view this model in the Model Editor."
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model_ID",
+      "Text": "View Model: {0}"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_BuddyStone_TT",
+      "Text": "Load the map and select the buddy stone's Enemy map object."
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_treasure_TT",
+      "Text": "Load the map and select the asset that holds this treasure."
+    }
+  ]
+}

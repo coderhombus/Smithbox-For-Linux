@@ -2,17 +2,17 @@
   "Param": "MAP_PARTS_PARAM_ST",
   "Type": "MAP_PARTS_PARAM_ST",
   "Name": "MAP_PARTS_PARAM_ST",
-  "Description": "Determines the parameters that relate to map parts.",
+  "Description": "Appears unused by the game: a row is looked up from a map part name, but the result is discarded and neither field is ever read. Determines the parameters that relate to map parts.",
   "Fields": [
     {
       "Field": "camDitherFadeMinDist",
       "Name": "Camera Dither: Minimum Fade Distance",
-      "Description": "The minimum fade distance for camera dithering for a map part. In metres."
+      "Description": "The minimum fade distance for camera dithering for a map part. In metres. Setting both this and the maximum fade distance to 0.0 disables camera dither fading."
     },
     {
       "Field": "camDitherFadeMaxDist",
       "Name": "Camera Dither: Maximum Fade Distance",
-      "Description": "The maximum fade distance for camera dithering for a map part. In metres."
+      "Description": "The maximum fade distance for camera dithering for a map part. In metres. Setting both this and the minimum fade distance to 0.0 disables camera dither fading."
     },
     {
       "Field": "pad",

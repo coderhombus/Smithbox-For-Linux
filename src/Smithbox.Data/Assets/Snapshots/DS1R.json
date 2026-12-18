@@ -1,0 +1,101 @@
+{
+  "Game": "DS1R",
+  "Width": 768,
+  "Height": 768,
+  "Yaw": 35,
+  "Pitch": 20,
+  "Fov": 60,
+  "Time": 0,
+  "Models": [
+    {
+      "Container": "c2830",
+      "Model": "c2830",
+      "Shows": "chr: FRPG_Phn_ColDifSpcBmp, FRPG_Phn_ColDifSpcBmpMul"
+    },
+    {
+      "Container": "o3450",
+      "Model": "o3450",
+      "Shows": "asset: FRPG_Phn_ColDifSpcBmpLit, FRPG_Phn_ColDifSpcBmpMulLit"
+    },
+    {
+      "Container": "WP_A_2023",
+      "Model": "WP_A_2023",
+      "Shows": "parts: FRPG_Ghost_Tod"
+    },
+    {
+      "Container": "m2201B1A10",
+      "Model": "m2201B1A10",
+      "Shows": "map: FRPG_Phn_ColDifSpcBmpHeightLit, FRPG_Foliage_ColDifSpcBmpLit, FRPG_Ivy_ColDifSpcBmpLit"
+    },
+    {
+      "Container": "m5010B2A10",
+      "Model": "m5010B2A10",
+      "Shows": "map: FRPG_Foliage_ColDifSpcBmp, FRPG_Ivy_ColDifSpcBmp"
+    },
+    {
+      "Container": "m3700B0A16",
+      "Model": "m3700B0A16",
+      "Shows": "map: FRPG_Water_Reflect, FRPG_Phn_ColDifSpcBmpMulHeight"
+    },
+    {
+      "Container": "m2230B0A11",
+      "Model": "m2230B0A11",
+      "Shows": "map: FRPG_Snow_Lit"
+    },
+    {
+      "Container": "m6100B2A10",
+      "Model": "m6100B2A10",
+      "Shows": "map: FRPG_NormalToAlpha"
+    },
+    {
+      "Container": "c1200",
+      "Model": "c1200",
+      "Shows": "chr: g_BlendMode 2 (Alp) fur cards over an opaque body"
+    },
+    {
+      "Container": "c1202",
+      "Model": "c1202",
+      "Shows": "chr: textures only in the chrbnd's chrtpfbhd + loose chrtpfbdt"
+    },
+    {
+      "Container": "c2060",
+      "Model": "c2060",
+      "Shows": "chr: textures only in the chrbnd's chrtpfbhd + loose chrtpfbdt"
+    },
+    {
+      "Container": "c2230",
+      "Model": "c2230",
+      "Shows": "chr: body textures owned by another character (c2239's chrtpfbdt)"
+    },
+    {
+      "Container": "c2811",
+      "Model": "c2811",
+      "Shows": "chr: boulder material"
+    },
+    {
+      "Container": "c3460",
+      "Model": "c3460",
+      "Shows": "chr: specular armor"
+    },
+    {
+      "Container": "c5350",
+      "Model": "c5350",
+      "Shows": "chr: specular areas"
+    },
+    {
+      "Container": "m2740B0A10",
+      "Model": "m2740B0A10",
+      "Shows": "map: sludge/water submesh"
+    },
+    {
+      "Container": "m0100B2A10",
+      "Model": "m0100B2A10",
+      "Shows": "map: texture sections stretched horizontally"
+    },
+    {
+      "Container": "m2750B0A10",
+      "Model": "m2750B0A10",
+      "Shows": "map: moving water (FRPG_Water_Reflect)"
+    }
+  ]
+}

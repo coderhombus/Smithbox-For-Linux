@@ -31,6 +31,20 @@ namespace StudioCore.Editors.MapEditor;
 [JsonSerializable(typeof(SpawnStateEntry))]
 [JsonSerializable(typeof(SpawnStateContents))]
 
+[JsonSerializable(typeof(SpeedTreeList))]
+[JsonSerializable(typeof(GrassList))]
+
+[JsonSerializable(typeof(MapGroupsList))]
+[JsonSerializable(typeof(MapGroups))]
+[JsonSerializable(typeof(MapGroupEntry))]
+
+// Display Group Presets
+[JsonSerializable(typeof(DisplayGroupPresetList))]
+[JsonSerializable(typeof(DisplayGroupPreset))]
+
+// Pinned Maps
+[JsonSerializable(typeof(PinnedMapList))]
+
 internal partial class MapEditorJsonSerializerContext : JsonSerializerContext
 {
 }

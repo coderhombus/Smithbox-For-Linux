@@ -59,8 +59,12 @@ namespace SoulsFormats
                         newClone.IsLoopByDefault = IsLoopByDefault;
                         newClone.AllowDelayLoad = AllowDelayLoad;
                         newClone.ImportsHKX = ImportsHKX;
+                        newClone.DesLeftoverBytes = DesLeftoverBytes;
+                        newClone.DesLoopByte = DesLoopByte;
+                        newClone.DesImportsByte = DesImportsByte;
 
                         newClone.ImportHKXSourceAnimID = ImportHKXSourceAnimID;
+                        newClone.Unk03 = Unk03;
 
                         return newClone;
                     }
@@ -87,6 +91,24 @@ namespace SoulsFormats
                     /// </summary>
                     public int ImportHKXSourceAnimID { get; set; } = 0;
 
+                    /// <summary>
+                    /// The byte after the delay load flag (not DES / DESR), 0 except in AC6 movtae anim 14 (1). Unknown.
+                    /// </summary>
+                    public byte Unk03 { get; set; } = 0;
+
+                    /// <summary>
+                    /// DES only: the bytes where later games keep the delay load flag and a pad byte.
+                    /// The exporter left stale memory there (values near the struct's own offset, 0xEEEF), so the
+                    /// flag is ignored for DES; they are kept only to write the file back as it was read.
+                    /// </summary>
+                    private ushort DesLeftoverBytes;
+
+                    /// <summary>
+                    /// DES only: the loop and import bytes as read. Some hold stale values (0x2E, 0x8C) rather than 0 or 1;
+                    /// a byte is written back as read while its flag is unchanged.
+                    /// </summary>
+                    private byte DesLoopByte, DesImportsByte;
+
                     internal override void ReadInner(BinaryReaderEx br, TAEFormat format)
                     {
                         if (format == TAEFormat.DESR)
@@ -103,14 +125,21 @@ namespace SoulsFormats
                         }
                         else
                         {
-                            IsLoopByDefault = br.ReadByte() != 0;
-                            ImportsHKX = br.ReadByte() != 0;
-                            AllowDelayLoad = br.ReadByte() != 0;
+                            DesLoopByte = br.ReadByte();
+                            DesImportsByte = br.ReadByte();
+                            IsLoopByDefault = DesLoopByte != 0;
+                            ImportsHKX = DesImportsByte != 0;
 
                             if (format == TAEFormat.DES)
+                            {
                                 AllowDelayLoad = false;
-
-                            br.ReadByte();
+                                DesLeftoverBytes = br.ReadUInt16();
+                            }
+                            else
+                            {
+                                AllowDelayLoad = br.ReadByte() != 0;
+                                Unk03 = br.ReadByte();
+                            }
 
                             ImportHKXSourceAnimID = br.ReadInt32();
                         }
@@ -129,10 +158,19 @@ namespace SoulsFormats
                         }
                         else
                         {
-                            bw.WriteBoolean(IsLoopByDefault);
-                            bw.WriteBoolean(ImportsHKX);
-                            bw.WriteBoolean(format != TAEFormat.DES && AllowDelayLoad);
-                            bw.WriteByte(0);
+                            if (format == TAEFormat.DES)
+                            {
+                                bw.WriteByte(IsLoopByDefault == (DesLoopByte != 0) ? DesLoopByte : (byte)(IsLoopByDefault ? 1 : 0));
+                                bw.WriteByte(ImportsHKX == (DesImportsByte != 0) ? DesImportsByte : (byte)(ImportsHKX ? 1 : 0));
+                                bw.WriteUInt16(DesLeftoverBytes);
+                            }
+                            else
+                            {
+                                bw.WriteBoolean(IsLoopByDefault);
+                                bw.WriteBoolean(ImportsHKX);
+                                bw.WriteBoolean(AllowDelayLoad);
+                                bw.WriteByte(Unk03);
+                            }
 
                             bw.WriteInt32(ImportHKXSourceAnimID);
                         }
@@ -237,6 +275,82 @@ namespace SoulsFormats
             public string AnimFileName { get; set; }
 
             /// <summary>
+            /// The anim file struct was empty: type 0 and a null name offset offset, 16 bytes with no mini header or name
+            /// after it (AC6 c0100/c0200/c0300 a330/a331, the first animation). Written back the same way while the
+            /// mini header and name stay at their defaults.
+            /// </summary>
+            private bool EmptyAnimFile;
+
+            /// <summary>
+            /// The anim file struct ended after the mini header, without the two zero varints, and the name offset
+            /// pointed at its end, where the name is if there is one (AC6 /other/movtae.movtae, every animation; some
+            /// name a movie, "1010.mp4"). Written the same way.
+            /// </summary>
+            private bool NoAnimFileTail;
+
+            /// <summary>
+            /// The offset of the body this animation was read from
+            /// </summary>
+            internal long ReadBodyOffset = -1;
+
+            /// <summary>
+            /// The times table as read, written again along with the times the events use now
+            /// </summary>
+            internal List<float> ReadTimes;
+
+            /// <summary>
+            /// The earlier animation whose body this one shared when read (AC6 asset TAEs: several animation IDs
+            /// pointing at one body), or null. Written shared again while the two are still identical and both listed.
+            /// </summary>
+            internal Animation SharedBodySource;
+
+            /// <summary>
+            /// Whether everything the body and its data hold (all but the ID) is the same as in the other animation
+            /// </summary>
+            internal bool HasSameBodyAs(Animation other, bool bigEndian)
+            {
+                if (AnimFileName != other.AnimFileName || EmptyAnimFile != other.EmptyAnimFile
+                    || NoAnimFileTail != other.NoAnimFileTail
+                    || Events.Count != other.Events.Count || EventGroups.Count != other.EventGroups.Count)
+                    return false;
+
+                switch (MiniHeader, other.MiniHeader)
+                {
+                    case (AnimMiniHeader.Standard a, AnimMiniHeader.Standard b):
+                        if (a.IsLoopByDefault != b.IsLoopByDefault || a.ImportsHKX != b.ImportsHKX
+                            || a.AllowDelayLoad != b.AllowDelayLoad || a.ImportHKXSourceAnimID != b.ImportHKXSourceAnimID
+                            || a.Unk03 != b.Unk03)
+                            return false;
+                        break;
+                    case (AnimMiniHeader.ImportOtherAnim a, AnimMiniHeader.ImportOtherAnim b):
+                        if (a.ImportFromAnimID != b.ImportFromAnimID || a.Unknown != b.Unknown)
+                            return false;
+                        break;
+                    default:
+                        return false;
+                }
+
+                for (int i = 0; i < Events.Count; i++)
+                {
+                    Event a = Events[i], b = other.Events[i];
+                    if (a.StartTime != b.StartTime || a.MemeEndTime != b.MemeEndTime || a.Unk04 != b.Unk04
+                        || !a.IsIdenticalTo(b, bigEndian)
+                        || EventGroups.IndexOf(a.Group) != other.EventGroups.IndexOf(b.Group))
+                        return false;
+                }
+
+                for (int i = 0; i < EventGroups.Count; i++)
+                {
+                    EventGroup a = EventGroups[i], b = other.EventGroups[i];
+                    if (a.GroupType != b.GroupType || !a.GroupData.Equals(b.GroupData)
+                        || !(a.RawGroupData ?? []).SequenceEqual(b.RawGroupData ?? []))
+                        return false;
+                }
+
+                return true;
+            }
+
+            /// <summary>
             /// Creates a new empty animation with the specified properties.
             /// </summary>
             public Animation(long id, AnimMiniHeader miniHeader, string animFileName)
@@ -256,6 +370,7 @@ namespace SoulsFormats
                 lastEventParamOffset = 0;
                 ID = br.ReadVarint();
                 long offset = br.ReadVarint();
+                ReadBodyOffset = offset;
 
                 if (format == TAEFormat.DES) // Not in DESR
                 {
@@ -269,6 +384,7 @@ namespace SoulsFormats
                     int eventGroupCount;
                     long eventGroupsOffset;
                     long timesOffset;
+                    int timesCount;
 
                     if (format == TAEFormat.DS1 || format == TAEFormat.DES)
                     {
@@ -276,7 +392,7 @@ namespace SoulsFormats
                         eventHeadersOffset = br.ReadVarint();
                         eventGroupCount = br.ReadInt32();
                         eventGroupsOffset = br.ReadVarint();
-                        br.ReadInt32(); // Times count
+                        timesCount = br.ReadInt32();
                         timesOffset = br.ReadVarint(); // Times offset
                         animFileOffset = br.ReadVarint();
 
@@ -291,7 +407,7 @@ namespace SoulsFormats
                     {
                         eventCount = br.ReadInt32();
                         eventGroupCount = br.ReadInt32();
-                        br.ReadInt32(); // Times count
+                        timesCount = br.ReadInt32();
                         br.AssertInt32(0);
                         eventHeadersOffset = br.ReadVarint();
                         eventGroupsOffset = br.ReadVarint();
@@ -306,8 +422,16 @@ namespace SoulsFormats
                         animFileOffset = br.ReadVarint();
                         eventCount = br.ReadInt32();
                         eventGroupCount = br.ReadInt32();
-                        br.ReadInt32(); // Times count
+                        timesCount = br.ReadInt32();
                         br.AssertInt32(0);
+                    }
+
+                    // Kept, as the table can hold times no event uses any more (AC6 AEG120_106: 54 times, 44 used)
+                    ReadTimes = new List<float>(Math.Max(0, timesCount));
+                    if (timesOffset > 0)
+                    {
+                        for (int t = 0; t < timesCount; t++)
+                            ReadTimes.Add(br.GetSingle(timesOffset + t * 4));
                     }
 
                     var eventHeaderOffsets = new List<long>(eventCount);
@@ -329,7 +453,10 @@ namespace SoulsFormats
                                     // Read the space between the previous event's parameter start and the start of this event data.
                                     long gapBetweenEventParamOffsets = eventParameterOffsets[i] - eventParameterOffsets[i - 1];
                                     // Subtract to account for the current event's type and offset 
-                                    Events[i - 1].ReadParameters(br, (int)(gapBetweenEventParamOffsets - (br.VarintLong ? 16 : 8)));
+                                    // Less this event's data header: type and parameters offset, plus the unknown in
+                                    // the 64-bit formats; DES pads its header to 0x10 (type, offset, 0, 0)
+                                    int eventDataHeaderSize = br.VarintLong || format == TAEFormat.DES ? 16 : 8;
+                                    Events[i - 1].ReadParameters(br, (int)(gapBetweenEventParamOffsets - eventDataHeaderSize));
                                 }
                                 br.StepOut();
                             }
@@ -366,6 +493,8 @@ namespace SoulsFormats
 
                     foreach (var grp in EventGroups)
                     {
+                        grp.ReadOrder = new List<Event>(grp.indices.Count);
+
                         foreach (var idx in grp.indices)
                         {
                             var ev = Events[idx];
@@ -373,6 +502,8 @@ namespace SoulsFormats
                                 ev.Group = grp;
                             else
                                 throw new Exception("TAE Event in multiple groups...");
+
+                            grp.ReadOrder.Add(ev);
                         }
                     }
 
@@ -384,6 +515,17 @@ namespace SoulsFormats
                             br.AssertInt32(0);
 
                         var fileNameOffsetOffset = br.GetNextPaddedOffsetAfterCurrentField(br.VarintSize, format == TAEFormat.DES ? 0x10 : 0);
+
+                        // An empty struct: no name offset offset, and nothing after it
+                        if (br.VarintLong && format != TAEFormat.DESR && miniHeaderType == MiniHeaderType.Standard
+                            && br.GetInt64(br.Position) == 0)
+                        {
+                            EmptyAnimFile = true;
+                            MiniHeader = new AnimMiniHeader.Standard();
+                            AnimFileName = "";
+                        }
+                        else
+                        {
 
                         // Offset being read as 32bit int to deal with bad data in the upper 32bits of the offsets in DESR
                         br.AssertInt32((int)fileNameOffsetOffset);
@@ -432,8 +574,14 @@ namespace SoulsFormats
 
                         if (!(format == TAEFormat.DES || format == TAEFormat.DS1 || format == TAEFormat.DESR))
                         {
-                            br.AssertVarint(0);
-                            br.AssertVarint(0);
+                            // The name offset pointing here means the struct ends without its two zeros
+                            NoAnimFileTail = animFileNameOffset == br.Position;
+
+                            if (!NoAnimFileTail)
+                            {
+                                br.AssertVarint(0);
+                                br.AssertVarint(0);
+                            }
                         }
                         else
                         {
@@ -459,11 +607,16 @@ namespace SoulsFormats
                             
                         }
 
-                        if (animFileNameOffset < br.Length && animFileNameOffset != timesOffset)
+                        // A nameless animation's name offset points at whatever follows its struct: the end of the
+                        // file, the times table, or the next animation's struct. Read there, that struct's type
+                        // (0 or 1) came back as a name of one control character, which was then written out as text
+                        // (4 stray bytes per DS1 ImportOtherAnim animation; one left last ran a re-read off the end).
+                        if (animFileNameOffset + 2 <= br.Length && animFileNameOffset != timesOffset
+                            && !IsAnimFileStructAt(br, animFileNameOffset, format))
                         {
-                            if (br.GetInt64(animFileNameOffset) != 1)
+                            if (animFileNameOffset + 8 > br.Length || br.GetInt64(animFileNameOffset) != 1)
                             {
-                                var floatCheck = br.GetSingle(animFileNameOffset);
+                                var floatCheck = animFileNameOffset + 4 <= br.Length ? br.GetSingle(animFileNameOffset) : 0;
                                 if (!(floatCheck >= 0.016667f && floatCheck <= 100))
                                 {
                                     AnimFileName = br.GetUTF16(animFileNameOffset);
@@ -472,6 +625,10 @@ namespace SoulsFormats
                         }
 
                         AnimFileName = AnimFileName ?? "";
+
+                        // Files saved by the versions that read such a name hold it as text: it is no name either
+                        if (AnimFileName.Length > 0 && AnimFileName.All(c => c < 0x20))
+                            AnimFileName = "";
 
                         // When Reference is false, there's always a filename.
                         // When true, there's usually not, but sometimes there is, and I cannot figure out why.
@@ -484,10 +641,35 @@ namespace SoulsFormats
                         //    || animNameCheck.EndsWith(".hkxwin")))
                         //    AnimFileName = "";
 
+                        }
                     }
                     br.StepOut();
                 }
                 br.StepOut();
+            }
+
+            /// <summary>
+            /// Whether an animation file struct starts at the offset: a mini header type (Standard or ImportOtherAnim)
+            /// followed by its name offset offset, which points just past itself (padded to 0x10 in DES)
+            /// </summary>
+            private static bool IsAnimFileStructAt(BinaryReaderEx br, long offset, TAEFormat format)
+            {
+                var size = br.VarintSize;
+
+                if (offset + 2 * size > br.Length)
+                    return false;
+
+                var type = br.GetInt32(offset);
+
+                if (type != (int)MiniHeaderType.Standard && type != (int)MiniHeaderType.ImportOtherAnim)
+                    return false;
+
+                var nameOffsetOffset = size == 8 ? br.GetInt64(offset + 8) : br.GetInt32(offset + 4);
+                var afterField = offset + 2 * size;
+
+                return format == TAEFormat.DES
+                    ? nameOffsetOffset >= afterField && nameOffsetOffset < afterField + 0x10
+                    : nameOffsetOffset == afterField;
             }
 
             internal void WriteHeader(BinaryWriterEx bw, int i, TAEFormat format)
@@ -553,6 +735,16 @@ namespace SoulsFormats
                 bw.FillVarint($"AnimFileOffset{i}", bw.Position);
                 bw.WriteVarint((int)MiniHeader.Type);
 
+                // Kept empty while nothing has been set that the full struct would hold
+                if (EmptyAnimFile && bw.VarintLong && format != TAEFormat.DESR && string.IsNullOrEmpty(AnimFileName) && MiniHeader is AnimMiniHeader.Standard
+                    {
+                        IsLoopByDefault: false, ImportsHKX: false, AllowDelayLoad: false, ImportHKXSourceAnimID: 0, Unk03: 0
+                    })
+                {
+                    bw.WriteVarint(0);
+                    return;
+                }
+
 
                 bw.ReserveVarint("AnimFileNameOffsetOffset");
                 if (format is TAEFormat.DES) // Not in DESR
@@ -584,8 +776,12 @@ namespace SoulsFormats
 
                 if (!(format == TAEFormat.DES || format == TAEFormat.DS1 || format == TAEFormat.DESR))
                 {
-                    bw.WriteVarint(0);
-                    bw.WriteVarint(0);
+                    // Without them the name, if there is one, follows the mini header (movtae "1010.mp4")
+                    if (!NoAnimFileTail)
+                    {
+                        bw.WriteVarint(0);
+                        bw.WriteVarint(0);
+                    }
                 }
                 else
                 {
@@ -605,6 +801,10 @@ namespace SoulsFormats
                     }
                 }
 
+                // DES aligns the name to 0x10; only ImportOtherAnim structs don't already end aligned
+                if (format == TAEFormat.DES)
+                    bw.Pad(0x10);
+
                 bw.FillVarint("AnimFileNameOffset", bw.Position);
                 if (!string.IsNullOrWhiteSpace(AnimFileName))
                 {
@@ -618,6 +818,12 @@ namespace SoulsFormats
             internal Dictionary<float, long> WriteTimes(BinaryWriterEx bw, int animIndex, TAEFormat format)
             {
                 var times = new SortedSet<float>();
+
+                if (ReadTimes != null)
+                {
+                    foreach (var time in ReadTimes)
+                        times.Add(time);
+                }
 
                 foreach (Event evt in Events)
                 {
@@ -677,7 +883,15 @@ namespace SoulsFormats
                     bw.FillVarint($"EventGroupHeadersOffset{i}", bw.Position);
                     for (int j = 0; j < EventGroups.Count; j++)
                     {
-                        EventGroups[j].indices = Events.Where(ev => ev.Group == EventGroups[j]).Select(ev => Events.IndexOf(ev)).ToList();
+                        var members = Events.Where(ev => ev.Group == EventGroups[j]).ToList();
+
+                        // The order as read (not always ascending in AC6), while the group still has the same events
+                        var read = EventGroups[j].ReadOrder;
+                        var order = read != null && read.Count == members.Count &&
+                            read.ToHashSet(ReferenceEqualityComparer.Instance).SetEquals(members)
+                            ? read : members;
+
+                        EventGroups[j].indices = order.Select(ev => Events.IndexOf(ev)).ToList();
                         EventGroups[j].WriteHeader(bw, i, j, format);
                     }
                 }

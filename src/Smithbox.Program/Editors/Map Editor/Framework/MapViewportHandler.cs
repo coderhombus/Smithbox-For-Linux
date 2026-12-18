@@ -27,7 +27,7 @@ public class MapViewportHandler
 
         var viewportWrapper = new ViewportWrapper(view, RenderScene, 0);
         viewportWrapper.Setup();
-        viewportWrapper.RenderScene.DrawFilter = CFG.Current.LastSceneFilter;
+        viewportWrapper.RenderScene.DrawFilter = CFG.Current.MapEditor.LastSceneFilter;
 
         Viewports = [viewportWrapper];
         ActiveViewport = viewportWrapper;
@@ -36,12 +36,19 @@ public class MapViewportHandler
 
     public void DisplayMenu()
     {
-        if (ImGui.MenuItem("New Viewport"))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_Viewport")}##addNewViewport", false))
         {
             AddView();
         }
 
-        if (ImGui.MenuItem("Close Current Viewport"))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_Axis_Viewports")}##addAxisViewports", false))
+        {
+            AddAxisViews();
+        }
+        GUI.Tooltip(LOC.Get("EDITOR_Add_Axis_Viewports_TT"));
+
+        var canClose = CountViews() > 1;
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_Viewport")}##closeCurrentViewport", false, canClose))
         {
             if (CountViews() > 1)
             {
@@ -80,6 +87,43 @@ public class MapViewportHandler
         return view;
     }
 
+    /// <summary>
+    ///     Adds orthographic Top, Front and Right viewports looking at what the active one is focused on, at the same
+    ///     scale, so with the active viewport they make the usual four-view layout. They open as windows of their own
+    ///     to dock where wanted; the active viewport stays active.
+    /// </summary>
+    public void AddAxisViews()
+    {
+        var source = ActiveViewport;
+
+        if (source?.Viewport is not VulkanViewport sourceViewport)
+            return;
+
+        var sourceCamera = sourceViewport.ViewportCamera;
+
+        foreach (var preset in new[] { ViewportPresetView.Top, ViewportPresetView.Front, ViewportPresetView.Right })
+        {
+            var added = AddView();
+
+            if (added.Viewport is not VulkanViewport viewport)
+                continue;
+
+            added.RenderScene.DrawFilter = source.RenderScene.DrawFilter;
+
+            var camera = viewport.ViewportCamera;
+            camera.CameraTransform = sourceCamera.CameraTransform;
+            camera.FocusDistance = sourceCamera.FocusDistance;
+            camera.OrthographicSize = sourceCamera.OrthographicSize;
+            camera.ViewMode = sourceCamera.ViewMode;
+
+            // Orthographic by hand, so rotating one of these doesn't hand it back to perspective
+            camera.SetProjectionType(ViewMode.Orthographic);
+            camera.SetPresetView(preset);
+        }
+
+        ActiveViewport = source;
+    }
+
     public bool RemoveView(ViewportWrapper view)
     {
         if (!Viewports.Contains(view))
@@ -89,12 +133,26 @@ public class MapViewportHandler
 
         Viewports[view.ID] = null;
 
+        // Its pipeline's queues would otherwise keep running and its targets stay allocated
+        (view.Viewport as VulkanViewport)?.Dispose();
+
         if (view == ActiveViewport || ActiveViewport == null)
         {
             ActiveViewport = Viewports.FindLast(e => e != null);
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Releases every viewport of the view, for a view that is being closed
+    /// </summary>
+    public void Dispose()
+    {
+        foreach (var wrapper in Viewports)
+        {
+            (wrapper?.Viewport as VulkanViewport)?.Dispose();
+        }
     }
 
     public int CountViews()
@@ -120,19 +178,16 @@ public class ViewportWrapper
 
     public void Setup()
     {
-        if (View.Device != null)
+        var rect = View.Window.Bounds;
+
+        // Without a renderer the viewport is still shown, as a disabled placeholder
+        if (Smithbox.Instance.HasRenderer)
         {
-            var rect = View.Window.Bounds;
-
-            if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
-            {
-                Viewport = new VulkanViewport(View.Universe, $"MapViewport_{View.ViewIndex}_{ID}", rect.Width, rect.Height, RenderScene);
-
-            }
-            else
-            {
-                Viewport = new NullViewport(View.Universe, $"MapViewport_{View.ViewIndex}_{ID}", rect.Width, rect.Height, RenderScene);
-            }
+            Viewport = new VulkanViewport(View.Universe, $"MapViewport_{View.ViewIndex}_{ID}", rect.Width, rect.Height, RenderScene);
+        }
+        else
+        {
+            Viewport = new NullViewport(View.Universe, $"MapViewport_{View.ViewIndex}_{ID}", rect.Width, rect.Height, RenderScene);
         }
     }
 }

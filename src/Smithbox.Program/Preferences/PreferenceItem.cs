@@ -43,7 +43,8 @@ public enum PreferenceCategory
     TextEditor,
     GparamEditor,
     MaterialEditor,
-    TextureViewer
+    TextureViewer,
+    TimeActEditor
 }
 
 public enum SectionCategory
@@ -59,6 +60,9 @@ public enum SectionCategory
     [Display(Name = "PREF_Category_Loggers")]
     Loggers = 101,
 
+    [Display(Name = "PREF_Category_MCP_Server")]
+    McpServer = 102,
+
     // Project
     [Display(Name = "PREF_Category_Automatic_Save")]
     AutomaticSave = 200,
@@ -70,30 +74,40 @@ public enum SectionCategory
     DataOverride = 202,
 
     // Interface
+    [Display(Name = "PREF_Category_UI_Editor_Presentation")]
+    EditorPresentation = 300,
+
+    // Sections are listed by value (after General), so this puts the Editor Rail third
+    [Display(Name = "PREF_Category_UI_Editor_Rail")]
+    EditorRail = 301,
+
     [Display(Name = "PREF_Category_UI_Fonts")]
-    Fonts = 300,
+    Fonts = 302,
 
     [Display(Name = "PREF_Category_UI_Theme")]
-    Theme = 302,
+    Theme = 303,
 
     [Display(Name = "PREF_Category_UI_Theme_Builder")]
-    ThemeBuilder = 303,
+    ThemeBuilder = 304,
 
     // Viewport
     [Display(Name = "PREF_Category_Viewport_Rendering")]
     Rendering = 400,
 
+    [Display(Name = "PREF_Category_Viewport_Resource_Loading")]
+    ResourceLoading = 401,
+
     [Display(Name = "PREF_Category_Viewport_Model_Rendering")]
-    ModelRendering = 401,
+    ModelRendering = 402,
 
     [Display(Name = "PREF_Category_Viewport_Selection")]
-    Selection = 402,
+    Selection = 403,
 
     [Display(Name = "PREF_Category_Viewport_Coloring")]
-    Coloring = 403,
+    Coloring = 404,
 
     [Display(Name = "PREF_Category_Viewport_Filter_Presets")]
-    FilterPresets = 404,
+    FilterPresets = 405,
 
     // Map Editor
     [Display(Name = "PREF_Category_MapEditor_General")]
@@ -210,11 +224,10 @@ public enum SectionCategory
     [Display(Name = "PREF_Category_MaterialEditor_Properties")]
     MaterialEditor_Properties = 1100,
 
-    // Map Data Editor
-    [Display(Name = "PREF_Category_MapDataEditor_General")]
-    MapDataEditor_General = 1200,
+    // Time Act Editor
+    [Display(Name = "PREF_Category_TimeActEditor_Event_Graph")]
+    TimeActEditor_Event_Graph = 1300,
 
-    // Anim Editor
-    [Display(Name = "PREF_Category_AnimEditor_General")]
-    AnimEditor_General = 1200,
+    [Display(Name = "PREF_Category_TimeActEditor_Event_Display")]
+    TimeActEditor_Event_Display = 1301,
 }

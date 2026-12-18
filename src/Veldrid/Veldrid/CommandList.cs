@@ -195,12 +195,12 @@ namespace Veldrid
                 pColorAttachments = colorAttachments,
                 pDepthAttachment = description.DepthStencilAttachment != null ? &depthAttachment : null
             };
-            vkCmdBeginRendering(_cb, &renderInfo);
+            if (GraphicsDevice.UseKhr13) vkCmdBeginRenderingKHR(_cb, &renderInfo); else vkCmdBeginRendering(_cb, &renderInfo);
         }
 
         public void EndRenderPass()
         {
-            vkCmdEndRendering(_cb);
+            if (GraphicsDevice.UseKhr13) vkCmdEndRenderingKHR(_cb); else vkCmdEndRendering(_cb);
         }
 
         /// <summary>
@@ -1470,6 +1470,58 @@ namespace Veldrid
         }
 
         /// <summary>
+        /// Copies the depth of a framebuffer's depth target to a texture of the same format that shaders can sample. Both
+        /// need the DepthStencilAttachment usage. This ends the render pass, but the framebuffer stays bound, so the
+        /// next draw carries on with what is already there. The source is left ready to be rendered to again.
+        /// </summary>
+        public void CopyDepthTexture(Texture source, Texture destination)
+        {
+            // A render pass has to have run for the source to have contents, and for the next one to load them
+            if (_activeRenderPass == VkRenderPass.Null && !_currentFramebufferEverActive && _currentFramebuffer != null)
+            {
+                BeginCurrentRenderPass();
+            }
+
+            EnsureNoRenderPass();
+
+            // The swapchain framebuffer doesn't keep track of its depth target
+            source.SetImageLayout(0, 0, VkImageLayout.DepthStencilAttachmentOptimal);
+
+            source.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.TransferSrcOptimal);
+            destination.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.TransferDstOptimal);
+
+            VkImageSubresourceLayers subresource = new VkImageSubresourceLayers
+            {
+                aspectMask = VkImageAspectFlags.Depth,
+                layerCount = 1
+            };
+
+            VkImageCopy region = new VkImageCopy
+            {
+                srcSubresource = subresource,
+                dstSubresource = subresource,
+                extent = new VkExtent3D
+                {
+                    width = Math.Min(source.Width, destination.Width),
+                    height = Math.Min(source.Height, destination.Height),
+                    depth = 1
+                }
+            };
+
+            vkCmdCopyImage(
+                _cb,
+                source.OptimalDeviceImage,
+                VkImageLayout.TransferSrcOptimal,
+                destination.OptimalDeviceImage,
+                VkImageLayout.TransferDstOptimal,
+                1,
+                &region);
+
+            source.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.DepthStencilAttachmentOptimal);
+            destination.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.ShaderReadOnlyOptimal);
+        }
+
+        /// <summary>
         /// Generates mipmaps for the given <see cref="Texture"/>. The largest mipmap is used to generate all of the lower mipmap
         /// levels contained in the Texture. The previous contents of all lower mipmap levels are overwritten by this operation.
         /// The target Texture must have been created with <see cref="TextureUsage"/>.<see cref="TextureUsage.GenerateMipmaps"/>.
@@ -1580,7 +1632,7 @@ namespace Veldrid
         
         public void Barrier(VkDependencyInfo *dependencyInfo)
         {
-            vkCmdPipelineBarrier2(_cb, dependencyInfo);
+            if (GraphicsDevice.UseKhr13) vkCmdPipelineBarrier2KHR(_cb, dependencyInfo); else vkCmdPipelineBarrier2(_cb, dependencyInfo);
         }
 
         public void BufferBarrier(
@@ -1668,6 +1720,8 @@ namespace Veldrid
 
         private void PushDebugGroupCore(string name)
         {
+            SetCheckpoint(name);
+
             if (!_gd.DebugLabelsEnabled)
                 return;
 
@@ -1694,6 +1748,16 @@ namespace Veldrid
         public void PopDebugGroup()
         {
             PopDebugGroupCore();
+        }
+
+        /// <summary>
+        /// Leaves a named point in the CommandList. If the device is lost, the crash log gives the last of these
+        /// that the GPU reached, so they should be placed around work that could be what it was stuck on.
+        /// </summary>
+        /// <param name="name">What the commands after this point are doing.</param>
+        public void SetCheckpoint(string name)
+        {
+            _gd.DeviceLostDiagnostics.SetCheckpoint(_cb, name);
         }
 
         private void PopDebugGroupCore()
@@ -1975,7 +2039,7 @@ namespace Veldrid
                 memoryBarrierCount = 1,
                 pMemoryBarriers = &barrier
             };
-            vkCmdPipelineBarrier2(_cb, &dependencyInfo);
+            if (GraphicsDevice.UseKhr13) vkCmdPipelineBarrier2KHR(_cb, &dependencyInfo); else vkCmdPipelineBarrier2(_cb, &dependencyInfo);
         }
         
         private void ClearSets(BoundResourceSetInfo[] boundSets)

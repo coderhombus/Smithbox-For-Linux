@@ -1,0 +1,110 @@
+#----------------------------------------------------
+# Known Bugs
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Workflow
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Project
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Map Editor TODO
+#----------------------------------------------------
+- Variant tool: add support for Objects
+- Character Port: support porting characters
+- Snap to Floor: add option to snap to last mesh/col that the trace touches, rather than only the first
+
+#----------------------------------------------------
+# Model Editor TODO
+#----------------------------------------------------
+- Model Editor: Proper model creation workflow
+    - Combo-box selector: Model Editor (current), Model Designer (BSP-style editor, like COD4)
+- GXItem support
+- Character Scale: add support for DES, DS1R
+
+#----------------------------------------------------
+# Param Editor TODO
+#----------------------------------------------------
+- DB_NT: param RE via the main file
+
+#----------------------------------------------------
+# Text Editor TODO
+#----------------------------------------------------
+- FMG Reloader: add support for DS2S / DS1R
+
+#----------------------------------------------------
+# Graphics Param Editor TODO
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Material Editor TODO
+#----------------------------------------------------
+- Material Reloader: add reload support for MTD (DS1R/DS2S/DS3/SDT)
+
+#----------------------------------------------------
+# Texture Editor TODO
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Animation Editor TODO
+#----------------------------------------------------
+- Add Character Preview (replace Weapon Assignment)
+- Add direct conversion tool so clips can be converted to other Havok formats
+
+#----------------------------------------------------
+# Time Act Editor TODO
+#----------------------------------------------------
+- DS2: TAE support (requires some additional stuff for the 'network' concept DS2 has)
+
+#----------------------------------------------------
+# Havok/Behavior Editor TODO
+#----------------------------------------------------
+- Character Reloader: add support for DS2S / DS1R
+- Script lines should stay in Edit mode
+
+#----------------------------------------------------
+# Cutscene Editor
+#----------------------------------------------------
+- Look at why some cutscenes lack their surrounding elements (separate map via connect collisions, display groups?)
+
+- Subtitles:
+    - Need timing cuts as some sounds play partial in cut X and then continue in cut Y
+    
+#----------------------------------------------------
+# FX Editor TODO
+#----------------------------------------------------
+- Add conversion tool to convert between FX types
+
+#----------------------------------------------------
+# EMEVD Editor TODO
+#----------------------------------------------------
+
+#----------------------------------------------------
+# ESD Editor TODO
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Sound Editor TODO
+#----------------------------------------------------
+- Add support for Wwise sound add/replace
+- Add support for FMOD sound add/replace
+
+#----------------------------------------------------
+# FaceGen Editor TODO
+#----------------------------------------------------
+
+#----------------------------------------------------
+# Lua Editor TODO
+#----------------------------------------------------
+- Add option for Lua compile on save
+- Improve accuracy of Battle Sim: currently a bit janky
+
+#----------------------------------------------------
+# Rendering
+#----------------------------------------------------
+- Game-accurate rendering: Rendering Replication Plan.md
+- NR: two-part animations (upper/lower body) don't yet play correctly.
+

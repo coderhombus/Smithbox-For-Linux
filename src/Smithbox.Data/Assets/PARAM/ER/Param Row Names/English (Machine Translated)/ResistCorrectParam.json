@@ -1,0 +1,311 @@
+{
+  "Name": "ResistCorrectParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Test (Do Not Edit)"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "[NPC] All Types_Generic"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Poison_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Poison_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Poison_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Poison_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "Poison_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 1005,
+      "Entries": [
+        "Poison_Super Resistance"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Poison_Weak Point"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Plague_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "Plague_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "Plague_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "Plague_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "Plague_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 2005,
+      "Entries": [
+        "Plague_Super Resistance"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Plague_Weak Point"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Bleed_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 3001,
+      "Entries": [
+        "Bleed_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 3002,
+      "Entries": [
+        "Bleed_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 3003,
+      "Entries": [
+        "Bleed_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 3004,
+      "Entries": [
+        "Bleed_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 3005,
+      "Entries": [
+        "Bleed_Super Resistance"
+      ]
+    },
+    {
+      "ID": 3010,
+      "Entries": [
+        "Bleed_Weak Point"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Curse_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 4001,
+      "Entries": [
+        "Curse_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 4002,
+      "Entries": [
+        "Curse_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 4003,
+      "Entries": [
+        "Curse_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 4004,
+      "Entries": [
+        "Curse_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 4005,
+      "Entries": [
+        "Curse_Super Resistance"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Curse_Weak Point"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Frost_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 5001,
+      "Entries": [
+        "Frost_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 5002,
+      "Entries": [
+        "Frost_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 5003,
+      "Entries": [
+        "Frost_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 5004,
+      "Entries": [
+        "Frost_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 5005,
+      "Entries": [
+        "Frost_Super Resistance"
+      ]
+    },
+    {
+      "ID": 5010,
+      "Entries": [
+        "Frost_Weak Point"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Sleep_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "Sleep_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 6002,
+      "Entries": [
+        "Sleep_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 6003,
+      "Entries": [
+        "Sleep_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 6004,
+      "Entries": [
+        "Sleep_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 6005,
+      "Entries": [
+        "Sleep_Super Resistance"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Sleep_Weak Point"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Frenzy_Weak Resistance"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "Frenzy_Weak Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 7002,
+      "Entries": [
+        "Frenzy_Medium Resistance"
+      ]
+    },
+    {
+      "ID": 7003,
+      "Entries": [
+        "Frenzy_Medium Resistance\u002B"
+      ]
+    },
+    {
+      "ID": 7004,
+      "Entries": [
+        "Frenzy_Strong Resistance"
+      ]
+    },
+    {
+      "ID": 7005,
+      "Entries": [
+        "Frenzy_Super Resistance"
+      ]
+    },
+    {
+      "ID": 7010,
+      "Entries": [
+        "Frenzy_Weak Point"
+      ]
+    }
+  ]
+}

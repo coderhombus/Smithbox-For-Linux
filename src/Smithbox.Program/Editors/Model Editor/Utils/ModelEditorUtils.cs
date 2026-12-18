@@ -98,6 +98,25 @@ public static class ModelEditorUtils
         return containerType;
     }
 
+    /// <summary>
+    /// What kind of container a project-relative file path is, going by its extension
+    /// </summary>
+    public static ResourceContainerType GetContainerTypeFromPath(string path)
+    {
+        var name = Path.GetFileName(path ?? "").ToLower();
+
+        if (name.EndsWith(".dcx"))
+            name = name.Substring(0, name.Length - 4);
+
+        if (name.EndsWith("bhd"))
+            return ResourceContainerType.BXF;
+
+        if (name.EndsWith("bnd"))
+            return ResourceContainerType.BND;
+
+        return ResourceContainerType.None;
+    }
+
     public static ResourceContainerType GetContainerTypeFromVirtualPath(ProjectEntry project, string virtPath)
     {
         var containerType = ResourceContainerType.None;
@@ -162,15 +181,21 @@ public static class ModelEditorUtils
                     {
                         containerType = ResourceContainerType.None;
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.DS2S or ProjectType.DS2)
+                    else if (project.Descriptor.ProjectType is ProjectType.DS2S 
+                        or ProjectType.DS2)
                     {
                         containerType = ResourceContainerType.BXF;
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.BB or ProjectType.DES)
+                    else if (project.Descriptor.ProjectType is ProjectType.BB 
+                        or ProjectType.DES)
                     {
                         containerType = ResourceContainerType.None;
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.AC6 or ProjectType.NR)
+                    else if (project.Descriptor.ProjectType is ProjectType.ER 
+                        or ProjectType.AC6 
+                        or ProjectType.NR
+                        or ProjectType.DB_NT
+                        or ProjectType.DB)
                     {
                         containerType = ResourceContainerType.BND;
                     }
@@ -186,21 +211,28 @@ public static class ModelEditorUtils
                     var hittype = p[i];
                     i++;
 
-                    if (project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DES)
+                    if (project.Descriptor.ProjectType is ProjectType.DS1 
+                        or ProjectType.DES)
                     {
                     }
                     else if (project.Descriptor.ProjectType == ProjectType.DS1R)
                     {
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.DS2S or ProjectType.DS2)
+                    else if (project.Descriptor.ProjectType is ProjectType.DS2S 
+                        or ProjectType.DS2)
                     {
                         containerType = ResourceContainerType.BXF;
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.BB or ProjectType.SDT)
+                    else if (project.Descriptor.ProjectType is ProjectType.DS3 
+                        or ProjectType.BB or ProjectType.SDT)
                     {
                         containerType = ResourceContainerType.BXF;
                     }
-                    else if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR or ProjectType.AC6)
+                    else if (project.Descriptor.ProjectType is ProjectType.ER 
+                        or ProjectType.NR 
+                        or ProjectType.AC6 
+                        or ProjectType.DB_NT
+                        or ProjectType.DB)
                     {
                         containerType = ResourceContainerType.BXF;
                     }
@@ -308,7 +340,10 @@ public static class ModelEditorUtils
                 {
                     containerType = ResourceContainerType.BND;
                 }
-                else if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
+                else if (project.Descriptor.ProjectType is ProjectType.ER 
+                    or ProjectType.NR
+                    or ProjectType.DB_NT
+                    or ProjectType.DB)
                 {
                     containerType = ResourceContainerType.BND;
 
@@ -364,7 +399,10 @@ public static class ModelEditorUtils
                 {
                     containerType = ResourceContainerType.BND;
                 }
-                else if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
+                else if (project.Descriptor.ProjectType is ProjectType.ER 
+                    or ProjectType.NR
+                    or ProjectType.DB_NT
+                    or ProjectType.DB)
                 {
                     if (p.Length == 4)
                     {

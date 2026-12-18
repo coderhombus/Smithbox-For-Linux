@@ -34,53 +34,115 @@
     Wiki="Scale of the map object, only meaningful for map pieces and objects."
     ScaleProperty="" />
     
-    <Unk44
-    AltName="Unknown: 0x44"
-    Wiki=""
-    IsUnknown="" />
-    
     <MapStudioLayer
     AltName="Map Studio Layer"
-    Wiki="The map layer this map object is placed on." />
-    
-    <Unk4C
-    AltName="Unknown: 0x4C"
-    Wiki=""
-    IsUnknown="" />
-    
+    Wiki="The map layer this map object is placed on. Appears unused by the game; Smithbox uses it to select objects by layer." />
+
     <SibPath
     AltName="Model Placeholder Path"
     Wiki="A path to a .sib file, presumed to be some kind of editor placeholder." />
     
+    <EntityData
+    AltName="Entity Data"
+    Wiki="Entity IDs, placement filters and draw settings." />
+
+    <DisplayGroupData
+    AltName="Display Group Data"
+    Wiki="The display groups a collision shows while it is stood on." />
+
+    <GparamData
+    AltName="Gparam Data"
+    Wiki="Light and fog param IDs." />
+
+    <SceneGparamData
+    AltName="Scene Gparam Data"
+    Wiki="Scene gparam settings of a collision." />
+
+    <GrassData
+    AltName="Grass Data"
+    Wiki="Dynamic grass types." />
+
+    <Unk88Data
+    AltName="Unknown Data 0x88"
+    Wiki="Unused in the game files (all zero)." />
+
+    <Unk90Data
+    AltName="Unknown Data 0x90"
+    Wiki="Unknown rendering settings." />
+
+    <TileData
+    AltName="Source Data"
+    Wiki="Where a copied map object comes from: the distant-view tiles copy the detailed tiles' objects." />
+
+    <UnkA0Data
+    AltName="Unknown Data 0xA0"
+    Wiki="Unused in the game files (all zero)." />
+
+    <UnkA8Data
+    AltName="Scenario Placement Data"
+    Wiki="The ScenarioPlacementParam key that changes this map object by scenario progress." />
+
+    <DisplayData
+    AltName="Display Data"
+    Wiki="Display and draw groups, with an alternate set of each that the game can swap or merge in on load. Same layout as Elden Ring." />
+
     <DisplayGroups
     AltName="Display Group"
-    Wiki="Controls when the map object is visible." 
+    Wiki="The groups this map object shows; for a collision, the groups shown while the player stands on it."
     ArrayProperty="" />
-    
+
+    <AltDisplayGroups
+    AltName="Alternate Display Group"
+    Wiki="Display groups that replace, or are merged into, the display groups when Use Alternate Groups is ON."
+    ArrayProperty="" />
+
+    <AltDisplayGroupsMask
+    AltName="Alternate Display Group Mask"
+    Wiki="When merging, the display group bits set here are kept; the rest come from the alternate display groups."
+    ArrayProperty="" />
+
     <DrawGroups
     AltName="Draw Group"
-    Wiki="Controls when the map object is visible." 
+    Wiki="Controls when the map object is visible: it is drawn while any of these groups is shown."
     ArrayProperty="" />
-    
-    <CollisionMask
-    AltName="Collision Mask"
-    Wiki="Controls when the map object is visible." 
+
+    <AltDrawGroups
+    AltName="Alternate Draw Group"
+    Wiki="Draw groups merged into the draw groups when Use Alternate Groups is ON."
     ArrayProperty="" />
-    
-    <Condition1
-    AltName="Condition 1"
-    Wiki="" 
+
+    <AltDrawGroupsMask
+    AltName="Alternate Draw Group Mask"
+    Wiki="When merging, the draw group bits set here are kept; the rest come from the alternate draw groups."
+    ArrayProperty="" />
+
+    <NoAltGroupMerge
+    AltName="No Alternate Group Merge"
+    Wiki="If ON, the alternate groups are never merged in, only swapped in whole."
+    IsBool="" />
+
+    <UseAltGroups
+    AltName="Use Alternate Groups"
+    Wiki="Enables the alternate groups. Depending on a game state, the display groups are replaced by the alternate display groups, or both sets are merged in through their masks."
     IsBool="" />
     
-    <Condition2
-    AltName="Condition 2"
-    Wiki="" 
-    IsBool="" />
-    
+    <Condition
+    AltName="Extra Display Group"
+    Wiki="The number of one more display group shown together with Display Groups while standing on the collision. -1 for none. Collisions and connect collisions use 1 to 80 in the game files." />
+
     <DispGroups
     AltName="Display Group"
-    Wiki="Controls when the map object is visible." 
+    Wiki="Display groups shown while standing on this collision (for a connect collision, in the map it loads)."
     ArrayProperty="" />
+
+    <Unk3C
+    AltName="Unknown: Entity 0x3C"
+    Wiki="Read by the game. -1 on almost every map object; a few assets use 2 to 900." />
+
+    <Unk3E
+    AltName="Unknown: Entity 0x3E"
+    Wiki="Read by the game; a rendering flag in Elden Ring. ON for about 1,700 assets and most map pieces."
+    IsBool="" />
     
     <EntityID
     AltName="Entity ID"
@@ -89,9 +151,110 @@
     
     <EntityGroupIDs
     AltName="Entity Group ID"
-    Wiki="A entity group ID this map object belongs to" 
+    Wiki="A entity group ID this map object belongs to"
     ArrayProperty=""/>
-    
+
+    <Variation
+    AltName="Variation"
+    Wiki="-1 places the map object every session. Otherwise it is placed only when this equals the map's variation for the session: the expedition target in the boss arena maps (m16, m18, m19), or the variation the map pattern picked for a small-base map (LotResultSmallBaseAndSpot Variation ID). In m16_00 and m19_00 a session flag adds 10 to the variation." />
+
+    <VariationAlsoPlus10
+    AltName="Also Placed at Variation + 10"
+    Wiki="Assets in m16_00 and m19_00 only: if ON, the asset is also placed when the map's variation is Variation + 10, so one asset serves both versions of the arena."
+    IsBool="" />
+
+    <RandomAppearParamID
+    AltName="Random Appear Param ID"
+    Wiki="0 for none. One slot from 0 to 99 is drawn each session; the map object is placed only if this RandomAppearParam row has that slot. Rows come in pairs that split the slots, so exactly one of two map objects on a pair appears. A row with no slots means the object never appears."
+    ParamRef="RandomAppearParam" />
+
+    <isUsePartsDrawParamID
+    AltName="Use Parts Draw Param ID"
+    Wiki="If ON, enables use of Parts Draw Param ID. If OFF, the asset param is used instead."
+    IsBool="" />
+
+    <PartsDrawParamID
+    AltName="Parts Draw Param ID"
+    Wiki="The PartsDrawParam row used when Use Parts Draw Param ID is on. Each draw flag below falls back to this row when its override is off."
+    ParamRef="PartsDrawParam" />
+
+    <OverridePointLightShadowSrc
+    AltName="Override: Point Light Shadow Source"
+    Wiki="If ON, Is Point Light Shadow Source is used instead of the draw param's isPointLightShadowSrc."
+    IsBool="" />
+
+    <IsPointLightShadowSrc
+    AltName="Is Point Light Shadow Source"
+    Wiki="Whether the map object casts point light shadows. Only used when its override is ON."
+    IsBool="" />
+
+    <OverrideDirLightShadowSrc
+    AltName="Override: Sun Shadow Source"
+    Wiki="If ON, Is Sun Shadow Source is used instead of the draw param's isDirLightShadowSrc (on by default)."
+    IsBool="" />
+
+    <IsDirLightShadowSrc
+    AltName="Is Sun Shadow Source"
+    Wiki="Whether the map object casts the sun's (directional light's) shadow. Only used when its override is ON."
+    IsBool="" />
+
+    <OverrideShadowDest
+    AltName="Override: Shadow Destination"
+    Wiki="If ON, Is Shadow Destination is used instead of the draw param's isShadowDst (on by default)."
+    IsBool="" />
+
+    <IsShadowDest
+    AltName="Is Shadow Destination"
+    Wiki="Whether shadows fall on the map object. Only used when its override is ON."
+    IsBool="" />
+
+    <OverrideShadowOnly
+    AltName="Override: Shadow Only"
+    Wiki="If ON, Is Shadow Only is used instead of the draw param's isShadowOnly."
+    IsBool="" />
+
+    <IsShadowOnly
+    AltName="Is Shadow Only"
+    Wiki="Whether the map object is only drawn into shadows. Only used when its override is ON."
+    IsBool="" />
+
+    <OverrideDrawByReflectCam
+    AltName="Override: Drawn by Reflection Camera"
+    Wiki="If ON, Is Drawn by Reflection Camera is used instead of the draw param's drawByReflectCam."
+    IsBool="" />
+
+    <DrawByReflectCam
+    AltName="Is Drawn by Reflection Camera"
+    Wiki="Whether the map object is drawn by the reflection camera. Only used when its override is ON."
+    IsBool="" />
+
+    <OverrideDrawOnlyReflectCam
+    AltName="Override: Only Drawn by Reflection Camera"
+    Wiki="If ON, Is Only Drawn by Reflection Camera is used instead of the draw param's drawOnlyReflectCam."
+    IsBool="" />
+
+    <DrawOnlyReflectCam
+    AltName="Is Only Drawn by Reflection Camera"
+    Wiki="Whether the map object is only drawn by the reflection camera. Only used when its override is ON."
+    IsBool="" />
+
+    <DisableRTAO
+    AltName="Disable RTAO"
+    Wiki="If ON, disables ray-traced ambient occlusion for the map object."
+    IsBool="" />
+
+    <ScenarioPlacementKey0
+    AltName="Scenario Placement Key 1"
+    Wiki="With Key 2 and Step, picks the ScenarioPlacementParam row that changes this map object by scenario progress: the row whose two keys and step match. For enemies the row's Chara Init Param ID is used. -1 in any of the three means none." />
+
+    <ScenarioPlacementKey1
+    AltName="Scenario Placement Key 2"
+    Wiki="Second key of the ScenarioPlacementParam row (see Scenario Placement Key 1). -1 for none." />
+
+    <ScenarioPlacementStep
+    AltName="Scenario Placement Step"
+    Wiki="Step of the ScenarioPlacementParam row (see Scenario Placement Key 1), 1 to 5 in the game files. -1 for none." />
+
     <LightID
     AltName="Light ID"
     Wiki="The ID of the value set from LightSet ParamEditor to use." />
@@ -103,18 +266,46 @@
     <TransitionTime
     AltName="Transition Time"
     Wiki="Amount of time it takes for GParam to transition (in seconds). -1 = Some default time." />
-    
+
+    <Unk18
+    AltName="Gparam Sub ID"
+    Wiki="The scene gparam sub ID (the 0N00 of mAA_BB_0N00) the collision picks, as in Elden Ring. -1 for none. Smithbox's lighting preview uses it; the game was not seen reading it." />
+
+    <Unk1D
+    AltName="Unknown: Scene Gparam 0x1D"
+    Wiki="Read by the game for collisions. -1 or 0 in the game files." />
+
+    <Unk20
+    AltName="Unknown: Scene Gparam 0x20"
+    Wiki="A gparam sub ID read by the game for collisions. -1 for none; a few collisions use 0 or 30." />
+
     <GrassParamIds
     AltName="Grass Type ID"
-    Wiki="The ID in GrassTypeParam determining properties of dynamic grass on a map piece." 
+    Wiki="The ID in GrassTypeParam determining properties of dynamic grass on a map piece."
     ArrayProperty=""
     ParamRef="GrassTypeParam" />
-    
+
+    <Unk00
+    AltName="Unknown: 0x0"
+    Wiki="Read by the game for assets and map pieces; sets rendering flags in Elden Ring (1 or 2). 0 in the game files except one asset (2)." />
+
     <MapID
-    AltName="Map ID"
-    Wiki="The map ID to target."
+    AltName="Source Map ID"
+    Wiki="The map this map object was copied from, as four numbers (mAA_BB_CC_DD). The distant-view tiles copy the detailed tiles' objects. -1 for the map's own objects."
     ArrayProperty="" />
-    
+
+    <NamePrefixLength
+    AltName="Name Prefix Length"
+    Wiki="How many characters at the start of the name the game skips to get the object's own name: 13 for copies named mAA_BB_CC_DD- followed by the original name, else 0." />
+
+    <Unk0C
+    AltName="Unknown: Source 0xC"
+    Wiki="Read by the game for assets. In Elden Ring, an index into the collisions of the source map; -1 for none. 0 to 8 or -1 on copied assets." />
+
+    <SourceInstanceID
+    AltName="Source Instance ID"
+    Wiki="The instance ID the game uses for this map object instead of Instance ID. -1 uses Instance ID. Copies carry the original object's instance ID here." />
+
   </Field>
   
   <Enums>

@@ -2,27 +2,42 @@
   "Param": "SIGN_PUDDLE_TAB_PARAM_ST",
   "Type": "SIGN_PUDDLE_TAB_PARAM_ST",
   "Name": "SIGN_PUDDLE_TAB_PARAM_ST",
-  "Description": null,
+  "Description": "Tabs of the summoning pool map list. Pools are grouped into subcategories (SignPuddleSubCategoryParam), and each subcategory names the tab here that it's listed in. Only tabs that hold at least one listed pool appear.",
   "Fields": [
     {
-      "Field": "isDlcTab",
-      "Name": "Is DLC Sign Tab",
-      "Description": ""
+      "Field": "disableParam_NT",
+      "Name": "Disable Param - Network Test",
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game."
     },
     {
-      "Field": "tabTextId",
-      "Name": "Tab Text ID",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_0x8",
+      "Field": "disableParamReserve1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_0xc",
+      "Field": "disableParamReserve2",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
+    },
+    {
+      "Field": "textId",
+      "Name": "Text ID",
+      "Description": "Tab name, from Menu Text. Below 0: every pool in this tab is left out of the list."
+    },
+    {
+      "Field": "sortId",
+      "Name": "Sort ID",
+      "Description": "Order of the tabs, ascending from the left."
+    },
+    {
+      "Field": "iconId",
+      "Name": "Icon ID",
+      "Description": "Icon of the tab."
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "Padding."
     }
   ]
 }

@@ -7,16 +7,16 @@ namespace StudioCore.Renderer;
 public class HavokNavmeshProvider : MeshProvider, IResourceEventListener
 {
     private readonly HavokNavmeshCostGraphProvider _costGraphProvider;
-    private readonly string _resourceName;
+    private readonly ResourceHandle<HavokNavmeshResource> _source;
 
     private int _referenceCount;
     private ResourceHandle<HavokNavmeshResource> _resource;
 
-    public HavokNavmeshProvider(string resource)
+    public HavokNavmeshProvider(ResourceHandle<HavokNavmeshResource> source)
     {
-        _resourceName = resource;
+        _source = source;
         _resource = null;
-        _costGraphProvider = new HavokNavmeshCostGraphProvider(resource);
+        _costGraphProvider = new HavokNavmeshCostGraphProvider(source);
     }
 
     public override int ChildCount => 1;
@@ -37,7 +37,13 @@ public class HavokNavmeshProvider : MeshProvider, IResourceEventListener
 
     public override SpecializationConstant[] SpecializationConstants => new SpecializationConstant[0];
 
-    public override VkCullModeFlags CullMode => VkCullModeFlags.Back;
+    public override VkCullModeFlags CullMode => VkCullModeFlags.None;
+
+    public override BlendStateDescription BlendState => CollisionTransparency.BlendState;
+
+    public override bool DepthWrite => CollisionTransparency.DepthWrite;
+
+    public override bool IsTransparent => CollisionTransparency.IsTransparent;
 
     public override VkFrontFace FrontFace => VkFrontFace.Clockwise;
 
@@ -57,26 +63,36 @@ public class HavokNavmeshProvider : MeshProvider, IResourceEventListener
 
     public void OnResourceLoaded(IResourceHandle handle, int tag)
     {
-        if (_resource != null)
+        lock (StateLock)
         {
-            return;
+            if (_resource != null)
+            {
+                return;
+            }
+
+            _resource = (ResourceHandle<HavokNavmeshResource>)handle;
+            _resource.Acquire();
         }
 
-        _resource = (ResourceHandle<HavokNavmeshResource>)handle;
-        _resource.Acquire();
         NotifyAvailable();
 
-        MeshProviderInspector.Add(_resourceName, this);
+        MeshProviderInspector.Add(_source.FullName, this);
     }
 
     public void OnResourceUnloaded(IResourceHandle handle, int tag)
     {
-        _resource?.Release();
-        _resource = null;
+        lock (StateLock)
+        {
+            _resource?.Release();
+            _resource = null;
+        }
+
         NotifyUnavailable();
 
-        MeshProviderInspector.Remove(_resourceName);
+        MeshProviderInspector.Remove(_source.FullName);
     }
+
+    public override IResourceHandle ResourceHandle => _source;
 
     public override bool TryLock()
     {
@@ -89,23 +105,43 @@ public class HavokNavmeshProvider : MeshProvider, IResourceEventListener
 
     public override void Acquire()
     {
-        if (_referenceCount == 0)
+        bool first;
+        lock (StateLock)
         {
-            ResourceManager.AddResourceListener<HavokNavmeshResource>(_resourceName, this,
-                AccessLevel.AccessGPUOptimizedOnly);
+            first = _referenceCount == 0;
+            _referenceCount++;
         }
 
-        _referenceCount++;
+        if (first)
+        {
+            ResourceManager.AddResourceListener(_source, this, AccessLevel.AccessGPUOptimizedOnly);
+        }
+
         _costGraphProvider.Acquire();
     }
 
     public override void Release()
     {
-        _referenceCount--;
-        if (_referenceCount <= 0)
+        bool last;
+        lock (StateLock)
         {
-            _referenceCount = 0;
-            OnResourceUnloaded(_resource, 0);
+            _referenceCount--;
+            last = _referenceCount <= 0;
+            if (last)
+            {
+                _referenceCount = 0;
+
+                // Dropped inside the lock, so it can't undo a load that a new Acquire started meanwhile
+                _resource?.Release();
+                _resource = null;
+            }
+        }
+
+        if (last)
+        {
+            NotifyUnavailable();
+
+            MeshProviderInspector.Remove(_source.FullName);
         }
 
         _costGraphProvider.Release();

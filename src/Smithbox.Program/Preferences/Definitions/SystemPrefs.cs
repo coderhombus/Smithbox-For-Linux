@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Interface;
@@ -61,25 +62,6 @@ public class SystemPrefs
         };
     }
 
-    public static PreferenceItem System_Check_Program_Update()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 2,
-            Category = PreferenceCategory.System,
-            Spacer = true,
-
-            Section = SectionCategory.General,
-
-            Title = "PREF_System_Check_Program_Update",
-            Description = "PREF_System_Check_Program_Update_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref Startup.Current.System_Check_Program_Update);
-            }
-        };
-    }
-
     public static PreferenceItem System_Ignore_Read_Asserts()
     {
         return new PreferenceItem
@@ -94,7 +76,11 @@ public class SystemPrefs
             Description = "PREF_System_Ignore_Read_Asserts_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.System_Ignore_Read_Asserts);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.System_Ignore_Read_Asserts);
+                if(ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    BinaryReaderEx.IgnoreAsserts = CFG.Current.Program.System_Ignore_Read_Asserts;
+                }
             }
         };
     }
@@ -113,44 +99,7 @@ public class SystemPrefs
             Description = "PREF_System_Apply_DCX_Heuristic_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.System_Apply_DCX_Heuristic);
-            }
-        };
-    }
-
-    public static PreferenceItem System_RenderingBackend()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 1,
-            Category = PreferenceCategory.System,
-            Spacer = true,
-            InlineName = false,
-
-            Section = SectionCategory.General,
-
-            Title = "PREF_System_RenderingBackend",
-            Description = "PREF_System_RenderingBackend_TT",
-
-            Draw = () => {
-                var previewName = LOC.Get(Startup.Current.System_RenderingBackend.GetDisplayName());
-
-                DPI.ApplyInputWidth();
-                if (ImGui.BeginCombo("##inputValue", previewName))
-                {
-                    foreach (var entry in Enum.GetValues(typeof(RenderingBackend)))
-                    {
-                        var type = (RenderingBackend)entry;
-
-                        var displayName = LOC.Get(type.GetDisplayName());
-
-                        if (ImGui.Selectable(displayName))
-                        {
-                            Startup.Current.System_RenderingBackend = (RenderingBackend)entry;
-                        }
-                    }
-                    ImGui.EndCombo();
-                }
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.System_Apply_DCX_Heuristic);
             }
         };
     }
@@ -172,7 +121,7 @@ public class SystemPrefs
             Description = "PREF_Logger_Enable_Action_Log_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Logger_Enable_Action_Log);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Action_Log);
             }
         };
     }
@@ -193,7 +142,7 @@ public class SystemPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputInt("##inputValue", ref CFG.Current.Logger_Action_Fade_Time);
+                ImGui.InputInt("##inputValue", ref CFG.Current.Program.Logger_Action_Fade_Time);
             }
         };
     }
@@ -212,7 +161,7 @@ public class SystemPrefs
             Description = "PREF_Logger_Enable_Warning_Log_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Logger_Enable_Warning_Log);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Warning_Log);
             }
         };
     }
@@ -233,7 +182,7 @@ public class SystemPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputInt("##inputValue", ref CFG.Current.Logger_Warning_Fade_Time);
+                ImGui.InputInt("##inputValue", ref CFG.Current.Program.Logger_Warning_Fade_Time);
             }
         };
     }
@@ -251,7 +200,7 @@ public class SystemPrefs
             Description = "PREF_Logger_Enable_Color_Fade_TT",
             Draw = () =>
             {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Logger_Enable_Color_Fade);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Color_Fade);
             }
         };
     }
@@ -270,7 +219,7 @@ public class SystemPrefs
             Description = "PREF_Logger_Enable_Log_Popups_TT",
             
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Logger_Enable_Log_Popups);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Log_Popups);
             }
         };
     }
@@ -288,7 +237,43 @@ public class SystemPrefs
             Description = "PREF_Logger_Enable_Scope_Logging_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Logger_Enable_Scope_Logging);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Scope_Logging);
+            }
+        };
+    }
+    public static PreferenceItem Logger_Hide_File_Dictionary_Warnings()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 7,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.Loggers,
+
+            Title = "PREF_Logger_Hide_File_Dictionary_Warnings",
+            Description = "PREF_Logger_Hide_File_Dictionary_Warnings_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Hide_File_Dictionary_Warnings);
+            }
+        };
+    }
+    public static PreferenceItem Logger_Enable_Project_Load_Log()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 8,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.Loggers,
+
+            Title = "PREF_Logger_Enable_Project_Load_Log",
+            Description = "PREF_Logger_Enable_Project_Load_Log_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Project_Load_Log);
             }
         };
     }
@@ -310,7 +295,7 @@ public class SystemPrefs
             Description = "PREF_Developer_Enable_Tools_TT",
 
             Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Developer_Enable_Tools);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Developer.Developer_Enable_Tools);
             }
         };
     }
@@ -331,7 +316,7 @@ public class SystemPrefs
 
             Draw = () => {
                 DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.Developer_Smithbox_Build_Folder, 255);
+                ImGui.InputText("##inputValue", ref CFG.Current.Developer.Developer_Smithbox_Build_Folder, 255);
 
                 ImGui.SameLine();
 
@@ -343,7 +328,154 @@ public class SystemPrefs
 
                     if (result)
                     {
-                        CFG.Current.Developer_Smithbox_Build_Folder = smithboxBuildDir;
+                        CFG.Current.Developer.Developer_Smithbox_Build_Folder = smithboxBuildDir;
+                    }
+                }
+            }
+        };
+    }
+
+    #endregion
+
+    #region MCP Server
+    public static PreferenceItem Mcp_Enable_Server()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Enable_Server",
+            Description = "PREF_Mcp_Enable_Server_TT",
+
+            Draw = () => {
+                if (ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Enable_Server))
+                {
+                    StudioCore.Utilities.MCP.McpServerHost.ApplySettings();
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Port()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Port",
+            Description = "PREF_Mcp_Port_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                ImGui.InputInt("##inputValue", ref CFG.Current.Program.Mcp_Port, 0, 0);
+
+                // Applied when the field is left, so the server doesn't restart on every digit
+                if (GUI.InputCommitted())
+                {
+                    CFG.Current.Program.Mcp_Port = Math.Clamp(CFG.Current.Program.Mcp_Port, 1, 65535);
+                    StudioCore.Utilities.MCP.McpServerHost.ApplySettings();
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Allow_Edits()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Allow_Edits",
+            Description = "PREF_Mcp_Allow_Edits_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Allow_Edits);
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Allow_Saving()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 3,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Allow_Saving",
+            Description = "PREF_Mcp_Allow_Saving_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Allow_Saving);
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Status()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 4,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Status",
+            Description = "PREF_Mcp_Status_TT",
+
+            Draw = () => {
+                var url = StudioCore.Utilities.MCP.McpServerHost.Url;
+
+                if (StudioCore.Utilities.MCP.McpServerHost.IsRunning)
+                {
+                    ImGui.TextWrapped(LOC.Get("PREF_Mcp_Status_Running", url));
+                }
+                else if (StudioCore.Utilities.MCP.McpServerHost.LastError != null && CFG.Current.Program.Mcp_Enable_Server)
+                {
+                    ImGui.TextWrapped(StudioCore.Utilities.MCP.McpServerHost.LastError);
+                }
+                else
+                {
+                    ImGui.TextWrapped(LOC.Get("PREF_Mcp_Status_Stopped"));
+                }
+
+                if (ImGui.Button($"{LOC.Get("PREF_Mcp_Copy_Url")}##mcpCopyUrl"))
+                {
+                    PlatformUtils.Instance.SetClipboardText(url);
+                }
+
+                // For clients that start a command: the stdio shim next to Smithbox, when it's there
+                var shim = System.IO.Path.Combine(AppContext.BaseDirectory,
+                    OperatingSystem.IsWindows() ? "Smithbox.Mcp.exe" : "Smithbox.Mcp");
+
+                if (System.IO.File.Exists(shim))
+                {
+                    ImGui.SameLine();
+
+                    if (ImGui.Button($"{LOC.Get("PREF_Mcp_Copy_Stdio_Config")}##mcpCopyStdio"))
+                    {
+                        var config = "{\n  \"mcpServers\": {\n    \"smithbox\": {\n" +
+                            $"      \"command\": {System.Text.Json.JsonSerializer.Serialize(shim)},\n" +
+                            $"      \"args\": [\"--port\", \"{CFG.Current.Program.Mcp_Port}\"]\n" +
+                            "    }\n  }\n}";
+
+                        PlatformUtils.Instance.SetClipboardText(config);
                     }
                 }
             }

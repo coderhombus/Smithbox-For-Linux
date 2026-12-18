@@ -1,14 +1,15 @@
 ﻿using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.GparamEditor;
 
+/// <summary>
+/// Import a field: it replaces the group's field with the same key, or is added at the end.
+/// With a replace target, it takes that field's place instead, whatever its key.
+/// Edits the group in place, so the objects older undo steps hold stay the live ones.
+/// </summary>
 public class ImportFieldAction : EditorAction
 {
     private ProjectEntry Project { get; set; }
@@ -16,76 +17,88 @@ public class ImportFieldAction : EditorAction
 
     private FileDictionaryEntry FileEntry { get; set; }
 
-    private GPARAM CurrentGparam { get; set; }
-    private GPARAM StoredGparam { get; set; }
+    private GPARAM Data { get; set; }
 
     private GPARAM.Param Param { get; set; }
 
-    private GPARAM.IField CurrentField { get; set; }
     private GPARAM.IField NewField { get; set; }
-    private GPARAM.IField StoredField { get; set; }
-    private int FieldIndex { get; set; }
 
-    private bool Overwrite = false;
+    // The field to replace in place, whatever its key; null to match by key
+    private GPARAM.IField ReplaceTarget { get; set; }
 
-    public ImportFieldAction(ProjectEntry project, GparamEditorView view, FileDictionaryEntry fileEntry, GPARAM gparam, GPARAM.Param param, GPARAM.IField field, GPARAM.IField newField)
+    // The field it replaced, if any
+    private GPARAM.IField ReplacedField { get; set; }
+
+    private List<GPARAM.UnkParamExtra> StoredParamExtras { get; set; } = new();
+
+    public ImportFieldAction(ProjectEntry project, GparamEditorView view, FileDictionaryEntry fileEntry, GPARAM gparam, GPARAM.Param param, GPARAM.IField field, GPARAM.IField newField,
+        GPARAM.IField replaceTarget = null)
     {
         Project = project;
         View = view;
 
         FileEntry = fileEntry;
 
-        CurrentGparam = gparam;
-
-        StoredGparam = gparam.Clone();
-
+        Data = gparam;
         Param = param;
-
-        CurrentField = field;
         NewField = newField;
-        StoredField = param.CloneField(field);
+        ReplaceTarget = replaceTarget;
 
-        FieldIndex = param.Fields.IndexOf(field);
-
+        // The JSON's capacity may not match its values, and the writer trusts it
+        NewField.SyncCapacity();
     }
 
     public override ActionEvent Execute()
     {
-        if (NewField != null)
-        {
-            // Overwrite existing field if imported field is a match
-            if (Param.Fields.Any(e => e.Key == NewField.Key))
-            {
-                Overwrite = true;
-                var target = Param.Fields.First(e => e.Key == NewField.Key);
-                FieldIndex = Param.Fields.IndexOf(target);
-            }
-        }
+        var index = ReplaceTarget != null
+            ? Param.Fields.IndexOf(ReplaceTarget)
+            : Param.Fields.FindIndex(e => e != null && e.Key == NewField.Key);
 
-        if (Overwrite)
+        // The field to replace is gone (e.g. deleted since): nothing to do
+        if (ReplaceTarget != null && index < 0)
+            return ActionEvent.NoEvent;
+
+        StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+
+        if (index >= 0)
         {
-            Param.Fields[FieldIndex] = NewField;
+            ReplacedField = Param.Fields[index];
+            Param.Fields[index] = NewField;
         }
         else
         {
+            ReplacedField = null;
             Param.Fields.Add(NewField);
         }
+
+        // The imported values' IDs may differ from the replaced field's
+        GparamUtils.RebuildParamExtras(Data);
+
+        Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
         return ActionEvent.ObjectAddedRemoved;
     }
 
     public override ActionEvent Undo()
     {
-        CurrentGparam = StoredGparam;
+        var index = Param.Fields.IndexOf(NewField);
 
-        var target = Project.Handler.GparamData.PrimaryBank.Entries.GetValueOrDefault(FileEntry);
+        // Execute did nothing (its replace target was gone)
+        if (index < 0)
+            return ActionEvent.NoEvent;
 
-        if (target != null)
+        if (ReplacedField != null)
         {
-            Project.Handler.GparamData.PrimaryBank.Entries[FileEntry] = StoredGparam;
+            Param.Fields[index] = ReplacedField;
+        }
+        else
+        {
+            Param.Fields.RemoveAt(index);
         }
 
-        View.Selection.ResetSelection();
+        Data.UnkParamExtras = StoredParamExtras;
+
+        Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
         return ActionEvent.ObjectAddedRemoved;
     }

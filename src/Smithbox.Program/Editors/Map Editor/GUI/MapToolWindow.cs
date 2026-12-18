@@ -1,8 +1,6 @@
-﻿using Hexa.NET.ImGui;
-using StudioCore.Application;
-using StudioCore.Editors.Common;
+using Hexa.NET.ImGui;
+using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
-using StudioCore.Renderer;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -11,69 +9,28 @@ public class MapToolWindow
     private MapEditorView View;
     private ProjectEntry Project;
 
-    public CommonActionTool CommonActionTool;
+    public PropertiesActionTool PropertiesActionTool;
     public SelectActionTool SelectActionTool;
-    public VisibilityActionTool VisibilityActionTool;
     public MapDataTransferTool DataTransferTool;
+
+    private ToolSections Sections = new();
 
     public MapToolWindow(MapEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
 
-        CommonActionTool = new(view, project);
+        PropertiesActionTool = new(view, project);
         SelectActionTool = new(view, project);
-        VisibilityActionTool = new(view, project);
         DataTransferTool = new(view, project);
     }
 
     public void DisplayDropdown()
     {
-        if (ImGui.BeginMenu("Tools"))
+        if (View.Editor.Project.Descriptor.ProjectType is ProjectType.AC6)
         {
-            DataTransferTool.DisplayDropdown();
-
-            if (Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
+            if (ImGui.BeginMenu("Tools"))
             {
-                if (ImGui.MenuItem("World Map"))
-                {
-                    View.WorldMapTool.DisplayMenuOption();
-                }
-                GUI.Tooltip($"Open a world map with a visual representation of the map tiles.\nShortcut: {InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)}");
-            }
-
-            if (ImGui.BeginMenu("Miscellaneous"))
-            {
-                View.EditorVisibilityAction.OnToolMenu();
-
-                ///--------------------
-                /// Generate Navigation Data
-                ///--------------------
-                if (View.Editor.Project.Descriptor.ProjectType is ProjectType.DES || View.Editor.Project.Descriptor.ProjectType is ProjectType.DS1 || View.Editor.Project.Descriptor.ProjectType is ProjectType.DS1R)
-                {
-                    if (ImGui.BeginMenu("Navigation Data"))
-                    {
-                        if (ImGui.MenuItem("Generate"))
-                        {
-                            View.ActionHandler.GenerateNavigationData();
-                        }
-
-                        ImGui.EndMenu();
-                    }
-                }
-
-                ///--------------------
-                /// Entity ID Checker
-                ///--------------------
-                if (View.Editor.Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.ER or ProjectType.AC6)
-                {
-                    View.EntityIdCheckAction.OnToolMenu();
-                }
-
-                ///--------------------
-                /// Name Map Objects
-                ///--------------------
-                // Tool for AC6 since its maps come with unnamed Regions and Events
                 if (View.Editor.Project.Descriptor.ProjectType is ProjectType.AC6)
                 {
                     View.EntityRenameAction.OnToolMenu();
@@ -81,244 +38,299 @@ public class MapToolWindow
 
                 ImGui.EndMenu();
             }
-
-            ImGui.EndMenu();
         }
     }
 
     public void Display()
     {
-        View.DuplicateToMapAction.OnGui();
-        View.MoveToMapAction.OnGui();
-        View.SelectAllAction.OnGui();
-        View.AdjustToGridAction.OnGui();
+        // The action popups are drawn by MapEditorView every frame, so they also open with this window hidden
 
-        if (!CFG.Current.Interface_MapEditor_ToolWindow)
-            return;
+        Sections.Begin();
 
-        if (ImGui.BeginMenuBar())
+        //*****************************
+        // General
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
+
+        if (ToolSections.Header($"{LOC.Get("MAP_Ruler_Header")}##rulerToolHeader"))
         {
-            ViewMenu();
-
-            ImGui.EndMenuBar();
+            View.RulerTool.OnToolWindow();
         }
 
-        if(CFG.Current.Interface_MapEditor_Tool_Common_Action)
+        View.HistoryTool.OnToolWindow();
+
+        // Visibility: what the viewport shows
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Visibility"), "mapVisibilityTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Viewport_Filters"), View.ViewportFiltersAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Low_Detail"), View.LowDetailVisibilityAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Editor_Visibility"), View.EditorVisibilityAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_DisplayGroups_Header"), View.DisplayGroupTool.OnToolWindow));
+
+        ActionSection(View.SessionPreviewTool.CanUse, "MAP_ToolWindow_Session_Preview", "mapSessionPreviewSection", View.SessionPreviewTool.OnToolWindow);
+
+        //*****************************
+        // Search & Edit
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "mapSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), View.LocalSearchTool.Display, Select: View.LocalSearchTool.TakeFocusRequest()),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), View.GlobalSearchTool.Display, Select: View.GlobalSearchTool.TakeFocusRequest()));
+
+        View.MassEditTool.OnToolWindow();
+
+        //*****************************
+        // Authoring
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
+
+        if (View.CollisionEditorTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Common Actions"))
+            if (ToolSections.Header($"{LOC.Get("MAP_CollisionEditor_Header")}##collisionEditorHeader"))
             {
-                CommonActionTool.Display();
+                View.CollisionEditorTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_Select_Action)
+        if (View.NavigationTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Selection"))
+            if (ToolSections.Header($"{LOC.Get("MAP_Navigation_Header")}##navigationToolHeader"))
             {
-                SelectActionTool.Display();
+                View.NavigationTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_Visbility_Action)
+        if (View.LightShellTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Visibility"))
+            if (ToolSections.Header($"{LOC.Get("MAP_LightShell_Header")}##lightShellToolHeader"))
             {
-                VisibilityActionTool.Display();
+                View.LightShellTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_Search)
+        if (View.DestructionGenerationTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Search"))
+            if (ToolSections.Header($"{LOC.Get("MAP_DestructableAssets_Header")}##destructableAssetsHeader"))
             {
-                ImGui.BeginChild("searchSection", ImGuiChildFlags.Borders);
-
-                ImGui.BeginTabBar("searchTabs");
-
-                if (ImGui.BeginTabItem("Local##localSearch"))
-                {
-                    View.LocalSearchView.OnToolWindow();
-
-                    ImGui.EndTabItem();
-                }
-
-                if (ImGui.BeginTabItem("Global##globalSearch"))
-                {
-                    View.GlobalSearchTool.OnToolWindow();
-
-                    ImGui.EndTabItem();
-                }
-
-                ImGui.EndTabBar();
-
-                ImGui.EndChild();
+                View.DestructionGenerationTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_PropertyMassEdit)
+        if (View.Project.Descriptor.ProjectType is ProjectType.SDT)
         {
-            if (ImGui.CollapsingHeader("Mass Edit"))
+            if (ToolSections.Header($"{LOC.Get("MAP_WallEditor_Header")}##wallEditorHeader"))
             {
-                View.MassEditTool.OnToolWindow();
+                View.WallPaintTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_DisplayGroups)
+        if (View.EdgeEditorTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Render Groups"))
+            if (ToolSections.Header($"{LOC.Get("MAP_EdgeEditor_Header")}##edgeEditorHeader"))
             {
-                View.DisplayGroupTool.OnToolWindow();
+                View.EdgeEditorTool.OnToolWindow();
             }
         }
 
-        if (CFG.Current.Interface_MapEditor_Tool_Prefab)
+        if (View.MfrEditorTool.CanUse())
         {
-            if (ImGui.CollapsingHeader("Prefabs"))
+            if (ToolSections.Header($"{LOC.Get("MAP_MfrEditor_Header")}##mfrEditorHeader"))
             {
-                View.PrefabTool.OnToolWindow();
+                View.MfrEditorTool.OnToolWindow();
             }
         }
 
-        //if (CFG.Current.Interface_MapEditor_Tool_Data_Transfer)
+        // Map Lists: the small per-map list files
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Map_Lists"), "mapListsTool",
+            new ToolTab(LOC.Get("MAP_LoadLists_Header"), View.LoadListTool.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_EntryFileLists_Header"), View.EntryFileListTool.OnToolWindow, View.EntryFileListTool.CanUse()),
+            new ToolTab(LOC.Get("MAP_PartTokenLists_Header"), View.PartsTokenIdListTool.OnToolWindow, View.PartsTokenIdListTool.CanUse()));
+
+        if (View.AiThreadInfoTool.CanUse())
+        {
+            if (ToolSections.Header($"{LOC.Get("MAP_AiThreadInfo_Header")}##aiThreadInfoHeader"))
+            {
+                View.AiThreadInfoTool.OnToolWindow();
+            }
+        }
+
+        if (View.VariantTool.CanUse())
+        {
+            if (ToolSections.Header($"{LOC.Get("MODEL_VariantTool_Header")}##mapVariantToolHeader"))
+            {
+                View.VariantTool.OnToolWindow();
+            }
+        }
+
+        ActionSection(View.ConnectionsTool.CanUse(), "MAP_Connections_Header", "mapConnectionsSection", View.ConnectionsTool.OnToolWindow);
+
+        ActionSection("MAP_ToolWindow_Property_Actions", "mapPropertyActionsSection", PropertiesActionTool.Display);
+
+        //*****************************
+        // Placement: adding objects and moving them
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Placement"));
+
+        ActionSection("MAP_ToolWindow_Create", "mapCreateSection", View.CreateAction.OnToolWindow);
+
+        // Duplicate: in place, into another map, or as a pattern of copies
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Duplicate"), "mapDuplicateTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Here"), View.DuplicateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_To_Map"), View.DuplicateToMapAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Replicate"), View.ReplicateAction.OnToolWindow));
+
+        if (ToolSections.Header($"{LOC.Get("MAP_Prefabs_Header")}##prefabsToolHeader"))
+        {
+            View.PrefabTool.OnToolWindow();
+        }
+
+        // Transform: every way of moving or turning the selection, one tab each
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Transform"), "mapTransformTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Translate"), View.TranslateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Rotate"), View.RotateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Pull_To_Camera"), View.PullToCameraAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Snap_To_Floor"), View.SnapToFloorAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Scramble"), View.ScrambleAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Reset_Transform"), PropertiesActionTool.DisplayResetTransform));
+
+        //*****************************
+        // Selection
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Selection"));
+
+        ActionSection("MAP_ToolWindow_Selection", "mapSelectionSection", SelectActionTool.Display);
+
+        // Draws its own header and section
+        View.SelectionGroupsTool.OnToolWindow();
+
+        //*****************************
+        // Preview
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+
+        if (ToolSections.Header($"{LOC.Get("MAP_AnimationBrowser_Header")}##animationBrowserHeader"))
+        {
+            View.MapAnimationTool.OnToolWindow();
+        }
+
+        if (ToolSections.Header($"{LOC.Get("MAP_ModelBrowser_Header")}##modelBrowserHeader"))
+        {
+            View.ModelBrowserTool.OnToolWindow();
+        }
+
+        if (View.FirstPersonTool.CanUse())
+        {
+            if (ToolSections.Header($"{LOC.Get("MAP_FirstPerson_Header")}##firstPersonToolHeader"))
+            {
+                View.FirstPersonTool.OnToolWindow();
+            }
+        }
+
+        if (ToolSections.Header($"{LOC.Get("MAP_CameraRecord_Header")}##cameraRecordToolHeader"))
+        {
+            View.CameraRecordTool.OnToolWindow();
+        }
+
+        // A viewport overlay, so it is listed with the previews rather than the checks
+        if (ToolSections.Header($"{LOC.Get("MAP_AI_Visualization_Header")}##aiVisToolHeader"))
+        {
+            View.EnemyAIVisualizationTool.OnToolWindow();
+        }
+
+        //*****************************
+        // Data
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        // Draws its own header and section
+        View.MapExtractionTool.OnToolWindow();
+
+        // Transfer: parts and textures from another project
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Transfer"), "mapTransferTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Parts"), View.PartTransferTool.Display, View.PartTransferTool.CanUse()),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Textures"), View.TextureTransferTool.Display, View.TextureTransferTool.CanUse()));
+
+        // Draws its own header and section
+        if (View.MapPortTool.CanUse())
+        {
+            View.MapPortTool.OnToolWindow();
+        }
+
+        //*****************************
+        // Validation
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+        // Save Check does this now
+        //ActionSection("MAP_ToolWindow_Msb_Validation", "mapMsbValidationSection", View.MapValidatorTool.OnToolWindow);
+
+        ActionSection("MAP_ToolWindow_Vanilla_Compare", "mapVanillaCompareSection", View.VanillaCompareTool.OnToolWindow);
+
+        ActionSection(!(View.Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S),
+            "MAP_ToolWindow_Entity_Ids", "mapEntityIdsSection", View.EntityIdentifierTool.OnToolWindow);
+
+        //if (View.IrradianceVolumeBank.CanUse())
         //{
-        //    if (ImGui.CollapsingHeader("Data Transfer"))
+        //    // The Viewport Rendering section's Global Illumination tab asks for this tool
+        //    if (View.IrradianceVolumeIdTool.FocusRequested)
         //    {
-        //        DataTransferTool.Display();
+        //        ToolSections.Focus();
+        //        View.IrradianceVolumeIdTool.FocusRequested = false;
         //    }
+
+        //    ActionSection("MAP_GI_Tool_Tab", "mapIrradianceVolumeIdsSection", View.IrradianceVolumeIdTool.OnToolWindow);
         //}
 
-        if (CFG.Current.Interface_MapEditor_Tool_GridConfiguration)
-        {
-            if (ImGui.CollapsingHeader("Map Grid"))
-            {
-                View.MapGridTool.OnToolWindow();
-            }
-        }
+        //*****************************
+        // Game Memory
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
 
-        if (CFG.Current.Interface_MapEditor_Tool_ModelSelector)
-        {
-            if (ImGui.CollapsingHeader("Model Selector"))
-            {
-                View.ModelSelectorTool.OnToolWindow();
-            }
-        }
+        ActionSection(View.WorldReloaderTool.CanUse(),
+            "MAP_WorldReloader_Header", "mapWorldReloaderSection", View.WorldReloaderTool.OnToolWindow);
 
-        if (CFG.Current.Interface_MapEditor_Tool_Validation)
-        {
-            if (ImGui.CollapsingHeader("Validation"))
-            {
-                ImGui.BeginChild("validationSection", ImGuiChildFlags.Borders);
+        //*****************************
+        // Viewport
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
 
-                ImGui.BeginTabBar("validationTabs");
 
-                if (!(View.Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S))
-                {
-                    if (ImGui.BeginTabItem("Entity ID##entityIdSearch"))
-                    {
-                        View.EntityIdentifierTool.OnToolWindow();
+        View.GridTool.OnToolWindow();
 
-                        ImGui.EndTabItem();
-                    }
-                }
-
-                if (ImGui.BeginTabItem("MSB Validation##msbValidation"))
-                {
-                    View.MapValidatorTool.OnToolWindow();
-
-                    ImGui.EndTabItem();
-                }
-
-                ImGui.EndTabBar();
-
-                ImGui.EndChild();
-            }
-        }
-
-        if (CFG.Current.Interface_MapEditor_ResourceList)
-        {
+        // Resource Monitor: a developer tool, for the renderer's loaded resources
+        if (CFG.Current.Developer.Developer_Enable_Tools)
             View.ResourceListTool.Display("mapEditor", View.Universe);
-        }
 
-        //if (CFG.Current.Interface_MapEditor_Tool_AssetBrowser)
-        //{
-        //    if (ImGui.CollapsingHeader("Asset Browser"))
-        //    {
-        //        activeView.AssetBrowser.Display();
-        //    }
-        //}
+        //*****************************
+        // Rendering
+        //*****************************
+        View.RenderingTool.OnToolWindow();
+
+        Sections.End();
     }
 
-    public void ViewMenu()
+    /// <summary>
+    /// Registers one tool in the list and, while it is the selected tool, draws it in its own bordered child.
+    /// </summary>
+    private static void ActionSection(string locKey, string childId, Action draw)
     {
-        if (ImGui.BeginMenu("View"))
-        {
-            if (ImGui.MenuItem("Common Actions"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_Common_Action = !CFG.Current.Interface_MapEditor_Tool_Common_Action;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_Common_Action);
+        if (!ToolSections.Header($"{LOC.Get(locKey)}##{childId}Header"))
+            return;
 
-            if (ImGui.MenuItem("Viewport"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_Viewport = !CFG.Current.Interface_MapEditor_Tool_Viewport;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_Viewport);
+        ImGui.BeginChild(childId, ImGuiChildFlags.Borders);
 
-            if (ImGui.MenuItem("Data Transfer"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_Data_Transfer = !CFG.Current.Interface_MapEditor_Tool_Data_Transfer;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_Data_Transfer);
+        draw();
 
-            if (ImGui.MenuItem("Prefabs"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_Prefab = !CFG.Current.Interface_MapEditor_Tool_Prefab;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_Prefab);
+        ImGui.EndChild();
+    }
 
-            if (ImGui.MenuItem("Selection Groups"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_SelectionGroups = !CFG.Current.Interface_MapEditor_Tool_SelectionGroups;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_SelectionGroups);
-
-            if (ImGui.MenuItem("Search"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_Search = !CFG.Current.Interface_MapEditor_Tool_Search;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_Search);
-
-            if (ImGui.MenuItem("Mass Edit"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_PropertyMassEdit = !CFG.Current.Interface_MapEditor_Tool_PropertyMassEdit;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_PropertyMassEdit);
-
-            if (ImGui.MenuItem("Map Grid"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_GridConfiguration = !CFG.Current.Interface_MapEditor_Tool_GridConfiguration;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_GridConfiguration);
-
-            if (ImGui.MenuItem("Model Selector"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_ModelSelector = !CFG.Current.Interface_MapEditor_Tool_ModelSelector;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_ModelSelector);
-
-            if (ImGui.MenuItem("Display Groups"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_DisplayGroups = !CFG.Current.Interface_MapEditor_Tool_DisplayGroups;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_DisplayGroups);
-
-            if (ImGui.MenuItem("Display Groups"))
-            {
-                CFG.Current.Interface_MapEditor_Tool_AssetBrowser = !CFG.Current.Interface_MapEditor_Tool_AssetBrowser;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MapEditor_Tool_AssetBrowser);
-
-            ImGui.EndMenu();
-        }
+    /// <summary>
+    /// As <see cref="ActionSection(string, string, Action)"/>, for a tool only some projects can use.
+    /// </summary>
+    private static void ActionSection(bool canUse, string locKey, string childId, Action draw)
+    {
+        if (canUse)
+            ActionSection(locKey, childId, draw);
     }
 }

@@ -1,0 +1,4031 @@
+{
+  "Name": "EquipParamProtector",
+  "Entries": [
+    {
+      "ID": 1000,
+      "Entries": [
+        "Shaved Head"
+      ]
+    },
+    {
+      "ID": 1100,
+      "Entries": [
+        "M Spot"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "Short"
+      ]
+    },
+    {
+      "ID": 1300,
+      "Entries": [
+        "Slicked Back Long"
+      ]
+    },
+    {
+      "ID": 1400,
+      "Entries": [
+        "Tail"
+      ]
+    },
+    {
+      "ID": 1500,
+      "Entries": [
+        "Messy Long Hair"
+      ]
+    },
+    {
+      "ID": 1600,
+      "Entries": [
+        "Center Part"
+      ]
+    },
+    {
+      "ID": 1700,
+      "Entries": [
+        "Semi-Long Side Part"
+      ]
+    },
+    {
+      "ID": 1800,
+      "Entries": [
+        "Wave"
+      ]
+    },
+    {
+      "ID": 1900,
+      "Entries": [
+        "Bob"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Male 11"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Male 12"
+      ]
+    },
+    {
+      "ID": 2200,
+      "Entries": [
+        "Male 13"
+      ]
+    },
+    {
+      "ID": 2300,
+      "Entries": [
+        "Male 14"
+      ]
+    },
+    {
+      "ID": 2400,
+      "Entries": [
+        "Male 15"
+      ]
+    },
+    {
+      "ID": 2500,
+      "Entries": [
+        "Male 16"
+      ]
+    },
+    {
+      "ID": 2600,
+      "Entries": [
+        "Male 17"
+      ]
+    },
+    {
+      "ID": 2700,
+      "Entries": [
+        "Male 18"
+      ]
+    },
+    {
+      "ID": 2800,
+      "Entries": [
+        "Male 19"
+      ]
+    },
+    {
+      "ID": 2900,
+      "Entries": [
+        "Male 20"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Skin"
+      ]
+    },
+    {
+      "ID": 3100,
+      "Entries": [
+        "Very Short"
+      ]
+    },
+    {
+      "ID": 3200,
+      "Entries": [
+        "Wave Short"
+      ]
+    },
+    {
+      "ID": 3300,
+      "Entries": [
+        "Straight Short"
+      ]
+    },
+    {
+      "ID": 3400,
+      "Entries": [
+        "Straight Long"
+      ]
+    },
+    {
+      "ID": 3500,
+      "Entries": [
+        "Ponytail A"
+      ]
+    },
+    {
+      "ID": 3600,
+      "Entries": [
+        "Ponytail B"
+      ]
+    },
+    {
+      "ID": 3700,
+      "Entries": [
+        "Wave Long"
+      ]
+    },
+    {
+      "ID": 3800,
+      "Entries": [
+        "Chignon"
+      ]
+    },
+    {
+      "ID": 3900,
+      "Entries": [
+        "Braid"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Female 11"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Female 12"
+      ]
+    },
+    {
+      "ID": 4200,
+      "Entries": [
+        "Female 13"
+      ]
+    },
+    {
+      "ID": 4300,
+      "Entries": [
+        "Female 14"
+      ]
+    },
+    {
+      "ID": 4400,
+      "Entries": [
+        "Female 15"
+      ]
+    },
+    {
+      "ID": 4500,
+      "Entries": [
+        "Female 16"
+      ]
+    },
+    {
+      "ID": 4600,
+      "Entries": [
+        "Female 17"
+      ]
+    },
+    {
+      "ID": 4700,
+      "Entries": [
+        "Female 18"
+      ]
+    },
+    {
+      "ID": 4800,
+      "Entries": [
+        "Female 19"
+      ]
+    },
+    {
+      "ID": 4900,
+      "Entries": [
+        "Female 20"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Wandering Hairstyle"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Head"
+      ]
+    },
+    {
+      "ID": 10100,
+      "Entries": [
+        "Body"
+      ]
+    },
+    {
+      "ID": 10200,
+      "Entries": [
+        "Arm"
+      ]
+    },
+    {
+      "ID": 10300,
+      "Entries": [
+        "Legs"
+      ]
+    },
+    {
+      "ID": 40000,
+      "Entries": [
+        "Necromancer Gear_Head (HD)"
+      ]
+    },
+    {
+      "ID": 40100,
+      "Entries": [
+        "Necromancer Gear_Body (BD)"
+      ]
+    },
+    {
+      "ID": 40200,
+      "Entries": [
+        "Necromancer Gear_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 40300,
+      "Entries": [
+        "Necromancer Gear_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 50000,
+      "Entries": [
+        "Northern Mercenary Gear_Head (HD)"
+      ]
+    },
+    {
+      "ID": 50100,
+      "Entries": [
+        "Northern Mercenary Gear_Body (BD)"
+      ]
+    },
+    {
+      "ID": 50200,
+      "Entries": [
+        "Northern Mercenary Gear_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 50300,
+      "Entries": [
+        "Northern Mercenary Gear_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 60000,
+      "Entries": [
+        "Red Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 60100,
+      "Entries": [
+        "Red Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 60200,
+      "Entries": [
+        "Red Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 60300,
+      "Entries": [
+        "Red Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 61000,
+      "Entries": [
+        "Red Armor_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 61100,
+      "Entries": [
+        "Red Armor_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 80000,
+      "Entries": [
+        "Dragon Scale_Head (HD)"
+      ]
+    },
+    {
+      "ID": 80100,
+      "Entries": [
+        "Dragon Scale_Body (BD)"
+      ]
+    },
+    {
+      "ID": 80200,
+      "Entries": [
+        "Dragon Scale_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 80300,
+      "Entries": [
+        "Dragon Scale_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 81100,
+      "Entries": [
+        "Dragon Scale_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 90000,
+      "Entries": [
+        "Perfumer Sorcerer (Court) _Head (HD)"
+      ]
+    },
+    {
+      "ID": 90100,
+      "Entries": [
+        "Perfumer Sorcerer (Court) _Body (BD)"
+      ]
+    },
+    {
+      "ID": 90200,
+      "Entries": [
+        "Perfumer Sorcerer (Court) _Arm (AM)"
+      ]
+    },
+    {
+      "ID": 90300,
+      "Entries": [
+        "Perfumer Sorcerer (Court) _Leg (LG)"
+      ]
+    },
+    {
+      "ID": 91100,
+      "Entries": [
+        "Perfumer Sorcerer (Court) _Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb) _Head (HD)"
+      ]
+    },
+    {
+      "ID": 100100,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb) _Body (BD)"
+      ]
+    },
+    {
+      "ID": 100200,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb) _Arm (AM)"
+      ]
+    },
+    {
+      "ID": 100300,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb) _Leg (LG)"
+      ]
+    },
+    {
+      "ID": 101100,
+      "Entries": [
+        "Perfumer Sorcerer (Traveler\u0027s Garb)_Light _Body (BD)"
+      ]
+    },
+    {
+      "ID": 120000,
+      "Entries": [
+        "Glintstone Sorcerer C_Head (HD)"
+      ]
+    },
+    {
+      "ID": 120100,
+      "Entries": [
+        "Glintstone Sorcerer C_Body (BD)"
+      ]
+    },
+    {
+      "ID": 120200,
+      "Entries": [
+        "Glintstone Sorcerer C_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 120300,
+      "Entries": [
+        "Glintstone Sorcerer C_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 121000,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 121100,
+      "Entries": [
+        "Glintstone Sorcerer C_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 130000,
+      "Entries": [
+        "Glintstone Sorcerer B1 _Head (HD)"
+      ]
+    },
+    {
+      "ID": 130100,
+      "Entries": [
+        "Glintstone Sorcerer B1 _Body (BD)"
+      ]
+    },
+    {
+      "ID": 130200,
+      "Entries": [
+        "Glintstone Sorcerer B1 _Arm (AM)"
+      ]
+    },
+    {
+      "ID": 130300,
+      "Entries": [
+        "Glintstone Sorcerer B1 _Leg (LG)"
+      ]
+    },
+    {
+      "ID": 131100,
+      "Entries": [
+        "Glintstone Sorcerer B1 _Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 140000,
+      "Entries": [
+        "Horned Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 140100,
+      "Entries": [
+        "Horned Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 140200,
+      "Entries": [
+        "Horned Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 140300,
+      "Entries": [
+        "Horned Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 150000,
+      "Entries": [
+        "Western Mendicant Monk_Head (HD)"
+      ]
+    },
+    {
+      "ID": 150100,
+      "Entries": [
+        "Western Mendicant Monk_Body (BD)"
+      ]
+    },
+    {
+      "ID": 150200,
+      "Entries": [
+        "Western Mendicant Monk_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 150300,
+      "Entries": [
+        "Western Mendicant Monk_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 151100,
+      "Entries": [
+        "Western Mendicant Monk_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 160000,
+      "Entries": [
+        "Commoner\u0027s Garb _Head (HD)"
+      ]
+    },
+    {
+      "ID": 160100,
+      "Entries": [
+        "Commoner\u0027s Garb _Body (BD)"
+      ]
+    },
+    {
+      "ID": 160300,
+      "Entries": [
+        "Commoner\u0027s Garb _Leg (LG)"
+      ]
+    },
+    {
+      "ID": 170000,
+      "Entries": [
+        "Wolf-Headed Warrior_Head (HD)"
+      ]
+    },
+    {
+      "ID": 170100,
+      "Entries": [
+        "Wolf-Headed Warrior_Body (BD)"
+      ]
+    },
+    {
+      "ID": 170200,
+      "Entries": [
+        "Wolf-Headed Warrior_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 170300,
+      "Entries": [
+        "Wolf-Headed Warrior_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 171100,
+      "Entries": [
+        "Wolf-Headed Warrior_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 180000,
+      "Entries": [
+        "Black Knife Assassin_Head (HD)"
+      ]
+    },
+    {
+      "ID": 180100,
+      "Entries": [
+        "Black Knife Assassin_Body (BD)"
+      ]
+    },
+    {
+      "ID": 180200,
+      "Entries": [
+        "Black Knife Assassin_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 180300,
+      "Entries": [
+        "Black Knife Assassin_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 181100,
+      "Entries": [
+        "Black Knife Assassin_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 190000,
+      "Entries": [
+        "Lost Race_Soldier_Head (HD)"
+      ]
+    },
+    {
+      "ID": 190100,
+      "Entries": [
+        "Lost Race_Soldier_Body (BD)"
+      ]
+    },
+    {
+      "ID": 190200,
+      "Entries": [
+        "Lost Race_Soldier_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 190300,
+      "Entries": [
+        "Lost Race_Soldier_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 200000,
+      "Entries": [
+        "Lost Race_Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 200100,
+      "Entries": [
+        "Lost Race_Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 200200,
+      "Entries": [
+        "Lost Race_Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 200300,
+      "Entries": [
+        "Lost Race_Knight Leg (LG)"
+      ]
+    },
+    {
+      "ID": 201000,
+      "Entries": [
+        "Lost Race_Knight_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 201100,
+      "Entries": [
+        "Lost Race_Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 202100,
+      "Entries": [
+        "Lost Race_Knight_For Peninsula Fort Lord_Body (BD)"
+      ]
+    },
+    {
+      "ID": 210000,
+      "Entries": [
+        "Bloodhound Vulture Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 210100,
+      "Entries": [
+        "Bloodhound Vulture Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 210200,
+      "Entries": [
+        "Bloodhound Vulture Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 210300,
+      "Entries": [
+        "Bloodhound Vulture Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 211100,
+      "Entries": [
+        "Bloodhound Vulture Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 220000,
+      "Entries": [
+        "Page_Head (HD)"
+      ]
+    },
+    {
+      "ID": 220100,
+      "Entries": [
+        "Page_Body (BD)"
+      ]
+    },
+    {
+      "ID": 220300,
+      "Entries": [
+        "Page_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 221100,
+      "Entries": [
+        "Page_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 230000,
+      "Entries": [
+        "Rune Hunter Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 230100,
+      "Entries": [
+        "Rune Hunter Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 230200,
+      "Entries": [
+        "Rune Hunter Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 230300,
+      "Entries": [
+        "Rune Hunter Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 231000,
+      "Entries": [
+        "Rune Hunter Knight_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 231100,
+      "Entries": [
+        "Rune Hunter Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 240000,
+      "Entries": [
+        "Wolf Rider_Head (HD)"
+      ]
+    },
+    {
+      "ID": 240100,
+      "Entries": [
+        "Wolf Rider_Body (BD)"
+      ]
+    },
+    {
+      "ID": 240200,
+      "Entries": [
+        "Wolf Rider_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 240300,
+      "Entries": [
+        "Wolf Rider_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 241100,
+      "Entries": [
+        "Wolf Rider_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 250000,
+      "Entries": [
+        "Red-Eyed Gypsy_Head (HD)"
+      ]
+    },
+    {
+      "ID": 250100,
+      "Entries": [
+        "Red-Eyed Gypsy_Body (BD)"
+      ]
+    },
+    {
+      "ID": 250300,
+      "Entries": [
+        "Red-Eyed Gypsy_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 251100,
+      "Entries": [
+        "Red-Eyed Gypsy_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 260000,
+      "Entries": [
+        "Tree Sentinel (Deformed)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 260100,
+      "Entries": [
+        "Tree Sentinel (Deformed)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 260200,
+      "Entries": [
+        "Tree Sentinel (Deformed)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 260300,
+      "Entries": [
+        "Tree Sentinel (Deformed)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 270000,
+      "Entries": [
+        "Tree Sentinel (Leader)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 270100,
+      "Entries": [
+        "Tree Sentinel (Leader)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 270200,
+      "Entries": [
+        "Tree Sentinel (Leader)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 270300,
+      "Entries": [
+        "Tree Sentinel (Leader)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 271100,
+      "Entries": [
+        "Tree Sentinel (Leader)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 280000,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 280100,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 280200,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 280300,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 281100,
+      "Entries": [
+        "Tree Sentinel (Sorcerer)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 290000,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Head (HD)"
+      ]
+    },
+    {
+      "ID": 290100,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Body (BD)"
+      ]
+    },
+    {
+      "ID": 290200,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 290300,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 291000,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 291100,
+      "Entries": [
+        "Marika\u0027s Direct Line A_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 292000,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 292100,
+      "Entries": [
+        "Marika\u0027s Direct Line B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 293000,
+      "Entries": [
+        "Marika\u0027s Direct Line C_Head (HD)"
+      ]
+    },
+    {
+      "ID": 293100,
+      "Entries": [
+        "Marika\u0027s Direct Line C_Body (BD)"
+      ]
+    },
+    {
+      "ID": 294000,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 294100,
+      "Entries": [
+        "Marika\u0027s Direct Line BC_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 300000,
+      "Entries": [
+        "Ancestor Worshipper_Male_Head (HD)"
+      ]
+    },
+    {
+      "ID": 300100,
+      "Entries": [
+        "Ancestor Worshipper_Male_Body (BD)"
+      ]
+    },
+    {
+      "ID": 300300,
+      "Entries": [
+        "Ancestor Worshipper_Male_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 301000,
+      "Entries": [
+        "Ancestor Worshipper_Female_Head (HD)"
+      ]
+    },
+    {
+      "ID": 301100,
+      "Entries": [
+        "Ancestor Worshipper_Female_Body (BD)"
+      ]
+    },
+    {
+      "ID": 301300,
+      "Entries": [
+        "Ancestor Worshipper_Female_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 310000,
+      "Entries": [
+        "Gladiator_Head (HD)"
+      ]
+    },
+    {
+      "ID": 310100,
+      "Entries": [
+        "Gladiator_Body (BD)"
+      ]
+    },
+    {
+      "ID": 310300,
+      "Entries": [
+        "Gladiator_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 311100,
+      "Entries": [
+        "Gladiator_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 320000,
+      "Entries": [
+        "Demon Blood Believer_Head (HD)"
+      ]
+    },
+    {
+      "ID": 320100,
+      "Entries": [
+        "Demon Blood Believer_Body (BD)"
+      ]
+    },
+    {
+      "ID": 320300,
+      "Entries": [
+        "Demon Blood Believer_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 330000,
+      "Entries": [
+        "Worm-Eaten Race_Head (HD)"
+      ]
+    },
+    {
+      "ID": 330100,
+      "Entries": [
+        "Worm-Eaten Race_Body (BD)"
+      ]
+    },
+    {
+      "ID": 330200,
+      "Entries": [
+        "Worm-Eaten Race_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 330300,
+      "Entries": [
+        "Worm-Eaten Race_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 331100,
+      "Entries": [
+        "Worm-Eaten Race_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 340000,
+      "Entries": [
+        "Cleanrot Knights_Head (HD)"
+      ]
+    },
+    {
+      "ID": 340100,
+      "Entries": [
+        "Cleanrot Knights_Body (BD)"
+      ]
+    },
+    {
+      "ID": 340200,
+      "Entries": [
+        "Cleanrot Knights_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 340300,
+      "Entries": [
+        "Cleanrot Knights_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 341000,
+      "Entries": [
+        "Cleanrot Knights_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 341100,
+      "Entries": [
+        "Cleanrot Knights_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 350000,
+      "Entries": [
+        "Giant\u0027s Fire Monk_Head (HD)"
+      ]
+    },
+    {
+      "ID": 350100,
+      "Entries": [
+        "Giant\u0027s Fire Monk_Body (BD)"
+      ]
+    },
+    {
+      "ID": 350200,
+      "Entries": [
+        "Giant\u0027s Fire Monk_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 350300,
+      "Entries": [
+        "Giant\u0027s Fire Monk_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 351000,
+      "Entries": [
+        "Giant\u0027s Fire Monk (Godskin)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 351100,
+      "Entries": [
+        "Giant\u0027s Fire Monk (Godskin)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 351200,
+      "Entries": [
+        "Giant\u0027s Fire Monk (Godskin)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 351300,
+      "Entries": [
+        "Giant\u0027s Fire Monk (Godskin)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 360000,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk_Head (HD)"
+      ]
+    },
+    {
+      "ID": 360100,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk_Body (BD)"
+      ]
+    },
+    {
+      "ID": 360200,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 360300,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 361100,
+      "Entries": [
+        "Giant\u0027s Fire Fat Monk_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 370000,
+      "Entries": [
+        "Grave-Robbing Noble (Normal)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 370100,
+      "Entries": [
+        "Grave-Robbing Noble (Normal)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 370300,
+      "Entries": [
+        "Grave-Robbing Noble (Normal)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 371100,
+      "Entries": [
+        "Grave-Robbing Noble (Normal)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 380000,
+      "Entries": [
+        "Grave-Robbing Noble (Knight)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 380100,
+      "Entries": [
+        "Grave-Robbing Noble (Knight)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 390000,
+      "Entries": [
+        "Grave-Robbing Noble (Elder Type)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 390100,
+      "Entries": [
+        "Grave-Robbing Noble (Elder Type)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 390300,
+      "Entries": [
+        "Grave-Robbing Noble (Elder Type)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 420000,
+      "Entries": [
+        "Wandering Lowly Soldier_Head (HD)"
+      ]
+    },
+    {
+      "ID": 420100,
+      "Entries": [
+        "Wandering Lowly Soldier_Body (BD)"
+      ]
+    },
+    {
+      "ID": 420200,
+      "Entries": [
+        "Wandering Lowly Soldier_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 420300,
+      "Entries": [
+        "Wandering Lowly Soldier_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 430000,
+      "Entries": [
+        "Mad Musician_Head (HD)"
+      ]
+    },
+    {
+      "ID": 430100,
+      "Entries": [
+        "Mad Musician_Body (BD)"
+      ]
+    },
+    {
+      "ID": 430300,
+      "Entries": [
+        "Mad Musician_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 440000,
+      "Entries": [
+        "Pumpkin Head_Head (HD)"
+      ]
+    },
+    {
+      "ID": 460000,
+      "Entries": [
+        "Beast-Clad Godfrey_Head (HD)"
+      ]
+    },
+    {
+      "ID": 460100,
+      "Entries": [
+        "Beast-Clad Godfrey_Body (BD)"
+      ]
+    },
+    {
+      "ID": 460200,
+      "Entries": [
+        "Beast-Clad Godfrey_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 460300,
+      "Entries": [
+        "Beast-Clad Godfrey_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 461100,
+      "Entries": [
+        "Beast-Clad Godfrey_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 470000,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Head (HD)"
+      ]
+    },
+    {
+      "ID": 470100,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Body (BD)"
+      ]
+    },
+    {
+      "ID": 470200,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 470300,
+      "Entries": [
+        "Radahn of the Scrawny Horse_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 471100,
+      "Entries": [
+        "Starscourge Radahn Light Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 480100,
+      "Entries": [
+        "Greater Demon_Body (BD)"
+      ]
+    },
+    {
+      "ID": 481100,
+      "Entries": [
+        "Greater Demon_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 510000,
+      "Entries": [
+        "Fertile Rennala_Head (HD)"
+      ]
+    },
+    {
+      "ID": 510100,
+      "Entries": [
+        "Fertile Rennala_Body (BD)"
+      ]
+    },
+    {
+      "ID": 510200,
+      "Entries": [
+        "Fertile Rennala_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 510300,
+      "Entries": [
+        "Fertile Rennala_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 520000,
+      "Entries": [
+        "Godskin Priest_Head (HD)"
+      ]
+    },
+    {
+      "ID": 520100,
+      "Entries": [
+        "Godskin Priest_Body (BD)"
+      ]
+    },
+    {
+      "ID": 520200,
+      "Entries": [
+        "Godskin Priest_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 520300,
+      "Entries": [
+        "Godskin Priest_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 530000,
+      "Entries": [
+        "Godskin Priest Another_Head (HD)"
+      ]
+    },
+    {
+      "ID": 530100,
+      "Entries": [
+        "Godskin Priest Another_Body (BD)"
+      ]
+    },
+    {
+      "ID": 530200,
+      "Entries": [
+        "Godskin Priest Another_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 530300,
+      "Entries": [
+        "Godskin Priest Another_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 540000,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 540100,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 540200,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 540300,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 541100,
+      "Entries": [
+        "Perfumer Sorcerer (Corrupted)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 570000,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Head (HD)"
+      ]
+    },
+    {
+      "ID": 570100,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Body (BD)"
+      ]
+    },
+    {
+      "ID": 570200,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 570300,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 571000,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 571100,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 572100,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 573100,
+      "Entries": [
+        "Godfrey\u0027s Sixteen Knights B_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 580000,
+      "Entries": [
+        "Crystal Sorcerers_Head (HD)"
+      ]
+    },
+    {
+      "ID": 580100,
+      "Entries": [
+        "Crystal Sorcerers_Body (BD)"
+      ]
+    },
+    {
+      "ID": 580200,
+      "Entries": [
+        "Crystal Sorcerers_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 580300,
+      "Entries": [
+        "Crystal Sorcerers_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 581000,
+      "Entries": [
+        "Crystal Sorcerers B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 581100,
+      "Entries": [
+        "Crystal Sorcerers B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 581200,
+      "Entries": [
+        "Crystal Sorcerers B_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 590000,
+      "Entries": [
+        "King of a Hundred Wisdoms_Head (HD)"
+      ]
+    },
+    {
+      "ID": 590100,
+      "Entries": [
+        "King of a Hundred Wisdoms_Body (BD)"
+      ]
+    },
+    {
+      "ID": 590200,
+      "Entries": [
+        "King of a Hundred Wisdoms_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 590300,
+      "Entries": [
+        "King of a Hundred Wisdoms_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 591100,
+      "Entries": [
+        "King of a Hundred Wisdoms_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 600000,
+      "Entries": [
+        "Twin Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 600100,
+      "Entries": [
+        "Twin Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 600200,
+      "Entries": [
+        "Twin Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 600300,
+      "Entries": [
+        "Twin Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 601100,
+      "Entries": [
+        "Twin Armor_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 610000,
+      "Entries": [
+        "Battlefield Beggar_Head (HD)"
+      ]
+    },
+    {
+      "ID": 610100,
+      "Entries": [
+        "Battlefield Beggar_Body (BD)"
+      ]
+    },
+    {
+      "ID": 610200,
+      "Entries": [
+        "Battlefield Beggar_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 610300,
+      "Entries": [
+        "Battlefield Beggar_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 611000,
+      "Entries": [
+        "Battlefield Beggar_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 611100,
+      "Entries": [
+        "Battlefield Beggar_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 620000,
+      "Entries": [
+        "Persecuted Cleric_Head (HD)"
+      ]
+    },
+    {
+      "ID": 620100,
+      "Entries": [
+        "Persecuted Cleric_Body (BD)"
+      ]
+    },
+    {
+      "ID": 620300,
+      "Entries": [
+        "Persecuted Cleric_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 621100,
+      "Entries": [
+        "Persecuted Cleric_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 622100,
+      "Entries": [
+        "Persecuted Cleric B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 630000,
+      "Entries": [
+        "Astrologer_Head (HD)"
+      ]
+    },
+    {
+      "ID": 630100,
+      "Entries": [
+        "Astrologer_Body (BD)"
+      ]
+    },
+    {
+      "ID": 630200,
+      "Entries": [
+        "Astrologer_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 630300,
+      "Entries": [
+        "Astrologer_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 631100,
+      "Entries": [
+        "Astrologer_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 640000,
+      "Entries": [
+        "Fat Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 640100,
+      "Entries": [
+        "Fat Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 640200,
+      "Entries": [
+        "Fat Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 640300,
+      "Entries": [
+        "Fat Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 641100,
+      "Entries": [
+        "Fat Armor_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 650000,
+      "Entries": [
+        "White-Haired Demon_Head (HD)"
+      ]
+    },
+    {
+      "ID": 650100,
+      "Entries": [
+        "White-Haired Demon_Body (BD)"
+      ]
+    },
+    {
+      "ID": 650200,
+      "Entries": [
+        "White-Haired Demon_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 650300,
+      "Entries": [
+        "White-Haired Demon_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 651000,
+      "Entries": [
+        "White-Haired Demon B Ver_Head (HD)"
+      ]
+    },
+    {
+      "ID": 652100,
+      "Entries": [
+        "White-Haired Demon_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 660000,
+      "Entries": [
+        "Exiled Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 660100,
+      "Entries": [
+        "Exiled Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 660200,
+      "Entries": [
+        "Exiled Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 660300,
+      "Entries": [
+        "Exiled Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 661100,
+      "Entries": [
+        "Exiled Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 670000,
+      "Entries": [
+        "Dancing Swordsman_Head (HD)"
+      ]
+    },
+    {
+      "ID": 670100,
+      "Entries": [
+        "Dancing Swordsman_Body (BD)"
+      ]
+    },
+    {
+      "ID": 670200,
+      "Entries": [
+        "Dancing Swordsman_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 670300,
+      "Entries": [
+        "Dancing Swordsman_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 680000,
+      "Entries": [
+        "Army Medic Executioner_Head (HD)"
+      ]
+    },
+    {
+      "ID": 680100,
+      "Entries": [
+        "Army Medic Executioner_Body (BD)"
+      ]
+    },
+    {
+      "ID": 680200,
+      "Entries": [
+        "Army Medic Executioner_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 680300,
+      "Entries": [
+        "Army Medic Executioner_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 681100,
+      "Entries": [
+        "Army Medic Executioner_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 690000,
+      "Entries": [
+        "Corpse Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 690100,
+      "Entries": [
+        "Corpse Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 690200,
+      "Entries": [
+        "Corpse Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 690300,
+      "Entries": [
+        "Corpse Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 700000,
+      "Entries": [
+        "Highlander_Head (HD)"
+      ]
+    },
+    {
+      "ID": 700100,
+      "Entries": [
+        "Highlander_Body (BD)"
+      ]
+    },
+    {
+      "ID": 700200,
+      "Entries": [
+        "Highlander_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 700300,
+      "Entries": [
+        "Highlander_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 701000,
+      "Entries": [
+        "Highlander Helm_Head (HD)"
+      ]
+    },
+    {
+      "ID": 702000,
+      "Entries": [
+        "Highlander_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 720000,
+      "Entries": [
+        "Armor of the Blessed_Head (HD)"
+      ]
+    },
+    {
+      "ID": 720100,
+      "Entries": [
+        "Armor of the Blessed_Body (BD)"
+      ]
+    },
+    {
+      "ID": 720200,
+      "Entries": [
+        "Armor of the Blessed_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 720300,
+      "Entries": [
+        "Armor of the Blessed_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 721100,
+      "Entries": [
+        "Armor of the Blessed_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 730000,
+      "Entries": [
+        "Barbarian_Head (HD)"
+      ]
+    },
+    {
+      "ID": 730100,
+      "Entries": [
+        "Barbarian_Body (BD)"
+      ]
+    },
+    {
+      "ID": 730200,
+      "Entries": [
+        "Barbarian_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 730300,
+      "Entries": [
+        "Barbarian_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 740000,
+      "Entries": [
+        "Noble Exile Tale_Head (HD)"
+      ]
+    },
+    {
+      "ID": 740100,
+      "Entries": [
+        "Noble Exile Tale_Body (BD)"
+      ]
+    },
+    {
+      "ID": 740200,
+      "Entries": [
+        "Noble Exile Tale_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 740300,
+      "Entries": [
+        "Noble Exile Tale_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 741000,
+      "Entries": [
+        "Noble Exile Tale B Ver_Head (HD)"
+      ]
+    },
+    {
+      "ID": 742000,
+      "Entries": [
+        "Noble Exile Tale_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 760000,
+      "Entries": [
+        "Maliketh the Black Blade_Head (HD)"
+      ]
+    },
+    {
+      "ID": 760100,
+      "Entries": [
+        "Maliketh the Black Blade_Body (BD)"
+      ]
+    },
+    {
+      "ID": 760200,
+      "Entries": [
+        "Maliketh the Black Blade_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 760300,
+      "Entries": [
+        "Maliketh the Black Blade_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 761100,
+      "Entries": [
+        "Maliketh the Black Blade_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 770000,
+      "Entries": [
+        "Arbiter Malenia_Head (HD)"
+      ]
+    },
+    {
+      "ID": 770100,
+      "Entries": [
+        "Arbiter Malenia_Body (BD)"
+      ]
+    },
+    {
+      "ID": 770200,
+      "Entries": [
+        "Arbiter Malenia_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 770300,
+      "Entries": [
+        "Arbiter Malenia_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 771100,
+      "Entries": [
+        "Arbiter Malenia_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 780000,
+      "Entries": [
+        "Old Veteran General_Head (HD)"
+      ]
+    },
+    {
+      "ID": 780100,
+      "Entries": [
+        "Old Veteran General_Body (BD)"
+      ]
+    },
+    {
+      "ID": 780200,
+      "Entries": [
+        "Old Veteran General_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 780300,
+      "Entries": [
+        "Old Veteran General_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 781100,
+      "Entries": [
+        "Old Veteran General_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 790000,
+      "Entries": [
+        "Hound of Bolas_Head (HD)"
+      ]
+    },
+    {
+      "ID": 790100,
+      "Entries": [
+        "Hound of Bolas_Body (BD)"
+      ]
+    },
+    {
+      "ID": 790200,
+      "Entries": [
+        "Hound of Bolas_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 790300,
+      "Entries": [
+        "Hound of Bolas_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 791100,
+      "Entries": [
+        "Hound of Bolas_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 800000,
+      "Entries": [
+        "Man-Eating Hag_Head (HD)"
+      ]
+    },
+    {
+      "ID": 800100,
+      "Entries": [
+        "Man-Eating Hag_Body (BD)"
+      ]
+    },
+    {
+      "ID": 801000,
+      "Entries": [
+        "Man-Eating Hag_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 801100,
+      "Entries": [
+        "Man-Eating Hag_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 802000,
+      "Entries": [
+        "Man-Eating Hag B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 802100,
+      "Entries": [
+        "Man-Eating Hag B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 810000,
+      "Entries": [
+        "Rune Citizen_Head (HD)"
+      ]
+    },
+    {
+      "ID": 810100,
+      "Entries": [
+        "Rune Citizen_Body (BD)"
+      ]
+    },
+    {
+      "ID": 810300,
+      "Entries": [
+        "Rune Citizen_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 811000,
+      "Entries": [
+        "Rune Citizen_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 811100,
+      "Entries": [
+        "Rune Citizen_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 812000,
+      "Entries": [
+        "Rune Citizen C_Body (BD)"
+      ]
+    },
+    {
+      "ID": 812100,
+      "Entries": [
+        "Rune Citizen C_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 820000,
+      "Entries": [
+        "Moon Attendants_Head (HD)"
+      ]
+    },
+    {
+      "ID": 830000,
+      "Entries": [
+        "Glintstone Sorcerer_Head (HD)"
+      ]
+    },
+    {
+      "ID": 830100,
+      "Entries": [
+        "Glintstone Sorcerer_Body (BD)"
+      ]
+    },
+    {
+      "ID": 830200,
+      "Entries": [
+        "Glintstone Sorcerer_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 830300,
+      "Entries": [
+        "Glintstone Sorcerer_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 831000,
+      "Entries": [
+        "Glintstone Sorcerer (Head Variant A)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 832000,
+      "Entries": [
+        "Glintstone Sorcerer (Head Variant B)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 833000,
+      "Entries": [
+        "Glintstone Sorcerer (Head Variant C)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 834000,
+      "Entries": [
+        "Glintstone Sorcerer_(Head Variant D_Glintstone 100%)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 834100,
+      "Entries": [
+        "Glintstone Sorcerer_(Head Variant D_Glintstone 50%)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 835000,
+      "Entries": [
+        "Glintstone Sorcerer_(Glintstone 50%_Material Change)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 835100,
+      "Entries": [
+        "Glintstone Sorcerer (Material Change)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 835200,
+      "Entries": [
+        "Glintstone Sorcerer (Material Change)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 835300,
+      "Entries": [
+        "Glintstone Sorcerer (Material Change)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 836000,
+      "Entries": [
+        "Glintstone Sorcerer_(Head Variant D_Glintstone 100%)_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 840000,
+      "Entries": [
+        "Balloon Puppet Soldier_Head (HD)"
+      ]
+    },
+    {
+      "ID": 840100,
+      "Entries": [
+        "Balloon Puppet Soldier_Body (BD)"
+      ]
+    },
+    {
+      "ID": 850000,
+      "Entries": [
+        "Flying Puppet Soldier_Head (HD)"
+      ]
+    },
+    {
+      "ID": 860000,
+      "Entries": [
+        "High Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 860100,
+      "Entries": [
+        "High Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 860200,
+      "Entries": [
+        "High Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 860300,
+      "Entries": [
+        "High Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 861100,
+      "Entries": [
+        "High Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 870000,
+      "Entries": [
+        "Samurai_Head (HD)"
+      ]
+    },
+    {
+      "ID": 870100,
+      "Entries": [
+        "Samurai_Body (BD)"
+      ]
+    },
+    {
+      "ID": 870200,
+      "Entries": [
+        "Samurai_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 870300,
+      "Entries": [
+        "Samurai_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 871100,
+      "Entries": [
+        "Samurai_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 872000,
+      "Entries": [
+        "For Samurai NPC_Head (HD)"
+      ]
+    },
+    {
+      "ID": 872100,
+      "Entries": [
+        "For Samurai NPC_Body (BD)"
+      ]
+    },
+    {
+      "ID": 872200,
+      "Entries": [
+        "For Samurai NPC_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 872300,
+      "Entries": [
+        "For Samurai NPC_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 873000,
+      "Entries": [
+        "For Samurai NPC_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 880000,
+      "Entries": [
+        "Assassin Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 880100,
+      "Entries": [
+        "Assassin Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 880200,
+      "Entries": [
+        "Assassin Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 880300,
+      "Entries": [
+        "Assassin Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 881000,
+      "Entries": [
+        "Assassin Knight_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 881100,
+      "Entries": [
+        "Assassin Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 890000,
+      "Entries": [
+        "Death Row Prisoner_Head (HD)"
+      ]
+    },
+    {
+      "ID": 890100,
+      "Entries": [
+        "Death Row Prisoner_Body (BD)"
+      ]
+    },
+    {
+      "ID": 890300,
+      "Entries": [
+        "Death Row Prisoner_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 891000,
+      "Entries": [
+        "Death Row Prisoner B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 892100,
+      "Entries": [
+        "Death Row Prisoner_Bloodstained_Body (BD)_For NPC"
+      ]
+    },
+    {
+      "ID": 900000,
+      "Entries": [
+        "Saint_Head (HD)"
+      ]
+    },
+    {
+      "ID": 900100,
+      "Entries": [
+        "Saint_Body (BD)"
+      ]
+    },
+    {
+      "ID": 900200,
+      "Entries": [
+        "Saint_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 900300,
+      "Entries": [
+        "Saint_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 901100,
+      "Entries": [
+        "Saint_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 901200,
+      "Entries": [
+        "Saint_(Lord\u0027s Daughter_Chaos) Body (BD)"
+      ]
+    },
+    {
+      "ID": 901600,
+      "Entries": [
+        "Saint_Light_Bloodstained_Body (BD)_For NPC"
+      ]
+    },
+    {
+      "ID": 902000,
+      "Entries": [
+        "Saint B (Upper)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 902100,
+      "Entries": [
+        "Saint B (Upper)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 902300,
+      "Entries": [
+        "Saint B (Upper)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 903100,
+      "Entries": [
+        "Saint B (Upper)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 904100,
+      "Entries": [
+        "Saint B (Upper)_Blood-Soaked NPC_Body (BD)"
+      ]
+    },
+    {
+      "ID": 910000,
+      "Entries": [
+        "Confessor\u0027s Robe_Head (HD)"
+      ]
+    },
+    {
+      "ID": 910100,
+      "Entries": [
+        "Confessor\u0027s Robe_Body (BD)"
+      ]
+    },
+    {
+      "ID": 910200,
+      "Entries": [
+        "Confessor\u0027s Robe_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 910300,
+      "Entries": [
+        "Confessor\u0027s Robe_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 911000,
+      "Entries": [
+        "Confessor\u0027s Robe_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 911100,
+      "Entries": [
+        "Confessor\u0027s Robe_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 912000,
+      "Entries": [
+        "Confessor\u0027s Robe (Material Change)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 912100,
+      "Entries": [
+        "Confessor\u0027s Robe (Material Change)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 912200,
+      "Entries": [
+        "Confessor\u0027s Robe (Material Change)_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 912300,
+      "Entries": [
+        "Confessor\u0027s Robe (Material Change)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 913000,
+      "Entries": [
+        "Confessor\u0027s Robe_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 920000,
+      "Entries": [
+        "Green Wig_Head (HD)"
+      ]
+    },
+    {
+      "ID": 930000,
+      "Entries": [
+        "Assassin_Head (HD)"
+      ]
+    },
+    {
+      "ID": 930100,
+      "Entries": [
+        "Assassin_Body (BD)"
+      ]
+    },
+    {
+      "ID": 930200,
+      "Entries": [
+        "Assassin_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 930300,
+      "Entries": [
+        "Assassin_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 931100,
+      "Entries": [
+        "Assassin_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 940000,
+      "Entries": [
+        "Mercenary Swordsman_Head (HD)"
+      ]
+    },
+    {
+      "ID": 940100,
+      "Entries": [
+        "Mercenary Swordsman_Body (BD)"
+      ]
+    },
+    {
+      "ID": 940200,
+      "Entries": [
+        "Mercenary Swordsman_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 940300,
+      "Entries": [
+        "Mercenary Swordsman_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 941000,
+      "Entries": [
+        "Mercenary Swordsman_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 950000,
+      "Entries": [
+        "Scarred Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 950100,
+      "Entries": [
+        "Scarred Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 950200,
+      "Entries": [
+        "Scarred Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 950300,
+      "Entries": [
+        "Scarred Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 951100,
+      "Entries": [
+        "Scarred Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 960000,
+      "Entries": [
+        "Petty Lord\u0027s Garb B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 960100,
+      "Entries": [
+        "Petty Lord\u0027s Garb B_Body (BD)"
+      ]
+    },
+    {
+      "ID": 960300,
+      "Entries": [
+        "Petty Lord\u0027s Garb B_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 961000,
+      "Entries": [
+        "Petty Lord\u0027s Garb C_Head (HD)"
+      ]
+    },
+    {
+      "ID": 961100,
+      "Entries": [
+        "Petty Lord\u0027s Garb C_Body (BD)"
+      ]
+    },
+    {
+      "ID": 962100,
+      "Entries": [
+        "Petty Lord\u0027s Garb C_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 963000,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Head (HD)"
+      ]
+    },
+    {
+      "ID": 963100,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Body (BD)"
+      ]
+    },
+    {
+      "ID": 963200,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 964000,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 964100,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 965000,
+      "Entries": [
+        "Petty Lord\u0027s Garb B (Material Change)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 965100,
+      "Entries": [
+        "Petty Lord\u0027s Garb B (Material Change)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 965300,
+      "Entries": [
+        "Petty Lord\u0027s Garb B (Material Change)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 966000,
+      "Entries": [
+        "Petty Lord\u0027s Garb C_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 967000,
+      "Entries": [
+        "Petty Lord\u0027s Garb E_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 970000,
+      "Entries": [
+        "Omen Armor_Head (HD)"
+      ]
+    },
+    {
+      "ID": 970100,
+      "Entries": [
+        "Omen Armor_Body (BD)"
+      ]
+    },
+    {
+      "ID": 970200,
+      "Entries": [
+        "Omen Armor_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 970300,
+      "Entries": [
+        "Omen Armor_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 980000,
+      "Entries": [
+        "Raya Lucaria Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 980100,
+      "Entries": [
+        "Raya Lucaria Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 980200,
+      "Entries": [
+        "Raya Lucaria Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 980300,
+      "Entries": [
+        "Raya Lucaria Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 981100,
+      "Entries": [
+        "Raya Lucaria Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 990000,
+      "Entries": [
+        "Sorcery Mercenary_Head (HD)"
+      ]
+    },
+    {
+      "ID": 990100,
+      "Entries": [
+        "Sorcery Mercenary_Body (BD)"
+      ]
+    },
+    {
+      "ID": 990200,
+      "Entries": [
+        "Sorcery Mercenary_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 990300,
+      "Entries": [
+        "Sorcery Mercenary_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 991100,
+      "Entries": [
+        "Sorcery Mercenary_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 992000,
+      "Entries": [
+        "Sorcery Mercenary_Head (HD)_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 1000000,
+      "Entries": [
+        "Stray Glintstone Sorcerer_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1000100,
+      "Entries": [
+        "Stray Glintstone Sorcerer_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1000200,
+      "Entries": [
+        "Stray Glintstone Sorcerer_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1000300,
+      "Entries": [
+        "Stray Glintstone Sorcerer_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1010000,
+      "Entries": [
+        "Ranni_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1010100,
+      "Entries": [
+        "Ranni_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1010300,
+      "Entries": [
+        "Ranni_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1011100,
+      "Entries": [
+        "Ranni (Light)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1020100,
+      "Entries": [
+        "Marika_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1020200,
+      "Entries": [
+        "Marika_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1020300,
+      "Entries": [
+        "Marika_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1030000,
+      "Entries": [
+        "Rennala\u0027s Children_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1030100,
+      "Entries": [
+        "Rennala\u0027s Children_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1040000,
+      "Entries": [
+        "Gold Mask Seeker_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1040100,
+      "Entries": [
+        "Gold Mask Seeker_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1040200,
+      "Entries": [
+        "Gold Mask Seeker_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1040300,
+      "Entries": [
+        "Gold Mask Seeker_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1050100,
+      "Entries": [
+        "Margit the Fell Omen_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1060000,
+      "Entries": [
+        "Frogman_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1060100,
+      "Entries": [
+        "Frogman_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1070000,
+      "Entries": [
+        "Buddy Unique_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1070100,
+      "Entries": [
+        "Buddy Unique_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1070200,
+      "Entries": [
+        "Buddy Unique_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1070300,
+      "Entries": [
+        "Buddy Unique_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1080000,
+      "Entries": [
+        "Insect-Man Golem_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1081000,
+      "Entries": [
+        "Insect-Man Golem B_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1082000,
+      "Entries": [
+        "Insect-Man Golem C_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1083000,
+      "Entries": [
+        "Insect-Man Golem D_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1084000,
+      "Entries": [
+        "Insect-Man Golem E_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1085000,
+      "Entries": [
+        "Insect-Man Golem F_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1090000,
+      "Entries": [
+        "Marika Slime_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1100000,
+      "Entries": [
+        "Chain Mail"
+      ]
+    },
+    {
+      "ID": 1100100,
+      "Entries": [
+        "Chain Mail"
+      ]
+    },
+    {
+      "ID": 1100200,
+      "Entries": [
+        "Chain Mail"
+      ]
+    },
+    {
+      "ID": 1100300,
+      "Entries": [
+        "Chain Mail"
+      ]
+    },
+    {
+      "ID": 1101000,
+      "Entries": [
+        "Chain\u0026Surcoat (Hundred Wisdoms)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1101100,
+      "Entries": [
+        "Chain\u0026Surcoat (Hundred Wisdoms)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1102100,
+      "Entries": [
+        "Chain\u0026Surcoat (Blue)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1110000,
+      "Entries": [
+        "Land Octopus_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1120000,
+      "Entries": [
+        "Living Jar_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1130000,
+      "Entries": [
+        "Rotten Hollow Mushroom_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1130100,
+      "Entries": [
+        "Rotten Hollow Mushroom_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1130200,
+      "Entries": [
+        "Rotten Hollow Mushroom_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1130300,
+      "Entries": [
+        "Rotten Hollow Mushroom_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1300000,
+      "Entries": [
+        "Mirror Helm A"
+      ]
+    },
+    {
+      "ID": 1301000,
+      "Entries": [
+        "Mirror Helm B"
+      ]
+    },
+    {
+      "ID": 1400000,
+      "Entries": [
+        "Bandit Gear (HD)"
+      ]
+    },
+    {
+      "ID": 1400100,
+      "Entries": [
+        "Bandit Gear (BD)"
+      ]
+    },
+    {
+      "ID": 1400200,
+      "Entries": [
+        "Bandit Gear (AM)"
+      ]
+    },
+    {
+      "ID": 1400300,
+      "Entries": [
+        "Bandit Gear (LG)"
+      ]
+    },
+    {
+      "ID": 1401000,
+      "Entries": [
+        "Bandit Gear (HD) Light"
+      ]
+    },
+    {
+      "ID": 1500000,
+      "Entries": [
+        "Knight Gear_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1500100,
+      "Entries": [
+        "Knight Gear_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1500200,
+      "Entries": [
+        "Knight Gear_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1500300,
+      "Entries": [
+        "Knight Gear_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1600000,
+      "Entries": [
+        "Azorean Hood"
+      ]
+    },
+    {
+      "ID": 1610000,
+      "Entries": [
+        "Azorean Hood_Without Dress-Up Special Effects"
+      ]
+    },
+    {
+      "ID": 1700000,
+      "Entries": [
+        "Royal Army Stormveil Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1700100,
+      "Entries": [
+        "Royal Army Stormveil Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1700200,
+      "Entries": [
+        "Royal Army Stormveil Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1700300,
+      "Entries": [
+        "Royal Army Stormveil Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1710000,
+      "Entries": [
+        "Royal Army Raya Lucaria Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1710100,
+      "Entries": [
+        "Royal Army Raya Lucaria Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1710200,
+      "Entries": [
+        "Royal Army Raya Lucaria Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1710300,
+      "Entries": [
+        "Royal Army Raya Lucaria Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1720000,
+      "Entries": [
+        "Royal Army Leyndell Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1720100,
+      "Entries": [
+        "Royal Army Leyndell Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1720200,
+      "Entries": [
+        "Royal Army Leyndell Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1720300,
+      "Entries": [
+        "Royal Army Leyndell Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1730000,
+      "Entries": [
+        "Royal Army Plains Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1730100,
+      "Entries": [
+        "Royal Army Plains Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1730200,
+      "Entries": [
+        "Royal Army Plains Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1730300,
+      "Entries": [
+        "Royal Army Plains Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1740100,
+      "Entries": [
+        "Royal Army Mausoleum Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1740200,
+      "Entries": [
+        "Royal Army Mausoleum Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1740300,
+      "Entries": [
+        "Royal Army Mausoleum Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1750000,
+      "Entries": [
+        "Royal Army Miquella Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1750100,
+      "Entries": [
+        "Royal Army Miquella Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1750200,
+      "Entries": [
+        "Royal Army Miquella Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1750300,
+      "Entries": [
+        "Royal Army Miquella Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1760000,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1760100,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1760200,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1760300,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1761100,
+      "Entries": [
+        "Royal Army Elite Cavalry Independent Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1770000,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1770100,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1770200,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1770300,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1771100,
+      "Entries": [
+        "Royal Army Elite Cavalry Stormveil Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1780000,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1780100,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1780200,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1780300,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1781100,
+      "Entries": [
+        "Royal Army Elite Cavalry Raya Lucaria Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1790000,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1790100,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1790200,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1790300,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1791100,
+      "Entries": [
+        "Royal Army Elite Cavalry Leyndell Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1800000,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1800100,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1800200,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1800300,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1801100,
+      "Entries": [
+        "Royal Army Elite Cavalry Plains Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1810100,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1810200,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1810300,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1811100,
+      "Entries": [
+        "Royal Army Elite Cavalry Mausoleum Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1820000,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1820100,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1820200,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1820300,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1821100,
+      "Entries": [
+        "Royal Army Elite Cavalry Miquella Faction_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1830000,
+      "Entries": [
+        "Royal Army Foot Soldier Stormveil Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1830100,
+      "Entries": [
+        "Royal Army Foot Soldier Stormveil Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1830200,
+      "Entries": [
+        "Royal Army Foot Soldier Stormveil Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1830300,
+      "Entries": [
+        "Royal Army Foot Soldier Stormveil Faction_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1840000,
+      "Entries": [
+        "Royal Army Foot Soldier Raya Lucaria Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1840100,
+      "Entries": [
+        "Royal Army Foot Soldier Raya Lucaria Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1850000,
+      "Entries": [
+        "Royal Army Foot Soldier Leyndell Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1850100,
+      "Entries": [
+        "Royal Army Foot Soldier Leyndell Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1860000,
+      "Entries": [
+        "Royal Army Foot Soldier Plains Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1860100,
+      "Entries": [
+        "Royal Army Foot Soldier Plains Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1870100,
+      "Entries": [
+        "Royal Army Foot Soldier Mausoleum Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1880000,
+      "Entries": [
+        "Royal Army Foot Soldier Miquella Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1880100,
+      "Entries": [
+        "Royal Army Foot Soldier Miquella Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1890000,
+      "Entries": [
+        "Wandering Butcher_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1890100,
+      "Entries": [
+        "Wandering Butcher_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1890200,
+      "Entries": [
+        "Wandering Butcher_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1890300,
+      "Entries": [
+        "Wandering Butcher_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1900000,
+      "Entries": [
+        "Scarab Ash of War_Head"
+      ]
+    },
+    {
+      "ID": 1901000,
+      "Entries": [
+        "Scarab Faith_Head"
+      ]
+    },
+    {
+      "ID": 1902000,
+      "Entries": [
+        "Scarab Glintstone_Head"
+      ]
+    },
+    {
+      "ID": 1910000,
+      "Entries": [
+        "Scarab HP_Head"
+      ]
+    },
+    {
+      "ID": 1920000,
+      "Entries": [
+        "Scarab FP_Head"
+      ]
+    },
+    {
+      "ID": 1930100,
+      "Entries": [
+        "Yura\u0027s Dress_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1930300,
+      "Entries": [
+        "Yura\u0027s Dress_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1932100,
+      "Entries": [
+        "Yura\u0027s Dress_Bloodstained_Body (BD)_For NPC"
+      ]
+    },
+    {
+      "ID": 1940000,
+      "Entries": [
+        "Yura\u0027s Robe_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1940100,
+      "Entries": [
+        "Yura\u0027s Robe_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1941100,
+      "Entries": [
+        "Yuria\u0027s Robe Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1950100,
+      "Entries": [
+        "Malenia\u0027s Daughter_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1950200,
+      "Entries": [
+        "Malenia\u0027s Daughter_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1950300,
+      "Entries": [
+        "Malenia\u0027s Daughter_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 1960100,
+      "Entries": [
+        "Malenia\u0027s Daughter_Missing Part_For NPC_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1960200,
+      "Entries": [
+        "Malenia\u0027s Daughter_Missing Part_For NPC_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1970100,
+      "Entries": [
+        "Malenia\u0027s Daughter_Prosthetic Arm_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1970200,
+      "Entries": [
+        "Malenia\u0027s Daughter_Prosthetic Arm_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1971100,
+      "Entries": [
+        "Malenia\u0027s Daughter_Prosthetic Arm_For NPC_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1971200,
+      "Entries": [
+        "Malenia\u0027s Daughter_Prosthetic Arm_For NPC_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1980000,
+      "Entries": [
+        "Royal Army Foot Soldier Cave Faction_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1980100,
+      "Entries": [
+        "Royal Army Foot Soldier Cave Faction_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1980200,
+      "Entries": [
+        "Royal Army Foot Soldier Cave Faction_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 1990000,
+      "Entries": [
+        "Elite Page_Head (HD)"
+      ]
+    },
+    {
+      "ID": 1990100,
+      "Entries": [
+        "Elite Page_Body (BD)"
+      ]
+    },
+    {
+      "ID": 1991100,
+      "Entries": [
+        "Elite Page_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 2000000,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 2000100,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 2000300,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 2001100,
+      "Entries": [
+        "Gladiator (Malenia Faction)_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 2010000,
+      "Entries": [
+        "Destruction Believer (Fire Believer) Poison Rot_Head (HD)"
+      ]
+    },
+    {
+      "ID": 2020000,
+      "Entries": [
+        "Cripple (Prisoner)_Head (HD)"
+      ]
+    },
+    {
+      "ID": 2030000,
+      "Entries": [
+        "Glintstone Sorcerer (Melee)_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5340000,
+      "Entries": [
+        "Tattoo Man_Head (HD)"
+      ]
+    },
+    {
+      "ID": 5340100,
+      "Entries": [
+        "Tattoo Man_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5340200,
+      "Entries": [
+        "Tattoo Man_Arm Section (AM)"
+      ]
+    },
+    {
+      "ID": 5340300,
+      "Entries": [
+        "Tattoo Man_Legs (LG)"
+      ]
+    },
+    {
+      "ID": 5350000,
+      "Entries": [
+        "Light Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 5350100,
+      "Entries": [
+        "Light Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5350200,
+      "Entries": [
+        "Light Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 5350300,
+      "Entries": [
+        "Light Knight_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 5351100,
+      "Entries": [
+        "Light Knight_Light_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5360000,
+      "Entries": [
+        "New Lucatiel_Head (HD)"
+      ]
+    },
+    {
+      "ID": 5360100,
+      "Entries": [
+        "New Lucatiel_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5360200,
+      "Entries": [
+        "New Lucatiel_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 5360300,
+      "Entries": [
+        "New Lucatiel_Leg (LG)"
+      ]
+    },
+    {
+      "ID": 5361000,
+      "Entries": [
+        "New Lucatiel_Light_Head (HD)"
+      ]
+    },
+    {
+      "ID": 5370000,
+      "Entries": [
+        "Heavy Knight_Head (HD)"
+      ]
+    },
+    {
+      "ID": 5370100,
+      "Entries": [
+        "Heavy Knight_Body (BD)"
+      ]
+    },
+    {
+      "ID": 5370200,
+      "Entries": [
+        "Heavy Knight_Arm (AM)"
+      ]
+    },
+    {
+      "ID": 5370300,
+      "Entries": [
+        "Heavy Knight_Leg (LG)"
+      ]
+    }
+  ]
+}

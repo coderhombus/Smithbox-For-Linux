@@ -6,43 +6,53 @@
   "Fields": [
     {
       "Field": "unk00",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unk04",
-      "Name": "",
-      "Description": ""
+      "Field": "enableJointFollow",
+      "Name": "Simulate trailing joints",
+      "Description": "Picks the effect type. When on, the joints trail behind the model, using the three rates below. When off, it is a plain jointed model and the rates are not used."
     },
     {
-      "Field": "unk08",
-      "Name": "",
-      "Description": ""
+      "Field": "jointNum",
+      "Name": "Joint count",
+      "Description": "Number of joints in the effect model chain."
     },
     {
-      "Field": "unk0c",
-      "Name": "",
-      "Description": ""
+      "Field": "pad04",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
-      "Field": "unk10",
-      "Name": "",
-      "Description": ""
+      "Field": "restShapeFollowRate",
+      "Name": "Rest shape follow rate",
+      "Description": "Trailing joints only. Fraction of the gap to the model's rest shape that each joint closes per frame (at 30 fps), weighted toward the tip. 0.75 is a typical value."
+    },
+    {
+      "Field": "prevJointFollowRate",
+      "Name": "Previous joint follow rate",
+      "Description": "Trailing joints only. Fraction of the gap to the previous joint that each joint closes per frame (at 30 fps), weighted toward the base of the chain. 0.75 is a typical value."
+    },
+    {
+      "Field": "prevJointFollowMinWeight",
+      "Name": "Previous joint follow min weight",
+      "Description": "Trailing joints only. Lowest weight the previous-joint follow rate falls to toward the tip (1 at the base, falling along the chain)."
     },
     {
       "Field": "unk14",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unk18",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unk1c",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     }
   ]
 }

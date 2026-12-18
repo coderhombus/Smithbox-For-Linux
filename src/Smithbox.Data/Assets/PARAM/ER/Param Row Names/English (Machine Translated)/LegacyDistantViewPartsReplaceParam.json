@@ -1,0 +1,971 @@
+{
+  "Name": "LegacyDistantViewPartsReplaceParam",
+  "Entries": [
+    {
+      "ID": 100050,
+      "Entries": [
+        "m10_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100051,
+      "Entries": [
+        "m10_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100052,
+      "Entries": [
+        "m10_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100053,
+      "Entries": [
+        "m10_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100054,
+      "Entries": [
+        "m10_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100055,
+      "Entries": [
+        "m10_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100056,
+      "Entries": [
+        "m10_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100057,
+      "Entries": [
+        "m10_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 100080,
+      "Entries": [
+        "m10_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 100081,
+      "Entries": [
+        "m10_00_00_99\u0022300: World Tree Burning\u0022World Tree Light Shaft (For Stormveil) Disable"
+      ]
+    },
+    {
+      "ID": 100085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 100090,
+      "Entries": [
+        "m10_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 100091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 110000,
+      "Entries": [
+        "m11_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110001,
+      "Entries": [
+        "m11_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110002,
+      "Entries": [
+        "m11_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110003,
+      "Entries": [
+        "m11_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110004,
+      "Entries": [
+        "m11_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110005,
+      "Entries": [
+        "m11_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110006,
+      "Entries": [
+        "m11_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110007,
+      "Entries": [
+        "m11_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 110090,
+      "Entries": [
+        "m11_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 110091,
+      "Entries": [
+        "m11_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree_Near-View Trunk (Burning State) Replacement"
+      ]
+    },
+    {
+      "ID": 110095,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 110096,
+      "Entries": [
+        "Normal World Tree with 302_Disable Near-View Trunk"
+      ]
+    },
+    {
+      "ID": 115000,
+      "Entries": [
+        "m11_05_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115001,
+      "Entries": [
+        "m11_05_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115002,
+      "Entries": [
+        "m11_05_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115003,
+      "Entries": [
+        "m11_05_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115004,
+      "Entries": [
+        "m11_05_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115005,
+      "Entries": [
+        "m11_05_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115006,
+      "Entries": [
+        "m11_05_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 115007,
+      "Entries": [
+        "m11_05_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130000,
+      "Entries": [
+        "m13_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130001,
+      "Entries": [
+        "m13_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130002,
+      "Entries": [
+        "m13_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130003,
+      "Entries": [
+        "m13_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130004,
+      "Entries": [
+        "m13_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130005,
+      "Entries": [
+        "m13_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130006,
+      "Entries": [
+        "m13_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130007,
+      "Entries": [
+        "m13_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 130080,
+      "Entries": [
+        "m13_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 130085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 130090,
+      "Entries": [
+        "m13_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 130091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 140000,
+      "Entries": [
+        "m14_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140001,
+      "Entries": [
+        "m14_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140002,
+      "Entries": [
+        "m14_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140003,
+      "Entries": [
+        "m14_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140004,
+      "Entries": [
+        "m14_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140005,
+      "Entries": [
+        "m14_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140006,
+      "Entries": [
+        "m14_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140007,
+      "Entries": [
+        "m14_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 140008,
+      "Entries": [
+        "m14_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 140009,
+      "Entries": [
+        "m14_00_00_99\u0022300: World Tree Burning\u0022World Tree Branch Replacement"
+      ]
+    },
+    {
+      "ID": 140080,
+      "Entries": [
+        "m14_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 140085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 140090,
+      "Entries": [
+        "m14_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 140091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 150000,
+      "Entries": [
+        "m15_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150001,
+      "Entries": [
+        "m15_00_00_99\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150002,
+      "Entries": [
+        "m15_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150003,
+      "Entries": [
+        "m15_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150004,
+      "Entries": [
+        "m15_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150005,
+      "Entries": [
+        "m15_00_00_99\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150006,
+      "Entries": [
+        "m15_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150007,
+      "Entries": [
+        "m15_00_00_99\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 150080,
+      "Entries": [
+        "m15_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 150085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 150090,
+      "Entries": [
+        "m15_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 150091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 160000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 160080,
+      "Entries": [
+        "m16_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 160085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 160090,
+      "Entries": [
+        "m16_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 160091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 340000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 340010,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 341007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 342007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 343007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 345007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392000,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392001,
+      "Entries": [
+        "\u0022310: Green Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392002,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392003,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392004,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392005,
+      "Entries": [
+        "\u0022311: Snow Mountain Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392006,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392007,
+      "Entries": [
+        "\u0022312: Plains Crater\u0022Terrain Replacement"
+      ]
+    },
+    {
+      "ID": 392080,
+      "Entries": [
+        "m39_20_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 392085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 392090,
+      "Entries": [
+        "m39_20_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 392091,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 450080,
+      "Entries": [
+        "m45_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450081,
+      "Entries": [
+        "m45_00_00_99\u0022300: World Tree Burning\u0022World Tree_Near-View Trunk (300: Burning State) Replacement"
+      ]
+    },
+    {
+      "ID": 450082,
+      "Entries": [
+        "m45_00_00_99\u0022300: World Tree Burning\u0022World Tree_Light Shaft Disabled"
+      ]
+    },
+    {
+      "ID": 450085,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 450086,
+      "Entries": [
+        "Normal World Tree with 300_Disable Near-View Trunk"
+      ]
+    },
+    {
+      "ID": 450090,
+      "Entries": [
+        "m45_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450091,
+      "Entries": [
+        "m45_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree_Near-View Trunk (302: Burning State) Replacement"
+      ]
+    },
+    {
+      "ID": 450095,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 450180,
+      "Entries": [
+        "m45_01_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450185,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 450190,
+      "Entries": [
+        "m45_01_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450191,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 450280,
+      "Entries": [
+        "m45_02_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450285,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 450290,
+      "Entries": [
+        "m45_02_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 450291,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    },
+    {
+      "ID": 600000,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022Leyndell Farthest View Ash Parts Replacement"
+      ]
+    },
+    {
+      "ID": 600010,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 600011,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022World Tree Light Shaft Replacement: Green"
+      ]
+    },
+    {
+      "ID": 600012,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022World Tree Light Shaft Replacement: Plains"
+      ]
+    },
+    {
+      "ID": 600013,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022World Tree Light Shaft Replacement: Lake"
+      ]
+    },
+    {
+      "ID": 600014,
+      "Entries": [
+        "m60_00_00_99\u0022300: World Tree Burning\u0022Distant Cloud Replacement: Green"
+      ]
+    },
+    {
+      "ID": 600050,
+      "Entries": [
+        "Disable Normal World Tree with 300"
+      ]
+    },
+    {
+      "ID": 600110,
+      "Entries": [
+        "m60_00_00_99\u0022302: World Tree Burning (Weak)\u0022World Tree Body Replacement"
+      ]
+    },
+    {
+      "ID": 600150,
+      "Entries": [
+        "Disable Normal World Tree with 302"
+      ]
+    }
+  ]
+}

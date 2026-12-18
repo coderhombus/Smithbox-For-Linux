@@ -51,7 +51,7 @@ public static class AliasHelper
         {
             ImGui.SameLine();
 
-            if (CFG.Current.Interface_Alias_Wordwrap_General)
+            if (CFG.Current.Interface.Interface_Alias_Wordwrap_General)
             {
                 ImGui.PushTextWrapPos();
                 ImGui.TextColored(UI.Current.ImGui_Benefit_Text_Color, @$"[{aliasName}]");
@@ -67,40 +67,101 @@ public static class AliasHelper
     public static string GetMapNameAlias(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.MapNames, out var aliases);
-        return aliases?.FirstOrDefault(e => e.ID == name)?.Name ?? string.Empty;
+        return aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower())?.Name ?? string.Empty;
     }
 
     public static List<string> GetMapTags(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.MapNames, out var aliases);
 
-        var alias = aliases?.FirstOrDefault(e => e.ID == name);
+        var alias = aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower());
         if (alias != null)
             return alias.Tags;
 
         return new List<string>();
     }
 
+    public static string GetAnimationAlias(ProjectEntry project, string name)
+    {
+        return GetAnimationAlias(project, null, name);
+    }
+
+    // There is an alias for every animation of every character, so they are looked up through an index.
+    // It is rebuilt when the list is replaced or grows or shrinks, as when aliases are reloaded or edited.
+    private static List<AliasEntry> AnimationAliasSource;
+    private static int AnimationAliasCount;
+    private static Dictionary<string, AliasEntry> AnimationAliasIndex;
+
+    /// <summary>
+    /// Gets the alias of an animation, such as a000_003000. The aliases of a character are stored under its name
+    /// (c0000_a000_003000) and go first, then those of the characters it shares its animations with (c2041 plays
+    /// those of c2040), then an alias for the animation in every character.
+    /// </summary>
+    public static string GetAnimationAlias(ProjectEntry project, string character, string name)
+    {
+        if (!project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Animations, out var aliases) || aliases == null)
+            return string.Empty;
+
+        var index = GetAnimationAliasIndex(aliases);
+
+        if (index.Count == 0)
+            return string.Empty;
+
+        if (!string.IsNullOrEmpty(character))
+        {
+            foreach (var setName in StudioCore.Renderer.AnimationPackage.GetAnimationSetNames(
+                StudioCore.Renderer.AnimatedModelKind.Character, character))
+            {
+                if (index.TryGetValue($"{setName}_{name}", out var characterAlias))
+                    return characterAlias.Name ?? string.Empty;
+            }
+        }
+
+        return index.TryGetValue(name, out var alias) ? alias.Name ?? string.Empty : string.Empty;
+    }
+
+    private static Dictionary<string, AliasEntry> GetAnimationAliasIndex(List<AliasEntry> aliases)
+    {
+        if (AnimationAliasIndex != null && AnimationAliasSource == aliases && AnimationAliasCount == aliases.Count)
+            return AnimationAliasIndex;
+
+        var index = new Dictionary<string, AliasEntry>(aliases.Count, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var entry in aliases)
+        {
+            if (entry?.ID != null)
+            {
+                index.TryAdd(entry.ID, entry);
+            }
+        }
+
+        AnimationAliasSource = aliases;
+        AnimationAliasCount = aliases.Count;
+        AnimationAliasIndex = index;
+
+        return index;
+    }
+
     public static string GetCharacterAlias(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Characters, out var aliases);
-        return aliases?.FirstOrDefault(e => e.ID == name)?.Name ?? string.Empty;
+        return aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower())?.Name ?? string.Empty;
     }
     public static string GetAssetAlias(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Assets, out var aliases);
-        return aliases?.FirstOrDefault(e => e.ID == name)?.Name ?? string.Empty;
+        return aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower())?.Name ?? string.Empty;
     }
 
     public static string GetPartAlias(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Parts, out var aliases);
-        return aliases?.FirstOrDefault(e => e.ID == name)?.Name ?? string.Empty;
+        return aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower())?.Name ?? string.Empty;
     }
     public static string GetMapPieceAlias(ProjectEntry project, string name)
     {
         project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.MapPieces, out var aliases);
-        return aliases?.FirstOrDefault(e => e.ID == name)?.Name ?? string.Empty;
+        return aliases?.FirstOrDefault(e => e.ID.ToLower() == name.ToLower())?.Name ?? string.Empty;
     }
 
     public static string GetTagListString(List<string> refTagList)
@@ -180,21 +241,21 @@ public static class AliasHelper
         var usedName = rawName;
         var aliasName = "";
 
-        if (!CFG.Current.TextureViewer_File_List_Display_Character_Aliases)
+        if (!CFG.Current.TextureViewer.TextureViewer_File_List_Display_Character_Aliases)
         {
             if(curCategory == TextureViewCategory.Characters)
             {
                 return aliasName;
             }
         }
-        if (!CFG.Current.TextureViewer_File_List_Display_Asset_Aliases)
+        if (!CFG.Current.TextureViewer.TextureViewer_File_List_Display_Asset_Aliases)
         {
             if (curCategory == TextureViewCategory.Assets || curCategory == TextureViewCategory.Objects)
             {
                 return aliasName;
             }
         }
-        if (!CFG.Current.TextureViewer_File_List_Display_Part_Aliases)
+        if (!CFG.Current.TextureViewer.TextureViewer_File_List_Display_Part_Aliases)
         {
             if (curCategory == TextureViewCategory.Parts)
             {
@@ -265,26 +326,26 @@ public static class AliasHelper
         // Only grab the alias once, then refer to the cachedName within the entity
         if (e.CachedAliasName == null)
         {
-            if (CFG.Current.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
             {
                 aliasName = GetCharacterAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
-            if (CFG.Current.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
             {
                 aliasName = GetAssetAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
-            if (CFG.Current.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
             {
                 aliasName = GetMapPieceAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
             // Player/System Characters: peek in param/fmg for name
-            if (CFG.Current.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
             {
                 if (modelName == "c0000")
                 {
@@ -298,7 +359,7 @@ public static class AliasHelper
             }
 
             // Treasure: show itemlot row name
-            if (CFG.Current.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
             {
                 aliasName = FindTreasureName(project, e);
             }
@@ -314,16 +375,16 @@ public static class AliasHelper
         var modelName = "";
 
         // Early returns if the show X vars are disabled
-        if (!CFG.Current.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
+        if (!CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
             return aliasName;
 
-        if (!CFG.Current.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
+        if (!CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
             return aliasName;
 
-        if (!CFG.Current.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
+        if (!CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
             return aliasName;
 
-        if (!CFG.Current.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
+        if (!CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
             return aliasName;
 
         if (EntityHelper.IsPart(e))
@@ -340,26 +401,26 @@ public static class AliasHelper
         // Only grab the alias once, then refer to the cachedName within the entity
         if (e.CachedAliasName == null)
         {
-            if (CFG.Current.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
             {
                 aliasName = GetCharacterAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
-            if (CFG.Current.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Asset_Aliases && (EntityHelper.IsPartAsset(e) || EntityHelper.IsPartDummyAsset(e)))
             {
                 aliasName = GetAssetAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
-            if (CFG.Current.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Map_Piece_Aliases && EntityHelper.IsPartMapPiece(e))
             {
                 aliasName = GetMapPieceAlias(project, modelName);
                 aliasName = $"{aliasName}";
             }
 
             // Player/System Characters: peek in param/fmg for name
-            if (CFG.Current.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Character_Aliases && (EntityHelper.IsPartEnemy(e) || EntityHelper.IsPartDummyEnemy(e)))
             {
                 if (modelName == "c0000")
                 {
@@ -373,7 +434,7 @@ public static class AliasHelper
             }
 
             // Treasure: show itemlot row name
-            if (CFG.Current.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
+            if (CFG.Current.MapEditor.MapEditor_Map_Contents_Display_Treasure_Aliases && EntityHelper.IsEventTreasure(e))
             {
                 aliasName = FindTreasureName(project, e);
             }
@@ -443,7 +504,10 @@ public static class AliasHelper
                 }
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }
@@ -466,7 +530,10 @@ public static class AliasHelper
                 aliasName = $"{row.Name}";
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }
@@ -501,7 +568,10 @@ public static class AliasHelper
         {
             var paramName = "ItemLotParam";
 
-            if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
+            if (project.Descriptor.ProjectType is ProjectType.ER 
+                or ProjectType.NR 
+                or ProjectType.DB_NT
+                or ProjectType.DB)
             {
                 paramName = "ItemLotParam_map";
             }
@@ -517,7 +587,10 @@ public static class AliasHelper
                 }
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }

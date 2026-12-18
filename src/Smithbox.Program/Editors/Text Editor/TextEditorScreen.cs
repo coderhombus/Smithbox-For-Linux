@@ -17,9 +17,13 @@ public class TextEditorScreen : EditorScreen
     public TextCommandQueue CommandQueue;
     public TextShortcuts Shortcuts;
 
+    /// <summary>The FMG Reloader's link to the running game, shared by every view and by Save</summary>
+    public FmgReloader Reloader;
+
     public TextEditorScreen(ProjectEntry project)
     {
         Project = project;
+        Reloader = new FmgReloader(project);
 
         ViewHandler = new TextViewHandler(this, project);
 
@@ -60,6 +64,8 @@ public class TextEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_TextEditor");
+        GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.TexViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_TextEditor);
 
         ViewHandler.HandleViews(dsid);
@@ -71,48 +77,36 @@ public class TextEditorScreen : EditorScreen
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_File")}##fileMenuHeader"))
         {
             // Save
-            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Save")}##saveAction", $"{InputManager.GetHint(KeybindID.Save)}"))
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Save")}##saveAction"))
             {
                 Save();
             }
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Action_Save_TT"));
 
-            // Save All
-            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_SaveAll")}##saveAllAction"))
+            // Save All (the Save keybind runs this)
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_SaveAll")}##saveAllAction", $"{InputManager.GetHint(KeybindID.Save)}"))
             {
                 SaveAll();
             }
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Action_SaveAll_TT"));
 
             ImGui.Separator();
 
-            // Manual Save Output
-            if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Manual_Save_Output")}##manualSaveMenuHeader"))
+            // Allow Unmodified Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save")}##allowUnmodifiedSave"))
             {
-                // FMG
-                if (ImGui.MenuItem($"{LOC.Get("EDITOR_SaveOutput_FMG")}##manualToggle_fmg"))
-                {
-                    CFG.Current.TextEditor_ManualSave_IncludeFMG = !CFG.Current.TextEditor_ManualSave_IncludeFMG;
-                }
-                GUI.Tooltip(LOC.Get("EDITOR_SaveOutput_FMG_TT"));
-                GUI.ShowActiveStatus(CFG.Current.TextEditor_ManualSave_IncludeFMG);
-
-                ImGui.EndMenu();
+                CFG.Current.TextEditor.TextEditor_Allow_Unmodified_Save = !CFG.Current.TextEditor.TextEditor_Allow_Unmodified_Save;
             }
-            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Manual_Save_Output_TT"));
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.TextEditor.TextEditor_Allow_Unmodified_Save);
 
-            // Automatic Save Output
-            if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Auto_Save_Output")}##autoSaveMenuHeader"))
+            // Allow Automatic Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Automatic_Save")}##allowAutomaticSave"))
             {
-                // FMG
-                if (ImGui.MenuItem($"{LOC.Get("EDITOR_SaveOutput_FMG")}##autoToggle_fmg"))
-                {
-                    CFG.Current.TextEditor_AutomaticSave_IncludeFMG = !CFG.Current.TextEditor_AutomaticSave_IncludeFMG;
-                }
-                GUI.Tooltip(LOC.Get("EDITOR_SaveOutput_FMG_TT"));
-                GUI.ShowActiveStatus(CFG.Current.TextEditor_AutomaticSave_IncludeFMG);
-
-                ImGui.EndMenu();
+                CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save = !CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save;
             }
-            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Auto_Save_Output_TT"));
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Automatic_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save);
 
             ImGui.EndMenu();
         }
@@ -130,10 +124,7 @@ public class TextEditorScreen : EditorScreen
                 // Undo
                 if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo")}##undoAction", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
                 {
-                    if (activeView.ActionManager.CanUndo())
-                    {
-                        activeView.ActionManager.UndoAction();
-                    }
+                    activeView.UndoAndReveal();
                 }
 
                 // Undo All
@@ -148,10 +139,7 @@ public class TextEditorScreen : EditorScreen
                 // Redo
                 if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Redo")}##redoAction", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
                 {
-                    if (activeView.ActionManager.CanRedo())
-                    {
-                        activeView.ActionManager.RedoAction();
-                    }
+                    activeView.RedoAndReveal();
                 }
                 ImGui.Separator();
 
@@ -175,6 +163,43 @@ public class TextEditorScreen : EditorScreen
                     activeView.ActionHandler.DeleteEntries();
                 }
                 GUI.Tooltip(LOC.Get("TEXT_Menubar_Action_Delete_TT"));
+
+                ImGui.Separator();
+
+                // Copy / Paste Entries
+                if (ImGui.MenuItem($"{LOC.Get("TEXT_EntryClipboard_Copy")}##copyEntriesAction", InputManager.GetHint(KeybindID.Copy)))
+                {
+                    activeView.ActionHandler.CopyEntries();
+                }
+                GUI.Tooltip(LOC.Get("TEXT_EntryClipboard_Copy_TT"));
+
+                if (ImGui.MenuItem($"{LOC.Get("TEXT_EntryClipboard_Paste")}##pasteEntriesAction", InputManager.GetHint(KeybindID.Paste), false, TextEntryClipboard.HasEntries))
+                {
+                    activeView.ActionHandler.PasteEntries(asNew: false);
+                }
+                GUI.Tooltip(LOC.Get("TEXT_EntryClipboard_Paste_TT"));
+
+                if (ImGui.MenuItem($"{LOC.Get("TEXT_EntryClipboard_Paste_As_New")}##pasteNewEntriesAction", InputManager.GetHint(KeybindID.TextEditor_Paste_As_New_Entries), false, TextEntryClipboard.HasEntries))
+                {
+                    activeView.ActionHandler.PasteEntries(asNew: true);
+                }
+                GUI.Tooltip(LOC.Get("TEXT_EntryClipboard_Paste_As_New_TT"));
+
+                ImGui.Separator();
+
+                // Edit Selection
+                if (ImGui.MenuItem($"{LOC.Get("TEXT_BulkEdit_Action")}##bulkEditAction"))
+                {
+                    activeView.TextBulkEditPopup.OpenRequested = true;
+                }
+                GUI.Tooltip(LOC.Get("TEXT_BulkEdit_Action_TT"));
+
+                // Revert to Vanilla
+                if (ImGui.MenuItem($"{LOC.Get("TEXT_Vanilla_Revert")}##revertToVanillaAction"))
+                {
+                    activeView.ActionHandler.RevertToVanilla();
+                }
+                GUI.Tooltip(LOC.Get("TEXT_Vanilla_Revert_TT"));
             }
 
             ImGui.EndMenu();
@@ -189,9 +214,9 @@ public class TextEditorScreen : EditorScreen
             // Tools
             if (ImGui.MenuItem($"{LOC.Get("TEXT_Menubar_View_Tool_Window")}##toolWindowToggle"))
             {
-                CFG.Current.Interface_TextEditor_ToolWindow = !CFG.Current.Interface_TextEditor_ToolWindow;
+                CFG.Current.Interface.Interface_TextEditor_ToolWindow = !CFG.Current.Interface.Interface_TextEditor_ToolWindow;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_ToolWindow);
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_TextEditor_ToolWindow);
 
             ImGui.Separator();
 
@@ -204,7 +229,7 @@ public class TextEditorScreen : EditorScreen
     /// <summary>
     /// Save currently selected FMG container
     /// </summary>
-    public async void Save(bool autoSave = false)
+    public void Save(bool autoSave = false)
     {
         var activeView = ViewHandler.ActiveView;
 
@@ -223,54 +248,139 @@ public class TextEditorScreen : EditorScreen
                 return;
             }
 
-            if (!autoSave && CFG.Current.TextEditor_ManualSave_IncludeFMG ||
-                autoSave && CFG.Current.TextEditor_AutomaticSave_IncludeFMG)
+            if (autoSave && CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save || !autoSave)
             {
+                // FMG Reloader: what this save writes also goes to the running game, if asked
+                var toGame = FmgsForGame(autoSave, wrapper);
+
                 try
                 {
                     if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
                     {
-                        await Project.Handler.TextData.PrimaryBank.SaveLooseFmg(fileEntry, wrapper);
+                        Project.Handler.TextData.PrimaryBank.SaveLooseFmg(fileEntry, wrapper);
                     }
                     else
                     {
-                        await Project.Handler.TextData.PrimaryBank.SaveFmgContainer(fileEntry, wrapper);
+                        Project.Handler.TextData.PrimaryBank.SaveFmgContainer(fileEntry, wrapper);
                     }
-
-                    Smithbox.Log(this, LOC.Get("TEXT_Save_File_PASS", fileEntry.Path));
                 }
                 catch (Exception ex)
                 {
                     Smithbox.LogError(this, LOC.Get("TEXT_Save_File_FAIL", fileEntry.Path), ex);
                 }
+
+                SendSavedToGame(toGame);
             }
 
             // Save the configuration JSONs
             Smithbox.Instance.SaveConfiguration();
+
+            // Refresh FMG text cache in Param Editor on save
+            if(Project.Handler.ParamEditor != null)
+            {
+                RefreshFmgTextCache();
+            }
         }
+    }
+
+    // By path, as each language holds files of the same names
+    public List<string> GetUnsavedFiles()
+    {
+        var bank = Project.Handler.TextData?.PrimaryBank;
+
+        if (bank?.Containers == null)
+            return new();
+
+        return bank.Containers
+            .Where(e => e.Value != null && e.Value.IsDirty())
+            .Select(e => e.Key.Path)
+            .OrderBy(e => e)
+            .ToList();
+    }
+
+    public void SaveUnsaved()
+    {
+        SaveAll();
     }
 
     /// <summary>
     /// Save all modified FMG containers
     /// </summary>
-    public async void SaveAll(bool autoSave = false)
+    public void SaveAll(bool autoSave = false)
     {
-        if (!autoSave && CFG.Current.TextEditor_ManualSave_IncludeFMG ||
-            autoSave && CFG.Current.TextEditor_AutomaticSave_IncludeFMG)
+        if (autoSave && CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save || !autoSave)
         {
+            // FMG Reloader: what this save writes also goes to the running game, if asked
+            var toGame = FmgsForGame(autoSave, null);
+
             try
             {
-                await Project.Handler.TextData.PrimaryBank.SaveTextFiles();
-
-                Smithbox.Log(this, LOC.Get("TEXT_Save_All_File_PASS"));
+                Project.Handler.TextData.PrimaryBank.SaveTextFiles();
             }
             catch (Exception ex)
             {
                 Smithbox.LogError(this, LOC.Get("TEXT_Save_All_File_FAIL"), ex);
             }
+
+            SendSavedToGame(toGame);
         }
 
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
+
+        // Refresh FMG text cache in Param Editor on save
+        if (Project.Handler.ParamEditor != null)
+        {
+            RefreshFmgTextCache();
+        }
+    }
+
+    /// <summary>
+    /// For "send on save": the modified FMGs the game reads (only in the saved container when one is given), taken
+    /// before the save clears their modified state. Manual saves only, and only while the reloader is connected.
+    /// </summary>
+    private List<(TextContainerWrapper Container, TextFmgWrapper Fmg)> FmgsForGame(bool autoSave, TextContainerWrapper onlyContainer)
+    {
+        if (autoSave || !CFG.Current.TextEditor.TextEditor_FmgReloader_SendOnSave || Reloader.Profile == null ||
+            !Reloader.IsReady || string.IsNullOrEmpty(Reloader.Language))
+            return null;
+
+        return FmgReloadSource.DirtyFmgs(Project.Handler.TextData?.PrimaryBank, Reloader)
+            .Where(p => onlyContainer == null || p.Container == onlyContainer)
+            .Where(p => Reloader.Fmgs.Any(f => f.Id == p.Fmg.ID))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Send the FMGs from FmgsForGame that the save actually wrote. A save only clears the modified
+    /// state when the file was written, so an FMG still marked modified failed to save: sending it
+    /// anyway showed the game text that wasn't on disk.
+    /// </summary>
+    private void SendSavedToGame(List<(TextContainerWrapper Container, TextFmgWrapper Fmg)> candidates)
+    {
+        if (candidates == null || candidates.Count == 0)
+            return;
+
+        var saved = candidates.Where(p => !p.Fmg.IsDirty).ToList();
+
+        if (saved.Count < candidates.Count)
+        {
+            Smithbox.LogWarning(this, LOC.Get("TEXT_FmgReloader_Send_On_Save_Skipped_Unsaved", candidates.Count - saved.Count));
+        }
+
+        var toGame = saved
+            .Select(p => FmgReloadSource.FromEditor(p.Container, p.Fmg))
+            .Where(i => i != null)
+            .ToList();
+
+        if (toGame.Count > 0)
+            Reloader.RequestReloadMany(toGame, FmgReloader.SendSource.Save);
+    }
+
+    public void RefreshFmgTextCache()
+    {
+        var activeView = Project.Handler.ParamEditor?.ViewHandler?.ActiveView;
+
+        activeView?.RefreshDecorators();
     }
 }

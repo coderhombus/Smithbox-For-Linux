@@ -56,7 +56,8 @@ public class DuplicateToMapAction
         {
             if (InputManager.IsPressed(KeybindID.MapEditor_Duplicate_To_Map))
             {
-                ImGui.OpenPopup("##DupeToTargetMapPopup");
+                // Opened by OnGui, so the popup is opened and drawn under the same ImGui ID
+                DisplayPopup = true;
             }
         }
     }
@@ -78,13 +79,13 @@ public class DuplicateToMapAction
     /// </summary>
     public void OnMenu()
     {
-        if (ImGui.BeginMenu("Duplicate Selected to Map"))
+        if (ImGui.BeginMenu("Duplicate to Map"))
         {
             DisplayMenu();
 
             ImGui.EndMenu();
         }
-        GUI.Tooltip($"Duplicate the selected map objects into another map.");
+        GUI.Tooltip($"Duplicate the selected map objects into another map.\n\nShortcut: {InputManager.GetHint(KeybindID.MapEditor_Duplicate_To_Map)}");
     }
 
     /// <summary>
@@ -106,33 +107,20 @@ public class DuplicateToMapAction
         GUI.Spacer();
         GUI.SimpleHeader("Target Map", "The target map to duplicate the current selection to.");
 
-        GUI.SetInputWidth();
-        if (ImGui.BeginCombo("##targetMapSelect", TargetMap.Item1))
+        MapTargetPicker.Display(View, "targetMapSelect", ref TargetMap);
+
+        ImGui.Checkbox($"{LOC.Get("MAP_Keep_World_Position")}##duplicateKeepWorld", ref CFG.Current.MapEditor.MapEditor_Keep_World_Position_Across_Maps);
+        GUI.Tooltip(LOC.Get("MAP_Keep_World_Position_TT"));
+
+        var targetMap = View.Selection.ResolveTargetMap(TargetMap);
+
+        if (targetMap == null)
         {
-            foreach (var entry in Project.Handler.MapData.PrimaryBank.Maps)
-            {
-                var map = entry.Value.MapContainer;
-
-                if (map == null)
-                    continue;
-
-                var mapID = entry.Key.Filename;
-                var mapName = AliasHelper.GetMapNameAlias(View.Project, mapID);
-                var displayName = $"{mapID}: {mapName}";
-
-                if (ImGui.Selectable(displayName, TargetMap.Item1 == mapID))
-                {
-                    TargetMap = (mapID, map);
-                }
-            }
-
-            ImGui.EndCombo();
+            GUI.WrappedText("No loaded map has been targeted.");
         }
-
-        if (TargetMap != (null, null))
+        else
         {
-            MapContainer targetMap = (MapContainer)TargetMap.Item2;
-            var sel = View.ViewportSelection.GetFilteredSelection<MsbEntity>().ToList();
+            var sel = View.ViewportSelection.GetPlacedEntities();
 
             if (sel.Any(e => e.WrappedObject is BTL.Light))
             {
@@ -168,48 +156,362 @@ public class DuplicateToMapAction
 
     public void DuplicateToMapActions()
     {
-        MapContainer targetMap = (MapContainer)TargetMap.Item2;
-        var sel = View.ViewportSelection.GetFilteredSelection<MsbEntity>().ToList();
+        var targetMap = View.Selection.ResolveTargetMap(TargetMap);
 
-        DuplicateToMap(sel, targetMap, TargetBTL.Item2);
+        // Without a target the action would quietly duplicate in place
+        if (targetMap == null)
+        {
+            Smithbox.LogError<DuplicateToMapAction>("No loaded map has been targeted.");
+            return;
+        }
+
+        var sel = View.ViewportSelection.GetPlacedEntities();
+
+        // A BTL picked for an earlier target map belongs to that map
+        var targetBtl = TargetBTL.Item2 != null && targetMap.BTLParents.Contains(TargetBTL.Item2)
+            ? TargetBTL.Item2
+            : null;
+
+        DuplicateToMap(sel, targetMap, targetBtl);
     }
 
     /// <summary>
     /// Effect
     /// </summary>
-    public void DuplicateToMap(List<MsbEntity> selection, MapContainer targetMap, Entity targetBtl)
+    public void DuplicateToMap(List<MsbEntity> mapObjects, MapContainer mapContainer, Entity btlParent)
     {
-        var action = new EntDuplicateAction(View, selection, targetMap, targetBtl, true);
+        var action = new EntDuplicateAction(
+                view: View,
+                objects: mapObjects,
+                targetMap: mapContainer,
+                targetBTL: btlParent,
+                duplicateToMap: true,
+                createMapGroupEntry: false,
+                incrementEntityID: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_Entity_ID,
+                incrementInstanceID: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_InstanceID,
+                incrementPartNames: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_PartNames,
+                clearEntityID: CFG.Current.MapEditor.Toolbar_Duplicate_Clear_Entity_ID,
+                clearEntityGroupID: CFG.Current.MapEditor.Toolbar_Duplicate_Clear_Entity_Group_IDs,
+                randomiseRotation: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation,
+                randomRotationDir: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation_Dir,
+                randomRotationRange: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation_Range);
 
-        View.ViewportActionManager.ExecuteAction(action);
+        ViewportAction duplicate = action;
+
+        // The copies stay where the sources are in the world, rather than at the same local coordinates in the other
+        // map (another tile in ER and NR). Each source's frame is taken now, as the step runs after the clones exist.
+        if (CFG.Current.MapEditor.MapEditor_Keep_World_Position_Across_Maps)
+        {
+            var sourceFrames = mapObjects.ToDictionary(e => e, MapPlacement.GetParentWorld);
+
+            duplicate = new ViewportCompoundAction(new List<ViewportAction>
+            {
+                action,
+                new DeferredAction(() => MapPlacement.BuildKeepWorldAction(
+                    action.CreatedPairs.Select(p => ((Entity)p.Clone, sourceFrames[p.Source]))))
+            });
+        }
+
+        View.ViewportActionManager.ExecuteAction(duplicate);
 
         View.DelayPicking();
     }
 
-    private List<MsbEntity> StoredSelection = new();
+    // Kept by the editor rather than the view, so what is copied in one view can be pasted in another
+    private List<MsbEntity> StoredSelection
+    {
+        get => View.Editor.Clipboard;
+        set => View.Editor.Clipboard = value;
+    }
+
+    public bool HasCopiedObjects => StoredSelection.Count > 0;
+
+    /// <summary>
+    /// How many objects are copied
+    /// </summary>
+    public int CopiedCount => StoredSelection.Count;
+
+    /// <summary>
+    /// The maps the copied objects came from, each once, in the order they were copied
+    /// </summary>
+    public List<string> CopiedSourceMaps => StoredSelection
+        .Select(e => View.Editor.ClipboardSourceMaps.GetValueOrDefault(e))
+        .Where(e => e != null)
+        .Distinct()
+        .ToList();
 
     public void OnCopy(MapEditorView activeView)
     {
-        StoredSelection = new();
+        var sel = activeView.ViewportSelection.GetPlacedEntities();
 
-        var sel = activeView.ViewportSelection.GetFilteredSelection<MsbEntity>().ToList();
+        // Copying with nothing selected keeps what was copied before
+        if (sel.Count == 0)
+            return;
+
+        var copied = new List<MsbEntity>();
+        var frames = new Dictionary<MsbEntity, Matrix4x4>();
+        var sources = new Dictionary<MsbEntity, string>();
+
         foreach(var entry in sel)
         {
-            var clone = entry.Clone();
-            StoredSelection.Add((MsbEntity)clone);
+            var clone = (MsbEntity)entry.Clone();
+            copied.Add(clone);
+
+            // Where the copied object's map placed it, so a paste into another map can keep it there
+            frames[clone] = MapPlacement.GetParentWorld(entry);
+
+            if (entry.Container is MapContainer map)
+            {
+                sources[clone] = map.Name;
+            }
+        }
+
+        StoredSelection = copied;
+        View.Editor.ClipboardParentWorlds = frames;
+        View.Editor.ClipboardSourceMaps = sources;
+    }
+
+    /// <summary>
+    /// Pastes into the active map
+    /// </summary>
+    public void OnPaste(MapEditorView activeView)
+    {
+        PasteInto(activeView.Selection.SelectedMapContainer);
+    }
+
+    /// <summary>
+    /// Pastes every copied object into the given map, as one undo step in the view that loaded it
+    /// </summary>
+    public void PasteInto(MapContainer map)
+    {
+        // Nothing to paste: no empty undo step, and the selection is left alone
+        if (!HasCopiedObjects || map == null || map.LoadState is not MapListType.Loaded)
+            return;
+
+        var view = map.OwnerView ?? View;
+        var step = BuildPaste(view, StoredSelection, map);
+
+        step.Label = LOC.Get("MAP_Clipboard_History_Paste", MapHistory.NameObjects(StoredSelection), map.Name);
+
+        view.ViewportActionManager.ExecuteAction(step);
+        view.DelayPicking();
+    }
+
+    /// <summary>
+    /// Pastes each copied object back into the map it was copied from, where that map is still loaded. Each view
+    /// gets one undo step for the maps it loaded.
+    /// </summary>
+    public void PasteIntoSourceMaps()
+    {
+        if (!HasCopiedObjects)
+            return;
+
+        var sources = View.Editor.ClipboardSourceMaps;
+        var steps = new Dictionary<MapEditorView, List<ViewportAction>>();
+        var pasted = new Dictionary<MapEditorView, List<MsbEntity>>();
+        var skipped = 0;
+
+        foreach (var group in StoredSelection.GroupBy(e => sources.GetValueOrDefault(e)))
+        {
+            var map = group.Key != null ? View.Selection.GetMapContainerFromMapID(group.Key) : null;
+
+            if (map == null || map.LoadState is not MapListType.Loaded)
+            {
+                skipped += group.Count();
+                continue;
+            }
+
+            var view = map.OwnerView ?? View;
+
+            if (!steps.ContainsKey(view))
+            {
+                steps[view] = new List<ViewportAction>();
+                pasted[view] = new List<MsbEntity>();
+            }
+
+            steps[view].Add(BuildPaste(view, group.ToList(), map));
+            pasted[view].AddRange(group);
+        }
+
+        if (skipped > 0)
+        {
+            Smithbox.LogWarning<DuplicateToMapAction>(LOC.Get("MAP_Clipboard_Source_Not_Loaded", skipped));
+        }
+
+        foreach (var (view, actions) in steps)
+        {
+            var step = new ViewportCompoundAction(actions)
+            {
+                Label = LOC.Get("MAP_Clipboard_History_Paste_Source", MapHistory.NameObjects(pasted[view]))
+            };
+
+            view.ViewportActionManager.ExecuteAction(step);
+            view.DelayPicking();
         }
     }
 
-    public void OnPaste(MapEditorView activeView)
+    /// <summary>
+    /// The paste of the objects into the map: their clones, then (in the same step, once the clones exist) the move
+    /// to the placement orb, or back to where the copied objects were in the world
+    /// </summary>
+    private ViewportCompoundAction BuildPaste(MapEditorView view, List<MsbEntity> objects, MapContainer mapContainer)
     {
-        var mapContainer = activeView.Selection.SelectedMapContainer;
-
-        if (mapContainer == null)
-            return;
-
         var btlParent = mapContainer.BTLParents.FirstOrDefault();
 
-        var action = new EntDuplicateAction(View, StoredSelection, mapContainer, btlParent, true);
-        View.ViewportActionManager.ExecuteAction(action);
+        var action = new EntDuplicateAction(
+                view: view,
+                objects: objects,
+                targetMap: mapContainer,
+                targetBTL: btlParent,
+                duplicateToMap: true,
+                createMapGroupEntry: false,
+                incrementEntityID: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_Entity_ID,
+                incrementInstanceID: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_InstanceID,
+                incrementPartNames: CFG.Current.MapEditor.Toolbar_Duplicate_Increment_PartNames,
+                clearEntityID: CFG.Current.MapEditor.Toolbar_Duplicate_Clear_Entity_ID,
+                clearEntityGroupID: CFG.Current.MapEditor.Toolbar_Duplicate_Clear_Entity_Group_IDs,
+                randomiseRotation: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation,
+                randomRotationDir: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation_Dir,
+                randomRotationRange: CFG.Current.MapEditor.Toolbar_Duplicate_Randomise_Rotation_Range);
+
+        var actions = new List<ViewportAction> { action };
+
+        // Moved in the same undo step, once the clones exist; the orb's position is taken now, at the paste
+        if (CFG.Current.MapEditor.MapEditor_Paste_At_Placement_Orb && view.ViewportHandler.ActiveViewport?.Viewport is global::StudioCore.Editors.Viewport.VulkanViewport)
+        {
+            var target = view.ViewportWindow.GetPlacementPosition();
+
+            actions.Add(new DeferredAction(() => PullToCameraAction.BuildMoveToPointAction(action.CreatedClones, target)));
+        }
+        else if (CFG.Current.MapEditor.MapEditor_Keep_World_Position_Across_Maps)
+        {
+            // Without the orb, the pasted objects go where the copied ones were in the world, rather than at the
+            // same local coordinates in the target map (another tile in ER and NR)
+            var frames = View.Editor.ClipboardParentWorlds;
+
+            actions.Add(new DeferredAction(() => MapPlacement.BuildKeepWorldAction(
+                action.CreatedPairs
+                    .Where(p => frames.ContainsKey(p.Source))
+                    .Select(p => ((Entity)p.Clone, frames[p.Source])))));
+        }
+
+        return new ViewportCompoundAction(actions);
+    }
+
+    /// <summary>
+    /// "Paste (3 objects)", or plain "Paste" with nothing copied
+    /// </summary>
+    public string PasteLabel => HasCopiedObjects
+        ? LOC.Get("MAP_Clipboard_Paste_Count", MapHistory.NameObjects(StoredSelection))
+        : LOC.Get("MAP_Viewport_Context_Paste");
+
+    /// <summary>
+    /// Copy, Paste and Paste into Source Map, for the context menus of the viewport and Map Contents
+    /// </summary>
+    public void OnClipboardContext(bool canCopy)
+    {
+        if (canCopy)
+        {
+            if (ImGui.Selectable($"{LOC.Get("MAP_Viewport_Context_Copy")}##clipboardCopy"))
+            {
+                OnCopy(View);
+            }
+            GUI.Tooltip(LOC.Get("MAP_Viewport_Context_Copy_TT", InputManager.GetHint(KeybindID.Copy)));
+        }
+
+        var activeMap = View.Selection.SelectedMapContainer;
+
+        if (ImGui.Selectable($"{PasteLabel}##clipboardPaste", false,
+            HasCopiedObjects && activeMap != null ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+        {
+            PasteInto(activeMap);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Clipboard_Paste_Active_TT", activeMap?.Name ?? "-", InputManager.GetHint(KeybindID.Paste)));
+
+        if (HasCopiedObjects)
+        {
+            DisplayPasteIntoSource();
+        }
+    }
+
+    /// <summary>
+    /// Copy, Paste and a Paste Into menu of every target, for the Edit menu
+    /// </summary>
+    public void OnClipboardMenu()
+    {
+        var canCopy = View.ViewportSelection.GetPlacedEntities().Count > 0;
+
+        if (ImGui.MenuItem($"{LOC.Get("MAP_Viewport_Context_Copy")}##clipboardMenuCopy", InputManager.GetHint(KeybindID.Copy), false, canCopy))
+        {
+            OnCopy(View);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Clipboard_Copy_Menu_TT"));
+
+        var activeMap = View.Selection.SelectedMapContainer;
+
+        if (ImGui.MenuItem($"{PasteLabel}##clipboardMenuPaste", InputManager.GetHint(KeybindID.Paste), false, HasCopiedObjects && activeMap != null))
+        {
+            PasteInto(activeMap);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Clipboard_Paste_Active_TT", activeMap?.Name ?? "-", InputManager.GetHint(KeybindID.Paste)));
+
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_Clipboard_Paste_Into")}##clipboardMenuPasteInto", HasCopiedObjects))
+        {
+            DisplayPasteIntoSource();
+
+            ImGui.Separator();
+
+            // Every loaded map, by ID
+            var maps = Project.Handler.MapData.PrimaryBank.Maps.Values
+                .Select(e => e.MapContainer)
+                .Where(e => e != null && e.LoadState is MapListType.Loaded)
+                .OrderBy(e => e.Name)
+                .ToList();
+
+            foreach (var map in maps)
+            {
+                if (ImGui.MenuItem($"{map.Name}##clipboardMenuPasteInto_{map.Name}"))
+                {
+                    PasteInto(map);
+                }
+            }
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("MAP_Clipboard_Paste_Into_TT"));
+    }
+
+    /// <summary>
+    /// "Paste into this map", for a loaded map's row in the Map List and its root in Map Contents
+    /// </summary>
+    public void OnPasteIntoMapContext(MapContainer map)
+    {
+        if (!HasCopiedObjects || map == null || map.LoadState is not MapListType.Loaded)
+            return;
+
+        if (ImGui.Selectable($"{LOC.Get("MAP_Clipboard_Paste_Here", MapHistory.NameObjects(StoredSelection))}##clipboardPasteHere_{map.Name}"))
+        {
+            PasteInto(map);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Clipboard_Paste_Here_TT", map.Name));
+    }
+
+    private void DisplayPasteIntoSource()
+    {
+        var sources = CopiedSourceMaps;
+
+        var loaded = sources.Count(e => View.Selection.GetMapContainerFromMapID(e) is { LoadState: MapListType.Loaded });
+
+        var label = sources.Count == 1
+            ? LOC.Get("MAP_Clipboard_Paste_Source_One", sources[0])
+            : LOC.Get("MAP_Clipboard_Paste_Source_Many", sources.Count);
+
+        if (ImGui.Selectable($"{label}##clipboardPasteSource", false, loaded > 0 ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+        {
+            PasteIntoSourceMaps();
+        }
+        GUI.Tooltip(loaded > 0
+            ? LOC.Get("MAP_Clipboard_Paste_Source_TT", string.Join(", ", sources))
+            : LOC.Get("MAP_Clipboard_Paste_Source_Unloaded_TT", string.Join(", ", sources)));
     }
 }

@@ -7,7 +7,7 @@ namespace StudioCore.Renderer;
 
 public class CollisionMeshProvider : MeshProvider, IResourceEventListener
 {
-    public readonly string _resourceName;
+    private readonly ResourceHandle<HavokCollisionResource> _source;
     public BoundingBox _bounds;
 
     public int _referenceCount;
@@ -15,9 +15,9 @@ public class CollisionMeshProvider : MeshProvider, IResourceEventListener
 
     public List<CollisionSubmeshProvider> _submeshes = new();
 
-    public CollisionMeshProvider(string resource)
+    public CollisionMeshProvider(ResourceHandle<HavokCollisionResource> source)
     {
-        _resourceName = resource;
+        _source = source;
         _resource = null;
     }
 
@@ -25,49 +25,78 @@ public class CollisionMeshProvider : MeshProvider, IResourceEventListener
 
     public override BoundingBox Bounds => _bounds;
 
-    public override MeshLayoutType LayoutType => throw new NotImplementedException();
+    public override MeshLayoutType LayoutType => throw new NotSupportedException();
 
-    public override VertexLayoutDescription LayoutDescription => throw new NotImplementedException();
+    public override VertexLayoutDescription LayoutDescription => throw new NotSupportedException();
 
     public override VertexIndexBufferAllocator.VertexIndexBufferHandle GeometryBuffer =>
-        throw new NotImplementedException();
+        throw new NotSupportedException();
 
-    public override GPUBufferAllocator.GPUBufferHandle MaterialBuffer => throw new NotImplementedException();
+    public override GPUBufferAllocator.GPUBufferHandle MaterialBuffer => throw new NotSupportedException();
 
-    public override string ShaderName => throw new NotImplementedException();
+    public override string ShaderName => throw new NotSupportedException();
 
-    public override SpecializationConstant[] SpecializationConstants => throw new NotImplementedException();
+    public override SpecializationConstant[] SpecializationConstants => throw new NotSupportedException();
 
-    public override IResourceHandle ResourceHandle => _resource;
+    public override IResourceHandle ResourceHandle => _source;
 
     public void OnResourceLoaded(IResourceHandle handle, int tag)
     {
-        if (_resource != null)
+        lock (StateLock)
         {
-            return;
+            if (_resource != null)
+            {
+                return;
+            }
+
+            // Released providers must not revive on a later reload (see FlverMeshProvider)
+            if (_referenceCount <= 0)
+            {
+                return;
+            }
+
+            _resource = (ResourceHandle<HavokCollisionResource>)handle;
+            _resource.Acquire();
+            CreateSubmeshes();
         }
 
-        _resource = (ResourceHandle<HavokCollisionResource>)handle;
-        _resource.Acquire();
-        CreateSubmeshes();
         NotifyAvailable();
 
-        MeshProviderInspector.Add(_resourceName, this);
+        MeshProviderInspector.Add(_source.FullName, this);
     }
 
     public void OnResourceUnloaded(IResourceHandle handle, int tag)
     {
+        List<CollisionSubmeshProvider> detached;
+        lock (StateLock)
+        {
+            detached = DetachResource();
+        }
+
+        FinishUnload(detached);
+    }
+
+    // Called under StateLock (see FlverMeshProvider)
+    private List<CollisionSubmeshProvider> DetachResource()
+    {
         _resource?.Release();
         _resource = null;
-        foreach (CollisionSubmeshProvider submesh in _submeshes)
+
+        List<CollisionSubmeshProvider> detached = _submeshes;
+        _submeshes = new List<CollisionSubmeshProvider>();
+        return detached;
+    }
+
+    private void FinishUnload(List<CollisionSubmeshProvider> detached)
+    {
+        foreach (CollisionSubmeshProvider submesh in detached)
         {
             submesh.Invalidate();
         }
 
-        _submeshes.Clear();
         NotifyUnavailable();
 
-        MeshProviderInspector.Remove(_resourceName);
+        MeshProviderInspector.Remove(_source.FullName);
     }
 
     ~CollisionMeshProvider()
@@ -94,23 +123,36 @@ public class CollisionMeshProvider : MeshProvider, IResourceEventListener
 
     public override void Acquire()
     {
-        if (_referenceCount == 0)
+        bool first;
+        lock (StateLock)
         {
-            ResourceManager.AddResourceListener<HavokCollisionResource>(_resourceName, this,
-                AccessLevel.AccessGPUOptimizedOnly);
+            first = _referenceCount == 0;
+            _referenceCount++;
         }
 
-        _referenceCount++;
+        if (first)
+        {
+            ResourceManager.AddResourceListener(_source, this, AccessLevel.AccessGPUOptimizedOnly);
+        }
     }
 
     public override void Release()
     {
-        _referenceCount--;
-        if (_referenceCount <= 0)
+        List<CollisionSubmeshProvider> detached;
+        lock (StateLock)
         {
+            _referenceCount--;
+            if (_referenceCount > 0)
+            {
+                return;
+            }
+
             _referenceCount = 0;
-            OnResourceUnloaded(_resource, 0);
+            detached = DetachResource();
+            _source.RemoveResourceEventListener(this);
         }
+
+        FinishUnload(detached);
     }
 
     public override bool IsAvailable()

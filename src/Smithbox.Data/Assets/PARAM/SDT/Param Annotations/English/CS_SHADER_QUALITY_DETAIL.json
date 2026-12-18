@@ -1,0 +1,28 @@
+{
+  "Param": "CS_SHADER_QUALITY_DETAIL",
+  "Type": "CS_SHADER_QUALITY_DETAIL",
+  "Name": "CS_SHADER_QUALITY_DETAIL",
+  "Description": "Shader feature settings for each level of the shader quality graphics option.",
+  "Fields": [
+    {
+      "Field": "sssEnabled",
+      "Name": "Subsurface Scattering Enabled",
+      "Description": "Enables subsurface scattering (light passing through skin and similar materials)."
+    },
+    {
+      "Field": "tessellationEnabled",
+      "Name": "Tessellation Enabled",
+      "Description": "Enables tessellation."
+    },
+    {
+      "Field": "highPrecisionNormalEnabled",
+      "Name": "High-Precision Normals",
+      "Description": "Stores surface normals in the G-buffer at higher precision."
+    },
+    {
+      "Field": "dmy",
+      "Name": "Padding",
+      "Description": "Padding."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "Param": "NETWORK_PARAM_ST",
   "Type": "NETWORK_PARAM_ST",
   "Name": "NETWORK_PARAM_ST",
-  "Description": "",
+  "Description": "Online settings: replay ghosts, sign and message download intervals, matchmaking searches and quick match limits. Only row 0 is used.",
   "Fields": [
     {
       "Field": "signVerticalOffset",
@@ -17,7 +17,7 @@
     {
       "Field": "summonTimeoutTime",
       "Name": "Common - Summon Timeout Time",
-      "Description": ""
+      "Description": "Time limit in seconds for the join step that runs after a summon or invasion notification is received."
     },
     {
       "Field": "pad_0",
@@ -27,7 +27,7 @@
     {
       "Field": "signPuddleActiveMessageIntervalSec",
       "Name": "Summon Sign - Sign Puddle Active Message Interval",
-      "Description": ""
+      "Description": "Seconds between repeats of the summoning pool status message while a summoning pool sign is active."
     },
     {
       "Field": "keyGuideHeight_0",
@@ -132,12 +132,12 @@
     {
       "Field": "signDownloadSpan",
       "Name": "Summon Sign - Sign Download Span",
-      "Description": ""
+      "Description": "Seconds between summon sign downloads."
     },
     {
       "Field": "signUpdateSpan",
       "Name": "Summon Sign - Sign Update Span",
-      "Description": ""
+      "Description": "Seconds between summon sign refreshes."
     },
     {
       "Field": "signPad",
@@ -147,17 +147,17 @@
     {
       "Field": "maxBreakInTargetListCount",
       "Name": "Intrusion - Max Intruder List Count",
-      "Description": ""
+      "Description": "Number of invasion targets requested from the server per invasion search."
     },
     {
       "Field": "breakInRequestIntervalTimeSec",
       "Name": "Intrusion - Intruder Request Interval Time",
-      "Description": ""
+      "Description": "Seconds between invasion search requests."
     },
     {
       "Field": "breakInRequestTimeOutSec",
       "Name": "Intrusion - Intruder Request Timeout",
-      "Description": ""
+      "Description": "An invasion request still pending after this many seconds is cancelled."
     },
     {
       "Field": "pad_1_old",
@@ -166,7 +166,7 @@
     },
     {
       "Field": "keyGuideRange",
-      "Name": "Blood Message - Key Guide Horionztal Range",
+      "Name": "Blood Message - Key Guide Horizontal Range",
       "Description": ""
     },
     {
@@ -267,7 +267,7 @@
     {
       "Field": "deadingGhostStartPosThreshold",
       "Name": "Bloodstain - Dead Ghost Start Position Threshold",
-      "Description": "If the distance between the bloodstain position and the illusion start position is farther than this value, the server will not be registered."
+      "Description": "A bloodstain is only uploaded if its death ghost recording starts within this distance (m) of the bloodstain."
     },
     {
       "Field": "keyGuideHeight_2",
@@ -352,7 +352,7 @@
     {
       "Field": "recordDeadingGhostMinTime",
       "Name": "Bloodstain - Record Dead Ghost Min Time",
-      "Description": "Death illusions less than this recording time will not register the server"
+      "Description": "A bloodstain is only uploaded if its death ghost recording lasts at least this many seconds."
     },
     {
       "Field": "downloadSpan_1",
@@ -362,7 +362,7 @@
     {
       "Field": "statueCreatableDistance",
       "Name": "Bloodstain - Statue Creatable Distance",
-      "Description": "For open fields. When a stone statue is generated, it can be generated if the distance between the PC and the generation position is greater than or equal to this value."
+      "Description": "Minimum distance (m) for creating a statue: a statue position closer than this to the checked position is skipped. At most 20 statues are created."
     },
     {
       "Field": "reloadGhostTotalCount",
@@ -392,7 +392,7 @@
     {
       "Field": "updateWanderGhostIntervalTime",
       "Name": "Ghost - Update Wandering Ghost Interval Time",
-      "Description": ""
+      "Description": "Seconds between wandering ghost update cycles (recording and upload of the player's own ghost)."
     },
     {
       "Field": "updateVersusGhostIntervalTime",
@@ -402,12 +402,12 @@
     {
       "Field": "recordWanderingGhostTime",
       "Name": "Ghost - Record Wandering Ghost Time",
-      "Description": ""
+      "Description": "Length in seconds of a wandering ghost recording (at least 1). The recording takes 6 samples per second."
     },
     {
       "Field": "recordWanderingGhostMinTime",
       "Name": "Ghost - Record Wandering Ghost Min Time",
-      "Description": "Wandering illusions less than this recording time do not register the server"
+      "Description": "A wandering ghost recording shorter than this many seconds is not uploaded."
     },
     {
       "Field": "updateBonfireGhostIntervalTime",
@@ -417,12 +417,12 @@
     {
       "Field": "replayGhostRangeOnView",
       "Name": "Ghost - Replay Ghost Range On View",
-      "Description": ""
+      "Description": "A downloaded ghost can start replaying when it is within this distance (m) and in view."
     },
     {
       "Field": "replayGhostRangeOutView",
       "Name": "Ghost - Replay Ghost Range Out View",
-      "Description": ""
+      "Description": "A downloaded ghost can start replaying when it is within this distance (m) while out of view."
     },
     {
       "Field": "replayBonfireGhostTime",
@@ -442,17 +442,17 @@
     {
       "Field": "minReplayIntervalTime",
       "Name": "Ghost - Replay Interval Min Time",
-      "Description": ""
+      "Description": "Shortest wait in seconds between ghost replays. The wait is random between this and the max."
     },
     {
       "Field": "maxReplayIntervalTime",
       "Name": "Ghost - Replay Interval Max Time",
-      "Description": ""
+      "Description": "Longest wait in seconds between ghost replays. The wait is random between the min and this."
     },
     {
       "Field": "reloadGhostIntervalTime",
       "Name": "Ghost - Reload Ghost Interval Time",
-      "Description": ""
+      "Description": "Seconds between ghost re-downloads."
     },
     {
       "Field": "cellGroupHorizontalRange_3",
@@ -466,73 +466,78 @@
     },
     {
       "Field": "replayBonfirePhantomParamIdForCodename",
-      "Name": "Ghost - Replay Bonfire Phantom Param ID (CodeDisplayName)",
-      "Description": "Phantom bonfire mode phantom parameter ID used when codename matches"
+      "Name": "Ghost - Replay Bonfire Phantom ID (Codename)",
+      "Description": "Phantom appearance (PhantomParam) for ghosts replayed in bonfire mode when the ghost's codename flag is set (believed to be a matching multiplayer password). Otherwise the field below is used."
     },
     {
       "Field": "replayBonfireModeRange",
       "Name": "Ghost - Replay Bonfire Mode Range",
-      "Description": ""
+      "Description": "Distance (m) within which the bonfire ghost replay looks for a character near the bonfire position."
     },
     {
       "Field": "replayBonfirePhantomParamId",
-      "Name": "Ghost - Replay Bonfire Phantom Param ID",
-      "Description": "Phantom bonfire mode phantom parameter ID"
+      "Name": "Ghost - Replay Bonfire Phantom ID",
+      "Description": "Phantom appearance (PhantomParam) for ghosts replayed in bonfire mode."
     },
     {
-      "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Field": "replayGhostTouchSpEffectId",
+      "Name": "Replay Ghost Contact SpEffect ID",
+      "Description": "SpEffect applied to the player when they come close to a replay ghost; the distance in metres is set by Replay Ghost Touch Range."
     },
     {
       "Field": "reloadVisitListCoolTime",
-      "Name": "Visit - Reload Visit List Cool time",
-      "Description": ""
+      "Name": "Replay Ghost Touch Range",
+      "Description": "Distance in metres: a replay ghost within this range of the player applies the Replay Ghost Contact SpEffect ID."
     },
     {
       "Field": "maxCoopBlueSummonCount",
       "Name": "Visit - Max Coop Blue Summon Count",
-      "Description": "Actually u8 is enough"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxBellGuardSummonCount",
       "Name": "Visit - Max Bell Guard Summon Count",
-      "Description": "Actually u8 is enough"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxVisitListCount",
       "Name": "Visit - Max Visit List Count",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "reloadSearch_CoopBlue_Min",
-      "Name": "Visit - Reload Search - Coop Blue - Min",
-      "Description": ""
+      "Field": "unknown_190",
+      "Name": "List Size Limit Factor",
+      "Description": "A list received from the server is rejected when it holds more than 6 times this many entries (5 when the row is missing). Only partly understood."
     },
     {
-      "Field": "reloadSearch_CoopBlue_Max",
-      "Name": "Visit - Reload Search - Coop Blue - Max",
-      "Description": ""
+      "Field": "unknown_192",
+      "Name": "Random Pick Count",
+      "Description": "Number of entries drawn at random from a received list (3 when the row is missing). Only partly understood."
     },
     {
-      "Field": "reloadSearch_BellGuard_Min",
-      "Name": "Visit - Reload Search - Bell Guard - Min",
-      "Description": ""
+      "Field": "deathBoxSfxId",
+      "Name": "Death Box SFX ID",
+      "Description": "Effect (SFX) created on a character's death box and placed at the model point given by the next field. -1: none."
     },
     {
-      "Field": "reloadSearch_BellGuard_Max",
-      "Name": "Visit - Reload Search - Bell Guard - Max",
-      "Description": ""
+      "Field": "unknown_198",
+      "Name": "Model Point",
+      "Description": "Model point (dummy poly) whose position goes with the two request IDs. Only partly understood."
+    },
+    {
+      "Field": "deathBoxSfxId2",
+      "Name": "Death Box SFX ID 2",
+      "Description": "Second effect (SFX) created on a death box in one of its states (not established), at the same model point. -1: none."
     },
     {
       "Field": "reloadSearch_RatKing_Min",
       "Name": "Visit - Reload Search - Rat King - Min",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reloadSearch_RatKing_Max",
       "Name": "Visit - Reload Search - Rat King - Max",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "visitpad00",
@@ -540,18 +545,23 @@
       "Description": ""
     },
     {
+      "Field": "pad_1B0",
+      "Name": "Padding",
+      "Description": "Padding."
+    },
+    {
       "Field": "srttMaxLimit",
-      "Name": "Extra - SSRT Max Limit",
+      "Name": "Extra - SRTT Max Limit",
       "Description": ""
     },
     {
       "Field": "srttMeanLimit",
-      "Name": "Extra - SSRT Mean Limit",
+      "Name": "Extra - SRTT Mean Limit",
       "Description": ""
     },
     {
       "Field": "srttMeanDeviationLimit",
-      "Name": "Extra - SSRT Mean Deviation Limit",
+      "Name": "Extra - SRTT Mean Deviation Limit",
       "Description": ""
     },
     {
@@ -591,7 +601,7 @@
     },
     {
       "Field": "penaltyPointLanDisconnect",
-      "Name": "Extra - Penalty Point LAN Disconnet",
+      "Name": "Extra - Penalty Point LAN Disconnect",
       "Description": ""
     },
     {
@@ -660,99 +670,79 @@
       "Description": ""
     },
     {
-      "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Field": "pad00",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Field": "receivedListEntryLimit",
+      "Name": "Received List Entry Limit",
+      "Description": "Caps the number of entries the game takes from a list received from the server."
     },
     {
-      "Field": "unknown_4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_5",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_8",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_9",
+      "Field": "pad_202",
       "Name": "",
       "Description": ""
     },
     {
       "Field": "unknown_10",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_11",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_12",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
+    },
+    {
+      "Field": "pad10",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
       "Field": "summonMessageInterval",
       "Name": "Quick Match - Summon Message Interval",
-      "Description": ""
+      "Description": "While searching for a quick match (Colosseum), seconds between repeats of the waiting message (Network Message Param rows 410/411)."
     },
     {
       "Field": "hostRegisterUpdateTime",
       "Name": "Quick Match - Host Register Update Time",
-      "Description": ""
+      "Description": "Quick match host: seconds between updates of the host's registration."
     },
     {
       "Field": "hostTimeOutTime",
       "Name": "Quick Match - Host Time Out Time",
-      "Description": ""
+      "Description": "Quick match host: time-out in seconds."
     },
     {
       "Field": "guestUpdateTime",
       "Name": "Quick Match - Guest Update Time",
-      "Description": ""
+      "Description": "Quick match guest: seconds between search updates."
     },
     {
       "Field": "guestPlayerNoTimeOutTime",
       "Name": "Quick Match - Guest Player No Time Out Time",
-      "Description": ""
+      "Description": "Quick match guest: time-out in seconds for the waiting step set up when the guest joins."
     },
     {
       "Field": "hostPlayerNoTimeOutTime",
       "Name": "Quick Match - Host Player No Time Out Time",
-      "Description": ""
+      "Description": "Quick match host: time-out in seconds for the waiting step set up when the host is matched."
     },
     {
       "Field": "requestSearchQuickMatchLimit",
-      "Name": "Quick Match - Request Search Quick Match Limit",
-      "Description": "Actually u8 is enough"
+      "Name": "Quick Match Search Request Value",
+      "Description": "Number sent with each quick match search request, alongside the search type."
     },
     {
-      "Field": "AvatarMatchSearchMax",
-      "Name": "Quick Match - Avatar Match Search Max",
-      "Description": "Actually u8 is enough"
+      "Field": "unknown_14",
+      "Name": "",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "BattleRoyalMatchSearchMin",
@@ -765,24 +755,19 @@
       "Description": "Actually u8 is enough"
     },
     {
-      "Field": "unknown_13",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_14",
-      "Name": "",
-      "Description": ""
+      "Field": "pad11",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
       "Field": "VisitorListMax",
       "Name": "Visitor - Visitor List Max",
-      "Description": "Actually u8 is enough"
+      "Description": "Number of entries requested when downloading the visitor list."
     },
     {
       "Field": "VisitorTimeOutTime",
       "Name": "Visitor - Visitor Time Out Time",
-      "Description": ""
+      "Description": "Time-out in seconds for joining as a visitor."
     },
     {
       "Field": "DownloadSpan_2",
@@ -800,29 +785,19 @@
       "Description": "Wandering illusion life"
     },
     {
-      "Field": "unknown_15",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_16",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_17",
-      "Name": "",
-      "Description": ""
+      "Field": "pad13",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
       "Field": "YellowMonkTimeOutTime",
       "Name": "Yellow Monk - Yellow Monk Timeout Time",
-      "Description": ""
+      "Description": "Time-out in seconds for joining through the \"Yellow Monk\" visitor type (internal name) instead of the normal visitor time-out."
     },
     {
       "Field": "YellowMonkDownloadSpan",
       "Name": "Yellow Monk - Yellow Monk Download Span",
-      "Description": ""
+      "Description": "Seconds between \"Yellow Monk\" (internal name) list downloads."
     },
     {
       "Field": "YellowMonkOverallFlowTimeOutTime",
@@ -830,39 +805,14 @@
       "Description": ""
     },
     {
-      "Field": "unknown_18",
-      "Name": "",
-      "Description": ""
+      "Field": "pad14_0",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_19",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_20",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_21",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_22",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_23",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_24",
-      "Name": "",
-      "Description": ""
+      "Field": "pad14_1",
+      "Name": "Padding",
+      "Description": "Padding."
     }
   ]
 }

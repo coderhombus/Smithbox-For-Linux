@@ -2,12 +2,12 @@
   "Param": "EQUIP_PARAM_ACCESSORY_ST",
   "Type": "EQUIP_PARAM_ACCESSORY_ST",
   "Name": "EQUIP_PARAM_ACCESSORY_ST",
-  "Description": "",
+  "Description": "Accessories (talismans). Each holds up to three effects as AttachEffectParam IDs; accessories that share an Accessory Group can't be worn together.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Parameters marked with  are excluded in the NT version package."
+      "Description": "Development flag for network-test builds."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,117 +22,117 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weight [kg]"
+      "Description": "Weight, added to the equip load with the other worn equipment."
     },
     {
-      "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Field": "saleValue",
+      "Name": "Sale Value",
+      "Description": "Shop price used when the shop lineup's own value is below 0: this value × the lineup's multiplier + its addition (same as weapons, armour and goods)."
     },
     {
       "Field": "sellValue",
       "Name": "Sell Value",
-      "Description": "Selling price"
+      "Description": "Sell price of the talisman."
     },
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": ""
+      "Description": "Sort order of the talisman in the inventory when sorting by order."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon ID"
+      "Description": "Menu icon ID."
     },
     {
       "Field": "unknown_2",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "accessoryGroup",
       "Name": "Accessory Group",
-      "Description": "Items of the same group cannot be equipped at the same time"
+      "Description": "Two talismans with the same group (not −1) cannot be worn together."
     },
     {
-      "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Field": "accessoryCategory",
+      "Name": "Accessory Category",
+      "Description": "Item category: 0 is a talisman (gives the talisman item type in item handling); other values give the generic type."
     },
     {
       "Field": "rarity",
       "Name": "Rarity",
-      "Description": "Rarity used in item acquisition logs"
+      "Description": "Rarity, shown in menus and in the pop-up when the talisman is picked up."
     },
     {
       "Field": "sortGroupId",
       "Name": "Sort Group ID",
-      "Description": "Sort item type ID. In the sort Item type order, the same ID is displayed together as the same group."
+      "Description": "Sort group: talismans with the same group are listed together when sorting by item type. 255: none."
     },
     {
       "Field": "unknown_4",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_5a",
-      "Name": "",
-      "Description": ""
+      "Field": "isDeposit",
+      "Name": "Can Be Stored",
+      "Description": "When on, the item can be stored (same flag as on weapons, armour and goods)."
     },
     {
       "Field": "unknown_5b",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "Allows talisman to be dropped from inventory"
+      "Description": "The talisman can be dropped on the ground."
     },
     {
       "Field": "unknown_5d",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5e",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5f",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5g",
-      "Name": "",
-      "Description": ""
+      "Name": "Removed by Inventory Cleanup",
+      "Description": "When on, the item is removed from the inventory by an inventory cleanup pass (the same check reads weapons' Disable Get and matching bits on armour and goods); when the pass runs is not known."
     },
     {
       "Field": "enableVisualCodex",
-      "Name": "Enable Visual Codex",
-      "Description": "Allows talisman to appear in the Visual Codex"
+      "Name": "List in Visual Codex",
+      "Description": "The talisman is listed in the Visual Codex."
     },
     {
       "Field": "unknown_6",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "spEffectId_1",
-      "Name": "Attached Effect: 1",
-      "Description": "The attached effect to apply when this talisman is equipped."
+      "Field": "attachEffectId_1",
+      "Name": "Attach Effect 1",
+      "Description": "Attach effect (AttachEffectParam) applied while the talisman is worn; its SpEffects are added to the wearer's. −1: none."
     },
     {
-      "Field": "spEffectId_2",
-      "Name": "Attached Effect: 2",
-      "Description": "The attached effect to apply when this talisman is equipped."
+      "Field": "attachEffectId_2",
+      "Name": "Attach Effect 2",
+      "Description": "Second attach effect (AttachEffectParam) applied while the talisman is worn. −1: none."
     },
     {
-      "Field": "spEffectId_3",
-      "Name": "Attached Effect: 3",
-      "Description": "The attached effect to apply when this talisman is equipped."
+      "Field": "attachEffectId_3",
+      "Name": "Attach Effect 3",
+      "Description": "Third attach effect (AttachEffectParam) applied while the talisman is worn. −1: none."
     },
     {
       "Field": "endPadding",

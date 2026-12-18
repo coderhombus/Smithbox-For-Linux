@@ -1,0 +1,107 @@
+{
+  "Name": "BaseChrSelectMenuParam",
+  "Entries": [
+    {
+      "ID": 1000,
+      "Entries": [
+        "Skill Warrior"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Spellblade"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Cleric"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Barbarian"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "High Knight"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Exiled Knight"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "Dancing Swordsman"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "Barbarian"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "Bandit Gear"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "Astrologer"
+      ]
+    },
+    {
+      "ID": 2005,
+      "Entries": [
+        "Persecuted Cleric"
+      ]
+    },
+    {
+      "ID": 2006,
+      "Entries": [
+        "Samurai (Light)"
+      ]
+    },
+    {
+      "ID": 2007,
+      "Entries": [
+        "Death Row Prisoner (A)"
+      ]
+    },
+    {
+      "ID": 2008,
+      "Entries": [
+        "Tale of the Wandering Noble"
+      ]
+    },
+    {
+      "ID": 2009,
+      "Entries": [
+        "Naked"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Light Knight"
+      ]
+    },
+    {
+      "ID": 2011,
+      "Entries": [
+        "Heavy Knight"
+      ]
+    }
+  ]
+}

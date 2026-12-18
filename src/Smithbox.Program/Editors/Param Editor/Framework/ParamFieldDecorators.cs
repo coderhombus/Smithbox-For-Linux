@@ -82,13 +82,21 @@ public class ParamFieldDecorators
             // Particle list
             if (metaContext.DisplayParticleEnum)
             {
-                AliasEnumHelper.Label(ParentView, LOC.Get("PARAM_FieldDecorator_Label_Particles"));
+                if (Editor.Project.Handler.ProjectData.Aliases.TryGetValue(
+                    ProjectAliasType.Particles, out List<AliasEntry> particles))
+                {
+                    AliasEnumHelper.Label(ParentView, particles, oldval.ToString(), LOC.Get("PARAM_FieldDecorator_Label_Name"), LOC.Get("PARAM_FieldDecorator_Label_Description"));
+                }
             }
 
             // Sound list
             if (metaContext.DisplaySoundEnum)
             {
-                AliasEnumHelper.Label(ParentView, LOC.Get("PARAM_FieldDecorator_Label_Sounds"));
+                if (Editor.Project.Handler.ProjectData.Aliases.TryGetValue(
+                    ProjectAliasType.Sounds, out List<AliasEntry> sounds))
+                {
+                    AliasEnumHelper.Label(ParentView, sounds, oldval.ToString(), LOC.Get("PARAM_FieldDecorator_Label_Name"), LOC.Get("PARAM_FieldDecorator_Label_Description"));
+                }
             }
 
             // Flag list
@@ -101,7 +109,11 @@ public class ParamFieldDecorators
             // Cutscene list
             if (metaContext.DisplayCutsceneEnum)
             {
-                AliasEnumHelper.Label(ParentView, LOC.Get("PARAM_FieldDecorator_Label_Cutscenes"));
+                if (Editor.Project.Handler.ProjectData.Aliases.TryGetValue(
+                    ProjectAliasType.Cutscenes, out List<AliasEntry> cutscenes))
+                {
+                    AliasEnumHelper.Label(ParentView, cutscenes, oldval.ToString(), LOC.Get("PARAM_FieldDecorator_Label_Name"), LOC.Get("PARAM_FieldDecorator_Label_Description"));
+                }
             }
 
             // Movie list
@@ -114,7 +126,11 @@ public class ParamFieldDecorators
             // Character list
             if (metaContext.DisplayCharacterEnum)
             {
-                AliasEnumHelper.Label(ParentView, LOC.Get("PARAM_FieldDecorator_Label_Characters"));
+                if (Editor.Project.Handler.ProjectData.Aliases.TryGetValue(
+                    ProjectAliasType.Characters, out List<AliasEntry> characters))
+                {
+                    AliasEnumHelper.Label(ParentView, characters, oldval.ToString(), LOC.Get("PARAM_FieldDecorator_Label_Name"), LOC.Get("PARAM_FieldDecorator_Label_Description"), true);
+                }
             }
 
             // Project Enum
@@ -204,6 +220,10 @@ public class ParamFieldDecorators
                 if (Editor.Project.Handler.ProjectData.Aliases.TryGetValue(
                     ProjectAliasType.Sounds, out List<AliasEntry> sounds))
                 {
+                    // inline Play, in front of the alias text
+                    if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
+                        SoundReferenceHelper.PlayButton(ParentView.Project, oldval, internalName);
+
                     AliasEnumHelper.Hint(ParentView, sounds, oldval.ToString());
                 }
             }
@@ -216,6 +236,14 @@ public class ParamFieldDecorators
                 {
                     ConditionalAliasEnumHelper.Hint(ParentView, eventFlags, oldval.ToString(),
                         row, metaContext.EventFlagConditionalField, metaContext.EventFlagConditionalValue);
+                }
+
+                // ER: a warning when the game doesn't store the flag
+                if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums
+                    && ConditionalAliasEnumHelper.IsActive(row, metaContext.EventFlagConditionalField, metaContext.EventFlagConditionalValue)
+                    && long.TryParse(oldval?.ToString(), out var flag))
+                {
+                    EventFlagDisplay.Marker(Editor.Project, flag);
                 }
             }
 
@@ -284,6 +312,16 @@ public class ParamFieldDecorators
             GroupReferenceHelper.Click(ParentView, oldval, row, metaContext.FieldReferenceGroup);
         }
 
+        if (metaContext.DisplayParticleEnum)
+        {
+            FxReferenceHelper.Click(ParentView.Project, oldval);
+        }
+
+        if (metaContext.DisplaySoundEnum)
+        {
+            SoundReferenceHelper.Click(ParentView.Project, oldval);
+        }
+
         if (metaContext.DisplayTextReferences)
         {
             TextReferenceHelper.Click(ParentView, oldval, row, metaContext.TextReferences, metaContext.FmgRefRoleOverride);
@@ -326,9 +364,19 @@ public class ParamFieldDecorators
                 result |= AliasEnumHelper.ContextMenu(ParentView, particles, oldval, ref newval);
             }
 
+            if (metaContext.DisplayParticleEnum)
+            {
+                FxReferenceHelper.ContextMenu(ParentView.Project, oldval);
+            }
+
             if (metaContext.DisplaySoundEnum && ParentView.Project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Sounds, out List<AliasEntry> sounds))
             {
                 result |= AliasEnumHelper.ContextMenu(ParentView, sounds, oldval, ref newval);
+            }
+
+            if (metaContext.DisplaySoundEnum)
+            {
+                SoundReferenceHelper.ContextMenu(ParentView.Project, oldval);
             }
 
             if (metaContext.DisplayEventFlagEnum && ParentView.Project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.EventFlags, out List<AliasEntry> eventFlags))
@@ -346,9 +394,10 @@ public class ParamFieldDecorators
                 result |= AliasEnumHelper.ContextMenu(ParentView, movies, oldval, ref newval);
             }
 
-            if (metaContext.DisplayCharacterEnum && ParentView.Project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.Characters, out List<AliasEntry> characters))
+            // Every character in the project's files, named by its alias where it has one
+            if (metaContext.DisplayCharacterEnum)
             {
-                result |= AliasEnumHelper.ContextMenu(ParentView, characters, oldval, ref newval);
+                result |= AliasEnumHelper.ContextMenu(ParentView, ModelFileChoices.CharacterAliasEntries(ParentView.Project), oldval, ref newval);
             }
 
             if (metaContext.DisplayTileReference && ParentView.Project.Handler.ProjectData.Aliases.TryGetValue(ProjectAliasType.MapNames, out List<AliasEntry> mapNames))
@@ -456,9 +505,9 @@ public class FieldMetaContext
         ActiveParam = activeParam;
         InternalName = internalName;
 
-        DisplayEnums = CFG.Current.ParamEditor_Field_List_Display_Enums;
-        DisplayTextReferences = CFG.Current.ParamEditor_Field_List_Display_References;
-        DisplayTextureReferences = CFG.Current.ParamEditor_Field_List_Display_Icon_Preview;
+        DisplayEnums = CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums;
+        DisplayTextReferences = CFG.Current.ParamEditor.ParamEditor_Field_List_Display_References;
+        DisplayTextureReferences = CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Icon_Preview;
 
         if (fieldMeta != null)
         {
@@ -608,9 +657,9 @@ public static class FieldTooltipHelper
 {
     public static void IconTooltip(ParamEditorView curView, FieldMetaContext context, PARAMDEF.Field fieldDef)
     {
-        var tooltipMode = CFG.Current.ParamEditor_Field_List_Tooltip_Mode;
+        var tooltipMode = CFG.Current.ParamEditor.ParamEditor_Field_List_Tooltip_Mode;
         var displayDescription = true;
-        var displayAttributes = CFG.Current.ParamEditor_Field_List_Display_Field_Attributes;
+        var displayAttributes = CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Field_Attributes;
 
         // Help icon text
         if (tooltipMode is ParamTooltipMode.OnIcon)
@@ -657,9 +706,9 @@ public static class FieldTooltipHelper
 
     public static void HoverTooltip(ParamEditorView curView, FieldMetaContext context, PARAMDEF.Field fieldDef)
     {
-        var tooltipMode = CFG.Current.ParamEditor_Field_List_Tooltip_Mode;
+        var tooltipMode = CFG.Current.ParamEditor.ParamEditor_Field_List_Tooltip_Mode;
         var displayDescription = true;
-        var displayAttributes = CFG.Current.ParamEditor_Field_List_Display_Field_Attributes;
+        var displayAttributes = CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Field_Attributes;
 
         // Help hover text
         if (tooltipMode is ParamTooltipMode.OnFieldName)
@@ -705,7 +754,7 @@ public static class EnumHelper
 
     public static void Label(ParamEditorView curView, ParamEnum pEnum)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         if (pEnum != null && pEnum.Name != null)
@@ -718,7 +767,7 @@ public static class EnumHelper
 
     public static void Hint(ParamEditorView curView, Dictionary<string, string> enumValues, string value)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_EnumValue_Text);
@@ -734,7 +783,7 @@ public static class EnumHelper
         if (en.Values.Count > 0)
             count = en.Values.Count;
 
-        if (ImGui.BeginChild("EnumList", new Vector2(350f, GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
+        if (ImGui.BeginChild("EnumList", new Vector2(350f * DPI.UIScale(), GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
         {
             try
             {
@@ -753,99 +802,10 @@ public static class EnumHelper
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
-            }
-        }
-
-        ImGui.EndChild();
-
-        return false;
-    }
-}
-#endregion
-
-#region Project Enum Helper
-public static class ProjectEnumHelper
-{
-    private static string EnumListFilter = "";
-    private static bool ExactEnumListFilter = false;
-
-    public static void Label(ParamEditorView curView, string enumType)
-    {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
-            return;
-
-        var enumEntry = curView.Project.Handler.ParamData.Enums.List
-            .FirstOrDefault(e => e.Key == enumType);
-
-        if (enumEntry != null)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_EnumName_Text);
-            ImGui.TextUnformatted($@"   {enumEntry.GetName()}");
-            ImGui.PopStyleColor(1);
-        }
-    }
-
-    public static void Hint(ParamEditorView curView, string enumType, string value)
-    {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
-            return;
-
-        var enumEntry = curView.Project.Handler.ParamData.Enums.List
-            .FirstOrDefault(e => e.Key == enumType);
-
-        ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_EnumValue_Text);
-
-        if (enumEntry != null)
-        {
-            var enumValueName = "";
-            var enumValue = enumEntry.Options.Where(e => e.Key == value).FirstOrDefault();
-
-            if (enumValue != null)
-            {
-                enumValueName = enumValue.GetName();
-            }
-
-            ImGui.TextUnformatted(enumValueName);
-        }
-        else
-        {
-            ImGui.TextUnformatted(LOC.Get("PARAM_FieldDecorator_EnumHelper_Not_Enumerated"));
-        }
-
-        ImGui.PopStyleColor();
-    }
-
-    public static bool ContextMenu(ParamEditorView curView, ParamEnumEntry en, object oldval, ref object newval)
-    {
-        EditorFilters.DisplayFramedListFilter("enumListFilter", ref EnumListFilter, ref ExactEnumListFilter);
-
-        var count = 1;
-        if (en.Options.Count > 0)
-            count = en.Options.Count;
-
-        if (ImGui.BeginChild("EnumList", new Vector2(350f, GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
-        {
-            try
-            {
-                foreach (var option in en.Options)
-                {
-                    var isMatch = EditorFilters.IsMatch(EnumListFilter, option.Key, ExactEnumListFilter, option.GetName());
-
-                    if (isMatch)
-                    {
-                        if (ImGui.Selectable($"{option.Key}: {option.GetName()}"))
-                        {
-                            newval = Convert.ChangeType(option.Key, oldval.GetType());
-                            ImGui.EndChild();
-                            return true;
-                        }
-                    }
-                }
-            }
-            catch
-            {
+                // Usually a list value that doesn't fit the field's type (bad metadata): said once, rather than the pick doing nothing
+                EditorFaults.LogOnce(typeof(ParamFieldDecorators), LOC.Get("EDITOR_List_Value_Not_Applied"), e);
             }
         }
 
@@ -862,9 +822,9 @@ public static class AliasEnumHelper
     private static string EnumListFilter = "";
     private static bool ExactEnumListFilter = false;
 
-    public static void Label(ParamEditorView curView, string name)
+    public static void Label(ParamEditorView curView, List<AliasEntry> entries, string value, string nameTitle, string descTitle, bool isCharacterAlias = false)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         var inactiveEnum = false;
@@ -872,14 +832,38 @@ public static class AliasEnumHelper
         if (!inactiveEnum)
         {
             ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_EnumName_Text);
-            ImGui.TextUnformatted($@"   {name}");
+
+            var entry = entries.FirstOrDefault(e => e.ID == value);
+
+            if (isCharacterAlias)
+            {
+                entry = entries.FirstOrDefault(e => e.ID.Replace("c", "") == value);
+            }
+
+            if (entry != null)
+            {
+                if (entry.Description != "")
+                {
+                    ImGui.TextUnformatted($@"   {nameTitle}");
+                    ImGui.TextUnformatted($@"   {descTitle}");
+                }
+                else
+                {
+                    ImGui.TextUnformatted($@"   {nameTitle}");
+                }
+            }
+            else
+            {
+                ImGui.TextUnformatted($@"   {nameTitle}");
+            }
+
             ImGui.PopStyleColor(1);
         }
     }
 
     public static void Hint(ParamEditorView curView, List<AliasEntry> entries, string value, bool isCharacterAlias = false)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         var inactiveEnum = false;
@@ -898,7 +882,15 @@ public static class AliasEnumHelper
 
                 if (entry != null)
                 {
-                    ImGui.TextUnformatted(entry.Name);
+                    if(entry.Description != "")
+                    {
+                        ImGui.TextUnformatted(entry.Name);
+                        ImGui.TextUnformatted(entry.Description);
+                    }
+                    else
+                    {
+                        ImGui.TextUnformatted(entry.Name);
+                    }
                 }
                 else
                 {
@@ -916,7 +908,15 @@ public static class AliasEnumHelper
 
                 if (entry != null)
                 {
-                    ImGui.TextUnformatted(entry.Name);
+                    if (entry.Description != "")
+                    {
+                        ImGui.TextUnformatted(entry.Name);
+                        ImGui.TextUnformatted(entry.Description);
+                    }
+                    else
+                    {
+                        ImGui.TextUnformatted(entry.Name);
+                    }
                 }
                 else
                 {
@@ -936,7 +936,7 @@ public static class AliasEnumHelper
         if (entries.Count > 0)
             count = entries.Count;
 
-        if (ImGui.BeginChild("EnumList", new Vector2(350f, GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
+        if (ImGui.BeginChild("EnumList", new Vector2(350f * DPI.UIScale(), GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
         {
             try
             {
@@ -957,8 +957,10 @@ public static class AliasEnumHelper
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
+                // Usually a list value that doesn't fit the field's type (bad metadata): said once, rather than the pick doing nothing
+                EditorFaults.LogOnce(typeof(ParamFieldDecorators), LOC.Get("EDITOR_List_Value_Not_Applied"), e);
             }
         }
 
@@ -977,7 +979,7 @@ public static class ConditionalAliasEnumHelper
 
     public static void Label(ParamEditorView curView, string name, Param.Row row, string limitField, string limitValue)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         var inactiveEnum = false;
@@ -996,9 +998,19 @@ public static class ConditionalAliasEnumHelper
         }
     }
 
+    /// <summary>False when the field's conditional field doesn't hold the value that makes it an alias field</summary>
+    public static bool IsActive(Param.Row row, string conditionalField, string conditionalValue)
+    {
+        if (string.IsNullOrEmpty(conditionalField))
+            return true;
+
+        Param.Cell? c = row?[conditionalField];
+        return row == null || c == null || Convert.ToInt32(c.Value.Value) == Convert.ToInt32(conditionalValue);
+    }
+
     public static void Hint(ParamEditorView curView, List<AliasEntry> entries, string value, Param.Row row, string conditionalField, string conditionalValue)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         var inactiveEnum = false;
@@ -1048,7 +1060,7 @@ public static class ConditionalAliasEnumHelper
         if (entries.Count > 0)
             count = entries.Count;
 
-        if (ImGui.BeginChild("EnumList", new Vector2(350f, GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
+        if (ImGui.BeginChild("EnumList", new Vector2(350f * DPI.UIScale(), GUI.GetEnumListHeight(count)), ImGuiChildFlags.Borders))
         {
             try
             {
@@ -1069,342 +1081,16 @@ public static class ConditionalAliasEnumHelper
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
+                // Usually a list value that doesn't fit the field's type (bad metadata): said once, rather than the pick doing nothing
+                EditorFaults.LogOnce(typeof(ParamFieldDecorators), LOC.Get("EDITOR_List_Value_Not_Applied"), e);
             }
         }
 
         ImGui.EndChild();
 
         return false;
-    }
-}
-#endregion
-
-#region Param Reference Helper
-public static class ParamReferenceHelper
-{
-    public static void Label(ParamEditorView curView, List<ParamRef> paramRefs, Param.Row context)
-    {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
-            return;
-
-        if (paramRefs == null || paramRefs.Count == 0)
-        {
-            return;
-        }
-
-        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(0, ImGui.GetStyle().ItemSpacing.Y));
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(@"   <");
-
-        List<string> inactiveRefs = new();
-        var first = true;
-        foreach (ParamRef r in paramRefs)
-        {
-            var inactiveRef = false;
-
-            if (context != null && r.ConditionField != null)
-            {
-                Param.Cell? c = context?[r.ConditionField];
-
-                if (c == null)
-                    continue;
-
-                var fieldValue = c.Value.Value;
-                int intValue = 0;
-                var valueConvertSuccess = int.TryParse($"{fieldValue}", out intValue);
-
-                // Only check if field value is valid uint
-                if (valueConvertSuccess)
-                {
-                    inactiveRef = intValue != r.ConditionValue;
-                }
-            }
-
-            if (inactiveRef)
-            {
-                inactiveRefs.Add(r.ParamName);
-            }
-            else
-            {
-                if (first)
-                {
-                    ImGui.SameLine();
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.TextUnformatted(r.ParamName);
-                }
-                else
-                {
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.TextUnformatted("    " + r.ParamName);
-                }
-
-                first = false;
-            }
-        }
-
-        ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_ParamRefInactive_Text);
-
-        foreach (var inactive in inactiveRefs)
-        {
-            ImGui.SameLine();
-            if (first)
-            {
-                ImGui.AlignTextToFramePadding();
-                ImGui.TextUnformatted("!" + inactive);
-            }
-            else
-            {
-                ImGui.AlignTextToFramePadding();
-                ImGui.TextUnformatted("!" + inactive);
-            }
-
-            first = false;
-        }
-
-        ImGui.PopStyleColor();
-
-        ImGui.SameLine();
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(">");
-
-        ImGui.PopStyleVar();
-    }
-
-    public static void Hint(ParamEditorView curView, List<ParamRef> paramRefs, Param.Row context, dynamic oldval)
-    {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
-            return;
-
-        if (paramRefs == null)
-        {
-            return;
-        }
-
-        // Add named row and context menu
-        // Lists located params
-        // May span lines
-        List<(string, Param.Row, string)> matches = ParamReferenceResolver.ResolveParamReferences(curView, paramRefs, "", context, oldval);
-
-        var entryFound = matches.Count > 0;
-
-        ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_ParamRef_Text);
-        ImGui.BeginGroup();
-
-        foreach ((var param, Param.Row row, var adjName) in matches)
-        {
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(adjName);
-        }
-
-        ImGui.PopStyleColor();
-        if (!entryFound)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_ParamRefMissing_Text);
-
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted("---");
-            ImGui.PopStyleColor();
-        }
-
-        ImGui.EndGroup();
-    }
-
-    private static string QuickEditTerm = "";
-
-    public static bool ContextMenu(ParamEditorView curView, List<ParamRef> reftypes, Param.Row context,
-        object oldval, ref object newval, ActionManager executor)
-    {
-        if (curView.GetPrimaryBank().Params == null)
-        {
-            return false;
-        }
-
-        ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_AliasName_Text);
-
-        // Add Goto statements
-        List<(string, Param.Row, string)> refs = ParamReferenceResolver.ResolveParamReferences(curView, reftypes, "", context, oldval);
-
-        int index = 0;
-
-        foreach ((string, Param.Row, string) rf in refs)
-        {
-            // Go to X
-            if (ImGui.Selectable($"{LOC.Get("PARAM_FieldDecorator_ParamRef_Go_To_Action", rf.Item3)}##GoToElement{index}"))
-            {
-                EditorCommandQueue.AddCommand($@"param/select/-1/{rf.Item1}/{rf.Item2.ID}");
-            }
-
-            // Go to X in new view
-            if (ImGui.Selectable($"{LOC.Get("PARAM_FieldDecorator_ParamRef_Go_To_New_View_Action", rf.Item3)}##GoToElementInView{index}"))
-            {
-                EditorCommandQueue.AddCommand($@"param/select/new/{rf.Item1}/{rf.Item2.ID}");
-            }
-
-            if (context == null || executor == null)
-            {
-                continue;
-            }
-
-            // Inherit referenced row's name
-            if (!string.IsNullOrWhiteSpace(rf.Item2.Name) &&
-                (InputManager.HasCtrlDown() || string.IsNullOrWhiteSpace(context.Name)) &&
-                ImGui.Selectable($"{LOC.Get("PARAM_FieldDecorator_ParamRef_Inherit_Ref_Row_Name_Action", rf.Item2.Name)}##InheritName{index}"))
-            {
-                executor.ExecuteAction(new PropertiesChangedAction(context.GetType().GetProperty("Name"), context,
-                    rf.Item2.Name));
-            }
-            // Proliferate name to referenced row
-            else if ((InputManager.HasCtrlDown() || string.IsNullOrWhiteSpace(rf.Item2.Name)) &&
-                     !string.IsNullOrWhiteSpace(context.Name) &&
-                     ImGui.Selectable($"{LOC.Get("PARAM_FieldDecorator_ParamRef_Proliferate_Name_to_Ref_Action", rf.Item1)}##ProliferateName{index}"))
-            {
-                executor.ExecuteAction(new PropertiesChangedAction(rf.Item2.GetType().GetProperty("Name"), rf.Item2,
-                    context.Name));
-            }
-
-            index++;
-        }
-
-        ImGui.PopStyleColor();
-
-        ImGui.Separator();
-
-        // Quick Edit
-        ImGui.InputTextWithHint("##value", LOC.Get("PARAM_FieldDecorator_ParamRef_EntrySearch_Hint"), 
-            ref QuickEditTerm, 128);
-        GUI.Tooltip(LOC.Get("PARAM_FieldDecorator_ParamRef_EntrySearch_TT"));
-
-        if (QuickEditTerm != "")
-        {
-            ImGui.BeginChild("quickEditSection", new Vector2(0, 250), ImGuiChildFlags.Borders);
-
-            foreach (ParamRef rf in reftypes)
-            {
-                var rt = rf.ParamName;
-
-                if (!curView.GetPrimaryBank().Params.ContainsKey(rt))
-                {
-                    continue;
-                }
-
-                var meta = curView.GetParamData().GetParamMeta(curView.GetPrimaryBank().Params[rt].AppliedParamdef);
-
-                var maxResultsPerRefType = 15 / reftypes.Count;
-
-                List<Param.Row> rows = curView.MassEdit.RSE.Search((curView.GetPrimaryBank(), curView.GetPrimaryBank().Params[rt]),
-                    QuickEditTerm, true, true);
-
-                foreach (Param.Row r in rows)
-                {
-                    if (maxResultsPerRefType <= 0)
-                    {
-                        break;
-                    }
-
-                    if (ImGui.Selectable($@"{r.ID}: {r.Name}"))
-                    {
-                        try
-                        {
-                            if (meta != null && meta.FixedOffset != 0)
-                            {
-                                newval = Convert.ChangeType(r.ID - meta.FixedOffset - rf.Offset, oldval.GetType());
-                            }
-                            else
-                            {
-                                newval = Convert.ChangeType(r.ID - rf.Offset, oldval.GetType());
-                            }
-
-                            QuickEditTerm = "";
-                            ImGui.EndChild();
-
-                            return true;
-                        }
-                        catch (Exception e)
-                        {
-                            Smithbox.LogError(typeof(ParamReferenceHelper), 
-                                LOC.Get("PARAM_FieldDecorator_ParamRef_EntrySearch_Invalid_Convert"), e);
-                        }
-                    }
-                    GUI.Tooltip(LOC.Get("PARAM_FieldDecorator_ParamRef_EntrySearch_Selectable_TT", rt));
-
-                    maxResultsPerRefType--;
-                }
-            }
-
-            ImGui.EndChild();
-        }
-
-        return false;
-    }
-
-    public static bool Click(ParamEditorView curView, object oldval, Param.Row context, List<ParamRef> RefTypes)
-    {
-        if (ImGui.IsItemClicked(ImGuiMouseButton.Left) && InputManager.HasCtrlDown())
-        {
-            if (RefTypes != null)
-            {
-                (string, Param.Row, string)? primaryRef =
-                    ParamReferenceResolver.ResolveParamReferences(curView, RefTypes, "", context, oldval)?.FirstOrDefault();
-
-                if (primaryRef?.Item2 != null)
-                {
-                    if (InputManager.HasShiftDown())
-                    {
-                        EditorCommandQueue.AddCommand(
-                            $@"param/select/new/{primaryRef?.Item1}/{primaryRef?.Item2.ID}");
-                    }
-                    else
-                    {
-                        EditorCommandQueue.AddCommand(
-                            $@"param/select/-1/{primaryRef?.Item1}/{primaryRef?.Item2.ID}");
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
-    public static bool Shortcut(ParamEditorView curView, FieldMetaContext context, Param.Row row, object oldval, ref object newval)
-    {
-        var result = false;
-
-        if (!ImGui.IsAnyItemActive())
-        {
-            if (context.ParamReferences != null)
-            {
-                if (curView.GetPrimaryBank().Params == null)
-                {
-                    return false;
-                }
-
-                if (FocusManager.Focus is EditorFocusContext.ParamEditor_RowList)
-                {
-                    if (InputManager.IsPressed(KeybindID.ParamEditor_RowList_Inherit_Referenced_Row_Name))
-                    {
-                        List<(string, Param.Row, string)> refs = ParamReferenceResolver.ResolveParamReferences(curView, context.ParamReferences, "", row, oldval);
-
-                        foreach ((string, Param.Row, string) rf in refs)
-                        {
-                            if (row == null || curView.Editor.ActionManager == null)
-                            {
-                                continue;
-                            }
-
-                            curView.Editor.ActionManager.ExecuteAction(new PropertiesChangedAction(row.GetType().GetProperty("Name"), row, rf.Item2.Name));
-                        }
-
-                        result = true;
-                    }
-                }
-            }
-        }
-
-        return result;
     }
 }
 #endregion
@@ -1495,7 +1181,7 @@ public static class ExternalReferenceHelper
 
             if (File.Exists(path))
             {
-                Process.Start("explorer.exe", $"/select,\"{path}\"");
+                StudioCore.Platforms.PlatformServices.Current.RevealFile(path);
             }
             else
             {
@@ -1515,7 +1201,7 @@ public static class TextReferenceHelper
 {
     public static void Label(ParamEditorView curView, List<FMGRef> fmgRef, Param.Row context, string overrideName = "")
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_References)
             return;
 
         if (fmgRef == null)
@@ -1590,14 +1276,44 @@ public static class TextReferenceHelper
         ImGui.PopStyleVar();
     }
 
+    /// <summary>
+    /// The current values of the row fields that the FMG references are conditional on, joined into one string,
+    /// so the cached text is looked up again when one of them changes
+    /// </summary>
+    private static string GetFmgConditionKey(List<FMGRef> fmgNames, Param.Row context)
+    {
+        if (fmgNames == null || context == null)
+            return "";
+
+        var key = "";
+
+        foreach (var entry in fmgNames)
+        {
+            if (string.IsNullOrEmpty(entry.conditionField))
+                continue;
+
+            var cell = context[entry.conditionField];
+
+            key += cell != null ? $"{cell.Value.Value};" : "-;";
+        }
+
+        return key;
+    }
+
     public static void Hint(ParamEditorView curView, List<FMGRef> fmgNames, Param.Row context, dynamic oldval)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_References)
             return;
 
         List<string> textsToPrint = new List<string>();
 
-        textsToPrint = CacheBank.GetCached(curView.Editor, (int)oldval, "PARAM META FMGREF", () =>
+        // The resolved text depends on the field's FMG list and, for conditional references, on other fields of the
+        // row (e.g. ShopLineupParam's equipType picks the FMG for equipId), not only on this field's value. Keying
+        // on the value alone shared one entry between every field and row with that value.
+        long value = Convert.ToInt64((object)oldval);
+        var cacheKey = (context, fmgNames, value, GetFmgConditionKey(fmgNames, context));
+
+        textsToPrint = CacheBank.GetCached(curView.Editor, cacheKey, "PARAM META FMGREF", () =>
         {
             List<TextResult> refs = ParamReferenceResolver.ResolveTextReferences(curView, fmgNames, context, oldval);
             return refs.Where(x => x.Entry != null)
@@ -1648,7 +1364,7 @@ public static class TextReferenceHelper
 
         List<TextResult> refs = ParamReferenceResolver.ResolveTextReferences(curView, reftypes, context, oldval);
 
-        var language = CFG.Current.TextEditor_Primary_Category;
+        var language = CFG.Current.TextEditor.TextEditor_Primary_Category;
 
         int index = 0;
 
@@ -1720,7 +1436,7 @@ public static class TextureReferenceHelper
 
     public static void Label(ParamEditorView curView, IconConfig iconConfig, Param.Row context)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Icon_Preview)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Icon_Preview)
             return;
 
         if (iconConfig == null)
@@ -1734,26 +1450,51 @@ public static class TextureReferenceHelper
 
     public static void Hint(ParamEditorView curView, IconConfig fieldIcon, Param.Row context, dynamic oldval, string fieldName, int columnIndex)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Icon_Preview)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Icon_Preview)
             return;
 
-        ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_FmgRef_Text);
-
-        if (CFG.Current.ParamEditor_Field_List_Display_Icon_Preview)
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
         {
-            CachedTexture cachedTexture = Smithbox.TextureManager.IconManager.HandleIcon(context, fieldIcon, oldval, fieldName, columnIndex);
-
-            if (cachedTexture != null)
-            {
-                DummySize = Smithbox.TextureManager.IconManager.DisplayIcon(cachedTexture);
-            }
-            else
-            {
-                ImGui.Dummy(DummySize);
-            }
+            ImGui.Text(LOC.Get("SYS_OpenGL_Icon_Preview_Blocked"));
         }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_FmgRef_Text);
 
-        ImGui.PopStyleColor();
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Icon_Preview)
+            {
+                CachedTexture cachedTexture = Smithbox.TextureManager.IconManager.HandleIcon(context, fieldIcon, oldval, fieldName, columnIndex);
+
+                if (cachedTexture != null)
+                {
+                    DummySize = Smithbox.TextureManager.IconManager.DisplayIcon(cachedTexture);
+
+                    // Where the icon came from: built only while hovered
+                    if (ImGui.IsItemHovered() && cachedTexture.Source != null)
+                    {
+                        GUI.Tooltip(Smithbox.TextureManager.IconManager.DescribeIcon(cachedTexture));
+                    }
+                }
+                else
+                {
+                    ImGui.Dummy(DummySize);
+                }
+
+                // On the icon, or on the empty space where a missing one would be
+                if (ImGui.BeginPopupContextItem($"iconPreviewContext_{fieldName}_{columnIndex}"))
+                {
+                    if (ImGui.MenuItem($"{LOC.Get("PARAM_FieldDecorator_TexRef_Reload")}##reloadIconSheets"))
+                    {
+                        Smithbox.TextureManager.IconManager.ReloadIconSheets(Smithbox.Orchestrator.SelectedProject);
+                    }
+                    GUI.Tooltip(LOC.Get("PARAM_FieldDecorator_TexRef_Reload_TT"));
+
+                    ImGui.EndPopup();
+                }
+            }
+
+            ImGui.PopStyleColor();
+        }
     }
 
     public static bool ContextMenu(ParamEditorView curView)
@@ -1798,7 +1539,11 @@ public static class AC6_FieldOffsetHelper
             string operationType = ParamUtils.GetFieldValue(context, $"extract{index}_Operation");
             string fieldOffset = ParamUtils.GetFieldValue(context, $"extract{index}_MemberTailOffset");
 
-            var decimalOffset = int.Parse($"{fieldOffset}");
+            // GetFieldValue gives "" when the paramdef has no such field
+            if (!int.TryParse(fieldOffset, out var decimalOffset))
+            {
+                return;
+            }
 
             switch (primitiveType)
             {
@@ -1866,7 +1611,15 @@ public static class AC6_FieldOffsetHelper
                     break;
             }
 
-            var firstRow = curView.GetPrimaryBank().Params[paramString].Rows.First();
+            // A target value not listed above leaves paramString empty; it is drawn every frame, so it must not throw
+            if (paramString.Length == 0 ||
+                !curView.GetPrimaryBank().Params.TryGetValue(paramString, out var targetParam) ||
+                targetParam.Rows.Count == 0)
+            {
+                return;
+            }
+
+            var firstRow = targetParam.Rows[0];
             var internalName = "";
             var displayName = "";
 
@@ -1884,7 +1637,7 @@ public static class AC6_FieldOffsetHelper
 
                     var fieldAnnotation = curView.GetParamData().GetFieldAnnotation(annotations, internalName);
 
-                    displayName = fieldAnnotation.Name;
+                    displayName = fieldAnnotation?.Name ?? "";
                 }
             }
 
@@ -2103,7 +1856,7 @@ public static class TileReferenceHelper
 {
     public static void Label(ParamEditorView curView, string enumType)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         ImGui.AlignTextToFramePadding();
@@ -2112,7 +1865,7 @@ public static class TileReferenceHelper
 
     public static void Hint(ParamEditorView curView, string enumType, string value)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Enums)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Enums)
             return;
 
         if (curView.Project.Handler.ProjectData.Aliases
@@ -2403,7 +2156,7 @@ public static class GroupReferenceHelper
 
     public static void Label(ParamEditorView curView, string groupRef, Param.Row context, dynamic oldval)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_References)
             return;
 
         if (groupRef == null || groupRef == "" || refCache.Count == 0)
@@ -2416,7 +2169,7 @@ public static class GroupReferenceHelper
         ImGui.BeginGroup();
         foreach (var entry in refCache)
         {
-            if (CFG.Current.ParamEditor_Field_List_GroupReference_DisplayCommunityName)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_GroupReference_DisplayCommunityName)
             {
                 ImGui.AlignTextToFramePadding();
                 ImGui.TextUnformatted($"  <{entry.DisplayName}>");
@@ -2434,7 +2187,7 @@ public static class GroupReferenceHelper
 
     public static void Hint(ParamEditorView curView, string groupRef, Param.Row context, dynamic oldval)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_References)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_References)
             return;
 
         if (groupRef == null || groupRef == "" || refCache.Count == 0)

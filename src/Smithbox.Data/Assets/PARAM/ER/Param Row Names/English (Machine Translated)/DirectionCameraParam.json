@@ -1,0 +1,41 @@
+{
+  "Name": "DirectionCameraParam",
+  "Entries": [
+    {
+      "ID": 80,
+      "Entries": [
+        "Frontal Defenseless Performance Camera"
+      ]
+    },
+    {
+      "ID": 81,
+      "Entries": [
+        "Frontal Defenseless Performance Camera (Pull Out)"
+      ]
+    },
+    {
+      "ID": 82,
+      "Entries": [
+        "Frontal Defenseless Performance Camera (For Hammer Slam)"
+      ]
+    },
+    {
+      "ID": 83,
+      "Entries": [
+        "Frontal Defenseless Performance Camera (For Greatsword)"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Rear Defenseless Performance Camera"
+      ]
+    },
+    {
+      "ID": 92,
+      "Entries": [
+        "Rear Defenseless Performance Camera (For Hammer)"
+      ]
+    }
+  ]
+}

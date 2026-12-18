@@ -1,16 +1,19 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using Microsoft.Extensions.Logging;
-using Octokit;
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Logger;
+using StudioCore.Renderer;
 using StudioCore.Utilities;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Numerics;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Veldrid;
@@ -22,9 +25,17 @@ public class ProjectOrchestrator : IDisposable
 {
     public List<ProjectEntry> Projects = new();
 
-    public ProjectEntry SelectedProject;
+    public ProjectEntry? SelectedProject;
 
     public bool IsProjectLoading = false;
+
+    /// <summary>
+    /// The project being started or reloaded, if any. Read by the crash recovery to stop a project that crashed
+    /// while loading from being loaded automatically again.
+    /// </summary>
+    public volatile ProjectEntry? LoadingProject;
+
+    private readonly ConcurrentQueue<Action> _mainThreadActions = new();
     public bool FinishedProjectLoad = false;
 
     public ProjectLoadProgress LoadProgress;
@@ -35,16 +46,26 @@ public class ProjectOrchestrator : IDisposable
 
     private bool InitExistingProjects = false;
 
+    // Set on the main thread once the stored projects are in Projects
+    private bool _existingProjectsAdded = false;
+
+    /// <summary>
+    /// Whether the stored projects have been read into <see cref="Projects"/>, which happens on the first frames.
+    /// </summary>
+    public bool ExistingProjectsRead => _existingProjectsAdded;
+
     // Top-Level Editors
     public ProjectScreen ProjectEditor;
-    public ProjectMetadataScreen ProjectMetadataEditor;
+    public StudioCore.Editors.SettingsEditor.SettingsEditor SettingsEditor = new();
+
+    // What is brought to the front once the load in progress finishes
+    private LoadFocus _loadFocus = LoadFocus.ProjectEditor;
 
     public ProjectOrchestrator()
     {
         ReportProgress = SetProgress;
 
         ProjectEditor = new();
-        ProjectMetadataEditor = new();
 
         ActionManager = new();
 
@@ -53,13 +74,54 @@ public class ProjectOrchestrator : IDisposable
 
     public void Update(float dt, uint mainDockspaceID)
     {
-        ProjectEditor.OnGUI(mainDockspaceID);
-        ProjectMetadataEditor.OnGUI(mainDockspaceID);
+        // First, so the frame draws the state the finished loads left
+        RunMainThreadActions();
 
-        // Project Dock
-        if (SelectedProject != null && SelectedProject.Initialized)
+        // Before anything is drawn, so the loaded project opens straight onto the editor it should show
+        if (FinishedProjectLoad)
         {
-            SelectedProject.Update(dt);
+            FinishedProjectLoad = false;
+
+            var firstEditor = _loadFocus is LoadFocus.FirstEditor
+                ? EditorRegistry.FindByScreen(SelectedProject?.Handler, SelectedProject?.Handler?.FocusedEditor)
+                : null;
+
+            ActiveEditorId = firstEditor?.Id ?? EditorRegistry.ProjectEditorId;
+        }
+
+        var projectReady = SelectedProject is { Initialized: true };
+
+        // An editor command switches to the editor it is for, which is then the one drawn and given it
+        string[]? commands = null;
+
+        if (projectReady)
+        {
+            commands = EditorCommandQueue.GetNextCommand();
+
+            if (commands is { Length: > 0 })
+                ActivateEditor(commands[0]);
+        }
+
+        var activeEditor = ResolveActiveEditor();
+        var showSettings = ActiveEditorId == EditorRegistry.SettingsEditorId;
+
+        EditorRail.Display(this, activeEditor);
+
+        // Neither is drawn through EditorStub, so they get its error guard here: an exception in their drawing or
+        // a click handler (a theme folder that is missing, a project folder that can't be written) is logged and
+        // recovered from instead of closing Smithbox
+        if (showSettings)
+            EditorFaults.Guard(LOC.Get("SETTINGS_Editor_Title"), SettingsEditor.OnGUI);
+        else if (activeEditor == null)
+            EditorFaults.Guard(LOC.Get("PROJECT_Editor_Title"), () => ProjectEditor.OnGUI(mainDockspaceID));
+
+        SettingsEditor.Update(showSettings);
+
+        // Checked again: the UI above can start a reload (e.g. applying the project configuration), which deselects
+        // the project straight away (LoadProject, before its first await)
+        if (projectReady && SelectedProject is { Initialized: true } project)
+        {
+            project.Update(dt, activeEditor, commands);
         }
 
         if (!Smithbox.FirstFrame && !InitExistingProjects)
@@ -69,13 +131,89 @@ public class ProjectOrchestrator : IDisposable
             _ = LoadExistingProjects();
         }
 
-        if (FinishedProjectLoad)
+        DrawProjectLoadingUI();
+        DrawLoadFailureUI();
+
+        // After the loading and load failure popups have closed, as only one modal can be open
+        if (!IsProjectLoading && _loadFailureMessage == null)
         {
-            FinishedProjectLoad = false;
-            ProjectEditor.RequestFocus = true;
+            UnsavedChangesPrompt.Draw();
         }
 
-        DrawProjectLoadingUI();
+        // A render snapshot run started from the command line, if any
+        StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Update();
+
+    }
+
+    /// <summary>
+    /// Id of the editor the editor host shows (an <see cref="EditorEntry.Id"/>, or
+    /// <see cref="EditorRegistry.ProjectEditorId"/>). Kept when the selected project doesn't have that editor, so
+    /// switching back to a project that does shows it again.
+    /// </summary>
+    public string ActiveEditorId = EditorRegistry.ProjectEditorId;
+
+    /// <summary>
+    /// The editor the editor host shows for the selected project, or null when the Project Editor is shown.
+    /// </summary>
+    public EditorEntry? ResolveActiveEditor()
+    {
+        if (ActiveEditorId is EditorRegistry.ProjectEditorId or EditorRegistry.SettingsEditorId)
+            return null;
+
+        var project = SelectedProject;
+
+        if (project is not { Initialized: true } || project.Handler == null)
+            return null;
+
+        var entry = EditorRegistry.FindById(ActiveEditorId);
+
+        if (entry == null || !entry.IsAvailable(project))
+            return null;
+
+        return entry;
+    }
+
+    /// <summary>
+    /// Shows an editor in the editor host, from its id or command endpoint.
+    /// </summary>
+    /// <returns>Whether the id names the Project Editor or an editor the selected project has.</returns>
+    public bool ActivateEditor(string id)
+    {
+        if (id is EditorRegistry.ProjectEditorId or EditorRegistry.SettingsEditorId)
+        {
+            ActiveEditorId = id;
+            return true;
+        }
+
+        var entry = EditorRegistry.FindById(id);
+        var project = SelectedProject;
+
+        if (entry == null || project is not { Initialized: true } || !entry.IsAvailable(project))
+            return false;
+
+        ActiveEditorId = id;
+        return true;
+    }
+
+    /// <summary>
+    /// Asked before Smithbox closes and before a project is unloaded, reloaded or removed
+    /// </summary>
+    public UnsavedChangesPrompt UnsavedChangesPrompt = new();
+
+    /// <summary>
+    /// Closes Smithbox through <paramref name="close"/>, first asking what to do with any unsaved changes
+    /// </summary>
+    public void RequestExit(Action close)
+    {
+        UnsavedChangesPrompt.Request(UnsavedChangesAction.Exit, Projects.ToList(), close);
+    }
+
+    /// <summary>
+    /// Runs <paramref name="action"/> on the project, first asking what to do with its unsaved changes
+    /// </summary>
+    public void RequestProjectAction(ProjectEntry project, UnsavedChangesAction kind, Action action)
+    {
+        UnsavedChangesPrompt.Request(kind, [project], action);
     }
 
     /// <summary>
@@ -126,19 +264,44 @@ public class ProjectOrchestrator : IDisposable
         }
     }
 
-    public void SaveProject(ProjectEntry curProject, bool firstCreated = false)
+    /// <summary>
+    /// Saves the project's descriptor (and, when first created, the legacy project.json). Logs and returns false on
+    /// failure instead of throwing: it runs on close for every project and from Project Editor clicks, where an
+    /// exception would close Smithbox and skip the remaining saves.
+    /// </summary>
+    public bool SaveProject(ProjectEntry curProject, bool firstCreated = false)
     {
-        if (curProject != null)
+        if (curProject == null)
+            return false;
+
+        // Update the legacy project.json. It's only for other tools, so a mod folder that can't be written
+        // (read-only drive) doesn't stop the descriptor from being saved.
+        try
         {
-            var folder = ProjectUtils.GetProjectsFolder();
-            var file = Path.Combine(folder, $"{curProject.Descriptor.ProjectGUID}.json");
-
-            // Update the legacy project.json
             CreateLegacyProjectJSON(curProject, firstCreated);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File",
+                Path.Combine(curProject.Descriptor.ProjectPath ?? "", "project.json")), e);
+        }
 
+        var file = Path.Combine(ProjectUtils.GetProjectsFolder(), $"{curProject.Descriptor.ProjectGUID}.json");
+
+        try
+        {
             var json = JsonSerializer.Serialize(curProject.Descriptor, ProjectJsonSerializerContext.Default.ProjectDescriptor);
 
-            File.WriteAllText(file, json);
+            // Temp file + move, so an interrupted write can't truncate the descriptor (the project would drop out
+            // of the list on the next launch)
+            ConfigFiles.Write(file, json);
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", file), e);
+            return false;
         }
     }
 
@@ -158,8 +321,25 @@ public class ProjectOrchestrator : IDisposable
 
     private async Task LoadExistingProjects()
     {
-        // Read all the stored project jsons and create an existing Project dict
+        // Started without being awaited, so a failure has to be reported here or it is lost
+        try
+        {
+            await LoadExistingProjectsCore();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, "Failed to load the existing projects.", LogPriority.High, e);
+
+            RunOnMainThread(() => _existingProjectsAdded = true);
+        }
+    }
+
+    private async Task LoadExistingProjectsCore()
+    {
+        // Read all the stored project jsons. The awaits below resume on the thread pool, so the entries are
+        // collected here and added to Projects on the main thread, which the UI reads every frame.
         var projectJsonList = GetStoredProjectJsonList();
+        var readProjects = new List<ProjectEntry>();
 
         for (int i = 0; i < projectJsonList.Count; i++)
         {
@@ -169,7 +349,7 @@ public class ProjectOrchestrator : IDisposable
             {
                 try
                 {
-                    var filestring = File.ReadAllText(entry);
+                    var filestring = await File.ReadAllTextAsync(entry);
 
                     var curProjectDescriptor =
                         JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.ProjectDescriptor);
@@ -183,7 +363,7 @@ public class ProjectOrchestrator : IDisposable
                         var newProject = new ProjectEntry();
                         newProject.Descriptor = curProjectDescriptor;
 
-                        Projects.Add(newProject);
+                        readProjects.Add(newProject);
                     }
                 }
                 catch (Exception e)
@@ -193,38 +373,31 @@ public class ProjectOrchestrator : IDisposable
             }
         }
 
-        if (CFG.Current.Project_Enable_Auto_Load)
+        RunOnMainThread(() =>
         {
-            if (Projects.Count > 0)
+            Projects.AddRange(readProjects);
+            _existingProjectsAdded = true;
+
+            // A render snapshot run loads its own projects
+            if (CFG.Current.Project.Project_Enable_Auto_Load && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
             {
-                foreach (var projectEntry in Projects)
+                // Auto-load marks a single project (SetAsAutoLoad clears the others), so the first marked is used
+                var projectEntry = readProjects.FirstOrDefault(e => e.Descriptor.AutoSelect);
+
+                if (projectEntry != null && !IsProjectLoading)
                 {
-                    if (projectEntry.Descriptor.AutoSelect)
-                    {
-                        if (!IsProjectLoading)
-                        {
-                            await StartupProject(projectEntry);
-
-                            SelectedProject = projectEntry;
-                            SelectedProject.IsSelected = true;
-
-                            ProjectEditor.SelectedLoadedEntry = projectEntry;
-                            ProjectEditor.SelectedAvaliableEntry = projectEntry;
-
-                            ProjectEditor.ConfigureMenu.SetupForEdit(projectEntry);
-                        }
-                    }
+                    // StartupProject selects it, which also points the Project Editor at it
+                    _ = StartupProject(projectEntry);
                 }
             }
-        }
-
-        return;
+        });
     }
 
-    public void CreateProject(ProjectDescriptor newProjectDescriptor)
+    public ProjectEntry CreateProject(ProjectDescriptor newProjectDescriptor)
     {
-        var newProject = new ProjectEntry(); 
+        var newProject = new ProjectEntry();
         newProject.Descriptor = ProjectDescriptor.CreateNew(newProjectDescriptor);
+        newProject.Descriptor.ProjectName = newProject.Descriptor.ProjectName.Trim();
 
         Projects.Add(newProject);
 
@@ -232,45 +405,214 @@ public class ProjectOrchestrator : IDisposable
 
         if (!IsProjectLoading)
         {
-            _ = StartupProject(newProject);
+            // The Project Editor stays in front, its overview confirming the new project loaded
+            _ = StartupProject(newProject, null, LoadFocus.ProjectEditor);
         }
+        else
+        {
+            Smithbox.Log(this, LOC.Get("PROJECT_Setup_Create_Not_Loaded_Loading"));
+        }
+
+        return newProject;
     }
 
-    public void UpdateProject(ProjectEntry project, ProjectDescriptor newProjectDescriptor)
+    /// <summary>
+    /// Applies the edited settings to the project and saves it. The project is reloaded only if it is active.
+    /// </summary>
+    /// <remarks>
+    /// Only the settings the configuration form edits are copied, so state changed elsewhere since the form was
+    /// filled (pins, auto-load) is kept, and the form keeps its own descriptor rather than sharing the live one.
+    /// </remarks>
+    public void UpdateProject(ProjectEntry project, ProjectDescriptor editedDescriptor)
     {
-        project.Descriptor = newProjectDescriptor;
+        project.Descriptor.ApplyConfiguration(editedDescriptor);
 
         SaveProject(project);
+
+        if (!project.IsActive)
+            return;
+
+        if (IsProjectLoading)
+        {
+            Smithbox.Log(this, LOC.Get("PROJECT_Setup_Update_Deferred_Loading"));
+            return;
+        }
 
         _ = ReloadProject(project);
     }
 
-    public async Task<bool> StartupProject(ProjectEntry curProject)
+    /// <summary>
+    /// Removes a project from Smithbox. The files in its project directory are not touched.
+    /// </summary>
+    public void RemoveProject(ProjectEntry project)
     {
-        var oldProject = SelectedProject;
+        if (project == null)
+            return;
+
+        var file = Path.Combine(ProjectUtils.GetProjectsFolder(), $"{project.Descriptor.ProjectGUID}.json");
+
+        if (File.Exists(file))
+        {
+            File.Delete(file);
+        }
+
+        if (project == SelectedProject)
+        {
+            UnloadProject(project);
+        }
+        else if (project.Initialized || project.IsInitializing)
+        {
+            project.Dispose();
+        }
+
+        Projects.Remove(project);
+
+        ProjectEditor.OnProjectRemoved(project);
+    }
+
+    /// <summary>
+    /// Loads a project and selects it.
+    /// </summary>
+    /// <param name="onLoaded">Run on the main thread once the project is selected.</param>
+    /// <param name="focus">What to bring to the front once it has loaded.</param>
+    /// <returns>Whether the project loaded.</returns>
+    public Task<bool> StartupProject(ProjectEntry curProject, Action? onLoaded = null, LoadFocus focus = LoadFocus.ProjectEditor)
+    {
+        return LoadProject(curProject, CFG.Current.Project.Project_Enable_Automatic_Auto_Load_Assignment, onLoaded, focus);
+    }
+
+    /// <summary>
+    /// Loads a project that isn't in the project list, without marking it to load at startup, so nothing about it is
+    /// saved. Used by the render snapshot automation for its vanilla projects.
+    /// </summary>
+    public Task<bool> StartupTemporaryProject(ProjectEntry curProject)
+    {
+        return LoadProject(curProject, false, null, LoadFocus.FirstEditor);
+    }
+
+    /// <summary>
+    /// Reloads a project. Reloads are started from the Project Editor, which stays in front.
+    /// </summary>
+    public Task ReloadProject(ProjectEntry curProject)
+    {
+        return LoadProject(curProject, false, null, LoadFocus.ProjectEditor);
+    }
+
+    /// <summary>
+    /// Initializes a project, then selects it on the main thread.
+    /// </summary>
+    /// <remarks>
+    /// The banks load in parallel and their continuations resume on thread pool threads, while the UI reads the
+    /// selection every frame. So only the loading runs off the main thread: selecting the project is queued and
+    /// applied at the start of the next <see cref="Update"/>.
+    /// </remarks>
+    private async Task<bool> LoadProject(ProjectEntry curProject, bool assignAutoLoad, Action? onLoaded, LoadFocus focus)
+    {
+        // Checked before the open project is disposed, so a project that can't load leaves the open one in place
+        if (!curProject.ValidateForInit(out var invalidReason))
+        {
+            ShowLoadFailure(curProject, invalidReason);
+
+            return false;
+        }
 
         Smithbox.Instance.SetProgramName(curProject);
 
         CreateLegacyProjectJSON(curProject);
 
-        if (oldProject != null)
+        // Several projects can be active at once; loading one leaves the others as they are. Only a reload replaces
+        // something: Init releases the project's previous parts itself.
+        if (curProject.Initialized || curProject.IsInitializing)
         {
-            oldProject.Dispose();
+            // Deselected first, so nothing draws the project while its parts are replaced
+            if (SelectedProject == curProject)
+            {
+                SelectedProject = null;
+                curProject.IsSelected = false;
+            }
+
+            // The pools are shared by every project, so they are only cleared when no other project uses them
+            if (!Projects.Any(e => e != curProject && e.IsActive))
+            {
+                ResourceManager.ClearAllPools();
+            }
         }
 
-        IsProjectLoading = true;
+        // A full load replaces any auxiliary (comparison-only) initialization
+        curProject.IsAuxiliary = false;
 
-        SetProgress(new ProjectLoadProgress
+        IsProjectLoading = true;
+        LoadingProject = curProject;
+
+        try
         {
-            PhaseLabel = LOC.Get("PROJECT_Setup_Project_Phase_Start"),
-            StepLabel = LOC.Get("PROJECT_Setup_Project_Step_Preparing"),
-            Percent = 0f
+            LoadProgress = default;
+
+            SetProgress(new ProjectLoadProgress
+            {
+                PhaseLabel = LOC.Get("PROJECT_Setup_Project_Phase_Start"),
+                StepLabel = LOC.Get("PROJECT_Setup_Project_Step_Preparing"),
+                Percent = 0f
+            });
+
+            if (!await curProject.Init(ReportProgress))
+            {
+                ShowLoadFailure(curProject, LOC.Get("PROJECT_Load_Failed_Init"));
+
+                RunOnMainThread(() =>
+                {
+                    Smithbox.Instance.ResetProgramName();
+                    EndProjectLoad();
+                });
+
+                return false;
+            }
+        }
+        catch (Exception e)
+        {
+            // Callers don't await this, so without the catch the failure would vanish and leave the load
+            // popup open, with every further load refused
+            LogProjectLoadFailure(curProject, e);
+            ShowLoadFailure(curProject, e.Message);
+
+            RunOnMainThread(EndProjectLoad);
+
+            return false;
+        }
+
+        // Continuations run asynchronously so awaiting callers don't run inside the queue drain
+        var selected = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        RunOnMainThread(() =>
+        {
+            try
+            {
+                _loadFocus = focus;
+
+                SelectLoadedProject(curProject, assignAutoLoad);
+
+                onLoaded?.Invoke();
+
+                selected.SetResult(true);
+            }
+            catch (Exception e)
+            {
+                LogProjectLoadFailure(curProject, e);
+                ShowLoadFailure(curProject, e.Message);
+
+                selected.SetResult(false);
+            }
+            finally
+            {
+                EndProjectLoad();
+            }
         });
 
-        LoadProgress = default;
+        return await selected.Task;
+    }
 
-        await curProject.Init(ReportProgress);
-
+    private void SelectLoadedProject(ProjectEntry curProject, bool assignAutoLoad)
+    {
         foreach (var tEntry in Projects)
         {
             tEntry.IsSelected = false;
@@ -283,10 +625,12 @@ public class ProjectOrchestrator : IDisposable
         // Used for the DCX heuristic
         BinaryReaderEx.CurrentProjectType = $"{curProject.Descriptor.ProjectType}";
 
-        if (CFG.Current.Project_Enable_Automatic_Auto_Load_Assignment)
+        if (assignAutoLoad)
         {
             SetAsAutoLoad(curProject);
         }
+
+        ProjectEditor.OnProjectSelected(curProject);
 
         SetProgress(new ProjectLoadProgress
         {
@@ -295,10 +639,81 @@ public class ProjectOrchestrator : IDisposable
             Percent = 1f
         });
 
-        IsProjectLoading = false;
         FinishedProjectLoad = true;
+    }
 
-        return true;
+    private void EndProjectLoad()
+    {
+        IsProjectLoading = false;
+        LoadingProject = null;
+    }
+
+    /// <summary>
+    /// Queues an action to run on the main thread, at the start of the next <see cref="Update"/>.
+    /// </summary>
+    public void RunOnMainThread(Action action)
+    {
+        _mainThreadActions.Enqueue(action);
+    }
+
+    private void RunMainThreadActions()
+    {
+        // Only what was queued before this frame, so an action that queues another can't stall the frame
+        var count = _mainThreadActions.Count;
+
+        for (int i = 0; i < count && _mainThreadActions.TryDequeue(out var action); i++)
+        {
+            action();
+        }
+    }
+
+    // Set on the main thread; shown in a popup until dismissed
+    private string? _loadFailureMessage;
+
+    /// <summary>
+    /// Shows why a project failed to load in a popup, as well as the log.
+    /// </summary>
+    private void ShowLoadFailure(ProjectEntry curProject, string reason)
+    {
+        var message = LOC.Get("PROJECT_Load_Failed_Message", curProject.Descriptor?.ProjectName ?? "", reason ?? "");
+
+        RunOnMainThread(() => _loadFailureMessage = message);
+    }
+
+    private void DrawLoadFailureUI()
+    {
+        // After the loading popup has closed, as only one modal can be open
+        if (_loadFailureMessage == null || IsProjectLoading)
+            return;
+
+        var title = $"{LOC.Get("PROJECT_Load_Failed_Header")}##ProjectLoadFailed";
+
+        if (!ImGui.IsPopupOpen(title))
+            ImGui.OpenPopup(title);
+
+        if (ImGui.BeginPopupModal(title, ImGuiWindowFlags.AlwaysAutoResize))
+        {
+            ImGui.PushTextWrapPos(500.0f * DPI.UIScale());
+            ImGui.TextUnformatted(_loadFailureMessage);
+            ImGui.PopTextWrapPos();
+
+            ImGui.Spacing();
+
+            if (ImGui.Button($"{LOC.Get("PROJECT_Load_Failed_Dismiss")}##dismissLoadFailure"))
+            {
+                _loadFailureMessage = null;
+                ImGui.CloseCurrentPopup();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void LogProjectLoadFailure(ProjectEntry curProject, Exception e)
+    {
+        Smithbox.LogError(this,
+            $"Failed to load project \"{curProject.Descriptor?.ProjectName}\".",
+            LogPriority.High, e);
     }
 
     public void SetAsAutoLoad(ProjectEntry curProject)
@@ -319,16 +734,17 @@ public class ProjectOrchestrator : IDisposable
 
     public async Task<bool> LoadAuxiliaryProject(ProjectEntry targetProject, ProjectInitType initType, bool reloadProject)
     {
-        if (reloadProject)
+        // An active project is already fully initialized; re-initializing it for one editor would replace its editors
+        if (targetProject.IsActive)
+            return true;
+
+        if (!targetProject.Initialized)
+            targetProject.IsAuxiliary = true;
+
+        // False when the project failed to initialize (for example, its file system couldn't be set up)
+        if (reloadProject || !targetProject.Initialized)
         {
-            await targetProject.Init(ReportProgress, true, initType);
-        }
-        else
-        {
-            if (!targetProject.Initialized)
-            {
-                await targetProject.Init(ReportProgress, true, initType);
-            }
+            return await targetProject.Init(ReportProgress, true, initType);
         }
 
         return true;
@@ -336,62 +752,61 @@ public class ProjectOrchestrator : IDisposable
 
     public void UnloadProject(ProjectEntry project)
     {
-        if (SelectedProject == project)
+        var isSelected = SelectedProject == project;
+
+        if (isSelected)
             SelectedProject = null;
 
+        project.IsSelected = false;
         project.Dispose();
 
-        Smithbox.Instance.ResetProgramName();
-    }
+        // The pools are shared by every project, so they are only cleared when no other project uses them
+        var nextProject = Projects.FirstOrDefault(e => e != project && e.IsActive);
 
-    public async Task ReloadProject(ProjectEntry curProject)
-    {
-        var oldProject = SelectedProject;
-
-        Smithbox.Instance.SetProgramName(curProject);
-
-        CreateLegacyProjectJSON(curProject);
-
-        // Signal shutdown to existing project if it is loaded
-        if (oldProject != null)
+        if (nextProject == null)
         {
-            SelectedProject.Dispose();
+            ResourceManager.ClearAllPools();
         }
 
-        IsProjectLoading = true;
-
-        SetProgress(new ProjectLoadProgress
+        if (isSelected)
         {
-            PhaseLabel = LOC.Get("PROJECT_Setup_Project_Phase_Start"),
-            StepLabel = LOC.Get("PROJECT_Setup_Project_Step_Preparing"),
-            Percent = 0f
-        });
+            // Another active project takes its place, rather than leaving nothing selected
+            if (nextProject != null)
+            {
+                SelectProject(nextProject);
+            }
+            else
+            {
+                Smithbox.Instance.ResetProgramName();
+            }
+        }
+    }
 
-        LoadProgress = default;
-
-        await curProject.Init(ReportProgress);
-
+    /// <summary>
+    /// Makes an active project the one the editors show.
+    /// </summary>
+    public void SelectProject(ProjectEntry project)
+    {
         foreach (var tEntry in Projects)
         {
             tEntry.IsSelected = false;
         }
 
-        curProject.IsSelected = true;
+        project.IsSelected = true;
+        SelectedProject = project;
 
-        SelectedProject = curProject;
+        BinaryReaderEx.CurrentProjectType = $"{project.Descriptor.ProjectType}";
 
-        // Used for the DCX heuristic
-        BinaryReaderEx.CurrentProjectType = $"{curProject.Descriptor.ProjectType}";
+        Smithbox.Instance.SetProgramName(project);
 
-        SetProgress(new ProjectLoadProgress
+        // Switching to a project makes it the next startup's auto-load, as loading one does.
+        // Skipped when it already is, as SetAsAutoLoad saves every project's descriptor.
+        if (!project.Descriptor.AutoSelect)
         {
-            PhaseLabel = LOC.Get("PROJECT_Setup_Project_Phase_Complete"),
-            StepLabel = "",
-            Percent = 1f
-        });
+            SetAsAutoLoad(project);
+        }
 
-        IsProjectLoading = false;
-        FinishedProjectLoad = true;
+        ProjectEditor.OnProjectSelected(project);
     }
 
     /// <summary>
@@ -411,40 +826,52 @@ public class ProjectOrchestrator : IDisposable
 
                 var json = JsonSerializer.Serialize(legacyProjectJson, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor);
 
-                File.WriteAllText(jsonPath, json);
+                StudioCore.Application.ConfigFiles.Write(jsonPath, json);
             }
         }
     }
-    public void CreateProjectFromLegacyJson(string path)
+    public ProjectEntry? CreateProjectFromLegacyJson(string path)
     {
+        ProjectDescriptor? newProjectDescriptor = null;
+
         // Unfortunately the PinnedRows/PinnedFields have been saved as both List and Dictionary,
         // so we need to fallback to the incorrect form if the correct form fails deserialization.
+        // Only the reading is retried: creating the project twice would register it twice.
         try
         {
             var jsonText = File.ReadAllText(path);
 
-            var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor);
-
-            var newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
-
-            CreateProject(newProjectDescriptor);
-        }
-        catch (Exception)
-        {
             try
             {
-                var jsonText = File.ReadAllText(path);
+                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor)
+                    ?? throw new JsonException("The project file holds no descriptor");
 
-                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptorAlt);
-
-                var newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
-
-                CreateProject(newProjectDescriptor);
+                newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Read_Legacy_Project_FAIL", path), e);
+                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptorAlt)
+                    ?? throw new JsonException("The project file holds no descriptor");
+
+                newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
             }
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Read_Legacy_Project_FAIL", path), e);
+
+            return null;
+        }
+
+        try
+        {
+            return CreateProject(newProjectDescriptor);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Read_Legacy_Project_FAIL", path), e);
+
+            return null;
         }
     }
 
@@ -503,6 +930,7 @@ public class ProjectOrchestrator : IDisposable
 
     public void Dispose()
     {
+        GC.SuppressFinalize(this);
         if (_disposed)
             return;
 
@@ -517,6 +945,18 @@ public class ProjectOrchestrator : IDisposable
         _disposed = true;
     }
     #endregion
+}
+
+/// <summary>
+/// What is brought to the front once a project has loaded.
+/// </summary>
+public enum LoadFocus
+{
+    /// <summary>The project's first editor. Not used by default: loads keep the Project Editor in front</summary>
+    FirstEditor,
+
+    /// <summary>The Project Editor, for loads started there whose result the user wants to see</summary>
+    ProjectEditor
 }
 
 public struct ProjectLoadProgress

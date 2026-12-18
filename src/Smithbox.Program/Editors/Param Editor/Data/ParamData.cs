@@ -1,10 +1,12 @@
-﻿using SoulsFormats;
+﻿using Andre.Formats;
+using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Logger;
 using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -108,11 +110,11 @@ public class ParamData : IDisposable
 
         if (!paramEnumsTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the PARAM enums.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_ParamEnums_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the PARAM enums.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_ParamEnums_PASS"));
         }
 
         // Secondary Language Options
@@ -121,11 +123,11 @@ public class ParamData : IDisposable
 
         if (!secondaryLanguageOptionsTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the PARAM language options.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_RowImportLanguage_PASS"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the PARAM language options.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_RowImportLanguage_FAIL"));
         }
 
         // Graph Annotations
@@ -134,11 +136,11 @@ public class ParamData : IDisposable
 
         if (!graphLegendsTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Graph annotations.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_GraphAnnotations_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Graph annotations.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_GraphAnnotations_PASS"));
         }
 
         // Row FMG Annotations
@@ -147,11 +149,11 @@ public class ParamData : IDisposable
 
         if (!rowFmgAnnotationTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Row FMG annotations.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_RowFmgAnnotations_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Graph annotations.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_RowFmgAnnotations_PASS"));
         }
 
         // Icon Configurations
@@ -160,37 +162,29 @@ public class ParamData : IDisposable
 
         if (!iconConfigTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Icon Configuration data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_IconConfiguration_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Icon Configuration data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_IconConfiguration_PASS"));
         }
 
         // Table Param List
         Task<bool> tableParamTask = SetupTableParamList();
         bool tableParamTaskResult = await tableParamTask;
 
-        if (!tableParamTaskResult)
+        if (tableParamTaskResult)
         {
-            //Smithbox.LogError(this, $"[Param Editor] Failed to setup table param list.");
-        }
-        else
-        {
-            Smithbox.Log(this, $"[Param Editor] Setup the Table Param list.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_TableParamList_PASS"));
         }
 
         // Table Group Names
         Task<bool> tableGroupNameTask = SetupTableGroupNames();
         bool tableGroupNameTaskResult = await tableGroupNameTask;
 
-        if (!tableGroupNameTaskResult)
+        if (tableGroupNameTaskResult)
         {
-            // Smithbox.LogError(this, $"[Param Editor] Failed to setup table group name bank.");
-        }
-        else
-        {
-            Smithbox.Log(this, $"[Param Editor] Setup the Table Group Name data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_TableGroupNames_PASS"));
         }
 
         // Game Offsets (per project)
@@ -199,11 +193,11 @@ public class ParamData : IDisposable
 
         if (!gameOffsetResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Param Memory Offset data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_ParamReloaderOffsets_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Param Memory Offset data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_ParamReloaderOffsets_PASS"));
         }
 
         // Param Categories (per project)
@@ -212,11 +206,11 @@ public class ParamData : IDisposable
 
         if (!paramCategoryResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Param Categories data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_ParamCategories_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Param Categories data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_ParamCategories_PASS"));
         }
 
         // Commutative Param Groups (per project)
@@ -225,11 +219,11 @@ public class ParamData : IDisposable
 
         if (!commutativeParamGroupResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Commutative Param Groups data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_CommutativeParamGroups_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Commutative Param Groups data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_CommutativeParamGroups_PASS"));
         }
 
         // Field Reference Groups
@@ -238,11 +232,11 @@ public class ParamData : IDisposable
 
         if (!groupRefTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Group Reference data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_FieldReferenceGroups_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Group Reference data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_FieldReferenceGroups_PASS"));
         }
 
         // Field Layouts
@@ -251,11 +245,11 @@ public class ParamData : IDisposable
 
         if (!fieldLayoutsTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Field Layout data.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_FieldLayouts_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Field Layout data.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_FieldLayouts_PASS"));
         }
 
 
@@ -265,11 +259,11 @@ public class ParamData : IDisposable
 
         if (!primaryBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup the Primary Bank.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_PrimaryBank_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Primary Bank.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_PrimaryBank_PASS"));
         }
 
         // Vanilla Bank
@@ -278,17 +272,29 @@ public class ParamData : IDisposable
 
         if (!vanillaBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup Vanilla Bank.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_VanillaBank_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Param Editor] Setup the Vanilla Bank.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_VanillaBank_PASS"));
+
+            // Param Upgrader: keep a copy of the game's regulation while no diff leads on from its version
+            try
+            {
+                var snapshot = Upgrader.RegulationHistory.For(Project)?.TrySnapshot(VanillaBank.ParamVersion);
+                if (snapshot != null)
+                    Smithbox.Log(this, LOC.Get("PARAM_Upgrader_Log_Snapshot_Taken", ParamUtils.ParseRegulationVersion(VanillaBank.ParamVersion)));
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogWarning(this, LOC.Get("PARAM_Upgrader_Log_Snapshot_Failed"), e);
+            }
         }
 
         switch (Project.Descriptor.ProjectType)
         {
             case ProjectType.DES:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_DES)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_DES)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
@@ -296,7 +302,7 @@ public class ParamData : IDisposable
 
             case ProjectType.DS1:
             case ProjectType.DS1R:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_DS1)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_DS1)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
@@ -304,42 +310,42 @@ public class ParamData : IDisposable
 
             case ProjectType.DS2:
             case ProjectType.DS2S:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_DS2)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_DS2)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
                 break;
 
             case ProjectType.BB:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_BB)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_BB)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
                 break;
 
             case ProjectType.DS3:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_DS3)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_DS3)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
                 break;
 
             case ProjectType.ER:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_ER)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_ER)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
                 break;
 
             case ProjectType.AC6:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_AC6)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_AC6)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
                 break;
 
             case ProjectType.NR:
-                if (CFG.Current.ParamEditor_Stripped_Row_Name_Load_NR)
+                if (CFG.Current.ParamEditor.ParamEditor_Stripped_Row_Name_Load_NR)
                 {
                     RowNameHelper.RowNameRestore(Project);
                 }
@@ -353,7 +359,11 @@ public class ParamData : IDisposable
 
     public async Task<bool> SetupAuxBank(ProjectEntry targetProject, bool reloadProject)
     {
-        await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.ParamEditorOnly, reloadProject);
+        if (!await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.ParamEditorOnly, reloadProject))
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", targetProject.Descriptor.ProjectName));
+            return false;
+        }
 
         // Pass in the target project's filesystem,
         // so we fill it with the param data from that project
@@ -364,7 +374,7 @@ public class ParamData : IDisposable
 
         if (!auxBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to setup Aux PARAM Bank for {targetProject.Descriptor.ProjectName}.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", targetProject.Descriptor.ProjectName));
         }
 
         if (AuxBanks.ContainsKey(targetProject.Descriptor.ProjectName))
@@ -376,7 +386,11 @@ public class ParamData : IDisposable
             AuxBanks.Add(targetProject.Descriptor.ProjectName, newAuxBank);
         }
 
-        Smithbox.Log(this, $"[Param Editor] Setup Aux PARAM Bank for {targetProject.Descriptor.ProjectName}.");
+        // The new bank has no diffs yet (against primary or vanilla). Callers used to rely on the next param click,
+        // which re-diffed everything.
+        RequestFullDiffRefresh(true);
+
+        Smithbox.Log(this, LOC.Get("PARAM_Data_Setup_AuxBank_PASS", targetProject.Descriptor.ProjectName));
 
         return true;
     }
@@ -406,7 +420,7 @@ public class ParamData : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to deseralize {f} as PARAMDEF", e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_ParamDef", f), e);
             }
         }
 
@@ -432,12 +446,12 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize Param Type Info: {paramTypeInfoPath}", e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_ParamTypeInfo", paramTypeInfoPath), e);
                 }
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to read Param Type Info: {paramTypeInfoPath}", e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Read_ParamTypeInfo", paramTypeInfoPath), e);
             }
         }
 
@@ -447,49 +461,314 @@ public class ParamData : IDisposable
     // For the project meta switch
     public async void ReloadMeta()
     {
-        Task<bool> paramMetaTask = SetupParamMeta();
-        bool paramMetaTaskResult = await paramMetaTask;
+        bool paramMetaTaskResult;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            paramMetaTaskResult = await SetupParamMeta();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Reload_Param_Meta_FAIL"), e);
+            return;
+        }
 
         if (paramMetaTaskResult)
         {
-            Smithbox.Log(this, $"[Param Editor] Reloaded PARAM meta.");
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Reload_Param_Meta_PASS"));
         }
         else
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to reload PARAM meta.");
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Reload_Param_Meta_FAIL"));
         }
     }
 
+    #region Diff Refresh
+    // The diff caches drive the modified-row colours and the "modified" searches.
+    //
+    // Edits mark their params in ParamDirtyTracker. Once a frame, UpdateDiffRefresh (UI thread) takes those marks,
+    // snapshots the rows of just those params, and re-diffs them on a worker. Everything is re-diffed only on the
+    // first refresh, when a bank has been replaced, or when asked for (an aux bank load, a merge, a delta import).
+    // This used to re-diff every param of every bank, twice, after each undo, redo, paste or param click, and the
+    // worker enumerated live row lists the UI thread was changing.
+
+    private readonly object _diffRequestLock = new();
+    private bool _diffFullRequested = true;
+    private bool _diffAuxVanillaRequested = false;
+    private ParamBank _diffBaselinePrimary;
+    private ParamBank _diffBaselineVanilla;
+    private int _diffTaskRunning = 0;
+
+    /// <summary>
+    /// One param of one bank to re-diff, with row snapshots taken on the UI thread
+    /// </summary>
+    private sealed class DiffItem
+    {
+        public ParamBank Bank;
+        public string Key;
+        public bool IntoVanillaCache;
+        public Param.Row[] Rows;
+        public Param.Row[] OtherRows;
+        public HashSet<Param.Row> Result;
+    }
+
+    private sealed class DiffJob
+    {
+        public bool Full;
+        public List<DiffItem> Items = new();
+    }
+
+    /// <summary>
+    /// Kept for the existing callers. Edits are picked up by <see cref="UpdateDiffRefresh"/> from their dirty marks,
+    /// so a plain call needs nothing more. <paramref name="checkAuxVanillaDiff"/> asks for a full refresh, including
+    /// the aux banks' own diffs against vanilla (used after an aux bank load or a merge).
+    /// </summary>
     public void RefreshParamDifferenceCacheTask(bool checkAuxVanillaDiff = false)
     {
-        // Refresh diff cache
-        TaskManager.LiveTask task = new(
-            "paramEditor_refreshDifferenceCache",
-            "[Param Editor]",
-            "Difference cache between param banks has been refreshed.",
-            "Difference cache refresh has failed.",
-            TaskManager.RequeueType.Repeat,
-            true,
-            LogPriority.Low,
-            () => RefreshAllParamDiffCaches(checkAuxVanillaDiff)
-        );
-
-        TaskManager.Run(task);
+        if (checkAuxVanillaDiff)
+        {
+            RequestFullDiffRefresh(true);
+        }
     }
 
-
-    public void RefreshAllParamDiffCaches(bool checkAuxVanillaDiff)
+    /// <summary>
+    /// Re-diff every param on the next frame. Safe to call from any thread.
+    /// </summary>
+    public void RequestFullDiffRefresh(bool includeAuxVanillaDiff)
     {
-        PrimaryBank.RefreshPrimaryDiffCaches(true);
-        VanillaBank.RefreshVanillaDiffCaches();
-
-        foreach (KeyValuePair<string, ParamBank> bank in AuxBanks)
+        lock (_diffRequestLock)
         {
-            bank.Value.RefreshAuxDiffCaches(checkAuxVanillaDiff);
+            _diffFullRequested = true;
+            _diffAuxVanillaRequested |= includeAuxVanillaDiff;
+        }
+    }
+
+    /// <summary>
+    /// Called once a frame from the Param Editor (UI thread). Starts a refresh for the params changed since the
+    /// last one, or a full refresh if one is due. Does nothing while a refresh is still running: the marks wait
+    /// for the next frame after it.
+    /// </summary>
+    public void UpdateDiffRefresh()
+    {
+        if (PrimaryBank?.Params == null || VanillaBank?.Params == null)
+            return;
+
+        if (Volatile.Read(ref _diffTaskRunning) == 1)
+            return;
+
+        bool full;
+        bool auxVanilla;
+
+        lock (_diffRequestLock)
+        {
+            full = _diffFullRequested
+                || _diffBaselinePrimary != PrimaryBank
+                || _diffBaselineVanilla != VanillaBank;
+
+            auxVanilla = _diffAuxVanillaRequested;
         }
 
-        CacheBank.ClearCaches();
+        // Taken either way: a full refresh covers them too
+        var stale = ParamDirtyTracker.TakeDiffStaleParams();
+
+        List<string> keys = null;
+
+        if (!full)
+        {
+            if (stale.Count == 0)
+                return;
+
+            keys = stale
+                .Select(p => PrimaryBank.GetKeyForParam(p))
+                .Where(k => k != null)
+                .Distinct()
+                .ToList();
+
+            if (keys.Count == 0)
+                return;
+        }
+
+        lock (_diffRequestLock)
+        {
+            if (full)
+            {
+                _diffFullRequested = false;
+                _diffAuxVanillaRequested = false;
+                _diffBaselinePrimary = PrimaryBank;
+                _diffBaselineVanilla = VanillaBank;
+            }
+        }
+
+        var job = BuildDiffJob(full, auxVanilla, keys);
+
+        Volatile.Write(ref _diffTaskRunning, 1);
+
+        Task.Run(() =>
+        {
+            try
+            {
+                RunDiffJob(job);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, $"{LOC.Get("SYS_Header")} {LOC.Get("PARAM_Data_Task_Refresh_Diff_Cache_FAIL")}", e);
+
+                // Try again from scratch next frame
+                RequestFullDiffRefresh(auxVanilla);
+            }
+            finally
+            {
+                Volatile.Write(ref _diffTaskRunning, 0);
+            }
+        });
     }
+
+    /// <summary>
+    /// Re-diffs every param now, on the calling thread (used by the param upgrader, which needs the result
+    /// straight away)
+    /// </summary>
+    public void RefreshAllParamDiffCaches(bool checkAuxVanillaDiff)
+    {
+        if (PrimaryBank?.Params == null || VanillaBank?.Params == null)
+            return;
+
+        ParamDirtyTracker.TakeDiffStaleParams();
+
+        lock (_diffRequestLock)
+        {
+            _diffFullRequested = false;
+            _diffBaselinePrimary = PrimaryBank;
+            _diffBaselineVanilla = VanillaBank;
+        }
+
+        RunDiffJob(BuildDiffJob(true, checkAuxVanillaDiff, null));
+    }
+
+    /// <summary>
+    /// Lists the param diffs to compute, with row snapshots. Call on the UI thread (or while nothing edits the
+    /// params). <paramref name="keys"/> is the changed params; null with <paramref name="full"/> means every param.
+    /// <list type="bullet">
+    /// <item>primary bank, vanilla cache: primary rows that differ from vanilla</item>
+    /// <item>vanilla bank, primary cache: vanilla rows that differ from primary</item>
+    /// <item>each aux bank, primary cache: aux rows that differ from primary</item>
+    /// <item>each aux bank, vanilla cache (only when asked for): aux rows that differ from vanilla. Edits to the
+    /// primary bank don't change these, so a normal refresh leaves them alone.</item>
+    /// </list>
+    /// </summary>
+    private DiffJob BuildDiffJob(bool full, bool auxVanilla, List<string> keys)
+    {
+        var job = new DiffJob { Full = full };
+        var snapshots = new Dictionary<(ParamBank, string), Param.Row[]>();
+
+        Param.Row[] Snapshot(ParamBank bank, string key)
+        {
+            if (bank?.Params == null || !bank.Params.TryGetValue(key, out var param) || param == null)
+                return null;
+
+            if (!snapshots.TryGetValue((bank, key), out var rows))
+            {
+                rows = param.Rows.ToArray();
+                snapshots[(bank, key)] = rows;
+            }
+
+            return rows;
+        }
+
+        void Add(ParamBank bank, string key, bool intoVanillaCache, ParamBank otherBank)
+        {
+            var rows = Snapshot(bank, key);
+
+            if (rows == null)
+                return;
+
+            job.Items.Add(new DiffItem
+            {
+                Bank = bank,
+                Key = key,
+                IntoVanillaCache = intoVanillaCache,
+                Rows = rows,
+                OtherRows = Snapshot(otherBank, key)
+            });
+        }
+
+        var primaryKeys = full ? PrimaryBank.Params.Keys.ToList() : keys;
+
+        foreach (var key in primaryKeys)
+        {
+            Add(PrimaryBank, key, true, VanillaBank);
+        }
+
+        foreach (var key in full ? VanillaBank.Params.Keys.ToList() : primaryKeys)
+        {
+            Add(VanillaBank, key, false, PrimaryBank);
+        }
+
+        foreach (var aux in AuxBanks.Values.ToList())
+        {
+            if (aux?.Params == null)
+                continue;
+
+            foreach (var key in full ? aux.Params.Keys.ToList() : primaryKeys)
+            {
+                Add(aux, key, false, PrimaryBank);
+
+                if (auxVanilla)
+                {
+                    Add(aux, key, true, VanillaBank);
+                }
+            }
+        }
+
+        return job;
+    }
+
+    /// <summary>
+    /// Computes the job's diffs (in parallel; each only reads its snapshots) and publishes them, one cache swap per
+    /// bank and cache
+    /// </summary>
+    private void RunDiffJob(DiffJob job)
+    {
+        Parallel.ForEach(job.Items, item =>
+        {
+            item.Result = ParamBank.ComputeParamDiff(item.Rows, item.OtherRows);
+        });
+
+        foreach (var bankItems in job.Items.GroupBy(i => i.Bank))
+        {
+            Dictionary<string, HashSet<Param.Row>> vanillaUpdates = null;
+            Dictionary<string, HashSet<Param.Row>> primaryUpdates = null;
+
+            foreach (var item in bankItems)
+            {
+                if (item.IntoVanillaCache)
+                {
+                    vanillaUpdates ??= new();
+                    vanillaUpdates[item.Key] = item.Result;
+                }
+                else
+                {
+                    primaryUpdates ??= new();
+                    primaryUpdates[item.Key] = item.Result;
+                }
+            }
+
+            bankItems.Key.PublishDiffCaches(vanillaUpdates, primaryUpdates, job.Full);
+        }
+
+        // Only the Param Editor's cached lists depend on the diffs, so leave the other editors' caches alone
+        var paramEditor = Project.Handler.ParamEditor;
+
+        if (paramEditor != null)
+        {
+            CacheBank.RemoveCache(paramEditor);
+        }
+        else
+        {
+            CacheBank.ClearCaches();
+        }
+    }
+    #endregion
 
     public ParamMeta GetParamMeta(PARAMDEF def)
     {
@@ -505,7 +784,7 @@ public class ParamData : IDisposable
 
     public ParamAnnotationEntry GetParamAnnotations(string paramType)
     {
-        var curLangString = CFG.Current.ParamEditor_Annotation_Language;
+        var curLangString = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
         var curLang = ParamAnnotationLanguages.Languages.FirstOrDefault(e => e.Name == curLangString);
 
         if (curLang == null)
@@ -545,15 +824,34 @@ public class ParamData : IDisposable
         }
     }
 
+    public ParamFieldMeta GetParamFieldMeta(ParamMeta curMeta, string internalFieldName)
+    {
+        if (curMeta != null && curMeta.Fields != null && curMeta.Fields.Any(e => e.Key.InternalName == internalFieldName))
+        {
+            return curMeta.Fields.FirstOrDefault(e => e.Key.InternalName == internalFieldName).Value;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     public async Task<bool> SetupParamMeta()
     {
         await Task.Yield();
 
         var rootMetaDir = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project), "Param Meta");
 
+#if DEBUG
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+        {
+            rootMetaDir = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Param Meta");
+        }
+#endif
+
         var projectMetaDir = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project), "Param Meta");
 
-        if (CFG.Current.Param_Editor_Enable_Param_Meta_Override)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Meta_Override)
         {
             CreateProjectParamMeta();
         }
@@ -566,7 +864,7 @@ public class ParamData : IDisposable
 
             try
             {
-                if(CFG.Current.Param_Editor_Enable_Param_Meta_Override)
+                if(CFG.Current.ParamEditor.Param_Editor_Enable_Param_Meta_Override)
                 {
                     meta.XmlDeserialize(Path.Join(projectMetaDir, fName), pdef);
                 }
@@ -579,7 +877,7 @@ public class ParamData : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to deseralize {fName} as PARAMMETA", e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_PARAM_META", fName), e);
             }
         }
 
@@ -588,7 +886,7 @@ public class ParamData : IDisposable
 
     public async Task<bool> SetupParamAnnotations()
     {
-        await Task.Yield();
+        await Task.Yield(); 
 
         ParamAnnotationLanguages = new();
 
@@ -597,14 +895,14 @@ public class ParamData : IDisposable
 
         if (Path.Exists(sourcefile))
         {
-            var file = File.ReadAllText(sourcefile);
+            var file = await File.ReadAllTextAsync(sourcefile);
             try
             {
                 ParamAnnotationLanguages = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationLanguages);
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param annotation languages: {file}", LogPriority.High, e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Languages", file), LogPriority.High, e);
             }
         }
         else
@@ -627,11 +925,18 @@ public class ParamData : IDisposable
 
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Annotations", lang.Folder);
 
+#if DEBUG
+            if (CFG.Current.Developer.Developer_Enable_Tools)
+            {
+                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Param Annotations", lang.Folder);
+            }
+#endif
+
             if (Path.Exists(sourceFolder))
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationEntry);
@@ -643,7 +948,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param annotation entry: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Entry", file), LogPriority.High, e);
                     }
                 }
             }
@@ -664,14 +969,14 @@ public class ParamData : IDisposable
 
         if (Path.Exists(sourcefile))
         {
-            var file = File.ReadAllText(sourcefile);
+            var file = await File.ReadAllTextAsync(sourcefile);
             try
             {
                 RowImportLanguages = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamImportLanguages);
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param import languages: {file}", LogPriority.High, e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_Name_Import_Languages", file), LogPriority.High, e);
             }
         }
         else
@@ -694,7 +999,7 @@ public class ParamData : IDisposable
 
         Enums = new();
 
-        if (CFG.Current.Param_Editor_Enable_Param_Enum_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Enum_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Enums");
@@ -703,7 +1008,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
@@ -715,21 +1020,27 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param enum entry: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Param_Enum_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Enum_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Enums");
 
+#if DEBUG
+            if (CFG.Current.Developer.Developer_Enable_Tools)
+            {
+                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Param Enums");
+            }
+#endif
             if (Path.Exists(sourceFolder))
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
@@ -741,7 +1052,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param enum entry: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry", file), LogPriority.High, e);
                     }
                 }
             }
@@ -757,7 +1068,7 @@ public class ParamData : IDisposable
 
         GraphAnnotations = new();
 
-        if (CFG.Current.Param_Editor_Enable_Graph_Annotation_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Graph Annotations");
@@ -766,7 +1077,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(projectFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -774,12 +1085,12 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize graph annotation groups: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Graph_Annotation", file), LogPriority.High, e);
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Graph_Annotation_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Graph Annotations");
 
@@ -787,7 +1098,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(sourceFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -795,7 +1106,7 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize graph annotation groups: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Graph_Annotation", file), LogPriority.High, e);
                 }
             }
         }
@@ -808,7 +1119,7 @@ public class ParamData : IDisposable
 
         RowFmgAnnotations = new();
 
-        if (CFG.Current.Param_Editor_Enable_Row_FMG_Annotation_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Row FMG Annotations");
@@ -817,7 +1128,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(projectFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -825,20 +1136,27 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize row FMG annotations: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation", file), LogPriority.High, e);
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Row_FMG_Annotation_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Row FMG Annotations");
+
+#if DEBUG
+            if (CFG.Current.Developer.Developer_Enable_Tools)
+            {
+                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Row FMG Annotations");
+            }
+#endif
 
             if (Path.Exists(sourceFolder))
             {
                 var fileName = Path.Combine(sourceFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -846,7 +1164,7 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize row FMG annotation groups: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation", file), LogPriority.High, e);
                 }
             }
         }
@@ -860,7 +1178,7 @@ public class ParamData : IDisposable
 
         IconConfigurations = new();
 
-        if (CFG.Current.Param_Editor_Enable_Icon_Configuration_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Icon_Configuration_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Icon Configurations");
@@ -869,7 +1187,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.IconConfigurationEntry);
@@ -881,21 +1199,27 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize icon configuration group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Icon_Configuration", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Icon_Configuration_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Icon_Configuration_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Icon Configurations");
+#if DEBUG
+            if (CFG.Current.Developer.Developer_Enable_Tools)
+            {
+                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Icon Configurations");
+            }
+#endif
 
             if (Path.Exists(sourceFolder))
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.IconConfigurationEntry);
@@ -907,7 +1231,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize icon configuration group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Icon_Configuration", file), LogPriority.High, e);
                     }
                 }
             }
@@ -928,7 +1252,7 @@ public class ParamData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamReloaderOffsetEntry);
@@ -940,7 +1264,7 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param reloader offset data: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Reloader_Offsets", file), LogPriority.High, e);
                 }
             }
         }
@@ -954,7 +1278,7 @@ public class ParamData : IDisposable
 
         ParamCategories = new();
 
-        if (CFG.Current.Param_Editor_Enable_Param_Category_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Category_Addition)
         {
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Categories");
 
@@ -962,7 +1286,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
@@ -974,13 +1298,13 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param category group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Categories", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Param_Category_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Category_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Categories");
 
@@ -988,7 +1312,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
@@ -1000,7 +1324,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param category group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Categories", file), LogPriority.High, e);
                     }
                 }
             }
@@ -1015,7 +1339,7 @@ public class ParamData : IDisposable
 
         ParamCommutativityGroups = new();
 
-        if (CFG.Current.Param_Editor_Enable_Param_Commutativity_Group_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Commutativity_Group_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Commutativity Groups");
@@ -1024,7 +1348,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCommutativityEntry);
@@ -1036,13 +1360,13 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param commutativity group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Commutative_Groups", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Param_Commutativity_Group_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Commutativity_Group_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Commutativity Groups");
 
@@ -1050,7 +1374,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCommutativityEntry);
@@ -1062,7 +1386,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize param commutativity group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Commutative_Groups", file), LogPriority.High, e);
                     }
                 }
             }
@@ -1077,7 +1401,7 @@ public class ParamData : IDisposable
 
         FieldReferenceGroups = new();
 
-        if (CFG.Current.Param_Editor_Enable_Param_Field_Reference_Group_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Field_Reference_Group_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Field Reference Groups");
@@ -1086,7 +1410,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldReferenceGroup);
@@ -1098,13 +1422,13 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize field reference group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Field_Reference_Group", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Param_Field_Reference_Group_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Field_Reference_Group_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Field Reference Groups");
 
@@ -1112,7 +1436,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldReferenceGroup);
@@ -1124,7 +1448,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize field reference group: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Field_Reference_Group", file), LogPriority.High, e);
                     }
                 }
             }
@@ -1139,7 +1463,7 @@ public class ParamData : IDisposable
 
         FieldLayouts = new();
 
-        if (CFG.Current.Param_Editor_Enable_Field_Layout_Addition)
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Field_Layout_Addition)
         {
             // Build project-local first, so it takes precedence over the base versions
             var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Field Layouts");
@@ -1148,7 +1472,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldLayout);
@@ -1160,13 +1484,13 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize field layout: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Field_Layouts", file), LogPriority.High, e);
                     }
                 }
             }
         }
 
-        if (!CFG.Current.Param_Editor_Enable_Param_Field_Layout_Override)
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Field_Layout_Override)
         {
             var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Field Layouts");
 
@@ -1174,7 +1498,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldLayout);
@@ -1186,7 +1510,7 @@ public class ParamData : IDisposable
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, $"[Param Editor] Failed to deserialize field layout: {file}", LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Field_Layouts", file), LogPriority.High, e);
                     }
                 }
             }
@@ -1199,7 +1523,7 @@ public class ParamData : IDisposable
     {
         await Task.Yield();
 
-        var lang = CFG.Current.ParamEditor_Import_Language;
+        var lang = CFG.Current.ParamEditor.ParamEditor_Import_Language;
         var srcDir = Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project), "Param Table Names", lang);
 
         if (!Directory.Exists(srcDir))
@@ -1230,7 +1554,7 @@ public class ParamData : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, $"[Param Editor] Failed to load {file} for table group name import during Base Store step.", e);
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Table_Group_Load", file), e);
             }
         }
 
@@ -1257,7 +1581,7 @@ public class ParamData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Param Editor] Failed to load {file} for table group name import during Project Store step.", e);
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Table_Group_Load_Project", file), e);
                 }
             }
         }
@@ -1315,7 +1639,8 @@ public class ParamData : IDisposable
         var srcFile = Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project), "Table Params.json");
         var projFile = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox", "Project", "Table Params.json");
 
-        if (Directory.Exists(projFile))
+        // A file, so File.Exists (Directory.Exists was always false, so the project override never loaded)
+        if (File.Exists(projFile))
         {
             srcFile = projFile;
         }
@@ -1341,7 +1666,7 @@ public class ParamData : IDisposable
         }
         catch (Exception e)
         {
-            Smithbox.LogError(this, $"[Param Editor] Failed to load table param list.", e);
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Table_Param_List"), e);
         }
 
         return true;
@@ -1420,6 +1745,7 @@ public class ParamData : IDisposable
         ParamReloaderOffsets = null;
         ParamCategories = null;
         ParamCommutativityGroups = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }

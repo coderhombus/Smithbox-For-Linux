@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <lv01_BorderDist />
+    <lv01_PlayDist />
+    <lv12_BorderDist />
+    <lv12_PlayDist />
+    <textureLod />
+  </Field>
+</PARAMMETA>

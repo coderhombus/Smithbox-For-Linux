@@ -1,5 +1,4 @@
 using Andre.Formats;
-using Octokit;
 using StudioCore.Application;
 using System;
 using System.Collections.Generic;
@@ -14,7 +13,7 @@ public static class ParamUtils
     /// <summary>
     ///     Map related params.
     /// </summary>
-    public static List<string> DS2MapParamlist = new()
+    public static readonly List<string> DS2MapParamlist = new()
     {
         "demopointlight",
         "demospotlight",
@@ -33,7 +32,7 @@ public static class ParamUtils
         "treasureboxparam"
     };
 
-    public static List<string> SystemParamPrefixes_ER = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_ER = new List<string>()
     {
         "CameraFadeParam",
         "CommonSystemParam",
@@ -43,22 +42,28 @@ public static class ParamUtils
         "SoundCommonSystemParam"
     };
 
-    public static List<string> SystemParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_AC6 = new List<string>()
     {
         "CameraFadeParam"
     };
 
-    public static List<string> GraphicsParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> GraphicsParamPrefixes_AC6 = new List<string>()
     {
         "GraphicsConfig"
     };
 
-    public static List<string> EventParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> GraphicsParamPrefixes_SDT = new List<string>()
+    {
+        "GraphicsConfig",
+        "Gconfig_"
+    };
+
+    public static readonly List<string> EventParamPrefixes_AC6 = new List<string>()
     {
         "EFID"
     };
 
-    public static List<string> SystemParamPrefixes_NR = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_NR = new List<string>()
     {
         "CameraFadeParam",
         "CommonSystemParam",
@@ -68,9 +73,42 @@ public static class ParamUtils
         "SoundCommonSystemParam"
     };
 
-    public static List<string> EventParamPrefixes_NR = new List<string>()
+    public static readonly List<string> EventParamPrefixes_NR = new List<string>()
     {
         "EFID"
+    };
+
+    public static readonly List<string> SystemParamPrefixes_DB = new List<string>()
+    {
+        "CameraFadeParam",
+        "DefaultKeyAssign",
+        "GameKey",
+        "KeyRepeat",
+        "MenuOffscrRendParam",
+        "MenuViewParam",
+        "ReverbAuxSendBusParam",
+        "SoundCommonSystemParam",
+        "SoundPerfParam"
+    };
+
+    public static readonly List<string> GraphicsParamPrefixes_DB = new List<string>()
+    {
+        "Gconfig_AAQuality",
+        "Gconfig_DecalQuality",
+        "Gconfig_DLSS",
+        "Gconfig_DOFQuality",
+        "Gconfig_EffectQuality",
+        "Gconfig_LightingQuality",
+        "Gconfig_MipLodBias",
+        "Gconfig_MotionBlurQuality",
+        "Gconfig_ReflectionQuality",
+        "Gconfig_ShaderQuality",
+        "Gconfig_ShadowQuality",
+        "Gconfig_SSAOQuality",
+        "Gconfig_TextureFilterQuality",
+        "Gconfig_VolumetricEffectQuality",
+        "Gconfig_WaterQuality",
+        "GraphicsConfig_ver2",
     };
 
     public static bool IsSystemParamTouched(ProjectEntry project, ParamBank bank)
@@ -85,7 +123,7 @@ public static class ParamUtils
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -98,7 +136,7 @@ public static class ParamUtils
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -111,7 +149,20 @@ public static class ParamUtils
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+
+                        if (primary.Any())
+                            return true;
+                    }
+                }
+            }
+            if (project.Descriptor.ProjectType is ProjectType.DB or ProjectType.DB_NT)
+            {
+                foreach (var entry in ParamUtils.SystemParamPrefixes_DB)
+                {
+                    if (key.Contains(entry))
+                    {
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -129,13 +180,36 @@ public static class ParamUtils
         {
             var key = param.Key;
 
+            if (project.Descriptor.ProjectType is ProjectType.SDT)
+            {
+                foreach (var entry in ParamUtils.GraphicsParamPrefixes_SDT)
+                {
+                    if (key.Contains(entry) && bank.VanillaDiffCache.GetValueOrDefault(key, null) is { } primary && primary.Any())
+                        return true;
+                }
+            }
+
             if (project.Descriptor.ProjectType is ProjectType.AC6)
             {
                 foreach (var entry in ParamUtils.GraphicsParamPrefixes_AC6)
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+
+                        if (primary.Any())
+                            return true;
+                    }
+                }
+            }
+
+            if (project.Descriptor.ProjectType is ProjectType.DB or ProjectType.DB_NT)
+            {
+                foreach (var entry in ParamUtils.GraphicsParamPrefixes_DB)
+                {
+                    if (key.Contains(entry))
+                    {
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -159,7 +233,7 @@ public static class ParamUtils
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -172,7 +246,7 @@ public static class ParamUtils
                 {
                     if (key.Contains(entry))
                     {
-                        HashSet<int> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
+                        HashSet<Param.Row> primary = bank.VanillaDiffCache.GetValueOrDefault(key, null);
 
                         if (primary.Any())
                             return true;
@@ -483,7 +557,7 @@ public static class ParamUtils
         {
             var cell = field.Value;
 
-            if(cell.Value != null)
+            if (cell.Value != null)
             {
                 value = cell.Value.ToString();
             }
@@ -512,11 +586,11 @@ public static class ParamUtils
 
     public static bool HasDeveloperRowNames(ProjectEntry curProject)
     {
-        var dir = Path.Combine(AppContext.BaseDirectory, 
+        var dir = Path.Combine(AppContext.BaseDirectory,
             "Assets", "PARAM",
             ProjectUtils.GetGameDirectory(curProject), "Developer Row Names");
 
-        if(Directory.Exists(dir))
+        if (Directory.Exists(dir))
         {
             return true;
         }
@@ -526,7 +600,7 @@ public static class ParamUtils
 
     public static bool IsFxrString(string value)
     {
-        if(value.StartsWith("f"))
+        if (value.StartsWith("f"))
         {
             return true;
         }

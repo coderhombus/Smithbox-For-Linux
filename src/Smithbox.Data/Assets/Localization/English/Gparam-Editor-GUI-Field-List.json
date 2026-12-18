@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_FieldList_Header",
+      "Text": "Fields"
+    },
+    {
+      "Key": "GPARAM_FieldList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_FieldList_Empty_Selectable",
+      "Text": " Empty"
+    },
+    {
+      "Key": "GPARAM_FieldList_Empty_Selectable_TT",
+      "Text": "Right-click to add missing fields."
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Add_Header",
+      "Text": "Add"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Add_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Delete_Action",
+      "Text": "Delete"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Delete_Action_TT",
+      "Text": "Delete the selected field."
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Copy_Key_Action",
+      "Text": "Copy Key"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Copy_Key_Action_TT",
+      "Text": "Copy the field key to the clipboard."
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Copy_Name_Action",
+      "Text": "Copy Name"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Copy_Name_Action_TT",
+      "Text": "Copy the field name to the clipboard."
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Target_Header",
+      "Text": "Quick Target"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Target_In_Local_Search",
+      "Text": "Target in Local Search"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Target_In_Local_Search_TT",
+      "Text": "Fill the Local Search with this field, to find it in the selected file."
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Target_In_Global_Search",
+      "Text": "Target in Global Search"
+    },
+    {
+      "Key": "GPARAM_FieldList_Context_Target_In_Global_Search_TT",
+      "Text": "Fill the Global Search with this field, to find it in every file in the project."
+    },
+    {
+      "Key": "GPARAM_FieldList_Fields_To_Add_Header",
+      "Text": "Fields to Add"
+    },
+    {
+      "Key": "GPARAM_FieldList_Fields_To_Add_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_FieldList_Field_Submit",
+      "Text": "Submit"
+    },
+    {
+      "Key": "GPARAM_FieldList_Fields_To_Add_Toggle_All",
+      "Text": "Toggle All"
+    },
+    {
+      "Key": "GPARAM_FieldList_Fields_To_Add_Toggle_All_TT",
+      "Text": "Tick every field, or untick all of them if all are ticked."
+    }
+  ]
+}

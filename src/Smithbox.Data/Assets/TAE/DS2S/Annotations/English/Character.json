@@ -1,0 +1,126 @@
+{
+  "Events": [
+    {
+      "ID": 201,
+      "Event": "Event201",
+      "Fields": [
+        {
+          "Field": "ID",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "DummyPolyID",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk10",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 2200,
+      "Event": "Event2200",
+      "Fields": [
+        {
+          "Field": "ID",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 2202,
+      "Event": "ShootBullet",
+      "Fields": [
+        {
+          "Field": "BulletID",
+          "Name": "",
+          "Description": "The Bullet row to fire."
+        }
+      ]
+    },
+    {
+      "ID": 2301,
+      "Event": "Event2301",
+      "Fields": [
+        {
+          "Field": "ID1",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "ID2",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 110210,
+      "Event": "Event110210",
+      "Fields": []
+    },
+    {
+      "ID": 111000,
+      "Event": "Event111000",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 111400,
+      "Event": "Event111400",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 120200,
+      "Event": "Event120200",
+      "Fields": []
+    },
+    {
+      "ID": 270001,
+      "Event": "Event270001",
+      "Fields": []
+    },
+    {
+      "ID": 280100,
+      "Event": "SetChrTurnRate?",
+      "Fields": [
+        {
+          "Field": "TurnRate?",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    }
+  ]
+}

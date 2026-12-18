@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.TextEditor;
@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace StudioCore.Editors.TextEditor;
 
-public class TextEditorView
+public class TextEditorView : IEditorView
 {
     public TextEditorScreen Editor;
     public ProjectEntry Project;
@@ -36,10 +36,14 @@ public class TextEditorView
     public TextEntryCreatorTool TextEntryCreator;
     public TextExporterModal TextExportModal;
     public TextDuplicatePopup TextDuplicatePopup;
+    public TextDeleteConfirmPopup TextDeleteConfirmPopup;
+    public TextBulkEditPopup TextBulkEditPopup;
 
     public FmgExporter FmgExporter;
     public FmgImporter FmgImporter;
     public FmgDumper FmgDumper;
+
+    public TextFindMenu TextFindMenu;
 
     public TextEditorView(TextEditorScreen editor, ProjectEntry project, int imguiId)
     {
@@ -62,15 +66,86 @@ public class TextEditorView
         TextEntryCreator = new TextEntryCreatorTool(this, Project);
         TextExportModal = new TextExporterModal(this, Project);
         TextDuplicatePopup = new TextDuplicatePopup(this, Project);
+        TextDeleteConfirmPopup = new TextDeleteConfirmPopup(this, Project);
+        TextBulkEditPopup = new TextBulkEditPopup(this, Project);
 
         FmgExporter = new FmgExporter(this, Project);
         FmgImporter = new FmgImporter(this, Project);
 
         FmgDumper = new FmgDumper(this, Project);
+
+        TextFindMenu = new TextFindMenu(this, Project);
+    }
+
+    /// <summary>
+    /// Undo the last action, then select what it changed.
+    /// </summary>
+    public void UndoAndReveal()
+    {
+        if (!ActionManager.CanUndo())
+            return;
+
+        var target = TextActionTargetUtils.GetFirstTarget(ActionManager.PeekUndoAction());
+        var countBefore = ActionManager.UndoCount;
+
+        ActionManager.UndoAction();
+
+        // Only reveal if the undo actually ran (the execution guard can refuse it)
+        if (ActionManager.UndoCount < countBefore)
+            Selection.RevealTarget(target);
+    }
+
+    /// <summary>
+    /// Redo the last undone action, then select what it changed.
+    /// </summary>
+    public void RedoAndReveal()
+    {
+        if (!ActionManager.CanRedo())
+            return;
+
+        var target = TextActionTargetUtils.GetFirstTarget(ActionManager.PeekRedoAction());
+        var countBefore = ActionManager.UndoCount;
+
+        ActionManager.RedoAction();
+
+        if (ActionManager.UndoCount > countBefore)
+            Selection.RevealTarget(target);
+    }
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Container List over the File List on the left, then the
+    /// Text Entries and the Text Content as columns, and the Tools window on the right. Once the layout exists it is
+    /// left alone. Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###textEditor_...", so they
+    /// dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.25f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.22f, out var leftId, out var entriesContentsId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.5f, out var containersId, out var filesId);
+        DockLayout.Split(entriesContentsId, ImGuiDir.Left, 0.6f, out var entriesId, out var contentsId);
+
+        DockLayout.Dock($"###textEditor_ContainerList_{viewIndex}", containersId);
+        DockLayout.Dock($"###textEditor_FileList_{viewIndex}", filesId);
+        DockLayout.Dock($"###textEditor_TextEntryList_{viewIndex}", entriesId);
+        DockLayout.Dock($"###textEditor_TextContents_{viewIndex}", contentsId);
+        DockLayout.Dock($"###textEditor_ToolWindow_{viewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
     }
 
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
+        // Text Merge builds its plan on a worker; the result is applied here, on the UI thread
+        ToolView.TextMerge.ProcessPending();
+
+        // Each panel sets the focus context (which decides what Delete, Ctrl+D, Insert
+        // and Alt+D act on) when it is the focused window, i.e. the one last clicked
+        // or tabbed into. It used to follow the mouse hover, so shortcuts changed target
+        // as the mouse crossed panels.
         // Container List
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditorView);
@@ -79,7 +154,7 @@ public class TextEditorView
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
 
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.TextEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
@@ -98,7 +173,7 @@ public class TextEditorView
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
 
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.TextEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
@@ -117,7 +192,7 @@ public class TextEditorView
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
 
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.TextEditor_EntryList);
                 Editor.ViewHandler.ActiveView = this;
@@ -136,7 +211,7 @@ public class TextEditorView
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
 
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.TextEditor_EntryContents);
                 Editor.ViewHandler.ActiveView = this;
@@ -147,28 +222,36 @@ public class TextEditorView
 
         ImGui.End();
 
-        // Tools
-        ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
-        ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TEXT_Window_Tools")}###textEditor_ToolWindow_{viewIndex}", GUI.GetMainWindowFlags()))
+        if (CFG.Current.Interface.Interface_TextEditor_ToolWindow)
         {
-            var width = ImGui.GetContentRegionAvail().X;
-            var height = ImGui.GetContentRegionAvail().Y;
-
-            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            // Tools
+            ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditorView);
+            if (ImGui.Begin($@"{LOC.Get("TEXT_Window_Tools")}###textEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
             {
-                FocusManager.SetFocus(EditorFocusContext.TextEditor_Tools);
-                Editor.ViewHandler.ActiveView = this;
+                var width = ImGui.GetContentRegionAvail().X;
+                var height = ImGui.GetContentRegionAvail().Y;
+
+                if (ImGui.IsWindowFocused(ImGuiFocusedFlags.ChildWindows))
+                {
+                    FocusManager.SetFocus(EditorFocusContext.TextEditor_Tools);
+                    Editor.ViewHandler.ActiveView = this;
+                }
+
+                ToolView.Display();
             }
 
-            ToolView.Display();
+            ImGui.End();
         }
-
-        ImGui.End();
 
         TextEntryCreator.Display();
         TextDuplicatePopup.Display();
+        TextDeleteConfirmPopup.Display();
+        TextBulkEditPopup.Display();
         FmgImporter.OnGui();
         FmgExporter.OnGui();
+
+        TextFindMenu.Shortcut();
+        TextFindMenu.Display();
     }
 }

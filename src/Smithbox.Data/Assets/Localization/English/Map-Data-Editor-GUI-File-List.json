@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_ON",
+      "Text": "Load from Cache"
+    },
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_OFF",
+      "Text": "Load from File"
+    },
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_TT",
+      "Text": "Choose whether to reload a map each time an entry is selected, or to cache the load and reuse it for later selections.\n\nCurrent Mode:\n{0}"
+    }
+  ]
+}

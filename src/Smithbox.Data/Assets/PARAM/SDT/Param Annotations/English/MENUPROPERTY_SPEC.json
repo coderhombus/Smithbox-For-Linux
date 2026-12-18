@@ -2,37 +2,37 @@
   "Param": "MENUPROPERTY_SPEC",
   "Type": "MENUPROPERTY_SPEC",
   "Name": "MENUPROPERTY_SPEC",
-  "Description": null,
+  "Description": "Properties shown in the item, equipment and status panels. The row ID is the property ID the game fills with a value (MenuPropertyLayoutParam places it); the row sets its caption, icon, comparison and number format.",
   "Fields": [
     {
       "Field": "CaptionTextID",
-      "Name": "",
-      "Description": ""
+      "Name": "Caption Text ID",
+      "Description": "Menu text shown as the property's label. 0 or less: no label. A layout row's own Caption Text ID overrides it."
     },
     {
       "Field": "IconID",
-      "Name": "",
-      "Description": ""
+      "Name": "Icon ID",
+      "Description": "Icon shown beside the property. -1: no icon."
     },
     {
       "Field": "RequiredPropertyID",
-      "Name": "",
-      "Description": ""
+      "Name": "Required Property ID",
+      "Description": "Makes this value a requirement: it is shown as not met when it is greater than the value of this property. 0: not a requirement."
     },
     {
       "Field": "CompareType",
-      "Name": "",
-      "Description": ""
+      "Name": "Compare Type",
+      "Description": "How the value is judged when two items are compared."
     },
     {
       "Field": "FormatType",
-      "Name": "",
-      "Description": ""
+      "Name": "Format Type",
+      "Description": "How the value is written as text (number format, decimals, or a value table)."
     },
     {
       "Field": "AdhocCaption",
-      "Name": "",
-      "Description": ""
+      "Name": "Adhoc Caption",
+      "Description": "The developer comment left for this element."
     }
   ]
 }

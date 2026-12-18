@@ -1238,7 +1238,7 @@
       <SortID>30103</SortID>
     </Field>
     
-    <Field Def="u8 unknown_0x17c_5:1" FirstVersion="11210015" />
+    <Field Def="u8 isDisableGet:1" FirstVersion="11210015" />
     <Field Def="u8 quickMatchReplenish:1" FirstVersion="11210015" />
     <Field Def="u8 isWeaponCatalyst:1" FirstVersion="11210015" />
     
@@ -1926,7 +1926,7 @@
       <Maximum>999</Maximum>
       <SortID>9050</SortID>
     </Field>
-    <Field Def="f32 vsPlayerDmgCorrectRate_Disease = 1" FirstVersion="10210038">
+    <Field Def="f32 vsPlayerDmgCorrectRate_Disease = 1" FirstVersion="10100175">
       <DisplayName>対プレイヤー 疫病ダメージ補正倍率</DisplayName>
       <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
       <DisplayFormat>%0.3f</DisplayFormat>
@@ -1935,7 +1935,7 @@
       <Increment>0.001</Increment>
       <SortID>7810</SortID>
     </Field>
-    <Field Def="f32 vsPlayerDmgCorrectRate_Curse = 1" FirstVersion="10210038">
+    <Field Def="f32 vsPlayerDmgCorrectRate_Curse = 1" FirstVersion="10100175">
       <DisplayName>対プレイヤー 呪ダメージ補正倍率</DisplayName>
       <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
       <DisplayFormat>%0.3f</DisplayFormat>
@@ -1945,9 +1945,20 @@
       <SortID>7830</SortID>
     </Field>
     
-    <Field Def="dummy8 pad_old[8]" FirstVersion="10210038" RemovedVersion="11210015" />
+    <Field Def="dummy8 pad_old[8]" FirstVersion="10100175" RemovedVersion="11210015" />
     
-    <Field Def="u8 restrictSpecialSwordArt" FirstVersion="11210015" />
+    <Field Def="u8 isThrowingWep:1" FirstVersion="11210015">
+      <DisplayName>投擲武器か？</DisplayName>
+      <Enum>EQUIP_BOOL</Enum>
+      <Description>投擲武器か？</Description>
+      <Maximum>1</Maximum>
+      <SortID>1951</SortID>
+    </Field>
+    <Field Def="dummy8 pad2:7" FirstVersion="11210015">
+      <DisplayName>pad</DisplayName>
+      <Description>pad</Description>
+      <SortID>100003</SortID>
+    </Field>
     
     <Field Def="dummy8 pad[7]" FirstVersion="11210015">
       <Description>pad</Description>

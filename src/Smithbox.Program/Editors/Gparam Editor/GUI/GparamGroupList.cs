@@ -39,30 +39,99 @@ public class GparamGroupList
 
     public void DisplayHeader()
     {
-        GUI.SimpleHeader("Groups", "");
+        GUI.TitleHeader(
+            LOC.Get("GPARAM_GroupList_Header"),
+            LOC.Get("GPARAM_GroupList_Header_TT"));
 
-        // Search
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild("GparamGroupSearchSection", searchHeight, ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("GparamGroupSearchSection");
 
-        EditorFilters.DisplayListFilter("gparamEditor_GroupList",
+        CogMenu();
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("gparamEditor_GroupList",
             ref GroupListFilter, ref ExactGroupListFilter);
 
         ImGui.SameLine();
+        EditorQuickBar.ClearSearch("gparamGroupListSearchClear", ref GroupListFilter);
 
-        if (ImGui.Button($"{Icons.Bars}##emptyGroupToggle"))
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    // Set by the quick bar's Add: the add menu is opened from the list, where its popup lives
+    private bool OpenAddPopup = false;
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("gparamGroupListCogMenu"))
+            return;
+
+        var data = View.Selection.GetSelectedGparam();
+
+        // Add: pick which groups to add
+        if (ImGui.BeginMenu($"{LOC.Get("GPARAM_GroupList_Context_Add_Header")}##gparamGroupCogAdd", CanAddGroups()))
         {
-            CFG.Current.GparamEditor_Group_List_Display_Empty_Group = !CFG.Current.GparamEditor_Group_List_Display_Empty_Group;
+            AddGroupMenu(data);
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Add_Header_TT"));
+
+        // Add All Missing
+        if (EditorQuickBar.MenuItem("GPARAM_Groups_Add_All_Missing", "gparamGroupCogAddAll",
+            LOC.Get("GPARAM_Groups_Add_All_Missing_TT"), CanAddGroups()))
+        {
+            AddGroupsShortcut();
         }
 
-        var emptyGroupMode = "Displaying empty groups.";
-        if (!CFG.Current.GparamEditor_Group_List_Display_Empty_Group)
+        // Delete
+        if (EditorQuickBar.MenuItem("GPARAM_Groups_Delete", "gparamGroupCogDelete",
+            LOC.Get("GPARAM_Groups_Delete_TT"), CanDeleteGroups(), InputManager.GetHint(KeybindID.Delete)))
         {
-            emptyGroupMode = "Hiding empty groups.";
+            DeleteGroupsShortcut();
         }
-        GUI.Tooltip($"Toggle the display of empty groups.\nCurrent Mode: {emptyGroupMode}");
 
-        ImGui.EndChild();
+        ImGui.Separator();
+
+        // Copy, Paste, Paste Special, Export to File, Import from File
+        View.ToolView.DataTransferTool.Commands.ContextMenuItems(GparamTransferKind.Group);
+
+        ImGui.Separator();
+
+        // Empty Groups
+        EditorQuickBar.Checkbox("GPARAM_GroupList_Empty_Groups_Toggle_Show", "gparamGroupCogEmpty",
+            ref CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Empty_Group,
+            "PREF_GparamEditor_Group_List_Display_Empty_Group_TT");
+
+        // Descriptions
+        EditorQuickBar.Checkbox("PREF_GparamEditor_Group_List_Display_Descriptions", "gparamGroupCogDescriptions",
+            ref CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Descriptions,
+            "PREF_GparamEditor_Group_List_Display_Descriptions_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        // Add
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "gparamGroupAddQuick",
+            LOC.Get("GPARAM_GroupList_Context_Add_Header_TT"), CanAddGroups()))
+        {
+            OpenAddPopup = true;
+        }
+
+        // Delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "gparamGroupDeleteQuick",
+            LOC.Get("GPARAM_Groups_Delete_TT"), CanDeleteGroups()))
+        {
+            DeleteGroupsShortcut();
+        }
+
+        // Copy, Paste
+        View.ToolView.DataTransferTool.Commands.QuickBarButtons(GparamTransferKind.Group, "gparamGroup");
     }
 
     private void DisplayGroupList()
@@ -78,36 +147,79 @@ public class GparamGroupList
             return;
 
         // Available groups
+        var shownCount = 0;
+
         for (int i = 0; i < data.Params.Count; i++)
         {
             var curGroup = data.Params[i];
 
-            DisplayGroupSelectable(fileEntry, data, curGroup, i);
+            if (DisplayGroupSelectable(fileEntry, data, curGroup, i))
+                shownCount++;
         }
 
-        if(data.Params.Count == 0)
+        // With no rows, there would be nowhere to right-click to add groups: e.g. when every group is empty and empty
+        // groups are hidden, or the search matches nothing
+        if (shownCount == 0)
         {
             DisplayDummySelectable(fileEntry, data);
         }
 
+        // Opened here, not in the header, so the popup ID matches the one DisplayAddPopup begins
+        if (OpenAddPopup)
+        {
+            OpenAddPopup = false;
+            ImGui.OpenPopup(AddPopupId);
+        }
+
+        DisplayAddPopup(data);
+
         Shortcuts(data, group);
     }
 
-    private void DisplayGroupSelectable(FileDictionaryEntry fileEntry, GPARAM data, Param group, int index)
+    private const string AddPopupId = "##gparamGroupAddPopup";
+
+    /// <summary>
+    /// The add menu, opened at the mouse by the Add key
+    /// </summary>
+    private void DisplayAddPopup(GPARAM data)
     {
+        if (ImGui.BeginPopup(AddPopupId))
+        {
+            AddGroupMenu(data);
+
+            ImGui.EndPopup();
+        }
+    }
+
+    /// <summary>
+    /// Returns whether the row was shown (it may be hidden by the search or the empty group toggle)
+    /// </summary>
+    private bool DisplayGroupSelectable(FileDictionaryEntry fileEntry, GPARAM data, Param group, int index)
+    {
+        if (group == null)
+            return false;
+
         var selected = index == View.Selection._selectedParamGroupIndex;
         var groupName = GetGroupName(group);
         var groupDesc = GetGroupDescription(group);
 
         if (!DisplayEmptyGroup(group))
-            return;
+            return false;
 
-        var isMatch = EditorFilters.IsMatch(GroupListFilter, group.Name, ExactGroupListFilter, groupName);
+        var isMatch = EditorFilters.IsMatch(GroupListFilter, group.Name, ExactGroupListFilter, () => View.VanillaCompare.GroupStatus(fileEntry, group), groupName);
 
         if (!isMatch)
-            return;
+            return false;
 
         ImGui.BeginGroup();
+
+        // Groups with fields the viewport's renderer reads say so in their tooltip; the text colour is always the
+        // vanilla state (modified / added against the game's file)
+        var isRendered = CFG.Current.GparamEditor.GparamEditor_Highlight_Viewport_Fields &&
+                         View.ViewportWindow.LightingBank.IsRenderedGroup(group.Key);
+
+        var vanillaStatus = View.VanillaCompare.GroupStatus(fileEntry, group);
+        var coloured = VanillaMarkers.PushColour(vanillaStatus);
 
         // Group row
         if (ImGui.Selectable($@" {groupName}##{group.Key}", selected))
@@ -116,12 +228,38 @@ public class GparamGroupList
             View.FieldListView.InvalidateAddOptions();
         }
 
-        if (CFG.Current.GparamEditor_Group_List_Display_Descriptions)
+        // Scroll to a group jumped to from a tool
+        if (selected && View.Selection.FocusGroup)
         {
-            if (groupDesc != "")
-            {
-                GUI.Tooltip(groupDesc);
-            }
+            View.Selection.FocusGroup = false;
+            ImGui.SetScrollHereY(0.5f);
+        }
+
+        // Right-click selects the row too, so its context menu opens on it
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && !selected)
+        {
+            View.Selection.SetGparamGroup(index, group);
+            View.FieldListView.InvalidateAddOptions();
+        }
+
+        VanillaMarkers.PopColour(coloured);
+
+        var tooltip = CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Descriptions ? groupDesc : "";
+
+        if (isRendered)
+        {
+            var note = LOC.Get("GPARAM_GroupList_Shown_In_Viewport");
+            tooltip = tooltip != "" ? $"{tooltip}\n\n{note}" : note;
+        }
+
+        if (coloured && VanillaMarkers.TooltipText(vanillaStatus) is { } vanillaNote)
+        {
+            tooltip = tooltip != "" ? $"{tooltip}\n\n{vanillaNote}" : vanillaNote;
+        }
+
+        if (tooltip != "")
+        {
+            GUI.Tooltip(tooltip);
         }
 
         // Arrow Selection
@@ -143,100 +281,90 @@ public class GparamGroupList
         ImGui.EndGroup();
 
         ContextMenu(fileEntry, data, group, index);
+
+        return true;
     }
 
     private void DisplayDummySelectable(FileDictionaryEntry fileEntry, GPARAM data)
     {
         ImGui.BeginGroup();
 
-        if (ImGui.Selectable($@" Empty##addGroupDummy"))
+        if (ImGui.Selectable($@"{LOC.Get("GPARAM_GroupList_Empty_Selectable")}##addGroupDummy"))
         {
 
         }
-        GUI.Tooltip("Right-click to add missing groups.");
+        GUI.Tooltip(LOC.Get("GPARAM_GroupList_Empty_Selectable_TT"));
 
         ImGui.EndGroup();
 
         DummyContextMenu(fileEntry, data);
     }
 
-    private string OverrideFileName = "";
-
     private void ContextMenu(FileDictionaryEntry fileEntry, GPARAM data, GPARAM.Param group, int index)
     {
         var groupIndex = View.Selection._selectedParamGroupIndex;
-        bool overwrite = CFG.Current.GparamEditor_Data_Import_Overwrite;
 
         if (index != groupIndex)
             return;
 
-        if (ImGui.BeginPopupContextItem($"Options##Gparam_Group_Context"))
+        if (ImGui.BeginPopupContextItem($"##Gparam_Group_Context"))
         {
             // Add
-            if (ImGui.BeginMenu("Add"))
+            if (ImGui.BeginMenu($"{LOC.Get("GPARAM_GroupList_Context_Add_Header")}##addHeader"))
             {
                 AddGroupMenu(data);
 
                 ImGui.EndMenu();
             }
+            GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Add_Header_TT"));
 
             // Delete
-            if (ImGui.Selectable("Delete"))
+            if (ImGui.Selectable($"{LOC.Get("GPARAM_GroupList_Context_Delete_Action")}##deleteAction"))
             {
                 DeleteGroups(data, new List<GPARAM.Param>() { group });
             }
-            GUI.Tooltip("Delete the selected group.");
+            GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Delete_Action_TT"));
 
             ImGui.Separator();
 
-            if (ImGui.Selectable("Import"))
-            {
-                View.ToolView.DataTransferTool.ImportGroup(Project, View, fileEntry, data, group);
-            }
-            GUI.Tooltip("Import a GPARAM Group json to overwrite this entry.");
-
-            if (ImGui.BeginMenu("Export"))
-            {
-                ImGui.InputText("##overrideFilename", ref OverrideFileName, 255);
-                GUI.Tooltip("Define the filename for the exported GPARAM Group file.");
-
-                if (ImGui.Selectable("Export File"))
-                {
-                    View.ToolView.DataTransferTool.ExportGroupFile(fileEntry, data, group, OverrideFileName);
-                }
-
-                ImGui.EndMenu();
-            }
-            GUI.Tooltip("Export this currently selected GPARAM Group to JSON.");
+            // Copy, Paste, Paste Special, Export to File, Import from File
+            View.ToolView.DataTransferTool.Commands.ContextMenuItems(GparamTransferKind.Group);
 
             ImGui.Separator();
 
-            if (ImGui.MenuItem("Copy Key"))
+            // Copy Key
+            if (ImGui.MenuItem($"{LOC.Get("GPARAM_GroupList_Context_Copy_Key_Action")}##copyKey"))
             {
                 ImGui.SetClipboardText(group.Key);
             }
+            GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Copy_Key_Action_TT"));
 
-            if (ImGui.MenuItem("Copy Name"))
+            // Copy Name
+            if (ImGui.MenuItem($"{LOC.Get("GPARAM_GroupList_Context_Copy_Name_Action")}##copyName"))
             {
                 var groupName = GetGroupName(group);
                 ImGui.SetClipboardText(groupName);
             }
+            GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Copy_Name_Action_TT"));
 
             ImGui.Separator();
 
-            if (ImGui.BeginMenu("Target"))
+            // Quick Target
+            if (ImGui.BeginMenu($"{LOC.Get("GPARAM_GroupList_Context_Target_Header")}##targetHeader"))
             {
-                if (ImGui.Selectable("Quick Edit"))
+                // Target in Local Search
+                if (ImGui.Selectable($"{LOC.Get("GPARAM_GroupList_Context_Target_In_Local_Search")}##localSearchTarget"))
                 {
-                    View.QuickEditHandler.UpdateGroupFilter(group.Key);
+                    View.ToolView.LocalSearchTool.TargetGroup(group.Key);
                 }
-                GUI.Tooltip("Add this group to the Group Filter in the Quick Edit window.");
+                GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Target_In_Local_Search_TT"));
 
-                if (ImGui.Selectable("Data Finder"))
+                // Target in Global Search
+                if (ImGui.Selectable($"{LOC.Get("GPARAM_GroupList_Context_Target_In_Global_Search")}##globalSearchTarget"))
                 {
-                    View.ToolView.DataFinder.UpdateGroupFilter(group.Key);
+                    View.ToolView.GlobalSearchTool.TargetGroup(group.Key);
                 }
-                GUI.Tooltip("Add this group to the Group Filter in the Data Finder window.");
+                GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Target_In_Global_Search_TT"));
 
                 ImGui.EndMenu();
             }
@@ -247,10 +375,15 @@ public class GparamGroupList
 
     private void DummyContextMenu(FileDictionaryEntry fileEntry, GPARAM data)
     {
-        if (ImGui.BeginPopupContextItem($"Options##Gparam_Group_Context"))
+        if (ImGui.BeginPopupContextItem($"##Gparam_Group_Context"))
         {
             // Add
             AddGroupMenu(data);
+
+            ImGui.Separator();
+
+            // Paste, Paste Special: copied groups go into the file even when no group is shown
+            View.ToolView.DataTransferTool.Commands.PasteMenuItems();
 
             ImGui.EndPopup();
         }
@@ -260,31 +393,20 @@ public class GparamGroupList
     {
         if (FocusManager.IsFocus(EditorFocusContext.GparamEditor_GroupList))
         {
-            // Add
-            if (InputManager.IsPressed(KeybindID.Add))
+            // Add: open the add menu, to pick which groups to add (Edit > Groups adds all of them)
+            if (InputManager.IsPressed(KeybindID.Add) && CanAddGroups())
             {
-                PopulateAddOptions();
-
-                for (int i = 0; i < AddOptions.Count; i++)
-                {
-                    var curOption = AddOptions[i];
-                    var curAnnotation = curOption.Annotation;
-
-                    // Ignore existing groups, we only want to allow adding missing groups
-                    if (data.Params.Any(e => e.Key == curAnnotation.ID))
-                        continue;
-
-                    curOption.ToAdd = true;
-                }
-
-                AddNewGroups(data, AddOptions);
+                ImGui.OpenPopup(AddPopupId);
             }
 
             // Delete
             if (InputManager.IsPressed(KeybindID.Delete))
             {
-                DeleteGroups(data, new List<GPARAM.Param>() { entry });
+                DeleteGroupsShortcut();
             }
+
+            // Copy, Paste
+            View.ToolView.DataTransferTool.Commands.Shortcuts(GparamTransferKind.Group);
         }
     }
 
@@ -318,7 +440,7 @@ public class GparamGroupList
 
     private bool DisplayEmptyGroup(GPARAM.Param entry)
     {
-        if (!CFG.Current.GparamEditor_Group_List_Display_Empty_Group)
+        if (!CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Empty_Group)
         {
             foreach (var fieldEntry in entry.Fields)
             {
@@ -336,7 +458,12 @@ public class GparamGroupList
         return false;
     }
 
-    private List<GroupAddEntry> AddOptions = null;
+    private List<GroupAddEntry> AddOptions = new();
+
+    // The annotation language the add options were built for, so they are rebuilt if it changes
+    private string AddOptionsLanguage = null;
+    private bool AddOptionsBuilt = false;
+
     public void AddGroupMenu(GPARAM data)
     {
         PopulateAddOptions();
@@ -345,23 +472,26 @@ public class GparamGroupList
 
         ImGui.BeginChild("##addGroupList", listSize);
 
-        GUI.SimpleHeader("Groups to Add", "");
+        GUI.SimpleHeader(
+            LOC.Get("GPARAM_GroupList_Groups_To_Add_Header"),
+            LOC.Get("GPARAM_GroupList_Groups_To_Add_Header_TT"));
 
-        if (ImGui.Selectable("Toggle All"))
+        // Toggle All: ticks every missing group, or unticks them all if they all are ticked already
+        // (flipping each one would leave a mixed set mixed)
+        var missingOptions = AddOptions
+            .Where(e => !data.Params.Any(p => p != null && p.Key == e.Annotation.ID))
+            .ToList();
+
+        if (ImGui.Selectable($"{LOC.Get("GPARAM_GroupList_Groups_To_Add_Toggle_All")}##toggleAll", false, ImGuiSelectableFlags.NoAutoClosePopups))
         {
-            for (int i = 0; i < AddOptions.Count; i++)
+            var tickAll = missingOptions.Any(e => !e.ToAdd);
+
+            foreach (var option in missingOptions)
             {
-                var curOption = AddOptions[i];
-
-                var curAnnotation = curOption.Annotation;
-
-                // Ignore existing groups, we only want to allow adding missing groups
-                if (data.Params.Any(e => e.Key == curAnnotation.ID))
-                    continue;
-
-                curOption.ToAdd = !curOption.ToAdd;
+                option.ToAdd = tickAll;
             }
         }
+        GUI.Tooltip(LOC.Get("GPARAM_GroupList_Groups_To_Add_Toggle_All_TT"));
 
         for (int i = 0; i < AddOptions.Count; i++)
         {
@@ -371,16 +501,17 @@ public class GparamGroupList
             var curAnnotation = curOption.Annotation;
 
             // Ignore existing groups, we only want to allow adding missing groups
-            if (data.Params.Any(e => e.Key == curAnnotation.ID))
+            if (data.Params.Any(e => e != null && e.Key == curAnnotation.ID))
                 continue;
 
-            ImGui.Checkbox($"{curAnnotation.Name}", ref curState);
+            // The ID keeps two annotations with the same display name apart
+            ImGui.Checkbox($"{curAnnotation.Name}##{curAnnotation.ID}", ref curState);
             if(ImGui.IsItemDeactivatedAfterEdit())
             {
                 curOption.ToAdd = curState;
             }
 
-            if (CFG.Current.GparamEditor_Group_List_Display_Descriptions)
+            if (CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Descriptions)
             {
                 var desc = "";
 
@@ -396,50 +527,61 @@ public class GparamGroupList
 
         ImGui.EndChild();
 
-        if(ImGui.Selectable("Submit"))
+        // Submit
+        if(ImGui.Selectable($"{LOC.Get("GPARAM_GroupList_Field_Submit")}##submitAction"))
         {
             AddNewGroups(data, AddOptions);
         }
     }
 
+    /// <summary>
+    /// Build the add options from the annotations, once per annotation language.
+    /// Always leaves a list behind: empty if the language has no annotations.
+    /// </summary>
     private void PopulateAddOptions()
     {
-        // We only ever build the add options once.
-        if (AddOptions == null)
+        var language = CFG.Current.GparamEditor.GparamEditor_Annotation_Language;
+
+        if (AddOptionsBuilt && AddOptionsLanguage == language)
+            return;
+
+        AddOptionsBuilt = true;
+        AddOptionsLanguage = language;
+        AddOptions = new();
+
+        var potentialGroups = Project.Handler.GparamData.Annotations.Entries.FirstOrDefault(e => e.Key.Name == language);
+
+        if (potentialGroups.Value == null)
+            return;
+
+        var options = potentialGroups.Value.Params.Where(e => e.IsObsolete == false).ToList();
+        foreach (var optEntry in options)
         {
-            var potentialGroups = Project.Handler.GparamData.Annotations.Entries.FirstOrDefault(e => e.Key.Name == CFG.Current.GparamEditor_Annotation_Language);
+            var addEntry = new GroupAddEntry();
+            addEntry.Annotation = optEntry;
+            addEntry.ToAdd = false;
 
-            if (potentialGroups.Value == null)
-                return;
-
-            AddOptions = new();
-
-            var options = potentialGroups.Value.Params.Where(e => e.IsObsolete == false).ToList();
-            foreach (var optEntry in options)
-            {
-                var addEntry = new GroupAddEntry();
-                addEntry.Annotation = optEntry;
-                addEntry.ToAdd = false;
-
-                AddOptions.Add(addEntry);
-            }
+            AddOptions.Add(addEntry);
         }
-
     }
 
     public void AddNewGroups(GPARAM data, List<GroupAddEntry> groups)
     {
-        var newGroups = groups.Where(e => e.ToAdd == true).ToList();
+        if (data == null)
+            return;
 
         var entries = new List<GparamAnnotationEntry>();
 
-        foreach(var entry in newGroups)
+        foreach(var entry in groups)
         {
-            if(entry.ToAdd)
-            {
-                var annotationEntry = entry.Annotation;
-                entries.Add(annotationEntry);
-            }
+            if (!entry.ToAdd)
+                continue;
+
+            // A tick left over from another file can name a group this file already has
+            if (data.Params.Any(e => e != null && e.Key == entry.Annotation.ID))
+                continue;
+
+            entries.Add(entry.Annotation);
         }
 
         AddGroups(data, entries);
@@ -453,18 +595,50 @@ public class GparamGroupList
 
     public void AddGroups(GPARAM data, List<GparamAnnotationEntry> entries)
     {
+        // Nothing to add: don't put an empty action on the undo stack or mark the file as modified
+        if (data == null || entries == null || entries.Count == 0)
+            return;
+
         var action = new AddGroupAction(Project, data, entries);
         View.ActionManager.ExecuteAction(action);
     }
 
     public void DeleteGroups(GPARAM data, List<GPARAM.Param> entries)
     {
-        var action = new DeleteGroupAction(Project, data, entries);
+        if (data == null || entries == null)
+            return;
+
+        // Only groups actually in the file: a null or stale target would be re-inserted by the undo
+        var targets = entries.Where(e => e != null && data.Params.Contains(e)).ToList();
+
+        if (targets.Count == 0)
+            return;
+
+        var action = new DeleteGroupAction(Project, data, targets);
         View.ActionManager.ExecuteAction(action);
+    }
+
+    /// <summary>
+    /// A file is selected, so there is somewhere to add missing groups to
+    /// </summary>
+    public bool CanAddGroups()
+    {
+        return View.Selection.GetSelectedGparam() != null;
+    }
+
+    /// <summary>
+    /// A group is selected and still in its file
+    /// </summary>
+    public bool CanDeleteGroups()
+    {
+        return View.Selection.GetSelectedGparam() != null && View.Selection.GetSelectedGroup() != null;
     }
 
     public void AddGroupsShortcut()
     {
+        if (!CanAddGroups())
+            return;
+
         var data = View.Selection.GetSelectedGparam();
 
         PopulateAddOptions();
@@ -475,7 +649,7 @@ public class GparamGroupList
             var curAnnotation = curOption.Annotation;
 
             // Ignore existing groups, we only want to allow adding missing groups
-            if (data.Params.Any(e => e.Key == curAnnotation.ID))
+            if (data.Params.Any(e => e != null && e.Key == curAnnotation.ID))
                 continue;
 
             curOption.ToAdd = true;
@@ -486,6 +660,9 @@ public class GparamGroupList
 
     public void DeleteGroupsShortcut()
     {
+        if (!CanDeleteGroups())
+            return;
+
         var data = View.Selection.GetSelectedGparam();
         var group = View.Selection.GetSelectedGroup();
 

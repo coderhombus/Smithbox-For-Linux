@@ -19,8 +19,18 @@ public static class RowNameHelper
     #region Row Name Import
     public static async void ImportRowNames(ProjectEntry project, ParamBank bank, string language, string filepath = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask(project, bank, language, filepath, "");
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask(project, bank, language, filepath, "");
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Imported_Names_FAIL"), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -35,8 +45,18 @@ public static class RowNameHelper
 
     public static async void ImportRowNamesForParam(ProjectEntry project, ParamBank bank, string language, string targetParam = "", string filepath = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask(project, bank, language, filepath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask(project, bank, language, filepath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Imported_Specific_Names_FAIL", targetParam), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -83,7 +103,7 @@ public static class RowNameHelper
             {
                 try
                 {
-                    var filestring = File.ReadAllText(sourceFile);
+                    var filestring = await File.ReadAllTextAsync(sourceFile);
 
                     RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
 
@@ -105,7 +125,7 @@ public static class RowNameHelper
             {
                 try
                 {
-                    var filestring = File.ReadAllText(file);
+                    var filestring = await File.ReadAllTextAsync(file);
 
                     RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
 
@@ -147,7 +167,7 @@ public static class RowNameHelper
         return true;
     }
 
-    private static void SetParamNames(Param param, RowNameParam rowNames)
+    private static void SetParamNames(Param param, RowNameParam rowNames, bool markDirty = true)
     {
         if (rowNames == null)
             return;
@@ -175,16 +195,16 @@ public static class RowNameHelper
                 {
                     if (index < nameEntry.Entries.Count)
                     {
-                        if (CFG.Current.Param_RowNameImport_ReplaceEmptyNamesOnly)
+                        if (CFG.Current.ParamEditor.Param_RowNameImport_ReplaceEmptyNamesOnly)
                         {
                             if (row.Name == null || row.Name == "")
                             {
-                                row.Name = nameEntry.Entries[index];
+                                SetRowName(row, nameEntry.Entries[index], markDirty);
                             }
                         }
                         else
                         {
-                            row.Name = nameEntry.Entries[index];
+                            SetRowName(row, nameEntry.Entries[index], markDirty);
                         }
                     }
                 }
@@ -192,7 +212,7 @@ public static class RowNameHelper
         }
     }
 
-    private static void SetParamNamesLegacy(Param param, RowNameParamLegacy rowNames)
+    private static void SetParamNamesLegacy(Param param, RowNameParamLegacy rowNames, bool markDirty = true)
     {
         var rowsByID = param.Rows.ToLookup(e => e.ID);
         var rowNamesByID = rowNames.Entries.ToLookup(e => e.ID);
@@ -201,18 +221,36 @@ public static class RowNameHelper
         {
             foreach (var (row, nameEntry) in entry.Zip(rowNamesByID[entry.Key]))
             {
-                if (CFG.Current.Param_RowNameImport_ReplaceEmptyNamesOnly)
+                if (CFG.Current.ParamEditor.Param_RowNameImport_ReplaceEmptyNamesOnly)
                 {
                     if (row.Name == null || row.Name == "")
                     {
-                        row.Name = nameEntry.Name;
+                        SetRowName(row, nameEntry.Name, markDirty);
                     }
                 }
                 else
                 {
-                    row.Name = nameEntry.Name;
+                    SetRowName(row, nameEntry.Name, markDirty);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Set the row name, marking the param as modified if the name changed.
+    /// <paramref name="markDirty"/> is false when restoring stripped row names on load: the names were only
+    /// removed from the files on disk, so putting them back is not an edit (the next save strips them again).
+    /// </summary>
+    private static void SetRowName(Param.Row row, string name, bool markDirty = true)
+    {
+        if (row.Name == name)
+            return;
+
+        row.Name = name;
+
+        if (markDirty)
+        {
+            ParamDirtyTracker.MarkDirty(row);
         }
     }
 
@@ -223,13 +261,24 @@ public static class RowNameHelper
     {
         var exportDir = Path.Combine(filepath, "Row Name Export");
 
-        if (!Directory.Exists(exportDir))
-        {
-            Directory.CreateDirectory(exportDir);
-        }
+        bool rowNamesExported;
 
-        Task<bool> exportRowNameTask = ExportRowNamesTask(project, exportDir, exportType, filepath, paramName);
-        bool rowNamesExported = await exportRowNameTask;
+        // async void: an exception after the await would end the program without the crash save, and one
+        // before it (a folder that can't be created) would end it from the menu click
+        try
+        {
+            if (!Directory.Exists(exportDir))
+            {
+                Directory.CreateDirectory(exportDir);
+            }
+
+            rowNamesExported = await ExportRowNamesTask(project, exportDir, exportType, filepath, paramName);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Exported_Names_FAIL", exportDir), e);
+            return;
+        }
 
 
         if (rowNamesExported)
@@ -284,7 +333,7 @@ public static class RowNameHelper
                 };
                 var json = JsonSerializer.Serialize(paramEntry, typeof(RowNameParam), options);
 
-                File.WriteAllText(fullPath, json);
+                await File.WriteAllTextAsync(fullPath, json);
 
                 Smithbox.Log(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Exported_Names", fullPath));
             }
@@ -323,7 +372,7 @@ public static class RowNameHelper
                     }
                 }
 
-                File.WriteAllText(fullPath, textOuput);
+                await File.WriteAllTextAsync(fullPath, textOuput);
             }
         }
 
@@ -333,7 +382,64 @@ public static class RowNameHelper
     #endregion
 
     #region Row Name Strip / Restore
-    public static void RowNameStrip(ProjectEntry project)
+    /// <summary>
+    /// Strips the bank's row names for a save, and puts them back when the returned scope is disposed.
+    /// <para>
+    /// The names are written to the "Stripped Row Names" folder first (the load-time restore reads them from there),
+    /// and only then cleared, so a failure writing them leaves every name in place. The restore uses the names kept
+    /// in memory, not the files, so it can't fail on IO and runs even when the save throws or returns early.
+    /// </para>
+    /// </summary>
+    public static IDisposable BeginRowNameStrip(ProjectEntry project, ParamBank bank)
+    {
+        WriteStrippedRowNames(project, bank);
+
+        return new RowNameStripScope(bank);
+    }
+
+    /// <summary>
+    /// Keeps each row's name while the names are stripped, and restores them on dispose
+    /// </summary>
+    private sealed class RowNameStripScope : IDisposable
+    {
+        private readonly List<(Param.Row Row, string Name)> _names = new();
+        private bool _disposed;
+
+        public RowNameStripScope(ParamBank bank)
+        {
+            foreach (var param in bank.Params.Values)
+            {
+                foreach (var row in param.Rows)
+                {
+                    _names.Add((row, row.Name));
+                    row.Name = "";
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+
+            foreach (var (row, name) in _names)
+            {
+                // Field edits (renames included) are allowed while a save runs. A row renamed during the save
+                // keeps its new name, rather than being overwritten with the one from before the save.
+                if (row.Name == "")
+                {
+                    row.Name = name;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Writes each param's row names to the "Stripped Row Names" folder, for the load-time restore
+    /// </summary>
+    private static void WriteStrippedRowNames(ProjectEntry project, ParamBank bank)
     {
         var exportDir = Path.Combine(ProjectUtils.GetLocalProjectFolder(project), "Stripped Row Names");
 
@@ -342,10 +448,7 @@ public static class RowNameHelper
             Directory.CreateDirectory(exportDir);
         }
 
-        var store = new RowNameStore();
-        store.Params = new();
-
-        foreach (KeyValuePair<string, Param> p in project.Handler.ParamData.PrimaryBank.Params)
+        foreach (KeyValuePair<string, Param> p in bank.Params)
         {
             var paramEntry = new RowNameParam();
             paramEntry.Name = p.Key;
@@ -372,16 +475,7 @@ public static class RowNameHelper
             var json = JsonSerializer.Serialize(paramEntry, typeof(RowNameParam), options);
 
             File.WriteAllText(fullPath, json);
-
-            for (int i = 0; i < p.Value.Rows.Count; i++)
-            {
-                // Strip
-                p.Value.Rows[i].Name = "";
-            }
-
-            //Smithbox.Log(this, $"[{Project.ProjectName}:Param Editor:{Name}] Stripped row names and stored them in {fullPath}");
         }
-
     }
 
     public static void RowNameRestore(ProjectEntry project)
@@ -423,7 +517,8 @@ public static class RowNameHelper
 
                         SetParamNamesLegacy(
                             p.Value,
-                            storeDict[p.Key]
+                            storeDict[p.Key],
+                            markDirty: false
                         );
                     }
 
@@ -467,7 +562,8 @@ public static class RowNameHelper
 
                 SetParamNames(
                     p.Value,
-                    storeDict[p.Key]
+                    storeDict[p.Key],
+                    markDirty: false
                 );
             }
 
@@ -486,8 +582,18 @@ public static class RowNameHelper
     #region Row Name CSV Import
     public static async void ImportRowNamesForParam_CSV(ProjectEntry project, string filepath = "", string targetParam = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask_CSV(project, filepath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask_CSV(project, filepath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Import_Specific_Row_Names_FAIL", targetParam), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -513,13 +619,13 @@ public static class RowNameHelper
 
         try
         {
-            var filestring = File.ReadAllText(sourceFilepath);
+            var filestring = await File.ReadAllTextAsync(sourceFilepath);
 
             var entries = filestring.Split("\n");
             var mapping = new Dictionary<int, string>();
             foreach (var entry in entries)
             {
-                var parts = entry.Split(CFG.Current.Param_Import_Delimiter);
+                var parts = entry.Split(CFG.Current.ParamEditor.Param_Import_Delimiter);
                 if (parts.Length > 1)
                 {
                     var id = parts[0];
@@ -531,7 +637,10 @@ public static class RowNameHelper
 
                         mapping.Add(realID, name);
                     }
-                    catch { }
+                    catch
+                    {
+                        // A line whose ID isn't a number, or repeats one already read, is skipped
+                    }
                 }
             }
 
@@ -549,7 +658,7 @@ public static class RowNameHelper
                     {
                         if (entry.Key == p.Value.Rows[i].ID)
                         {
-                            p.Value.Rows[i].Name = entry.Value;
+                            SetRowName(p.Value.Rows[i], entry.Value);
                         }
                     }
                 }
@@ -567,8 +676,18 @@ public static class RowNameHelper
     #region Row Name Import (Legacy)
     public static async void ImportRowNamesForParam_Legacy(ProjectEntry project, string folderPath = "", string targetParam = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask_Legacy(project, folderPath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask_Legacy(project, folderPath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Legacy_Import_Row_Names_FAIL"), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -608,7 +727,7 @@ public static class RowNameHelper
                 {
                     var param = project.Handler.ParamData.PrimaryBank.Params[filename];
 
-                    var lines = File.ReadLines(file);
+                    var lines = await File.ReadAllLinesAsync(file);
                     Dictionary<int, string> nameDict = lines
                         .Select((value, index) => new { index, value })
                         .ToDictionary(x => x.index, x => x.value);
@@ -625,7 +744,7 @@ public static class RowNameHelper
                             if (match.Success)
                             {
                                 string nonNumericPart = match.Groups[1].Value;
-                                curRow.Name = nonNumericPart;
+                                SetRowName(curRow, nonNumericPart);
                             }
                         }
                     }

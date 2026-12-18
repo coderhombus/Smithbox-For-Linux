@@ -1,0 +1,28 @@
+<PARAMDEF XmlVersion="2">
+  <ParamType>EMOTE_PARAM_ST</ParamType>
+  <DataVersion>0</DataVersion>
+  <BigEndian>False</BigEndian>
+  <Unicode>True</Unicode>
+  <FormatVersion>0</FormatVersion>
+  <Fields>
+    <Field Def="u8 disableParam_NT:1" />
+    <Field Def="dummy8 disableParamReserve1:7" />
+    <Field Def="dummy8 disableParamReserve2[3]" />
+    <Field Def="s32 goodsId" />
+    <Field Def="s32 animationId" />
+    <Field Def="s32 unk03" />
+    <Field Def="s32 unk04" />
+    <Field Def="s32 unk05" />
+    <Field Def="s32 unk06" />
+    <Field Def="s32 unk07" />
+    <Field Def="s32 unk08" />
+    <Field Def="s32 unk09" />
+    <Field Def="s32 unk0A" />
+    <Field Def="s32 unk0B" />
+    <Field Def="s32 unk0C" />
+    <Field Def="s32 unk0D" />
+    <Field Def="s32 unk0E" />
+    <Field Def="s32 unk0F" />
+    <Field Def="s32 unk10" />
+  </Fields>
+</PARAMDEF>

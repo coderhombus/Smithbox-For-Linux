@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
 using System.ComponentModel.DataAnnotations;
@@ -19,9 +19,11 @@ public class ParamDeltaPatcher
 
     public ParamDeltaImporter Importer;
     public ParamDeltaExporter Exporter;
+    public ParamDeltaAutoMergeTool AutoMergeTool;
 
     public ParamDeltaProgressModal ImportProgressModal;
     public ParamDeltaProgressModal ExportProgressModal;
+    public ParamDeltaProgressModal MergeProgressModal;
 
     public ParamImportPreviewModal ImportPreviewModal;
     public ParamExportPreviewModal ExportPreviewModal;
@@ -37,9 +39,11 @@ public class ParamDeltaPatcher
 
         Importer = new(this);
         Exporter = new(this);
+        AutoMergeTool = new(this);
 
         ImportProgressModal = new("PARAM_DeltaPatcher_Import_Modal_Name", this);
         ExportProgressModal = new("PARAM_DeltaPatcher_Export_Modal_Name", this);
+        MergeProgressModal = new("PARAM_DirectMerge_Progress_Modal_Name", this);
 
         ImportPreviewModal = new(this);
         ExportPreviewModal = new(this);
@@ -56,7 +60,7 @@ public class ParamDeltaPatcher
         var paramData = Project.Handler.ParamData;
 
         // Param Delta Patcher
-        if (ImGui.CollapsingHeader($"{LOC.Get("PARAM_DeltaPatcher_Header_Patcher")}##deltaPatcherHeader"))
+        if (ToolSections.Header($"{LOC.Get("PARAM_DeltaPatcher_Header_Patcher")}##deltaPatcherHeader"))
         {
             ImGui.BeginChild("ParamDeltaPatcherToolSection", ImGuiChildFlags.Borders);
 
@@ -83,6 +87,18 @@ public class ParamDeltaPatcher
 
             ImGui.EndChild();
         }
+    }
+
+    /// <summary>
+    /// The merge of delta patches, drawn as the Patches page of the Tools window's Merge tool
+    /// </summary>
+    public void DisplayMergeContent()
+    {
+        GUI.WrappedText(LOC.Get("PARAM_DeltaMerge_Hint"));
+
+        GUI.Spacer();
+        AutoMergeTool.DisplayConflictPolicy();
+        AutoMergeTool.DisplayDeltaPatchMerge();
     }
 
     public void DisplayImportTab()
@@ -124,7 +140,7 @@ public class ParamDeltaPatcher
 
         // Toggle: Display All
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Display_All")}##displayAllToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Display_All_Entries);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Display_All_Entries);
 
         if(ImGui.IsItemDeactivatedAfterEdit())
         {
@@ -134,32 +150,32 @@ public class ParamDeltaPatcher
 
         // Toggle: Include Modified Rows
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Include_Modified")}##includeModifiedToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Modified_Rows);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Modified_Rows);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Include_Modified_TT"));
 
         // Toggle: Include Added Rows
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbx_Include_Added")}##includeAddedToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Added_Rows);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Added_Rows);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbx_Include_Added_TT"));
 
         // Toggle: Include Deleted Rows
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Include_Deleted")}##includeDeletedToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Deleted_Rows);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Deleted_Rows);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Include_Deleted_TT"));
 
         // Toggle: Restrict Row Modification
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Restrict_Modify")}##restrictModifyToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Restrict_Row_Modify);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Restrict_Row_Modify);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Restrict_Modify_TT"));
 
         // Toggle: Restrict Row Addition
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Restrict_Addition")}##restrictAddToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Restrict_Row_Add);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Restrict_Row_Add);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Restrict_Addition_TT"));
 
         // Toggle: Allow Row Overwrite
         ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Allow_Overwrite")}##allowOverwriteToggle",
-            ref CFG.Current.ParamEditor_DeltaPatcher_Import_Allow_Row_Overwrite);
+            ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Import_Allow_Row_Overwrite);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Allow_Overwrite_TT"));
 
         GUI.Spacer();
@@ -333,15 +349,14 @@ public class ParamDeltaPatcher
                     {
                         entry.Delta.Tag = Selection.Edit_FileTag;
 
-                        WriteDeltaPatch(entry.Delta, Selection.Edit_Name);
+                        // Remove the old file only when the patch was renamed and the new file was written:
+                        // with the same name it is the file just saved, and a failed write must keep the original
+                        var renamed = !string.Equals(Selection.Edit_Name, Selection.Edit_OriginalName,
+                            StringComparison.OrdinalIgnoreCase);
 
-                        // Delete old
-                        var writeDir = ProjectUtils.GetParamDeltaFolder();
-                        var writePath = Path.Combine(writeDir, $"{Selection.Edit_OriginalName}.json");
-
-                        if(File.Exists(writePath))
+                        if (WriteDeltaPatch(entry.Delta, Selection.Edit_Name) && renamed)
                         {
-                            File.Delete(writePath);
+                            DeleteDeltaPatch(Selection.Edit_OriginalName);
                         }
 
                         Selection.QueueImportListRefresh = true;
@@ -444,7 +459,7 @@ public class ParamDeltaPatcher
             LOC.Get("PARAM_DeltaPatcher_Header_Options"),
             LOC.Get("PARAM_DeltaPatcher_Header_Options_TT"));
 
-        ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Ignore_Indexed")}##ignoreIndexedToggle", ref CFG.Current.ParamEditor_DeltaPatcher_Export_Ignore_Indexed_Rows);
+        ImGui.Checkbox($"{LOC.Get("PARAM_DeltaPatcher_Checkbox_Ignore_Indexed")}##ignoreIndexedToggle", ref CFG.Current.ParamEditor.ParamEditor_DeltaPatcher_Export_Ignore_Indexed_Rows);
         GUI.Tooltip(LOC.Get("PARAM_DeltaPatcher_Checkbox_Ignore_Indexed_TT"));
 
         GUI.Spacer();
@@ -477,7 +492,7 @@ public class ParamDeltaPatcher
     {
         var storageDir = ProjectUtils.GetParamDeltaFolder();
 
-        Process.Start("explorer.exe", storageDir);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(storageDir);
     }
 
     #region IO
@@ -529,36 +544,59 @@ public class ParamDeltaPatcher
         return deltaPatch;
     }
 
-    public void WriteDeltaPatch(ParamDeltaPatch patch, string name)
+    /// <returns>True if the patch file was written</returns>
+    public bool WriteDeltaPatch(ParamDeltaPatch patch, string name)
     {
         if(name == "" || name == null)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_DeltaPatcher_Write_Missing_Filename", name));
-            return;
+            return false;
+        }
+
+        // The patch name becomes the file name: a path in it (C:\x, ..\x) would write outside the delta folder
+        if (!StudioCore.Editors.Common.FilePathUtils.IsSafeFileName(name))
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Invalid_File_Name", name));
+            return false;
         }
 
         var writeDir = ProjectUtils.GetParamDeltaFolder();
 
         var writePath = Path.Combine(writeDir, $"{name}.json");
-
-        if (!Directory.Exists(writeDir))
-        {
-            Directory.CreateDirectory(writeDir);
-        }
+        var tempPath = writePath + ".temp";
 
         try
         {
+            if (!Directory.Exists(writeDir))
+            {
+                Directory.CreateDirectory(writeDir);
+            }
+
             string jsonString = JsonSerializer.Serialize(patch, ParamEditorJsonSerializerContext.Default.ParamDeltaPatch);
 
-            var fs = new FileStream(writePath, FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
+            // Written to a temp file first, so a failed write can't truncate an existing patch of the same name
+            File.WriteAllBytes(tempPath, Encoding.ASCII.GetBytes(jsonString));
+            File.Move(tempPath, writePath, true);
+
+            return true;
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_DeltaPatcher_Write_Patch_FAIL", writePath), ex);
+
+            try
+            {
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+            }
+            catch
+            {
+                // The temp file is only left behind
+            }
+
+            return false;
         }
     }
     #endregion

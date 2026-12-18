@@ -1,0 +1,32 @@
+{
+  "Entries": [
+    {
+      "Key": "PREF_Tab_Time_Act_Editor",
+      "Text": "Time Act Editor"
+    },
+    {
+      "Key": "PREF_Category_TimeActEditor_Event_Graph",
+      "Text": "Event Graph"
+    },
+    {
+      "Key": "PREF_Category_TimeActEditor_Event_Display",
+      "Text": "Event Display"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Event_Marker_Size",
+      "Text": "Effect and Sound Marker Size"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Event_Marker_Size_TT",
+      "Text": "Scale the effect and sound markers in the viewport. Attacks and bullets always show at their true size."
+    },
+    {
+      "Key": "PREF_TimeActEditor_Graph_Frame_Width",
+      "Text": "Frame Width"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Graph_Frame_Width_TT",
+      "Text": "The width of a frame in the event graph, in pixels, before zoom."
+    }
+  ]
+}

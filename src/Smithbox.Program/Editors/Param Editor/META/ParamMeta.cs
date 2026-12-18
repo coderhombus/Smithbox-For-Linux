@@ -88,6 +88,12 @@ public class ParamMeta
 
     public string Wiki { get; set; } = "";
 
+    /// <summary>
+    /// A localization key for a notice drawn above the param's fields, such as "the game doesn't read this param".
+    /// Empty for none.
+    /// </summary>
+    public string Notice { get; set; } = "";
+
     public ParamMeta() { }
 
     public ParamMeta(ParamData parent)
@@ -104,7 +110,8 @@ public class ParamMeta
         {
             foreach (PARAMDEF.Field f in def.Fields)
             {
-                new ParamFieldMeta(this, f);
+                // Kept: it used to be created and dropped, so a param with no meta file had no field metadata
+                Fields[f] = new ParamFieldMeta(this, f);
             }
 
             // Blank Metadata
@@ -126,6 +133,7 @@ public class ParamMeta
             }
             catch
             {
+                // Building a blank document doesn't fail in practice; without it this meta just isn't saved
             }
         }
         // Filled
@@ -219,6 +227,12 @@ public class ParamMeta
                 if (tFieldLayout != null)
                 {
                     FieldLayout = tFieldLayout.InnerText;
+                }
+
+                XmlAttribute tNotice = self.Attributes["Notice"];
+                if (tNotice != null)
+                {
+                    Notice = tNotice.InnerText;
                 }
             }
 

@@ -47,15 +47,28 @@ public class ParamClipboard
 
     public void CopySelectionToClipboard(ParamSelection selectionState)
     {
-        Project.Handler.ParamData.PrimaryBank.ClipboardParam = selectionState.GetActiveParam();
+        selectionState.SortSelection();
+
+        CopyRowsToClipboard(selectionState.GetActiveParam(), selectionState.GetSelectedRows());
+    }
+
+    /// <summary>
+    /// Copies the given rows of <paramref name="paramKey"/> (in the order given) to the row clipboard, for Paste, and
+    /// their IDs and names to the OS clipboard as the row copy setting says
+    /// </summary>
+    public void CopyRowsToClipboard(string paramKey, IReadOnlyList<Param.Row> rows)
+    {
+        Project.Handler.ParamData.PrimaryBank.ClipboardParam = paramKey;
 
         Project.Handler.ParamData.PrimaryBank.ClipboardRows.Clear();
 
         var baseValue = long.MaxValue;
-        selectionState.SortSelection();
 
-        foreach (Param.Row r in selectionState.GetSelectedRows())
+        foreach (Param.Row r in rows)
         {
+            if (r == null)
+                continue;
+
             Project.Handler.ParamData.PrimaryBank.ClipboardRows.Add(
                 new Param.Row(r)); // make a clone
 
@@ -66,37 +79,32 @@ public class ParamClipboard
         _clipboardBaseRow = baseValue;
         _currentCtrlVValue = _clipboardBaseRow.ToString();
 
-        var lines = "";
+        // Copy the selected rows to the OS clipboard, one line each.
+        // Only Name mode skips unnamed rows; ID and ID;Name always have something to write.
+        var lines = new List<string>();
 
-        // Copy the first row name to the actual clipboard
-        foreach (Param.Row r in selectionState.GetSelectedRows())
+        foreach (Param.Row r in rows)
         {
-            var appendSymbol = "\n";
+            if (r == null)
+                continue;
 
-            if (r == selectionState.GetSelectedRows().Last())
+            switch (CFG.Current.ParamEditor.Param_RowCopyBehavior)
             {
-                appendSymbol = "";
-            }
+                case ParamRowCopyBehavior.ID:
+                    lines.Add($"{r.ID}");
+                    break;
 
-            if (r.Name != null)
-            {
-                switch (CFG.Current.Param_RowCopyBehavior)
-                {
-                    case ParamRowCopyBehavior.ID:
-                        lines = lines + $"{r.ID}{appendSymbol}";
-                        break;
+                case ParamRowCopyBehavior.Name:
+                    if (r.Name != null)
+                        lines.Add(r.Name);
+                    break;
 
-                    case ParamRowCopyBehavior.Name:
-                        lines = lines + $"{r.Name}{appendSymbol}";
-                        break;
-
-                    case ParamRowCopyBehavior.ID_Name:
-                        lines = lines + $"{r.ID};{r.Name}{appendSymbol}";
-                        break;
-                }
+                case ParamRowCopyBehavior.ID_Name:
+                    lines.Add($"{r.ID};{r.Name ?? ""}");
+                    break;
             }
         }
 
-        PlatformUtils.Instance.SetClipboardText(lines);
+        PlatformUtils.Instance.SetClipboardText(string.Join("\n", lines));
     }
 }

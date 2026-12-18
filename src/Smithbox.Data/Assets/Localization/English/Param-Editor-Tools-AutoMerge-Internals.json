@@ -1,0 +1,440 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_Two_Mod_Folders",
+      "Text": "Select at least two mod folders."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Mod_Folder",
+      "Text": "Mod folder not found: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Analysis",
+      "Text": "Analyze the mod folders successfully before building the merged mod."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_No_Output_Folder",
+      "Text": "Choose an output folder."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Not_Empty",
+      "Text": "The output folder isn't empty. Choose a new or empty folder, so Auto Merge never deletes unrelated files."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Unresolved_Conflict",
+      "Text": "Unresolved conflict: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Same_File_Path_Diff_Binary_Data",
+      "Text": "The same file path has different binary data, and no safe structured merge is available."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Unsupported_Regulation_Merge",
+      "Text": "Structured regulation merge isn't supported for this project. Supported: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Diff_Field_Values",
+      "Text": "Different field values: {0} vs {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Diff_Row_States",
+      "Text": "Different row states: {0} vs {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Binder_Merge_Skipped",
+      "Text": "{0}: binder merge skipped ({1})"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Binder_Rebuild",
+      "Text": "Couldn't rebuild binder {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Unsupported_Binder_Format",
+      "Text": "unsupported binder format"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Binder_Merge_Unresolved_Conflicts",
+      "Text": "Binder {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Gparam_Merge_Skipped",
+      "Text": "{0}: GPARAM merge skipped ({1}), so the file is a whole-file conflict"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Gparam_Rebuild",
+      "Text": "Couldn't merge GPARAM {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Gparam_Merge_Unresolved_Conflicts",
+      "Text": "GPARAM {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Both_Changed",
+      "Text": "Both mods changed this GPARAM entry, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Both_Added",
+      "Text": "Both mods have this GPARAM entry and the game doesn't, with different contents."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Deleted_Changed",
+      "Text": "The earlier mod deleted this GPARAM entry and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Type_Mismatch",
+      "Text": "This GPARAM field has another value type in each mod. Later replaces the whole field."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Changed",
+      "Text": "Both mods changed this effect, differently. Later takes the whole effect."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Added",
+      "Text": "Both mods have this effect and the game doesn't, with different contents. Later takes the whole effect."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Changed",
+      "Text": "Both mods changed this texture, model or animation, differently. Later takes the whole file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Added",
+      "Text": "Both mods have this texture, model or animation and the game doesn't, with different contents. Later takes the whole file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Both_Changed",
+      "Text": "Both mods changed this in the time act, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Both_Added",
+      "Text": "Both mods have this animation and the game doesn't, with different contents. Later takes the whole animation."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Deleted_Changed",
+      "Text": "The earlier mod deleted this and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Groups_Changed",
+      "Text": "Both mods changed this animation's events, and one removed or reordered the game's event groups, so they can't be merged one by one. Later takes all of its events."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Gparam_Files_Merged",
+      "Text": "GPARAM files merged entry by entry: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd_Merge_Skipped",
+      "Text": "{0}: event file merge skipped ({1}), so the file is a whole-file conflict"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd",
+      "Text": "{0}: check {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Emevd_Rebuild",
+      "Text": "Couldn't merge event file {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Emevd_Merge_Unresolved_Conflicts",
+      "Text": "Event file {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Changed",
+      "Text": "Both mods changed this in the event file, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Added",
+      "Text": "Both mods have an event with this ID and the game doesn't, with different lines. Later takes the whole event."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Deleted_Changed",
+      "Text": "The earlier mod deleted this event and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Lines_Not_Merged",
+      "Text": "Both mods changed this event, and its lines couldn't be merged one by one ({0}). Later takes all of its lines."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Emevd_Files_Merged",
+      "Text": "Event files merged event by event: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Esd_Merge_Skipped",
+      "Text": "{0}: ESD merge skipped ({1}), so the file is a whole-file conflict"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Esd",
+      "Text": "{0}: check {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Esd_Rebuild",
+      "Text": "Couldn't merge ESD file {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Esd_Merge_Unresolved_Conflicts",
+      "Text": "ESD file {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Changed",
+      "Text": "Both mods changed this in the ESD, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Added",
+      "Text": "Both mods have this under the same ID and the game doesn't, differently. Later takes the whole of it."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Deleted_Changed",
+      "Text": "The earlier mod deleted this and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Adds_Problem",
+      "Text": "Both mods changed this state, and merging it part by part would leave a problem neither has (such as a transition to a deleted state). Later takes the whole state."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Esd_Files_Merged",
+      "Text": "Loose ESD files merged state by state: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Binder_Merge_Diff_Data",
+      "Text": "Both binders contain this entry with different data. No safe merge is available for this entry type."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff",
+      "Text": "The MATBIN parameter types differ. Choose which parameter definition to keep."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Scalar",
+      "Text": "The MATBIN parameter values differ and can't be safely edited as a scalar."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_String",
+      "Text": "The MATBIN string value differs."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Bool",
+      "Text": "The MATBIN boolean value differs."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Bool_Input",
+      "Text": "The manual boolean value for {0} isn't valid: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Int",
+      "Text": "The MATBIN integer value differs."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Int_Input",
+      "Text": "The manual integer value for {0} isn't valid: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Uint",
+      "Text": "The MATBIN unsigned integer value differs."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_UInt_Input",
+      "Text": "The manual unsigned integer value for {0} isn't valid: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Float",
+      "Text": "The MATBIN floating-point value differs."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Float_Input",
+      "Text": "The manual floating-point value for {0} isn't valid: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Must_Be_Unique",
+      "Text": "The output folder must be different from every source mod folder."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Not_Source_Folder",
+      "Text": "The output folder can't be inside a source mod folder."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Source_Folder_Not_Output_Folder",
+      "Text": "A source mod folder can't be inside the output folder."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Merge_Source_Missing",
+      "Text": "The merge source file wasn't found."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Title",
+      "Text": "Project Merge Report"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Generation_Date",
+      "Text": "Generated: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflict_Strat",
+      "Text": "Conflict strategy: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Sources",
+      "Text": "Sources: "
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Scanned_Files",
+      "Text": "Scanned files: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Unique_Files_Copied",
+      "Text": "Unique files copied: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Identical_Duplicate_Files",
+      "Text": "Identical duplicate files: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Binder_Files_Merged",
+      "Text": "Binder files merged: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Regulation_Files_Merged",
+      "Text": "Regulation files merged: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Ignored_Metadata_Files",
+      "Text": "Ignored metadata files: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflicts",
+      "Text": "Conflicts: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Resolved_Conflicts",
+      "Text": "Resolved conflicts: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Unresolved_Conflicts",
+      "Text": "Unresolved conflicts: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Warnings_Title",
+      "Text": "Warnings: "
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflicts_Title",
+      "Text": "Conflicts: "
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Values",
+      "Text": "Values: "
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Resolution",
+      "Text": "Resolution: "
+    },
+    {
+      "Key": "PARAM_AutoMerge_RegulationMerge_Supported_Hint",
+      "Text": "Elden Ring, Armored Core VI, Nightreign and Dark Souls III"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_Two_Regulations",
+      "Text": "Select at least two sources."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_One_Regulation",
+      "Text": "Select at least one source to merge with this project."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_File_Not_Found",
+      "Text": "File not found: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Regulation_Merge",
+      "Text": "Analyze the regulation files successfully before building an output file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Regulation_Source",
+      "Text": "No regulation source is available."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Regulation_Output_Path",
+      "Text": "Choose an output path for the merged regulation file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Regulation_Output_Collision",
+      "Text": "The output path can't overwrite one of the input regulation files."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Vanilla_Param_Version",
+      "Text": "The current vanilla regulation doesn't contain a valid parameter version."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Mismatched_Vanilla_Param_Version",
+      "Text": "The vanilla regulation version {0} doesn't match the loaded project version {1}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Param_Version",
+      "Text": "The regulation doesn't contain a valid parameter version."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Mismatched_Param_Version",
+      "Text": "The regulation version {0} doesn't match the loaded project version {1}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Available",
+      "Text": "Automatic regulation upgrade is only available for Elden Ring, Armored Core VI and Nightreign.\nThe source version is {0}, and the loaded project version is {1}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Supported",
+      "Text": "Automatic downgrade isn't supported. Source version {0} is newer than the loaded project version {1}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Auto_Upgrade_Complete",
+      "Text": "{0}: automatically upgraded from {1} to {2} with the Param Upgrader, one game version at a time."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Direct_Merge_Not_Supported",
+      "Text": "Direct regulation merge isn't supported for {0}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Current_Vanilla_Reg_Not_Found",
+      "Text": "The current vanilla regulation wasn't found: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamParse_No_Compatible_ParamDefType",
+      "Text": "{0}: no compatible ParamDef/ParamType mapping was found, so it was skipped."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamParse_Failed",
+      "Text": "Failed to read {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_ParamParse_Failed",
+      "Text": "{0}: failed to read, so it was skipped ({1})."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamUpgrader_Not_Loaded",
+      "Text": "The Param Upgrader doesn't support this game, so older regulations can't be upgraded automatically."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamUpgrader_No_Data",
+      "Text": "Smithbox has no Param Upgrader data from {0} to the game's version: no upgrade data reaches {1}. Make it with Generate Upgrade Data in the Param Editor's Upgrader tool, or upgrade this regulation manually first."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Auto_Upgrade_Conflicts",
+      "Text": "{0}: the automatic upgrade found {1} conflicts, where the regulation and a game update both changed a value. The regulation's values were kept."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Build_Delta_Skipped_Param",
+      "Text": "{0}: not in the comparison vanilla regulation, so it was skipped."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Base_Reg_Missing_Param",
+      "Text": "The base regulation is missing parameter {0}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Row_Delta_Failed_Reconstruction",
+      "Text": "Can't reconstruct {0} row {1}:{2} from vanilla."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Row_Delta_Failed_Add",
+      "Text": "Can't add a row to empty parameter {0}: no template row exists."
+    },
+    {
+      "Key": "PARAM_RowGroups_Error_No_Template",
+      "Text": "Can't create the rows of group {0}: the param has no row to use as a template."
+    }
+  ]
+}

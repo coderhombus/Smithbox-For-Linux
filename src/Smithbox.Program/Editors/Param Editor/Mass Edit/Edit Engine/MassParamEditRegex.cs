@@ -54,15 +54,29 @@ public class MassParamEditRegex
         ParamSelection context)
     {
         int currentLine = 0;
+        string currentCommand = null;
+
+        // Each command is applied as it is parsed, so the child manager is the only record of what has changed.
+        // If a later command fails, it is used to roll the earlier ones back.
+        ActionManager childManager = new();
+
+        // Search failures inside the commands (an unknown field, a bad regex...). A failed search matches nothing
+        // rather than failing the script, since a script over several params can legitimately hit params without
+        // the field. They are listed under the result, so "0 changed" comes with a reason.
+        using var searchErrors = SearchErrors.Begin();
+
+        ChangeStats.Clear();
+
         try
         {
-            var commands = commandsString.Split(';');
+            // \; and \: are hidden from the splitting here, and turned back into ; and : where values are used
+            var commands = MassParamEdit.EscapeScript(commandsString).Split(';');
             var changeCount = 0;
-            ActionManager childManager = new();
             foreach (var cmd in commands)
             {
                 currentLine++;
                 var command = cmd;
+                currentCommand = MassParamEdit.Reescape(cmd);
 
                 // Ignore comments
                 if (command.StartsWith("##") || string.IsNullOrWhiteSpace(command))
@@ -74,6 +88,10 @@ public class MassParamEditRegex
 
                 this.bank = bank;
                 this.context = context;
+
+                // Each command parses into these fields. Clear them first, so nothing carries over from the
+                // previous command: a leftover paramRowSelector sent "param X: id Y: ..." to the selection.
+                ResetCommandState();
 
                 var primaryFilter = command.Split(':', 2)[0].Trim();
 
@@ -96,16 +114,42 @@ public class MassParamEditRegex
 
                 if (result.Type != ParamMassEditResultType.SUCCESS)
                 {
-                    return (result, null);
+                    return (RollBack(childManager, WithFailingCommand(result, currentLine, currentCommand)), null);
                 }
 
                 changeCount += actions.Count;
-                childManager.ExecuteAction(new CompoundAction(actions));
+
+                // A command that changed nothing adds no undo step (a script that changes nothing then adds none)
+                if (actions.Count > 0)
+                {
+                    childManager.ExecuteAction(new CompoundAction(actions));
+                }
             }
 
-            var finalResult = new MassEditResult(
-                ParamMassEditResultType.SUCCESS,
-                LOC.Get("PARAM_MassEdit_Result_Success_Cells_Affected", changeCount));
+            var resultText = LOC.Get("PARAM_MassEdit_Result_Success_Cells_Affected", changeCount);
+
+            var summary = FormatChangeStats();
+
+            if (summary != null)
+            {
+                resultText += $"\n{summary}";
+            }
+
+            if (searchErrors.Errors.Count > 0)
+            {
+                // A few are enough to see what's wrong
+                const int maxShown = 5;
+                var shown = searchErrors.Errors.Take(maxShown).Select(e => $"- {e}");
+
+                resultText += $"\n{LOC.Get("PARAM_MassEdit_Result_Search_Warnings")}\n{string.Join("\n", shown)}";
+
+                if (searchErrors.Errors.Count > maxShown)
+                {
+                    resultText += $"\n- ... (+{searchErrors.Errors.Count - maxShown})";
+                }
+            }
+
+            var finalResult = new MassEditResult(ParamMassEditResultType.SUCCESS, resultText);
 
             return (finalResult, childManager);
         }
@@ -115,8 +159,140 @@ public class MassParamEditRegex
                 ParamMassEditResultType.PARSEERROR,
                 LOC.Get("PARAM_MassEdit_Result_Error_Unknown", currentLine, e.ToString()));
 
-            return (finalResult, null);
+            return (RollBack(childManager, WithFailingCommand(finalResult, currentLine, currentCommand)), null);
         }
+    }
+
+    /// <summary>
+    /// What a run changed in one param
+    /// </summary>
+    public sealed class ParamChangeStats
+    {
+        public readonly HashSet<Param.Row> Rows = new();
+        public int Fields;
+        public int RowsAdded;
+    }
+
+    /// <summary>
+    /// What the last run changed, by param name (filled as each change is recorded)
+    /// </summary>
+    public Dictionary<string, ParamChangeStats> ChangeStats { get; } = new();
+
+    private ParamChangeStats StatsFor(string paramName)
+    {
+        paramName ??= "?";
+
+        if (!ChangeStats.TryGetValue(paramName, out var stats))
+        {
+            stats = new ParamChangeStats();
+            ChangeStats[paramName] = stats;
+        }
+
+        return stats;
+    }
+
+    /// <summary>
+    /// One line per changed param ("EquipParamWeapon: 40 rows, 900 fields"), most changed first, or null when
+    /// nothing changed
+    /// </summary>
+    private string FormatChangeStats()
+    {
+        if (ChangeStats.Count == 0)
+            return null;
+
+        const int maxShown = 8;
+
+        var lines = ChangeStats
+            .OrderByDescending(e => e.Value.Fields + e.Value.RowsAdded)
+            .ThenBy(e => e.Key)
+            .Take(maxShown)
+            .Select(e => e.Value.RowsAdded > 0
+                ? LOC.Get("PARAM_MassEdit_Result_Param_Stats_Added", e.Key, e.Value.Rows.Count, e.Value.Fields, e.Value.RowsAdded)
+                : LOC.Get("PARAM_MassEdit_Result_Param_Stats", e.Key, e.Value.Rows.Count, e.Value.Fields))
+            .ToList();
+
+        if (ChangeStats.Count > maxShown)
+        {
+            lines.Add($"... (+{ChangeStats.Count - maxShown})");
+        }
+
+        return string.Join("\n", lines.Select(l => $"  {l}"));
+    }
+
+    /// <summary>
+    /// Clears everything one command's parse sets, so each command starts from nothing
+    /// </summary>
+    private void ResetCommandState()
+    {
+        argc = 0;
+        argNames = null;
+        paramArgFuncs = null;
+
+        globalOperation = null;
+        globalFunc = null;
+
+        varSelector = null;
+        varOperation = null;
+
+        paramRowSelector = null;
+        paramSelector = null;
+        rowSelector = null;
+        cellSelector = null;
+
+        rowOperation = null;
+        rowFunc = null;
+        cellOperation = null;
+        genericFunc = null;
+        rowOpOrCellStageFunc = null;
+
+        CurrentView.MassEdit.RowOps.BeginCommand();
+    }
+
+    /// <summary>
+    /// Adds the failing command's text to a failure, so the user doesn't have to count semicolons to find it.
+    /// Long commands are shortened.
+    /// </summary>
+    private static MassEditResult WithFailingCommand(MassEditResult failure, int commandNumber, string command)
+    {
+        if (string.IsNullOrWhiteSpace(command))
+        {
+            return failure;
+        }
+
+        var text = command.Trim().ReplaceLineEndings(" ");
+
+        if (text.Length > 200)
+        {
+            text = text[..200] + "...";
+        }
+
+        return new MassEditResult(failure.Type,
+            $"{failure.Information}\n{LOC.Get("PARAM_MassEdit_Result_Failing_Command", commandNumber, text)}");
+    }
+
+    /// <summary>
+    /// Undo the commands that had already been applied before a later command failed, so a failed script leaves
+    /// the params as they were. Returns the failure result, noting the roll-back if there was anything to undo.
+    /// </summary>
+    private MassEditResult RollBack(ActionManager childManager, MassEditResult failure)
+    {
+        if (!childManager.CanUndo())
+        {
+            return failure;
+        }
+
+        try
+        {
+            childManager.UndoAllAction();
+        }
+        catch (Exception e)
+        {
+            return new MassEditResult(failure.Type,
+                $"{failure.Information}\n{LOC.Get("PARAM_MassEdit_Result_Rollback_Failed", e.Message)}");
+        }
+
+        return new MassEditResult(failure.Type,
+            $"{failure.Information}\n{LOC.Get("PARAM_MassEdit_Result_Rolled_Back")}");
     }
 
     private (MassEditResult, List<EditorAction>) ParseGlobalOpStep(int currentLine, string restOfStages)
@@ -151,7 +327,7 @@ public class MassParamEditRegex
     private (MassEditResult, List<EditorAction>) ParseVarStep(int currentLine, string restOfStages)
     {
         var varstage = restOfStages.Split(":", 2);
-        varSelector = varstage[0].Trim();
+        varSelector = MassParamEdit.Unescape(varstage[0].Trim());
         if (varSelector.Equals(""))
         {
             var helpText = String.Join(", ", CurrentView.MassEdit.VSE.AvailableCommandsForHelpText());
@@ -205,7 +381,7 @@ public class MassParamEditRegex
     private (MassEditResult, List<EditorAction>) ParseParamRowStep(int currentLine, string restOfStages)
     {
         var paramrowstage = restOfStages.Split(":", 2);
-        paramRowSelector = paramrowstage[0].Trim();
+        paramRowSelector = MassParamEdit.Unescape(paramrowstage[0].Trim());
         if (paramRowSelector.Equals(""))
         {
             var helpText = String.Join(", ", CurrentView.MassEdit.PARSE.AvailableCommandsForHelpText());
@@ -236,7 +412,7 @@ public class MassParamEditRegex
     private (MassEditResult, List<EditorAction>) ParseParamStep(int currentLine, string restOfStages)
     {
         var paramstage = restOfStages.Split(":", 2);
-        paramSelector = paramstage[0].Trim();
+        paramSelector = MassParamEdit.Unescape(paramstage[0].Trim());
         if (paramSelector.Equals(""))
         {
             var helpText = String.Join(", ", CurrentView.MassEdit.PSE.AvailableCommandsForHelpText());
@@ -262,7 +438,7 @@ public class MassParamEditRegex
     private (MassEditResult, List<EditorAction>) ParseRowStep(int currentLine, string restOfStages)
     {
         var rowstage = restOfStages.Split(":", 2);
-        rowSelector = rowstage[0].Trim();
+        rowSelector = MassParamEdit.Unescape(rowstage[0].Trim());
         if (rowSelector.Equals(""))
         {
             var helpText = String.Join(", ", CurrentView.MassEdit.RSE.AvailableCommandsForHelpText());
@@ -293,7 +469,7 @@ public class MassParamEditRegex
     private (MassEditResult, List<EditorAction>) ParseCellStep(int currentLine, string restOfStages)
     {
         var cellstage = restOfStages.Split(":", 2);
-        cellSelector = cellstage[0].Trim();
+        cellSelector = MassParamEdit.Unescape(cellstage[0].Trim());
         if (cellSelector.Equals(""))
         {
             var helpText = String.Join(", ", CurrentView.MassEdit.CSE.AvailableCommandsForHelpText());
@@ -554,6 +730,7 @@ public class MassParamEditRegex
         if (rs != null)
         {
             partialActions.Add(new AddParamsAction(CurrentView.Editor, p2, "FromMassEdit", new List<Param.Row> { rs }, false, true));
+            StatsFor(bank?.GetKeyForParam(p2) ?? paramname).RowsAdded++;
         }
 
         return new MassEditResult(ParamMassEditResultType.SUCCESS, "");
@@ -630,7 +807,17 @@ public class MassParamEditRegex
             return finalResult;
         }
 
+        // Only changed values add an action, so only those count
+        var actionsBefore = partialActions.Count;
         partialActions.AppendParamEditAction(row, col, res);
+
+        if (partialActions.Count > actionsBefore)
+        {
+            var stats = StatsFor(paramname);
+            stats.Fields++;
+            stats.Rows.Add(row);
+        }
+
         return new MassEditResult(ParamMassEditResultType.SUCCESS, "");
     }
 }

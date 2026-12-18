@@ -10,87 +10,73 @@ public class GparamToolView
     private GparamEditorView View;
     private ProjectEntry Project;
 
-    public GparamDataFinder DataFinder;
+    public GparamSearchTool LocalSearchTool;
+    public GparamSearchTool GlobalSearchTool;
+    public GparamMassEditTool MassEditTool;
     public GparamDataTransferTool DataTransferTool;
+    public GparamMergeTool MergeTool;
+    public GparamReloaderTool ReloaderTool;
+
+    private ToolSections Sections = new();
 
     public GparamToolView(GparamEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
 
-        DataFinder = new(view, project);
+        LocalSearchTool = new(view, project, GparamSearchMode.Local);
+        GlobalSearchTool = new(view, project, GparamSearchMode.Global);
+        MassEditTool = new(view, project);
         DataTransferTool = new(view, project);
+        MergeTool = new(view, project);
+        ReloaderTool = new(view, project);
     }
 
     public void Display()
     {
-        if (!CFG.Current.Interface_GparamEditor_ToolWindow)
-            return;
+        Sections.Begin();
 
-        if (ImGui.BeginMenuBar())
-        {
-            ViewMenu();
+        // Search & Edit
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
-            ImGui.EndMenuBar();
-        }
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "gparamSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), LocalSearchTool.Display),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), GlobalSearchTool.Display));
 
-        if (CFG.Current.Interface_GparamEditor_Tool_DataTransfer)
-        {
-            if (ImGui.CollapsingHeader("Data Transfer"))
-            {
-                DataTransferTool.Display();
-            }
-        }
+        // Mass Edit
+        MassEditTool.OnToolWindow();
 
-        if (CFG.Current.Interface_GparamEditor_Tool_Finder)
-        {
-            if (ImGui.CollapsingHeader("Data Finder"))
-            {
-                DataFinder.Display();
-            }
-        }
+        // Preview
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
-        if (CFG.Current.Interface_GparamEditor_Tool_QuickEdit)
-        {
-            if (ImGui.CollapsingHeader("Quick Edit"))
-            {
-                View.QuickEditHandler.DisplayInputWindow();
-            }
+        // Preview: the map the gparam is shown on
+        View.ViewportPreviewTool.OnToolWindow();
 
-            if (ImGui.CollapsingHeader("Quick Edit Commands"))
-            {
-                QuickEditCheatsheet.Display();
-            }
-        }
-    }
+        // Data
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
-    public void DisplayDropdown()
-    {
-        if (ImGui.BeginMenu("Tools"))
-        {
-            DataTransferTool.DisplayDropdown();
+        // Data Transfer
+        DataTransferTool.OnToolWindow();
 
-            ImGui.EndMenu();
-        }
-    }
+        // Merge
+        MergeTool.OnToolWindow();
 
-    public void ViewMenu()
-    {
-        if (ImGui.BeginMenu("View"))
-        {
-            if (ImGui.MenuItem("Quick Edit"))
-            {
-                CFG.Current.Interface_GparamEditor_Tool_QuickEdit = !CFG.Current.Interface_GparamEditor_Tool_QuickEdit;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_GparamEditor_Tool_QuickEdit);
+        // Game Memory
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
 
-            if (ImGui.MenuItem("Finder"))
-            {
-                CFG.Current.Interface_GparamEditor_Tool_Finder = !CFG.Current.Interface_GparamEditor_Tool_Finder;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_GparamEditor_Tool_Finder);
+        // Reloader
+        ReloaderTool.OnToolWindow();
 
-            ImGui.EndMenu();
-        }
+        // Viewport
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
+
+        // Grid Configuration
+        View.GridTool.OnToolWindow();
+
+        // Rendering: sets its own category, so it comes last
+        View.RenderingTool.OnToolWindow();
+
+        Sections.End();
     }
 }

@@ -1,0 +1,192 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Shader_Header",
+      "Text": "Shader: {0}"
+    },
+    {
+      "Key": "MAT_Shader_Known",
+      "Text": "From the shader table, built from the game's compiled shaders: what this shader does with its texture slots and params. It covers what the viewport uses, so the game may still read a param with no listed use."
+    },
+    {
+      "Key": "MAT_Shader_Known_Deformer",
+      "Text": "From the shader table, built from the game's compiled shaders: what this shader does with its texture slots and params. It moves its vertices ({0}). It covers what the viewport uses, so the game may still read a param with no listed use."
+    },
+    {
+      "Key": "MAT_Shader_Unknown",
+      "Text": "This game's shader table has no entry for this shader, so its params and slots can't be explained. Only params that every shader shares are labelled."
+    },
+    {
+      "Key": "MAT_Shader_Slot",
+      "Text": "Slot"
+    },
+    {
+      "Key": "MAT_Shader_Sampler",
+      "Text": "Sampler"
+    },
+    {
+      "Key": "MAT_Shader_Group",
+      "Text": "UV Group (Tiling)"
+    },
+    {
+      "Key": "MAT_Shader_UvSet",
+      "Text": "UV Set"
+    },
+    {
+      "Key": "MAT_Shader_Uses",
+      "Text": "Used For"
+    },
+    {
+      "Key": "MAT_Shader_No_Sampler",
+      "Text": "none"
+    },
+    {
+      "Key": "MAT_Shader_No_Sampler_TT",
+      "Text": "The shader samples this slot, but the material has no sampler for it. Some vanilla materials are like this (the FLVER can name the texture), so this isn't a problem by itself."
+    },
+    {
+      "Key": "MAT_Shader_Group_TT",
+      "Text": "Textures in a UV group share their tiling, which is the {0} param."
+    },
+    {
+      "Key": "MAT_Shader_Templates_Building",
+      "Text": "Collecting the contents of each shader's materials..."
+    },
+    {
+      "Key": "MAT_Shader_Missing",
+      "Text": "Every other material with this shader has {0} params and {1} samplers this one doesn't."
+    },
+    {
+      "Key": "MAT_Shader_Add_Missing",
+      "Text": "Add Missing"
+    },
+    {
+      "Key": "MAT_Shader_Add_Missing_TT",
+      "Text": "Add them, with the type and value most of those materials use (samplers without a texture path). One undo removes them all."
+    },
+    {
+      "Key": "MAT_Shader_Section_Deformer",
+      "Text": "Deformer ({0})"
+    },
+    {
+      "Key": "MAT_Shader_Section_TextureInput",
+      "Text": "Texture"
+    },
+    {
+      "Key": "MAT_Shader_Section_TextureInput_Slot",
+      "Text": "Texture slot {0}"
+    },
+    {
+      "Key": "MAT_Shader_Section_Tiling",
+      "Text": "Tiling of slots {0}"
+    },
+    {
+      "Key": "MAT_Shader_Section_Blend",
+      "Text": "Layer blend"
+    },
+    {
+      "Key": "MAT_Shader_Section_Detail",
+      "Text": "Detail"
+    },
+    {
+      "Key": "MAT_Shader_Section_Magma",
+      "Text": "Magma"
+    },
+    {
+      "Key": "MAT_Shader_Section_Water",
+      "Text": "Water"
+    },
+    {
+      "Key": "MAT_Shader_Section_Fur",
+      "Text": "Fur"
+    },
+    {
+      "Key": "MAT_Shader_Section_Metallic",
+      "Text": "Metallic"
+    },
+    {
+      "Key": "MAT_Shader_Section_EmissiveMask",
+      "Text": "Emissive mask"
+    },
+    {
+      "Key": "MAT_Shader_Engine_BlendMode",
+      "Text": "Blend mode"
+    },
+    {
+      "Key": "MAT_Shader_Engine_AlphaRef",
+      "Text": "Alpha cutoff"
+    },
+    {
+      "Key": "MAT_Shader_Engine_CullNone",
+      "Text": "Two-sided"
+    },
+    {
+      "Key": "MAT_Shader_Engine_DisableDepthWrite",
+      "Text": "No depth write"
+    },
+    {
+      "Key": "MAT_Shader_Engine_MeshDecal",
+      "Text": "Mesh decal"
+    },
+    {
+      "Key": "MAT_Shader_Engine_DiffuseColor",
+      "Text": "Albedo colour"
+    },
+    {
+      "Key": "MAT_Shader_Engine_StaticSwitch",
+      "Text": "Shader permutation"
+    },
+    {
+      "Key": "MAT_Shader_Engine_TexScroll",
+      "Text": "UV scroll"
+    },
+    {
+      "Key": "MAT_Shader_Engine_LightingType",
+      "Text": "Lighting type"
+    },
+    {
+      "Key": "MAT_Properties_Color_Intensity_TT",
+      "Text": "Intensity: where the shader emits light, the colour is multiplied by this."
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Shader_Info",
+      "Text": "Shader Information"
+    },
+    {
+      "Key": "MAT_ShaderTool_Header",
+      "Text": "Shader Information"
+    },
+    {
+      "Key": "MAT_ShaderTool_No_Shader",
+      "Text": "The selected material's shader isn't in the shader table."
+    },
+    {
+      "Key": "MAT_ShaderTool_Shader_Header_TT",
+      "Text": "The selected material's shader, and what the shader table knows of it."
+    },
+    {
+      "Key": "MAT_ShaderTool_Slots_Header",
+      "Text": "Texture Slots"
+    },
+    {
+      "Key": "MAT_ShaderTool_Slots_Header_TT",
+      "Text": "Each texture slot the shader samples or the material fills: its sampler, UV group, UV set, and what the shader uses it for."
+    },
+    {
+      "Key": "MAT_ShaderTool_No_Slots",
+      "Text": "The shader table lists no texture slots for this shader, and the material has no samplers with a slot."
+    },
+    {
+      "Key": "MAT_ShaderTool_Missing_Header",
+      "Text": "Missing Entries"
+    },
+    {
+      "Key": "MAT_ShaderTool_Missing_Header_TT",
+      "Text": "The params and samplers that every other material with this shader has, but this one doesn't."
+    },
+    {
+      "Key": "MAT_ShaderTool_None_Missing",
+      "Text": "The material has every param and sampler that all the shader's other materials have."
+    }
+  ]
+}

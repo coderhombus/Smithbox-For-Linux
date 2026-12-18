@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Actions_Duplicate_Failed",
+      "Text": "Failed to duplicate {0}: it has no map ID."
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Selection_Exceeded",
+      "Text": "You can only reorder one map object at a time."
+    },
+    {
+      "Key": "MAP_Actions_MsbMassEdit_Effect",
+      "Text": "Applied an MSB mass edit to {0} map objects in {1}."
+    },
+    {
+      "Key": "MAP_Actions_MsbMassEdit_Revert",
+      "Text": "Reverted an MSB mass edit to {0} map objects in {1}."
+    }
+  ]
+}

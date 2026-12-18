@@ -1,0 +1,33 @@
+{
+  "Param": "EVENT_FLAG_USAGE_PARAM_ST",
+  "Type": "EVENT_FLAG_USAGE_PARAM_ST",
+  "Name": "EVENT_FLAG_USAGE_PARAM_ST",
+  "Description": "Event flag ranges and what they are used for. Loaded from the game's own files, not the regulation. Each row covers the flags from its row ID to ID + Flag Num − 1.",
+  "Fields": [
+    {
+      "Field": "usageType",
+      "Name": "Usage Type",
+      "Description": "Selects how the game processes the row's flag range. ON/OFF rows are handled in a separate pass together with Play Log Category. What either pass does with the flags is not known."
+    },
+    {
+      "Field": "playlogCategory",
+      "Name": "Play Log Category",
+      "Description": "Read only for rows of Usage Type 1, where a non-zero value makes the game process the row further; what it selects is not established."
+    },
+    {
+      "Field": "padding1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "flagNum",
+      "Name": "Reserved Flag Count",
+      "Description": "Number of event flags the row covers: from the row ID to row ID + this - 1."
+    },
+    {
+      "Field": "padding2",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

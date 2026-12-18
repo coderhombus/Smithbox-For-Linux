@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
@@ -31,46 +31,39 @@ public class TextContainerList
     /// </summary>
     public void Display(float width, float height)
     {
-        GUI.SimpleHeader(
+        GUI.TitleHeader(
             LOC.Get("TEXT_ContainerList_Header_Containers"),
             LOC.Get("TEXT_ContainerList_Header_Containers_TT"));
 
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild($"textEditor_ContainerList_Header", searchHeight, ImGuiChildFlags.Borders);
+        ImGui.BeginChild($"textEditor_ContainerList_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        EditorFilters.DisplayListFilter("textEditor_ContainerList",
-            ref ContainerListFilter, ref ExactContainerListFilter);
-
-        // Toggle Primary Display Only
+        CogMenu();
         ImGui.SameLine();
 
-        if (ImGui.Button($"{Icons.Bars}##displayPrimaryCategoryOnlyToggle"))
-        {
-            CFG.Current.TextEditor_Container_List_Display_Primary_Category_Only = !CFG.Current.TextEditor_Container_List_Display_Primary_Category_Only;
-        }
+        EditorFilters.DisplaySearchbar("textEditor_ContainerList",
+            ref ContainerListFilter, ref ExactContainerListFilter);
 
-        var categoryMode = LOC.Get("TEXT_ContainerList_Category_Mode_Primary_Only");
-        if (!CFG.Current.TextEditor_Container_List_Display_Primary_Category_Only)
-            categoryMode = LOC.Get("TEXT_ContainerList_Category_Mode_All");
-
-        GUI.Tooltip(LOC.Get("TEXT_ContainerList_Category_Mode_TT", categoryMode));
+        ImGui.SameLine();
+        QuickActionBar();
 
         ImGui.EndChild();
 
         ImGui.BeginChild("CategoryList", new Vector2(width, height), ImGuiChildFlags.Borders);
+
+        RefreshContainerCache();
 
         // Categories
         foreach (TextContainerCategory category in Enum.GetValues(typeof(TextContainerCategory)))
         {
             ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags.None;
 
-            if (category == CFG.Current.TextEditor_Primary_Category)
+            if (category == CFG.Current.TextEditor.TextEditor_Primary_Category)
             {
                 flags = ImGuiTreeNodeFlags.DefaultOpen;
             }
 
             // Only display if the category contains something
-            if (Project.Handler.TextData.PrimaryBank.Containers.Any(e => e.Value.ContainerDisplayCategory == category))
+            if (_presentCategories.Contains(category))
             {
                 if (AllowedCategory(category))
                 {
@@ -82,6 +75,67 @@ public class TextContainerList
         ImGui.EndChild();
     }
 
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textContainerCogMenu"))
+            return;
+
+        TextCogMenu.FilterModifiedItem(ref ContainerListFilter);
+
+        ImGui.Separator();
+
+        TextCogMenu.NameDisplayMenu(ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Community_Names);
+
+        // Container List
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Container_List")}##containerListMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Display_Primary_Category_Only")}##primaryOnlyToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Display_Primary_Category_Only_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Hide_Unused_Containers")}##hideUnusedToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Hide_Unused_Containers);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Hide_Unused_Containers_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Display_Source_Path")}##sourcePathToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Source_Path);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Display_Source_Path_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        TextCogMenu.FilterModifiedButton("textContainerList", ref ContainerListFilter);
+    }
+
+    /// <summary>
+    /// The bank's containers sorted by file entry, and the categories that have any. The sort
+    /// ran once per category every frame (plus a scan per category for the presence check).
+    /// The bank only gains containers while loading, so it's rebuilt when the bank or its count changes.
+    /// </summary>
+    private List<KeyValuePair<FileDictionaryEntry, TextContainerWrapper>> _orderedContainers = new();
+    private HashSet<TextContainerCategory> _presentCategories = new();
+    private TextBank _cachedBank;
+    private int _cachedContainerCount = -1;
+
+    private void RefreshContainerCache()
+    {
+        var bank = Project.Handler.TextData.PrimaryBank;
+
+        if (bank == _cachedBank && bank.Containers.Count == _cachedContainerCount)
+            return;
+
+        _orderedContainers = bank.Containers.OrderBy(e => e.Key).ToList();
+        _presentCategories = _orderedContainers.Select(e => e.Value.ContainerDisplayCategory).ToHashSet();
+
+        _cachedBank = bank;
+        _cachedContainerCount = bank.Containers.Count;
+    }
+
     /// <summary>
     /// Display the sub-categories if applicable (DS2 only)
     /// </summary>
@@ -90,8 +144,9 @@ public class TextContainerList
         // DS2 
         if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
         {
-            var orderedList = Project.Handler.TextData.PrimaryBank.Containers.OrderBy(e => e.Key);
-            var name = $"{category.GetDisplayName()}";
+            var orderedList = _orderedContainers;
+            // GetDisplayName is the loc key (this showed e.g. "TEXT_Language_English")
+            var name = LOC.Get(category.GetDisplayName());
 
             GUI.SimpleHeader(name, "");
 
@@ -138,7 +193,7 @@ public class TextContainerList
             }
 
             // Talk Sub-Header
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_ContainerList_DS2_Talk")}##{name}_common", flags))
+            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_ContainerList_DS2_Talk")}##{name}_talk", flags))
             {
                 foreach (var (fileEntry, info) in orderedList)
                 {
@@ -161,7 +216,7 @@ public class TextContainerList
         // Normal
         else
         {
-            var orderedList = Project.Handler.TextData.PrimaryBank.Containers.OrderBy(e => e.Key);
+            var orderedList = _orderedContainers;
 
             var displayName = LOC.Get(category.GetDisplayName());
 
@@ -189,7 +244,7 @@ public class TextContainerList
         var displayName = wrapper.FileEntry.Filename;
 
         // Display community name instead of raw container filename
-        if(CFG.Current.TextEditor_Container_List_Display_Community_Names)
+        if(CFG.Current.TextEditor.TextEditor_Container_List_Display_Community_Names)
         {
             // To get nice DS2 names, apply the FMG display name stuff on the container level
             if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
@@ -203,7 +258,7 @@ public class TextContainerList
         }
 
         // If in Simple mode, hide unused containers
-        if (CFG.Current.TextEditor_Container_List_Hide_Unused_Containers)
+        if (CFG.Current.TextEditor.TextEditor_Container_List_Hide_Unused_Containers)
         {
             if(wrapper.IsContainerUnused())
             {
@@ -211,12 +266,33 @@ public class TextContainerList
             }
         }
 
-        var isMatch = EditorFilters.IsMatch(ContainerListFilter, displayName, ExactContainerListFilter);
+        var isMatch = EditorFilters.IsMatch(ContainerListFilter, displayName, ExactContainerListFilter,
+            () => CFG.Current.TextEditor.TextEditor_Include_Vanilla_Cache ? Project.VFS.FileStatus(wrapper.FileEntry.Path) : VanillaStatus.None);
 
         if (isMatch)
         {
+            // Mark containers that contain files with unsaved changes
+            if (wrapper.IsDirty())
+            {
+                displayName = $"{displayName}*";
+            }
+
             // Script row
-            if (ImGui.Selectable($"{displayName}##{wrapper.FileEntry.Filename}{index}", index == View.Selection.SelectedContainerKey))
+            // Selected and identified by the file entry itself: the display index depended on
+            // which DS2 headers were expanded, so the highlight moved when one collapsed.
+            // The saved container against the game's copy (Added / Modified; identical copies stay uncoloured)
+            var status = CFG.Current.TextEditor.TextEditor_Include_Vanilla_Cache
+                ? Project.VFS.FileStatus(wrapper.FileEntry.Path)
+                : VanillaStatus.None;
+            var coloured = VanillaMarkers.PushColour(status);
+
+            var clicked = ImGui.Selectable($"{displayName}##{wrapper.FileEntry.Path}", View.Selection.SelectedFileDictionaryEntry == entry);
+
+            VanillaMarkers.PopColour(coloured);
+            if (coloured)
+                VanillaMarkers.Tooltip(status);
+
+            if (clicked)
             {
                 View.Selection.SelectFileContainer(entry, wrapper, index);
             }
@@ -237,14 +313,14 @@ public class TextContainerList
             }
 
             // Only apply to selection
-            if (View.Selection.SelectedContainerKey != -1)
+            if (View.Selection.SelectedFileDictionaryEntry != null)
             {
-                if (View.Selection.SelectedContainerKey == index)
+                if (View.Selection.SelectedFileDictionaryEntry == entry)
                 {
                     ContextMenu(wrapper);
                 }
 
-                if (View.Selection.FocusFileSelection && View.Selection.SelectedContainerKey == index)
+                if (View.Selection.FocusFileSelection && View.Selection.SelectedFileDictionaryEntry == entry)
                 {
                     View.Selection.FocusFileSelection = false;
                     ImGui.SetScrollHereY();
@@ -252,7 +328,7 @@ public class TextContainerList
             }
 
             // Display hint if normal File List is displayed to user knows about the game's usage of the containers
-            if (!CFG.Current.TextEditor_Container_List_Hide_Unused_Containers)
+            if (!CFG.Current.TextEditor.TextEditor_Container_List_Hide_Unused_Containers)
             {
                 if (Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
                 {
@@ -273,7 +349,7 @@ public class TextContainerList
                     }
                 }
             }
-            if (CFG.Current.TextEditor_Container_List_Display_Source_Path)
+            if (CFG.Current.TextEditor.TextEditor_Container_List_Display_Source_Path)
             {
                 GUI.Tooltip(LOC.Get("TEXT_ContainerList_Source_Path_TT", wrapper.FileEntry.Path));
             }
@@ -282,9 +358,9 @@ public class TextContainerList
 
     public bool AllowedCategory(TextContainerCategory category)
     {
-        if (CFG.Current.TextEditor_Container_List_Display_Primary_Category_Only)
+        if (CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only)
         {
-            if (category == CFG.Current.TextEditor_Primary_Category)
+            if (category == CFG.Current.TextEditor.TextEditor_Primary_Category)
             {
                 return true;
             }
@@ -313,7 +389,7 @@ public class TextContainerList
                 // Path
                 if (ImGui.Selectable($"{LOC.Get("TEXT_ContainerList_Context_Path", info.FileEntry.Path)}##copyPath"))
                 {
-                    ImGui.SetClipboardText(info.FileEntry.Filename);
+                    ImGui.SetClipboardText(info.FileEntry.Path);
                 }
 
                 ImGui.Separator();

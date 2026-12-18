@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using StudioCore.Application;
+using System.Collections.Generic;
 using Tracy;
 using Veldrid.Utilities;
 
@@ -25,6 +26,11 @@ public class RenderScene
 
     public RenderFilter DrawFilter { get; set; } = RenderFilter.All;
 
+    /// <summary>
+    ///     Lights in the scene, in addition to the sun. See <see cref="SceneLight" />.
+    /// </summary>
+    public SceneLightList Lights { get; } = new();
+
     public DrawGroup DisplayGroup { get; set; } = new();
 
     // Statistics
@@ -42,6 +48,11 @@ public class RenderScene
         {
             DrawFilter |= toggle;
         }
+    }
+
+    public void SetDrawFilter(RenderFilter filter, bool enabled)
+    {
+        DrawFilter = enabled ? DrawFilter | filter : DrawFilter & ~filter;
     }
 
     private int RayCastFilter(Ray ray, IDrawable d, List<RayCastHit<IDrawable>> hits)
@@ -100,16 +111,27 @@ public class RenderScene
         Profiler.TracyCZoneEnd(ctx);
 
         ctx = Profiler.TracyCZoneN(1, "Submit");
-        OpaqueRenderables.SubmitRenderables(queue);
+        OpaqueRenderables.SubmitRenderables(queue, pipeline.Eye);
         Profiler.TracyCZoneEnd(ctx);
 
-        queue.SetDrawParameters(OpaqueRenderables.cDrawParameters,
-            queue.PickingEnabled ? OpaqueRenderables.cSelectionPipelines : OpaqueRenderables.cPipelines);
+        // The wireframe view swaps in the meshes' _wire pipelines; picking keeps the usual ones, so a surface can
+        // still be clicked between its lines
+        if (!queue.PickingEnabled && RenderSettings.Viewport.Viewport_Wireframe_Enable)
+        {
+            OpaqueRenderables.BuildWireframePipelines(SceneRenderer.Factory);
+            queue.SetDrawParameters(OpaqueRenderables.cDrawParameters, OpaqueRenderables.cPipelines,
+                OpaqueRenderables.cWireframePipelines, OpaqueRenderables.cHiddenInWireframe);
+        }
+        else
+        {
+            queue.SetDrawParameters(OpaqueRenderables.cDrawParameters,
+                queue.PickingEnabled ? OpaqueRenderables.cSelectionPipelines : OpaqueRenderables.cPipelines);
+        }
 
         ctx = Profiler.TracyCZoneN(1, "Overlays");
         OverlayRenderables.CullRenderables(frustum);
         OverlayRenderables.ProcessSceneVisibility(DrawFilter, DisplayGroup);
-        OverlayRenderables.SubmitRenderables(overlayQueue);
+        OverlayRenderables.SubmitRenderables(overlayQueue, pipeline.Eye);
         overlayQueue.SetDrawParameters(OverlayRenderables.cDrawParameters,
             overlayQueue.PickingEnabled ? OverlayRenderables.cSelectionPipelines : OverlayRenderables.cPipelines);
         Profiler.TracyCZoneEnd(ctx);

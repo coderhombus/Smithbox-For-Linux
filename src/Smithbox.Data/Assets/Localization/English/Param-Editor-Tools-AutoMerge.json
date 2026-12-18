@@ -1,0 +1,864 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Policy_Header",
+      "Text": "Conflict Strategy"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Policy_Header_TT",
+      "Text": "The conflict strategy to apply when two mods change the same field differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Header",
+      "Text": "Delta Patch Merge"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Header_TT",
+      "Text": "Merge existing Smithbox delta JSON files with the same field-level conflict engine."
+    },
+    {
+      "Key": "PARAM_DeltaMerge_Hint",
+      "Text": "Merge existing Smithbox delta JSON files with the same field-level conflict engine."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Source_List_Header",
+      "Text": "Delta Sources"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Source_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Select_All_TT",
+      "Text": "Select all entries in the delta list."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Clear_Selection_TT",
+      "Text": "Clear the selection in the delta list."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Refresh_List_TT",
+      "Text": "Refresh the delta list."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Diff_Game",
+      "Text": " (different game)"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Diff_Param_Ver",
+      "Text": " (different param version)"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Header",
+      "Text": "Output Filename"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Hint",
+      "Text": "Enter file name..."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Header_TT",
+      "Text": "The name to use if the merged result is saved as a delta patch."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Summary_Header",
+      "Text": "Merge Summary"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Summary_Header_TT",
+      "Text": "Review and resolve field-level conflicts before saving, importing or building a regulation file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Analyze_Delta_Merge_Action",
+      "Text": "Analyze Delta Merge"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Analyze_Delta_Merge_Action_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Save_Merged_Delta",
+      "Text": "Save Merged Delta"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Save_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Import_Merged_Delta",
+      "Text": "Import Merged Delta"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Import_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Sources",
+      "Text": "Sources: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Rows_Merged",
+      "Text": "Rows merged: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Safe_Field_Changes",
+      "Text": "Safe field changes: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Identical_Fields",
+      "Text": "Identical overlapping fields: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Conflicts_Resolved_Unresolved",
+      "Text": "Conflicts: {0} | Resolved: {1} | Unresolved: {2}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Errors_Header",
+      "Text": "Errors"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Errors_Header_TT",
+      "Text": "The merge can't be applied until these issues are fixed."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Header",
+      "Text": "Conflict resolution editor ({0})"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter",
+      "Text": "Filter"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Earlier",
+      "Text": "Visible -> Earlier"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Later",
+      "Text": "Visible -> Later"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Reset",
+      "Text": "Reset Visible"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page",
+      "Text": "Page {0}/{1} ({2} shown by filter)"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page_Back",
+      "Text": "<"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page_Next",
+      "Text": ">"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_ParamRowField",
+      "Text": "Param / Row / Field"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Earlier",
+      "Text": "Earlier"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Later",
+      "Text": "Later"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Path",
+      "Text": "Path"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Resolution",
+      "Text": "Resolution"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Manual_Value",
+      "Text": "Manual Value"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Type",
+      "Text": "Type"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Field",
+      "Text": "Field"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_RowState",
+      "Text": "Row state"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Reason",
+      "Text": "Reason"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Cannot_Apply_Hint",
+      "Text": "Resolve every conflict in the table before building or importing. Field conflicts support Earlier, Later or a manually edited value. Row-state and row group conflicts support Earlier or Later. Hover a row group conflict to see its rows; rows marked * differ from the other side."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseEarlier",
+      "Text": "Use earlier"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseLater",
+      "Text": "Use later"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_Manual",
+      "Text": "Manual"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_Unresolved",
+      "Text": "Unresolved"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_StopOnConflict",
+      "Text": "Stop on conflict (recommended)"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_PreferEarlierSource",
+      "Text": "Prefer earlier source in list"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_PreferLaterSource",
+      "Text": "Prefer later source in list"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Patch_Tag",
+      "Text": "Auto Merge ({0})"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Missing_Two_Delta_Patches",
+      "Text": "Select at least two delta patches to auto merge."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Invalid_Project_Type",
+      "Text": "{0}: project type {1} doesn't match the loaded project {2}."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Invalid_Param_Version",
+      "Text": "{0}: param version {1} doesn't match the loaded project {2}."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Supported_Project_Type",
+      "Text": "Regulation files can only be merged for {0}. Use Project sources for this game."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Apply_ParamVer_AutoUpgrade",
+      "Text": "Upgrade Older Sources"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Add_Regulation_Source_TT",
+      "Text": "Add a source (a regulation file or another project)."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Remove_Regulation_Source_TT",
+      "Text": "Remove this regulation source."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Reset_Source_List",
+      "Text": "Reset"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Reset_Source_List_TT",
+      "Text": "Reset the regulation source list."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Path",
+      "Text": "Select"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Regulation",
+      "Text": "Select Regulation"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source",
+      "Text": "Source {0}"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Sources_Header",
+      "Text": "Sources"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Sources_Header_TT",
+      "Text": "The regulation files and projects to merge, earliest first. When sources change the same thing differently, it is a conflict; the conflict policy can pick the earliest or latest change. Use the arrows to change the order."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Analyze_Regulation_Files",
+      "Text": "Analyze Sources"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Analyze_Regulation_Files_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Sources_Header",
+      "Text": "Loaded Sources"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Sources_Header_TT",
+      "Text": "Each source is converted to a vanilla-relative delta in memory."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Autoupgraded",
+      "Text": "(auto-upgraded)"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Params",
+      "Text": "params"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Changed_Rows",
+      "Text": "changed rows"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Warnings_Header",
+      "Text": "Warnings"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Warnings_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Errors_Header",
+      "Text": "Regulation Errors"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Errors_Header_TT",
+      "Text": "The direct merge can't continue until these issues are fixed."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Output_Header",
+      "Text": "Output"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Output_Header_TT",
+      "Text": "The output is created as a new file. Input files are never overwritten."
+    },
+    {
+      "Key": "PARAM_DirectMerge_OutputPath",
+      "Text": "Output Path"
+    },
+    {
+      "Key": "PARAM_DirectMerge_OutputPath_Hint",
+      "Text": "Enter the output path here..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Output_Regulation",
+      "Text": "Save merged regulation as"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Include_Project",
+      "Text": "Include This Project"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Include_Project_TT",
+      "Text": "Use this project's own changes as the first (earliest) source. Where another source changes something this project also changed, it's a conflict to resolve instead of being overwritten on import. The project's changes are part of every output: the built regulation, the import and the saved delta.\nWith this on, one other source is enough to merge it into this project."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Source",
+      "Text": "This project"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Project_Row",
+      "Text": "Source {0}: this project (earliest)"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Move_Source_Earlier_TT",
+      "Text": "Move this source earlier."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Move_Source_Later_TT",
+      "Text": "Move this source later."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Modal_Name",
+      "Text": "Analyzing Sources"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Header",
+      "Text": "Reading and comparing the sources..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Project",
+      "Text": "This project's changes"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Merge",
+      "Text": "Merging the changes"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Analyzing",
+      "Text": "Analyzing the sources..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Not_Analyzed",
+      "Text": "Next: choose the sources, then press Analyze."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Errors",
+      "Text": "{0} errors: fix the sources listed below, then analyze again."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Stale",
+      "Text": "This project was edited after the analysis. Analyze again before using the merge."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Conflicts",
+      "Text": "{0} conflicts to resolve below before the merge can be used."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Ready",
+      "Text": "Ready: build a regulation, import into this project, or save a delta."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Name",
+      "Text": "Direct merge"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name",
+      "Text": "Delta Name"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name_Hint",
+      "Text": "direct_merge"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name_TT",
+      "Text": "The name of the delta patch written by Save Merged Delta. You're asked before an existing patch is replaced."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Build_Regulation_Action",
+      "Text": "Build Regulation"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Build_Regulation_Action_TT",
+      "Text": "Build a new regulation from the merged changes."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Merged_Changes",
+      "Text": "Import Merged Changes"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Merged_Changes_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Save_Merged_Delta",
+      "Text": "Save Merged Delta"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Save_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Imported_Merged_Changes",
+      "Text": "Imported the merged changes into this project. Undo reverses the whole import."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Saved_Merged_Changes",
+      "Text": "Saved the merged delta as {0}."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Hint",
+      "Text": "Merge two or more complete mod folders. Unique files are copied automatically, identical files are deduplicated, regulation.bin uses the field-level merger, and supported binders are merged by internal entry.\n\nUnsupported binary collisions are never merged byte by byte. They stay as conflicts, and can either stop the build or be resolved with the earlier/later source policy above. Build into a new or empty output folder."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Options_Header",
+      "Text": "Options"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_By_Internal_Entry",
+      "Text": "Merge Binder Containers by Internal Entry"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_By_Internal_Entry_TT",
+      "Text": "Take the internal entries of BND3/BND4 binder containers into account when merging."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_AutoUpgrade_Regulation",
+      "Text": "Auto-upgrade Regulation Versions"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_AutoUpgrade_Regulation_TT",
+      "Text": "When an input regulation is older than the loaded project, Smithbox compares it with the matching historical vanilla regulation and carries its mod changes forward to the loaded version.\n\nAutomatic downgrade from a newer regulation isn't supported."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_Metadata",
+      "Text": "Ignore Metadata Files"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_Metadata_TT",
+      "Text": "When enabled, the .smithbox folder, project.json and regulation.bin.prev are ignored during merging."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Write_Merge_Report",
+      "Text": "Write Merge Report"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Write_Merge_Report_TT",
+      "Text": "Write a merge report to SMITHBOX_MERGE_REPORT.txt."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Sources_Header",
+      "Text": "Sources"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Sources_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Add_Project_Source_TT",
+      "Text": "Add a project source."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Remove_Project_Source_TT",
+      "Text": "Remove the last added project source."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Reset_Source_List",
+      "Text": "Reset"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Reset_Source_List_TT",
+      "Text": "Clear the project source list."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Source",
+      "Text": "Mod folder {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Select_Path",
+      "Text": "Select Path"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Select_Project_Folder",
+      "Text": "Select Project Folder"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Header",
+      "Text": "Output"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Analyze_Mod_Folders",
+      "Text": "Analyze Mod Folders"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Analyze_Mod_Folders_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Folder",
+      "Text": "Output Folder"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Summary_Header",
+      "Text": "Merge Summary"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Summary_Header_TT",
+      "Text": "Review what will be copied, structurally merged, ignored or treated as a conflict."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Source_Folders",
+      "Text": "Source Folders: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Files_Scanned",
+      "Text": "Files scanned: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Unique_Files_to_Copy",
+      "Text": "Unique files to copy: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Identical_Duplicate_Files",
+      "Text": "Identical duplicate files: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Files_to_Merge",
+      "Text": "Binder files to merge: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Gparam_Files_to_Merge",
+      "Text": "GPARAM files to merge entry by entry: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Emevd_Files_to_Merge",
+      "Text": "Event files to merge event by event: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Esd_Files_to_Merge",
+      "Text": "Loose ESD files to merge state by state: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Esd_Merges",
+      "Text": "  {0}: ESDs merged state by state: {1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Gparam_Merges",
+      "Text": "  {0}: GPARAM entries merged entry by entry: {1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_TimeAct_Merges",
+      "Text": "  {0}: time acts merged event by event: {1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Fx_Merges",
+      "Text": "  {0}: effect binder entries merged against the game's copy: {1}; added entries given a free file id: {2}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Regulation_Merges",
+      "Text": "Regulation merges: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Ignored_Metadata_Files",
+      "Text": "Ignored metadata files: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Conflicts",
+      "Text": "Conflicts: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Summary_Header",
+      "Text": "Binder Merge Summary"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Summary_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Warnings_Header",
+      "Text": "Warnings"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Warnings_Header_TT",
+      "Text": "Number of warnings: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Errors_Header",
+      "Text": "Errors"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Errors_Header_TT",
+      "Text": "Number of errors: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Log",
+      "Text": "• {0} | added entries: {1} | identical entries: {2} | nested binders: {3} | MATBIN semantic merges: {4} | conflicts: {5}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_RegulationConflicts_Header",
+      "Text": "Regulation Field Conflicts"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_RegulationConflicts_Header_TT",
+      "Text": "Resolve regulation conflicts at row and field level. Field conflicts also support manual values."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Invalid_Build",
+      "Text": "No output is written while conflicts remain unresolved. Resolve them in the tables above.\n\nMATBIN values can be resolved per property or index with Earlier, Later or Manual; unsupported binary files can use Earlier or Later."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Build_Merge",
+      "Text": "Build Merged Mod"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Build_Merge_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_FileConflictResolve_Header",
+      "Text": "Conflict Resolver ({0})"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_FileConflictResolve_Header_TT",
+      "Text": "Resolve each file or binder collision separately. Binary entries can use Earlier or Later; direct byte editing is deliberately not offered."
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Resolved_Unresolved_Hint",
+      "Text": "Resolved: {0} | Unresolved: {1}"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Merged_Regulation",
+      "Text": "Wrote the merged regulation to: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merged_Mod",
+      "Text": "Wrote the merged mod to: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merged_Mod_Failed",
+      "Text": "Build failed: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Groups_Merged",
+      "Text": "Row table groups merged: {0} (same change in several sources: {1})"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Group_Path",
+      "Text": "{0} / group {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_RowGroup",
+      "Text": "Row group"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_Description",
+      "Text": "{0}, {1} rows"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_Description_Deleted",
+      "Text": "Group deleted"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_More_Rows",
+      "Text": "... and {0} more rows"
+    },
+    {
+      "Key": "PARAM_AutoMerge_More_Warnings",
+      "Text": "... and {0} more warnings"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Apply_ParamVer_AutoUpgrade_TT",
+      "Text": "Upgrade a regulation or project of an older param version to this project's version before merging it, the same way the Param Upgrader does. Without this, an older source is an error."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_File",
+      "Text": "Regulation"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_Project",
+      "Text": "Project"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_TT",
+      "Text": "Regulation: a regulation file. Project: another Smithbox project for this game. For games without encrypted regulation files, only projects can be merged."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Project_Hint",
+      "Text": "Select a project..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Missing",
+      "Text": "{0} (not found)"
+    },
+    {
+      "Key": "PARAM_DirectMerge_No_Other_Projects",
+      "Text": "No other projects for this game. Create a project for the mod first."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Source_TT",
+      "Text": "The project's saved params are merged. Edits open in that project but not saved aren't included."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Missing",
+      "Text": "Project {0} isn't in the project list any more."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Not_Loaded",
+      "Text": "The project's files couldn't be loaded."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Params_Failed",
+      "Text": "The project's params couldn't be loaded."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Ready_No_Regulation",
+      "Text": "Ready: import into this project or save a delta."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter_Hint",
+      "Text": "Param, row ID or name, field, source..."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter_TT",
+      "Text": "Show only conflicts whose param, row ID, row name, field (internal or display name) or source contains this text."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Type_All",
+      "Text": "All"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Unresolved_Only",
+      "Text": "Unresolved Only"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Earlier_TT",
+      "Text": "Resolve every listed conflict with the change from the earliest source that made one."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Later_TT",
+      "Text": "Resolve every listed conflict with the change from the latest source that made one."
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Changes",
+      "Text": "Changes"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Vanilla",
+      "Text": "Vanilla"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Not_In_Vanilla",
+      "Text": "Not in vanilla"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Superseded",
+      "Text": "Row deleted"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Invalid_Value",
+      "Text": "Not a valid {0} value"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseSource",
+      "Text": "Use {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Row_Description_Deleted",
+      "Text": "Row deleted"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Row_Description_Kept",
+      "Text": "Row kept ({0}, {1} changed fields)"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Changed_Groups",
+      "Text": "changed row table groups"
+    }
+  ]
+}

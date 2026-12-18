@@ -30,6 +30,14 @@ public class GparamPropertyEditor
     private bool _isHoldingColor;
     private Vector4 _heldColor;
 
+    private bool _isHoldingByteColor;
+    private Color _heldByteColor;
+
+    private static int ToByte(float channel)
+    {
+        return (int)Math.Clamp(MathF.Round(channel * 255.0f), 0.0f, 255.0f);
+    }
+
     public GparamPropertyEditor(GparamEditorView view, ProjectEntry project)
     {
         Parent = view;
@@ -447,7 +455,7 @@ public class GparamPropertyEditor
         }
         // VECTOR4
         else if (field is Vector4Field vector4Field &&
-            !CFG.Current.GparamEditor_Value_List_Display_Color_Edit_V4)
+            !CFG.Current.GparamEditor.GparamEditor_Value_List_Display_Color_Edit_V4)
         {
             Vector4 fieldValue = vector4Field.Values[idx].Value;
             Vector4 vector4Input = fieldValue;
@@ -463,7 +471,7 @@ public class GparamPropertyEditor
         }
         // VECTOR4 (COLOR EDIT)
         else if (field is Vector4Field vectorColorField &&
-            CFG.Current.GparamEditor_Value_List_Display_Color_Edit_V4)
+            CFG.Current.GparamEditor.GparamEditor_Value_List_Display_Color_Edit_V4)
         {
             Vector4 fieldValue = vectorColorField.Values[idx].Value;
             Vector4 colorInput = fieldValue;
@@ -477,15 +485,15 @@ public class GparamPropertyEditor
 
             var flags = ImGuiColorEditFlags.AlphaOpaque;
 
-            if (CFG.Current.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.RGB)
+            if (CFG.Current.GparamEditor.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.RGB)
             {
                 flags = flags | ImGuiColorEditFlags.DisplayRgb;
             }
-            if (CFG.Current.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.Decimal)
+            if (CFG.Current.GparamEditor.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.Decimal)
             {
                 flags = flags | ImGuiColorEditFlags.Float;
             }
-            if (CFG.Current.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.HSV)
+            if (CFG.Current.GparamEditor.GparamEditor_Color_Edit_Mode is ColorEditDisplayMode.HSV)
             {
                 flags = flags | ImGuiColorEditFlags.DisplayHsv;
             }
@@ -509,27 +517,52 @@ public class GparamPropertyEditor
         // COLOR
         else if (field is ColorField colorField)
         {
+            // DS2 stores its colour bytes as BGRA, but SoulsFormats reads them as RGBA,
+            // so Color.R holds blue and Color.B holds red. Swap them for display and back on write.
+            bool isBgr = Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S;
+
             Color raw = colorField.Values[idx].Value;
-            Vector4 fieldValue = new(raw.R / 255.0f, raw.G / 255.0f, raw.B / 255.0f, raw.A / 255.0f);
+            byte red = isBgr ? raw.B : raw.R;
+            byte blue = isBgr ? raw.R : raw.B;
+
+            Vector4 fieldValue = new(red / 255.0f, raw.G / 255.0f, blue / 255.0f, raw.A / 255.0f);
             Vector4 colorInput = fieldValue;
             oldValue = fieldValue;
 
             var flags = ImGuiColorEditFlags.AlphaOpaque;
 
-            if (ImGui.ColorEdit4($"##value{idx}", ref colorInput, flags))
+            bool edited = ImGui.ColorEdit4($"##value{idx}", ref colorInput, flags);
+            bool deactivated = ImGui.IsItemDeactivatedAfterEdit();
+
+            if (edited || deactivated)
             {
+                int inRed = ToByte(colorInput.X);
+                int inBlue = ToByte(colorInput.Z);
+
                 Color trueColorInput = Color.FromArgb(
-                    (int)(colorInput.W * 255.0f),
-                    (int)(colorInput.X * 255.0f),
-                    (int)(colorInput.Y * 255.0f),
-                    (int)(colorInput.Z * 255.0f)
+                    ToByte(colorInput.W),
+                    isBgr ? inBlue : inRed,
+                    ToByte(colorInput.Y),
+                    isBgr ? inRed : inBlue
                     );
+
+                // Remember the colour from before the edit so undo restores it,
+                // since the in-progress value is written live (uncommitted) below.
+                if (!_isHoldingByteColor)
+                {
+                    _isHoldingByteColor = true;
+                    _heldByteColor = raw;
+                }
 
                 newValue = trueColorInput;
                 _editedValueCache = newValue;
                 _changedCache = true;
+
+                if (deactivated)
+                    _committedCache = true;
+                else
+                    _uncommittedCache = true;
             }
-            _committedCache = ImGui.IsItemDeactivatedAfterEdit();
         }
         // String
         else if (field is StringField strfield)
@@ -573,6 +606,16 @@ public class GparamPropertyEditor
                     }
                 }
 
+                if (_isHoldingByteColor)
+                {
+                    _isHoldingByteColor = false;
+
+                    if (field is ColorField heldColorField)
+                    {
+                        heldColorField.Values[idx].Value = _heldByteColor;
+                    }
+                }
+
                 if (newValue == null)
                 {
                     return;
@@ -599,6 +642,10 @@ public class GparamPropertyEditor
                         var result = assignedValue;
 
                         vector4Field.Values[idx].Value = result;
+                    }
+                    else if (field is ColorField liveColorField)
+                    {
+                        liveColorField.Values[idx].Value = (Color)newValue;
                     }
                 }
             }

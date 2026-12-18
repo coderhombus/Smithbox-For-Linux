@@ -2,127 +2,127 @@
   "Param": "PLAY_AREA_CREATE_COMMON_PARAM_ST",
   "Type": "PLAY_AREA_CREATE_COMMON_PARAM_ST",
   "Name": "PLAY_AREA_CREATE_COMMON_PARAM_ST",
-  "Description": "",
+  "Description": "Shrinking-circle settings shared by every play area: phase start and end times, circle radii and margins, the maximum shrink speed, and the Night Boss site definitions for each day.",
   "Fields": [
     {
       "Field": "unknown_0",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "secondCircleRadius",
-      "Name": "Second Circle Radius",
-      "Description": ""
+      "Name": "Final Circle Radius",
+      "Description": "Radius in metres of the circle after the second shrinking (the end of the day). With Initial Circle Radius it sets the 0-1 shrink progress of the current circle."
     },
     {
-      "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Field": "circleMapEdgeMarginRate",
+      "Name": "Circle Map Edge Margin Rate",
+      "Description": "A new circle position is rejected unless its centre lies at least (radius x this) inside the edge of the 1024 m play map, so 0.5 keeps at least half of the circle on the map."
     },
     {
       "Field": "unknown_3",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
-      "Field": "unknown_4",
-      "Name": "",
-      "Description": ""
+      "Field": "circleShrinkSpeedMax",
+      "Name": "Circle Max Shrink Speed",
+      "Description": "Maximum average speed (m per second of real time) at which the circle edge may move during a phase: a new circle whose centre shift plus radius change, divided by the phase length, exceeds this is rejected, and the phase's circle radius is bounded by it."
     },
     {
-      "Field": "unknown_5",
-      "Name": "",
-      "Description": ""
+      "Field": "towerSecondCircleRadius",
+      "Name": "Divine Tower Second Circle Radius",
+      "Description": "Second circle radius in metres for Divine Tower play areas (PlayAreaCreateParam 12000-12999), used instead of Second Circle Radius; in one game state it is also the minimum radius of the inside-the-circle check. Values below 20 use 51. Only row 2 is read."
     },
     {
       "Field": "firstCircleStartHour",
       "Name": "First Circle: Start Hour",
-      "Description": ""
+      "Description": "In-game hour when the first circle shrinking starts (with First Circle: Start Minute)."
     },
     {
       "Field": "firstCircleStartMinute",
       "Name": "First Circle: Start Minute",
-      "Description": ""
+      "Description": "Minute part of the first shrinking's start time."
     },
     {
       "Field": "firstCircleEndHour",
       "Name": "First Circle: End Hour",
-      "Description": ""
+      "Description": "In-game hour when the first shrinking ends (with End Minute); 0:00 means midnight, and an end before the start counts as the next day."
     },
     {
       "Field": "firstCircleEndMinute",
       "Name": "First Circle: End Minute",
-      "Description": ""
+      "Description": "Minute part of the first shrinking's end time."
     },
     {
       "Field": "secondCircleStartHour",
       "Name": "Second Circle: Start Hour",
-      "Description": ""
+      "Description": "In-game hour when the second circle shrinking starts (with Start Minute)."
     },
     {
       "Field": "secondCircleStartMinute",
       "Name": "Second Circle: Start Minute",
-      "Description": ""
+      "Description": "Minute part of the second shrinking's start time."
     },
     {
       "Field": "secondCircleEndHour",
       "Name": "Second Circle: End Hour",
-      "Description": ""
+      "Description": "In-game hour when the second shrinking ends (with End Minute); 0:00 means midnight."
     },
     {
       "Field": "secondCircleEndMinute",
       "Name": "Second Circle: End Minute",
-      "Description": ""
+      "Description": "Minute part of the second shrinking's end time."
     },
     {
       "Field": "unknown_8",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_9",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "day1RainSpEffect",
-      "Name": "Day 1 Rain: SpEffect ID",
-      "Description": ""
+      "Name": "Day 1 Night's Tide SpEffect ID",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "day2RainSpEffect",
-      "Name": "Day 2 Rain: SpEffect ID",
-      "Description": ""
+      "Name": "Day 2 Night's Tide SpEffect ID",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_12",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_13",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "initialCircleRadius",
       "Name": "Initial Circle Radius",
-      "Description": ""
+      "Description": "Radius in metres of the circle before the first shrinking. With Final Circle Radius it sets the 0-1 shrink progress of the current circle."
     },
     {
       "Field": "initialCircleAreaNo",
       "Name": "Initial Circle: Map ID: AA",
-      "Description": "The AA part of the MSB that this targets."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCircleGridXNo",
       "Name": "Initial Circle: Map ID: BB",
-      "Description": "The BB part of the MSB that this targets."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCircleGridZNo",
       "Name": "Initial Circle: Map ID: CC",
-      "Description": "The CC part of the MSB that this targets."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad1",
@@ -131,53 +131,53 @@
     },
     {
       "Field": "initialCirclePosX",
-      "Name": "Initial Circle: Placement Position: X",
-      "Description": ""
+      "Name": "Initial Circle: Position X",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCirclePosZ",
-      "Name": "Initial Circle: Placement Position: Z",
-      "Description": ""
+      "Name": "Initial Circle: Position Z",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18",
-      "Name": "",
-      "Description": ""
+      "Name": "Event Flag ID",
+      "Description": "Event flag ID read when the map pattern is set up."
     },
     {
       "Field": "unknown_19",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_20",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_21",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_22",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known (looks like an event flag ID)."
     },
     {
       "Field": "unknown_23",
       "Name": "",
-      "Description": ""
+      "Description": "Its effect is not known (looks like an event flag ID)."
     },
     {
-      "Field": "unknown_24",
-      "Name": "",
-      "Description": ""
+      "Field": "nightBossDay1DefineId",
+      "Name": "Night Boss Day 1 Site Define ID",
+      "Description": "SmallBaseAndSpotDefine row for the Day 1 Night Boss: when a site's map is in this row's map list, the site gets this row. Checked after the regular site defines. 0: none."
     },
     {
-      "Field": "unknown_25",
-      "Name": "",
-      "Description": ""
+      "Field": "nightBossDay2DefineId",
+      "Name": "Night Boss Day 2 Site Define ID",
+      "Description": "As Night Boss Day 1 Site Define ID, for the Day 2 Night Boss; checked when the Day 1 row does not match."
     },
     {
       "Field": "endPadding",

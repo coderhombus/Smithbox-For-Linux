@@ -28,88 +28,88 @@ public class TextureExport
         ExportModal = new TextureExportModal(this);
     }
 
-    public void Display()
+    /// <summary>
+    /// The export options and actions, drawn as the Export page of the Tools window's Data Transfer tool
+    /// </summary>
+    public void DisplayContent()
     {
-        var windowWidth = ImGui.GetWindowWidth();
+        GUI.WrappedText(LOC.Get("TEXVIEW_TexExport_Header_Data_Export_Hint"));
 
-        if (ImGui.CollapsingHeader($"{LOC.Get("TEXVIEW_TexExport_Header_Data_Export")}##dataExportHeader"))
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Export_Directory"),
+            LOC.Get("TEXVIEW_TexExport_Header_Export_Directory_TT"));
+
+        GUI.SinglelineTextInput("exportDestinationInput", ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
+
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type"),
+            LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type_TT"));
+
+        var previewName = LOC.Get(
+            CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType.GetDisplayName());
+
+        DPI.ApplyInputWidth();
+        if (ImGui.BeginCombo("##ExportType", previewName))
         {
-            ImGui.BeginChild("TextureExportToolSection", ImGuiChildFlags.Borders);
-
-            GUI.WrappedText(LOC.Get("TEXVIEW_TexExport_Header_Data_Export_Hint"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Export_Directory"),
-                LOC.Get("TEXVIEW_TexExport_Header_Export_Directory_TT"));
-
-            GUI.SinglelineTextInput("exportDestinationInput", ref CFG.Current.TextureViewerToolbar_ExportTextureLocation);
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type"),
-                LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type_TT"));
-
-            var previewName = LOC.Get(
-                CFG.Current.TextureViewerToolbar_ExportTextureType.GetDisplayName());
-
-            DPI.ApplyInputWidth();
-            if (ImGui.BeginCombo("##ExportType", previewName))
+            foreach (var entry in Enum.GetValues(typeof(TextureExportType)))
             {
-                foreach (var entry in Enum.GetValues(typeof(TextureExportType)))
+                var type = (TextureExportType)entry;
+
+                var displayName = LOC.Get(type.GetDisplayName());
+
+                if (ImGui.Selectable(displayName))
                 {
-                    var type = (TextureExportType)entry;
-
-                    var displayName = LOC.Get(type.GetDisplayName());
-
-                    if (ImGui.Selectable(displayName))
-                    {
-                        CFG.Current.TextureViewerToolbar_ExportTextureType = type;
-                    }
+                    CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType = type;
                 }
-                ImGui.EndCombo();
             }
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Export_Type_Select_TT"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Options"),
-                LOC.Get("TEXVIEW_TexExport_Header_Options_TT"));
-
-            ImGui.Checkbox(
-                $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder")}##includeContainerFolderToggle", 
-                ref CFG.Current.TextureViewerToolbar_ExportTexture_IncludeFolder);
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder_TT"));
-
-            ImGui.Checkbox(
-                $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm")}##exportConfirmToggle", 
-                ref CFG.Current.TextureViewerToolbar_ExportTexture_DisplayConfirm);
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm_TT"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Actions"),
-                LOC.Get("TEXVIEW_TexExport_Header_Actions_TT"));
-
-            GUI.MultiButtonInput("exportDestinationActions",
-                "selectExportDest", 
-                LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder"),
-                LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder_TT"),
-                SelectExportDestination,
-
-                "openExportDest", 
-                LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder"),
-                LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder_TT"),
-                OpenExportFolder,
-
-                "export", 
-                LOC.Get("TEXVIEW_TexExport_Action_Export_Texture"),
-                LOC.Get("TEXVIEW_TexExport_Action_Export_Texture_TT"),
-                ExportTextureHandler);
-
-            ImGui.EndChild();
+            ImGui.EndCombo();
         }
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Export_Type_Select_TT"));
 
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Options"),
+            LOC.Get("TEXVIEW_TexExport_Header_Options_TT"));
+
+        ImGui.Checkbox(
+            $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder")}##includeContainerFolderToggle", 
+            ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_IncludeFolder);
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder_TT"));
+
+        ImGui.Checkbox(
+            $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm")}##exportConfirmToggle", 
+            ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_DisplayConfirm);
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm_TT"));
+
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Actions"),
+            LOC.Get("TEXVIEW_TexExport_Header_Actions_TT"));
+
+        GUI.MultiButtonInput("exportDestinationActions",
+            "selectExportDest", 
+            LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder"),
+            LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder_TT"),
+            SelectExportDestination,
+
+            "openExportDest", 
+            LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder"),
+            LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder_TT"),
+            OpenExportFolder,
+
+            "export", 
+            LOC.Get("TEXVIEW_TexExport_Action_Export_Texture"),
+            LOC.Get("TEXVIEW_TexExport_Action_Export_Texture_TT"),
+            ExportTextureHandler);
+    }
+
+    /// <summary>
+    /// The export confirmation, drawn every frame whichever tool is shown
+    /// </summary>
+    public void DrawModals()
+    {
         ExportModal.Draw();
     }
 
@@ -120,13 +120,13 @@ public class TextureExport
             LOC.Get("TEXVIEW_TexExport_Dialog_Select_Export_Dest"), out path);
         if (result)
         {
-            CFG.Current.TextureViewerToolbar_ExportTextureLocation = path;
+            CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation = path;
         }
     }
 
     public void OpenExportFolder()
     {
-        Process.Start("explorer.exe", CFG.Current.TextureViewerToolbar_ExportTextureLocation);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
     }
 
     public void ExportTextureHandler()
@@ -137,7 +137,7 @@ public class TextureExport
         if (currentTexture != null)
         {
             var filename = currentTextureName;
-            var exportPath = CFG.Current.TextureViewerToolbar_ExportTextureLocation;
+            var exportPath = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
 
             if (exportPath != "")
             {
@@ -164,7 +164,7 @@ public class TextureExport
 
                 if (write)
                 {
-                    if (CFG.Current.TextureViewerToolbar_ExportTexture_IncludeFolder)
+                    if (CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_IncludeFolder)
                     {
                         var folder = currentTextureName;
                         var newFolderPath = Path.Join(exportPath, folder);
@@ -177,9 +177,9 @@ public class TextureExport
                         exportFilePath = Path.Join(exportPath, folder, filename);
                     }
 
-                    ExportTextureFileFromTextureResource(currentTexture, exportFilePath);
+                    ExportTextureFile(exportFilePath, TexUtils.GetDdsBytes(View.Selection.SelectedTpf, View.Selection.SelectedTexture ?? currentTexture.GPUTexture.TpfTexture));
 
-                    if (CFG.Current.TextureViewerToolbar_ExportTexture_DisplayConfirm)
+                    if (CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_DisplayConfirm)
                     {
                         Smithbox.Log(this, LOC.Get("TEXVIEW_TexExport_Log_Exported_Texture", filename));
                     }
@@ -196,57 +196,9 @@ public class TextureExport
         }
     }
 
-    private void ExportTextureFileFromTextureResource(TextureResource texResource, string exportFilePath)
-    {
-        var tex = texResource.GPUTexture.TpfTexture;
-        var bytes = tex.Bytes.ToArray();
-
-        ExportTextureFile(exportFilePath, bytes);
-    }
-
     private void ExportTextureFile(string exportFilePath, byte[] bytes)
     {
-        // DDS
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.DDS)
-        {
-            TexUtils.ExportDDSImage(exportFilePath, bytes);
-        }
-
-        // PNG
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.PNG)
-        {
-            TexUtils.ExportPNGImage(exportFilePath, bytes);
-        }
-
-        // BMP
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.BMP)
-        {
-            TexUtils.ExportBMPImage(exportFilePath, bytes);
-        }
-
-        // TGA
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.TGA)
-        {
-            TexUtils.ExportTGAImage(exportFilePath, bytes);
-        }
-
-        // TIFF
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.TIFF)
-        {
-            TexUtils.ExportTIFFImage(exportFilePath, bytes);
-        }
-
-        // JPEG
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.JPEG)
-        {
-            TexUtils.ExportJPEGImage(exportFilePath, bytes);
-        }
-
-        // WEBP
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.WEBP)
-        {
-            TexUtils.ExportWEBPImage(exportFilePath, bytes);
-        }
+        TexUtils.ExportImage(exportFilePath, bytes, CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType);
     }
 
     public async Task ExportTPFsFromContainerAsync(BinderContents binderContents)
@@ -270,7 +222,7 @@ public class TextureExport
 
     public void ExportTPFsFromContainer(BinderContents binderContents)
     {
-        var exportPath = CFG.Current.TextureViewerToolbar_ExportTextureLocation;
+        var exportPath = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
 
         int processed = 0;
         var total = binderContents.Files.Count;
@@ -314,7 +266,7 @@ public class TextureExport
 
     public void ExportTPF(TPF tpf, string filename)
     {
-        var exportPath = CFG.Current.TextureViewerToolbar_ExportTextureLocation;
+        var exportPath = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
 
         if (Directory.Exists(exportPath))
         {
@@ -348,7 +300,7 @@ public class TextureExport
 
     public void ExportTexturesFromContainer(BinderContents binderContents)
     {
-        var exportPath = CFG.Current.TextureViewerToolbar_ExportTextureLocation;
+        var exportPath = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
 
         int processed = 0;
         var total = binderContents.Files.Count;
@@ -419,18 +371,18 @@ public class TextureExport
                 });
             }
 
-            ExportTexture(tex);
+            ExportTexture(tpf, tex);
         }
     }
 
-    public async Task ExportTextureAsync(TPF.Texture tex)
+    public async Task ExportTextureAsync(TPF tpf, TPF.Texture tex)
     {
         ExportModal.DisplayModal = true;
         ExportModal.InitialLayout = false;
 
         try
         {
-            await Task.Run(() => ExportTexture(tex));
+            await Task.Run(() => ExportTexture(tpf, tex));
         }
         catch (Exception ex)
         {
@@ -442,16 +394,17 @@ public class TextureExport
         }
     }
 
-    public void ExportTexture(TPF.Texture tex)
+    public void ExportTexture(TPF tpf, TPF.Texture tex)
     {
-        var exportPath = CFG.Current.TextureViewerToolbar_ExportTextureLocation;
+        var exportPath = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
 
         var texFilename = tex.Name;
-        var data = tex.Bytes;
+        // Console payloads are headerized, so every export is a readable DDS
+        var data = TexUtils.GetDdsBytes(tpf, tex);
         var filepath = Path.Join(exportPath, $"{texFilename}");
 
         // For DDS, we can write to file directly (makes it quick).
-        if (CFG.Current.TextureViewerToolbar_ExportTextureType is TextureExportType.DDS)
+        if (CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType is TextureExportType.DDS)
         {
             File.WriteAllBytes($"{filepath}.dds", data);
         }

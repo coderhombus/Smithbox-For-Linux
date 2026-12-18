@@ -5,22 +5,22 @@
   "Description": "",
   "Fields": [
     {
-      "Field": "verticalVelocityChange",
+      "Field": "horizontalAcceleration",
       "Name": "verticalVelocityChange",
       "Description": ""
     },
     {
-      "Field": "horizontalVelocityChange",
+      "Field": "verticalAcceleration",
       "Name": "horizontalVelocityChange",
       "Description": ""
     },
     {
-      "Field": "unknown_2",
+      "Field": "steerAcceleration",
       "Name": "unknown_2",
       "Description": ""
     },
     {
-      "Field": "unknown_3",
+      "Field": "steerMaxSpeed",
       "Name": "unknown_3",
       "Description": ""
     }

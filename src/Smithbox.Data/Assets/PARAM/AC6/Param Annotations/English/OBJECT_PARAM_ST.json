@@ -1,0 +1,403 @@
+{
+  "Param": "OBJECT_PARAM_ST",
+  "Type": "OBJECT_PARAM_ST",
+  "Name": "OBJECT_PARAM_ST",
+  "Description": "Settings for map objects: durability, how they break and what they spawn when destroyed, burning, wind, rigid body contact and collision behaviour.",
+  "Fields": [
+    {
+      "Field": "hp",
+      "Name": "HP",
+      "Description": "Durability before the object is destroyed. -1: indestructible."
+    },
+    {
+      "Field": "defense",
+      "Name": "Defence",
+      "Description": "Attacks with attack power below this value deal no damage."
+    },
+    {
+      "Field": "extRefTexId",
+      "Name": "External Texture ID",
+      "Description": "External texture to use: mAA_????.tpf, where AA is the area number. -1: none."
+    },
+    {
+      "Field": "materialId",
+      "Name": "Material ID",
+      "Description": "Material of the object, treated the same as a floor material. -1: the previous default behaviour."
+    },
+    {
+      "Field": "animBreakIdMax",
+      "Name": "Destruction Animation ID Max",
+      "Description": "Highest animation destruction ID; the IDs run from 0 to this value."
+    },
+    {
+      "Field": "isCamHit",
+      "Name": "Camera Collides",
+      "Description": "If ON, the camera collides with the object."
+    },
+    {
+      "Field": "isBreakByPlayerCollide",
+      "Name": "Broken by Player Collision",
+      "Description": "If ON, the object breaks when the player touches it."
+    },
+    {
+      "Field": "isAnimBreak",
+      "Name": "Animated Destruction",
+      "Description": "0: physical destruction. 1: animated destruction."
+    },
+    {
+      "Field": "isPenetrationBulletHit",
+      "Name": "Hit by Penetrating Bullets",
+      "Description": "If ON, penetrating bullets hit the object."
+    },
+    {
+      "Field": "isChrHit",
+      "Name": "Characters Collide",
+      "Description": "If ON, characters collide with the object."
+    },
+    {
+      "Field": "isAttackBacklash",
+      "Name": "Repels Attacks",
+      "Description": "If ON, attacks that hit the object are repelled (weapon bounce)."
+    },
+    {
+      "Field": "isDisableBreakForFirstAppear",
+      "Name": "Disable Destruction on First Appearance",
+      "Description": "If ON, the object can't be destroyed when it first appears."
+    },
+    {
+      "Field": "isLadder",
+      "Name": "Is Ladder",
+      "Description": "If ON, the object is a ladder."
+    },
+    {
+      "Field": "isAnimPauseOnRemoPlay",
+      "Name": "Pause Animation in Cutscenes",
+      "Description": "If ON, the object's animation stops while a cutscene plays."
+    },
+    {
+      "Field": "isDamageNoHit",
+      "Name": "Ignores Damage",
+      "Description": "If ON, damage does not hit the object."
+    },
+    {
+      "Field": "isMoveObj",
+      "Name": "Is Moving Object",
+      "Description": "If ON, the object is a moving object."
+    },
+    {
+      "Field": "isRopeBridge",
+      "Name": "Is Rope Bridge",
+      "Description": "If ON, the object is a rope (suspension) bridge."
+    },
+    {
+      "Field": "isAddRigidImpulse_ByDamage",
+      "Name": "Rigid Body Knocked Back by Damage",
+      "Description": "If ON, damage knocks the object's rigid body away."
+    },
+    {
+      "Field": "isBreak_ByChrRide",
+      "Name": "Broken by Characters Standing On It",
+      "Description": "If ON, the object breaks when a character gets on it."
+    },
+    {
+      "Field": "isBurn",
+      "Name": "Is Flammable",
+      "Description": "If ON, the object can burn."
+    },
+    {
+      "Field": "isBreakByEnemyCollide",
+      "Name": "Broken by Enemy Collision",
+      "Description": "If ON, the object breaks when an enemy touches it."
+    },
+    {
+      "Field": "defaultLodParamId",
+      "Name": "Default LOD Param ID",
+      "Description": "Default LOD param used for this object."
+    },
+    {
+      "Field": "breakSfxId",
+      "Name": "Destruction - SFX ID",
+      "Description": "Particle effect played when the object is destroyed. -1: the default (810030)."
+    },
+    {
+      "Field": "breakSfxCpId",
+      "Name": "Destruction - Dummy Poly ID",
+      "Description": "Dummy poly the destruction particle effect is spawned at. -1: the placement position."
+    },
+    {
+      "Field": "breakBulletBehaviorId",
+      "Name": "Destruction - Bullet Behavior ID",
+      "Description": "Behaviour param of the bullet spawned when the object is destroyed. -1: none."
+    },
+    {
+      "Field": "breakBulletCpId",
+      "Name": "Destruction - Bullet Dummy Poly ID",
+      "Description": "Dummy poly the destruction bullet is spawned at. -1: the placement position."
+    },
+    {
+      "Field": "breakFallHeight",
+      "Name": "Fall Destruction Height",
+      "Description": "Fall height at which the object breaks when dropped. In metres. 0: it doesn't break from falling."
+    },
+    {
+      "Field": "windEffectType_0",
+      "Name": "Wind Effect Type - Pre-Destruction",
+      "Description": "Wind effect type (before destruction)"
+    },
+    {
+      "Field": "windEffectType_1",
+      "Name": "Wind Effect Type - Post-Destruction",
+      "Description": "Wind effect type (after destruction)"
+    },
+    {
+      "Field": "camAvoidType",
+      "Name": "Camera Avoidance Type",
+      "Description": "What happens when the object comes between the camera and the player."
+    },
+    {
+      "Field": "windEffectRate_0",
+      "Name": "Wind Coefficient - Pre-Destruction",
+      "Description": "Wind coefficient (before destruction)"
+    },
+    {
+      "Field": "windEffectRate_1",
+      "Name": "Wind Coefficient - Post-Destruction",
+      "Description": "Wind coefficient (after destruction)"
+    },
+    {
+      "Field": "breakStopTime",
+      "Name": "Destruction Stop time",
+      "Description": "Time after destruction before the rigid bodies are forced to stop. 0: no forced stop."
+    },
+    {
+      "Field": "burnTime",
+      "Name": "Burn Time",
+      "Description": "How long the object burns, in seconds. 0: it keeps burning."
+    },
+    {
+      "Field": "burnBraekRate",
+      "Name": "Burn Destruction Rate",
+      "Description": "Burn progress at which the object switches to its destroyed state."
+    },
+    {
+      "Field": "burnSfxId",
+      "Name": "Burn - SFX ID [0]",
+      "Description": "Particle effect 0 played while burning. -1: none."
+    },
+    {
+      "Field": "burnSfxId_1",
+      "Name": "Burn - SFX ID [1]",
+      "Description": "Particle effect 1 played while burning. -1: none."
+    },
+    {
+      "Field": "burnSfxId_2",
+      "Name": "Burn - SFX ID [2]",
+      "Description": "Particle effect 2 played while burning. -1: none."
+    },
+    {
+      "Field": "burnSfxId_3",
+      "Name": "Burn - SFX ID [3]",
+      "Description": "Particle effect 3 played while burning. -1: none."
+    },
+    {
+      "Field": "burnBulletBehaviorId",
+      "Name": "Burn - Bullet Behavior ID [0]",
+      "Description": "Behaviour param of bullet 0 spawned while burning. -1: none."
+    },
+    {
+      "Field": "burnBulletBehaviorId_1",
+      "Name": "Burn - Bullet Behavior ID [1]",
+      "Description": "Behaviour param of bullet 1 spawned while burning. -1: none."
+    },
+    {
+      "Field": "burnBulletBehaviorId_2",
+      "Name": "Burn - Bullet Behavior ID [2]",
+      "Description": "Behaviour param of bullet 2 spawned while burning. -1: none."
+    },
+    {
+      "Field": "burnBulletBehaviorId_3",
+      "Name": "Burn - Bullet Behavior ID [3]",
+      "Description": "Behaviour param of bullet 3 spawned while burning. -1: none."
+    },
+    {
+      "Field": "burnBulletInterval",
+      "Name": "Burn - Bullet Interval",
+      "Description": "Interval between the bullets spawned to spread fire. In frames."
+    },
+    {
+      "Field": "navimeshFlag",
+      "Name": "Navimesh Flag",
+      "Description": "Navmesh flag set by the object."
+    },
+    {
+      "Field": "collisionType",
+      "Name": "Collision Detection Type",
+      "Description": "Collision detection type of the object."
+    },
+    {
+      "Field": "burnBulletDelayTime",
+      "Name": "Burn - Bullet Generation Delay Time",
+      "Description": "Delay before the fire-spreading bullets are spawned. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMin",
+      "Name": "Burn - SFX Delay [0] (Minimum)",
+      "Description": "Start of the delay range for burn particle effect 0; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_1",
+      "Name": "Burn - SFX Delay [1] (Minimum)",
+      "Description": "Start of the delay range for burn particle effect 1; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_2",
+      "Name": "Burn - SFX Delay [2] (Minimum)",
+      "Description": "Start of the delay range for burn particle effect 2; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_3",
+      "Name": "Burn - SFX Delay [3] (Minimum)",
+      "Description": "Start of the delay range for burn particle effect 3; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMax",
+      "Name": "Burn - SFX Delay [0] (Maximum)",
+      "Description": "End of the delay range for burn particle effect 0; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_1",
+      "Name": "Burn - SFX Delay [1] (Maximum)",
+      "Description": "End of the delay range for burn particle effect 1; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_2",
+      "Name": "Burn - SFX Delay [2] (Maximum)",
+      "Description": "End of the delay range for burn particle effect 2; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_3",
+      "Name": "Burn - SFX Delay [3] (Maximum)",
+      "Description": "End of the delay range for burn particle effect 3; the delay is chosen at random between the start and end times. In seconds."
+    },
+    {
+      "Field": "BreakAiSoundID",
+      "Name": "Destruction AI Sound ID",
+      "Description": "AI sound emitted when the object is destroyed."
+    },
+    {
+      "Field": "FragmentInvisibleWaitTime",
+      "Name": "Debris Fragments - Wait Time",
+      "Description": "Time before the debris fragments start to be hidden. In seconds."
+    },
+    {
+      "Field": "FragmentInvisibleTime",
+      "Name": "Debris Fragments - Invisibility Time",
+      "Description": "Time taken to hide the debris fragments. In seconds."
+    },
+    {
+      "Field": "pad_3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "RigidPenetrationScale_Soft",
+      "Name": "Rigid Body Collision - Soft",
+      "Description": "Collision point distance coefficient of the rigid body for soft contacts."
+    },
+    {
+      "Field": "RigidPenetrationScale_Normal",
+      "Name": "Rigid Body Collision - Normal",
+      "Description": "Collision point distance coefficient of the rigid body for normal contacts."
+    },
+    {
+      "Field": "RigidPenetrationScale_Hard",
+      "Name": "Rigid Body Collision - Hard",
+      "Description": "Collision point distance coefficient of the rigid body for hard contacts."
+    },
+    {
+      "Field": "LandTouchSfxId",
+      "Name": "Land Touch - SFX ID",
+      "Description": "Particle effect played when the object touches the terrain. -1: chosen by the terrain material."
+    },
+    {
+      "Field": "isDamageCover",
+      "Name": "Blocks Damage",
+      "Description": "If ON, damage the object receives does not pass through to the other side."
+    },
+    {
+      "Field": "isTambleWeed",
+      "Name": "Is Tumbleweed",
+      "Description": "If ON, the object is a tumbleweed."
+    },
+    {
+      "Field": "pad_4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "paintDecalTargetTextureSize",
+      "Name": "Paint Decal Target Size",
+      "Description": "Size of the paint decal target texture. 0 to 4096, powers of 2 only."
+    },
+    {
+      "Field": "lifeTime_forDC",
+      "Name": "Dynamic Object Duration",
+      "Description": "Time a dynamically spawned object lasts before it disappears. In seconds. 0: it never disappears."
+    },
+    {
+      "Field": "clothUpdateDist",
+      "Name": "Cloth Update Distance from Camera",
+      "Description": "Distance from the camera within which the object's cloth simulation is updated. In metres. 0: always updated."
+    },
+    {
+      "Field": "contactSeId",
+      "Name": "Player Touch - Sound ID",
+      "Description": "Sound played when the local player touches the object. -1: none."
+    },
+    {
+      "Field": "breakLandingSfxId",
+      "Name": "Landing Destruction - SFX ID",
+      "Description": "Material-dependent particle effect identifier played when the object first lands after being destroyed. -1: none."
+    },
+    {
+      "Field": "waypointDummyPolyId_0",
+      "Name": "Waypoint Dummy Poly ID [0]",
+      "Description": "Dummy poly used for waypoint 0."
+    },
+    {
+      "Field": "waypointParamId_0",
+      "Name": "Waypoint Param ID [0]",
+      "Description": "Waypoint param used for waypoint 0."
+    },
+    {
+      "Field": "soundBankId",
+      "Name": "Sound Bank ID",
+      "Description": "Sound bank used by the object."
+    },
+    {
+      "Field": "refDrawParamId",
+      "Name": "Draw Param Reference ID",
+      "Description": "Draw param referenced by the object."
+    },
+    {
+      "Field": "tanbleWeedOffsetY",
+      "Name": "Tumbleweed Spawn Height Offset",
+      "Description": "Height offset at which the tumbleweed appears. In metres."
+    },
+    {
+      "Field": "refDrawParamId_forDmg",
+      "Name": "Draw Param Reference ID (Damage)",
+      "Description": "Draw param referenced when the object is damaged."
+    },
+    {
+      "Field": "soundBreakSEId",
+      "Name": "Destruction Sound ID",
+      "Description": "Sound played when the object is destroyed."
+    },
+    {
+      "Field": "pad_5",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

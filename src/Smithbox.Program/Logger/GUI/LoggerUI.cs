@@ -187,6 +187,7 @@ namespace StudioCore.Logger.GUI
         public void Dispose()
         {
             TaskLogs.Unsubscribe(_subscription);
+            GC.SuppressFinalize(this);
         }
         
         // =============statics=============
@@ -263,7 +264,7 @@ namespace StudioCore.Logger.GUI
             var formatted =
                 $"[{logEvent.Time:HH:mm:ss}]{times} {msg}";
 
-            if(CFG.Current.Logger_Enable_Scope_Logging)
+            if(CFG.Current.Program.Logger_Enable_Scope_Logging)
             {
                 formatted =
                 $"[{logEvent.Time:HH:mm:ss}]{times} [{scopeName}] {msg}";

@@ -1,0 +1,203 @@
+{
+  "Name": "MapNameTexParam",
+  "Entries": [
+    {
+      "ID": 10,
+      "Entries": [
+        "Tenebre (-)"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Tenebre (\u002B)"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Seeker\u0027s Hill (-)"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Seeker\u0027s Hill (\u002B)"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Green South (-)"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Green South (\u002B)"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Lake (-)"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Lake (\u002B)"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Before Giant EV (-)"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Before Giant EV (\u002B)"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Hanging Terrain (-)"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Hanging Terrain (\u002B)"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Altus (-)"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "Altus (-)"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Leyndell (-)"
+      ]
+    },
+    {
+      "ID": 33,
+      "Entries": [
+        "Leyndell (\u002B)"
+      ]
+    },
+    {
+      "ID": 34,
+      "Entries": [
+        "Volcano (-)"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "Volcano (\u002B)"
+      ]
+    },
+    {
+      "ID": 36,
+      "Entries": [
+        "Altus-Snow Mountain Connection (-)"
+      ]
+    },
+    {
+      "ID": 37,
+      "Entries": [
+        "Altus-Snow Mountain Connection (\u002B)"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Plains (-)"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Plains (\u002B)"
+      ]
+    },
+    {
+      "ID": 42,
+      "Entries": [
+        "From Descending Ruins (-)"
+      ]
+    },
+    {
+      "ID": 43,
+      "Entries": [
+        "From Descending Ruins (\u002B)"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Great Rot Swamp (-)"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Great Rot Swamp (\u002B)"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Snow Mountain Giant Side (-)"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Snow Mountain Giant Side (\u002B)"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "Giant Graveyard (-)"
+      ]
+    },
+    {
+      "ID": 53,
+      "Entries": [
+        "Giant Graveyard (\u002B)"
+      ]
+    },
+    {
+      "ID": 54,
+      "Entries": [
+        "Snowfield (-)"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "Snowfield (\u002B)"
+      ]
+    },
+    {
+      "ID": 255,
+      "Entries": [
+        "Other"
+      ]
+    }
+  ]
+}

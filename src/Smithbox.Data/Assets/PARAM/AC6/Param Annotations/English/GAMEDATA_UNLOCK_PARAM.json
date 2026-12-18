@@ -2,17 +2,17 @@
   "Param": "GAMEDATA_UNLOCK_PARAM",
   "Type": "GAMEDATA_UNLOCK_PARAM",
   "Name": "GAMEDATA_UNLOCK_PARAM",
-  "Description": "Outlines what is unlocked when.",
+  "Description": "Unlock conditions checked by the game's unlock service. Twelve params use this layout, one per kind of unlockable: emblem pieces, decal images, menu commands, arena opponents, equipment, archive tips, trophies, OS tuning points, archive logs, DLC, and solo and team nameplates. The row ID is the ID of the thing being unlocked (for example the ArenaParam ID in UnlockParam_NpAcArena, or the Reward Condition of an EquipmentLineupParam row in UnlockParam_Equipment). An unlocked entry is marked as new until the player has seen it.",
   "Fields": [
     {
       "Field": "unlockType",
       "Name": "Unlock Type",
-      "Description": ""
+      "Description": "Condition that unlocks the entry. Reference ID is read according to the type.\n\nDefault: always unlocked (never marked new).\nTool Item: the player owns goods item Reference ID.\nEvent Flag: event flag Reference ID is on.\nArena Elimination: arena opponent Reference ID (ArenaParam) defeated.\nCombat Log Count: Log Hunter progress (combat log rewards) at least Reference ID.\nMission Clear: mission Reference ID cleared.\nAll Missions Completed: all missions cleared.\nAll Missions S Rank Cleared: all missions cleared at S rank.\nAll Training Completed: all training cleared.\nAll OS Enhancements: all OS tuning done.\nGet All Parts: all parts of group Reference ID owned.\nArchive: archives collected at least Reference ID.\nCleared All Arenas: every arena opponent defeated.\nDLC Possession: DLC Reference ID owned.\nTutorial View: tutorial Reference ID seen.\nThe Rankuma types check ranked match records (solo or team, by param).\n\nOther values are never unlocked."
     },
     {
       "Field": "refID",
       "Name": "Reference ID",
-      "Description": "ID for determining release. Target varies depending on type."
+      "Description": "ID or amount checked by the condition; its meaning depends on Unlock Type (goods ID, event flag, ArenaParam ID, mission ID, tutorial ID, a count, or a parts group 0 to 4). -1 counts as 0 for event flags."
     },
     {
       "Field": "pad_0",

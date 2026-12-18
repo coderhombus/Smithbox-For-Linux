@@ -49,6 +49,7 @@ public abstract class Prefab : PrefabAttributes
     {
         return view.Project.Descriptor.ProjectType switch
         {
+            // TODO: Duskbloods
             ProjectType.NR => new Prefab<MSB_NR>(view),
             ProjectType.ER => new Prefab<MSBE>(view),
             ProjectType.SDT => new Prefab<MSBS>(view),
@@ -61,22 +62,18 @@ public abstract class Prefab : PrefabAttributes
         };
     }
 
-    public void ImportToMap(MapEditorView view, MapContainer targetMap, RenderScene _scene, ViewportActionManager _actionManager, string prefixName = null)
+    /// <summary>
+    /// Builds the action that adds this prefab to the map. Nothing here touches the map itself, so this can run on a background thread.
+    /// </summary>
+    /// <param name="placementOrigin">The position to place the prefab at, or null to keep its original co-ordinates</param>
+    public EntAddAction CreateImportAction(MapEditorView view, MapContainer targetMap, Vector3? placementOrigin, string prefixName = null)
     {
-        if (targetMap is null)
-        {
-            Smithbox.LogError(this, $"Failed to create prefab {PrefabName}: Target map is null.");
-            return;
-        }
-
         prefixName ??= PrefabName;
         var parent = targetMap.RootObject;
         List<MsbEntity> ents = GenerateMapEntities(targetMap);
 
-        if (CFG.Current.Prefab_PlaceAtPlacementOrb)
+        if (placementOrigin != null)
         {
-            var placementOrigin = view.ViewportWindow.GetPlacementPosition();
-
             Vector3 currentCenter = Vector3.Zero;
             foreach (var entity in ents)
             {
@@ -89,7 +86,7 @@ public abstract class Prefab : PrefabAttributes
 
             currentCenter /= ents.Count;
 
-            Vector3 offset = placementOrigin - currentCenter;
+            Vector3 offset = placementOrigin.Value - currentCenter;
 
             foreach (var entity in ents)
             {
@@ -99,15 +96,11 @@ public abstract class Prefab : PrefabAttributes
             }
         }
 
-        var entries = ents.Select((entity) => entity.WrappedObject as IMsbEntry);
+        // Names that clash with the target map are made unique when the import is added, on the UI thread
+        // (PrefabTool.Update), as this runs on a pool thread while the map can still change
+        MsbUtils.PrefixNamesWithRefs(ents.Select((entity) => entity.WrappedObject as IMsbEntry).ToList(), prefixName);
 
-        foreach (var entry in entries)
-        {
-            MsbUtils.RenameWithRefs(entries, entry, prefixName + entry.Name);
-        }
-
-        EntAddAction act = new(view, targetMap, ents, parent);
-        _actionManager.ExecuteAction(act);
+        return new(view, targetMap, ents, parent);
     }
 
     public List<string> GetSelectedPrefabObjects()
@@ -156,14 +149,25 @@ internal class Prefab<T> : Prefab
         {
             var copy = ent.Clone();
             var entry = ent.WrappedObject as IMsbEntry;
-            if (!CFG.Current.Prefab_IncludeEntityID)
+
+            // On the copy's MSB object (a deep copy): these used to be set on the Entity wrapper, which has neither
+            // property, so the options never cleared anything
+            var wrapped = copy.WrappedObject;
+
+            if (!CFG.Current.MapEditor.Prefab_IncludeEntityID)
             {
-                ent.GetType().GetProperty("EntityID")?.SetValue(ent, 0);
+                MsbEntityIds.Set(wrapped, 0);
             }
 
-            if (!CFG.Current.Prefab_IncludeEntityGroupIDs)
+            if (!CFG.Current.MapEditor.Prefab_IncludeEntityGroupIDs)
             {
-                ent.GetType().GetProperty("EntityGroupIDs")?.SetValue(ent, new uint[] { });
+                // On the part, or in the entity struct of the Nightreign-format parts
+                var groupsOwner = wrapped?.GetType().GetProperty("EntityGroupIDs") != null
+                    ? wrapped
+                    : wrapped?.GetType().GetProperty("EntityData")?.GetValue(wrapped);
+
+                if (groupsOwner?.GetType().GetProperty("EntityGroupIDs")?.GetValue(groupsOwner) is System.Array groups)
+                    System.Array.Clear(groups);
             }
 
             MsbUtils.StripMsbReference(entries, copy.WrappedObject as IMsbEntry);
@@ -205,7 +209,7 @@ internal class Prefab<T> : Prefab
 
             var options = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(this, options);
-            File.WriteAllText(path, json);
+            StudioCore.Application.ConfigFiles.Write(path, json);
             return true;
         }
         catch (Exception e)
@@ -258,7 +262,7 @@ internal class Prefab<T> : Prefab
     /// </summary>
     public override void ExportSelection(string filepath, string name, string tags, ViewportSelection _selection)
     {
-        Load(_selection.GetFilteredSelection<MsbEntity>());
+        Load(_selection.GetFilteredSelection<MsbEntity>(e => e.Type != MsbEntityType.Models));
         if (!PrefabUtils.GetMapMsbEntries(pseudoMap).Any())
         {
             Smithbox.LogError<Prefab>("Export failed, nothing in selection could be exported.");

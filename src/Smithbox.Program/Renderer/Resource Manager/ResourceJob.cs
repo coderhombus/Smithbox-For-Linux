@@ -1,11 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
-using SoulsFormats;
-using StudioCore.Logger;
-using StudioCore.Utilities;
+﻿using StudioCore.Utilities;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
@@ -13,16 +7,15 @@ using System.Threading.Tasks.Dataflow;
 namespace StudioCore.Renderer;
 
 /// <summary>
-///     A named job that runs many tasks and whose progress will appear in the progress window
+///     A named job that loads one or more containers and whose progress will appear in the progress window
 /// </summary>
 public class ResourceJob
 {
-    private readonly ActionBlock<LoadBinderResourcesAction> _loadBinderResources;
+    internal const int MaxResourceCommitsPerFrame = 64;
 
-    private readonly TransformManyBlock<LoadTPFResourcesAction, LoadTPFTextureResourceRequest>
-        _loadTPFResources;
-
+    private readonly ActionBlock<ContainerLoadAction> _loadContainers;
     private readonly BufferBlock<ResourceLoadedReply> _processedResources;
+    private int _containersRead;
     private int _courseSize;
     private int TotalSize;
 
@@ -30,30 +23,36 @@ public class ResourceJob
     {
         Name = name;
 
-        ExecutionDataflowBlockOptions options = new() { 
-            MaxDegreeOfParallelism = DataflowBlockOptions.Unbounded };
+        // Containers are read on a scheduler shared by every job, which limits how many are read at once in all
+        // (see LoadMemoryBudget.ContainerReaders), or on the default scheduler when there is no limit
+        ExecutionDataflowBlockOptions options = new()
+        {
+            MaxDegreeOfParallelism = DataflowBlockOptions.Unbounded,
+            TaskScheduler = LoadMemoryBudget.ReaderScheduler ?? TaskScheduler.Default
+        };
 
-        _loadTPFResources = new TransformManyBlock<LoadTPFResourcesAction, LoadTPFTextureResourceRequest>(LoadTPFResources, options);
-
-        _loadBinderResources = new ActionBlock<LoadBinderResourcesAction>(LoadBinderResources, options);
+        _loadContainers = new ActionBlock<ContainerLoadAction>(a =>
+        {
+            a.Run(this);
+            Interlocked.Increment(ref _containersRead);
+        }, options);
 
         _processedResources = new BufferBlock<ResourceLoadedReply>();
 
         FlverLoadPipeline = new ResourceLoadPipeline<FlverResource>(_processedResources);
-
         HavokCollisionLoadPipeline = new ResourceLoadPipeline<HavokCollisionResource>(_processedResources);
-
         HavokNavmeshLoadPipeline = new ResourceLoadPipeline<HavokNavmeshResource>(_processedResources);
-
         NVMNavmeshLoadPipeline = new ResourceLoadPipeline<NVMNavmeshResource>(_processedResources);
-
         TPFTextureLoadPipeline = new TextureLoadPipeline(_processedResources);
-
-        _loadTPFResources.LinkTo(TPFTextureLoadPipeline.LoadTPFTextureResourceRequest);
     }
 
     public string Name { get; }
     public int Progress { get; private set; }
+
+    /// <summary>
+    ///     Kept out of the resource load window, for loads the user isn't waiting on.
+    /// </summary>
+    public bool Hidden { get; set; }
 
     // Asset load pipelines
     internal IResourceLoadPipeline FlverLoadPipeline { get; }
@@ -69,193 +68,47 @@ public class ResourceJob
         Interlocked.Add(ref TotalSize, size);
     }
 
-    internal void IncrementCourseEstimateTaskSize(int size)
-    {
-        Interlocked.Add(ref _courseSize, size);
-    }
+    /// <summary>
+    ///     True until every container has been read, as the size of the job isn't known before then.
+    /// </summary>
+    public bool IsEstimating => Volatile.Read(ref _containersRead) < Volatile.Read(ref _courseSize);
 
     public int GetEstimateTaskSize()
     {
-        return Math.Max(TotalSize, _courseSize);
-    }
+        var read = Volatile.Read(ref _containersRead);
+        var total = Volatile.Read(ref TotalSize);
 
-    #region TPF Resource
-    internal void AddLoadTPFResources(LoadTPFResourcesAction action)
-    {
-        _loadTPFResources.Post(action);
-    }
-
-    public static LoadTPFTextureResourceRequest[] LoadTPFResources(LoadTPFResourcesAction action)
-    {
-        var project = Smithbox.Orchestrator.SelectedProject;
-
-        // If tpf is null this is a loose file load.
-        if (action._tpf == null)
+        if (read == 0)
         {
-            // External
-            if (action._virtualPath.Contains("smithbox"))
-            {
-                if (File.Exists(action._filePath))
-                {
-                    try
-                    {
-                        var fileData = File.ReadAllBytes(action._filePath);
-                        action._tpf = TPF.Read(fileData);
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError<ResourceJob>(LOC.Get("REND_TPF_Load_Failed", action._filePath, action._virtualPath, action._accessLevel), e);
-
-                        return new LoadTPFTextureResourceRequest[] { };
-                    }
-                }
-            }
-            // VFS
-            else
-            {
-                if (project.VFS.FS.FileExists(action._filePath))
-                {
-                    try
-                    {
-                        var fileData = project.VFS.FS.ReadFile(action._filePath);
-                        action._tpf = TPF.Read(fileData.Value);
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError<ResourceJob>(LOC.Get("REND_TPF_Load_Failed", action._filePath, action._virtualPath, action._accessLevel), e);
-
-                        return new LoadTPFTextureResourceRequest[] { };
-                    }
-                }
-            }
+            return Math.Max(total, _courseSize);
         }
 
-        var tpf = action._tpf;
-
-        action._job.IncrementEstimateTaskSize(tpf.Textures.Count);
-        var ret = new LoadTPFTextureResourceRequest[tpf.Textures.Count];
-
-        for (var i = 0; i < tpf.Textures.Count; i++)
-        {
-            TPF.Texture tex = tpf.Textures[i];
-
-            ret[i] = new LoadTPFTextureResourceRequest(
-                $@"{action._virtualPath}/{tex.Name}",
-                tpf, i, action._accessLevel);
-        }
-
-        action._tpf = null;
-
-        return ret;
-    }
-    #endregion
-
-    #region Binder Resource
-    internal void AddLoadBinderResources(LoadBinderResourcesAction action)
-    {
-        _courseSize++;
-        _loadBinderResources.Post(action);
+        // The number of resources in a container is only known once it is read,
+        // so assume that the containers yet to be read hold as many as the ones that have been
+        return Math.Max(total, (int)((long)total * _courseSize / read));
     }
 
-    public static void LoadBinderResources(LoadBinderResourcesAction action)
+    internal void AddContainer(ContainerLoadAction action)
     {
-        try
-        {
-            action.ProcessBinder();
-
-            if (!action.PopulateResourcesOnly)
-            {
-                var doasync = action.PendingResources.Count() + action.PendingTPFs.Count() > 1;
-                var i = 0;
-
-                // PIPELINE: non-TPF files within the binder
-                foreach (var p in action.PendingResources)
-                {
-                    var pipeline = p.Item1;
-                    var virtualPath = p.Item2;
-                    var binder = p.Item3;
-
-                    i++;
-
-                    Memory<byte> binderData = action.Binder.ReadFile(binder);
-
-                    // PIPELINE: create request to load resource from bytes
-                    var request = new LoadByteResourceRequest(virtualPath, binderData, action.AccessLevel);
-
-                    // PIPELINE: add request to pipeline action block
-                    pipeline.LoadByteResourceBlock.Post(request);
-
-                    action._job.IncrementEstimateTaskSize(1);
-
-                }
-
-                // PIPELINE: TPF files within the binder
-                foreach (var t in action.PendingTPFs)
-                {
-                    var tpfName = t.Item1;
-                    var binder = t.Item2;
-                    i++;
-
-                    try
-                    {
-                        TPF tpf = TPF.Read(action.Binder.ReadFile(binder));
-
-                        var request = new LoadTPFResourcesAction(action._job, tpfName, tpf, action.AccessLevel);
-
-                        action._job.AddLoadTPFResources(request);
-                    }
-                    catch (Exception e)
-                    {
-
-                        Smithbox.LogError<ResourceJob>(
-                            LOC.Get("REND_Binder_TPF_Load_Failed",
-                            tpfName, 
-                            action.BinderRelativePath, 
-                            action.BinderVirtualPath, 
-                            action.AccessLevel), e);
-                        
-                        i--;
-                    }
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            Smithbox.LogError<ResourceJob>(
-                LOC.Get("REND_Binder_Load_Failed",
-                action.BinderRelativePath,
-                action.BinderVirtualPath,
-                action.AccessLevel), e);
-        }
-
-        action.PendingResources.Clear();
-        action.Binder = null;
+        Interlocked.Increment(ref _courseSize);
+        _loadContainers.Post(action);
     }
-    #endregion
 
-    internal const int MaxResourceCommitsPerFrame = 64;
-
-    public int ProcessLoadedResources()
+    /// <summary>
+    ///     Hands finished resources to their pools. Runs on the main thread, so it stops once the frame's load budget
+    ///     is spent (<paramref name="frameClock"/> past <paramref name="budgetMs"/>), after at least
+    ///     <paramref name="minimum"/> commits so the job keeps moving however slow the frame.
+    /// </summary>
+    public int ProcessLoadedResources(System.Diagnostics.Stopwatch frameClock, double budgetMs, int minimum)
     {
-        int committed = 0;
+        var committed = 0;
 
         while (committed < MaxResourceCommitsPerFrame &&
+               (committed < minimum || frameClock.Elapsed.TotalMilliseconds < budgetMs) &&
                _processedResources.TryReceive(out ResourceLoadedReply p))
         {
-            var lPath = p.VirtualPath.ToLower();
-
-            if (!ResourceManager.ResourceDatabase.ContainsKey(lPath))
-            {
-                ResourceManager.ResourceDatabase.Add(
-                    lPath,
-                    ResourceManager.ConstructHandle(
-                        p.Resource.GetType(),
-                        p.VirtualPath)
-                    );
-            }
-
-            IResourceHandle reg = ResourceManager.ResourceDatabase[lPath];
-            reg._ResourceLoaded(p.Resource, p.AccessLevel);
+            p.Context.Pool.Register(p.Context, p.Resource, p.AccessLevel);
+            ResourceLoadTracker.SetCurrentFile(p.Context.Name);
             committed++;
         }
 
@@ -263,50 +116,81 @@ public class ResourceJob
         return committed;
     }
 
+    /// <summary>
+    ///     Whether loaded resources are still waiting to be handed to their pools.
+    /// </summary>
+    public bool HasPendingCommits => _processedResources.Count > 0;
+
     public Task Complete()
     {
         return ResourceManager.JobTaskFactory.StartNew(() =>
         {
-            // PIPELINE: complete all Load Binder Resources actions within the ActionBlock
-            _loadBinderResources.Complete();
+            // A block that faulted throws from its Completion.Wait(). Each wait is caught on its own, so the other
+            // blocks are still waited for, and the job is always marked finished (otherwise it is never retired and
+            // its load progress stays on screen)
+            var failed = false;
 
-            // PIPELINE: wait for compleition
-            _loadBinderResources.Completion.Wait();
+            void WaitFor(IDataflowBlock block)
+            {
+                try
+                {
+                    block.Completion.Wait();
+                }
+                catch (Exception e)
+                {
+                    failed = true;
+                    Smithbox.LogError(this, LOC.Get("REND_Job_Stage_Failed", Name), e);
+                }
+            }
 
-            // FLVER
-            FlverLoadPipeline.LoadByteResourceBlock.Complete();
-            FlverLoadPipeline.LoadFileResourceRequest.Complete();
+            try
+            {
+                // All containers have been read and their entries posted to the pipelines
+                _loadContainers.Complete();
+                WaitFor(_loadContainers);
 
-            // HAVOK COLLISION
-            HavokCollisionLoadPipeline.LoadByteResourceBlock.Complete();
-            HavokCollisionLoadPipeline.LoadFileResourceRequest.Complete();
+                FlverLoadPipeline.LoadByteResourceBlock.Complete();
+                FlverLoadPipeline.LoadFileResourceRequest.Complete();
 
-            // HAVOK NAVMESH
-            HavokNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
-            HavokNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
+                HavokCollisionLoadPipeline.LoadByteResourceBlock.Complete();
+                HavokCollisionLoadPipeline.LoadFileResourceRequest.Complete();
 
-            // TPF
-            _loadTPFResources.Complete();
-            _loadTPFResources.Completion.Wait();
-            TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Complete();
+                HavokNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
+                HavokNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
 
-            // FLVER
-            FlverLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            FlverLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                NVMNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
+                NVMNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
 
-            // HAVOK COLLISION
-            HavokCollisionLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            HavokCollisionLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Complete();
 
-            // HAVOK NAVMESH
-            HavokNavmeshLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            HavokNavmeshLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                WaitFor(FlverLoadPipeline.LoadByteResourceBlock);
+                WaitFor(FlverLoadPipeline.LoadFileResourceRequest);
 
-            // TPF
-            TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Completion.Wait();
+                WaitFor(HavokCollisionLoadPipeline.LoadByteResourceBlock);
+                WaitFor(HavokCollisionLoadPipeline.LoadFileResourceRequest);
 
-            Smithbox.Log(this, LOC.Get("REND_Job_Finished", Name));
-            Finished = true;
+                WaitFor(HavokNavmeshLoadPipeline.LoadByteResourceBlock);
+                WaitFor(HavokNavmeshLoadPipeline.LoadFileResourceRequest);
+
+                WaitFor(NVMNavmeshLoadPipeline.LoadByteResourceBlock);
+                WaitFor(NVMNavmeshLoadPipeline.LoadFileResourceRequest);
+
+                WaitFor(TPFTextureLoadPipeline.LoadTPFTextureResourceRequest);
+            }
+            catch (Exception e)
+            {
+                failed = true;
+                Smithbox.LogError(this, LOC.Get("REND_Job_Stage_Failed", Name), e);
+            }
+            finally
+            {
+                if (!failed)
+                {
+                    Smithbox.Log(this, LOC.Get("REND_Job_Finished", Name));
+                }
+
+                Finished = true;
+            }
         });
     }
 }

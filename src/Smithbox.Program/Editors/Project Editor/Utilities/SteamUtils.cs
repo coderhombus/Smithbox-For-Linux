@@ -1,21 +1,22 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
-
-#if WINDOWS
 using Microsoft.Win32;
-#endif
+using System.Runtime.InteropServices;
 
 namespace StudioCore.Application;
 
+/// <summary>
+/// Finds Steam and the games it has installed: the registry on Windows, the usual Steam folders on Linux and macOS.
+/// Runtime checks rather than #if, so every build compiles every branch (see PORTING.md).
+/// </summary>
 public static class SteamGameLocator
 {
-    public static string GetSteamInstallPath()
+    public static string? GetSteamInstallPath()
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        if (OperatingSystem.IsWindows())
         {
-#if WINDOWS
             using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\WOW6432Node\Valve\Steam"))
             {
                 if (key != null)
@@ -23,7 +24,6 @@ public static class SteamGameLocator
                     return key.GetValue("InstallPath") as string;
                 }
             }
-#endif
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
@@ -77,7 +77,7 @@ public static class SteamGameLocator
         return folders;
     }
 
-    public static string GetGameInstallDir(string libraryPath, int appId)
+    public static string? GetGameInstallDir(string libraryPath, int appId)
     {
         string acfPath = Path.Combine(libraryPath, "steamapps", $"appmanifest_{appId}.acf");
         if (!File.Exists(acfPath))
@@ -98,9 +98,9 @@ public static class SteamGameLocator
         return null;
     }
 
-    public static string FindGameExecutable(int appId, string executableRelativePath)
+    public static string? FindGameExecutable(int appId, string executableRelativePath)
     {
-        string steamPath = GetSteamInstallPath();
+        string? steamPath = GetSteamInstallPath();
         if (steamPath == null)
         {
             return null;
@@ -109,11 +109,12 @@ public static class SteamGameLocator
         var libraries = GetSteamLibraryFolders(steamPath);
         foreach (var library in libraries)
         {
-            string installdir = GetGameInstallDir(library, appId);
+            string? installdir = GetGameInstallDir(library, appId);
             if (installdir != null)
             {
                 string gameFolder = Path.Combine(library, "steamapps", "common", installdir);
-                string exePath = Path.Combine(gameFolder, executableRelativePath);
+                // The table below writes Windows separators; use this OS's so the path also works on Linux/macOS
+                string exePath = Path.Combine(gameFolder, executableRelativePath.Replace('\\', Path.DirectorySeparatorChar));
                 if (File.Exists(exePath))
                 {
                     // Only return the directory
@@ -124,4 +125,22 @@ public static class SteamGameLocator
 
         return null;
     }
+
+    /// <summary>
+    /// A game's data directory (where its executable is) if Steam has it installed, else null. The one table of Steam
+    /// app IDs, for the project creator and editors that read a vanilla game (the Animation Editor's Retarget source).
+    /// </summary>
+    public static string? FindGameDataPath(ProjectType type) => type switch
+    {
+        ProjectType.DS1 => FindGameExecutable(211420, "DATA\\DARKSOULS.exe"),
+        ProjectType.DS1R => FindGameExecutable(570940, "DarkSoulsRemastered.exe"),
+        ProjectType.DS2 => FindGameExecutable(236430, "Game\\DarkSoulsII.exe"),
+        ProjectType.DS2S => FindGameExecutable(335300, "Game\\DarkSoulsII.exe"),
+        ProjectType.DS3 => FindGameExecutable(374320, "Game\\DarkSoulsIII.exe"),
+        ProjectType.SDT => FindGameExecutable(814380, "sekiro.exe"),
+        ProjectType.ER => FindGameExecutable(1245620, "Game\\eldenring.exe"),
+        ProjectType.AC6 => FindGameExecutable(1888160, "Game\\armoredcore6.exe"),
+        ProjectType.NR => FindGameExecutable(2622380, "Game\\nightreign.exe"),
+        _ => null
+    };
 }

@@ -1,15 +1,9 @@
-﻿using HKX2;
-using Microsoft.Extensions.Logging;
+﻿using Havok;
+using Havok.Files;
 using SoulsFormats;
-using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.HavokEditor;
 using StudioCore.Editors.MapEditor;
-using StudioCore.Logger;
-using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Numerics;
 using Veldrid.Utilities;
 using Vortice.Vulkan;
@@ -19,9 +13,9 @@ namespace StudioCore.Renderer;
 public class HavokCollisionResource : IResource, IDisposable
 {
     public CollisionSubmesh[] GPUMeshes;
-    public HKX Hkx;
-    public hkRootLevelContainer Hkx2;
-    public HKLib.hk2018.hkRootLevelContainer ER_HKX;
+
+    /// <summary>The collision as the unified Havok library read it.</summary>
+    public HavokDocument Document;
 
     public BoundingBox Bounds { get; set; }
 
@@ -29,196 +23,133 @@ public class HavokCollisionResource : IResource, IDisposable
 
     public bool IsConnectCollision = false;
 
-    public bool _Load(Memory<byte> bytes, AccessLevel al, string virtPath)
+    /// <summary>
+    /// The color the mesh is drawn in, which tells the collision types apart when several are displayed.
+    /// </summary>
+    public Vector3 Color;
+
+    public bool _Load(Memory<byte> bytes, AccessLevel al, ResourceLoadContext ctx)
+    {
+        if (Smithbox.Orchestrator.SelectedProject == null)
+            return false;
+
+        return Load(Smithbox.Orchestrator.SelectedProject, bytes, al, ctx);
+    }
+
+    public bool _Load(string relativePath, AccessLevel al, ResourceLoadContext ctx)
     {
         if (Smithbox.Orchestrator.SelectedProject == null)
             return false;
 
         var curProject = Smithbox.Orchestrator.SelectedProject;
 
-        if(virtPath.Contains("connect"))
+        Memory<byte>? fileData;
+        try
+        {
+            fileData = curProject.VFS.FS.ReadFile(relativePath);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("REND_HavokCollisionResource_Load_Failed", relativePath), e);
+            return false;
+        }
+
+        return fileData != null && Load(curProject, fileData.Value, al, ctx);
+    }
+
+    /// <summary>
+    /// Every game is read by the unified Havok library, whatever the container: the file says which SDK it is (DS1R's
+    /// own collision is 2015 tagfiles, DS2's hk_2012 packfiles). Map collision of the tagfile games refers to the
+    /// compendium of its binder for its types.
+    /// </summary>
+    private bool Load(ProjectEntry curProject, Memory<byte> bytes, AccessLevel al, ResourceLoadContext ctx)
+    {
+        // The collision mesh is written straight into GPU buffers, which don't exist without a renderer. The
+        // Collision Editor reads its documents from the HavokCollisionBank, not from this resource.
+        if (!SceneRenderer.IsInitialized)
+            return false;
+
+        if (ctx.IsConnectCollision)
         {
             IsConnectCollision = true;
         }
 
-        // HKLib - ER
-        if (curProject.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
-        {
-            var success = HandleHKLibLoad(curProject, virtPath);
-
-            if (!success)
-                return false;
-        }
-        // HKX2 - DS3
-        else if (curProject.Descriptor.ProjectType is ProjectType.DS3)
-        {
-            DCX.Type t;
-            Memory<byte> decomp = DCX.Decompress(bytes, out t);
-            var br = new BinaryReaderEx(false, decomp);
-            var des = new PackFileDeserializer();
-            Hkx2 = (hkRootLevelContainer)des.Deserialize(br);
-        }
-        // HKX - BB
-        else if (curProject.Descriptor.ProjectType is ProjectType.BB)
-        {
-            Hkx = HKX.Read(bytes, HKX.HKXVariation.HKXBloodBorne);
-        }
-        // HKX - DS2 / DS1
-        else
-        {
-            Hkx = HKX.Read(bytes);
-        }
-
+        DetermineColor(ctx);
         DetermineFrontFace(curProject);
 
-        return HandleMeshLoad(curProject, al);
-    }
-
-    public bool _Load(string relativePath, AccessLevel al, string virtPath)
-    {
-        if (Smithbox.Orchestrator.SelectedProject == null)
-            return false;
-
-        var curProject = Smithbox.Orchestrator.SelectedProject;
-
-        if (virtPath.Contains("connect"))
+        // Sekiro's map collision is read with its binder's compendium when the map loads
+        if (curProject.Descriptor.ProjectType is ProjectType.SDT)
         {
-            IsConnectCollision = true;
+            Document = curProject.Handler.MapEditor?.ViewHandler.ActiveView?.HavokCollisionBank.GetTagDocument(ctx.FileName);
         }
 
-        // HKLib - ER
-        if (curProject.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
-        {
-            var success = HandleHKLibLoad(curProject, virtPath);
-
-            if (!success)
-                return false;
-        }
-        // HKX2 - DS3
-        else if (curProject.Descriptor.ProjectType is ProjectType.DS3)
+        if (Document == null)
         {
             try
             {
-                var fileData = curProject.VFS.FS.ReadFile(relativePath);
+                HavokProfile profile = HavokProfile.FromGame(curProject.Descriptor.ProjectType.ToString());
+                if (profile == null)
+                    return false;
 
-                DCX.Type t;
-                Memory<byte> decomp = DCX.Decompress(fileData.Value, out t);
-                var br = new BinaryReaderEx(false, decomp);
-                var des = new PackFileDeserializer();
-                Hkx2 = (hkRootLevelContainer)des.Deserialize(br);
-            }
-            catch(Exception e)
-            {
-                Smithbox.LogError(this, 
-                    LOC.Get("REND_HavokCollisionResource_Load_Failed", relativePath), e);
-            }
-        }
-        // HKX - BB
-        else if (curProject.Descriptor.ProjectType is ProjectType.BB)
-        {
-            try
-            {
-                var fileData = curProject.VFS.FS.ReadFile(relativePath);
-
-                Hkx = HKX.Read(fileData.Value, HKX.HKXVariation.HKXBloodBorne);
+                var data = DCX.Is(bytes) ? DCX.Decompress(bytes) : bytes;
+                Document = HavokFile.Read(data.ToArray(), profile, ctx.Compendium?.Unified(profile));
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this,
-                    LOC.Get("REND_HavokCollisionResource_Load_Failed", relativePath), e);
-            }
-        }
-        // HKX - DS2 / DS1
-        else
-        {
-            try
-            {
-                var fileData = curProject.VFS.FS.ReadFile(relativePath);
-
-                // Intercept and load the collision from PTDE FS for DS1R projects
-                if(CFG.Current.MapEditor_Use_PTDE_Collisions_In_DS1R_Projects && curProject.Descriptor.ProjectType is ProjectType.DS1R)
-                {
-                    fileData = curProject.VFS.PTDE_FS.ReadFile(relativePath);
-                }
-
-                Hkx = HKX.Read(fileData.Value);
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this,
-                    LOC.Get("REND_HavokCollisionResource_Load_Failed", relativePath), e);
+                Smithbox.LogError(this, LOC.Get("REND_HavokCollisionResource_Load_Failed", ctx.FileName), e);
+                return false;
             }
         }
 
-        DetermineFrontFace(curProject);
-
-        return HandleMeshLoad(curProject, al);
+        return HavokCollisionMeshBuilder.LoadCollisionMesh(this, al);
     }
 
-    public bool HandleMeshLoad(ProjectEntry curProject, AccessLevel al)
+    private static bool IsAssetCollision(ResourceLoadContext ctx)
     {
-        if (curProject.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
-        {
-            return HKLib_Helper.LoadCollisionMesh(this, al);
-        }
-        else if (curProject.Descriptor.ProjectType is ProjectType.DS3)
-        {
-            return HKX2_Helper.LoadCollisionMesh(this, al);
-        }
-        else
-        {
-            return HKX_Helper.LoadCollisionMesh(this, al);
-        }
+        return ctx.ContainerPath.Contains(".geomhkxbnd", StringComparison.OrdinalIgnoreCase);
     }
 
-    public bool HandleHKLibLoad(ProjectEntry curProject, string virtPath)
+    /// <summary>
+    /// Map collision files are prefixed by their type (h, l or f). Anything else,
+    /// e.g. object and asset collision, uses the base collision color.
+    /// </summary>
+    private void DetermineColor(ResourceLoadContext ctx)
     {
-        if (curProject.Handler.MapEditor == null)
-            return false;
+        Color = RenderSettings.Viewport.Viewport_Collision_Color;
 
-        var activeView = curProject.Handler.MapEditor.ViewHandler.ActiveView;
-
-        if(activeView == null) 
-            return false;
-
-        // Map collision
-        var pathElements = virtPath.Split('/');
-        var filename = pathElements[4];
-
-        if (activeView.HavokCollisionBank.VisibleCollisionType is HavokCollisionType.Low)
+        if (IsConnectCollision)
         {
-            filename = $"l{filename.Substring(1)}";
+            Color = RenderSettings.Viewport.Viewport_Connect_Collision_Color;
+            return;
         }
 
-        if (activeView.HavokCollisionBank.VisibleCollisionType is HavokCollisionType.High)
-        {
-            filename = $"h{filename.Substring(1)}";
-        }
+        if (IsAssetCollision(ctx) || ctx.FileName.Length == 0)
+            return;
 
-        if (activeView.HavokCollisionBank.VisibleCollisionType is HavokCollisionType.FallProtection)
+        switch (char.ToLowerInvariant(ctx.FileName[0]))
         {
-            filename = $"f{filename.Substring(1)}";
+            case 'h':
+                Color = RenderSettings.Viewport.Viewport_High_Collision_Color;
+                break;
+            case 'f':
+                Color = RenderSettings.Viewport.Viewport_FallProtection_Collision_Color;
+                break;
         }
-
-        // HKX for ER is loaded directly in HavokCollisionManager
-        // This is required since the parallel nature of the
-        // Resource Manager doesn't work with the HavokBinarySerializer
-        if (activeView.HavokCollisionBank.HavokContainers.ContainsKey(filename))
-        {
-            ER_HKX = activeView.HavokCollisionBank.HavokContainers[filename];
-        }
-        else
-        {
-            return false;
-        }
-
-        return true;
     }
 
     public void DetermineFrontFace(ProjectEntry curProject)
     {
 
-        if (curProject.Descriptor.ProjectType is ProjectType.DS2S or ProjectType.DS2 or ProjectType.DS3 or ProjectType.BB or ProjectType.ER or ProjectType.NR)
+        if (curProject.Descriptor.ProjectType is ProjectType.DS2S 
+            or ProjectType.DS2 
+            or ProjectType.DS3
+            or ProjectType.SDT
+            or ProjectType.BB
+            or ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
             FrontFace = VkFrontFace.Clockwise;
         }

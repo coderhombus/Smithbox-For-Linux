@@ -19,7 +19,37 @@ public class ParamViewHandler
     public ParamEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("ParamEditorView");
+
     public ParamEditorView ViewToClose = null;
+
+    /// <summary>
+    /// After an action added or removed rows of <paramref name="param"/>: rebuild the table group list of every
+    /// view showing that param (not just the active view, with whatever param it happens to show).
+    /// With <paramref name="refreshGroupRows"/>, also refresh the current group's rows and chances.
+    /// </summary>
+    public void RefreshTableGroupsFor(Andre.Formats.Param param, bool refreshGroupRows = false)
+    {
+        var paramKey = Project.Handler.ParamData.PrimaryBank.GetKeyForParam(param);
+
+        if (paramKey == null)
+            return;
+
+        foreach (var view in ParamEditorViews)
+        {
+            if (view == null || view.Selection.GetActiveParam() != paramKey)
+                continue;
+
+            if (refreshGroupRows && view.ParamTableWindow.IsInTableGroupMode(paramKey))
+            {
+                view.ParamTableWindow.UpdateTableGroupSelection(view.ParamTableWindow.CurrentTableGroupID);
+            }
+
+            view.ParamTableWindow.UpdateTableSelection(paramKey);
+        }
+    }
 
     public ParamViewHandler(ParamEditorScreen editor, ProjectEntry project)
     {
@@ -73,6 +103,7 @@ public class ParamViewHandler
             ParamEditorViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -129,14 +160,14 @@ public class ParamViewHandler
 
             displayTitle = $"{displayTitle} [{rowName}]";
 
-            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f), ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f) * DPI.UIScale(), ImGuiCond.FirstUseEver);
 
             if (CountViews() == 1)
             {
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_ParamEditor);
             if (ImGui.Begin($@"{displayTitle}###ParamEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -165,7 +196,11 @@ public class ParamViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_ParamEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_ParamEditorView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

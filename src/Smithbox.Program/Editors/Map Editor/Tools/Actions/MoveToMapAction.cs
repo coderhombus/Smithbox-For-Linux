@@ -2,6 +2,7 @@
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -80,38 +81,23 @@ public class MoveToMapAction
         var sectionHeight = windowSize.Y * 0.25f;
         var sectionSize = new Vector2(sectionWidth * DPI.UIScale(), sectionHeight * DPI.UIScale());
 
-        GUI.SimpleHeader("Target Map", "Target Map", "The target map to duplicate the current selection to.", UI.Current.ImGui_Default_Text_Color);
+        GUI.SimpleHeader("Target Map", "Target Map", "The target map to move the current selection to.", UI.Current.ImGui_Default_Text_Color);
 
-        ImGui.BeginChild("##mapMoveSelectionSection", sectionSize, ImGuiChildFlags.Borders);
+        MapTargetPicker.Display(View, "moveTargetMapSelect", ref TargetMap);
 
-        foreach (var entry in Project.Handler.MapData.PrimaryBank.Maps)
-        {
-            var mapID = entry.Key.Filename;
-            var map = entry.Value.MapContainer;
+        ImGui.Checkbox($"{LOC.Get("MAP_Keep_World_Position")}##moveKeepWorld", ref CFG.Current.MapEditor.MapEditor_Keep_World_Position_Across_Maps);
+        GUI.Tooltip(LOC.Get("MAP_Keep_World_Position_TT"));
 
-            if (map != null)
-            {
-                if (ImGui.Selectable(mapID, TargetMap.Item1 == mapID))
-                {
-                    TargetMap = (mapID, map);
-                }
+        var targetMap = View.Selection.ResolveTargetMap(TargetMap);
 
-                var mapName = AliasHelper.GetMapNameAlias(View.Project, mapID);
-                GUI.DisplayAlias(mapName);
-            }
-        }
-
-        ImGui.EndChild();
-
-        if (TargetMap.Item2 == null)
+        if (targetMap == null)
         {
             GUI.WrappedText("No map has been loaded or targeted.");
         }
         else
         {
-            MapContainer targetMap = (MapContainer)TargetMap.Item2;
 
-            var sel = View.ViewportSelection.GetFilteredSelection<MsbEntity>().ToList();
+            var sel = View.ViewportSelection.GetPlacedEntities();
 
             if (sel.Any(e => e.WrappedObject is BTL.Light))
             {
@@ -135,9 +121,21 @@ public class MoveToMapAction
                 }
             }
 
-            if (ImGui.Button("Duplicate##dupeToMapAction", DPI.WholeWidthButton(sectionWidth, 24)))
+            if (ImGui.Button("Move##moveToMapAction", DPI.WholeWidthButton(sectionWidth, 24)))
             {
-                MoveToMap(sel, targetMap, TargetBTL.Item2);
+                // A BTL picked for an earlier target map belongs to that map
+                var targetBtl = TargetBTL.Item2 != null && targetMap.BTLParents.Contains(TargetBTL.Item2)
+                    ? TargetBTL.Item2
+                    : null;
+
+                if (targetBtl == null && sel.Any(e => e.WrappedObject is BTL.Light))
+                {
+                    Smithbox.LogError<MoveToMapAction>(LOC.Get("MAP_Move_No_Target_BTL"));
+                }
+                else
+                {
+                    MoveToMap(sel, targetMap, targetBtl);
+                }
             }
         }
     }
@@ -147,7 +145,73 @@ public class MoveToMapAction
     /// </summary>
     public void MoveToMap(List<MsbEntity> selection, MapContainer targetMap, Entity targetBtl)
     {
-        var action = new EntMoveAction(View, selection, true, targetMap, targetBtl);
+        // Name references resolve by name, so a moved object can't take a name already used in the target map's
+        // list (parts, regions or events). Moving them under new names would break the references between them,
+        // so the move is refused and the clashes named.
+        var clashes = selection
+            .Where(e => e.Container != targetMap)
+            .SelectMany(e => MsbNaming.FindClashes(targetMap, e, e.Name).Where(c => !selection.Contains(c)))
+            .Select(c => c.Name)
+            .Distinct()
+            .ToList();
+
+        if (clashes.Count > 0)
+        {
+            PlatformUtils.Instance.MessageBox(
+                LOC.Get("MAP_Move_Dialog_Name_Clash", targetMap.Name, string.Join(", ", clashes.Take(10)),
+                    clashes.Count > 10 ? LOC.Get("MAP_Move_Dialog_Name_Clash_More", clashes.Count - 10) : ""),
+                LOC.Get("MAP_Options_Dialog_Confirm"),
+                MessageBoxButtons.OK);
+            return;
+        }
+
+        ViewportAction action = new EntMoveAction(View, selection, true, targetMap, targetBtl);
+
+        // The objects stay where they are in the world, rather than at the same local coordinates in the other map
+        // (another tile in ER and NR). Their frames are taken now, before the move gives them new parents.
+        if (CFG.Current.MapEditor.MapEditor_Keep_World_Position_Across_Maps)
+        {
+            var frames = selection.Select(e => ((Entity)e, MapPlacement.GetParentWorld(e))).ToList();
+
+            action = new ViewportCompoundAction(new List<ViewportAction>
+            {
+                action,
+                new DeferredAction(() => MapPlacement.BuildKeepWorldAction(frames))
+            });
+        }
+
+        // MSB references only resolve within a map, so moving breaks those between the moved objects and the
+        // ones left behind, in either direction
+        var moving = selection.Cast<Entity>().ToHashSet();
+        var leaving = selection.Where(e => e.Container != null && e.Container != targetMap).ToList();
+
+        var broken = leaving
+            .GroupBy(e => e.Container)
+            .SelectMany(g =>
+                MsbReferences.FindReferencesTo(g.Key, g).Where(r => !moving.Contains(r.Slot.Referrer))
+                .Concat(MsbReferences.FindReferencesFrom(g.Key, g).Where(r => !moving.Contains(r.Target))))
+            .ToList();
+
+        if (broken.Count > 0)
+        {
+            var result = PlatformUtils.Instance.MessageBox(
+                LOC.Get("MAP_Move_Dialog_Broken_References", broken.Count, MsbReferences.Describe(broken)),
+                LOC.Get("MAP_Options_Dialog_Confirm"),
+                MessageBoxButtons.YesNoCancel);
+
+            if (result == DialogResult.Cancel || result == DialogResult.None)
+                return;
+
+            // Yes clears the references along with the move, in one undo step
+            if (result == DialogResult.Yes)
+            {
+                action = new ViewportCompoundAction(new List<ViewportAction>
+                {
+                    new ClearReferencesAction(broken.Select(r => r.Slot)),
+                    action
+                });
+            }
+        }
 
         View.ViewportActionManager.ExecuteAction(action);
     }

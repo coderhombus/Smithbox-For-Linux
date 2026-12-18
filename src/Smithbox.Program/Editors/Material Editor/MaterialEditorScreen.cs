@@ -1,13 +1,7 @@
 ﻿using Hexa.NET.ImGui;
-using Microsoft.Extensions.Logging;
-using StudioCore.Application;
 using StudioCore.Editors.Common;
-using StudioCore.Editors.TextEditor;
 using StudioCore.Keybinds;
-using StudioCore.Utilities;
-using System.IO;
 using System.Numerics;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.MaterialEditor;
 
@@ -20,9 +14,31 @@ public class MaterialEditorScreen : EditorScreen
     public MaterialCommandQueue CommandQueue;
     public MaterialShortcuts Shortcuts;
 
+    /// <summary>Which models use each material (F5), scanned when asked</summary>
+    public MaterialUsage Usage;
+
+    /// <summary>The game's own materials, for the vanilla compare (F7), loaded on first use</summary>
+    public MaterialVanilla Vanilla;
+
+    /// <summary>Every texture name in the project (F4), scanned when asked</summary>
+    public MaterialTextureIndex Textures;
+
+    /// <summary>Textures loaded only for the Textures window's previews, when no viewport has them</summary>
+    public MaterialTexturePreviews TexturePreviews;
+
+    /// <summary>The Material Reloader (ER, NR, AC6) over the project's GameLink, shared by every view and by Save</summary>
+    public MatReloader Reloader;
+
     public MaterialEditorScreen(ProjectEntry project)
     {
         Project = project;
+
+        Reloader = new MatReloader(project);
+
+        Usage = new MaterialUsage(project);
+        Vanilla = new MaterialVanilla(project);
+        Textures = new MaterialTextureIndex(project);
+        TexturePreviews = new MaterialTexturePreviews(project, Textures);
 
         ViewHandler = new MaterialViewHandler(this, project);
 
@@ -62,61 +78,50 @@ public class MaterialEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_MaterialEditor");
+        GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.MaterialViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_MaterialEditor);
 
         ViewHandler.HandleViews(dsid);
+
+        // Live preview: reload the models of edited materials once editing settles
+        MaterialPreview.Update(Project);
+
+        // A finished Used By or texture scan
+        Usage.Update();
+        Textures.Update();
+        TexturePreviews.Update();
     }
 
     public void FileMenu()
     {
-        if (ImGui.BeginMenu("File"))
+        // File
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_File")}##fileMenuHeader"))
         {
-            if (ImGui.MenuItem($"Save", $"{InputManager.GetHint(KeybindID.Save)}"))
+            // Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Save")}##saveAction", $"{InputManager.GetHint(KeybindID.Save)}"))
             {
                 Save();
             }
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Action_Save_TT"));
 
             ImGui.Separator();
 
-            if (ImGui.BeginMenu("Output on Manual Save"))
+            // Allow Unmodified Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save")}##allowUnmodifiedSave"))
             {
-                if (ImGui.MenuItem($"MTD"))
-                {
-                    CFG.Current.MaterialEditor_ManualSave_IncludeMTD = !CFG.Current.MaterialEditor_ManualSave_IncludeMTD;
-                }
-                GUI.Tooltip("If enabled, the material files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.MaterialEditor_ManualSave_IncludeMTD);
-
-                if (ImGui.MenuItem($"MATBIN"))
-                {
-                    CFG.Current.MaterialEditor_ManualSave_IncludeMATBIN = !CFG.Current.MaterialEditor_ManualSave_IncludeMATBIN;
-                }
-                GUI.Tooltip("If enabled, the material bin files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.MaterialEditor_ManualSave_IncludeMATBIN);
-
-                ImGui.EndMenu();
+                CFG.Current.MaterialEditor.MaterialEditor_Allow_Unmodified_Save = !CFG.Current.MaterialEditor.MaterialEditor_Allow_Unmodified_Save;
             }
-            GUI.Tooltip("Determines which files are outputted during the manual saving process.");
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.MaterialEditor.MaterialEditor_Allow_Unmodified_Save);
 
-            if (ImGui.BeginMenu("Output on Automatic Save"))
+            // Allow Automatic Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Automatic_Save")}##allowAutomaticSave"))
             {
-                if (ImGui.MenuItem($"MTD"))
-                {
-                    CFG.Current.MaterialEditor_AutomaticSave_IncludeMTD = !CFG.Current.MaterialEditor_AutomaticSave_IncludeMTD;
-                }
-                GUI.Tooltip("If enabled, the material files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.MaterialEditor_AutomaticSave_IncludeMTD);
-
-                if (ImGui.MenuItem($"MATBIN"))
-                {
-                    CFG.Current.MaterialEditor_AutomaticSave_IncludeMATBIN = !CFG.Current.MaterialEditor_AutomaticSave_IncludeMATBIN;
-                }
-                GUI.Tooltip("If enabled, the material bin files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.MaterialEditor_AutomaticSave_IncludeMATBIN);
-
-                ImGui.EndMenu();
+                CFG.Current.MaterialEditor.MaterialEditor_Allow_Automatic_Save = !CFG.Current.MaterialEditor.MaterialEditor_Allow_Automatic_Save;
             }
-            GUI.Tooltip("Determines which files are outputted during the automatic saving process.");
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Automatic_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.MaterialEditor.MaterialEditor_Allow_Automatic_Save);
 
 
             ImGui.EndMenu();
@@ -127,12 +132,13 @@ public class MaterialEditorScreen : EditorScreen
     {
         var activeView = ViewHandler.ActiveView;
 
-        if (ImGui.BeginMenu("Edit"))
+        // Edit
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Edit")}##editMenuHeader"))
         {
             if (activeView != null)
             {
                 // Undo
-                if (ImGui.MenuItem($"Undo", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo")}##undoAction", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
                 {
                     if (activeView.ActionManager.CanUndo())
                     {
@@ -141,7 +147,7 @@ public class MaterialEditorScreen : EditorScreen
                 }
 
                 // Undo All
-                if (ImGui.MenuItem($"Undo All"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo_All")}##undoAllAction"))
                 {
                     if (activeView.ActionManager.CanUndo())
                     {
@@ -150,7 +156,7 @@ public class MaterialEditorScreen : EditorScreen
                 }
 
                 // Redo
-                if (ImGui.MenuItem($"Redo", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Redo")}##redoAction", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
                 {
                     if (activeView.ActionManager.CanRedo())
                     {
@@ -165,13 +171,23 @@ public class MaterialEditorScreen : EditorScreen
 
     public void ViewMenu()
     {
-        if (ImGui.BeginMenu("View"))
+        // View
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
-            if (ImGui.MenuItem("Tools"))
+            // Tools
+            if (ImGui.MenuItem($"{LOC.Get("MAT_View_Toggle_Tools")}##toolsToggle"))
             {
-                CFG.Current.Interface_MaterialEditor_ToolWindow = !CFG.Current.Interface_MaterialEditor_ToolWindow;
+                CFG.Current.Interface.Interface_MaterialEditor_ToolWindow = !CFG.Current.Interface.Interface_MaterialEditor_ToolWindow;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_MaterialEditor_ToolWindow);
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_MaterialEditor_ToolWindow);
+
+            // Live Preview
+            if (ImGui.MenuItem($"{LOC.Get("MAT_View_Toggle_Live_Preview")}##livePreviewToggle"))
+            {
+                CFG.Current.MaterialEditor.MaterialEditor_Live_Preview = !CFG.Current.MaterialEditor.MaterialEditor_Live_Preview;
+            }
+            GUI.Tooltip(LOC.Get("MAT_View_Toggle_Live_Preview_TT"));
+            GUI.ShowActiveStatus(CFG.Current.MaterialEditor.MaterialEditor_Live_Preview);
 
             ImGui.Separator();
 
@@ -181,69 +197,57 @@ public class MaterialEditorScreen : EditorScreen
         }
     }
 
-    public void OptionsMenu()
+    public List<string> GetUnsavedFiles()
     {
-        if (ImGui.BeginMenu("Options"))
-        {
-            ImGui.EndMenu();
-        }
+        return Project.Handler.MaterialData?.PrimaryBank?.GetDirtyFiles() ?? new();
     }
 
-    public async void Save(bool autoSave = false)
+    public void SaveUnsaved()
     {
-        var activeView = ViewHandler.ActiveView;
+        Project.Handler.MaterialData?.PrimaryBank?.SaveAllDirty();
 
-        if (activeView == null)
-            return;
+        // Save the configuration JSONs
+        Smithbox.Instance.SaveConfiguration();
+    }
 
-        if (activeView.Selection.SelectedBinderEntry == null)
-            return;
+    /// <summary>
+    /// Saves every material with unsaved changes, whichever is selected. With Allow Unmodified Save,
+    /// the selected material is written even if it has none.
+    /// </summary>
+    public void Save(bool autoSave = false)
+    {
+        var bank = Project.Handler.MaterialData?.PrimaryBank;
 
-        if (activeView.Selection.SelectedFileKey == "")
-            return;
-
-        if(activeView.Selection.SourceType is MaterialSourceType.MTD)
+        if (bank != null && (!autoSave || CFG.Current.MaterialEditor.MaterialEditor_Allow_Automatic_Save))
         {
-            if (activeView.Selection.MTDWrapper == null)
-                return;
+            var selected = ViewHandler.ActiveView?.Selection.SelectedFileWrapper;
 
-            if (activeView.Selection.SelectedMTD == null)
-                return;
+            if (!autoSave && selected != null && !selected.IsDirty && CFG.Current.MaterialEditor.MaterialEditor_Allow_Unmodified_Save)
+            {
+                selected.IsDirty = true;
+            }
 
-            if (!autoSave && !CFG.Current.MaterialEditor_ManualSave_IncludeMTD)
-                return;
+            if (bank.GetDirtyFiles().Count == 0)
+            {
+                if (!autoSave)
+                    Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", selected?.Key ?? LOC.Get("MAT_Editor_Stub")));
+            }
+            else
+            {
+                // Material Reloader: what this save writes also goes to the running game, if asked
+                var toGame = !autoSave && CFG.Current.MaterialEditor.MaterialEditor_InGame_SendOnSave
+                    && Reloader.IsReady
+                    ? MatReloadSource.Dirty(bank, this)
+                    : null;
 
-            if (autoSave && !CFG.Current.MaterialEditor_AutomaticSave_IncludeMTD)
-                return;
-        }
+                bank.SaveAllDirty();
 
-        if (activeView.Selection.SourceType is MaterialSourceType.MATBIN)
-        {
-            if (activeView.Selection.MATBINWrapper == null)
-                return;
+                if (toGame?.Count > 0)
+                    Reloader.RequestReloadMany(toGame, (MatReloader.AfterReload)CFG.Current.MaterialEditor.MaterialEditor_InGame_AfterReload, MatReloader.SendSource.Save, Usage);
+            }
 
-            if (activeView.Selection.SelectedMATBIN == null)
-                return;
-
-            if (!autoSave && !CFG.Current.MaterialEditor_ManualSave_IncludeMATBIN)
-                return;
-
-            if (autoSave && !CFG.Current.MaterialEditor_AutomaticSave_IncludeMATBIN)
-                return;
-        }
-
-        Task<bool> saveTask = Project.Handler.MaterialData.PrimaryBank.Save(activeView);
-        bool saveTaskResult = await saveTask;
-
-        var displayName = Path.GetFileName(activeView.Selection.SelectedFileKey);
-
-        if (saveTaskResult)
-        {
-            Smithbox.Log(this, $"[Material Editor] Saved {displayName} in {activeView.Selection.SelectedBinderEntry.Filename}.");
-        }
-        else
-        {
-            Smithbox.LogError(this, $"[Material Editor] Failed to save {displayName} in {activeView.Selection.SelectedBinderEntry.Filename}.");
+            // With live preview off, saving is when the viewports catch up
+            MaterialPreview.Flush(Project);
         }
 
         // Save the configuration JSONs

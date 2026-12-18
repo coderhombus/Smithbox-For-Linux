@@ -55,9 +55,9 @@ public class MapResourceHandler
     public void SetupHumanEnemySubstitute()
     {
         using var __subScope = Profiler.TracyZoneAuto();
-        if (CFG.Current.MapEditor_ModelLoad_Characters)
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Characters)
         {
-            var chrId = CFG.Current.MapEditor_Character_Substitution_ID;
+            var chrId = CFG.Current.MapEditor.MapEditor_Character_Substitution_ID;
 
             var modelAsset = ModelLocator.GetChrModel(View.Project, chrId, chrId);
 
@@ -110,14 +110,28 @@ public class MapResourceHandler
                     LoadList_Asset_Model.Add(modelAsset);
             }
 
-            // Collision
-            if (model.Name.StartsWith('h'))
+            // Prefab Asset: the models of the parts it places
+            foreach (var memberModel in View.Project.Handler.MapData.PrefabAssetBank.GetMemberModels(model.Name))
             {
-                var modelAsset = ModelLocator.GetMapCollisionModel(View.Project, AdjustedMapID, ModelLocator.MapModelNameToAssetName(View.Project, AdjustedMapID, model.Name));
+                var modelAsset = ModelLocator.GetObjModel(View.Project, memberModel, memberModel);
 
                 if (modelAsset.IsValid())
+                    LoadList_Asset_Model.Add(modelAsset);
+            }
+
+            // Collision: every displayed type is loaded, as they can be shown together
+            if (model.Name.StartsWith('h'))
+            {
+                var name = ModelLocator.MapModelNameToAssetName(View.Project, AdjustedMapID, model.Name);
+
+                foreach (var type in View.HavokCollisionBank.GetVisibleCollisionTypes())
                 {
-                    LoadList_Collision.Add(modelAsset);
+                    var modelAsset = ModelLocator.GetMapCollisionModel(View.Project, AdjustedMapID, name, false, type);
+
+                    if (modelAsset.IsValid())
+                    {
+                        LoadList_Collision.Add(modelAsset);
+                    }
                 }
             }
 
@@ -143,11 +157,20 @@ public class MapResourceHandler
                         LoadList_Navmesh.Add(modelAsset);
                 }
             }
-            else if (View.HavokNavmeshBank.CanUse())
-            {
-                ResourceDescriptor nav = ModelLocator.GetHavokNavmeshes(View.Project, AdjustedMapID);
+        }
 
-                LoadList_Navmesh.Add(nav);
+        // Havok navmeshes are one archive per map, not per model
+        if (View.Project.Descriptor.ProjectType is not (ProjectType.DS1 or ProjectType.DS1R or ProjectType.DES) &&
+            View.HavokNavmeshBank.CanUse())
+        {
+            ResourceDescriptor nav = ModelLocator.GetHavokNavmeshes(View.Project, AdjustedMapID);
+
+            LoadList_Navmesh.Add(nav);
+
+            // AC6 also has a nav volume for flying movement
+            if (View.Project.Descriptor.ProjectType is ProjectType.AC6)
+            {
+                LoadList_Navmesh.Add(ModelLocator.GetHavokNavVolumes(View.Project, AdjustedMapID));
             }
         }
     }
@@ -164,150 +187,253 @@ public class MapResourceHandler
         // Models
         foreach (IMsbModel model in Msb.Models.GetEntries())
         {
-            // Character
-            if (model.Name.StartsWith('c'))
+            var loadList = model.Name.StartsWith('c') ? LoadList_Character_Texture : LoadList_Asset_Texture;
+
+            foreach (ResourceDescriptor asset in GetModelTextureAssets(View.Project, model.Name))
             {
-                // TPF
-                var textureAsset = TextureLocator.GetCharacterTextureVirtualPath(View.Project, model.Name, false);
-
-                if (textureAsset.IsValid())
-                    LoadList_Character_Texture.Add(textureAsset);
-
-                // BND
-                textureAsset = TextureLocator.GetCharacterTextureVirtualPath(View.Project, model.Name, true);
-
-                if (textureAsset.IsValid())
-                    LoadList_Character_Texture.Add(textureAsset);
-            }
-
-            // Object
-            if (model.Name.StartsWith('o'))
-            {
-                var textureAsset = TextureLocator.GetObjectTextureVirtualPath(View.Project, model.Name);
-
-                if (textureAsset.IsValid())
-                    LoadList_Asset_Texture.Add(textureAsset);
-            }
-
-            // Assets
-            if (model.Name.StartsWith("AEG") || model.Name.StartsWith("aeg"))
-            {
-                var textureAsset = TextureLocator.GetAssetTextureVirtualPath(View.Project, model.Name);
-
-                if (textureAsset.IsValid())
-                    LoadList_Asset_Texture.Add(textureAsset);
+                loadList.Add(asset);
             }
         }
 
+        // DS3's lightmaps of the area's map pieces, one binder for every map of the area, see DolLightmapBank
+        if (CFG.Current.Viewport.Viewport_Map_Lightmaps && GparamProfile.For(View.Project.Descriptor.ProjectType).HasDolLightmaps)
+        {
+            var lightmaps = TextureLocator.GetDolLightmapVirtualPath(AdjustedMapID);
+
+            if (lightmaps.IsValid())
+                LoadList_Map_Texture.Add(lightmaps);
+        }
+
         // AAT
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.AC6 or ProjectType.NR)
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6 
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
             var textureAsset = TextureLocator.GetCharacterCommonTextureVirtualPath(View.Project, "common_body");
 
             if (textureAsset.IsValid())
-                LoadList_Asset_Texture.Add(textureAsset);
+                LoadList_Other_Texture.Add(textureAsset);
+        }
+        else if (View.Project.Descriptor.ProjectType is ProjectType.DES)
+        {
+            foreach (var textureAsset in TextureLocator.GetDesCommonTextureVirtualPaths(View.Project))
+            {
+                if (textureAsset.IsValid())
+                    LoadList_Other_Texture.Add(textureAsset);
+            }
         }
 
         // SYSTEX
-        if (View.Project.Descriptor.ProjectType is ProjectType.AC6 or ProjectType.ER or ProjectType.SDT or ProjectType.DS3 or ProjectType.BB or ProjectType.NR)
+        if (View.Project.Descriptor.ProjectType is ProjectType.AC6 
+            or ProjectType.ER 
+            or ProjectType.SDT 
+            or ProjectType.DS3 
+            or ProjectType.BB 
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
             var textureAsset = TextureLocator.GetSystexTextureVirtualPath(View.Project, "systex");
 
             if (textureAsset.IsValid())
+                LoadList_Other_Texture.Add(textureAsset);
+        }
+
+        // Fog volumes: their height and color maps are asset textures, e.g. AET822_009_1m in aet822_009
+        foreach (var textureName in View.FogVolumeBank.GetTextureNames(MapID))
+        {
+            if (textureName.Length < 10)
+                continue;
+
+            var textureAsset = TextureLocator.GetAssetTextureVirtualPath(View.Project, textureName.Substring(0, 10).ToLowerInvariant());
+
+            if (textureAsset.IsValid())
                 LoadList_Asset_Texture.Add(textureAsset);
         }
+
+        // Irradiance volumes: the envmap files of every bake when they follow the time of day, else of the chosen
+        // bake and the bake blended towards, which become 3D textures
+        var bakeFilesByBake = View.IrradianceVolumeBank.GetBakeFiles(MapID);
+
+        // Bakes not loaded here are queued later if the volumes change to them, see IrradianceVolumeBank.ResolveBakes
+        foreach (var bake in View.IrradianceVolumeBank.GetBakesToLoad(MapID))
+        {
+            if (!bakeFilesByBake.TryGetValue(bake, out var bakeFiles))
+                continue;
+
+            View.IrradianceVolumeBank.MarkBakeRequested(MapID, bake);
+
+            foreach (var entry in bakeFiles)
+            {
+                LoadList_Other_Texture.Add(TextureLocator.GetEnvMapTextureVirtualPath(MapID, entry.Filename));
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Gets the texture containers named after a character, object or asset model.
+    /// </summary>
+    public static List<ResourceDescriptor> GetModelTextureAssets(ProjectEntry project, string modelName)
+    {
+        List<ResourceDescriptor> assets = new();
+
+        // Character
+        if (modelName.StartsWith('c'))
+        {
+            // TPF
+            assets.Add(TextureLocator.GetCharacterTextureVirtualPath(project, modelName, false));
+
+            // BND
+            assets.Add(TextureLocator.GetCharacterTextureVirtualPath(project, modelName, true));
+
+            if (CFG.Current.MapEditor.MapEditor_Enable_Character_Composition &&
+                CharacterComposition.IsComposite(modelName) &&
+                CharacterComposition.GetCommonTexture(project) is { } commonTexture)
+            {
+                assets.Add(commonTexture);
+            }
+        }
+
+        // Object
+        if (modelName.StartsWith('o'))
+        {
+            assets.Add(TextureLocator.GetObjectTextureVirtualPath(project, modelName));
+        }
+
+        // Assets
+        if (modelName.StartsWith("AEG") || modelName.StartsWith("aeg"))
+        {
+            assets.Add(TextureLocator.GetAssetTextureVirtualPath(project, modelName));
+        }
+
+        // Prefab Assets: the textures of the parts it places
+        foreach (var memberModel in project.Handler.MapData.PrefabAssetBank?.GetMemberModels(modelName) ?? Enumerable.Empty<string>())
+        {
+            assets.AddRange(GetModelTextureAssets(project, memberModel));
+        }
+
+        // Prefab members can share texture containers
+        return assets.Where(e => e.IsValid()).Distinct().ToList();
+    }
+
+    /// <summary>
+    ///     The name of the load category for object models, which are called assets in the later games.
+    /// </summary>
+    public static string GetObjectModelsName(ProjectEntry project)
+    {
+        return LOC.Get(UsesAssets(project) ? "MAP_ResourceManager_Asset_Models" : "MAP_ResourceManager_Object_Models");
+    }
+
+    /// <summary>
+    ///     The name of the load category for object textures, which are called assets in the later games.
+    /// </summary>
+    public static string GetObjectTexturesName(ProjectEntry project)
+    {
+        return LOC.Get(UsesAssets(project) ? "MAP_ResourceManager_Asset_Textures" : "MAP_ResourceManager_Object_Textures");
+    }
+
+    private static bool UsesAssets(ProjectEntry project)
+    {
+        return project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB;
+    }
+
+    /// <summary>
+    ///     Lists everything this map is going to load, so it can be displayed before its load begins.
+    /// </summary>
+    public void ReserveLoadCategories()
+    {
+        void Reserve(bool enabled, HashSet<ResourceDescriptor> assets, string name)
+        {
+            if (enabled && assets.Count > 0)
+            {
+                ResourceLoadTracker.Reserve(name);
+            }
+        }
+
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_MapPieces, LoadList_MapPiece_Model, LOC.Get("MAP_ResourceManager_Map_Piece_Models"));
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_Characters, LoadList_Character_Model, LOC.Get("MAP_ResourceManager_Character_Models"));
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_Objects, LoadList_Asset_Model, GetObjectModelsName(View.Project));
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_Collisions, LoadList_Collision, LOC.Get("MAP_ResourceManager_Collision_Models"));
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_Collisions, LoadList_ConnectCollision, LOC.Get("MAP_ResourceManager_Connect_Collision_Models"));
+        Reserve(CFG.Current.MapEditor.MapEditor_ModelLoad_Navmeshes, LoadList_Navmesh, LOC.Get("MAP_ResourceManager_Navmesh_Models"));
+
+        if (!CFG.Current.Viewport.Viewport_Enable_Texturing)
+            return;
+
+        Reserve(CFG.Current.MapEditor.MapEditor_TextureLoad_MapPieces, LoadList_Map_Texture, LOC.Get("MAP_ResourceManager_Map_Textures"));
+        Reserve(CFG.Current.MapEditor.MapEditor_TextureLoad_Characters, LoadList_Character_Texture, LOC.Get("MAP_ResourceManager_Character_Textures"));
+        Reserve(CFG.Current.MapEditor.MapEditor_TextureLoad_Objects, LoadList_Asset_Texture, GetObjectTexturesName(View.Project));
+        Reserve(CFG.Current.MapEditor.MapEditor_TextureLoad_Misc, LoadList_Other_Texture, LOC.Get("MAP_ResourceManager_Miscellaneous_Textures"));
+    }
+
+    /// <summary>
+    ///     Loads the containers that hold a set of assets into a pool as one job.
+    /// </summary>
+    private Task LoadAssets(IEnumerable<ResourceDescriptor> assets, string jobName, ResourceType types,
+        ResourcePool pool = null, bool onlyListedAssets = false, bool isConnectCollision = false,
+        IEnumerable<string> onlyNames = null)
+    {
+        var options = new LoadOptions
+        {
+            JobName = jobName,
+            Types = types,
+            AccessLevel = AccessLevel.AccessGPUOptimizedOnly,
+            IsConnectCollision = isConnectCollision,
+            OnlyNames = onlyNames
+        };
+
+        Task load = (pool ?? ResourceManager.DefaultPool).LoadAssets(View.Project, assets, options, onlyListedAssets);
+        ResourceLoadTracker.MarkRequested(jobName);
+
+        return load;
     }
 
     public List<Task> LoadTextures(List<Task> tasks, MapContainer map)
     {
-        if (!CFG.Current.Viewport_Enable_Texturing)
+        if (!CFG.Current.Viewport.Viewport_Enable_Texturing)
             return tasks;
 
+        // The models are loaded by now, and their materials have asked the pool for the textures they use. Texture
+        // containers hold many textures no loaded model uses (about half of them for ER's m11_00_00_00), which would
+        // take GPU memory for nothing, so only the asked for ones are loaded from the model texture containers.
+        // A texture asked for later (e.g. by a model loaded afterwards) is found by the missing texture pass.
+        // See Claude/Documentation/Map Editor.md (Map load memory)
+        HashSet<string> requested = ResourceManager.DefaultPool.GetRequestedUnloadedNames<TextureResource>();
+
         // Map
-        if (CFG.Current.MapEditor_TextureLoad_MapPieces)
+        if (CFG.Current.MapEditor.MapEditor_TextureLoad_MapPieces)
         {
-            var texJob = ResourceManager.CreateNewJob($@"{AdjustedMapID} Textures");
-
-            foreach (ResourceDescriptor asset in LoadList_Map_Texture)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    texJob.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly,
-                        false);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    texJob.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = texJob.Complete();
+            task = LoadAssets(LoadList_Map_Texture, LOC.Get("MAP_ResourceManager_Map_Textures"), ResourceType.Texture,
+                onlyNames: requested);
             tasks.Add(task);
         }
 
         // Character
-        if (CFG.Current.MapEditor_TextureLoad_Characters)
+        if (CFG.Current.MapEditor.MapEditor_TextureLoad_Characters)
         {
-            var texJob = ResourceManager.CreateNewJob($@"Character Textures");
-
-            foreach (ResourceDescriptor asset in LoadList_Character_Texture)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    texJob.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly,
-                        false, ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    texJob.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = texJob.Complete();
+            task = LoadAssets(LoadList_Character_Texture, LOC.Get("MAP_ResourceManager_Character_Textures"), ResourceType.Texture,
+                onlyNames: requested);
             tasks.Add(task);
         }
 
         // Asset
-        if (CFG.Current.MapEditor_TextureLoad_Objects)
+        if (CFG.Current.MapEditor.MapEditor_TextureLoad_Objects)
         {
-            var texJob = ResourceManager.CreateNewJob($@"Asset Textures");
-
-            foreach (ResourceDescriptor asset in LoadList_Asset_Texture)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    texJob.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly,
-                        false, ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    texJob.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = texJob.Complete();
+            task = LoadAssets(LoadList_Asset_Texture, GetObjectTexturesName(View.Project), ResourceType.Texture,
+                onlyNames: requested);
             tasks.Add(task);
         }
 
         // Other Textures
-        if (CFG.Current.MapEditor_TextureLoad_Misc)
+        if (CFG.Current.MapEditor.MapEditor_TextureLoad_Misc)
         {
-            var texJob = ResourceManager.CreateNewJob($@"Other Textures");
-
-            foreach (ResourceDescriptor asset in LoadList_Other_Texture)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    texJob.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly,
-                        false, ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    texJob.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = texJob.Complete();
+            task = LoadAssets(LoadList_Other_Texture, LOC.Get("MAP_ResourceManager_Miscellaneous_Textures"), ResourceType.Texture);
             tasks.Add(task);
         }
 
@@ -316,156 +442,56 @@ public class MapResourceHandler
 
     public List<Task> LoadModels(List<Task> tasks, MapContainer map)
     {
+        // Model archives can also contain texture packs, so those are loaded along with the models
+        var modelTypes = ResourceType.Flver | ResourceType.Texture;
+
         // MapPieces
-        if (CFG.Current.MapEditor_ModelLoad_MapPieces)
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_MapPieces)
         {
-            var job = ResourceManager.CreateNewJob($@"MapPieces");
-
-            foreach (ResourceDescriptor asset in LoadList_MapPiece_Model)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    job.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly, false,
-                        ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_MapPiece_Model, LOC.Get("MAP_ResourceManager_Map_Piece_Models"), modelTypes);
             tasks.Add(task);
         }
 
         // Characters
-        if (CFG.Current.MapEditor_ModelLoad_Characters)
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Characters)
         {
-            var job = ResourceManager.CreateNewJob($@"Characters");
-
-            foreach (ResourceDescriptor asset in LoadList_Character_Model)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    job.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly, false,
-                        ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_Character_Model, LOC.Get("MAP_ResourceManager_Character_Models"), modelTypes);
             tasks.Add(task);
         }
 
         // Objects
-        if (CFG.Current.MapEditor_ModelLoad_Objects)
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Objects)
         {
-            var job = ResourceManager.CreateNewJob($@"Assets");
-
-            foreach (ResourceDescriptor asset in LoadList_Asset_Model)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    job.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly, false,
-                        ResourceType.Flver);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_Asset_Model, GetObjectModelsName(View.Project), modelTypes);
             tasks.Add(task);
         }
 
-        // Collisions
-        if (CFG.Current.MapEditor_ModelLoad_Collisions)
+        // Collisions: only the collisions this map uses are loaded from the collision archives
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Collisions)
         {
-            var job = ResourceManager.CreateNewJob($@"Collisions");
-
-            string archive = null;
-            HashSet<string> collisionAssets = new();
-
-            foreach (ResourceDescriptor asset in LoadList_Collision)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    archive = asset.AssetArchiveVirtualPath;
-                    collisionAssets.Add(asset.AssetVirtualPath);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            if (archive != null)
-            {
-                job.AddLoadArchiveTask(archive, AccessLevel.AccessGPUOptimizedOnly, false, collisionAssets);
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_Collision, LOC.Get("MAP_ResourceManager_Collision_Models"),
+                ResourceType.CollisionHKX, onlyListedAssets: true);
             tasks.Add(task);
         }
 
-        // Connect Collisions
-        if (CFG.Current.MapEditor_ModelLoad_Collisions)
+        // Connect Collisions: stored in the same files as the low collisions, so they are loaded into their own pool
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Collisions)
         {
-            var job = ResourceManager.CreateNewJob($@"Connect Collisions");
-
-            string archive = null;
-            HashSet<string> collisionAssets = new();
-
-            foreach (ResourceDescriptor asset in LoadList_ConnectCollision)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    archive = asset.AssetArchiveVirtualPath;
-                    collisionAssets.Add(asset.AssetVirtualPath);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            if (archive != null)
-            {
-                job.AddLoadArchiveTask(archive, AccessLevel.AccessGPUOptimizedOnly, false, collisionAssets);
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_ConnectCollision, LOC.Get("MAP_ResourceManager_Connect_Collision_Models"),
+                ResourceType.CollisionHKX, ResourceManager.ConnectCollisionPool, onlyListedAssets: true,
+                isConnectCollision: true);
             tasks.Add(task);
         }
 
         // Navmesh
-        if (CFG.Current.MapEditor_ModelLoad_Navmeshes)
+        if (CFG.Current.MapEditor.MapEditor_ModelLoad_Navmeshes)
         {
-            var job = ResourceManager.CreateNewJob($@"Navmesh");
+            var type = ResourceType.NavmeshHKX;
 
-            foreach (ResourceDescriptor asset in LoadList_Navmesh)
-            {
-                if (asset.AssetArchiveVirtualPath != null)
-                {
-                    var type = ResourceType.NavmeshHKX;
+            if (View.Project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DS1R or ProjectType.DES)
+                type = ResourceType.Navmesh;
 
-                    if (View.Project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DS1R or ProjectType.DES)
-                        type = ResourceType.Navmesh;
-
-                    job.AddLoadArchiveTask(asset.AssetArchiveVirtualPath, AccessLevel.AccessGPUOptimizedOnly,
-                        false, type);
-                }
-                else if (asset.AssetVirtualPath != null)
-                {
-                    job.AddLoadFileTask(asset.AssetVirtualPath, AccessLevel.AccessGPUOptimizedOnly);
-                }
-            }
-
-            task = job.Complete();
+            task = LoadAssets(LoadList_Navmesh, LOC.Get("MAP_ResourceManager_Navmesh_Models"), type);
             tasks.Add(task);
         }
 

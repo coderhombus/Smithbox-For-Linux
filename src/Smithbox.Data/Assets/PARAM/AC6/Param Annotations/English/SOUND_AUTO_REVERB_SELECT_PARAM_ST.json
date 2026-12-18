@@ -2,32 +2,32 @@
   "Param": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
   "Type": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
   "Name": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
-  "Description": null,
+  "Description": "Rules for the automatic reverb. The rows are checked in row ID order and the first row whose conditions all hold sets the reverb type. Each condition is skipped when it is set to -1.",
   "Fields": [
     {
       "Field": "reverbType",
-      "Name": "",
-      "Description": ""
+      "Name": "Reverb Type",
+      "Description": "Reverb type set when this row matches."
     },
     {
       "Field": "AreaNo",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Area Number",
+      "Description": "Only matches while the player is in this map area. -1: any area."
     },
     {
       "Field": "IndoorOutdoor",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Indoor/Outdoor",
+      "Description": "Whether the row matches indoors, outdoors or either."
     },
     {
       "Field": "useDistNoA",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance A",
+      "Description": "Evaluation distance used by condition A, by its number in SoundAutoReverbEvaluationDistParam. -1: no condition A."
     },
     {
       "Field": "useDistNoB",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance B",
+      "Description": "Evaluation distance used by condition B, by its number in SoundAutoReverbEvaluationDistParam. -1: no condition B."
     },
     {
       "Field": "pad0",
@@ -36,28 +36,28 @@
     },
     {
       "Field": "DistMinA",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance A - Min",
+      "Description": "Condition A matches when the evaluation distance is at least this (m). Below 0: no condition A."
     },
     {
       "Field": "DistMaxA",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance A - Max",
+      "Description": "Condition A matches when the evaluation distance is at most this (m). Below 0: no condition A."
     },
     {
       "Field": "DistMinB",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance B - Min",
+      "Description": "Condition B matches when the evaluation distance is at least this (m). Below 0: no condition B."
     },
     {
       "Field": "DistMaxB",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: Evaluation Distance B - Max",
+      "Description": "Condition B matches when the evaluation distance is at most this (m). Below 0: no condition B."
     },
     {
       "Field": "NoHitNumMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Condition: No Hit Minimum",
+      "Description": "Only matches when the number of no-hit collision points is at least this. Below 0: no condition."
     }
   ]
 }

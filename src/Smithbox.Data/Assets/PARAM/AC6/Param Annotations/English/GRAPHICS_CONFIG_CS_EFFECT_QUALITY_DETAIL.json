@@ -2,11 +2,11 @@
   "Param": "GRAPHICS_CONFIG_CS_EFFECT_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_EFFECT_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_EFFECT_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each particle quality level.",
+  "Description": "Particle effect settings for each level of the Effect Quality option.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The Off row is never applied: the Off level uses the Low row.\n\nLoaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "softParticleEnabled",
-      "Name": "Enable Particles",
+      "Name": "Enable Soft Particles",
       "Description": "If ON, soft particles are enabled."
     },
     {
@@ -26,13 +26,13 @@
     },
     {
       "Field": "fNumOnceEmitsScale",
-      "Name": "Number of Emits in Particle Instance",
-      "Description": "Determines the maximum number of emits within one instance of a particle."
+      "Name": "Emit Count Scale",
+      "Description": "Scale on the number of particles emitted at once."
     },
     {
       "Field": "fEmitSpanScale",
-      "Name": "Particle Emit Interval",
-      "Description": "Determines the particle emitter interval."
+      "Name": "Emit Interval Scale",
+      "Description": "Scale on the interval between particle emissions."
     },
     {
       "Field": "fLodDistance1Scale",
@@ -56,13 +56,13 @@
     },
     {
       "Field": "fScaleRenderDistanceScale",
-      "Name": "Particle Render Distance Scale",
-      "Description": "The magnification to the distance registered in the reduction buffer for particles."
+      "Name": "Reduced Buffer Distance Scale",
+      "Description": "Multiplier on the distance at which particles are registered to the reduced-resolution buffer."
     },
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

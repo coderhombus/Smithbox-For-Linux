@@ -22,7 +22,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Part ||
             ent.WrappedObject is MSBS.Part ||
             ent.WrappedObject is MSB_AC6.Part ||
-            ent.WrappedObject is MSB_NR.Part ? true : false;
+            ent.WrappedObject is MSB_NR.Part ||
+            ent.WrappedObject is MSB_DB_NT.Part ? true : false;
     }
 
     /// <summary>
@@ -38,7 +39,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Region ||
             ent.WrappedObject is MSBS.Region ||
             ent.WrappedObject is MSB_AC6.Region ||
-            ent.WrappedObject is MSB_NR.Region ? true : false;
+            ent.WrappedObject is MSB_NR.Region ||
+            ent.WrappedObject is MSB_DB_NT.Region ? true : false;
     }
 
     /// <summary>
@@ -54,7 +56,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Event ||
             ent.WrappedObject is MSBS.Event ||
             ent.WrappedObject is MSB_AC6.Event ||
-            ent.WrappedObject is MSB_NR.Event ? true : false;
+            ent.WrappedObject is MSB_NR.Event ||
+            ent.WrappedObject is MSB_DB_NT.Event ? true : false;
     }
 
     /// <summary>
@@ -68,16 +71,22 @@ public static class EntityHelper
     /// <summary>
     /// Returns true if this entity is an Enemy
     /// </summary>
-    public static bool IsPartEnemy(Entity ent)
+    public static bool IsPartEnemy(Entity ent) => IsPartEnemy(ent.WrappedObject);
+
+    /// <summary>
+    /// Returns true if this MSB part is an Enemy
+    /// </summary>
+    public static bool IsPartEnemy(object part)
     {
-        return ent.WrappedObject is MSB1.Part.Enemy ||
-            ent.WrappedObject is MSB3.Part.Enemy ||
-            ent.WrappedObject is MSBB.Part.Enemy ||
-            ent.WrappedObject is MSBD.Part.Enemy ||
-            ent.WrappedObject is MSBE.Part.Enemy ||
-            ent.WrappedObject is MSBS.Part.Enemy ||
-            ent.WrappedObject is MSB_AC6.Part.Enemy ||
-            ent.WrappedObject is MSB_NR.Part.Enemy ? true : false;
+        return part is MSB1.Part.Enemy ||
+            part is MSB3.Part.Enemy ||
+            part is MSBB.Part.Enemy ||
+            part is MSBD.Part.Enemy ||
+            part is MSBE.Part.Enemy ||
+            part is MSBS.Part.Enemy ||
+            part is MSB_AC6.Part.Enemy ||
+            part is MSB_NR.Part.Enemy ||
+            part is MSB_DB_NT.Part.Enemy ? true : false;
     }
 
     /// <summary>
@@ -92,23 +101,30 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Part.DummyEnemy ||
             ent.WrappedObject is MSBS.Part.DummyEnemy ||
             ent.WrappedObject is MSB_AC6.Part.DummyEnemy ||
-            ent.WrappedObject is MSB_NR.Part.DummyEnemy ? true : false;
+            ent.WrappedObject is MSB_NR.Part.DummyEnemy ||
+            ent.WrappedObject is MSB_DB_NT.Part.DummyEnemy ? true : false;
     }
 
     /// <summary>
     /// Returns true if this entity is an Asset
     /// </summary>
-    public static bool IsPartAsset(Entity ent)
+    public static bool IsPartAsset(Entity ent) => IsPartAsset(ent.WrappedObject);
+
+    /// <summary>
+    /// Returns true if this MSB part is an Asset (an Object in the older games)
+    /// </summary>
+    public static bool IsPartAsset(object part)
     {
-        return ent.WrappedObject is MSB1.Part.Object ||
-            ent.WrappedObject is MSB2.Part.Object ||
-            ent.WrappedObject is MSB3.Part.Object ||
-            ent.WrappedObject is MSBB.Part.Object ||
-            ent.WrappedObject is MSBD.Part.Object ||
-            ent.WrappedObject is MSBE.Part.Asset ||
-            ent.WrappedObject is MSBS.Part.Object ||
-            ent.WrappedObject is MSB_AC6.Part.Asset ||
-            ent.WrappedObject is MSB_NR.Part.Asset ? true : false;
+        return part is MSB1.Part.Object ||
+            part is MSB2.Part.Object ||
+            part is MSB3.Part.Object ||
+            part is MSBB.Part.Object ||
+            part is MSBD.Part.Object ||
+            part is MSBE.Part.Asset ||
+            part is MSBS.Part.Object ||
+            part is MSB_AC6.Part.Asset ||
+            part is MSB_NR.Part.Asset ||
+            part is MSB_DB_NT.Part.Asset ? true : false;
     }
 
     /// <summary>
@@ -118,7 +134,16 @@ public static class EntityHelper
     {
         return ent.WrappedObject is MSBE.Part.Asset ||
             ent.WrappedObject is MSB_AC6.Part.Asset ||
-            ent.WrappedObject is MSB_NR.Part.Asset ? true : false;
+            ent.WrappedObject is MSB_NR.Part.Asset ||
+            ent.WrappedObject is MSB_DB_NT.Part.Asset ? true : false;
+    }
+
+    /// <summary>
+    /// Returns true if this entity is a PrefabAsset (AEP), which places the parts of an MSB of its own
+    /// </summary>
+    public static bool IsPartPrefabAsset(Entity ent)
+    {
+        return ent.WrappedObject is MSB_DB_NT.Part.PrefabAsset ? true : false;
     }
 
     /// <summary>
@@ -133,39 +158,52 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Part.DummyAsset ||
             ent.WrappedObject is MSBS.Part.DummyObject ||
             ent.WrappedObject is MSB_AC6.Part.DummyAsset ||
-            ent.WrappedObject is MSB_NR.Part.DummyAsset ? true : false;
+            ent.WrappedObject is MSB_NR.Part.DummyAsset ||
+            ent.WrappedObject is MSB_DB_NT.Part.DummyAsset ? true : false;
     }
 
     /// <summary>
     /// Returns true if this entity is an MapPiece
     /// </summary>
-    public static bool IsPartMapPiece(Entity ent)
+    public static bool IsPartMapPiece(Entity ent) => IsPartMapPiece(ent.WrappedObject);
+
+    /// <summary>
+    /// Returns true if this MSB part is a MapPiece
+    /// </summary>
+    public static bool IsPartMapPiece(object part)
     {
-        return ent.WrappedObject is MSB1.Part.MapPiece ||
-            ent.WrappedObject is MSB2.Part.MapPiece ||
-            ent.WrappedObject is MSB3.Part.MapPiece ||
-            ent.WrappedObject is MSBB.Part.MapPiece ||
-            ent.WrappedObject is MSBD.Part.MapPiece ||
-            ent.WrappedObject is MSBE.Part.MapPiece ||
-            ent.WrappedObject is MSBS.Part.MapPiece ||
-            ent.WrappedObject is MSB_AC6.Part.MapPiece ||
-            ent.WrappedObject is MSB_NR.Part.MapPiece ? true : false;
+        return part is MSB1.Part.MapPiece ||
+            part is MSB2.Part.MapPiece ||
+            part is MSB3.Part.MapPiece ||
+            part is MSBB.Part.MapPiece ||
+            part is MSBD.Part.MapPiece ||
+            part is MSBE.Part.MapPiece ||
+            part is MSBS.Part.MapPiece ||
+            part is MSB_AC6.Part.MapPiece ||
+            part is MSB_NR.Part.MapPiece ||
+            part is MSB_DB_NT.Part.MapPiece ? true : false;
     }
 
     /// <summary>
     /// Returns true if this entity is an Collision
     /// </summary>
-    public static bool IsPartCollision(Entity ent)
+    public static bool IsPartCollision(Entity ent) => IsPartCollision(ent.WrappedObject);
+
+    /// <summary>
+    /// Returns true if this MSB part is a Collision
+    /// </summary>
+    public static bool IsPartCollision(object part)
     {
-        return ent.WrappedObject is MSB1.Part.Collision ||
-            ent.WrappedObject is MSB2.Part.Collision ||
-            ent.WrappedObject is MSB3.Part.Collision ||
-            ent.WrappedObject is MSBB.Part.Collision ||
-            ent.WrappedObject is MSBD.Part.Collision ||
-            ent.WrappedObject is MSBE.Part.Collision ||
-            ent.WrappedObject is MSBS.Part.Collision ||
-            ent.WrappedObject is MSB_AC6.Part.Collision ||
-            ent.WrappedObject is MSB_NR.Part.Collision ? true : false;
+        return part is MSB1.Part.Collision ||
+            part is MSB2.Part.Collision ||
+            part is MSB3.Part.Collision ||
+            part is MSBB.Part.Collision ||
+            part is MSBD.Part.Collision ||
+            part is MSBE.Part.Collision ||
+            part is MSBS.Part.Collision ||
+            part is MSB_AC6.Part.Collision ||
+            part is MSB_NR.Part.Collision ||
+            part is MSB_DB_NT.Part.Collision ? true : false;
     }
 
     /// <summary>
@@ -181,14 +219,19 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Part.ConnectCollision ||
             ent.WrappedObject is MSBS.Part.ConnectCollision ||
             ent.WrappedObject is MSB_AC6.Part.ConnectCollision ||
-            ent.WrappedObject is MSB_NR.Part.ConnectCollision ? true : false;
+            ent.WrappedObject is MSB_NR.Part.ConnectCollision ||
+            ent.WrappedObject is MSB_DB_NT.Part.ConnectCollision ? true : false;
     }
     public static bool IsPartNavmesh(Entity ent)
     {
         return ent.WrappedObject is MSB1.Part.Navmesh ||
             ent.WrappedObject is MSB2.Part.Navmesh ||
             ent.WrappedObject is MSBB.Part.Navmesh ||
-            ent.WrappedObject is MSBD.Part.Navmesh  ? true : false;
+            ent.WrappedObject is MSBD.Part.Navmesh ? true : false;
+    }
+    public static bool IsNavmesh(Entity ent)
+    {
+        return ent.WrappedObject is NVA.Navmesh;
     }
 
     /// <summary>
@@ -203,7 +246,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Part.Player ||
             ent.WrappedObject is MSBS.Part.Player ||
             ent.WrappedObject is MSB_AC6.Part.Player ||
-            ent.WrappedObject is MSB_NR.Part.Player ? true : false;
+            ent.WrappedObject is MSB_NR.Part.Player ||
+            ent.WrappedObject is MSB_DB_NT.Part.Player ? true : false;
     }
 
     /// <summary>
@@ -218,7 +262,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBE.Event.Treasure ||
             ent.WrappedObject is MSBS.Event.Treasure ||
             ent.WrappedObject is MSB_AC6.Event.Treasure ||
-            ent.WrappedObject is MSB_NR.Event.Treasure ? true : false;
+            ent.WrappedObject is MSB_NR.Event.Treasure ||
+            ent.WrappedObject is MSB_DB_NT.Event.Treasure ? true : false;
     }
 
     /// <summary>
@@ -231,7 +276,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBB.Event.ObjAct ||
             ent.WrappedObject is MSBE.Event.ObjAct ||
             ent.WrappedObject is MSBS.Event.ObjAct ||
-            ent.WrappedObject is MSB_NR.Event.ObjAct ? true : false;
+            ent.WrappedObject is MSB_NR.Event.ObjAct ||
+            ent.WrappedObject is MSB_DB_NT.Event.ObjAct ? true : false;
     }
 
     /// <summary>
@@ -243,7 +289,8 @@ public static class EntityHelper
             ent.WrappedObject is MSBB.Event.PatrolInfo ||
             ent.WrappedObject is MSBE.Event.PatrolInfo ||
             ent.WrappedObject is MSBS.Event.PatrolInfo ||
-            ent.WrappedObject is MSB_NR.Event.PatrolInfo ? true : false;
+            ent.WrappedObject is MSB_NR.Event.PatrolInfo ||
+            ent.WrappedObject is MSB_DB_NT.Event.PatrolInfo ? true : false;
     }
 
     /// <summary>
@@ -261,7 +308,8 @@ public static class EntityHelper
     public static bool IsRegionConnection(Entity ent)
     {
         return ent.WrappedObject is MSBE.Region.Connection ||
-            ent.WrappedObject is MSB_NR.Region.MapConnection ? true : false;
+            ent.WrappedObject is MSB_NR.Region.MapConnection ||
+            ent.WrappedObject is MSB_DB_NT.Region.MapConnection ? true : false;
     }
 
 }

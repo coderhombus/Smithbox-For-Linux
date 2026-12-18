@@ -36,6 +36,29 @@ public struct RenderKey : IComparable<RenderKey>, IComparable
             bufferID);
     }
 
+    /// <summary>
+    /// Creates a key that sorts after everything but overlays, with distant objects first, as
+    /// translucent objects must be drawn over whatever is behind them.
+    /// </summary>
+    public const ulong BackToFrontStart = (ulong)uint.MaxValue << 32;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static RenderKey CreateBackToFront(float cameraDistance)
+    {
+        // At least 2, so the two top keys stay free: ScreenEffect, then ulong.MaxValue (overdrawn debug primitives)
+        var cameraDistanceInt = (uint)Math.Clamp(cameraDistance * 1000f, 2f, 4.0e9f);
+
+        return new RenderKey(BackToFrontStart | (uint.MaxValue - cameraDistanceInt));
+    }
+
+    /// <summary>
+    /// The key of draws that read the scene colour behind them (the FX Editor's Distortion and RadialBlur): after
+    /// every other draw, translucent ones included, so the copy they read, taken just before the first of them, has
+    /// what is in front of the opaque scene too (FFX plan §20.34). Only overdrawn debug primitives (ulong.MaxValue)
+    /// come after.
+    /// </summary>
+    public const ulong ScreenEffect = ulong.MaxValue - 1;
+
     public int CompareTo(RenderKey other)
     {
         return Value.CompareTo(other.Value);

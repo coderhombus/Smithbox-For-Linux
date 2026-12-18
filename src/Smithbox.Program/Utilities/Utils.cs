@@ -1,7 +1,4 @@
 using Hexa.NET.ImGui;
-#if WINDOWS
-using Microsoft.Win32;
-#endif
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
@@ -259,25 +256,6 @@ public static class Utils
         sb.AppendLine();
 
         Smithbox.Log(typeof(Utils), sb.ToString());
-    }
-
-    public static void setRegistry(string name, string value)
-    {
-#if WINDOWS
-        RegistryKey rkey = Registry.CurrentUser.CreateSubKey(@"Software\Smithbox");
-        rkey.SetValue(name, value);
-#endif
-    }
-
-    public static string readRegistry(string name)
-    {
-#if WINDOWS
-        RegistryKey rkey = Registry.CurrentUser.CreateSubKey(@"Software\Smithbox");
-        var v = rkey.GetValue(name);
-        return v == null ? null : v.ToString();
-#else
-        return null;
-#endif
     }
 
     /// <summary>

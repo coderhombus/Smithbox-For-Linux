@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "COMMON_Data_Setup_Havok_Meta_PASS",
+      "Text": "Set up Havok meta for '{0}'."
+    },
+    {
+      "Key": "COMMON_Data_Setup_Havok_Meta_FAIL",
+      "Text": "Failed to set up Havok meta for '{0}'."
+    },
+    {
+      "Key": "COMMON_Data_Deserialize_Havok_Meta_FAIL",
+      "Text": "Failed to read Havok meta file: {0}"
+    }
+  ]
+}

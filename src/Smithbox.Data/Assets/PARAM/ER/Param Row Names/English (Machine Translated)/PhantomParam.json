@@ -1,0 +1,395 @@
+{
+  "Name": "PhantomParam",
+  "Entries": [
+    {
+      "ID": 1,
+      "Entries": [
+        "[Deleted] Small White Phantom"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Weapon Enchant_Physics"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Weapon Enchant_Magic"
+      ]
+    },
+    {
+      "ID": 28,
+      "Entries": [
+        "Weapon Enchant_Frost"
+      ]
+    },
+    {
+      "ID": 29,
+      "Entries": [
+        "Weapon Enchant_Sacred"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Weapon Enchant_Sleep"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Weapon Enchant_Sacred (No Undead Bonus)"
+      ]
+    },
+    {
+      "ID": 47,
+      "Entries": [
+        "Weapon Enchant_Greater Magic"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Shield Enchant_Magic"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Shield Enchant_Physics"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Black Phantom"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "White Phantom"
+      ]
+    },
+    {
+      "ID": 62,
+      "Entries": [
+        "NPC White Phantom (Same Appearance as 61)"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Rescue Spirit"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Buddy"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Puppet Buddy"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Colosseum Buddy (Hostile)"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Colosseum Buddy (Hostile) Official Version"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "[DLC] Miquella Buddy"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Straggler"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Circular Plaza Enemy"
+      ]
+    },
+    {
+      "ID": 230,
+      "Entries": [
+        "Rennala\u0027s Summoning Sorcery"
+      ]
+    },
+    {
+      "ID": 240,
+      "Entries": [
+        "Wandering Royal Army_Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 250,
+      "Entries": [
+        "Spirit Animals of the Spirit Tree Forest"
+      ]
+    },
+    {
+      "ID": 260,
+      "Entries": [
+        "Animal Summoned by Ancestor Spirit"
+      ]
+    },
+    {
+      "ID": 270,
+      "Entries": [
+        "Godfrey Phantom"
+      ]
+    },
+    {
+      "ID": 290,
+      "Entries": [
+        "Enemy That Appears in Hero\u0027s Grave"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Tree Sentinel (Sorcerer) Phantom"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "Glintstone Sorcery Phantom Enemy"
+      ]
+    },
+    {
+      "ID": 320,
+      "Entries": [
+        "Scarab Metal"
+      ]
+    },
+    {
+      "ID": 330,
+      "Entries": [
+        "Ravager Phantom"
+      ]
+    },
+    {
+      "ID": 340,
+      "Entries": [
+        "Talking Corpse"
+      ]
+    },
+    {
+      "ID": 350,
+      "Entries": [
+        "Ranni Faction Phantom"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "[DLC] Shadow Enemy"
+      ]
+    },
+    {
+      "ID": 410,
+      "Entries": [
+        "[DLC] Lantern Spirit"
+      ]
+    },
+    {
+      "ID": 420,
+      "Entries": [
+        "[DLC] Godskin Priests Summon"
+      ]
+    },
+    {
+      "ID": 900,
+      "Entries": [
+        "Wandering Phantom"
+      ]
+    },
+    {
+      "ID": 901,
+      "Entries": [
+        "Message Phantom"
+      ]
+    },
+    {
+      "ID": 902,
+      "Entries": [
+        "Death Replay Phantom"
+      ]
+    },
+    {
+      "ID": 910,
+      "Entries": [
+        "Site of Grace Phantom"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "[CS] s19_00_0020_Ranni Summon"
+      ]
+    },
+    {
+      "ID": 803,
+      "Entries": [
+        "[CS] s19_00_0020_Glow When Marika Statue Vanishes_Midway"
+      ]
+    },
+    {
+      "ID": 804,
+      "Entries": [
+        "[CS] s19_00_0020_Glow When Marika Statue Vanishes"
+      ]
+    },
+    {
+      "ID": 805,
+      "Entries": [
+        "[CS] s60_54_0001_PC_Burning Auxiliary Effect"
+      ]
+    },
+    {
+      "ID": 810,
+      "Entries": [
+        "[CS] s14_00_0010_Rennala Summon A"
+      ]
+    },
+    {
+      "ID": 811,
+      "Entries": [
+        "[CS] s14_00_0010_Rennala Summon B"
+      ]
+    },
+    {
+      "ID": 812,
+      "Entries": [
+        "[CS] s14_00_0010_Rennala Summon C"
+      ]
+    },
+    {
+      "ID": 813,
+      "Entries": [
+        "[CS] s14_00_0010_Rennala Summon D"
+      ]
+    },
+    {
+      "ID": 820,
+      "Entries": [
+        "[CS] s10_00_0010_Margit cut0010"
+      ]
+    },
+    {
+      "ID": 821,
+      "Entries": [
+        "[CS] s10_00_0010_Margit cut0020"
+      ]
+    },
+    {
+      "ID": 830,
+      "Entries": [
+        "[CS] s20_01_0010_Miquella"
+      ]
+    },
+    {
+      "ID": 831,
+      "Entries": [
+        "[CS] s20_01_0010_Miquella (For Transition)"
+      ]
+    },
+    {
+      "ID": 832,
+      "Entries": [
+        "[CS] s20_01_0010_Miquella (Summon)"
+      ]
+    },
+    {
+      "ID": 833,
+      "Entries": [
+        "[CS] s20_01_0010_Child Miquella Arm (Summon)"
+      ]
+    },
+    {
+      "ID": 834,
+      "Entries": [
+        "[CS] s20_01_0010_Child Miquella Arm"
+      ]
+    },
+    {
+      "ID": 840,
+      "Entries": [
+        "[CS] s61_44_0000_Perfect Spiral Tower"
+      ]
+    },
+    {
+      "ID": 841,
+      "Entries": [
+        "[CS] s61_44_0000_Perfect Spiral Tower (For Transition)"
+      ]
+    },
+    {
+      "ID": 890,
+      "Entries": [
+        "[CS] No Change (For Transition)"
+      ]
+    },
+    {
+      "ID": 891,
+      "Entries": [
+        "[CS] Vanish (For Transition)"
+      ]
+    },
+    {
+      "ID": 920,
+      "Entries": [
+        "[Codename] Wandering Phantom"
+      ]
+    },
+    {
+      "ID": 921,
+      "Entries": [
+        "[Codename] Message Phantom"
+      ]
+    },
+    {
+      "ID": 922,
+      "Entries": [
+        "[Codename] Death Replay Phantom"
+      ]
+    },
+    {
+      "ID": 930,
+      "Entries": [
+        "[Codename] Site of Grace Phantom"
+      ]
+    },
+    {
+      "ID": 998,
+      "Entries": [
+        "For Godfrey Statue Check"
+      ]
+    },
+    {
+      "ID": 999,
+      "Entries": [
+        "No Change (For Edit Base)"
+      ]
+    }
+  ]
+}

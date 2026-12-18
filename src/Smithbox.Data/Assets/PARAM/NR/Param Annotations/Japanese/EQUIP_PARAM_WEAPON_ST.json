@@ -260,29 +260,9 @@
       "Description": "メニューアイコンID."
     },
     {
-      "Field": "durability",
+      "Field": "ultimateCharge",
       "Name": "耐久度",
       "Description": "初期耐久度."
-    },
-    {
-      "Field": "ultChargeA",
-      "Name": "ultChargeA",
-      "Description": ""
-    },
-    {
-      "Field": "ultChargeB",
-      "Name": "ultChargeB",
-      "Description": ""
-    },
-    {
-      "Field": "ultChargeExponent",
-      "Name": "ultChargeExponent",
-      "Description": ""
-    },
-    {
-      "Field": "ultChargeSign",
-      "Name": "ultChargeSign",
-      "Description": ""
     },
     {
       "Field": "attackThrowEscape",
@@ -595,9 +575,9 @@
       "Description": "松脂などで、強化可能か？"
     },
     {
-      "Field": "isHeroPointCorrect",
-      "Name": "人間性補正あるか",
-      "Description": "人間性による攻撃力補正があるか"
+      "Field": "isHeroStartWeapon",
+      "Name": "isHeroStartWeapon",
+      "Description": ""
     },
     {
       "Field": "isCustom",
@@ -875,17 +855,17 @@
       "Description": "カットシーン中非表示か"
     },
     {
-      "Field": "unk1a",
+      "Field": "isDisableGet",
       "Name": "unk1a",
       "Description": ""
     },
     {
-      "Field": "unk1b",
+      "Field": "quickMatchReplenish",
       "Name": "unk1b",
       "Description": ""
     },
     {
-      "Field": "unk1c",
+      "Field": "useSwordArtsTable",
       "Name": "unk1c",
       "Description": ""
     },
@@ -1345,12 +1325,12 @@
       "Description": ""
     },
     {
-      "Field": "unknown_3",
+      "Field": "saGuardCutRate",
       "Name": "unknown_3",
       "Description": ""
     },
     {
-      "Field": "unknown_4",
+      "Field": "defMaterialVariationValue",
       "Name": "unknown_4",
       "Description": ""
     },

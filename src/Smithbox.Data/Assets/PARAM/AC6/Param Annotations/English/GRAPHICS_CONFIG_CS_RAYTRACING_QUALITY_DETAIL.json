@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_RAYTRACING_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_RAYTRACING_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_RAYTRACING_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each motion blur quality level.",
+  "Description": "Ray tracing settings for each level of the Ray Tracing Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "enabled",
@@ -22,7 +22,7 @@
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
       "Field": "dirLightShadowRaySampleScale",
@@ -47,7 +47,7 @@
     {
       "Field": "dirLightShadowConeScale",
       "Name": "Directional Light: Shadow Cone Scale",
-      "Description": "The scale of the shadow cone used for directional lighting. In the range of 0 to 1.0. If you set it to 0, the number of samples will automatically become 1."
+      "Description": "Scale of the shadow cone used for directional light shadows. Usually 0 to 1.0. At 0 the sample count automatically becomes 1."
     }
   ]
 }

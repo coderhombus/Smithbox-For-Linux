@@ -2,17 +2,17 @@
   "Param": "GRAPHICS_CONFIG_CS_LIGHTING_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_LIGHTING_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_LIGHTING_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each lighting quality level.",
+  "Description": "Lighting settings for each level of the Lighting Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "localLightDistFactor",
       "Name": "Local Light: Distance Factor",
-      "Description": "The player local light's effective distance coefficient (smaller, it disappears at a short distance)"
+      "Description": "Multiplier on the effective distance of local lights. Smaller values make them disappear at shorter distances."
     },
     {
       "Field": "localLightShadowEnabled",
       "Name": "Local Light: Enable Shadows",
-      "Description": "If ON, the player local light can create shadows."
+      "Description": "If ON, local lights can cast shadows."
     },
     {
       "Field": "forwardPassLightingEnabled",
@@ -21,13 +21,13 @@
     },
     {
       "Field": "localLightShadowSpecLevelMax",
-      "Name": "Local Light: Shadow Specular Level",
-      "Description": "The local light's maximum shadow specular level. The larger the value, the more light sources will be shadowed."
+      "Name": "Local Light: Max Shadow Spec Level",
+      "Description": "Maximum spec level of local lights that are given shadows. The larger the value, the more light sources cast shadows."
     },
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

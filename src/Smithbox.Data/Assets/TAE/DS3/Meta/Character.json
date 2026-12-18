@@ -1,0 +1,625 @@
+{
+  "Events": [
+    {
+      "ID": 0,
+      "Event": "ChrActionFlag",
+      "Simulation": "ActionFlag",
+      "Fields": [
+        {
+          "Field": "StateInfo",
+          "ProjectEnum": "SP_EFFECT_TYPE"
+        }
+      ]
+    },
+    {
+      "ID": 1,
+      "Event": "AttackBehavior",
+      "Simulation": "Attack",
+      "Fields": [
+        {
+          "Field": "StateInfo",
+          "ProjectEnum": "SP_EFFECT_TYPE"
+        },
+        {
+          "Field": "BehaviorJudgeID",
+          "BehaviorRef": "Variation"
+        }
+      ]
+    },
+    {
+      "ID": 2,
+      "Event": "BulletBehavior",
+      "Simulation": "Bullet",
+      "Fields": [
+        {
+          "Field": "StateInfo",
+          "ProjectEnum": "SP_EFFECT_TYPE"
+        },
+        {
+          "Field": "BehaviorJudgeID",
+          "BehaviorRef": "Variation"
+        }
+      ]
+    },
+    {
+      "ID": 5,
+      "Event": "CommonBehavior",
+      "Simulation": "Attack",
+      "Fields": [
+        {
+          "Field": "BehaviorJudgeID",
+          "BehaviorRef": "Common"
+        }
+      ]
+    },
+    {
+      "ID": 16,
+      "Event": "Blend",
+      "Simulation": "Blend",
+      "Fields": []
+    },
+    {
+      "ID": 32,
+      "Event": "SetWeaponStyle",
+      "Simulation": "WeaponStyle",
+      "Fields": []
+    },
+    {
+      "ID": 64,
+      "Event": "CastHighlightedMagic",
+      "Simulation": "CastMagic",
+      "Fields": []
+    },
+    {
+      "ID": 66,
+      "Event": "AddSpEffect_Multiplayer",
+      "Simulation": "AddSpEffect",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 67,
+      "Event": "AddSpEffect",
+      "Simulation": "AddSpEffect",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 95,
+      "Event": "SpawnOneShotFFX_Ember",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 96,
+      "Event": "SpawnOneShotFFX",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 99,
+      "Event": "SpawnRepeatingFFX",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 100,
+      "Event": "SpawnFFX_100_BB",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 101,
+      "Event": "SpawnFFX_General_BB",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 110,
+      "Event": "SpawnFFX_General",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 112,
+      "Event": "SpawnFFX_FloorDetermined",
+      "Simulation": "FloorEffect",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 114,
+      "Event": "SpawnFFX_GoodsAndMagic",
+      "Fields": [
+        {
+          "Field": "FFXID_Deprecated",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 115,
+      "Event": "SpawnFFX_GoodsAndMagicEX",
+      "Fields": [
+        {
+          "Field": "FFXID_Deprecated",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 116,
+      "Event": "SpawnFFX_Throw",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 118,
+      "Event": "SpawnFFX_Blade",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 119,
+      "Event": "SpawnFFX_Body_ForEventDuration",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 120,
+      "Event": "SpawnFFX_ChrType",
+      "Fields": [
+        {
+          "Field": "FFXID_MAIN",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_GreyGhost",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_WhiteGhost",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_BlackGhost",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_WhiteGhost_Sun",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_BlackGhost_Sun",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_WhiteGhost_Berserker",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_BlackGhost_Berserker",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_WhiteGhost_DarkmoonAlter",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_WhiteGhost_Darkmoon",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_FarronWolf",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "FFXID_Aldrich",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 121,
+      "Event": "SpawnFFX_121",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        }
+      ]
+    },
+    {
+      "ID": 122,
+      "Event": "SpawnFFX_BySpEffect1",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Alias": "Particles"
+        },
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 123,
+      "Event": "SpawnFFX_BySpEffect2",
+      "Fields": [
+        {
+          "Field": "SpEffectId",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 128,
+      "Event": "PlaySound_CenterBody",
+      "Fields": [
+        {
+          "Field": "SoundID",
+          "Alias": "Sounds"
+        }
+      ]
+    },
+    {
+      "ID": 129,
+      "Event": "PlaySound_BySlot",
+      "Fields": [
+        {
+          "Field": "SoundID",
+          "Alias": "Sounds"
+        },
+        {
+          "Field": "StateInfo",
+          "ProjectEnum": "SP_EFFECT_TYPE"
+        }
+      ]
+    },
+    {
+      "ID": 130,
+      "Event": "PlaySound_ByDummyPoly_PlayerVoice",
+      "Fields": [
+        {
+          "Field": "SoundID",
+          "Alias": "Sounds"
+        }
+      ]
+    },
+    {
+      "ID": 131,
+      "Event": "PlaySound_ByDummypoly",
+      "Fields": [
+        {
+          "Field": "SoundID",
+          "Alias": "Sounds"
+        }
+      ]
+    },
+    {
+      "ID": 132,
+      "Event": "PlaySound_Weapon",
+      "Fields": [
+        {
+          "Field": "SoundID",
+          "Alias": "Sounds"
+        }
+      ]
+    },
+    {
+      "ID": 137,
+      "Event": "DecalParamID_CenterBody",
+      "Fields": [
+        {
+          "Field": "DecalParamID",
+          "ParamRef": "DecalParam"
+        }
+      ]
+    },
+    {
+      "ID": 138,
+      "Event": "DecalParamID_DummyPoly",
+      "Fields": [
+        {
+          "Field": "DecalParamID",
+          "ParamRef": "DecalParam"
+        }
+      ]
+    },
+    {
+      "ID": 144,
+      "Event": "RumbleCam_Local",
+      "Simulation": "RumbleCam",
+      "Fields": [
+        {
+          "Field": "RumbleCamID",
+          "ParamRef": "CameraRumbleParam"
+        }
+      ]
+    },
+    {
+      "ID": 145,
+      "Event": "RumbleCam_Global",
+      "Simulation": "RumbleCam",
+      "Fields": [
+        {
+          "Field": "RumbleCamID",
+          "ParamRef": "CameraRumbleParam"
+        }
+      ]
+    },
+    {
+      "ID": 150,
+      "Event": "SetLockCamParam",
+      "Fields": [
+        {
+          "Field": "LockCamParamID",
+          "ParamRef": "LockCamParam"
+        }
+      ]
+    },
+    {
+      "ID": 151,
+      "Event": "SetLockCamParam_Boss",
+      "Fields": [
+        {
+          "Field": "LockCamParamID",
+          "ParamRef": "LockCamParam"
+        }
+      ]
+    },
+    {
+      "ID": 193,
+      "Event": "SetOpacityKeyframe",
+      "Simulation": "Opacity",
+      "Fields": []
+    },
+    {
+      "ID": 224,
+      "Event": "SetTurnSpeed",
+      "Simulation": "TurnSpeed",
+      "Fields": []
+    },
+    {
+      "ID": 229,
+      "Event": "SpawnAISound",
+      "Fields": [
+        {
+          "Field": "AISoundID",
+          "ParamRef": "AiSoundParam"
+        }
+      ]
+    },
+    {
+      "ID": 233,
+      "Event": "ChangeChrDrawMask",
+      "Simulation": "DrawMask",
+      "Fields": []
+    },
+    {
+      "ID": 237,
+      "Event": "SpawnAISound2",
+      "Fields": [
+        {
+          "Field": "AISoundID",
+          "ParamRef": "AiSoundParam"
+        }
+      ]
+    },
+    {
+      "ID": 300,
+      "Event": "ActivateJumpTableEarly",
+      "Simulation": "ActivateCancelEarly",
+      "Fields": [
+        {
+          "Field": "StateInfo",
+          "ProjectEnum": "SP_EFFECT_TYPE"
+        }
+      ]
+    },
+    {
+      "ID": 302,
+      "Event": "AddSpEffect_DragonForm",
+      "Simulation": "AddSpEffect",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 303,
+      "Event": "PlayAnimation",
+      "Fields": [
+        {
+          "Field": "AnimationID",
+          "Alias": "Animations"
+        }
+      ]
+    },
+    {
+      "ID": 304,
+      "Event": "ThrowAttackBehavior",
+      "Simulation": "Throw",
+      "Fields": [
+        {
+          "Field": "BehaviorJudgeID",
+          "BehaviorRef": "Variation"
+        }
+      ]
+    },
+    {
+      "ID": 307,
+      "Event": "PCBehavior",
+      "Simulation": "Attack",
+      "Fields": [
+        {
+          "Field": "BehaviorJudgeID",
+          "BehaviorRef": "Variation"
+        }
+      ]
+    },
+    {
+      "ID": 331,
+      "Event": "AddSpEffect_WeaponArts",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        },
+        {
+          "Field": "SpEffectID_LowFP",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 401,
+      "Event": "AddSpEffect_Multiplayer_401",
+      "Simulation": "AddSpEffect",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 601,
+      "Event": "SetAdditiveAnim",
+      "Simulation": "AdditiveAnim",
+      "AnimationBase": 40000,
+      "Fields": []
+    },
+    {
+      "ID": 603,
+      "Event": "DebugAnimSpeed",
+      "Simulation": "SpeedFrames",
+      "Fields": []
+    },
+    {
+      "ID": 710,
+      "Event": "HideEquippedWeapon",
+      "Simulation": "HideWeapon",
+      "Fields": []
+    },
+    {
+      "ID": 711,
+      "Event": "HideModelMask",
+      "Simulation": "HideMask",
+      "Fields": []
+    },
+    {
+      "ID": 712,
+      "Event": "OverrideWeaponModelLocations",
+      "Simulation": "WeaponLocation",
+      "Fields": []
+    },
+    {
+      "ID": 713,
+      "Event": "ShowModelMask",
+      "Simulation": "ShowMask",
+      "Fields": []
+    },
+    {
+      "ID": 785,
+      "Event": "SpawnChrFinderBullet",
+      "Fields": [
+        {
+          "Field": "BulletID",
+          "ParamRef": "Bullet"
+        }
+      ]
+    },
+    {
+      "ID": 795,
+      "Event": "DS3Poise",
+      "Fields": [
+        {
+          "Field": "ToughnessParamID",
+          "ParamRef": "ToughnessParam"
+        }
+      ]
+    },
+    {
+      "ID": 797,
+      "Event": "AddSpEffect_CultRitualCompletion",
+      "Fields": [
+        {
+          "Field": "SpEffectID",
+          "ParamRef": "SpEffectParam"
+        }
+      ]
+    },
+    {
+      "ID": 10137,
+      "Event": "DebugDecal1",
+      "Fields": [
+        {
+          "Field": "DecalParamId",
+          "ParamRef": "DecalParam"
+        }
+      ]
+    },
+    {
+      "ID": 10138,
+      "Event": "DebugDecal2",
+      "Fields": [
+        {
+          "Field": "DecalParamId",
+          "ParamRef": "DecalParam"
+        }
+      ]
+    }
+  ]
+}

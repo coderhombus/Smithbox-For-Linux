@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Editors.Viewport;
 using StudioCore.Renderer;
 using Veldrid;
@@ -20,6 +21,12 @@ public class ModelViewportWindow
     public bool ShiftHeld;
     public bool ViewportUsingKeyboard;
 
+    // The model to frame once its meshes have loaded
+    public ModelContainer PendingFrameContainer;
+
+    // Most models are a few metres across (a character is about 2 m), so the shared speeds (20 m/s normal) are slowed to about 5 m/s
+    private const float MoveSpeedFactor = 0.25f;
+
     public ModelViewportWindow(ModelEditorView view, ProjectEntry project)
     {
         View = view;
@@ -27,18 +34,17 @@ public class ModelViewportWindow
 
         Rect = view.Window.Bounds;
 
-        if (view.Device != null)
+        // Without a renderer the viewport is still shown, as a disabled placeholder
+        if (Smithbox.Instance.HasRenderer)
         {
-            if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
-            {
-                Viewport = new VulkanViewport(View.Universe, $"ModelViewport_{View.ViewIndex}", Rect.Width, Rect.Height, view.RenderScene);
-            }
-            else
-            {
-                Viewport = new NullViewport(View.Universe, $"ModelViewport_{View.ViewIndex}", Rect.Width, Rect.Height, view.RenderScene);
-            }
+            var vk = new VulkanViewport(View.Universe, $"ModelViewport_{View.ViewIndex}", Rect.Width, Rect.Height, view.RenderScene);
+            vk.ViewportCamera.MoveSpeedFactor = MoveSpeedFactor;
+            Viewport = vk;
         }
-
+        else
+        {
+            Viewport = new NullViewport(View.Universe, $"ModelViewport_{View.ViewIndex}", Rect.Width, Rect.Height, view.RenderScene);
+        }
     }
 
     public void Display(uint dockspaceId)
@@ -49,6 +55,11 @@ public class ModelViewportWindow
         if (Viewport is VulkanViewport vulkanViewport)
         {
             vulkanViewport.Display();
+
+            UpdatePendingFrame();
+
+            // The loaded model's EDGE file, drawn live (EDGE Editor)
+            View.EdgeEditorTool.UpdateMarkers();
         }
 
         if (Viewport is NullViewport nullViewport)
@@ -57,9 +68,29 @@ public class ModelViewportWindow
         }
     }
 
+    /// <summary>
+    /// Mesh bounds are only known once the resource manager has committed the model,
+    /// which happens on the main thread some frames after the load was requested.
+    /// </summary>
+    private void UpdatePendingFrame()
+    {
+        if (PendingFrameContainer == null)
+            return;
+
+        if (PendingFrameContainer.TryGetMeshBounds(out var bounds))
+        {
+            Viewport.FitBox(bounds);
+
+            PendingFrameContainer = null;
+        }
+    }
+
     public void Update(float deltatime)
     {
-        ViewportUsingKeyboard = Viewport.Update(View.Window, deltatime);
+        if(Viewport != null)
+        {
+            ViewportUsingKeyboard = Viewport.Update(View.Window, deltatime);
+        }
     }
 
     public void EditorResized(Sdl2Window window, GraphicsDevice device)
@@ -70,12 +101,12 @@ public class ModelViewportWindow
 
     public void Draw(GraphicsDevice device, CommandList cl)
     {
-        Viewport.Draw(device, cl);
+        Viewport?.Draw(device, cl);
     }
 
     public bool InputCaptured()
     {
-        return Viewport.IsViewportSelected;
+        return Viewport?.IsViewportSelected ?? false;
     }
 
     public void UpdateDisplayNodes()

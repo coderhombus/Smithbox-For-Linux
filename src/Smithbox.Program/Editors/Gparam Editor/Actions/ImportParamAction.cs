@@ -1,14 +1,15 @@
 ﻿using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.GparamEditor;
 
+/// <summary>
+/// Import a group: it replaces the file's group with the same key, or is added at the end.
+/// With a replace target, it takes that group's place instead, whatever its key.
+/// Edits the GPARAM in place, so the objects older undo steps hold stay the live ones.
+/// </summary>
 public class ImportParamAction : EditorAction
 {
     private ProjectEntry Project { get; set; }
@@ -16,71 +17,94 @@ public class ImportParamAction : EditorAction
 
     private FileDictionaryEntry FileEntry { get; set; }
 
-    private GPARAM CurrentGparam { get; set; }
-    private GPARAM StoredGparam { get; set; }
+    private GPARAM Data { get; set; }
 
     private GPARAM.Param NewGroup { get; set; }
-    private GPARAM.Param CurrentGroup { get; set; }
-    private int ParamIndex { get; set; }
 
-    private bool Overwrite = false;
+    // The group to replace in place, whatever its key; null to match by key
+    private GPARAM.Param ReplaceTarget { get; set; }
 
-    public ImportParamAction(ProjectEntry project, GparamEditorView view, FileDictionaryEntry fileEntry, GPARAM gparam, GPARAM.Param param, GPARAM.Param newGroup)
+    // The group it replaced, if any
+    private GPARAM.Param ReplacedGroup { get; set; }
+
+    private List<GPARAM.UnkParamExtra> StoredParamExtras { get; set; } = new();
+
+    public ImportParamAction(ProjectEntry project, GparamEditorView view, FileDictionaryEntry fileEntry, GPARAM gparam, GPARAM.Param param, GPARAM.Param newGroup,
+        GPARAM.Param replaceTarget = null)
     {
         Project = project;
         View = view;
 
         FileEntry = fileEntry;
 
-        CurrentGparam = gparam;
-
-        StoredGparam = gparam.Clone();
-
-        CurrentGroup = param;
+        Data = gparam;
         NewGroup = newGroup;
+        ReplaceTarget = replaceTarget;
 
-        ParamIndex = gparam.Params.IndexOf(param);
+        // Lists the writer needs, which the JSON may leave out
+        NewGroup.Fields ??= new List<GPARAM.IField>();
+        NewGroup.Comments ??= new List<string>();
+
+        foreach (var field in NewGroup.Fields)
+        {
+            field?.SyncCapacity();
+        }
     }
 
     public override ActionEvent Execute()
     {
-        if (NewGroup != null)
-        {
-            // Overwrite existing group if imported group is a match
-            if (CurrentGparam.Params.Any(e => e.Key == NewGroup.Key))
-            {
-                Overwrite = true;
-                var target = CurrentGparam.Params.First(e => e.Key == NewGroup.Key);
-                ParamIndex = CurrentGparam.Params.IndexOf(target);
-            }
-        }
+        var index = ReplaceTarget != null
+            ? Data.Params.IndexOf(ReplaceTarget)
+            : Data.Params.FindIndex(e => e != null && e.Key == NewGroup.Key);
 
-        if (Overwrite)
+        // The group to replace is gone (e.g. deleted since): nothing to do
+        if (ReplaceTarget != null && index < 0)
+            return ActionEvent.NoEvent;
+
+        StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var previousParams = new List<GPARAM.Param>(Data.Params);
+
+        if (index >= 0)
         {
-            CurrentGparam.Params[ParamIndex] = NewGroup;
+            ReplacedGroup = Data.Params[index];
+            Data.Params[index] = NewGroup;
+
+            // The replaced group's extra entry carries over to the group that takes its place
+            previousParams[index] = NewGroup;
         }
         else
         {
-            CurrentGparam.Params.Add(NewGroup);
+            ReplacedGroup = null;
+            Data.Params.Add(NewGroup);
         }
 
-        View.Selection.ResetSelection();
+        GparamUtils.RebuildParamExtras(Data, previousParams);
+
+        Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
         return ActionEvent.ObjectAddedRemoved;
     }
 
     public override ActionEvent Undo()
     {
-        CurrentGparam = StoredGparam;
+        var index = Data.Params.IndexOf(NewGroup);
 
-        var target = Project.Handler.GparamData.PrimaryBank.Entries.GetValueOrDefault(FileEntry);
+        // Execute did nothing (its replace target was gone)
+        if (index < 0)
+            return ActionEvent.NoEvent;
 
-        if (target != null)
+        if (ReplacedGroup != null)
         {
-            Project.Handler.GparamData.PrimaryBank.Entries[FileEntry] = StoredGparam;
+            Data.Params[index] = ReplacedGroup;
+        }
+        else
+        {
+            Data.Params.RemoveAt(index);
         }
 
-        View.Selection.ResetSelection();
+        Data.UnkParamExtras = StoredParamExtras;
+
+        Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
         return ActionEvent.ObjectAddedRemoved;
     }

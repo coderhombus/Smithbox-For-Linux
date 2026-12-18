@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <lightDegRotX />
+    <lightDegRotY />
+    <densityRatio />
+    <colR />
+    <colG />
+    <colB />
+    <fNear />
+    <fFarFadeStart />
+    <fFarFadeDist />
+    <fCascadeSwitchDist_0_1 />
+    <fCascadeSwitchDist_1_2 />
+    <fCascadeSwitchDist_2_3 />
+    <Mode />
+    <bShadowModelCullFlip IsBool="" />
+    <Reserved_0 />
+    <fDepthOffset />
+    <fPersedDepthOffset />
+    <fCalibulateFarRate />
+    <fGradFactor />
+    <fVolumeDepth />
+    <fDepthSmoothCompare />
+    <fSlopeScaledDepthBias />
+    <Reserved_1 />
+  </Field>
+</PARAMMETA>

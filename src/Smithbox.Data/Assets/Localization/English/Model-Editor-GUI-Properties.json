@@ -1,0 +1,248 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Properties_List_Menu",
+      "Text": "Properties List"
+    },
+    {
+      "Key": "MODEL_Properties_List_Name_Display_Menu",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Internal_TT",
+      "Text": "If enabled, internal names are used for the field naming."
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Community_TT",
+      "Text": "If enabled, community names are used for the field naming."
+    },
+    {
+      "Key": "MODEL_Properties_Toggle_Type_Col",
+      "Text": "Display Type Column"
+    },
+    {
+      "Key": "MODEL_Properties_Toggle_Type_Col_TT",
+      "Text": "If enabled, the field type column is displayed."
+    },
+    {
+      "Key": "MODEL_PropertyView_TreeState_Open",
+      "Text": "Tree Nodes Open Automatically"
+    },
+    {
+      "Key": "MODEL_PropertyView_TreeState_Open_TT",
+      "Text": "Toggle whether tree nodes open automatically."
+    },
+    {
+      "Key": "MODEL_PropertyView_Mesh_Data_Toggle",
+      "Text": "Display Mesh Fields"
+    },
+    {
+      "Key": "MODEL_PropertyView_Mesh_Data_Toggle_TT",
+      "Text": "If enabled, fields relating to mesh data are displayed."
+    },
+    {
+      "Key": "MODEL_Properties_Multi_Edit",
+      "Text": "Editing multiple objects.\nChanges apply to all selected objects."
+    },
+    {
+      "Key": "MODEL_Properties_Mixed_Types",
+      "Text": "The selection contains objects of different types ({0}). Select objects of a single type to edit them together."
+    },
+    {
+      "Key": "MODEL_Properties_Collision_Read_Only",
+      "Text": "Collision is shown for reference only, and the Model Editor doesn't save it. To change collision, use the Collision Editor in the Map Editor."
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Model_Space",
+      "Text": "EDGE points are in this model's space."
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Collision_Space",
+      "Text": "This EDGE file belongs to collision {0} (it only shares the map piece's number). Its points are in that collision's space and lie on the collision, which is drawn with them. Most are on other map pieces, not this one."
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Read_Only",
+      "Text": "Shown for reference only: the Model Editor doesn't save map EDGE files. Edit them on the collision part in the Map Editor."
+    },
+    {
+      "Key": "MODEL_Properties_Edge_No_Placement",
+      "Text": "The map's MSB doesn't place both this map piece and {0}, so the collision and points are drawn at the model origin and may not line up with the map piece."
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Placed_By",
+      "Text": "Placed by"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Placed_By_TT",
+      "Text": "The map piece part and collision part in the map's MSB (as saved) that place the collision relative to the map piece. This only changes the display, not the EDGE file."
+    },
+    {
+      "Key": "MODEL_Properties_Reference_None",
+      "Text": "None"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Missing",
+      "Text": "<missing>"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Filter_Hint",
+      "Text": "Search..."
+    },
+    {
+      "Key": "MODEL_Properties_Reference_GoTo_TT",
+      "Text": "Select the referenced object."
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Maintained_TT",
+      "Text": "The editor keeps this in sync with the bones' Parent Index. Change a bone's parent to change these."
+    },
+    {
+      "Key": "MODEL_Properties_Parent_Refused",
+      "Text": "{0} can't be placed under node {1}: that node is the bone itself, one of the bones below it, or doesn't exist."
+    },
+    {
+      "Key": "MODEL_Properties_Page",
+      "Text": "{0}-{1} of {2}"
+    },
+    {
+      "Key": "MODEL_Properties_Page_TT",
+      "Text": "Long lists are shown a page at a time."
+    },
+    {
+      "Key": "MODEL_Properties_Search_Hint_TT",
+      "Text": "Search matches field names.\n\nStart the search with val: to match field values instead, e.g. val:1000.\nWith the exact match box ticked, the whole value must match."
+    },
+    {
+      "Key": "MODEL_Properties_Select_to_Edit",
+      "Text": "Select a map object to edit its properties."
+    },
+    {
+      "Key": "MODEL_Properties_No_Selection",
+      "Text": "Nothing is selected."
+    },
+    {
+      "Key": "MODEL_Properties_Col_Object_Type",
+      "Text": "Object Type"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Array_Type",
+      "Text": "Array Type: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Array_Length",
+      "Text": " (Length: {0})"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Value_Type",
+      "Text": "Value Type: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Value_Min_Max",
+      "Text": " (Min {0}, Max {1})"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_String_Type",
+      "Text": "String Type: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_String_Length",
+      "Text": " (Length: {0})"
+    },
+    {
+      "Key": "MODEL_Properties_Dummy_Ref_Hint",
+      "Text": "Dummy {0}: {1}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Header",
+      "Text": "MTD / MATBIN Preview"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Jump_TT",
+      "Text": "View this material in the Material Editor."
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Not_Found",
+      "Text": "No MTD or MATBIN was found for: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Shader",
+      "Text": "Shader: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Source",
+      "Text": "Source: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Description",
+      "Text": "Description: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Params",
+      "Text": "Parameters"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Textures",
+      "Text": "Textures"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Export_Texture_TT",
+      "Text": "Export this texture to the output folder in the project folder, using the export type set in the Texture Editor."
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Log_Texture_Not_Loaded",
+      "Text": "Can't export: the texture isn't loaded: {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Log_Texture_Exported",
+      "Text": "Exported texture to {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Value",
+      "Text": "Value"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Type",
+      "Text": "Type"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Path",
+      "Text": "Path"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Name",
+      "Text": "Copy Field Name"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Name_TT",
+      "Text": "Copy the name of this field to the clipboard."
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Description",
+      "Text": "Copy Field Description"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Description_TT",
+      "Text": "Copy the description of this field to the clipboard."
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Type",
+      "Text": "Copy Field Type"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Type_TT",
+      "Text": "Copy the type of this field to the clipboard."
+    }
+  ]
+}

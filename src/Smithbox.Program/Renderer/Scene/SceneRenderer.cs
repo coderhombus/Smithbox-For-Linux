@@ -26,25 +26,46 @@ public static class SceneRenderer
 
     public static GraphicsDevice Device;
 
-    private static List<RenderQueue> RenderQueues;
-    private static Queue<Action<GraphicsDevice, CommandList>> BackgroundUploadQueue;
-    private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueue;
-    private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueueBackfill;
+    /// <summary>
+    /// Whether <see cref="Initialize" /> has finished, so the device, allocators and texture pools exist and
+    /// <see cref="Frame" /> runs the queued work. False under OpenGL, and after <see cref="Reset" />.
+    /// </summary>
+    public static bool IsInitialized { get; private set; }
+
+    // Set from the start of Initialize, which itself queues uploads (the default textures), until Reset. Work added
+    // while it is false is dropped, as no frame would ever run it.
+    private static bool _acceptsWork;
+
+    // The queues exist before Initialize, so code that runs on either backend (the resource manager) can read and
+    // add to them. Without a renderer nothing runs them, so work added then is dropped instead (see the Add methods).
+    private static List<RenderQueue> RenderQueues = new();
+    private static Queue<Action<GraphicsDevice, CommandList>> BackgroundUploadQueue = new();
+    private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueue = new();
+    private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueueBackfill = new();
+
+    // Guards the backfill queue and the swap of the two low-priority queues. A fixed object: the queues themselves
+    // are swapped, so locking on one of them let a producer that was waiting on the old object enqueue into a queue
+    // another thread was using (Code Quality Review §5.1)
+    private static readonly object LowPriorityQueueLock = new();
 
     private static Fence _readbackFence;
-    private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackQueue;
-    private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackPendingQueue;
+    private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackQueue = new();
+    private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackPendingQueue = new();
 
     private static ConcurrentQueue<(DeviceBuffer, DeviceBuffer, VkAccessFlags2, Action<GraphicsDevice>)>
-        _asyncTransfersPendingQueue;
+        _asyncTransfersPendingQueue = new();
 
-    private static List<(Fence, Action<GraphicsDevice>)> _asyncTransfers;
-    private static Queue<Fence> _freeTransferFences;
+    private static List<(Fence, Action<GraphicsDevice>)> _asyncTransfers = new();
+    private static Queue<Fence> _freeTransferFences = new();
 
     private static bool _readyForReadback;
     private static int _readbackPendingFence = -1;
 
-    private static readonly int BUFFER_COUNT = 3;
+    private const int BUFFER_COUNT = 3;
+
+    // The range of the FLVER bone buffer limit, in bones of 64 bytes: 64 KiB to 256 MiB
+    private const uint MinBoneLimit = 1024;
+    private const uint MaxBoneLimit = 4 * 1024 * 1024;
     private static readonly List<Fence> _drawFences = new();
     private static int _currentBuffer;
 
@@ -52,10 +73,45 @@ public static class SceneRenderer
 
     public static VertexIndexBufferAllocator GeometryBufferAllocator { get; private set; }
     public static GPUBufferAllocator UniformBufferAllocator { get; private set; }
+
+    /// <summary>
+    /// Fixed budget for the per-instance data of grass. Only created once grass is displayed.
+    /// </summary>
+    public static Lazy<GPUBufferAllocator> GrassInstanceAllocator { get; private set; }
+
     public static GPUBufferAllocator MaterialBufferAllocator { get; private set; }
     public static GPUBufferAllocator BoneBufferAllocator { get; private set; }
     public static TexturePool GlobalTexturePool { get; private set; }
     public static TexturePool GlobalCubeTexturePool { get; private set; }
+
+    /// <summary>
+    /// 3D textures: the irradiance volumes of AC6, ER and NR maps. Binding 1 of the cube textures' set (set 3).
+    /// </summary>
+    public static TexturePool GlobalVolumeTexturePool { get; private set; }
+
+    /// <summary>
+    /// The irradiance volumes to light the Map Editor's models with, kept in the material buffer
+    /// </summary>
+    public static IrradianceVolumeTable IrradianceVolumes { get; private set; }
+
+    /// <summary>The Map Editor's BTL lights near the camera, filled every frame, see <see cref="SceneLightTable" /></summary>
+    public static SceneLightTable MapLights { get; private set; }
+
+    /// <summary>DS3's lightmaps of the map pieces, see LightmapTable and DolLightmapBank</summary>
+    public static LightmapTable Lightmaps { get; private set; }
+
+    /// <summary>
+    ///     The per-part lighting sets, set 1 first, alongside <see cref="MapLighting" />: Demon's Souls' parts lit by
+    ///     their own LightBank rows (DrawParamLightingBank). Each view folds them into entries 1 onwards of its
+    ///     <see cref="SceneRenderPipeline.SceneLightingBuffer" />. Empty for none. Set every frame by the Map Editor.
+    /// </summary>
+    public static IReadOnlyList<GparamLighting> MapLightSets { get; set; } = Array.Empty<GparamLighting>();
+
+    /// <summary>
+    ///     The lighting of the Map Editor's loaded maps from their GPARAMs, or null when it isn't used. Set every frame
+    ///     by the Map Editor, and read by the pipelines with <see cref="SceneRenderPipeline.UseMapLighting" />.
+    /// </summary>
+    public static GparamLighting MapLighting { get; set; }
     private static int _nextBuffer => (_currentBuffer + 1) % BUFFER_COUNT;
     private static int _prevBuffer => (_currentBuffer - 1 + BUFFER_COUNT) % BUFFER_COUNT;
 
@@ -64,6 +120,7 @@ public static class SceneRenderer
     public static unsafe void Initialize(GraphicsDevice device)
     {
         Device = device;
+        _acceptsWork = true;
         BackgroundUploadQueue = new Queue<Action<GraphicsDevice, CommandList>>();
         LowPriorityBackgroundUploadQueue = new Queue<Action<GraphicsDevice, CommandList>>(100000);
         LowPriorityBackgroundUploadQueueBackfill = new Queue<Action<GraphicsDevice, CommandList>>(100000);
@@ -89,44 +146,367 @@ public static class SceneRenderer
         SamplerSet.Initialize(device);
 
         GeometryBufferAllocator = new VertexIndexBufferAllocator(Device, 256 * 1024 * 1024, 128 * 1024 * 1024);
-        UniformBufferAllocator = new GPUBufferAllocator(5 * 1024 * 1024, VkBufferUsageFlags.StorageBuffer,
+        // Renderables keep the resource set of the buffer they were built with, so this has a fixed budget: if
+        // it grew, they would go on reading the old buffer. It has room for about 699,000 instances (96 bytes each), where
+        // the densest maps take around 40,000 each.
+        UniformBufferAllocator = new GPUBufferAllocator(64 * 1024 * 1024, VkBufferUsageFlags.StorageBuffer,
             (uint)sizeof(InstanceData));
+        GrassInstanceAllocator = new Lazy<GPUBufferAllocator>(() => new GPUBufferAllocator(64 * 1024 * 1024,
+            VkBufferUsageFlags.StorageBuffer, (uint)sizeof(InstanceData)));
 
-        MaterialBufferAllocator = new GPUBufferAllocator("materials", 5 * 1024 * 1024,
-            VkBufferUsageFlags.StorageBuffer, (uint)sizeof(Material), VkShaderStageFlags.Fragment);
-        BoneBufferAllocator = new GPUBufferAllocator("bones", CFG.Current.Viewport_Limit_Buffer_Flver_Bone * 64,
+        // Materials take at least three 48 byte entries, see MaterialShading
+        MaterialBufferAllocator = new GPUBufferAllocator("materials", 32 * 1024 * 1024,
+            VkBufferUsageFlags.StorageBuffer, (uint)sizeof(Material),
+            VkShaderStageFlags.Vertex | VkShaderStageFlags.Fragment);
+        IrradianceVolumes = new IrradianceVolumeTable(MaterialBufferAllocator);
+        MapLights = new SceneLightTable(MaterialBufferAllocator);
+        Lightmaps = new LightmapTable(MaterialBufferAllocator);
+        // The limit is typed freely in the preferences. A size of 0 is invalid for a Vulkan buffer, and a large
+        // count would overflow the size, either of which fails startup and silently falls back to OpenGL.
+        var boneLimit = Math.Clamp(RenderSettings.Viewport.Viewport_Limit_Buffer_Flver_Bone, MinBoneLimit, MaxBoneLimit);
+        if (boneLimit != RenderSettings.Viewport.Viewport_Limit_Buffer_Flver_Bone)
+        {
+            Smithbox.LogWarning(typeof(SceneRenderer),
+                $"The FLVER bone buffer limit of {RenderSettings.Viewport.Viewport_Limit_Buffer_Flver_Bone} is outside " +
+                $"{MinBoneLimit} to {MaxBoneLimit}, so {boneLimit} is used.");
+        }
+
+        BoneBufferAllocator = new GPUBufferAllocator("bones", boneLimit * 64,
             VkBufferUsageFlags.StorageBuffer, 64, VkShaderStageFlags.Vertex);
-        GlobalTexturePool = new TexturePool(device, "globalTextures", 6000);
-        GlobalCubeTexturePool = new TexturePool(device, "globalCubeTextures", 500);
+        // Material texture indices are 16 bit, so this can go up to TexturePool.MaxTextureCount (65536).
+        // Individual descriptors are updated in place, so a larger pool no longer makes texture loads costlier.
+        GlobalTexturePool = new TexturePool(device, "globalTextures", 32768);
+        // The volumes share the cube textures' descriptor set, as binding 1, so the flver pipelines stay within
+        // 8 descriptor sets, the most some GPUs allow. Each volume has four textures per bake, and ER maps have
+        // around 130 volumes.
+        GlobalCubeTexturePool = new TexturePool(device, "globalCubeTextures", 500, "globalVolumeTextures", 2048);
+        GlobalVolumeTexturePool = GlobalCubeTexturePool.Secondary;
+
+        GraphicsDevice.DeviceLostContext = DescribeLoad;
 
         // Initialize default 2D texture at 0
         TexturePool.TextureHandle handle = GlobalTexturePool.AllocateTextureDescriptor();
         handle.FillWithColor(device, Color.Gray, "Gray");
 
-        // Default normal at 1
+        // Default normal at 1: flat (x and y at the middle), and matte, as the Modern family reads the blue as gloss
+        // (roughness 1 - b). It was R 0, G 127, B 127 (FromArgb takes alpha first), a normal lying along the tangent at
+        // half gloss: every material without a normal map was shaded edge on, a white sheen in Editor mode (DS3's M[A],
+        // GXFlver_ColDif, which the game draws with no reflectance at all; Claude/Documentation/Rendering.md (Per-game material and model fixes))
         handle = GlobalTexturePool.AllocateTextureDescriptor();
-        handle.FillWithColor(device, Color.FromArgb(255, 0, 127, 127), "Normal");
+        handle.FillWithColor(device, Color.FromArgb(255, 127, 127, 0), "Normal");
 
         // Default spec at 2
         handle = GlobalTexturePool.AllocateTextureDescriptor();
         handle.FillWithColor(device, Color.Black, "Black");
 
+        // Default for materials whose color comes from the material alone, at 3
+        handle = GlobalTexturePool.AllocateTextureDescriptor();
+        handle.FillWithColor(device, Color.White, "White");
+
         // Default GI envmap texture at 0
         handle = GlobalCubeTexturePool.AllocateTextureDescriptor();
         handle.FillWithColorCube(device, new Vector4(0.5f, 0.5f, 0.5f, 1.0f));
 
+        // Default volume at 0: 0.5 in every channel decodes to no light
+        handle = GlobalVolumeTexturePool.AllocateTextureDescriptor();
+        handle.FillWithColorVolume(device, new Vector4(0.5f, 0.5f, 0.5f, 0.5f));
+
         // Initialize global debug primitives
         // TODO: Make vertex buffer allocation smarter so that we don't need to do this
         RenderableHelper.InitializeDebugMeshes();
+
+        IsInitialized = true;
+    }
+
+    /// <summary>
+    /// Puts the renderer back to its state before <see cref="Initialize" />. For the fallback to OpenGL when Vulkan
+    /// fails after Initialize has run (in full or in part): everything it made belongs to the device that has been
+    /// disposed, so it is let go of rather than disposed, and the queued work, which nothing would run, is dropped.
+    /// </summary>
+    public static void Reset()
+    {
+        IsInitialized = false;
+        _acceptsWork = false;
+        Device = null;
+
+        lock (BackgroundUploadQueue)
+        {
+            BackgroundUploadQueue.Clear();
+        }
+
+        lock (LowPriorityQueueLock)
+        {
+            LowPriorityBackgroundUploadQueue.Clear();
+            LowPriorityBackgroundUploadQueueBackfill.Clear();
+        }
+
+        lock (_readbackQueue)
+        {
+            _readbackQueue.Clear();
+        }
+
+        _readbackPendingQueue.Clear();
+        _asyncTransfersPendingQueue.Clear();
+        _asyncTransfers.Clear();
+        _freeTransferFences.Clear();
+        _drawFences.Clear();
+        _postDrawCommandLists.Clear();
+        RenderQueues.Clear();
+
+        lock (PendingQueueRemovals)
+        {
+            PendingQueueAdds.Clear();
+            PendingQueueRemovals.Clear();
+        }
+
+        _readbackFence = null;
+        _readyForReadback = false;
+        _readbackPendingFence = -1;
+        _currentBuffer = 0;
+        _loadInProgress = false;
+        SuspendSceneDraws = false;
+
+        GeometryBufferAllocator = null;
+        UniformBufferAllocator = null;
+        GrassInstanceAllocator = null;
+        MaterialBufferAllocator = null;
+        BoneBufferAllocator = null;
+        GlobalTexturePool = null;
+        GlobalCubeTexturePool = null;
+        GlobalVolumeTexturePool = null;
+        IrradianceVolumes = null;
+        MapLights = null;
+        Lightmaps = null;
+        MapLighting = null;
+        MapLightSets = Array.Empty<GparamLighting>();
     }
 
     public static void RegisterRenderQueue(RenderQueue queue)
     {
-        RenderQueues.Add(queue);
+        if (!_acceptsWork)
+            return;
+
+        // Added at the start of the frame's queue loop (ApplyQueueChanges), not here: viewports are created with
+        // their editors, which can run on a pool thread during a project load while Frame iterates RenderQueues
+        lock (PendingQueueRemovals)
+        {
+            PendingQueueAdds.Add(queue);
+        }
     }
+
+    // Queues to start running, added to RenderQueues at the start of the next frame's queue loop
+    private static readonly List<RenderQueue> PendingQueueAdds = new();
+
+    // Queues to stop running, taken out of RenderQueues at the start of the next frame's queue loop rather than
+    // while it may be iterating. Its lock also guards PendingQueueAdds.
+    private static readonly List<RenderQueue> PendingQueueRemovals = new();
+
+    /// <summary>
+    ///     Stops running the queue (from the next frame) and releases its buffers once frames in flight are done
+    ///     with them. For a pipeline that is going away; see <see cref="SceneRenderPipeline.Dispose" />.
+    /// </summary>
+    public static void UnregisterRenderQueue(RenderQueue queue)
+    {
+        if (queue == null)
+            return;
+
+        lock (PendingQueueRemovals)
+        {
+            PendingQueueRemovals.Add(queue);
+        }
+    }
+
+    private static void ApplyQueueChanges()
+    {
+        lock (PendingQueueRemovals)
+        {
+            // Adds first, so a queue registered and unregistered before this frame is removed again
+            if (PendingQueueAdds.Count > 0)
+            {
+                RenderQueues.AddRange(PendingQueueAdds);
+                PendingQueueAdds.Clear();
+            }
+
+            if (PendingQueueRemovals.Count == 0)
+                return;
+
+            foreach (var queue in PendingQueueRemovals)
+            {
+                RenderQueues.Remove(queue);
+                queue.Dispose();
+            }
+
+            PendingQueueRemovals.Clear();
+        }
+    }
+
+    /// <summary>
+    ///     How many frames a buffer used by <see cref="AddAsyncReadback" /> is kept after it is released. A readback
+    ///     can wait in the queue for one batch to finish, then for its copy to be recorded and its fence to signal,
+    ///     each up to a cycle of the frames in flight.
+    /// </summary>
+    public const int ReadbackReleaseFrames = 4 * BUFFER_COUNT;
+
+    /// <summary>
+    ///     <see cref="DisposeAfterFramesInFlight" /> for each resource that isn't null. For tearing down everything a
+    ///     pass or pipeline owns.
+    /// </summary>
+    public static void DisposeAllAfterFramesInFlight(params IDisposable[] resources)
+    {
+        foreach (var resource in resources)
+        {
+            if (resource != null)
+            {
+                DisposeAfterFramesInFlight(resource);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the instance data of one renderable, or null if the budget has run out, in which case it isn't drawn.
+    /// </summary>
+    public static unsafe GPUBufferAllocator.GPUBufferHandle TryAllocateInstance()
+    {
+        GPUBufferAllocator.GPUBufferHandle handle =
+            UniformBufferAllocator.TryAllocate((uint)sizeof(InstanceData), sizeof(InstanceData));
+
+        if (handle == null && !_instanceBudgetReported)
+        {
+            _instanceBudgetReported = true;
+            Smithbox.Log(typeof(SceneRenderer), "The instance budget has run out, so some models will not be drawn.");
+        }
+
+        return handle;
+    }
+
+    private static bool _instanceBudgetReported;
+
+    /// <summary>
+    /// Gives up a range of a shared buffer once nothing can still be drawing from it.
+    /// If it were freed at once, it could be handed out and rewritten under a frame that is still executing.
+    /// </summary>
+    public static void DisposeAfterFramesInFlight(IDisposable range, int frames = BUFFER_COUNT + 1)
+    {
+        // With no frames running nothing can be drawing from it, and nothing would run the task below
+        if (!_acceptsWork)
+        {
+            range?.Dispose();
+            return;
+        }
+
+        AddBackgroundUploadTask((_, _) =>
+        {
+            if (frames <= 1)
+            {
+                range.Dispose();
+            }
+            else
+            {
+                DisposeAfterFramesInFlight(range, frames - 1);
+            }
+        });
+    }
+
+    /// <summary>
+    /// How much is loaded, for the crash log if the device is lost
+    /// </summary>
+    /// <summary>
+    ///     True while the scene's queues draw nothing, as the scene is still loading. See <see cref="IsLoading" />.
+    /// </summary>
+    public static bool SuspendSceneDraws { get; private set; }
+
+    // Set once a load job starts, and kept until the work it leaves behind is done
+    private static bool _loadInProgress;
+
+    /// <summary>
+    ///     Whether a load is in progress (see <see cref="IsLoading" />), as of the last frame. Read on the render thread
+    ///     by work that can be deferred while the scene isn't drawn anyway, such as building pipelines.
+    /// </summary>
+    public static bool IsLoadInProgress => _loadInProgress;
+
+    // Low priority upload tasks run each frame during a load even past the frame's time budget, so the load moves on
+    private const int MinimumUploadsWhileLoading = 2;
+
+    /// <summary>
+    ///     Whether a load is in progress: from when a load job starts until its resources have been loaded,
+    ///     uploaded and published to the texture pools. While it is, the scene isn't drawn: textures are allocated,
+    ///     filled and written into the descriptor tables over many frames, and drawing part way through that has lost
+    ///     the device (SDT, Hirada Estate). Only the jobs of an active reload start this: a session of
+    ///     <see cref="ResourceLoadTracker" />, opened by loading a map, a prefab or a model as a whole. A resource
+    ///     requested on its own, such as the new mesh or texture of a model whose name was changed, is drawn through
+    ///     as before, as are the uploads and descriptor writes of selecting or changing a render filter, as those
+    ///     would blank the viewport for a frame each time.
+    /// </summary>
+    private static bool IsLoading()
+    {
+        var jobsRunning = ResourceManager.ActiveJobProgress.Count > 0;
+
+        if (jobsRunning && ResourceLoadTracker.HasActiveSession)
+        {
+            _loadInProgress = true;
+            return true;
+        }
+
+        if (!_loadInProgress)
+        {
+            return false;
+        }
+
+        // The session has ended, but its jobs can still be finishing, and the device lost came after them, while
+        // their uploads were still queued
+        _loadInProgress = jobsRunning
+                          || LowPriorityBackgroundUploadQueue.Count > 0
+                          || LowPriorityBackgroundUploadQueueBackfill.Count > 0
+                          || !_asyncTransfersPendingQueue.IsEmpty
+                          || _asyncTransfers.Count > 0
+                          || GlobalTexturePool.HasPendingDescriptorWrites
+                          || GlobalCubeTexturePool.HasPendingDescriptorWrites;
+
+        return _loadInProgress;
+    }
+
+    private static string DescribeLoad()
+    {
+        var materials = MaterialBufferAllocator.GetStats();
+        var instances = UniformBufferAllocator.GetStats();
+        var bones = BoneBufferAllocator.GetStats();
+
+        return $"  Textures: {GlobalTexturePool.AllocatedTextureCount} of {GlobalTexturePool.TextureCount}\n" +
+            $"  Materials: {materials.allocationCount}, {materials.usedSpace / 1024} KiB of {materials.totalSize / 1024} KiB\n" +
+            $"  Instances: {instances.allocationCount}, {instances.usedSpace / 1024} KiB of {instances.totalSize / 1024} KiB (starts at 5120 KiB)\n" +
+            $"  Bones: {bones.allocationCount}, {bones.usedSpace / 1024} KiB of {bones.totalSize / 1024} KiB\n" +
+            $"  Geometry: {GeometryBufferAllocator.TotalVertexFootprint / (1024 * 1024)} MiB vertices, {GeometryBufferAllocator.TotalIndexFootprint / (1024 * 1024)} MiB indices\n" +
+            $"  Upload tasks queued: {LowPriorityBackgroundUploadQueue.Count + LowPriorityBackgroundUploadQueueBackfill.Count}\n" +
+            $"  Load jobs active: {ResourceManager.ActiveJobProgress.Count}";
+    }
+
+    /// <summary>
+    ///     The upload tasks waiting to run. Also used to tell when loading has gone idle (ResourceManager).
+    /// </summary>
+    public static (int highPriority, int lowPriority) GetUploadQueueCounts()
+    {
+        int high;
+        lock (BackgroundUploadQueue)
+        {
+            high = BackgroundUploadQueue.Count;
+        }
+
+        int low;
+        lock (LowPriorityQueueLock)
+        {
+            low = LowPriorityBackgroundUploadQueue.Count + LowPriorityBackgroundUploadQueueBackfill.Count;
+        }
+
+        return (high, low);
+    }
+
+    // Without a renderer no frame runs these queues, so work added to them would only pile up; it is dropped instead
 
     public static void AddBackgroundUploadTask(Action<GraphicsDevice, CommandList> action)
     {
+        if (!_acceptsWork)
+            return;
+
         lock (BackgroundUploadQueue)
         {
             BackgroundUploadQueue.Enqueue(action);
@@ -135,7 +515,10 @@ public static class SceneRenderer
 
     public static void AddLowPriorityBackgroundUploadTask(Action<GraphicsDevice, CommandList> action)
     {
-        lock (LowPriorityBackgroundUploadQueueBackfill)
+        if (!_acceptsWork)
+            return;
+
+        lock (LowPriorityQueueLock)
         {
             LowPriorityBackgroundUploadQueueBackfill.Enqueue(action);
         }
@@ -143,6 +526,9 @@ public static class SceneRenderer
 
     public static void AddAsyncReadback(DeviceBuffer dest, DeviceBuffer source, Action<GraphicsDevice> onFinished)
     {
+        if (!_acceptsWork)
+            return;
+
         lock (_readbackQueue)
         {
             _readbackQueue.Enqueue((dest, source, onFinished));
@@ -154,11 +540,35 @@ public static class SceneRenderer
         VkAccessFlags2 dstAccessFlags,
         Action<GraphicsDevice> onFinished)
     {
+        if (!_acceptsWork)
+            return;
+
         _asyncTransfersPendingQueue.Enqueue((dest, source, dstAccessFlags, onFinished));
+    }
+
+    private static int _failedWorkItemsLogged;
+
+    private static void RunWorkItem(Action<GraphicsDevice, CommandList> action, CommandList cl)
+    {
+        try
+        {
+            action?.Invoke(Device, cl);
+        }
+        catch (Exception e)
+        {
+            // Only the first few are logged, as a task that fails every frame would flood the log
+            if (_failedWorkItemsLogged++ < 10)
+            {
+                Smithbox.LogError(typeof(SceneRenderer), $"Background render task failed: {action?.Method.DeclaringType?.FullName}.{action?.Method.Name}", e);
+            }
+        }
     }
 
     public static Fence Frame(CommandList drawCommandList, bool backgroundOnly)
     {
+        if (!IsInitialized)
+            return null;
+
         var sw = Stopwatch.StartNew();
         Profiler.___tracy_c_zone_context ctx = Profiler.TracyCZoneN(1, "RenderQueue::Frame");
         CommandList mainCommandList = Factory.CreateCommandList(QueueType.Graphics);
@@ -168,6 +578,7 @@ public static class SceneRenderer
         Queue<Action<GraphicsDevice, CommandList>> work;
         var cleanTexPool = false;
         var cleanCubeTexPool = false;
+        var cleanVolumeTexPool = false;
         lock (BackgroundUploadQueue)
         {
             Profiler.___tracy_c_zone_context ctx3 = Profiler.TracyCZoneN(1, "Regenerate descriptor tables");
@@ -183,6 +594,12 @@ public static class SceneRenderer
                 cleanCubeTexPool = true;
             }
 
+            // Its descriptors are written by the cube pool's update above, which shares its set
+            if (GlobalVolumeTexturePool.DescriptorTableDirty)
+            {
+                cleanVolumeTexPool = true;
+            }
+
             Profiler.TracyCZoneEnd(ctx3);
 
             work = new Queue<Action<GraphicsDevice, CommandList>>(BackgroundUploadQueue);
@@ -191,19 +608,23 @@ public static class SceneRenderer
 
         var workitems = work.Count();
         Profiler.___tracy_c_zone_context ctx4 = Profiler.TracyCZoneN(1, $@"Perform {workitems} background work items");
+        // The queue has already been cleared, so a task that throws must not stop the rest of it running,
+        // or the uploads and descriptor updates after it are lost
         while (work.Count() > 0)
         {
-            work.Dequeue().Invoke(Device, mainCommandList);
+            RunWorkItem(work.Dequeue(), mainCommandList);
             //work.Dequeue().Invoke(Device, drawCommandList);
         }
 
         Profiler.TracyCZoneEnd(ctx4);
 
+
         // If there's no work swap to the backfill queue to try and find work
-        if (LowPriorityBackgroundUploadQueue.Count == 0 ||
-            LowPriorityBackgroundUploadQueueBackfill.Count > LowPriorityBackgroundUploadQueue.Count)
+        // Checked under the lock too: the backfill queue's count is changed by the producers
+        lock (LowPriorityQueueLock)
         {
-            lock (LowPriorityBackgroundUploadQueueBackfill)
+            if (LowPriorityBackgroundUploadQueue.Count == 0 ||
+                LowPriorityBackgroundUploadQueueBackfill.Count > LowPriorityBackgroundUploadQueue.Count)
             {
                 (LowPriorityBackgroundUploadQueue, LowPriorityBackgroundUploadQueueBackfill) = (
                     LowPriorityBackgroundUploadQueueBackfill, LowPriorityBackgroundUploadQueue);
@@ -213,16 +634,21 @@ public static class SceneRenderer
         ctx4 = Profiler.TracyCZoneN(1,
             $@"Perform {Math.Min(1000, LowPriorityBackgroundUploadQueue.Count)} low priority background work items");
         var workdone = 0;
-        // We will aim to complete the background work in 12 miliseconds to try and maintain at least 30-60 FPS when loading,
-        // but we will process a minimum of 500 items per frame to ensure forward progress when loading.
-        while (LowPriorityBackgroundUploadQueue.Count() > 0 && (workdone < 500 || sw.ElapsedMilliseconds <= 12))
+        // We will aim to complete the background work in 12 miliseconds to try and maintain at least 30-60 FPS when loading.
+        // Outside a load a minimum of 500 items a frame keeps up with the features that queue work every frame. During a
+        // load the items are model and texture uploads, hundreds of which took the UI thread for seconds a frame, so only
+        // a few must run: the load takes longer, but the UI (another editor, the map list) stays responsive. The scene
+        // isn't drawn until the queue is empty (IsLoading), so the slower uploads change nothing on screen.
+        var minimumWork = _loadInProgress ? MinimumUploadsWhileLoading : 500;
+        while (LowPriorityBackgroundUploadQueue.Count() > 0 && (workdone < minimumWork || sw.ElapsedMilliseconds <= 12))
         {
-            LowPriorityBackgroundUploadQueue.Dequeue()?.Invoke(Device, mainCommandList);
+            RunWorkItem(LowPriorityBackgroundUploadQueue.Dequeue(), mainCommandList);
             workdone++;
         }
 
         sw.Stop();
         Profiler.TracyCZoneEnd(ctx4);
+
 
         ctx4 = Profiler.TracyCZoneN(1, @"Submit background work items");
         Device.SubmitCommands(mainCommandList);
@@ -293,16 +719,45 @@ public static class SceneRenderer
             GlobalCubeTexturePool.CleanTexturePool();
         }
 
+        if (cleanVolumeTexPool)
+        {
+            GlobalVolumeTexturePool.CleanTexturePool();
+        }
+
         if (backgroundOnly)
         {
             return null;
         }
 
+        CommandList offscreenCommandList = null;
+
+        SuspendSceneDraws = IsLoading();
+
+        // The queues of pipelines created or disposed since the last frame
+        ApplyQueueChanges();
+
         for (int i = 0; i < RenderQueues.Count; i++)
         {
             var curRq = RenderQueues[i];
-            curRq.Execute(drawCommandList, _drawFences[_nextBuffer]);
+
+            if (curRq.IsOffscreen)
+            {
+                offscreenCommandList ??= Factory.CreateCommandList(QueueType.Graphics);
+                offscreenCommandList.Name = "Offscreen";
+                curRq.Execute(offscreenCommandList, _drawFences[_nextBuffer]);
+            }
+            else
+            {
+                curRq.Execute(drawCommandList, _drawFences[_nextBuffer]);
+            }
+
             curRq.Clear();
+        }
+
+        // Ahead of the draw list, so what was rendered here can be sampled by the UI this frame
+        if (offscreenCommandList != null)
+        {
+            Device.SubmitCommands(offscreenCommandList);
         }
 
         // Handle readbacks
@@ -403,7 +858,7 @@ public static class SceneRenderer
     /// </summary>
     public class IndirectDrawEncoder
     {
-        private const int MAX_BATCH = 100;
+        private const int MAX_BATCH = 1000;
         private const uint INITIAL_CALL_COUNT = 10000;
         private const float GROWTH_FACTOR = 1.5f;
 
@@ -411,7 +866,7 @@ public static class SceneRenderer
         /// If set to true, a fallback that uses direct draw calls instead of
         /// indirect will be used
         /// </summary>
-        public static bool UseDirect = false;
+        public static readonly bool UseDirect = false;
 
         private readonly uint[] _batchCount;
         private readonly BatchInfo[] _batches;
@@ -423,6 +878,11 @@ public static class SceneRenderer
         private uint _currentCapacity;
         private int _renderSet = -1;
         private int _stagingSet;
+
+        // The batch of each set that scene depth is captured ahead of, or -1
+        private readonly int[] _depthCaptureBatch = [-1, -1];
+        private readonly int[] _colorCaptureBatch = [-1, -1];
+        private bool _startNewBatch;
 
         public IndirectDrawEncoder(uint initialCallCount)
         {
@@ -445,6 +905,13 @@ public static class SceneRenderer
             _indirectBuffer = Factory.CreateBuffer(desc);
             _indirectStagingBuffer = new IndirectDrawIndexedArgumentsPacked[capacity];
             _directBuffer = new IndirectDrawIndexedArgumentsPacked[capacity];
+        }
+
+        /// <summary>Releases the GPU buffer once frames in flight are done with it</summary>
+        public void Dispose()
+        {
+            SceneRenderer.DisposeAllAfterFramesInFlight(_indirectBuffer);
+            _indirectBuffer = null;
         }
 
         private void ResizeBuffers(uint newCapacity)
@@ -524,6 +991,28 @@ public static class SceneRenderer
 
             _indirectDrawCount[_stagingSet] = 0;
             _batchCount[_stagingSet] = 0;
+            _depthCaptureBatch[_stagingSet] = -1;
+            _colorCaptureBatch[_stagingSet] = -1;
+            _startNewBatch = false;
+        }
+
+        /// <summary>
+        ///     Has scene depth captured before the next draw that is added
+        /// </summary>
+        public void CaptureDepthBeforeNextDraw()
+        {
+            _depthCaptureBatch[_stagingSet] = (int)_batchCount[_stagingSet];
+            _startNewBatch = true;
+        }
+
+        /// <summary>
+        ///     Has the scene colour copied before the next draw that is added: the first screen effect's
+        ///     (<see cref="RenderKey.ScreenEffect" />), so it reads the translucent draws before it too
+        /// </summary>
+        public void CaptureColorBeforeNextDraw()
+        {
+            _colorCaptureBatch[_stagingSet] = (int)_batchCount[_stagingSet];
+            _startNewBatch = true;
         }
 
         /// <summary>
@@ -566,8 +1055,10 @@ public static class SceneRenderer
             {
                 if (_batchCount[_stagingSet] >= MAX_BATCH)
                 {
-                    //throw new Exception("Batch count is not large enough");
-                    return; // Drop the batch for now
+                    // The draw is already in the buffer, and left there the last batch would draw it with the wrong
+                    // pipeline and buffers, so it has to be taken back out
+                    _indirectDrawCount[_stagingSet]--;
+                    return;
                 }
 
                 // Add a new batch
@@ -601,14 +1092,15 @@ public static class SceneRenderer
                 throw new Exception(LOC.Get("REND_SceneRenderer_Invalid_Buffer_Index"));
             }
 
+            ResourceSet objectRS = drawparams._objectBuffer.GetObjectResourceSet(drawparams._objectLayout);
+
             _indirectStagingBuffer[_indirectDrawCount[_stagingSet]] = drawparams._indirectArgs;
             _indirectDrawCount[_stagingSet]++;
 
             // Determine if we need a new batch
-            if (_batchCount[_stagingSet] == 0 ||
+            if (_batchCount[_stagingSet] == 0 || _startNewBatch ||
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet] - 1]._pipeline != pipeline ||
-                _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet] - 1]._objectRS !=
-                drawparams._objectResourceSet ||
+                _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet] - 1]._objectRS != objectRS ||
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet] - 1]._indexFormat !=
                 drawparams._indexFormat ||
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet] - 1]._bufferIndex !=
@@ -616,16 +1108,19 @@ public static class SceneRenderer
             {
                 if (_batchCount[_stagingSet] >= MAX_BATCH)
                 {
-                    //throw new Exception("Batch count is not large enough");
-                    return; // Drop the batch for now
+                    // The draw is already in the buffer, and left there the last batch would draw it with the wrong
+                    // pipeline and buffers, so it has to be taken back out
+                    _indirectDrawCount[_stagingSet]--;
+                    return;
                 }
+
+                _startNewBatch = false;
 
                 // Add a new batch
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._bufferIndex =
                     drawparams._bufferIndex;
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._pipeline = pipeline;
-                _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._objectRS =
-                    drawparams._objectResourceSet;
+                _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._objectRS = objectRS;
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._indexFormat =
                     drawparams._indexFormat;
                 _batches[(MAX_BATCH * _stagingSet) + _batchCount[_stagingSet]]._batchStart =
@@ -642,10 +1137,11 @@ public static class SceneRenderer
             }
             else
             {
-                // Copy the indirect buffer to the gpu
+                // Copy the indirect buffer to the gpu. The copy writes the buffer, so its writes are what the barrier
+                // makes visible to the draws; a TransferRead source here let them read older arguments
                 cl.UpdateBuffer(_indirectBuffer, 0, _indirectStagingBuffer);
                 cl.Barrier(VkPipelineStageFlags2.Transfer,
-                    VkAccessFlags2.TransferRead,
+                    VkAccessFlags2.TransferWrite,
                     VkPipelineStageFlags2.DrawIndirect,
                     VkAccessFlags2.IndirectCommandRead);
             }
@@ -655,7 +1151,11 @@ public static class SceneRenderer
         ///     Submit the encoded batches as indirect draw calls
         /// </summary>
         /// <param name="cl"></param>
-        public void SubmitBatches(CommandList cl, SceneRenderPipeline pipeline)
+        /// <param name="sceneParams">The scene parameters to draw with, or null for the pipeline's own</param>
+        /// <param name="capturesDepth">Whether the queue copies scene depth, which is then done after the last draw
+        /// if no transparent draw came to have it done before</param>
+        public void SubmitBatches(CommandList cl, SceneRenderPipeline pipeline, ResourceSet sceneParams,
+            bool capturesDepth = false, string queueName = null)
         {
             // If renderset is -1, no work has actually been uploaded to the gpu yet
             if (_renderSet == -1)
@@ -663,12 +1163,27 @@ public static class SceneRenderer
                 return;
             }
 
+            var captured = false;
+
             // Dispatch indirect calls for each batch
             var c = _batchCount[_renderSet] > 0 ? _batchCount[_renderSet] - 1 : 0;
             for (var i = 0; i < _batchCount[_renderSet]; i++)
             {
+                if (i == _depthCaptureBatch[_renderSet])
+                {
+                    pipeline.CaptureSceneDepth(cl);
+                    captured = true;
+                }
+
+                // Before the first screen effect (after the depth copy, which a lone screen effect also starts)
+                if (i == _colorCaptureBatch[_renderSet])
+                {
+                    pipeline.CaptureSceneColor(cl);
+                }
+
+                cl.SetCheckpoint($"{queueName}: Draw batch {i + 1} of {_batchCount[_renderSet]}: {_batches[(MAX_BATCH * _renderSet) + i]._pipeline.Name}");
                 cl.SetPipeline(_batches[(MAX_BATCH * _renderSet) + i]._pipeline);
-                pipeline.BindResources(cl);
+                pipeline.BindResources(cl, sceneParams);
                 cl.SetGraphicsResourceSet(1, _batches[(MAX_BATCH * _renderSet) + i]._objectRS);
                 GlobalTexturePool.BindTexturePool(cl, 2);
                 GlobalCubeTexturePool.BindTexturePool(cl, 3);
@@ -711,6 +1226,12 @@ public static class SceneRenderer
                     cl.DrawIndexedIndirect(_indirectBuffer, _batches[(MAX_BATCH * _renderSet) + i]._batchStart * 20,
                         count, 20);
                 }
+            }
+
+            // With nothing transparent the copy is still wanted, for the fog laid over the scene with it
+            if (capturesDepth && !captured)
+            {
+                pipeline.CaptureSceneDepth(cl);
             }
         }
 
@@ -763,6 +1284,24 @@ public static class SceneRenderer
     {
         public bool PickingEnabled { get; set; }
 
+        /// <summary>
+        ///     Records into a command list of its own rather than the draw list. Leaving the swapchain framebuffer
+        ///     part way through the draw list and returning to it would discard everything drawn so far, so a queue
+        ///     that renders somewhere else has to use this.
+        /// </summary>
+        public bool IsOffscreen { get; set; }
+
+        /// <summary>
+        ///     Takes a copy of scene depth for its transparent draws, which come after all of its opaque ones.
+        /// </summary>
+        public bool CapturesSceneDepth { get; set; }
+
+        /// <summary>
+        ///     The scene parameters this queue draws with, in place of its pipeline's: a shadow cascade's view of the
+        ///     scene from the sun. Null for the pipeline's own.
+        /// </summary>
+        public ResourceSet SceneParamSet { get; set; }
+
         // Number of frames in flight planned for this queue
         private readonly int _bufferCount = 3;
 
@@ -783,6 +1322,11 @@ public static class SceneRenderer
 
         private Pipeline[] _pipelines;
 
+        // The wireframe view's pipelines, which take the place of _pipelines where they are set, and the renderables
+        // it leaves out; both null while the view is off, see SetDrawParameters
+        private Pipeline[] _wireframePipelines;
+        private bool[] _hiddenInWireframe;
+
         private Action<GraphicsDevice, CommandList> PreDrawSetup;
 
         public RenderQueue(string name, GraphicsDevice device, SceneRenderPipeline pipeline)
@@ -794,7 +1338,7 @@ public static class SceneRenderer
             // Create per frame in flight resources
             for (var i = 0; i < _bufferCount; i++)
             {
-                _drawEncoders.Add(new IndirectDrawEncoder(CFG.Current.Viewport_Limit_Buffer_Indirect_Draw));
+                _drawEncoders.Add(new IndirectDrawEncoder(RenderSettings.Viewport.Viewport_Limit_Buffer_Indirect_Draw));
                 _resourcesUpdatedFence.Add(device.ResourceFactory.CreateFence(i != 0));
             }
 
@@ -815,6 +1359,27 @@ public static class SceneRenderer
             PreDrawSetup = setup;
         }
 
+        /// <summary>
+        ///     Releases the queue's draw buffers and fences once frames in flight are done with them. Called by
+        ///     <see cref="UnregisterRenderQueue" /> once the queue no longer runs. The scene param set is left to
+        ///     whoever made it.
+        /// </summary>
+        public void Dispose()
+        {
+            foreach (var encoder in _drawEncoders)
+            {
+                encoder.Dispose();
+            }
+
+            foreach (var fence in _resourcesUpdatedFence)
+            {
+                SceneRenderer.DisposeAllAfterFramesInFlight(fence);
+            }
+
+            Indices.Clear();
+            Renderables.Clear();
+        }
+
         public void Clear()
         {
             Indices.Clear();
@@ -833,10 +1398,18 @@ public static class SceneRenderer
             Renderables.Add(item);
         }
 
-        public void SetDrawParameters(MeshDrawParametersComponent[] parameters, Pipeline[] pipelines)
+        /// <summary>
+        ///     What the queued renderables are drawn with. In the wireframe view <paramref name="wireframePipelines" />
+        ///     takes the place of <paramref name="pipelines" /> where it is set, and the renderables marked in
+        ///     <paramref name="hiddenInWireframe" /> aren't drawn; both are null otherwise.
+        /// </summary>
+        public void SetDrawParameters(MeshDrawParametersComponent[] parameters, Pipeline[] pipelines,
+            Pipeline[] wireframePipelines = null, bool[] hiddenInWireframe = null)
         {
             _drawParameters = parameters;
             _pipelines = pipelines;
+            _wireframePipelines = wireframePipelines;
+            _hiddenInWireframe = hiddenInWireframe;
         }
 
         private void Sort()
@@ -867,10 +1440,54 @@ public static class SceneRenderer
             Profiler.TracyCZoneEnd(ctx);
 
             ctx = Profiler.TracyCZoneN(1, "RenderQueue::Execute encode draws");
+            var captureDepth = CapturesSceneDepth;
+            var captureColor = CapturesSceneDepth;
+
+            // While loading nothing is put in the queue, though its setup above still runs, so its targets are
+            // cleared as usual. The draws are submitted a frame after they are encoded, so the first frame after
+            // loading is still empty.
+            if (SuspendSceneDraws)
+            {
+                Indices.Clear();
+            }
+
             foreach (KeyIndex obj in Indices)
             {
+                if (captureDepth && obj.Key.Value >= RenderKey.BackToFrontStart)
+                {
+                    captureDepth = false;
+                    _drawEncoders[_nextBuffer].CaptureDepthBeforeNextDraw();
+                }
+
+                if (captureColor && obj.Key.Value == RenderKey.ScreenEffect)
+                {
+                    captureColor = false;
+                    _drawEncoders[_nextBuffer].CaptureColorBeforeNextDraw();
+                }
+
                 var o = Renderables[obj.ItemIndex];
-                _drawEncoders[_nextBuffer].AddDraw(ref _drawParameters[o], _pipelines[o]);
+                Pipeline pipeline = _pipelines[o];
+
+                if (_wireframePipelines != null)
+                {
+                    if (_hiddenInWireframe[o])
+                    {
+                        continue;
+                    }
+
+                    pipeline = _wireframePipelines[o] ?? pipeline;
+                }
+
+                // The renderables were put in the queue before this frame's upload tasks ran, and a construction among
+                // them can free a slot and give it to another renderable. A mesh rebuilt with its selection outline
+                // swaps slots with the outline, which has no shadow or depth pipeline, so a shadow or depth queue can
+                // hold a slot whose pipeline is now null. It is left out for this frame; the next submission is right.
+                if (pipeline == null)
+                {
+                    continue;
+                }
+
+                _drawEncoders[_nextBuffer].AddDraw(ref _drawParameters[o], pipeline);
             }
 
             Profiler.TracyCZoneEnd(ctx);
@@ -890,7 +1507,11 @@ public static class SceneRenderer
             //Device.WaitForFence(_resourcesUpdatedFence[_nextBuffer], ulong.MaxValue - 1);
             ctx = Profiler.TracyCZoneN(1, "RenderQueue::Execute submit draw");
             drawCommandList.PushDebugGroup($@"{Name}: Draw");
-            _drawEncoders[_currentBuffer].SubmitBatches(drawCommandList, Pipeline);
+            // The draws encoded the frame before are dropped too while loading, so none is drawn part way through it
+            if (!SuspendSceneDraws)
+            {
+                _drawEncoders[_currentBuffer].SubmitBatches(drawCommandList, Pipeline, SceneParamSet, CapturesSceneDepth, Name);
+            }
             drawCommandList.PopDebugGroup();
             Profiler.TracyCZoneEnd(ctx);
             watch.Stop();

@@ -2,687 +2,687 @@
   "Param": "FACE_GEN_PARAM_ST",
   "Type": "FACE_GEN_PARAM_ST",
   "Name": "FACE_GEN_PARAM_ST",
-  "Description": null,
+  "Description": "Generated face data: FaceGen shape and texture values, face part IDs and colours that together make up a face.",
   "Fields": [
     {
       "Field": "faceGeoData00",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 00",
+      "Description": "FaceGen face shape (geometry) value 00."
     },
     {
       "Field": "faceGeoData01",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 01",
+      "Description": "FaceGen face shape (geometry) value 01."
     },
     {
       "Field": "faceGeoData02",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 02",
+      "Description": "FaceGen face shape (geometry) value 02."
     },
     {
       "Field": "faceGeoData03",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 03",
+      "Description": "FaceGen face shape (geometry) value 03."
     },
     {
       "Field": "faceGeoData04",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 04",
+      "Description": "FaceGen face shape (geometry) value 04."
     },
     {
       "Field": "faceGeoData05",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 05",
+      "Description": "FaceGen face shape (geometry) value 05."
     },
     {
       "Field": "faceGeoData06",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 06",
+      "Description": "FaceGen face shape (geometry) value 06."
     },
     {
       "Field": "faceGeoData07",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 07",
+      "Description": "FaceGen face shape (geometry) value 07."
     },
     {
       "Field": "faceGeoData08",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 08",
+      "Description": "FaceGen face shape (geometry) value 08."
     },
     {
       "Field": "faceGeoData09",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 09",
+      "Description": "FaceGen face shape (geometry) value 09."
     },
     {
       "Field": "faceGeoData10",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 10",
+      "Description": "FaceGen face shape (geometry) value 10."
     },
     {
       "Field": "faceGeoData11",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 11",
+      "Description": "FaceGen face shape (geometry) value 11."
     },
     {
       "Field": "faceGeoData12",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 12",
+      "Description": "FaceGen face shape (geometry) value 12."
     },
     {
       "Field": "faceGeoData13",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 13",
+      "Description": "FaceGen face shape (geometry) value 13."
     },
     {
       "Field": "faceGeoData14",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 14",
+      "Description": "FaceGen face shape (geometry) value 14."
     },
     {
       "Field": "faceGeoData15",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 15",
+      "Description": "FaceGen face shape (geometry) value 15."
     },
     {
       "Field": "faceGeoData16",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 16",
+      "Description": "FaceGen face shape (geometry) value 16."
     },
     {
       "Field": "faceGeoData17",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 17",
+      "Description": "FaceGen face shape (geometry) value 17."
     },
     {
       "Field": "faceGeoData18",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 18",
+      "Description": "FaceGen face shape (geometry) value 18."
     },
     {
       "Field": "faceGeoData19",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 19",
+      "Description": "FaceGen face shape (geometry) value 19."
     },
     {
       "Field": "faceGeoData20",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 20",
+      "Description": "FaceGen face shape (geometry) value 20."
     },
     {
       "Field": "faceGeoData21",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 21",
+      "Description": "FaceGen face shape (geometry) value 21."
     },
     {
       "Field": "faceGeoData22",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 22",
+      "Description": "FaceGen face shape (geometry) value 22."
     },
     {
       "Field": "faceGeoData23",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 23",
+      "Description": "FaceGen face shape (geometry) value 23."
     },
     {
       "Field": "faceGeoData24",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 24",
+      "Description": "FaceGen face shape (geometry) value 24."
     },
     {
       "Field": "faceGeoData25",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 25",
+      "Description": "FaceGen face shape (geometry) value 25."
     },
     {
       "Field": "faceGeoData26",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 26",
+      "Description": "FaceGen face shape (geometry) value 26."
     },
     {
       "Field": "faceGeoData27",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 27",
+      "Description": "FaceGen face shape (geometry) value 27."
     },
     {
       "Field": "faceGeoData28",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 28",
+      "Description": "FaceGen face shape (geometry) value 28."
     },
     {
       "Field": "faceGeoData29",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 29",
+      "Description": "FaceGen face shape (geometry) value 29."
     },
     {
       "Field": "faceGeoData30",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 30",
+      "Description": "FaceGen face shape (geometry) value 30."
     },
     {
       "Field": "faceGeoData31",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 31",
+      "Description": "FaceGen face shape (geometry) value 31."
     },
     {
       "Field": "faceGeoData32",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 32",
+      "Description": "FaceGen face shape (geometry) value 32."
     },
     {
       "Field": "faceGeoData33",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 33",
+      "Description": "FaceGen face shape (geometry) value 33."
     },
     {
       "Field": "faceGeoData34",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 34",
+      "Description": "FaceGen face shape (geometry) value 34."
     },
     {
       "Field": "faceGeoData35",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 35",
+      "Description": "FaceGen face shape (geometry) value 35."
     },
     {
       "Field": "faceGeoData36",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 36",
+      "Description": "FaceGen face shape (geometry) value 36."
     },
     {
       "Field": "faceGeoData37",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 37",
+      "Description": "FaceGen face shape (geometry) value 37."
     },
     {
       "Field": "faceGeoData38",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 38",
+      "Description": "FaceGen face shape (geometry) value 38."
     },
     {
       "Field": "faceGeoData39",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 39",
+      "Description": "FaceGen face shape (geometry) value 39."
     },
     {
       "Field": "faceGeoData40",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 40",
+      "Description": "FaceGen face shape (geometry) value 40."
     },
     {
       "Field": "faceGeoData41",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 41",
+      "Description": "FaceGen face shape (geometry) value 41."
     },
     {
       "Field": "faceGeoData42",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 42",
+      "Description": "FaceGen face shape (geometry) value 42."
     },
     {
       "Field": "faceGeoData43",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 43",
+      "Description": "FaceGen face shape (geometry) value 43."
     },
     {
       "Field": "faceGeoData44",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 44",
+      "Description": "FaceGen face shape (geometry) value 44."
     },
     {
       "Field": "faceGeoData45",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 45",
+      "Description": "FaceGen face shape (geometry) value 45."
     },
     {
       "Field": "faceGeoData46",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 46",
+      "Description": "FaceGen face shape (geometry) value 46."
     },
     {
       "Field": "faceGeoData47",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 47",
+      "Description": "FaceGen face shape (geometry) value 47."
     },
     {
       "Field": "faceGeoData48",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 48",
+      "Description": "FaceGen face shape (geometry) value 48."
     },
     {
       "Field": "faceGeoData49",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Geo Data 49",
+      "Description": "FaceGen face shape (geometry) value 49."
     },
     {
       "Field": "faceTexData00",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 00",
+      "Description": "FaceGen face texture value 00."
     },
     {
       "Field": "faceTexData01",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 01",
+      "Description": "FaceGen face texture value 01."
     },
     {
       "Field": "faceTexData02",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 02",
+      "Description": "FaceGen face texture value 02."
     },
     {
       "Field": "faceTexData03",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 03",
+      "Description": "FaceGen face texture value 03."
     },
     {
       "Field": "faceTexData04",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 04",
+      "Description": "FaceGen face texture value 04."
     },
     {
       "Field": "faceTexData05",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 05",
+      "Description": "FaceGen face texture value 05."
     },
     {
       "Field": "faceTexData06",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 06",
+      "Description": "FaceGen face texture value 06."
     },
     {
       "Field": "faceTexData07",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 07",
+      "Description": "FaceGen face texture value 07."
     },
     {
       "Field": "faceTexData08",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 08",
+      "Description": "FaceGen face texture value 08."
     },
     {
       "Field": "faceTexData09",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 09",
+      "Description": "FaceGen face texture value 09."
     },
     {
       "Field": "faceTexData10",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 10",
+      "Description": "FaceGen face texture value 10."
     },
     {
       "Field": "faceTexData11",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 11",
+      "Description": "FaceGen face texture value 11."
     },
     {
       "Field": "faceTexData12",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 12",
+      "Description": "FaceGen face texture value 12."
     },
     {
       "Field": "faceTexData13",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 13",
+      "Description": "FaceGen face texture value 13."
     },
     {
       "Field": "faceTexData14",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 14",
+      "Description": "FaceGen face texture value 14."
     },
     {
       "Field": "faceTexData15",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 15",
+      "Description": "FaceGen face texture value 15."
     },
     {
       "Field": "faceTexData16",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 16",
+      "Description": "FaceGen face texture value 16."
     },
     {
       "Field": "faceTexData17",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 17",
+      "Description": "FaceGen face texture value 17."
     },
     {
       "Field": "faceTexData18",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 18",
+      "Description": "FaceGen face texture value 18."
     },
     {
       "Field": "faceTexData19",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 19",
+      "Description": "FaceGen face texture value 19."
     },
     {
       "Field": "faceTexData20",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 20",
+      "Description": "FaceGen face texture value 20."
     },
     {
       "Field": "faceTexData21",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 21",
+      "Description": "FaceGen face texture value 21."
     },
     {
       "Field": "faceTexData22",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 22",
+      "Description": "FaceGen face texture value 22."
     },
     {
       "Field": "faceTexData23",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 23",
+      "Description": "FaceGen face texture value 23."
     },
     {
       "Field": "faceTexData24",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 24",
+      "Description": "FaceGen face texture value 24."
     },
     {
       "Field": "faceTexData25",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 25",
+      "Description": "FaceGen face texture value 25."
     },
     {
       "Field": "faceTexData26",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 26",
+      "Description": "FaceGen face texture value 26."
     },
     {
       "Field": "faceTexData27",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 27",
+      "Description": "FaceGen face texture value 27."
     },
     {
       "Field": "faceTexData28",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 28",
+      "Description": "FaceGen face texture value 28."
     },
     {
       "Field": "faceTexData29",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 29",
+      "Description": "FaceGen face texture value 29."
     },
     {
       "Field": "faceTexData30",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 30",
+      "Description": "FaceGen face texture value 30."
     },
     {
       "Field": "faceTexData31",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 31",
+      "Description": "FaceGen face texture value 31."
     },
     {
       "Field": "faceTexData32",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 32",
+      "Description": "FaceGen face texture value 32."
     },
     {
       "Field": "faceTexData33",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 33",
+      "Description": "FaceGen face texture value 33."
     },
     {
       "Field": "faceTexData34",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 34",
+      "Description": "FaceGen face texture value 34."
     },
     {
       "Field": "faceTexData35",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 35",
+      "Description": "FaceGen face texture value 35."
     },
     {
       "Field": "faceTexData36",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 36",
+      "Description": "FaceGen face texture value 36."
     },
     {
       "Field": "faceTexData37",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 37",
+      "Description": "FaceGen face texture value 37."
     },
     {
       "Field": "faceTexData38",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 38",
+      "Description": "FaceGen face texture value 38."
     },
     {
       "Field": "faceTexData39",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 39",
+      "Description": "FaceGen face texture value 39."
     },
     {
       "Field": "faceTexData40",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 40",
+      "Description": "FaceGen face texture value 40."
     },
     {
       "Field": "faceTexData41",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 41",
+      "Description": "FaceGen face texture value 41."
     },
     {
       "Field": "faceTexData42",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 42",
+      "Description": "FaceGen face texture value 42."
     },
     {
       "Field": "faceTexData43",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 43",
+      "Description": "FaceGen face texture value 43."
     },
     {
       "Field": "faceTexData44",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 44",
+      "Description": "FaceGen face texture value 44."
     },
     {
       "Field": "faceTexData45",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 45",
+      "Description": "FaceGen face texture value 45."
     },
     {
       "Field": "faceTexData46",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 46",
+      "Description": "FaceGen face texture value 46."
     },
     {
       "Field": "faceTexData47",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 47",
+      "Description": "FaceGen face texture value 47."
     },
     {
       "Field": "faceTexData48",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 48",
+      "Description": "FaceGen face texture value 48."
     },
     {
       "Field": "faceTexData49",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Texture Data 49",
+      "Description": "FaceGen face texture value 49."
     },
     {
       "Field": "facePartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Face Parts ID",
+      "Description": "ID of the face part."
     },
     {
       "Field": "skinColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Skin Color: R",
+      "Description": "Red component of the skin colour."
     },
     {
       "Field": "skinColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Skin Color: G",
+      "Description": "Green component of the skin colour."
     },
     {
       "Field": "skinColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Skin Color: B",
+      "Description": "Blue component of the skin colour."
     },
     {
       "Field": "hairPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Hair Parts ID",
+      "Description": "ID of the hair part."
     },
     {
       "Field": "hairColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Hair Color: R",
+      "Description": "Red component of the hair colour."
     },
     {
       "Field": "hairColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Hair Color: G",
+      "Description": "Green component of the hair colour."
     },
     {
       "Field": "hairColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Hair Color: B",
+      "Description": "Blue component of the hair colour."
     },
     {
       "Field": "eyeLPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Eye Parts ID",
+      "Description": "ID of the left eye part."
     },
     {
       "Field": "eyeLColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Eye Color: R",
+      "Description": "Red component of the left eye colour."
     },
     {
       "Field": "eyeLColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Eye Color: G",
+      "Description": "Green component of the left eye colour."
     },
     {
       "Field": "eyeLColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Eye Color: B",
+      "Description": "Blue component of the left eye colour."
     },
     {
       "Field": "eyeRPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Eye Parts ID",
+      "Description": "ID of the right eye part."
     },
     {
       "Field": "eyeRColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Eye Color: R",
+      "Description": "Red component of the right eye colour."
     },
     {
       "Field": "eyeRColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Eye Color: G",
+      "Description": "Green component of the right eye colour."
     },
     {
       "Field": "eyeRColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Eye Color: B",
+      "Description": "Blue component of the right eye colour."
     },
     {
       "Field": "eyebrowPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Eyebrow Parts ID",
+      "Description": "ID of the eyebrow part."
     },
     {
       "Field": "eyebrowColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Eyebrow Color: R",
+      "Description": "Red component of the eyebrow colour."
     },
     {
       "Field": "eyebrowColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Eyebrow Color: G",
+      "Description": "Green component of the eyebrow colour."
     },
     {
       "Field": "eyebrowColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Eyebrow Color: B",
+      "Description": "Blue component of the eyebrow colour."
     },
     {
       "Field": "beardPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Beard Parts ID",
+      "Description": "ID of the beard part."
     },
     {
       "Field": "beardColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Beard Color: R",
+      "Description": "Red component of the beard colour."
     },
     {
       "Field": "beardColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Beard Color: G",
+      "Description": "Green component of the beard colour."
     },
     {
       "Field": "beardColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Beard Color: B",
+      "Description": "Blue component of the beard colour."
     },
     {
       "Field": "accessoriesPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Accessory Parts ID",
+      "Description": "ID of the accessory part."
     },
     {
       "Field": "accessoriesColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Accessory Color: R",
+      "Description": "Red component of the accessory colour."
     },
     {
       "Field": "accessoriesColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Accessory Color: G",
+      "Description": "Green component of the accessory colour."
     },
     {
       "Field": "accessoriesColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Accessory Color: B",
+      "Description": "Blue component of the accessory colour."
     },
     {
       "Field": "decalPartsId",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Parts ID",
+      "Description": "ID of the decal part."
     },
     {
       "Field": "decalColor_R",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Color: R",
+      "Description": "Red component of the decal colour."
     },
     {
       "Field": "decalColor_G",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Color: G",
+      "Description": "Green component of the decal colour."
     },
     {
       "Field": "decalColor_B",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Color: B",
+      "Description": "Blue component of the decal colour."
     },
     {
       "Field": "decalPosX",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Position: X",
+      "Description": "Horizontal position of the decal on the face."
     },
     {
       "Field": "decalPosY",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Position: Y",
+      "Description": "Vertical position of the decal on the face."
     },
     {
       "Field": "decalAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Angle",
+      "Description": "Rotation angle of the decal."
     },
     {
       "Field": "decalScale",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Scale",
+      "Description": "Scale of the decal."
     }
   ]
 }

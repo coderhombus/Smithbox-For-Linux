@@ -160,17 +160,22 @@ namespace SoulsFormats
             private long CommonOffset { get; set; }
             private long TypeOffset { get; set; }
 
-            public string Name { get; set; }
+            public new string Name { get; set; }
 
             public int EventID { get; set; }
 
             public int TypeIndex { get; set; }
 
+            // Common +00: never read by armoredcore6.exe (only EntityID, +08, and the asserted +0C byte are); -1 on every
+            // retail event.
             [MSBReference(ReferenceType = typeof(Part))]
-            public string PartName { get; set; }
+            private string PartName { get; set; }
 
             private int PartIndex { get; set; }
 
+            /// <summary>
+            /// A region referenced by the event. Not seen read by armoredcore6.exe; set on 6 retail patrol routes.
+            /// </summary>
             [MSBReference(ReferenceType = typeof(Region))]
             public string RegionName { get; set; }
 
@@ -307,34 +312,34 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// The part that the treasure is attached to, such as an item corpse.
+                /// The part the pickup is placed at (an Asset or DummyAsset in retail).
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string TreasurePartName { get; set; }
                 private int TreasurePartIndex { get; set; }
 
                 /// <summary>
-                /// Itemlot given by the treasure.
+                /// The ItemLotParam row given by the treasure.
                 /// </summary>
                 public int ItemLotID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// An ActionButtonParam row for the pickup prompt (retail values are ActionButtonParam rows, or 0).
                 /// </summary>
                 public int ActionButtonID { get; set; }
 
                 /// <summary>
-                /// Unknown; possible the pickup anim.
+                /// Pickup animation; 100 on every retail treasure.
                 /// </summary>
                 public int PickupAnimID { get; set; }
 
                 /// <summary>
-                /// Changes the text of the pickup prompt.
+                /// The item is inside a container.
                 /// </summary>
                 public bool InChest { get; set; }
 
                 /// <summary>
-                /// Whether the treasure should be hidden by default.
+                /// The pickup starts hidden and can't be taken until enabled.
                 /// </summary>
                 public bool StartDisabled { get; set; }
 
@@ -345,7 +350,7 @@ namespace SoulsFormats
                 {
                     ItemLotID = -1;
                     ActionButtonID = -1;
-                    PickupAnimID = -1;
+                    PickupAnimID = 100;
                 }
 
                 internal Treasure(BinaryReaderEx br) : base(br) { }
@@ -417,7 +422,8 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A repeating enemy spawner.
+            /// A repeating enemy spawner. It reuses its own enemy parts: dead (or not yet spawned) parts are warped to a
+            /// spawn region and revived, one at a time within a batch (same step machine as ER).
             /// </summary>
             public class Generator : Event
             {
@@ -425,57 +431,60 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Most of the generator's parts that may be alive at once.
                 /// </summary>
                 public byte MaxNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// 2 = starts disabled until EMEVD Set Generator State enables it; 3 = spawns only when EMEVD Invoke
+                /// Enemy Generator runs; any other value spawns on its own.
                 /// </summary>
                 public byte GenType { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Total spawns over the generator's life (the initial parts don't count); negative = unlimited.
                 /// </summary>
                 public short LimitNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Fewest parts spawned per batch; clamped to MaxNum minus the parts alive.
                 /// </summary>
                 public short MinGenNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Most parts spawned per batch (inclusive).
                 /// </summary>
                 public short MaxGenNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Shortest wait in seconds before a batch, rolled again after each batch.
                 /// </summary>
                 public float MinInterval { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Longest wait in seconds before a batch.
                 /// </summary>
                 public float MaxInterval { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// How many of the listed parts stay where they are placed when the map loads; the rest are held back
+                /// until the generator spawns them.
                 /// </summary>
                 public byte InitialSpawnCount { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Shortest delay in seconds between two spawns of one batch (the first spawn is immediate).
                 /// </summary>
-                public float UnkT14 { get; set; }
+                public float MinSpawnDelay { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Longest delay in seconds between two spawns of one batch.
                 /// </summary>
-                public float UnkT18 { get; set; }
+                public float MaxSpawnDelay { get; set; }
 
                 /// <summary>
-                /// Points that enemies may be spawned at.
+                /// Regions the parts spawn at, used in turn; a region with one of the generator's live parts inside
+                /// is skipped.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Region))]
                 public string[] SpawnRegionNames { get; private set; }
@@ -483,7 +492,8 @@ namespace SoulsFormats
                 private int[] SpawnRegionIndices { get; set; }
 
                 /// <summary>
-                /// Enemies to be respawned.
+                /// The enemy parts the generator spawns and revives. Held-back parts go first, then the dead part
+                /// farthest from the player.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string[] SpawnPartNames { get; private set; }
@@ -495,6 +505,10 @@ namespace SoulsFormats
                 /// </summary>
                 public Generator() : base($"{nameof(Event)}: {nameof(Generator)}")
                 {
+                    MaxNum = 1;
+                    LimitNum = -1;
+                    MinGenNum = 1;
+                    MaxGenNum = 1;
                     SpawnRegionNames = new string[8];
                     SpawnPartNames = new string[32];
                 }
@@ -521,8 +535,8 @@ namespace SoulsFormats
                     br.AssertByte(0);
                     br.AssertByte(0);
                     br.AssertByte(0);
-                    UnkT14 = br.ReadSingle();
-                    UnkT18 = br.ReadSingle();
+                    MinSpawnDelay = br.ReadSingle();
+                    MaxSpawnDelay = br.ReadSingle();
                     br.AssertPattern(0x14, 0x00);
                     SpawnRegionIndices = br.ReadInt32s(8);
                     br.AssertPattern(0x10, 0x00);
@@ -543,8 +557,8 @@ namespace SoulsFormats
                     bw.WriteByte(0);
                     bw.WriteByte(0);
                     bw.WriteByte(0);
-                    bw.WriteSingle(UnkT14);
-                    bw.WriteSingle(UnkT18);
+                    bw.WriteSingle(MinSpawnDelay);
+                    bw.WriteSingle(MaxSpawnDelay);
                     bw.WritePattern(0x14, 0x00);
                     bw.WriteInt32s(SpawnRegionIndices);
                     bw.WritePattern(0x10, 0x00);
@@ -621,15 +635,13 @@ namespace SoulsFormats
                 public int PlatoonScriptID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The initial reflect state of the platoon, as MSBE.Event.PlatoonInfo.State; AI scripts change it with the
+                /// platoon Lua function SetReflectState. On for 13 retail platoons.
                 /// </summary>
-                public bool PlatoonInfo_UnkT04 { get; set; }
+                public bool State { get; set; }
 
-                /// <summary>
-                /// Unknown. 
-                /// Only true in m01_05_30_00.
-                /// </summary>
-                public bool PlatoonInfo_UnkT05 { get; set; }
+                // +05: not read by armoredcore6.exe (AC6 has no SetEnableDeactiveMove); on for one platoon in m01_05_30_00.
+                private bool PlatoonInfo_UnkT05 { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -658,7 +670,7 @@ namespace SoulsFormats
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     PlatoonScriptID = br.ReadInt32();
-                    PlatoonInfo_UnkT04 = br.ReadBoolean();
+                    State = br.ReadBoolean();
                     PlatoonInfo_UnkT05 = br.ReadBoolean();
                     br.AssertInt16(new short[1]);
                     br.AssertInt32(new int[1]);
@@ -669,7 +681,7 @@ namespace SoulsFormats
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(PlatoonScriptID);
-                    bw.WriteBoolean(PlatoonInfo_UnkT04);
+                    bw.WriteBoolean(State);
                     bw.WriteBoolean(PlatoonInfo_UnkT05);
                     bw.WriteInt16((short)0);
                     bw.WriteInt32(0);
@@ -699,21 +711,13 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// How the route is walked (read as a byte); see the meta enum.
                 /// </summary>
                 public int PatrolType { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// Always 0.
-                /// </summary>
-                public int PatrolRoute_Unk08 { get; set; }
-                
-                /// <summary>
-                /// Unknown.
-                /// Always 0.
-                /// </summary>
-                public int PatrolRoute_Unk0C { get; set; }
+                // +08, +0C: not read by armoredcore6.exe; 0 on every retail patrol route.
+                private int PatrolRoute_Unk08 { get; set; }
+                private int PatrolRoute_Unk0C { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -772,9 +776,8 @@ namespace SoulsFormats
                 }
             }
 
-
             /// <summary>
-            /// Unknown.
+            /// A scripted map gimmick, such as a catapult or elevator, run by a talk script.
             /// </summary>
             public class MapGimmick : Event
             {
@@ -782,111 +785,95 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
-                /// 0: 
-                /// 6: m03_60_00_00
-                /// 8: The launcher in Illegal Entry (m10_00_00_00)
+                /// MapGimmickParam row. Its gimmickType picks the talk script: gimmickType AABB loads
+                /// script/talk/m02_AA_BB_00.talkesdbnd.
                 /// </summary>
-                public int MapGimmick_UnkT00 { get; set; }
+                public int MapGimmickParamID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The gimmick's main point (ESD point slot 1). On the retail catapults, the point where the
+                /// launch starts.
                 /// </summary>
-
                 [MSBReference(ReferenceType = typeof(Region))]
-                public string RegionNameT04 { get; set; }
-                private short RegionIndexT04 { get; set; }
+                public string StartPointName { get; set; }
+                private short StartPointIndex { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Always 0.
-                /// </summary>
-                public short MapGimmick_UnkT06 { get; set; }
-
-                /// <summary>
-                /// Unknown.
+                /// The part that runs the gimmick's talk script; the script is loaded only when this is set.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
-                public string PartNameT08 { get; set; }
-                private int PartIndexT08 { get; set; }
+                public string ControllerPartName { get; set; }
+                private short ControllerPartIndex { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Parts that belong to the gimmick (the launcher assets and controller on the retail catapult).
                 /// </summary>
-                
                 [MSBReference(ReferenceType = typeof(Part))]
-                public string[] PartNamesT0C { get; set; }
-                private short[] PartIndicesT0C { get; set; }
+                public string[] PartNames { get; set; }
+                private short[] PartIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Points used by the gimmick, in order (ESD point slots 0x23 + i). On the retail catapults,
+                /// the flight path, ending in the landing area.
                 /// </summary>
-                
                 [MSBReference(ReferenceType = typeof(Region))]
-                public string[] RegionNamesT28 { get; set; }
-                private short[] RegionIndicesT28 { get; set; }
+                public string[] RoutePointNames { get; set; }
+                private short[] RoutePointIndices { get; set; }
 
                 /// <summary>
-                /// Creates a MultiSummon with default values.
+                /// Creates a MapGimmick with default values.
                 /// </summary>
                 public MapGimmick() : base($"{nameof(Event)}: {nameof(MapGimmick)}")
                 {
-                    PartNamesT0C = new string[14];
-                    RegionNamesT28 = new string[16];
+                    PartNames = new string[16];
+                    RoutePointNames = new string[16];
+                }
+
+                private protected override void DeepCopyTo(Event evnt)
+                {
+                    var gimmick = (MapGimmick)evnt;
+                    gimmick.PartNames = (string[])PartNames.Clone();
+                    gimmick.RoutePointNames = (string[])RoutePointNames.Clone();
                 }
 
                 internal MapGimmick(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    MapGimmick_UnkT00 = br.ReadInt32();
-                    RegionIndexT04 = br.ReadInt16();
-                    MapGimmick_UnkT06 = br.ReadInt16();
-                    PartIndexT08 = br.ReadInt32();
-                    PartIndicesT0C = br.ReadInt16s(14);
-                    RegionIndicesT28 = br.ReadInt16s(16);
+                    MapGimmickParamID = br.ReadInt32();
+                    StartPointIndex = br.ReadInt16();
+                    ControllerPartIndex = br.ReadInt16();
+                    PartIndices = br.ReadInt16s(16);
+                    RoutePointIndices = br.ReadInt16s(16);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(MapGimmick_UnkT00);
-                    bw.WriteInt16(RegionIndexT04);
-                    bw.WriteInt16(MapGimmick_UnkT06);
-                    bw.WriteInt32(PartIndexT08);
-                    bw.WriteInt16s(PartIndicesT0C);
-                    bw.WriteInt16s(RegionIndicesT28);
+                    bw.WriteInt32(MapGimmickParamID);
+                    bw.WriteInt16(StartPointIndex);
+                    bw.WriteInt16(ControllerPartIndex);
+                    bw.WriteInt16s(PartIndices);
+                    bw.WriteInt16s(RoutePointIndices);
                 }
 
                 internal override void GetNames(MSB_AC6 msb, Entries entries)
                 {
                     base.GetNames(msb, entries);
 
-                    RegionNameT04 = MSB.FindName(entries.Regions, RegionIndexT04);
-                    PartNameT08 = MSB.FindName(entries.Parts, PartIndexT08);
-
-                    PartNamesT0C = new string[PartIndicesT0C.Length];
-                    for (int i = 0; i < PartIndicesT0C.Length; i++)
-                        PartNamesT0C[i] = MSB.FindName(entries.Parts, PartIndicesT0C[i]);
-
-                    RegionNamesT28 = new string[RegionIndicesT28.Length];
-                    for (int i = 0; i < RegionIndicesT28.Length; i++)
-                        RegionNamesT28[i] = MSB.FindName(entries.Regions, RegionIndicesT28[i]);
+                    StartPointName = MSB.FindName(entries.Regions, StartPointIndex);
+                    ControllerPartName = MSB.FindName(entries.Parts, ControllerPartIndex);
+                    PartNames = MSB.FindNames(entries.Parts, PartIndices);
+                    RoutePointNames = MSB.FindNames(entries.Regions, RoutePointIndices);
                 }
 
                 internal override void GetIndices(MSB_AC6 msb, Entries entries)
                 {
                     base.GetIndices(msb, entries);
 
-                    RegionIndexT04 = (short)MSB.FindIndex(this, entries.Regions, RegionNameT04);
-                    PartIndexT08 = (short)MSB.FindIndex(this, entries.Parts, PartNameT08);
-
-                    PartIndicesT0C = new short[PartNamesT0C.Length];
-                    for (int i = 0; i < PartNamesT0C.Length; i++)
-                        PartIndicesT0C[i] = (short)MSB.FindIndex(this, entries.Parts, PartNamesT0C[i]);
-
-                    RegionIndicesT28 = new short[RegionNamesT28.Length];
-                    for (int i = 0; i < RegionNamesT28.Length; i++)
-                        RegionIndicesT28[i] = (short)MSB.FindIndex(this, entries.Regions, RegionNamesT28[i]);
+                    StartPointIndex = (short)MSB.FindIndex(this, entries.Regions, StartPointName);
+                    ControllerPartIndex = (short)MSB.FindIndex(this, entries.Parts, ControllerPartName);
+                    PartIndices = MSB.FindShortIndices(this, entries.Parts, PartNames);
+                    RoutePointIndices = MSB.FindShortIndices(this, entries.Regions, RoutePointNames);
                 }
             }
             /// <summary>

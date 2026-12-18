@@ -1,0 +1,5261 @@
+{
+  "Name": "ReinforceParamWeapon",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Normal"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Normal\u002B1"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Normal\u002B2"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Normal\u002B3"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Normal\u002B4"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Normal\u002B5"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Normal\u002B6"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Normal\u002B7"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Normal\u002B8"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Normal\u002B9"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Normal\u002B10"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Normal\u002B11"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Normal\u002B12"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Normal\u002B13"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Normal\u002B14"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Normal\u002B15"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Normal\u002B16"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "Normal\u002B17"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Normal\u002B18"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Normal\u002B19"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Normal\u002B20"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Normal\u002B21"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Normal\u002B22"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Normal\u002B23"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Normal\u002B24"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Normal\u002B25"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Strength Scaling"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Strength Scaling\u002B1"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Strength Scaling\u002B2"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Strength Scaling\u002B3"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Strength Scaling\u002B4"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Strength Scaling\u002B5"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Strength Scaling\u002B6"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Strength Scaling\u002B7"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Strength Scaling\u002B8"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Strength Scaling\u002B9"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Strength Scaling\u002B10"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Strength Scaling\u002B11"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Strength Scaling\u002B12"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Strength Scaling\u002B13"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Strength Scaling\u002B14"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Strength Scaling\u002B15"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Strength Scaling\u002B16"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Strength Scaling\u002B17"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Strength Scaling\u002B18"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Strength Scaling\u002B19"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Strength Scaling\u002B20"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Strength Scaling\u002B21"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Strength Scaling\u002B22"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Strength Scaling\u002B23"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Strength Scaling\u002B24"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Strength Scaling\u002B25"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Dexterity Scaling"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "Dexterity Scaling\u002B1"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Dexterity Scaling\u002B2"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Dexterity Scaling\u002B3"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "Dexterity Scaling\u002B4"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "Dexterity Scaling\u002B5"
+      ]
+    },
+    {
+      "ID": 206,
+      "Entries": [
+        "Dexterity Scaling\u002B6"
+      ]
+    },
+    {
+      "ID": 207,
+      "Entries": [
+        "Dexterity Scaling\u002B7"
+      ]
+    },
+    {
+      "ID": 208,
+      "Entries": [
+        "Dexterity Scaling\u002B8"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "Dexterity Scaling\u002B9"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Dexterity Scaling\u002B10"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Dexterity Scaling\u002B11"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Dexterity Scaling\u002B12"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "Dexterity Scaling\u002B13"
+      ]
+    },
+    {
+      "ID": 214,
+      "Entries": [
+        "Dexterity Scaling\u002B14"
+      ]
+    },
+    {
+      "ID": 215,
+      "Entries": [
+        "Dexterity Scaling\u002B15"
+      ]
+    },
+    {
+      "ID": 216,
+      "Entries": [
+        "Dexterity Scaling\u002B16"
+      ]
+    },
+    {
+      "ID": 217,
+      "Entries": [
+        "Dexterity Scaling\u002B17"
+      ]
+    },
+    {
+      "ID": 218,
+      "Entries": [
+        "Dexterity Scaling\u002B18"
+      ]
+    },
+    {
+      "ID": 219,
+      "Entries": [
+        "Dexterity Scaling\u002B19"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Dexterity Scaling\u002B20"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "Dexterity Scaling\u002B21"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "Dexterity Scaling\u002B22"
+      ]
+    },
+    {
+      "ID": 223,
+      "Entries": [
+        "Dexterity Scaling\u002B23"
+      ]
+    },
+    {
+      "ID": 224,
+      "Entries": [
+        "Dexterity Scaling\u002B24"
+      ]
+    },
+    {
+      "ID": 225,
+      "Entries": [
+        "Dexterity Scaling\u002B25"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Quality"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Quality\u002B1"
+      ]
+    },
+    {
+      "ID": 302,
+      "Entries": [
+        "Quality\u002B2"
+      ]
+    },
+    {
+      "ID": 303,
+      "Entries": [
+        "Quality\u002B3"
+      ]
+    },
+    {
+      "ID": 304,
+      "Entries": [
+        "Quality\u002B4"
+      ]
+    },
+    {
+      "ID": 305,
+      "Entries": [
+        "Quality\u002B5"
+      ]
+    },
+    {
+      "ID": 306,
+      "Entries": [
+        "Quality\u002B6"
+      ]
+    },
+    {
+      "ID": 307,
+      "Entries": [
+        "Quality\u002B7"
+      ]
+    },
+    {
+      "ID": 308,
+      "Entries": [
+        "Quality\u002B8"
+      ]
+    },
+    {
+      "ID": 309,
+      "Entries": [
+        "Quality\u002B9"
+      ]
+    },
+    {
+      "ID": 310,
+      "Entries": [
+        "Quality\u002B10"
+      ]
+    },
+    {
+      "ID": 311,
+      "Entries": [
+        "Quality\u002B11"
+      ]
+    },
+    {
+      "ID": 312,
+      "Entries": [
+        "Quality\u002B12"
+      ]
+    },
+    {
+      "ID": 313,
+      "Entries": [
+        "Quality\u002B13"
+      ]
+    },
+    {
+      "ID": 314,
+      "Entries": [
+        "Quality\u002B14"
+      ]
+    },
+    {
+      "ID": 315,
+      "Entries": [
+        "Quality\u002B15"
+      ]
+    },
+    {
+      "ID": 316,
+      "Entries": [
+        "Quality\u002B16"
+      ]
+    },
+    {
+      "ID": 317,
+      "Entries": [
+        "Quality\u002B17"
+      ]
+    },
+    {
+      "ID": 318,
+      "Entries": [
+        "Quality\u002B18"
+      ]
+    },
+    {
+      "ID": 319,
+      "Entries": [
+        "Quality\u002B19"
+      ]
+    },
+    {
+      "ID": 320,
+      "Entries": [
+        "Quality\u002B20"
+      ]
+    },
+    {
+      "ID": 321,
+      "Entries": [
+        "Quality\u002B21"
+      ]
+    },
+    {
+      "ID": 322,
+      "Entries": [
+        "Quality\u002B22"
+      ]
+    },
+    {
+      "ID": 323,
+      "Entries": [
+        "Quality\u002B23"
+      ]
+    },
+    {
+      "ID": 324,
+      "Entries": [
+        "Quality\u002B24"
+      ]
+    },
+    {
+      "ID": 325,
+      "Entries": [
+        "Quality\u002B25"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Warrior Flame"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "Warrior Flame\u002B1"
+      ]
+    },
+    {
+      "ID": 402,
+      "Entries": [
+        "Warrior Flame\u002B2"
+      ]
+    },
+    {
+      "ID": 403,
+      "Entries": [
+        "Warrior Flame\u002B3"
+      ]
+    },
+    {
+      "ID": 404,
+      "Entries": [
+        "Warrior Flame\u002B4"
+      ]
+    },
+    {
+      "ID": 405,
+      "Entries": [
+        "Warrior Flame\u002B5"
+      ]
+    },
+    {
+      "ID": 406,
+      "Entries": [
+        "Warrior Flame\u002B6"
+      ]
+    },
+    {
+      "ID": 407,
+      "Entries": [
+        "Warrior Flame\u002B7"
+      ]
+    },
+    {
+      "ID": 408,
+      "Entries": [
+        "Warrior Flame\u002B8"
+      ]
+    },
+    {
+      "ID": 409,
+      "Entries": [
+        "Warrior Flame\u002B9"
+      ]
+    },
+    {
+      "ID": 410,
+      "Entries": [
+        "Warrior Flame\u002B10"
+      ]
+    },
+    {
+      "ID": 411,
+      "Entries": [
+        "Warrior Flame\u002B11"
+      ]
+    },
+    {
+      "ID": 412,
+      "Entries": [
+        "Warrior Flame\u002B12"
+      ]
+    },
+    {
+      "ID": 413,
+      "Entries": [
+        "Warrior Flame\u002B13"
+      ]
+    },
+    {
+      "ID": 414,
+      "Entries": [
+        "Warrior Flame\u002B14"
+      ]
+    },
+    {
+      "ID": 415,
+      "Entries": [
+        "Warrior Flame\u002B15"
+      ]
+    },
+    {
+      "ID": 416,
+      "Entries": [
+        "Warrior Flame\u002B16"
+      ]
+    },
+    {
+      "ID": 417,
+      "Entries": [
+        "Warrior Flame\u002B17"
+      ]
+    },
+    {
+      "ID": 418,
+      "Entries": [
+        "Warrior Flame\u002B18"
+      ]
+    },
+    {
+      "ID": 419,
+      "Entries": [
+        "Warrior Flame\u002B19"
+      ]
+    },
+    {
+      "ID": 420,
+      "Entries": [
+        "Warrior Flame\u002B20"
+      ]
+    },
+    {
+      "ID": 421,
+      "Entries": [
+        "Warrior Flame\u002B21"
+      ]
+    },
+    {
+      "ID": 422,
+      "Entries": [
+        "Warrior Flame\u002B22"
+      ]
+    },
+    {
+      "ID": 423,
+      "Entries": [
+        "Warrior Flame\u002B23"
+      ]
+    },
+    {
+      "ID": 424,
+      "Entries": [
+        "Warrior Flame\u002B24"
+      ]
+    },
+    {
+      "ID": 425,
+      "Entries": [
+        "Warrior Flame\u002B25"
+      ]
+    },
+    {
+      "ID": 500,
+      "Entries": [
+        "Caster Flame"
+      ]
+    },
+    {
+      "ID": 501,
+      "Entries": [
+        "Caster Flame\u002B1"
+      ]
+    },
+    {
+      "ID": 502,
+      "Entries": [
+        "Caster Flame\u002B2"
+      ]
+    },
+    {
+      "ID": 503,
+      "Entries": [
+        "Caster Flame\u002B3"
+      ]
+    },
+    {
+      "ID": 504,
+      "Entries": [
+        "Caster Flame\u002B4"
+      ]
+    },
+    {
+      "ID": 505,
+      "Entries": [
+        "Caster Flame\u002B5"
+      ]
+    },
+    {
+      "ID": 506,
+      "Entries": [
+        "Caster Flame\u002B6"
+      ]
+    },
+    {
+      "ID": 507,
+      "Entries": [
+        "Caster Flame\u002B7"
+      ]
+    },
+    {
+      "ID": 508,
+      "Entries": [
+        "Caster Flame\u002B8"
+      ]
+    },
+    {
+      "ID": 509,
+      "Entries": [
+        "Caster Flame\u002B9"
+      ]
+    },
+    {
+      "ID": 510,
+      "Entries": [
+        "Caster Flame\u002B10"
+      ]
+    },
+    {
+      "ID": 511,
+      "Entries": [
+        "Caster Flame\u002B11"
+      ]
+    },
+    {
+      "ID": 512,
+      "Entries": [
+        "Caster Flame\u002B12"
+      ]
+    },
+    {
+      "ID": 513,
+      "Entries": [
+        "Caster Flame\u002B13"
+      ]
+    },
+    {
+      "ID": 514,
+      "Entries": [
+        "Caster Flame\u002B14"
+      ]
+    },
+    {
+      "ID": 515,
+      "Entries": [
+        "Caster Flame\u002B15"
+      ]
+    },
+    {
+      "ID": 516,
+      "Entries": [
+        "Caster Flame\u002B16"
+      ]
+    },
+    {
+      "ID": 517,
+      "Entries": [
+        "Caster Flame\u002B17"
+      ]
+    },
+    {
+      "ID": 518,
+      "Entries": [
+        "Caster Flame\u002B18"
+      ]
+    },
+    {
+      "ID": 519,
+      "Entries": [
+        "Caster Flame\u002B19"
+      ]
+    },
+    {
+      "ID": 520,
+      "Entries": [
+        "Caster Flame\u002B20"
+      ]
+    },
+    {
+      "ID": 521,
+      "Entries": [
+        "Caster Flame\u002B21"
+      ]
+    },
+    {
+      "ID": 522,
+      "Entries": [
+        "Caster Flame\u002B22"
+      ]
+    },
+    {
+      "ID": 523,
+      "Entries": [
+        "Caster Flame\u002B23"
+      ]
+    },
+    {
+      "ID": 524,
+      "Entries": [
+        "Caster Flame\u002B24"
+      ]
+    },
+    {
+      "ID": 525,
+      "Entries": [
+        "Caster Flame\u002B25"
+      ]
+    },
+    {
+      "ID": 600,
+      "Entries": [
+        "Lightning"
+      ]
+    },
+    {
+      "ID": 601,
+      "Entries": [
+        "Lightning\u002B1"
+      ]
+    },
+    {
+      "ID": 602,
+      "Entries": [
+        "Lightning\u002B2"
+      ]
+    },
+    {
+      "ID": 603,
+      "Entries": [
+        "Lightning\u002B3"
+      ]
+    },
+    {
+      "ID": 604,
+      "Entries": [
+        "Lightning\u002B4"
+      ]
+    },
+    {
+      "ID": 605,
+      "Entries": [
+        "Lightning\u002B5"
+      ]
+    },
+    {
+      "ID": 606,
+      "Entries": [
+        "Lightning\u002B6"
+      ]
+    },
+    {
+      "ID": 607,
+      "Entries": [
+        "Lightning\u002B7"
+      ]
+    },
+    {
+      "ID": 608,
+      "Entries": [
+        "Lightning\u002B8"
+      ]
+    },
+    {
+      "ID": 609,
+      "Entries": [
+        "Lightning\u002B9"
+      ]
+    },
+    {
+      "ID": 610,
+      "Entries": [
+        "Lightning\u002B10"
+      ]
+    },
+    {
+      "ID": 611,
+      "Entries": [
+        "Lightning\u002B11"
+      ]
+    },
+    {
+      "ID": 612,
+      "Entries": [
+        "Lightning\u002B12"
+      ]
+    },
+    {
+      "ID": 613,
+      "Entries": [
+        "Lightning\u002B13"
+      ]
+    },
+    {
+      "ID": 614,
+      "Entries": [
+        "Lightning\u002B14"
+      ]
+    },
+    {
+      "ID": 615,
+      "Entries": [
+        "Lightning\u002B15"
+      ]
+    },
+    {
+      "ID": 616,
+      "Entries": [
+        "Lightning\u002B16"
+      ]
+    },
+    {
+      "ID": 617,
+      "Entries": [
+        "Lightning\u002B17"
+      ]
+    },
+    {
+      "ID": 618,
+      "Entries": [
+        "Lightning\u002B18"
+      ]
+    },
+    {
+      "ID": 619,
+      "Entries": [
+        "Lightning\u002B19"
+      ]
+    },
+    {
+      "ID": 620,
+      "Entries": [
+        "Lightning\u002B20"
+      ]
+    },
+    {
+      "ID": 621,
+      "Entries": [
+        "Lightning\u002B21"
+      ]
+    },
+    {
+      "ID": 622,
+      "Entries": [
+        "Lightning\u002B22"
+      ]
+    },
+    {
+      "ID": 623,
+      "Entries": [
+        "Lightning\u002B23"
+      ]
+    },
+    {
+      "ID": 624,
+      "Entries": [
+        "Lightning\u002B24"
+      ]
+    },
+    {
+      "ID": 625,
+      "Entries": [
+        "Lightning\u002B25"
+      ]
+    },
+    {
+      "ID": 700,
+      "Entries": [
+        "Sacred"
+      ]
+    },
+    {
+      "ID": 701,
+      "Entries": [
+        "Sacred\u002B1"
+      ]
+    },
+    {
+      "ID": 702,
+      "Entries": [
+        "Sacred\u002B2"
+      ]
+    },
+    {
+      "ID": 703,
+      "Entries": [
+        "Sacred\u002B3"
+      ]
+    },
+    {
+      "ID": 704,
+      "Entries": [
+        "Sacred\u002B4"
+      ]
+    },
+    {
+      "ID": 705,
+      "Entries": [
+        "Sacred\u002B5"
+      ]
+    },
+    {
+      "ID": 706,
+      "Entries": [
+        "Sacred\u002B6"
+      ]
+    },
+    {
+      "ID": 707,
+      "Entries": [
+        "Sacred\u002B7"
+      ]
+    },
+    {
+      "ID": 708,
+      "Entries": [
+        "Sacred\u002B8"
+      ]
+    },
+    {
+      "ID": 709,
+      "Entries": [
+        "Sacred\u002B9"
+      ]
+    },
+    {
+      "ID": 710,
+      "Entries": [
+        "Sacred\u002B10"
+      ]
+    },
+    {
+      "ID": 711,
+      "Entries": [
+        "Sacred\u002B11"
+      ]
+    },
+    {
+      "ID": 712,
+      "Entries": [
+        "Sacred\u002B12"
+      ]
+    },
+    {
+      "ID": 713,
+      "Entries": [
+        "Sacred\u002B13"
+      ]
+    },
+    {
+      "ID": 714,
+      "Entries": [
+        "Sacred\u002B14"
+      ]
+    },
+    {
+      "ID": 715,
+      "Entries": [
+        "Sacred\u002B15"
+      ]
+    },
+    {
+      "ID": 716,
+      "Entries": [
+        "Sacred\u002B16"
+      ]
+    },
+    {
+      "ID": 717,
+      "Entries": [
+        "Sacred\u002B17"
+      ]
+    },
+    {
+      "ID": 718,
+      "Entries": [
+        "Sacred\u002B18"
+      ]
+    },
+    {
+      "ID": 719,
+      "Entries": [
+        "Sacred\u002B19"
+      ]
+    },
+    {
+      "ID": 720,
+      "Entries": [
+        "Sacred\u002B20"
+      ]
+    },
+    {
+      "ID": 721,
+      "Entries": [
+        "Sacred\u002B21"
+      ]
+    },
+    {
+      "ID": 722,
+      "Entries": [
+        "Sacred\u002B22"
+      ]
+    },
+    {
+      "ID": 723,
+      "Entries": [
+        "Sacred\u002B23"
+      ]
+    },
+    {
+      "ID": 724,
+      "Entries": [
+        "Sacred\u002B24"
+      ]
+    },
+    {
+      "ID": 725,
+      "Entries": [
+        "Sacred\u002B25"
+      ]
+    },
+    {
+      "ID": 800,
+      "Entries": [
+        "Magic"
+      ]
+    },
+    {
+      "ID": 801,
+      "Entries": [
+        "Magic\u002B1"
+      ]
+    },
+    {
+      "ID": 802,
+      "Entries": [
+        "Magic\u002B2"
+      ]
+    },
+    {
+      "ID": 803,
+      "Entries": [
+        "Magic\u002B3"
+      ]
+    },
+    {
+      "ID": 804,
+      "Entries": [
+        "Magic\u002B4"
+      ]
+    },
+    {
+      "ID": 805,
+      "Entries": [
+        "Magic\u002B5"
+      ]
+    },
+    {
+      "ID": 806,
+      "Entries": [
+        "Magic\u002B6"
+      ]
+    },
+    {
+      "ID": 807,
+      "Entries": [
+        "Magic\u002B7"
+      ]
+    },
+    {
+      "ID": 808,
+      "Entries": [
+        "Magic\u002B8"
+      ]
+    },
+    {
+      "ID": 809,
+      "Entries": [
+        "Magic\u002B9"
+      ]
+    },
+    {
+      "ID": 810,
+      "Entries": [
+        "Magic\u002B10"
+      ]
+    },
+    {
+      "ID": 811,
+      "Entries": [
+        "Magic\u002B11"
+      ]
+    },
+    {
+      "ID": 812,
+      "Entries": [
+        "Magic\u002B12"
+      ]
+    },
+    {
+      "ID": 813,
+      "Entries": [
+        "Magic\u002B13"
+      ]
+    },
+    {
+      "ID": 814,
+      "Entries": [
+        "Magic\u002B14"
+      ]
+    },
+    {
+      "ID": 815,
+      "Entries": [
+        "Magic\u002B15"
+      ]
+    },
+    {
+      "ID": 816,
+      "Entries": [
+        "Magic\u002B16"
+      ]
+    },
+    {
+      "ID": 817,
+      "Entries": [
+        "Magic\u002B17"
+      ]
+    },
+    {
+      "ID": 818,
+      "Entries": [
+        "Magic\u002B18"
+      ]
+    },
+    {
+      "ID": 819,
+      "Entries": [
+        "Magic\u002B19"
+      ]
+    },
+    {
+      "ID": 820,
+      "Entries": [
+        "Magic\u002B20"
+      ]
+    },
+    {
+      "ID": 821,
+      "Entries": [
+        "Magic\u002B21"
+      ]
+    },
+    {
+      "ID": 822,
+      "Entries": [
+        "Magic\u002B22"
+      ]
+    },
+    {
+      "ID": 823,
+      "Entries": [
+        "Magic\u002B23"
+      ]
+    },
+    {
+      "ID": 824,
+      "Entries": [
+        "Magic\u002B24"
+      ]
+    },
+    {
+      "ID": 825,
+      "Entries": [
+        "Magic\u002B25"
+      ]
+    },
+    {
+      "ID": 900,
+      "Entries": [
+        "Frost"
+      ]
+    },
+    {
+      "ID": 901,
+      "Entries": [
+        "Frost\u002B1"
+      ]
+    },
+    {
+      "ID": 902,
+      "Entries": [
+        "Frost\u002B2"
+      ]
+    },
+    {
+      "ID": 903,
+      "Entries": [
+        "Frost\u002B3"
+      ]
+    },
+    {
+      "ID": 904,
+      "Entries": [
+        "Frost\u002B4"
+      ]
+    },
+    {
+      "ID": 905,
+      "Entries": [
+        "Frost\u002B5"
+      ]
+    },
+    {
+      "ID": 906,
+      "Entries": [
+        "Frost\u002B6"
+      ]
+    },
+    {
+      "ID": 907,
+      "Entries": [
+        "Frost\u002B7"
+      ]
+    },
+    {
+      "ID": 908,
+      "Entries": [
+        "Frost\u002B8"
+      ]
+    },
+    {
+      "ID": 909,
+      "Entries": [
+        "Frost\u002B9"
+      ]
+    },
+    {
+      "ID": 910,
+      "Entries": [
+        "Frost\u002B10"
+      ]
+    },
+    {
+      "ID": 911,
+      "Entries": [
+        "Frost\u002B11"
+      ]
+    },
+    {
+      "ID": 912,
+      "Entries": [
+        "Frost\u002B12"
+      ]
+    },
+    {
+      "ID": 913,
+      "Entries": [
+        "Frost\u002B13"
+      ]
+    },
+    {
+      "ID": 914,
+      "Entries": [
+        "Frost\u002B14"
+      ]
+    },
+    {
+      "ID": 915,
+      "Entries": [
+        "Frost\u002B15"
+      ]
+    },
+    {
+      "ID": 916,
+      "Entries": [
+        "Frost\u002B16"
+      ]
+    },
+    {
+      "ID": 917,
+      "Entries": [
+        "Frost\u002B17"
+      ]
+    },
+    {
+      "ID": 918,
+      "Entries": [
+        "Frost\u002B18"
+      ]
+    },
+    {
+      "ID": 919,
+      "Entries": [
+        "Frost\u002B19"
+      ]
+    },
+    {
+      "ID": 920,
+      "Entries": [
+        "Frost\u002B20"
+      ]
+    },
+    {
+      "ID": 921,
+      "Entries": [
+        "Frost\u002B21"
+      ]
+    },
+    {
+      "ID": 922,
+      "Entries": [
+        "Frost\u002B22"
+      ]
+    },
+    {
+      "ID": 923,
+      "Entries": [
+        "Frost\u002B23"
+      ]
+    },
+    {
+      "ID": 924,
+      "Entries": [
+        "Frost\u002B24"
+      ]
+    },
+    {
+      "ID": 925,
+      "Entries": [
+        "Frost\u002B25"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Poison"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Poison\u002B1"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Poison\u002B2"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Poison\u002B3"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "Poison\u002B4"
+      ]
+    },
+    {
+      "ID": 1005,
+      "Entries": [
+        "Poison\u002B5"
+      ]
+    },
+    {
+      "ID": 1006,
+      "Entries": [
+        "Poison\u002B6"
+      ]
+    },
+    {
+      "ID": 1007,
+      "Entries": [
+        "Poison\u002B7"
+      ]
+    },
+    {
+      "ID": 1008,
+      "Entries": [
+        "Poison\u002B8"
+      ]
+    },
+    {
+      "ID": 1009,
+      "Entries": [
+        "Poison\u002B9"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Poison\u002B10"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "Poison\u002B11"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "Poison\u002B12"
+      ]
+    },
+    {
+      "ID": 1013,
+      "Entries": [
+        "Poison\u002B13"
+      ]
+    },
+    {
+      "ID": 1014,
+      "Entries": [
+        "Poison\u002B14"
+      ]
+    },
+    {
+      "ID": 1015,
+      "Entries": [
+        "Poison\u002B15"
+      ]
+    },
+    {
+      "ID": 1016,
+      "Entries": [
+        "Poison\u002B16"
+      ]
+    },
+    {
+      "ID": 1017,
+      "Entries": [
+        "Poison\u002B17"
+      ]
+    },
+    {
+      "ID": 1018,
+      "Entries": [
+        "Poison\u002B18"
+      ]
+    },
+    {
+      "ID": 1019,
+      "Entries": [
+        "Poison\u002B19"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "Poison\u002B20"
+      ]
+    },
+    {
+      "ID": 1021,
+      "Entries": [
+        "Poison\u002B21"
+      ]
+    },
+    {
+      "ID": 1022,
+      "Entries": [
+        "Poison\u002B22"
+      ]
+    },
+    {
+      "ID": 1023,
+      "Entries": [
+        "Poison\u002B23"
+      ]
+    },
+    {
+      "ID": 1024,
+      "Entries": [
+        "Poison\u002B24"
+      ]
+    },
+    {
+      "ID": 1025,
+      "Entries": [
+        "Poison\u002B25"
+      ]
+    },
+    {
+      "ID": 1100,
+      "Entries": [
+        "Blood"
+      ]
+    },
+    {
+      "ID": 1101,
+      "Entries": [
+        "Blood\u002B1"
+      ]
+    },
+    {
+      "ID": 1102,
+      "Entries": [
+        "Blood\u002B2"
+      ]
+    },
+    {
+      "ID": 1103,
+      "Entries": [
+        "Blood\u002B3"
+      ]
+    },
+    {
+      "ID": 1104,
+      "Entries": [
+        "Blood\u002B4"
+      ]
+    },
+    {
+      "ID": 1105,
+      "Entries": [
+        "Blood\u002B5"
+      ]
+    },
+    {
+      "ID": 1106,
+      "Entries": [
+        "Blood\u002B6"
+      ]
+    },
+    {
+      "ID": 1107,
+      "Entries": [
+        "Blood\u002B7"
+      ]
+    },
+    {
+      "ID": 1108,
+      "Entries": [
+        "Blood\u002B8"
+      ]
+    },
+    {
+      "ID": 1109,
+      "Entries": [
+        "Blood\u002B9"
+      ]
+    },
+    {
+      "ID": 1110,
+      "Entries": [
+        "Blood\u002B10"
+      ]
+    },
+    {
+      "ID": 1111,
+      "Entries": [
+        "Blood\u002B11"
+      ]
+    },
+    {
+      "ID": 1112,
+      "Entries": [
+        "Blood\u002B12"
+      ]
+    },
+    {
+      "ID": 1113,
+      "Entries": [
+        "Blood\u002B13"
+      ]
+    },
+    {
+      "ID": 1114,
+      "Entries": [
+        "Blood\u002B14"
+      ]
+    },
+    {
+      "ID": 1115,
+      "Entries": [
+        "Blood\u002B15"
+      ]
+    },
+    {
+      "ID": 1116,
+      "Entries": [
+        "Blood\u002B16"
+      ]
+    },
+    {
+      "ID": 1117,
+      "Entries": [
+        "Blood\u002B17"
+      ]
+    },
+    {
+      "ID": 1118,
+      "Entries": [
+        "Blood\u002B18"
+      ]
+    },
+    {
+      "ID": 1119,
+      "Entries": [
+        "Blood\u002B19"
+      ]
+    },
+    {
+      "ID": 1120,
+      "Entries": [
+        "Blood\u002B20"
+      ]
+    },
+    {
+      "ID": 1121,
+      "Entries": [
+        "Blood\u002B21"
+      ]
+    },
+    {
+      "ID": 1122,
+      "Entries": [
+        "Blood\u002B22"
+      ]
+    },
+    {
+      "ID": 1123,
+      "Entries": [
+        "Blood\u002B23"
+      ]
+    },
+    {
+      "ID": 1124,
+      "Entries": [
+        "Blood\u002B24"
+      ]
+    },
+    {
+      "ID": 1125,
+      "Entries": [
+        "Blood\u002B25"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "Luck"
+      ]
+    },
+    {
+      "ID": 1201,
+      "Entries": [
+        "Luck\u002B1"
+      ]
+    },
+    {
+      "ID": 1202,
+      "Entries": [
+        "Luck\u002B2"
+      ]
+    },
+    {
+      "ID": 1203,
+      "Entries": [
+        "Luck\u002B3"
+      ]
+    },
+    {
+      "ID": 1204,
+      "Entries": [
+        "Luck\u002B4"
+      ]
+    },
+    {
+      "ID": 1205,
+      "Entries": [
+        "Luck\u002B5"
+      ]
+    },
+    {
+      "ID": 1206,
+      "Entries": [
+        "Luck\u002B6"
+      ]
+    },
+    {
+      "ID": 1207,
+      "Entries": [
+        "Luck\u002B7"
+      ]
+    },
+    {
+      "ID": 1208,
+      "Entries": [
+        "Luck\u002B8"
+      ]
+    },
+    {
+      "ID": 1209,
+      "Entries": [
+        "Luck\u002B9"
+      ]
+    },
+    {
+      "ID": 1210,
+      "Entries": [
+        "Luck\u002B10"
+      ]
+    },
+    {
+      "ID": 1211,
+      "Entries": [
+        "Luck\u002B11"
+      ]
+    },
+    {
+      "ID": 1212,
+      "Entries": [
+        "Luck\u002B12"
+      ]
+    },
+    {
+      "ID": 1213,
+      "Entries": [
+        "Luck\u002B13"
+      ]
+    },
+    {
+      "ID": 1214,
+      "Entries": [
+        "Luck\u002B14"
+      ]
+    },
+    {
+      "ID": 1215,
+      "Entries": [
+        "Luck\u002B15"
+      ]
+    },
+    {
+      "ID": 1216,
+      "Entries": [
+        "Luck\u002B16"
+      ]
+    },
+    {
+      "ID": 1217,
+      "Entries": [
+        "Luck\u002B17"
+      ]
+    },
+    {
+      "ID": 1218,
+      "Entries": [
+        "Luck\u002B18"
+      ]
+    },
+    {
+      "ID": 1219,
+      "Entries": [
+        "Luck\u002B19"
+      ]
+    },
+    {
+      "ID": 1220,
+      "Entries": [
+        "Luck\u002B20"
+      ]
+    },
+    {
+      "ID": 1221,
+      "Entries": [
+        "Luck\u002B21"
+      ]
+    },
+    {
+      "ID": 1222,
+      "Entries": [
+        "Luck\u002B22"
+      ]
+    },
+    {
+      "ID": 1223,
+      "Entries": [
+        "Luck\u002B23"
+      ]
+    },
+    {
+      "ID": 1224,
+      "Entries": [
+        "Luck\u002B24"
+      ]
+    },
+    {
+      "ID": 1225,
+      "Entries": [
+        "Luck\u002B25"
+      ]
+    },
+    {
+      "ID": 1600,
+      "Entries": [
+        "Hybrid Catalyst Upgrade"
+      ]
+    },
+    {
+      "ID": 1601,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 1602,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 1603,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 1604,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 1605,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 1606,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 1607,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 1608,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 1609,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 1610,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 1611,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B11"
+      ]
+    },
+    {
+      "ID": 1612,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B12"
+      ]
+    },
+    {
+      "ID": 1613,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B13"
+      ]
+    },
+    {
+      "ID": 1614,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B14"
+      ]
+    },
+    {
+      "ID": 1615,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B15"
+      ]
+    },
+    {
+      "ID": 1616,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B16"
+      ]
+    },
+    {
+      "ID": 1617,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B17"
+      ]
+    },
+    {
+      "ID": 1618,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B18"
+      ]
+    },
+    {
+      "ID": 1619,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B19"
+      ]
+    },
+    {
+      "ID": 1620,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B20"
+      ]
+    },
+    {
+      "ID": 1621,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B21"
+      ]
+    },
+    {
+      "ID": 1622,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B22"
+      ]
+    },
+    {
+      "ID": 1623,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B23"
+      ]
+    },
+    {
+      "ID": 1624,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B24"
+      ]
+    },
+    {
+      "ID": 1625,
+      "Entries": [
+        "Hybrid Catalyst Upgrade\u002B25"
+      ]
+    },
+    {
+      "ID": 1700,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)"
+      ]
+    },
+    {
+      "ID": 1701,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 1702,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 1703,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 1704,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 1705,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 1706,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 1707,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 1708,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 1709,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 1710,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 1711,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B11"
+      ]
+    },
+    {
+      "ID": 1712,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B12"
+      ]
+    },
+    {
+      "ID": 1713,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B13"
+      ]
+    },
+    {
+      "ID": 1714,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B14"
+      ]
+    },
+    {
+      "ID": 1715,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B15"
+      ]
+    },
+    {
+      "ID": 1716,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B16"
+      ]
+    },
+    {
+      "ID": 1717,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B17"
+      ]
+    },
+    {
+      "ID": 1718,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B18"
+      ]
+    },
+    {
+      "ID": 1719,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B19"
+      ]
+    },
+    {
+      "ID": 1720,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B20"
+      ]
+    },
+    {
+      "ID": 1721,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B21"
+      ]
+    },
+    {
+      "ID": 1722,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B22"
+      ]
+    },
+    {
+      "ID": 1723,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B23"
+      ]
+    },
+    {
+      "ID": 1724,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B24"
+      ]
+    },
+    {
+      "ID": 1725,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Early Bloomer)\u002B25"
+      ]
+    },
+    {
+      "ID": 1800,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)"
+      ]
+    },
+    {
+      "ID": 1801,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 1802,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 1803,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 1804,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 1805,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 1806,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 1807,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 1808,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 1809,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 1810,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 1811,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B11"
+      ]
+    },
+    {
+      "ID": 1812,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B12"
+      ]
+    },
+    {
+      "ID": 1813,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B13"
+      ]
+    },
+    {
+      "ID": 1814,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B14"
+      ]
+    },
+    {
+      "ID": 1815,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B15"
+      ]
+    },
+    {
+      "ID": 1816,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B16"
+      ]
+    },
+    {
+      "ID": 1817,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B17"
+      ]
+    },
+    {
+      "ID": 1818,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B18"
+      ]
+    },
+    {
+      "ID": 1819,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B19"
+      ]
+    },
+    {
+      "ID": 1820,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B20"
+      ]
+    },
+    {
+      "ID": 1821,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B21"
+      ]
+    },
+    {
+      "ID": 1822,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B22"
+      ]
+    },
+    {
+      "ID": 1823,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B23"
+      ]
+    },
+    {
+      "ID": 1824,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B24"
+      ]
+    },
+    {
+      "ID": 1825,
+      "Entries": [
+        "Hybrid Catalyst Upgrade (Late Bloomer)\u002B25"
+      ]
+    },
+    {
+      "ID": 1900,
+      "Entries": [
+        "Catalyst Upgrade"
+      ]
+    },
+    {
+      "ID": 1901,
+      "Entries": [
+        "Catalyst Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 1902,
+      "Entries": [
+        "Catalyst Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 1903,
+      "Entries": [
+        "Catalyst Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 1904,
+      "Entries": [
+        "Catalyst Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 1905,
+      "Entries": [
+        "Catalyst Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 1906,
+      "Entries": [
+        "Catalyst Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 1907,
+      "Entries": [
+        "Catalyst Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 1908,
+      "Entries": [
+        "Catalyst Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 1909,
+      "Entries": [
+        "Catalyst Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 1910,
+      "Entries": [
+        "Catalyst Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 1911,
+      "Entries": [
+        "Catalyst Upgrade\u002B11"
+      ]
+    },
+    {
+      "ID": 1912,
+      "Entries": [
+        "Catalyst Upgrade\u002B12"
+      ]
+    },
+    {
+      "ID": 1913,
+      "Entries": [
+        "Catalyst Upgrade\u002B13"
+      ]
+    },
+    {
+      "ID": 1914,
+      "Entries": [
+        "Catalyst Upgrade\u002B14"
+      ]
+    },
+    {
+      "ID": 1915,
+      "Entries": [
+        "Catalyst Upgrade\u002B15"
+      ]
+    },
+    {
+      "ID": 1916,
+      "Entries": [
+        "Catalyst Upgrade\u002B16"
+      ]
+    },
+    {
+      "ID": 1917,
+      "Entries": [
+        "Catalyst Upgrade\u002B17"
+      ]
+    },
+    {
+      "ID": 1918,
+      "Entries": [
+        "Catalyst Upgrade\u002B18"
+      ]
+    },
+    {
+      "ID": 1919,
+      "Entries": [
+        "Catalyst Upgrade\u002B19"
+      ]
+    },
+    {
+      "ID": 1920,
+      "Entries": [
+        "Catalyst Upgrade\u002B20"
+      ]
+    },
+    {
+      "ID": 1921,
+      "Entries": [
+        "Catalyst Upgrade\u002B21"
+      ]
+    },
+    {
+      "ID": 1922,
+      "Entries": [
+        "Catalyst Upgrade\u002B22"
+      ]
+    },
+    {
+      "ID": 1923,
+      "Entries": [
+        "Catalyst Upgrade\u002B23"
+      ]
+    },
+    {
+      "ID": 1924,
+      "Entries": [
+        "Catalyst Upgrade\u002B24"
+      ]
+    },
+    {
+      "ID": 1925,
+      "Entries": [
+        "Catalyst Upgrade\u002B25"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 2005,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 2006,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 2007,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 2008,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 2009,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 2011,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B11"
+      ]
+    },
+    {
+      "ID": 2012,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B12"
+      ]
+    },
+    {
+      "ID": 2013,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B13"
+      ]
+    },
+    {
+      "ID": 2014,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B14"
+      ]
+    },
+    {
+      "ID": 2015,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B15"
+      ]
+    },
+    {
+      "ID": 2016,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B16"
+      ]
+    },
+    {
+      "ID": 2017,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B17"
+      ]
+    },
+    {
+      "ID": 2018,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B18"
+      ]
+    },
+    {
+      "ID": 2019,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B19"
+      ]
+    },
+    {
+      "ID": 2020,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B20"
+      ]
+    },
+    {
+      "ID": 2021,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B21"
+      ]
+    },
+    {
+      "ID": 2022,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B22"
+      ]
+    },
+    {
+      "ID": 2023,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B23"
+      ]
+    },
+    {
+      "ID": 2024,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B24"
+      ]
+    },
+    {
+      "ID": 2025,
+      "Entries": [
+        "Catalyst Upgrade (Early Bloomer)\u002B25"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)"
+      ]
+    },
+    {
+      "ID": 2101,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 2102,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 2103,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 2104,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 2105,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 2106,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 2107,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 2108,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 2109,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 2110,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 2111,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B11"
+      ]
+    },
+    {
+      "ID": 2112,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B12"
+      ]
+    },
+    {
+      "ID": 2113,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B13"
+      ]
+    },
+    {
+      "ID": 2114,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B14"
+      ]
+    },
+    {
+      "ID": 2115,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B15"
+      ]
+    },
+    {
+      "ID": 2116,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B16"
+      ]
+    },
+    {
+      "ID": 2117,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B17"
+      ]
+    },
+    {
+      "ID": 2118,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B18"
+      ]
+    },
+    {
+      "ID": 2119,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B19"
+      ]
+    },
+    {
+      "ID": 2120,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B20"
+      ]
+    },
+    {
+      "ID": 2121,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B21"
+      ]
+    },
+    {
+      "ID": 2122,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B22"
+      ]
+    },
+    {
+      "ID": 2123,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B23"
+      ]
+    },
+    {
+      "ID": 2124,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B24"
+      ]
+    },
+    {
+      "ID": 2125,
+      "Entries": [
+        "Catalyst Upgrade (Late Bloomer)\u002B25"
+      ]
+    },
+    {
+      "ID": 2200,
+      "Entries": [
+        "Glowing Upgrade"
+      ]
+    },
+    {
+      "ID": 2201,
+      "Entries": [
+        "Glowing Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 2202,
+      "Entries": [
+        "Glowing Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 2203,
+      "Entries": [
+        "Glowing Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 2204,
+      "Entries": [
+        "Glowing Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 2205,
+      "Entries": [
+        "Glowing Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 2206,
+      "Entries": [
+        "Glowing Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 2207,
+      "Entries": [
+        "Glowing Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 2208,
+      "Entries": [
+        "Glowing Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 2209,
+      "Entries": [
+        "Glowing Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 2210,
+      "Entries": [
+        "Glowing Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 2400,
+      "Entries": [
+        "Catalyst Glowing Upgrade"
+      ]
+    },
+    {
+      "ID": 2401,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 2402,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 2403,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 2404,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 2405,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 2406,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 2407,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 2408,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 2409,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 2410,
+      "Entries": [
+        "Catalyst Glowing Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 2500,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)"
+      ]
+    },
+    {
+      "ID": 2501,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 2502,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 2503,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 2504,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 2505,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 2506,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 2507,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 2508,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 2509,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 2510,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Early Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 2600,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)"
+      ]
+    },
+    {
+      "ID": 2601,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 2602,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 2603,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 2604,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 2605,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 2606,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 2607,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 2608,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 2609,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 2610,
+      "Entries": [
+        "Catalyst Glowing Upgrade (Late Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 2700,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade"
+      ]
+    },
+    {
+      "ID": 2701,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 2702,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 2703,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 2704,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 2705,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 2706,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 2707,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 2708,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 2709,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 2710,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 2800,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)"
+      ]
+    },
+    {
+      "ID": 2801,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B1"
+      ]
+    },
+    {
+      "ID": 2802,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B2"
+      ]
+    },
+    {
+      "ID": 2803,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B3"
+      ]
+    },
+    {
+      "ID": 2804,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B4"
+      ]
+    },
+    {
+      "ID": 2805,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B5"
+      ]
+    },
+    {
+      "ID": 2806,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B6"
+      ]
+    },
+    {
+      "ID": 2807,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B7"
+      ]
+    },
+    {
+      "ID": 2808,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B8"
+      ]
+    },
+    {
+      "ID": 2809,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B9"
+      ]
+    },
+    {
+      "ID": 2810,
+      "Entries": [
+        "Hybrid Catalyst Glowing Upgrade (Late Bloomer)\u002B10"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "No Enhancement"
+      ]
+    },
+    {
+      "ID": 3100,
+      "Entries": [
+        "Crossbow"
+      ]
+    },
+    {
+      "ID": 3101,
+      "Entries": [
+        "Crossbow\u002B1"
+      ]
+    },
+    {
+      "ID": 3102,
+      "Entries": [
+        "Crossbow\u002B2"
+      ]
+    },
+    {
+      "ID": 3103,
+      "Entries": [
+        "Crossbow\u002B3"
+      ]
+    },
+    {
+      "ID": 3104,
+      "Entries": [
+        "Crossbow\u002B4"
+      ]
+    },
+    {
+      "ID": 3105,
+      "Entries": [
+        "Crossbow\u002B5"
+      ]
+    },
+    {
+      "ID": 3106,
+      "Entries": [
+        "Crossbow\u002B6"
+      ]
+    },
+    {
+      "ID": 3107,
+      "Entries": [
+        "Crossbow\u002B7"
+      ]
+    },
+    {
+      "ID": 3108,
+      "Entries": [
+        "Crossbow\u002B8"
+      ]
+    },
+    {
+      "ID": 3109,
+      "Entries": [
+        "Crossbow\u002B9"
+      ]
+    },
+    {
+      "ID": 3110,
+      "Entries": [
+        "Crossbow\u002B10"
+      ]
+    },
+    {
+      "ID": 3111,
+      "Entries": [
+        "Crossbow\u002B11"
+      ]
+    },
+    {
+      "ID": 3112,
+      "Entries": [
+        "Crossbow\u002B12"
+      ]
+    },
+    {
+      "ID": 3113,
+      "Entries": [
+        "Crossbow\u002B13"
+      ]
+    },
+    {
+      "ID": 3114,
+      "Entries": [
+        "Crossbow\u002B14"
+      ]
+    },
+    {
+      "ID": 3115,
+      "Entries": [
+        "Crossbow\u002B15"
+      ]
+    },
+    {
+      "ID": 3116,
+      "Entries": [
+        "Crossbow\u002B16"
+      ]
+    },
+    {
+      "ID": 3117,
+      "Entries": [
+        "Crossbow\u002B17"
+      ]
+    },
+    {
+      "ID": 3118,
+      "Entries": [
+        "Crossbow\u002B18"
+      ]
+    },
+    {
+      "ID": 3119,
+      "Entries": [
+        "Crossbow\u002B19"
+      ]
+    },
+    {
+      "ID": 3120,
+      "Entries": [
+        "Crossbow\u002B20"
+      ]
+    },
+    {
+      "ID": 3121,
+      "Entries": [
+        "Crossbow\u002B21"
+      ]
+    },
+    {
+      "ID": 3122,
+      "Entries": [
+        "Crossbow\u002B22"
+      ]
+    },
+    {
+      "ID": 3123,
+      "Entries": [
+        "Crossbow\u002B23"
+      ]
+    },
+    {
+      "ID": 3124,
+      "Entries": [
+        "Crossbow\u002B24"
+      ]
+    },
+    {
+      "ID": 3125,
+      "Entries": [
+        "Crossbow\u002B25"
+      ]
+    },
+    {
+      "ID": 3200,
+      "Entries": [
+        "Crossbow Glowing Upgrade"
+      ]
+    },
+    {
+      "ID": 3201,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 3202,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 3203,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 3204,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 3205,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 3206,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B6"
+      ]
+    },
+    {
+      "ID": 3207,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B7"
+      ]
+    },
+    {
+      "ID": 3208,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B8"
+      ]
+    },
+    {
+      "ID": 3209,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B9"
+      ]
+    },
+    {
+      "ID": 3210,
+      "Entries": [
+        "Crossbow Glowing Upgrade\u002B10"
+      ]
+    },
+    {
+      "ID": 3300,
+      "Entries": [
+        "Avelyn"
+      ]
+    },
+    {
+      "ID": 3301,
+      "Entries": [
+        "Avelyn\u002B1"
+      ]
+    },
+    {
+      "ID": 3302,
+      "Entries": [
+        "Avelyn\u002B2"
+      ]
+    },
+    {
+      "ID": 3303,
+      "Entries": [
+        "Avelyn\u002B3"
+      ]
+    },
+    {
+      "ID": 3304,
+      "Entries": [
+        "Avelyn\u002B4"
+      ]
+    },
+    {
+      "ID": 3305,
+      "Entries": [
+        "Avelyn\u002B5"
+      ]
+    },
+    {
+      "ID": 3306,
+      "Entries": [
+        "Avelyn\u002B6"
+      ]
+    },
+    {
+      "ID": 3307,
+      "Entries": [
+        "Avelyn\u002B7"
+      ]
+    },
+    {
+      "ID": 3308,
+      "Entries": [
+        "Avelyn\u002B8"
+      ]
+    },
+    {
+      "ID": 3309,
+      "Entries": [
+        "Avelyn\u002B9"
+      ]
+    },
+    {
+      "ID": 3310,
+      "Entries": [
+        "Avelyn\u002B10"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 4001,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 4002,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 4003,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 4004,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 4005,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 4006,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 4007,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 4008,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 4009,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Strength Hammer: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 4101,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 4102,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 4103,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 4104,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 4105,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 4106,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 4107,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 4108,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 4109,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 4110,
+      "Entries": [
+        "Quality Hammer: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 4500,
+      "Entries": [
+        "Scale Upgrade"
+      ]
+    },
+    {
+      "ID": 4501,
+      "Entries": [
+        "Scale Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 4502,
+      "Entries": [
+        "Scale Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 4503,
+      "Entries": [
+        "Scale Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 4504,
+      "Entries": [
+        "Scale Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 4505,
+      "Entries": [
+        "Scale Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 4600,
+      "Entries": [
+        "Glowing Upgrade"
+      ]
+    },
+    {
+      "ID": 4601,
+      "Entries": [
+        "Glowing Upgrade\u002B1"
+      ]
+    },
+    {
+      "ID": 4602,
+      "Entries": [
+        "Glowing Upgrade\u002B2"
+      ]
+    },
+    {
+      "ID": 4603,
+      "Entries": [
+        "Glowing Upgrade\u002B3"
+      ]
+    },
+    {
+      "ID": 4604,
+      "Entries": [
+        "Glowing Upgrade\u002B4"
+      ]
+    },
+    {
+      "ID": 4605,
+      "Entries": [
+        "Glowing Upgrade\u002B5"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 5001,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 5002,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 5003,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 5004,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 5005,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 5006,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 5007,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 5008,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 5009,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 5010,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 5011,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B11"
+      ]
+    },
+    {
+      "ID": 5012,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B12"
+      ]
+    },
+    {
+      "ID": 5013,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B13"
+      ]
+    },
+    {
+      "ID": 5014,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B14"
+      ]
+    },
+    {
+      "ID": 5015,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B15"
+      ]
+    },
+    {
+      "ID": 5016,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B16"
+      ]
+    },
+    {
+      "ID": 5017,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B17"
+      ]
+    },
+    {
+      "ID": 5018,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B18"
+      ]
+    },
+    {
+      "ID": 5019,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B19"
+      ]
+    },
+    {
+      "ID": 5020,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B20"
+      ]
+    },
+    {
+      "ID": 5021,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B21"
+      ]
+    },
+    {
+      "ID": 5022,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B22"
+      ]
+    },
+    {
+      "ID": 5023,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B23"
+      ]
+    },
+    {
+      "ID": 5024,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B24"
+      ]
+    },
+    {
+      "ID": 5025,
+      "Entries": [
+        "High Dexterity Scaling: Diminishing Returns Correction\u002B25"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Diminishing Strength Scaling"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B1"
+      ]
+    },
+    {
+      "ID": 6002,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B2"
+      ]
+    },
+    {
+      "ID": 6003,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B3"
+      ]
+    },
+    {
+      "ID": 6004,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B4"
+      ]
+    },
+    {
+      "ID": 6005,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B5"
+      ]
+    },
+    {
+      "ID": 6006,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B6"
+      ]
+    },
+    {
+      "ID": 6007,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B7"
+      ]
+    },
+    {
+      "ID": 6008,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B8"
+      ]
+    },
+    {
+      "ID": 6009,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B9"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B10"
+      ]
+    },
+    {
+      "ID": 6011,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B11"
+      ]
+    },
+    {
+      "ID": 6012,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B12"
+      ]
+    },
+    {
+      "ID": 6013,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B13"
+      ]
+    },
+    {
+      "ID": 6014,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B14"
+      ]
+    },
+    {
+      "ID": 6015,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B15"
+      ]
+    },
+    {
+      "ID": 6016,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B16"
+      ]
+    },
+    {
+      "ID": 6017,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B17"
+      ]
+    },
+    {
+      "ID": 6018,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B18"
+      ]
+    },
+    {
+      "ID": 6019,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B19"
+      ]
+    },
+    {
+      "ID": 6020,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B20"
+      ]
+    },
+    {
+      "ID": 6021,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B21"
+      ]
+    },
+    {
+      "ID": 6022,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B22"
+      ]
+    },
+    {
+      "ID": 6023,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B23"
+      ]
+    },
+    {
+      "ID": 6024,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B24"
+      ]
+    },
+    {
+      "ID": 6025,
+      "Entries": [
+        "Diminishing Strength Scaling\u002B25"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 6101,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 6102,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 6103,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 6104,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 6105,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 6106,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 6107,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 6108,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 6109,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 6110,
+      "Entries": [
+        "Quality Axe: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 6200,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 6201,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 6202,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 6203,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 6204,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 6205,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 6206,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 6207,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 6208,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 6209,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 6210,
+      "Entries": [
+        "Strength Axe: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 6300,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction"
+      ]
+    },
+    {
+      "ID": 6301,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B1"
+      ]
+    },
+    {
+      "ID": 6302,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B2"
+      ]
+    },
+    {
+      "ID": 6303,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B3"
+      ]
+    },
+    {
+      "ID": 6304,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B4"
+      ]
+    },
+    {
+      "ID": 6305,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B5"
+      ]
+    },
+    {
+      "ID": 6306,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B6"
+      ]
+    },
+    {
+      "ID": 6307,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B7"
+      ]
+    },
+    {
+      "ID": 6308,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B8"
+      ]
+    },
+    {
+      "ID": 6309,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B9"
+      ]
+    },
+    {
+      "ID": 6310,
+      "Entries": [
+        "Dexterity Axe: Diminishing Returns Correction\u002B10"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Quality Type"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "Quality Type\u002B1"
+      ]
+    },
+    {
+      "ID": 7002,
+      "Entries": [
+        "Quality Type\u002B2"
+      ]
+    },
+    {
+      "ID": 7003,
+      "Entries": [
+        "Quality Type\u002B3"
+      ]
+    },
+    {
+      "ID": 7004,
+      "Entries": [
+        "Quality Type\u002B4"
+      ]
+    },
+    {
+      "ID": 7005,
+      "Entries": [
+        "Quality Type\u002B5"
+      ]
+    },
+    {
+      "ID": 7006,
+      "Entries": [
+        "Quality Type\u002B6"
+      ]
+    },
+    {
+      "ID": 7007,
+      "Entries": [
+        "Quality Type\u002B7"
+      ]
+    },
+    {
+      "ID": 7008,
+      "Entries": [
+        "Quality Type\u002B8"
+      ]
+    },
+    {
+      "ID": 7009,
+      "Entries": [
+        "Quality Type\u002B9"
+      ]
+    },
+    {
+      "ID": 7010,
+      "Entries": [
+        "Quality Type\u002B10"
+      ]
+    },
+    {
+      "ID": 8000,
+      "Entries": [
+        "Shield (Large Increment)"
+      ]
+    },
+    {
+      "ID": 8001,
+      "Entries": [
+        "Shield (Large Increment)\u002B1"
+      ]
+    },
+    {
+      "ID": 8002,
+      "Entries": [
+        "Shield (Large Increment)\u002B2"
+      ]
+    },
+    {
+      "ID": 8003,
+      "Entries": [
+        "Shield (Large Increment)\u002B3"
+      ]
+    },
+    {
+      "ID": 8004,
+      "Entries": [
+        "Shield (Large Increment)\u002B4"
+      ]
+    },
+    {
+      "ID": 8005,
+      "Entries": [
+        "Shield (Large Increment)\u002B5"
+      ]
+    },
+    {
+      "ID": 8006,
+      "Entries": [
+        "Shield (Large Increment)\u002B6"
+      ]
+    },
+    {
+      "ID": 8007,
+      "Entries": [
+        "Shield (Large Increment)\u002B7"
+      ]
+    },
+    {
+      "ID": 8008,
+      "Entries": [
+        "Shield (Large Increment)\u002B8"
+      ]
+    },
+    {
+      "ID": 8009,
+      "Entries": [
+        "Shield (Large Increment)\u002B9"
+      ]
+    },
+    {
+      "ID": 8010,
+      "Entries": [
+        "Shield (Large Increment)\u002B10"
+      ]
+    },
+    {
+      "ID": 8011,
+      "Entries": [
+        "Shield (Large Increment)\u002B11"
+      ]
+    },
+    {
+      "ID": 8012,
+      "Entries": [
+        "Shield (Large Increment)\u002B12"
+      ]
+    },
+    {
+      "ID": 8013,
+      "Entries": [
+        "Shield (Large Increment)\u002B13"
+      ]
+    },
+    {
+      "ID": 8014,
+      "Entries": [
+        "Shield (Large Increment)\u002B14"
+      ]
+    },
+    {
+      "ID": 8015,
+      "Entries": [
+        "Shield (Large Increment)\u002B15"
+      ]
+    },
+    {
+      "ID": 8016,
+      "Entries": [
+        "Shield (Large Increment)\u002B16"
+      ]
+    },
+    {
+      "ID": 8017,
+      "Entries": [
+        "Shield (Large Increment)\u002B17"
+      ]
+    },
+    {
+      "ID": 8018,
+      "Entries": [
+        "Shield (Large Increment)\u002B18"
+      ]
+    },
+    {
+      "ID": 8019,
+      "Entries": [
+        "Shield (Large Increment)\u002B19"
+      ]
+    },
+    {
+      "ID": 8020,
+      "Entries": [
+        "Shield (Large Increment)\u002B20"
+      ]
+    },
+    {
+      "ID": 8021,
+      "Entries": [
+        "Shield (Large Increment)\u002B21"
+      ]
+    },
+    {
+      "ID": 8022,
+      "Entries": [
+        "Shield (Large Increment)\u002B22"
+      ]
+    },
+    {
+      "ID": 8023,
+      "Entries": [
+        "Shield (Large Increment)\u002B23"
+      ]
+    },
+    {
+      "ID": 8024,
+      "Entries": [
+        "Shield (Large Increment)\u002B24"
+      ]
+    },
+    {
+      "ID": 8025,
+      "Entries": [
+        "Shield (Large Increment)\u002B25"
+      ]
+    },
+    {
+      "ID": 8100,
+      "Entries": [
+        "Shield (Medium Increment)"
+      ]
+    },
+    {
+      "ID": 8101,
+      "Entries": [
+        "Shield (Medium Increment)\u002B1"
+      ]
+    },
+    {
+      "ID": 8102,
+      "Entries": [
+        "Shield (Medium Increment)\u002B2"
+      ]
+    },
+    {
+      "ID": 8103,
+      "Entries": [
+        "Shield (Medium Increment)\u002B3"
+      ]
+    },
+    {
+      "ID": 8104,
+      "Entries": [
+        "Shield (Medium Increment)\u002B4"
+      ]
+    },
+    {
+      "ID": 8105,
+      "Entries": [
+        "Shield (Medium Increment)\u002B5"
+      ]
+    },
+    {
+      "ID": 8106,
+      "Entries": [
+        "Shield (Medium Increment)\u002B6"
+      ]
+    },
+    {
+      "ID": 8107,
+      "Entries": [
+        "Shield (Medium Increment)\u002B7"
+      ]
+    },
+    {
+      "ID": 8108,
+      "Entries": [
+        "Shield (Medium Increment)\u002B8"
+      ]
+    },
+    {
+      "ID": 8109,
+      "Entries": [
+        "Shield (Medium Increment)\u002B9"
+      ]
+    },
+    {
+      "ID": 8110,
+      "Entries": [
+        "Shield (Medium Increment)\u002B10"
+      ]
+    },
+    {
+      "ID": 8111,
+      "Entries": [
+        "Shield (Medium Increment)\u002B11"
+      ]
+    },
+    {
+      "ID": 8112,
+      "Entries": [
+        "Shield (Medium Increment)\u002B12"
+      ]
+    },
+    {
+      "ID": 8113,
+      "Entries": [
+        "Shield (Medium Increment)\u002B13"
+      ]
+    },
+    {
+      "ID": 8114,
+      "Entries": [
+        "Shield (Medium Increment)\u002B14"
+      ]
+    },
+    {
+      "ID": 8115,
+      "Entries": [
+        "Shield (Medium Increment)\u002B15"
+      ]
+    },
+    {
+      "ID": 8116,
+      "Entries": [
+        "Shield (Medium Increment)\u002B16"
+      ]
+    },
+    {
+      "ID": 8117,
+      "Entries": [
+        "Shield (Medium Increment)\u002B17"
+      ]
+    },
+    {
+      "ID": 8118,
+      "Entries": [
+        "Shield (Medium Increment)\u002B18"
+      ]
+    },
+    {
+      "ID": 8119,
+      "Entries": [
+        "Shield (Medium Increment)\u002B19"
+      ]
+    },
+    {
+      "ID": 8120,
+      "Entries": [
+        "Shield (Medium Increment)\u002B20"
+      ]
+    },
+    {
+      "ID": 8121,
+      "Entries": [
+        "Shield (Medium Increment)\u002B21"
+      ]
+    },
+    {
+      "ID": 8122,
+      "Entries": [
+        "Shield (Medium Increment)\u002B22"
+      ]
+    },
+    {
+      "ID": 8123,
+      "Entries": [
+        "Shield (Medium Increment)\u002B23"
+      ]
+    },
+    {
+      "ID": 8124,
+      "Entries": [
+        "Shield (Medium Increment)\u002B24"
+      ]
+    },
+    {
+      "ID": 8125,
+      "Entries": [
+        "Shield (Medium Increment)\u002B25"
+      ]
+    },
+    {
+      "ID": 8200,
+      "Entries": [
+        "Shield (Small Increment)"
+      ]
+    },
+    {
+      "ID": 8201,
+      "Entries": [
+        "Shield (Small Increment)\u002B1"
+      ]
+    },
+    {
+      "ID": 8202,
+      "Entries": [
+        "Shield (Small Increment)\u002B2"
+      ]
+    },
+    {
+      "ID": 8203,
+      "Entries": [
+        "Shield (Small Increment)\u002B3"
+      ]
+    },
+    {
+      "ID": 8204,
+      "Entries": [
+        "Shield (Small Increment)\u002B4"
+      ]
+    },
+    {
+      "ID": 8205,
+      "Entries": [
+        "Shield (Small Increment)\u002B5"
+      ]
+    },
+    {
+      "ID": 8206,
+      "Entries": [
+        "Shield (Small Increment)\u002B6"
+      ]
+    },
+    {
+      "ID": 8207,
+      "Entries": [
+        "Shield (Small Increment)\u002B7"
+      ]
+    },
+    {
+      "ID": 8208,
+      "Entries": [
+        "Shield (Small Increment)\u002B8"
+      ]
+    },
+    {
+      "ID": 8209,
+      "Entries": [
+        "Shield (Small Increment)\u002B9"
+      ]
+    },
+    {
+      "ID": 8210,
+      "Entries": [
+        "Shield (Small Increment)\u002B10"
+      ]
+    },
+    {
+      "ID": 8211,
+      "Entries": [
+        "Shield (Small Increment)\u002B11"
+      ]
+    },
+    {
+      "ID": 8212,
+      "Entries": [
+        "Shield (Small Increment)\u002B12"
+      ]
+    },
+    {
+      "ID": 8213,
+      "Entries": [
+        "Shield (Small Increment)\u002B13"
+      ]
+    },
+    {
+      "ID": 8214,
+      "Entries": [
+        "Shield (Small Increment)\u002B14"
+      ]
+    },
+    {
+      "ID": 8215,
+      "Entries": [
+        "Shield (Small Increment)\u002B15"
+      ]
+    },
+    {
+      "ID": 8216,
+      "Entries": [
+        "Shield (Small Increment)\u002B16"
+      ]
+    },
+    {
+      "ID": 8217,
+      "Entries": [
+        "Shield (Small Increment)\u002B17"
+      ]
+    },
+    {
+      "ID": 8218,
+      "Entries": [
+        "Shield (Small Increment)\u002B18"
+      ]
+    },
+    {
+      "ID": 8219,
+      "Entries": [
+        "Shield (Small Increment)\u002B19"
+      ]
+    },
+    {
+      "ID": 8220,
+      "Entries": [
+        "Shield (Small Increment)\u002B20"
+      ]
+    },
+    {
+      "ID": 8221,
+      "Entries": [
+        "Shield (Small Increment)\u002B21"
+      ]
+    },
+    {
+      "ID": 8222,
+      "Entries": [
+        "Shield (Small Increment)\u002B22"
+      ]
+    },
+    {
+      "ID": 8223,
+      "Entries": [
+        "Shield (Small Increment)\u002B23"
+      ]
+    },
+    {
+      "ID": 8224,
+      "Entries": [
+        "Shield (Small Increment)\u002B24"
+      ]
+    },
+    {
+      "ID": 8225,
+      "Entries": [
+        "Shield (Small Increment)\u002B25"
+      ]
+    },
+    {
+      "ID": 8300,
+      "Entries": [
+        "Shield (Glowing Upgrade)"
+      ]
+    },
+    {
+      "ID": 8301,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B1"
+      ]
+    },
+    {
+      "ID": 8302,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B2"
+      ]
+    },
+    {
+      "ID": 8303,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B3"
+      ]
+    },
+    {
+      "ID": 8304,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B4"
+      ]
+    },
+    {
+      "ID": 8305,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B5"
+      ]
+    },
+    {
+      "ID": 8306,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B6"
+      ]
+    },
+    {
+      "ID": 8307,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B7"
+      ]
+    },
+    {
+      "ID": 8308,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B8"
+      ]
+    },
+    {
+      "ID": 8309,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B9"
+      ]
+    },
+    {
+      "ID": 8310,
+      "Entries": [
+        "Shield (Glowing Upgrade)\u002B10"
+      ]
+    },
+    {
+      "ID": 8500,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)"
+      ]
+    },
+    {
+      "ID": 8501,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B1"
+      ]
+    },
+    {
+      "ID": 8502,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B2"
+      ]
+    },
+    {
+      "ID": 8503,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B3"
+      ]
+    },
+    {
+      "ID": 8504,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B4"
+      ]
+    },
+    {
+      "ID": 8505,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B5"
+      ]
+    },
+    {
+      "ID": 8506,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B6"
+      ]
+    },
+    {
+      "ID": 8507,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B7"
+      ]
+    },
+    {
+      "ID": 8508,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B8"
+      ]
+    },
+    {
+      "ID": 8509,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B9"
+      ]
+    },
+    {
+      "ID": 8510,
+      "Entries": [
+        "Shield (Glowing Upgrade: Large Growth)\u002B10"
+      ]
+    },
+    {
+      "ID": 8600,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)"
+      ]
+    },
+    {
+      "ID": 8601,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B1"
+      ]
+    },
+    {
+      "ID": 8602,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B2"
+      ]
+    },
+    {
+      "ID": 8603,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B3"
+      ]
+    },
+    {
+      "ID": 8604,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B4"
+      ]
+    },
+    {
+      "ID": 8605,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B5"
+      ]
+    },
+    {
+      "ID": 8606,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B6"
+      ]
+    },
+    {
+      "ID": 8607,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B7"
+      ]
+    },
+    {
+      "ID": 8608,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B8"
+      ]
+    },
+    {
+      "ID": 8609,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B9"
+      ]
+    },
+    {
+      "ID": 8610,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B10"
+      ]
+    },
+    {
+      "ID": 8611,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B11"
+      ]
+    },
+    {
+      "ID": 8612,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B12"
+      ]
+    },
+    {
+      "ID": 8613,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B13"
+      ]
+    },
+    {
+      "ID": 8614,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B14"
+      ]
+    },
+    {
+      "ID": 8615,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B15"
+      ]
+    },
+    {
+      "ID": 8616,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B16"
+      ]
+    },
+    {
+      "ID": 8617,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B17"
+      ]
+    },
+    {
+      "ID": 8618,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B18"
+      ]
+    },
+    {
+      "ID": 8619,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B19"
+      ]
+    },
+    {
+      "ID": 8620,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B20"
+      ]
+    },
+    {
+      "ID": 8621,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B21"
+      ]
+    },
+    {
+      "ID": 8622,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B22"
+      ]
+    },
+    {
+      "ID": 8623,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B23"
+      ]
+    },
+    {
+      "ID": 8624,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B24"
+      ]
+    },
+    {
+      "ID": 8625,
+      "Entries": [
+        "Shield (Greatshield_Large Increment)\u002B25"
+      ]
+    },
+    {
+      "ID": 9000,
+      "Entries": [
+        "Shield (For Adjustment)"
+      ]
+    },
+    {
+      "ID": 9001,
+      "Entries": [
+        "Shield (For Adjustment)\u002B1"
+      ]
+    },
+    {
+      "ID": 9002,
+      "Entries": [
+        "Shield (For Adjustment)\u002B2"
+      ]
+    },
+    {
+      "ID": 9003,
+      "Entries": [
+        "Shield (For Adjustment)\u002B3"
+      ]
+    },
+    {
+      "ID": 9004,
+      "Entries": [
+        "Shield (For Adjustment)\u002B4"
+      ]
+    },
+    {
+      "ID": 9005,
+      "Entries": [
+        "Shield (For Adjustment)\u002B5"
+      ]
+    },
+    {
+      "ID": 9006,
+      "Entries": [
+        "Shield (For Adjustment)\u002B6"
+      ]
+    },
+    {
+      "ID": 9007,
+      "Entries": [
+        "Shield (For Adjustment)\u002B7"
+      ]
+    },
+    {
+      "ID": 9008,
+      "Entries": [
+        "Shield (For Adjustment)\u002B8"
+      ]
+    },
+    {
+      "ID": 9009,
+      "Entries": [
+        "Shield (For Adjustment)\u002B9"
+      ]
+    },
+    {
+      "ID": 9010,
+      "Entries": [
+        "Shield (For Adjustment)\u002B10"
+      ]
+    }
+  ]
+}

@@ -7,267 +7,267 @@
     {
       "Field": "BaseRec_mp",
       "Name": "Base FP Recovery",
-      "Description": ""
+      "Description": "Base FP recovery of the character."
     },
     {
       "Field": "BaseRec_sp",
       "Name": "Base SP Recovery",
-      "Description": ""
+      "Description": "Base stamina recovery of the character."
     },
     {
       "Field": "red_Falldam",
       "Name": "Fall Damage Dampen",
-      "Description": ""
+      "Description": "Damage reduction amount (%) that can serve as a cushion when being attacked from above by another character."
     },
     {
       "Field": "soul",
       "Name": "Starting Soul Count",
-      "Description": ""
+      "Description": "Amount of souls you have at the beginning."
     },
     {
       "Field": "equip_Wep_Right",
       "Name": "Right Weapon 1",
-      "Description": ""
+      "Description": "Weapon given and equipped in right-hand slot 1. An EquipParamWeapon ID, or an EquipParamCustomWeapon ID when Weapon Param Type - Right Primary is 1. -1 equips Unarmed."
     },
     {
       "Field": "equip_Subwep_Right",
       "Name": "Right Weapon 2",
-      "Description": ""
+      "Description": "Weapon given and equipped in right-hand slot 2. An EquipParamWeapon ID, or an EquipParamCustomWeapon ID when Weapon Param Type - Right Secondary is 1. -1 equips Unarmed."
     },
     {
       "Field": "equip_Wep_Left",
       "Name": "Left Weapon 1",
-      "Description": ""
+      "Description": "Weapon given and equipped in left-hand slot 1. An EquipParamWeapon ID, or an EquipParamCustomWeapon ID when Weapon Param Type - Left Primary is 1. -1 equips Unarmed."
     },
     {
       "Field": "equip_Subwep_Left",
       "Name": "Left Weapon 2",
-      "Description": ""
+      "Description": "Weapon given and equipped in left-hand slot 2. An EquipParamWeapon ID, or an EquipParamCustomWeapon ID when Weapon Param Type - Left Secondary is 1. -1 equips Unarmed."
     },
     {
       "Field": "equip_Helm",
       "Name": "Equipped Head",
-      "Description": ""
+      "Description": "Armor given and equipped in the head slot (EquipParamProtector ID). -1 equips the bare head piece (10000)."
     },
     {
       "Field": "equip_Armor",
       "Name": "Equipped Body",
-      "Description": ""
+      "Description": "Body armour the character starts with equipped. -1: none."
     },
     {
       "Field": "equip_Gaunt",
       "Name": "Equipped Arms",
-      "Description": ""
+      "Description": "Armor given and equipped in the arms slot (EquipParamProtector ID). -1 equips the bare arms piece (10200)."
     },
     {
       "Field": "equip_Leg",
       "Name": "Equipped Legs",
-      "Description": ""
+      "Description": "Armor given and equipped in the legs slot (EquipParamProtector ID). -1 equips the bare legs piece (10300)."
     },
     {
       "Field": "equip_Arrow",
       "Name": "Arrow Slot 1",
-      "Description": ""
+      "Description": "Arrows given and equipped in arrow slot 1 (EquipParamWeapon ID), with the count from Arrow Primary Count. Nothing is equipped unless both the ID and the count are above 0."
     },
     {
       "Field": "equip_Bolt",
       "Name": "Bolt Slot 1",
-      "Description": ""
+      "Description": "Bolts given and equipped in bolt slot 1 (EquipParamWeapon ID), with the count from Bolt Primary Count. Nothing is equipped unless both the ID and the count are above 0."
     },
     {
       "Field": "equip_SubArrow",
       "Name": "Arrow Slot 2",
-      "Description": ""
+      "Description": "Arrows given and equipped in arrow slot 2 (EquipParamWeapon ID), with the count from Arrow Secondary Count. Nothing is equipped unless both the ID and the count are above 0."
     },
     {
       "Field": "equip_SubBolt",
       "Name": "Bolt Slot 2",
-      "Description": ""
+      "Description": "Bolts given and equipped in bolt slot 2 (EquipParamWeapon ID), with the count from Bolt Secondary Count. Nothing is equipped unless both the ID and the count are above 0."
     },
     {
       "Field": "equip_Accessory1",
       "Name": "Ring Slot 1",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 1. -1: none."
     },
     {
       "Field": "equip_Accessory2",
       "Name": "Ring Slot 2",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 2. -1: none."
     },
     {
       "Field": "equip_Accessory3",
       "Name": "Ring Slot 3",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 3. -1: none."
     },
     {
       "Field": "equip_Accessory4",
       "Name": "Ring Slot 4",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 4. -1: none."
     },
     {
       "Field": "equip_Accessory5",
       "Name": "Covenant Slot",
-      "Description": ""
+      "Description": "Covenant item equipped in the covenant slot. -1: none."
     },
     {
       "Field": "Equip_Skill_01",
       "Name": "Equipped Skill 1",
-      "Description": ""
+      "Description": "Skill equipped in slot 1."
     },
     {
       "Field": "Equip_Skill_02",
       "Name": "Equipped Skill 2",
-      "Description": ""
+      "Description": "Skill equipped in slot 2."
     },
     {
       "Field": "Equip_Skill_03",
       "Name": "Equipped Skill 3",
-      "Description": ""
+      "Description": "Skill equipped in slot 3."
     },
     {
       "Field": "equip_Spell_01",
       "Name": "Spell 1",
-      "Description": ""
+      "Description": "Spell placed in memory slot 1 (Magic ID); on a new character it is also added to the inventory. This slot's spell starts selected. -1: none."
     },
     {
       "Field": "equip_Spell_02",
       "Name": "Spell 2",
-      "Description": ""
+      "Description": "Spell placed in memory slot 2 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "equip_Spell_03",
       "Name": "Spell 3",
-      "Description": ""
+      "Description": "Spell placed in memory slot 3 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "equip_Spell_04",
       "Name": "Spell 4",
-      "Description": ""
+      "Description": "Spell placed in memory slot 4 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "equip_Spell_05",
       "Name": "Spell 5",
-      "Description": ""
+      "Description": "Spell placed in memory slot 5 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "equip_Spell_06",
       "Name": "Spell 6",
-      "Description": ""
+      "Description": "Spell placed in memory slot 6 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "equip_Spell_07",
       "Name": "Spell 7",
-      "Description": ""
+      "Description": "Spell placed in memory slot 7 (Magic ID); on a new character it is also added to the inventory. -1: none."
     },
     {
       "Field": "Item_01",
       "Name": "Item 1",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 1 Amount. -1: none."
     },
     {
       "Field": "Item_02",
       "Name": "Item 2",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 2 Amount. -1: none."
     },
     {
       "Field": "Item_03",
       "Name": "Item 3",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 3 Amount. -1: none."
     },
     {
       "Field": "Item_04",
       "Name": "Item 4",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 4 Amount. -1: none."
     },
     {
       "Field": "Item_05",
       "Name": "Item 5",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 5 Amount. -1: none."
     },
     {
       "Field": "Item_06",
       "Name": "Item 6",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 6 Amount. -1: none."
     },
     {
       "Field": "Item_07",
       "Name": "Item 7",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 7 Amount. -1: none."
     },
     {
       "Field": "Item_08",
       "Name": "Item 8",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 8 Amount. -1: none."
     },
     {
       "Field": "Item_09",
       "Name": "Item 9",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 9 Amount. -1: none."
     },
     {
       "Field": "Item_10",
       "Name": "Item 10",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 10 Amount. -1: none."
     },
     {
       "Field": "npcPlayerFaceGenId",
       "Name": "Face Param ID",
-      "Description": ""
+      "Description": "FaceParam row applied as the character's face. 0 or -1 keeps the current face: the class rows use -1, so the face made in character creation stays. The face preset rows (3100+) point to their own FaceParam rows."
     },
     {
       "Field": "npcPlayerThinkId",
       "Name": "NPC Player - Think ID",
-      "Description": ""
+      "Description": "The NPC Think ID to use for NPC players that use this row. No affect on players."
     },
     {
       "Field": "baseHp",
       "Name": "Base HP",
-      "Description": ""
+      "Description": "Base HP value. The actual HP is adjusted by the stat formulas."
     },
     {
       "Field": "baseMp",
       "Name": "Base FP",
-      "Description": ""
+      "Description": "Base FP value. The actual FP is adjusted by the stat formulas."
     },
     {
       "Field": "baseSp",
       "Name": "Base Stamina",
-      "Description": ""
+      "Description": "Base stamina value. The actual stamina is adjusted by the stat formulas."
     },
     {
       "Field": "arrowNum",
       "Name": "Slot 1 Arrow Amount",
-      "Description": ""
+      "Description": "Number of arrows given for Arrow Slot 1."
     },
     {
       "Field": "boltNum",
       "Name": "Slot 1 Bolt Amount",
-      "Description": ""
+      "Description": "Number of bolts given for Bolt Slot 1."
     },
     {
       "Field": "subArrowNum",
       "Name": "Slot 2 Arrow Amount",
-      "Description": ""
+      "Description": "Number of arrows given for Arrow Slot 2."
     },
     {
       "Field": "subBoltNum",
       "Name": "Slot 2 Bolt Amount",
-      "Description": ""
+      "Description": "Number of bolts given for Bolt Slot 2."
     },
     {
       "Field": "QWC_sb",
       "Name": "QWC SB",
-      "Description": ""
+      "Description": "Basic QWC value (Sword-Bow)"
     },
     {
       "Field": "QWC_mw",
       "Name": "QWC MW",
-      "Description": ""
+      "Description": "Basic QWC value (Mace-Wand)"
     },
     {
       "Field": "QWC_cd",
       "Name": "QWC CD",
-      "Description": ""
+      "Description": "Basic QWC value (Understanding-Diffusion)"
     },
     {
       "Field": "soulLvl",
@@ -317,7 +317,7 @@
     {
       "Field": "baseHeroPoint",
       "Name": "Humanity",
-      "Description": "Unused in vanilla, but still functional"
+      "Description": "Starting Humanity. Still functional, even though no starting class uses it."
     },
     {
       "Field": "baseDurability",
@@ -327,192 +327,192 @@
     {
       "Field": "itemNum_01",
       "Name": "Item 1 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 1 to give. 0 gives none."
     },
     {
       "Field": "itemNum_02",
       "Name": "Item 2 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 2 to give. 0 gives none."
     },
     {
       "Field": "itemNum_03",
       "Name": "Item 3 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 3 to give. 0 gives none."
     },
     {
       "Field": "itemNum_04",
       "Name": "Item 4 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 4 to give. 0 gives none."
     },
     {
       "Field": "itemNum_05",
       "Name": "Item 5 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 5 to give. 0 gives none."
     },
     {
       "Field": "itemNum_06",
       "Name": "Item 6 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 6 to give. 0 gives none."
     },
     {
       "Field": "itemNum_07",
       "Name": "Item 7 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 7 to give. 0 gives none."
     },
     {
       "Field": "itemNum_08",
       "Name": "Item 8 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 8 to give. 0 gives none."
     },
     {
       "Field": "itemNum_09",
       "Name": "Item 9 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 9 to give. 0 gives none."
     },
     {
       "Field": "itemNum_10",
       "Name": "Item 10 Amount",
-      "Description": ""
+      "Description": "How many of Quick Item: Slot 10 to give. 0 gives none."
     },
     {
       "Field": "bodyScaleHead",
       "Name": "Head Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the head."
     },
     {
       "Field": "bodyScaleBreast",
       "Name": "Breast Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the chest."
     },
     {
       "Field": "BodyScaleAbdomen",
       "Name": "Abdomen Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the abdomen."
     },
     {
       "Field": "BodyScaleArm",
       "Name": "Arm Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the arms."
     },
     {
       "Field": "BodyScaleLeg",
       "Name": "Leg Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the legs."
     },
     {
       "Field": "gestureid0",
       "Name": "Gesture ID 0",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 0."
     },
     {
       "Field": "gestureid1",
       "Name": "Gesture ID 1",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 1."
     },
     {
       "Field": "gestureid2",
       "Name": "Gesture ID 2",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 2."
     },
     {
       "Field": "gestureid3",
       "Name": "Gesture ID 3",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 3."
     },
     {
       "Field": "gestureid4",
       "Name": "Gesture ID 4",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 4."
     },
     {
       "Field": "gestureid5",
       "Name": "Gesture ID 5",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 5."
     },
     {
       "Field": "gestureid6",
       "Name": "Gesture ID 6",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 6."
     },
     {
       "Field": "npcPlayerType",
       "Name": "NPC Player - Type",
-      "Description": ""
+      "Description": "Sets the character type an NPC player is spawned as: 0 is the default, 1–3 pick other types."
     },
     {
       "Field": "npcPlayerDrawType",
       "Name": "NPC Player - Draw Type",
-      "Description": ""
+      "Description": "The character draw type used by non-player characters."
     },
     {
       "Field": "NpcPlayerSex",
-      "Name": "NPC Gender",
-      "Description": ""
+      "Name": "NPC Body Type",
+      "Description": "Body type of the NPC player character: Body Type A or B."
     },
     {
       "Field": "vowType",
       "Name": "Covenant Type",
-      "Description": ""
+      "Description": "Covenant the character starts in (0: none)."
     },
     {
       "Field": "VoiceType",
       "Name": "Voice Type",
-      "Description": ""
+      "Description": "Voice type used by the NPC player character."
     },
     {
       "Field": "unknown_0xe7",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused Byte",
+      "Description": "Not read by the game. 255 on rows 3500 and 3501, 0 elsewhere."
     },
     {
       "Field": "equip_Wep_Right_GenId",
       "Name": "Right Weapon 1 Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Subwep_Right_GenId",
       "Name": "Right Weapon 2 Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Wep_Left_GenId",
       "Name": "Left Weapon 1 Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Subwep_Left_GenId",
       "Name": "Left Weapon 2 Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Helm_GenId",
       "Name": "Equipped Head Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Armor_GenId",
       "Name": "Equipped Body Gen ID",
-      "Description": ""
+      "Description": "Protector generation row for the equipped body armour. -1: none."
     },
     {
       "Field": "equip_Gaunt_GenId",
       "Name": "Equipped Arms Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Leg_GenId",
       "Name": "Equipped Legs Gen ID",
-      "Description": ""
+      "Description": "Weapon generation ID."
     },
     {
       "Field": "equip_Wep_Body_GenId",
       "Name": "Right Weapon 3",
-      "Description": ""
+      "Description": "Weapon in the third right-hand weapon slot. -1: none."
     },
     {
       "Field": "SecondaryItem_01",
       "Name": "Left Weapon 3",
-      "Description": ""
+      "Description": "Weapon in the third left-hand weapon slot. -1: none."
     },
     {
       "Field": "SecondaryItem_02",
@@ -522,27 +522,27 @@
     {
       "Field": "SecondaryItem_03",
       "Name": "Pouch Item 1",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 1. The amount is set by Pouch Item 1 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_04",
       "Name": "Pouch Item 2",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 2. The amount is set by Pouch Item 2 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_05",
       "Name": "Pouch Item 3",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 3. The amount is set by Pouch Item 3 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_06",
       "Name": "Pouch Item 4",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 4. The amount is set by Pouch Item 4 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_07",
       "Name": "Pouch Item 5",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 5. The amount is set by Pouch Item 5 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_08",
@@ -552,27 +552,27 @@
     {
       "Field": "secondaryItemNum_01",
       "Name": "Pouch Item 1 Amount",
-      "Description": ""
+      "Description": "How many of Pouch Item: Slot 1 to give. 0 gives none."
     },
     {
       "Field": "secondaryItemNum_02",
       "Name": "Pouch Item 2 Amount",
-      "Description": ""
+      "Description": "How many of Pouch Item: Slot 2 to give. 0 gives none."
     },
     {
       "Field": "secondaryItemNum_03",
       "Name": "Pouch Item 3 Amount",
-      "Description": ""
+      "Description": "How many of Pouch Item: Slot 3 to give. 0 gives none."
     },
     {
       "Field": "secondaryItemNum_04",
       "Name": "Pouch Item 4 Amount",
-      "Description": ""
+      "Description": "How many of Pouch Item: Slot 4 to give. 0 gives none."
     },
     {
       "Field": "secondaryItemNum_05",
       "Name": "Pouch Item 5 Amount",
-      "Description": ""
+      "Description": "How many of Pouch Item: Slot 5 to give. 0 gives none."
     },
     {
       "Field": "secondaryItemNum_06",
@@ -582,12 +582,12 @@
     {
       "Field": "secondaryItemNum_07",
       "Name": "Starting Estus Flasks",
-      "Description": ""
+      "Description": "Number of Estus Flask charges the character starts with."
     },
     {
       "Field": "secondaryItemNum_08",
       "Name": "Starting Ashen Estus Flasks",
-      "Description": ""
+      "Description": "Number of Ashen Estus Flask charges the character starts with."
     },
     {
       "Field": "pad2",

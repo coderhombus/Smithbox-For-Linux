@@ -2,12 +2,12 @@
   "Param": "WORLD_MAP_POINT_PARAM_ST",
   "Type": "WORLD_MAP_POINT_PARAM_ST",
   "Name": "WORLD_MAP_POINT_PARAM_ST",
-  "Description": "",
+  "Description": "A point on the world map: a pin with an icon and up to 8 texts (place or NPC names). Rows are also the targets of MSB map-point regions (entering one sets the area name and the BGM) and of the event command that opens a map point.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Parameters marked with  are excluded in the NT version package."
+      "Description": "Marks rows left out of the Network Test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -21,88 +21,43 @@
     },
     {
       "Field": "eventFlagId0",
-      "Name": "Event Flag ID: 0",
-      "Description": ""
+      "Name": "Unlock Event Flag",
+      "Description": "The pin is shown only while this flag is on; the game turns it on when the point is discovered (its linked point record is marked found). 0: no condition."
     },
     {
       "Field": "eventFlagId1",
-      "Name": "Event Flag ID: 0",
-      "Description": ""
+      "Name": "Display Condition Event Flag",
+      "Description": "The pin is shown only while this flag is also on. 0: no condition."
     },
     {
       "Field": "eventFlagId5",
-      "Name": "Event Flag ID: 5",
-      "Description": ""
+      "Name": "Hide Event Flag",
+      "Description": "The pin is hidden while this flag is on. 0: no condition."
     },
     {
-      "Field": "isAreaIcon",
-      "Name": "Is Area Icon",
-      "Description": "Is it an icon that represents a range? Same size as the map"
-    },
-    {
-      "Field": "isOverrideDistViewMarkPos",
-      "Name": "Overwrite Coordinates when Distant View Marker",
-      "Description": "Whether to overwrite the coordinates when using it as a distant view marker"
-    },
-    {
-      "Field": "isEnableNoText",
-      "Name": "Enable with No Text",
-      "Description": "Do you want to display it even when there is no text? Basically, points are not displayed without text. Display without text when this flag is enabled"
-    },
-    {
-      "Field": "unknown_10_3",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_10_4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_10_5",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_10_6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_10_7",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "areaNo_forDistViewMark",
-      "Name": "Distant View Marker - Map Area",
-      "Description": "AA part of mAA_BB_CC_DD"
-    },
-    {
-      "Field": "gridXNo_forDistViewMark",
-      "Name": "Distant View Marker - Map Block",
-      "Description": "BB part of mAA_BB_CC_DD"
-    },
-    {
-      "Field": "gridZNo_forDistViewMark",
-      "Name": "Distant View Marker - Map Region",
-      "Description": "CC part of mAA_BB_CC_DD"
+      "Field": "linkedPointId",
+      "Name": "Linked Map Point ID",
+      "Description": "ID of the map's point record this pin belongs to. When that record exists, its icon overrides and flags are used for the pin; when it is marked found, Event Flag ID 0 is turned on. Below 0 (or 0): none."
     },
     {
       "Field": "worldMapPointIconId",
       "Name": "World Map Point Icon ID",
-      "Description": ""
+      "Description": "Main icon of the pin: a WorldMapPointIconParam row (1 Grace, 16 Field Boss...). A linked site's main icon replaces it. 0: none."
+    },
+    {
+      "Field": "worldMapPointIconId2",
+      "Name": "World Map Point Icon ID 2",
+      "Description": "Second icon of the pin, set up together with the main icon: a WorldMapPointIconParam row. A linked site's second icon replaces it. 0: none."
     },
     {
       "Field": "dispMask00",
       "Name": "Display Mask M00",
-      "Description": "Whether to display with M00"
+      "Description": "The point appears on the surface world map (M00)."
     },
     {
       "Field": "dispMask01",
-      "Name": "Display Mask M01",
-      "Description": "Whether to display with M01"
+      "Name": "Show on Underground Map (M01)",
+      "Description": "The point appears on the underground map (M01)."
     },
     {
       "Field": "pad2_0",
@@ -116,23 +71,23 @@
     },
     {
       "Field": "distViewIconId",
-      "Name": "Distant View - Icon ID",
-      "Description": "Icon ID when distant view is found"
+      "Name": "Distant View Icon ID",
+      "Description": "Icon shown instead of Icon ID while the point is open only through its Distant View event flag (its Open flag is still off)."
     },
     {
       "Field": "areaNo",
       "Name": "Map Area",
-      "Description": "AA part of mAA_BB_CC_DD"
+      "Description": "AA part of the map tile mAA_BB_CC_00 that the position is relative to."
     },
     {
       "Field": "gridXNo",
-      "Name": "Map Block",
-      "Description": "BB part of mAA_BB_CC_DD"
+      "Name": "Map Block X",
+      "Description": "BB part of the map tile that the position is relative to."
     },
     {
       "Field": "gridZNo",
-      "Name": "Map Region",
-      "Description": "CC part of mAA_BB_CC_DD"
+      "Name": "Map Block Z",
+      "Description": "CC part of the map tile that the position is relative to."
     },
     {
       "Field": "pad",
@@ -142,27 +97,27 @@
     {
       "Field": "posX",
       "Name": "Map Coordinate: X",
-      "Description": "X coordinate"
+      "Description": "X position of the pin, relative to the map tile."
     },
     {
       "Field": "posY",
       "Name": "Map Coordinate: Y",
-      "Description": "Y coordinate (not used)"
+      "Description": "Y (height) position of the pin, relative to the map tile."
     },
     {
       "Field": "posZ",
       "Name": "Map Coordinate: Z",
-      "Description": "Z coordinate"
+      "Description": "Z position of the pin, relative to the map tile."
     },
     {
       "Field": "detailIcon1",
       "Name": "Detail Icon ID: 1",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "detailIcon2",
       "Name": "Detail Icon ID: 2",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_30",
@@ -186,13 +141,13 @@
     },
     {
       "Field": "unknown_3E",
-      "Name": "",
-      "Description": ""
+      "Name": "Sub Icon 1 - Icon ID",
+      "Description": "Extra icon added to the pin (same IDs as World Map Point Icon ID), paired with Event Flag ID 2 as its condition. 0: none."
     },
     {
       "Field": "unknown_40",
-      "Name": "",
-      "Description": ""
+      "Name": "Sub Icon 2 - Icon ID",
+      "Description": "Second extra icon on the pin (same IDs as World Map Point Icon ID), paired with Event Flag ID 3 as its condition. 0: none."
     },
     {
       "Field": "unknown_42",
@@ -201,18 +156,18 @@
     },
     {
       "Field": "eventFlagId2",
-      "Name": "Event Flag ID: 2",
-      "Description": ""
+      "Name": "Sub Icon 1 - Event Flag ID",
+      "Description": "Condition flag of Sub Icon 1. 0: none."
     },
     {
       "Field": "eventFlagId3",
-      "Name": "Event Flag ID: 3",
-      "Description": ""
+      "Name": "Sub Icon 2 - Event Flag ID",
+      "Description": "Condition flag of Sub Icon 2. 0: none."
     },
     {
       "Field": "eventFlagId4",
-      "Name": "Event Flag ID: 4",
-      "Description": ""
+      "Name": "Area Icon Event Flag",
+      "Description": "The pin's area icon is shown only while this flag is on. 0: always shown."
     },
     {
       "Field": "unknown_50",
@@ -222,10 +177,25 @@
     {
       "Field": "variationIconId",
       "Name": "Variation Icon ID",
-      "Description": ""
+      "Description": "Variation icon of the pin (same IDs as SmallBaseMapVariationParam Variation Icon ID). A placed site's variation icon replaces it. 0: none."
     },
     {
       "Field": "unknown_56",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "stateIconFlag1",
+      "Name": "State Icon 1 - Flag",
+      "Description": "Set: when State Icon 1 becomes the pin's current state (its event flag turns on), the pin is shown on the map; clear: its shown state is cleared at that moment (unless something else shows it). A linked site's World Map Point Icon Flag: 2 also sets it."
+    },
+    {
+      "Field": "stateIconFlag2",
+      "Name": "State Icon 2 - Flag",
+      "Description": "As State Icon 1 - Flag, for State Icon 2. A linked site's World Map Point Icon Flag: 3 also sets it."
+    },
+    {
+      "Field": "pad57",
       "Name": "",
       "Description": ""
     },
@@ -241,38 +211,43 @@
     },
     {
       "Field": "unknown_5C",
-      "Name": "",
-      "Description": ""
+      "Name": "State Icon 1 - Icon ID",
+      "Description": "Icon added to the pin's second icon list together with Event Flag ID 6 (both must be set); the linked point record can replace it. 0: none."
     },
     {
       "Field": "unknown_5E",
-      "Name": "",
-      "Description": ""
+      "Name": "State Icon 2 - Icon ID",
+      "Description": "Icon added to the pin's second icon list together with Event Flag ID 7 (both must be set); the linked point record can replace it. 0: none."
     },
     {
       "Field": "eventFlagId6",
-      "Name": "Event Flag ID: 6",
-      "Description": ""
+      "Name": "State Icon 1 - Event Flag ID",
+      "Description": "Condition flag of State Icon 1 (both must be set for the icon to show). 0: none."
     },
     {
       "Field": "eventFlagId7",
-      "Name": "Event Flag ID: 7",
-      "Description": ""
+      "Name": "State Icon 2 - Event Flag ID",
+      "Description": "Condition flag of State Icon 2 (both must be set for the icon to show). 0: none."
     },
     {
-      "Field": "unk_00",
-      "Name": "",
-      "Description": ""
+      "Field": "missingIconId",
+      "Name": "Missing Icon ID",
+      "Description": "Icon the pin shows while the point is missing (Missing Event Flag on): a WorldMapPointIconParam row. A linked site's SmallBaseAndSpotDefine Missing Icon ID replaces it. 0: none."
+    },
+    {
+      "Field": "subIconId3",
+      "Name": "Sub Icon 3 - Icon ID",
+      "Description": "Third extra icon on the pin (same IDs as World Map Point Icon ID), paired with the event flag that follows as its condition. 0: none."
     },
     {
       "Field": "eventFlagId8",
-      "Name": "Event Flag ID: 8",
-      "Description": ""
+      "Name": "Missing Event Flag",
+      "Description": "While this flag is on the point counts as missing. In one game mode the game turns it on for every point when the map points are unlocked. 0: none."
     },
     {
       "Field": "fh_unknown_00",
-      "Name": "Event Flag ID: 9",
-      "Description": ""
+      "Name": "Sub Icon 3 - Event Flag ID",
+      "Description": "Condition flag for Sub Icon 3."
     },
     {
       "Field": "fh_unknown_01",

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <fogBeginZ />
+    <fogEndZ />
+    <degRotZ />
+    <degRotW />
+    <colR />
+    <colG />
+    <colB />
+    <colA />
+    <heightBase />
+    <heightDensity />
+    <isUpper />
+    <pad />
+    <contrast />
+    <ColorR />
+    <ColorG />
+    <ColorB />
+    <ColorA />
+    <HeightColorR />
+    <HeightColorG />
+    <HeightColorB />
+    <HeightColorA />
+    <Dist />
+    <HeightDist />
+    <DistOffset />
+    <HeightOffset />
+    <HeightDensity2 />
+    <IsUpper2 />
+    <pad2 />
+    <Alpha />
+    <Contrast2 />
+    <pad3 />
+  </Field>
+</PARAMMETA>

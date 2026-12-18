@@ -17,6 +17,10 @@ public class MaterialViewHandler
     public MaterialEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("MaterialEditorView");
+
     public MaterialEditorView ViewToClose = null;
 
     public MaterialViewHandler(MaterialEditorScreen editor, ProjectEntry project)
@@ -32,13 +36,13 @@ public class MaterialViewHandler
 
     public void DisplayMenu()
     {
-        if (ImGui.MenuItem("Add New View", false))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_New_View")}##addNewView", false))
         {
             AddView();
         }
 
         var canClose = CountViews() > 1;
-        if (ImGui.MenuItem("Close Current View", false, canClose))
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_Current_View")}##closeCurrentView", false, canClose))
         {
             if (CountViews() > 1)
             {
@@ -71,6 +75,7 @@ public class MaterialViewHandler
             MaterialViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -109,23 +114,23 @@ public class MaterialViewHandler
                 continue;
             }
 
-            var displayTitle = "Active View";
+            var displayTitle = LOC.Get("EDITOR_Active_View");
 
             if (view != activeView)
             {
-                displayTitle = "Inactive View";
+                displayTitle = LOC.Get("EDITOR_Inactive_View");
             }
 
             displayTitle = $"{displayTitle} [{view.ViewIndex}]";
 
-            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f), ImGuiCond.FirstUseEver);
+            ImGui.SetNextWindowSize(new Vector2(300.0f, 200.0f) * DPI.UIScale(), ImGuiCond.FirstUseEver);
 
             if (CountViews() == 1)
             {
-                displayTitle = "Active View";
+                displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_MaterialEditor);
             if (ImGui.Begin($@"{displayTitle}###MaterialEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -136,7 +141,7 @@ public class MaterialViewHandler
 
                 if (ImGui.BeginPopupContextItem())
                 {
-                    if (ImGui.MenuItem("Add View"))
+                    if (ImGui.MenuItem($"{LOC.Get("EDITOR_Add_View")}##addView"))
                     {
                         AddNewView = true;
                     }
@@ -144,17 +149,21 @@ public class MaterialViewHandler
                     // Don't let the user close if their is only 1 view
                     if (CountViews() > 1)
                     {
-                        if (ImGui.MenuItem("Close View"))
+                        if (ImGui.MenuItem($"{LOC.Get("EDITOR_Close_View")}##closeView"))
                         {
                             ViewToClose = view;
                         }
                     }
 
-                    ImGui.EndMenu();
+                    ImGui.EndPopup();
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_MaterialEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_MaterialEditorView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

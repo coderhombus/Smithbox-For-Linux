@@ -38,7 +38,23 @@
     },
     {
       "Key": "INPUT_CATEGORY_Texture_Viewer",
-      "Text": "Texture Viewer"
+      "Text": "Texture Editor"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Havok_Editor",
+      "Text": "Havok Editor"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Projectile_Editor",
+      "Text": "Projectile Editor"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Animation_Editor",
+      "Text": "Animation Editor"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Cutscene_Editor",
+      "Text": "Cutscene Editor"
     },
     {
       "Key": "INPUT_CATEGORY_Developer",
@@ -114,11 +130,15 @@
     },
     {
       "Key": "INPUT_Keybinds_Failed_Load",
-      "Text": "Failed to load keybinds JSON."
+      "Text": "Failed to load the keybinds JSON."
     },
     {
       "Key": "INPUT_Mousebinds_Failed_Load",
-      "Text": "Failed to load mousebinds JSON."
+      "Text": "Failed to load the mousebinds JSON."
+    },
+    {
+      "Key": "INPUT_Bindings_Skipped",
+      "Text": "Skipped bindings in {0} that no longer exist or couldn't be read: {1}"
     }
   ]
 }

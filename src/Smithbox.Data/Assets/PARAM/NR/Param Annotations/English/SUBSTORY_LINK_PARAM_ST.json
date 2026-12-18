@@ -2,17 +2,17 @@
   "Param": "SUBSTORY_LINK_PARAM_ST",
   "Type": "SUBSTORY_LINK_PARAM_ST",
   "Name": "SUBSTORY_LINK_PARAM_ST",
-  "Description": "",
+  "Description": "Appears unused by the game.",
   "Fields": [
     {
       "Field": "unknown_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     }
   ]
 }

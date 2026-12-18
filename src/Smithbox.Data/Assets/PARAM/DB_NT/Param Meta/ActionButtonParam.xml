@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <regionType DefaultValue="0" Enum="ACTION_BUTTON_REGION_TYPE" />
+    <category DefaultValue="0" Enum="ACTION_BUTTON_CATEGORY" />
+    <padding1 Padding="" />
+    <dummyPoly1 DefaultValue="-1" />
+    <dummyPoly2 DefaultValue="-1" />
+    <angle DefaultValue="180" />
+    <depth DefaultValue="0" />
+    <width DefaultValue="0" />
+    <height DefaultValue="0" />
+    <baseHeightOffset DefaultValue="0" />
+    <allowAngle DefaultValue="180" />
+    <textId DefaultValue="-1" FmgRef="Action_Button_Text" />
+  </Field>
+</PARAMMETA>

@@ -10,12 +10,12 @@
       "Description": ""
     },
     {
-      "Field": "unknown_1",
+      "Field": "onHitSpEffect2",
       "Name": "unknown_1",
       "Description": ""
     },
     {
-      "Field": "unknown_2",
+      "Field": "onHitSpEffect3",
       "Name": "unknown_2",
       "Description": ""
     },
@@ -70,12 +70,12 @@
       "Description": ""
     },
     {
-      "Field": "unknown_8c",
+      "Field": "isLowerValueStronger",
       "Name": "unknown_8c",
       "Description": ""
     },
     {
-      "Field": "unknown_8d",
+      "Field": "ignoreDisplayedModifierValue",
       "Name": "unknown_8d",
       "Description": ""
     },
@@ -140,7 +140,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_9d",
+      "Field": "permanentSpEffectCountType",
       "Name": "unknown_9d",
       "Description": ""
     },
@@ -160,7 +160,7 @@
       "Description": ""
     },
     {
-      "Field": "overrideEffectId",
+      "Field": "effectSortId",
       "Name": "overrideEffectId",
       "Description": ""
     },

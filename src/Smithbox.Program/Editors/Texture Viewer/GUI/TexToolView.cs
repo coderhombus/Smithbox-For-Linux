@@ -12,45 +12,55 @@ public class TexToolView
 
     public TextureExport TextureExport;
 
+    public ScaleformConfigurationTool ScaleformConfiguration;
+
+    public ScaleformReloaderTool ScaleformReloader;
+
+    public ItemIconInjectorTool ItemIconInjector;
+
+    private ToolSections Sections = new();
+
     public TexToolView(TexEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
 
         TextureExport = new TextureExport(view, Project);
+        ScaleformConfiguration = new ScaleformConfigurationTool(view, Project);
+        ScaleformReloader = new ScaleformReloaderTool(view, Project);
+        ItemIconInjector = new ItemIconInjectorTool(view, Project);
     }
 
     public void Display()
     {
-        if (!CFG.Current.Interface_TextureViewer_ToolWindow)
-            return;
+        Sections.Begin();
 
-        if (ImGui.BeginMenuBar())
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        // Data Transfer: Import and Export as tabs
+        ToolSections.TabbedTool(LOC.Get("TEXVIEW_Tool_Data_Transfer"), "textureDataTransferTool",
+            new ToolTab(LOC.Get("TEXVIEW_TexImport_Header"), View.TextureImport.Display),
+            new ToolTab(LOC.Get("TEXVIEW_TexExport_Header_Data_Export"), TextureExport.DisplayContent));
+
+        // The export confirmation, whichever tool is shown
+        TextureExport.DrawModals();
+
+        // Menus: the GFx mode's tools, for projects with menu movies
+        if (ScaleformConfiguration.IsAvailable)
         {
-            ViewMenu();
+            ToolSections.Category(LOC.Get("TEXVIEW_ToolCategory_GFX"));
 
-            ImGui.EndMenuBar();
+            // Scaleform Configuration (preview substitutes for placeholder images)
+            ScaleformConfiguration.OnToolWindow();
+
+            // Scaleform Reloader (reload saved movies in the running game), for games with its offsets
+            ScaleformReloader.OnToolWindow();
+
+            // Item Icon Injector (new icon into the atlas and every movie's icon page), for movies with icon pages
+            ItemIconInjector.OnToolWindow();
         }
 
-        // Export Texture
-        if (CFG.Current.Interface_TextureViewer_Tool_ExportTexture)
-        {
-            TextureExport.Display();
-        }
-    }
-
-    public void ViewMenu()
-    {
-        if (ImGui.BeginMenu($"{LOC.Get("TEXVIEW_Tools_Header_View")}##viewMenuHeader"))
-        {
-            if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_Tools_View_Export_Texture")}##exportTextureToggle"))
-            {
-                CFG.Current.Interface_TextureViewer_Tool_ExportTexture = !CFG.Current.Interface_TextureViewer_Tool_ExportTexture;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextureViewer_Tool_ExportTexture);
-
-            ImGui.EndMenu();
-        }
+        Sections.End();
     }
 
     public void DisplayMenubar()

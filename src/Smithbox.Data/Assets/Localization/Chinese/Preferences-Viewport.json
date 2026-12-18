@@ -237,6 +237,26 @@
       "Text": "导航网格门：基础色"
     },
     {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces",
+      "Text": "导航工具面"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces_TT",
+      "Text": "导航工具填充导航网格面所用的颜色。每种面按其面数据值的顺序，从第一个开始依次使用此列表中的下一个颜色。更改会在下次重绘叠加层时显示。"
+    },
+    {
+      "Key": "PREF_Viewport_Navmesh_Face_Color",
+      "Text": "面颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Opacity",
+      "Text": "碰撞与导航网格：不透明度"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Opacity_TT",
+      "Text": "碰撞与导航网格表面的不透明度。低于 1.0 时，可以透过它们看到后方的表面，包括其自身的背面。"
+    },
+    {
       "Key": "PREF_Viewport_Box_Region_Base_Color",
       "Text": "盒区域：基础色"
     },
@@ -245,8 +265,8 @@
       "Text": "盒区域：高亮色"
     },
     {
-      "Key": "PREF_Viewport_Box_Region_Alpha",
-      "Text": "盒区域：透明度"
+      "Key": "PREF_Viewport_Region_Selection_Fill_Alpha",
+      "Text": "区域选中填充：透明度"
     },
     {
       "Key": "PREF_Viewport_Cylinder_Region_Base_Color",
@@ -257,20 +277,12 @@
       "Text": "圆柱区域：高亮色"
     },
     {
-      "Key": "PREF_Viewport_Cylinder_Region_Alpha",
-      "Text": "圆柱区域：透明度"
-    },
-    {
       "Key": "PREF_Viewport_Sphere_Region_Base_Color",
       "Text": "球体区域：基础色"
     },
     {
       "Key": "PREF_Viewport_Sphere_Region_Highlight_Color",
       "Text": "球体区域：高亮色"
-    },
-    {
-      "Key": "PREF_Viewport_Sphere_Region_Alpha",
-      "Text": "球体区域：透明度"
     },
     {
       "Key": "PREF_Viewport_Point_Region_Base_Color",
@@ -281,8 +293,12 @@
       "Text": "点区域：高亮色"
     },
     {
-      "Key": "PREF_Viewport_Point_Region_Alpha",
-      "Text": "点区域：透明度"
+      "Key": "PREF_Viewport_Light_Probe_Base_Color",
+      "Text": "光照探针：基础色"
+    },
+    {
+      "Key": "PREF_Viewport_Light_Probe_Highlight_Color",
+      "Text": "光照探针：高亮色"
     },
     {
       "Key": "PREF_Viewport_Dummy_Polygon_Base_Color",
@@ -357,40 +373,24 @@
       "Text": "其他标记：透明度"
     },
     {
-      "Key": "PREF_Viewport_Point_Light_Base_Color",
-      "Text": "点光源：基础色"
-    },
-    {
       "Key": "PREF_Viewport_Point_Light_Highlight_Color",
       "Text": "点光源：高亮色"
-    },
-    {
-      "Key": "PREF_Viewport_Point_Light_Alpha",
-      "Text": "点光源：透明度"
-    },
-    {
-      "Key": "PREF_Viewport_Spot_Light_Base_Color",
-      "Text": "聚光灯：基础色"
     },
     {
       "Key": "PREF_Viewport_Spot_Light_Highlight_Color",
       "Text": "聚光灯：高亮色"
     },
     {
-      "Key": "PREF_Viewport_Spot_Light_Alpha",
-      "Text": "聚光灯：透明度"
+      "Key": "PREF_Viewport_Light_Intensity_Scale",
+      "Text": "选中光源：强度缩放"
     },
     {
-      "Key": "PREF_Viewport_Directional_Light_Base_Color",
-      "Text": "方向光：基础色"
+      "Key": "PREF_Viewport_Light_Intensity_Scale_TT",
+      "Text": "放大选中 BTL 光源的漫反射强度，以调整其在视口中的亮度。这不会更改 BTL 文件。"
     },
     {
       "Key": "PREF_Viewport_Directional_Light_Highlight_Color",
       "Text": "方向光：高亮色"
-    },
-    {
-      "Key": "PREF_Viewport_Directional_Light_Alpha",
-      "Text": "方向光：透明度"
     },
     {
       "Key": "PREF_Viewport_Auto_Invade_Marker_Base_Color",

@@ -30,7 +30,7 @@ public class GparamShortcuts
 
         if (InputManager.IsPressed(KeybindID.Toggle_Tools_Menu))
         {
-            CFG.Current.Interface_GparamEditor_ToolWindow = !CFG.Current.Interface_GparamEditor_ToolWindow;
+            CFG.Current.Interface.Interface_GparamEditor_ToolWindow = !CFG.Current.Interface.Interface_GparamEditor_ToolWindow;
         }
 
         // Save
@@ -57,24 +57,6 @@ public class GparamShortcuts
                 {
                     activeView.ActionManager.RedoAction();
                 }
-            }
-
-            // Execute Quick Edit
-            if (InputManager.IsPressed(KeybindID.GparamEditor_Execute_Quick_Edit))
-            {
-                activeView.QuickEditHandler.ExecuteQuickEdit();
-            }
-
-            // Generate Quick Edit
-            if (InputManager.IsPressed(KeybindID.GparamEditor_Generate_Quick_Edit))
-            {
-                activeView.QuickEditHandler.GenerateQuickEditCommands();
-            }
-
-            // Clear Quick Edit
-            if (InputManager.IsPressed(KeybindID.GparamEditor_Clear_Quick_Edit))
-            {
-                activeView.QuickEditHandler.ClearQuickEditCommands();
             }
         }
     }

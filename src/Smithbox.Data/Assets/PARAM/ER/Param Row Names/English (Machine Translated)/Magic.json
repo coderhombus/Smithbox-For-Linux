@@ -1,0 +1,1541 @@
+{
+  "Name": "Magic",
+  "Entries": [
+    {
+      "ID": 4000,
+      "Entries": [
+        "Soul Arrow"
+      ]
+    },
+    {
+      "ID": 4001,
+      "Entries": [
+        "Great Soul Arrow"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Farron\u0027s Short Arrow"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "Soul Spear"
+      ]
+    },
+    {
+      "ID": 4021,
+      "Entries": [
+        "Soul Crystal Spear"
+      ]
+    },
+    {
+      "ID": 4030,
+      "Entries": [
+        "Twisting Soul Spear"
+      ]
+    },
+    {
+      "ID": 4040,
+      "Entries": [
+        "Soul Missile"
+      ]
+    },
+    {
+      "ID": 4050,
+      "Entries": [
+        "Enhanced Soul Missile"
+      ]
+    },
+    {
+      "ID": 4060,
+      "Entries": [
+        "Farron\u0027s Arrow Rain"
+      ]
+    },
+    {
+      "ID": 4070,
+      "Entries": [
+        "Spreading Light Wave"
+      ]
+    },
+    {
+      "ID": 4080,
+      "Entries": [
+        "Soul Cannon"
+      ]
+    },
+    {
+      "ID": 4090,
+      "Entries": [
+        "Shotgun Magic"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Blasting Magic"
+      ]
+    },
+    {
+      "ID": 4110,
+      "Entries": [
+        "Blasting Magic_Drill"
+      ]
+    },
+    {
+      "ID": 4120,
+      "Entries": [
+        "Soul Great Hammer"
+      ]
+    },
+    {
+      "ID": 4130,
+      "Entries": [
+        "Area Magic Buff"
+      ]
+    },
+    {
+      "ID": 4140,
+      "Entries": [
+        "Illuminating Light"
+      ]
+    },
+    {
+      "ID": 4200,
+      "Entries": [
+        "Soul Stream"
+      ]
+    },
+    {
+      "ID": 4210,
+      "Entries": [
+        "Soul Rain (Top-Tier Raining Crystals)"
+      ]
+    },
+    {
+      "ID": 4220,
+      "Entries": [
+        "Homing Lance (Top-Tier Missile)"
+      ]
+    },
+    {
+      "ID": 4300,
+      "Entries": [
+        "Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 4301,
+      "Entries": [
+        "Enhanced Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 4302,
+      "Entries": [
+        "Great Funnel"
+      ]
+    },
+    {
+      "ID": 4360,
+      "Entries": [
+        "Crystal Moon"
+      ]
+    },
+    {
+      "ID": 4361,
+      "Entries": [
+        "Frost Moon"
+      ]
+    },
+    {
+      "ID": 4370,
+      "Entries": [
+        "Raining Crystals"
+      ]
+    },
+    {
+      "ID": 4380,
+      "Entries": [
+        "Giant Arrow"
+      ]
+    },
+    {
+      "ID": 4381,
+      "Entries": [
+        "Multi-Warhead Giant Arrow"
+      ]
+    },
+    {
+      "ID": 4390,
+      "Entries": [
+        "Placed Soul Arrow"
+      ]
+    },
+    {
+      "ID": 4400,
+      "Entries": [
+        "Frost Bolt"
+      ]
+    },
+    {
+      "ID": 4410,
+      "Entries": [
+        "Frost Tornado"
+      ]
+    },
+    {
+      "ID": 4420,
+      "Entries": [
+        "Frost Mist"
+      ]
+    },
+    {
+      "ID": 4430,
+      "Entries": [
+        "Soul Greatsword"
+      ]
+    },
+    {
+      "ID": 4431,
+      "Entries": [
+        "Ice Greatsword"
+      ]
+    },
+    {
+      "ID": 4440,
+      "Entries": [
+        "Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 4450,
+      "Entries": [
+        "Soul Thrusting Greatsword"
+      ]
+    },
+    {
+      "ID": 4460,
+      "Entries": [
+        "Magic Weapon"
+      ]
+    },
+    {
+      "ID": 4470,
+      "Entries": [
+        "Magic Shield"
+      ]
+    },
+    {
+      "ID": 4480,
+      "Entries": [
+        "Mind Recovery"
+      ]
+    },
+    {
+      "ID": 4490,
+      "Entries": [
+        "Cold Weapon"
+      ]
+    },
+    {
+      "ID": 4500,
+      "Entries": [
+        "Shotgun Magic (Rennala)"
+      ]
+    },
+    {
+      "ID": 4510,
+      "Entries": [
+        "Crystal Release"
+      ]
+    },
+    {
+      "ID": 4520,
+      "Entries": [
+        "Crystal Torrent"
+      ]
+    },
+    {
+      "ID": 4600,
+      "Entries": [
+        "Rear Ambush Bullet"
+      ]
+    },
+    {
+      "ID": 4610,
+      "Entries": [
+        "Invisible Arrow"
+      ]
+    },
+    {
+      "ID": 4620,
+      "Entries": [
+        "Invisible Spear"
+      ]
+    },
+    {
+      "ID": 4630,
+      "Entries": [
+        "Distorted Light Wall"
+      ]
+    },
+    {
+      "ID": 4640,
+      "Entries": [
+        "Magic Absorption_Early Game"
+      ]
+    },
+    {
+      "ID": 4641,
+      "Entries": [
+        "Magic Absorption_Midgame"
+      ]
+    },
+    {
+      "ID": 4642,
+      "Entries": [
+        "Magic Absorption_Late Game"
+      ]
+    },
+    {
+      "ID": 4650,
+      "Entries": [
+        "Magic Flare"
+      ]
+    },
+    {
+      "ID": 4660,
+      "Entries": [
+        "Invisible Weapon"
+      ]
+    },
+    {
+      "ID": 4670,
+      "Entries": [
+        "Invisible Body"
+      ]
+    },
+    {
+      "ID": 4700,
+      "Entries": [
+        "Meteor"
+      ]
+    },
+    {
+      "ID": 4701,
+      "Entries": [
+        "Meteor (Astel)"
+      ]
+    },
+    {
+      "ID": 4710,
+      "Entries": [
+        "Gravity Magic (Rock)"
+      ]
+    },
+    {
+      "ID": 4720,
+      "Entries": [
+        "Pulling Gravity Bullet"
+      ]
+    },
+    {
+      "ID": 4721,
+      "Entries": [
+        "Multi-Warhead Pulling Gravity Bullet"
+      ]
+    },
+    {
+      "ID": 4800,
+      "Entries": [
+        "Chaos Fireball"
+      ]
+    },
+    {
+      "ID": 4810,
+      "Entries": [
+        "Chaos Storm"
+      ]
+    },
+    {
+      "ID": 4820,
+      "Entries": [
+        "Seething Chaos"
+      ]
+    },
+    {
+      "ID": 4830,
+      "Entries": [
+        "Serpent Bullet"
+      ]
+    },
+    {
+      "ID": 4900,
+      "Entries": [
+        "Thorn Storm"
+      ]
+    },
+    {
+      "ID": 4910,
+      "Entries": [
+        "Thorn Nito Sword"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "The Pursuers"
+      ]
+    },
+    {
+      "ID": 5001,
+      "Entries": [
+        "The Pursuers (Deathbird)"
+      ]
+    },
+    {
+      "ID": 5010,
+      "Entries": [
+        "Daimonji Explosion"
+      ]
+    },
+    {
+      "ID": 5020,
+      "Entries": [
+        "Curse Death"
+      ]
+    },
+    {
+      "ID": 5030,
+      "Entries": [
+        "Skeleton Attack Summon"
+      ]
+    },
+    {
+      "ID": 5040,
+      "Entries": [
+        "Fallen Guardian Descendant\u0027s Magic"
+      ]
+    },
+    {
+      "ID": 5100,
+      "Entries": [
+        "Small Bubble Magic"
+      ]
+    },
+    {
+      "ID": 5110,
+      "Entries": [
+        "Great Bubble Magic"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Ignition"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "Great Ignition"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Fireball"
+      ]
+    },
+    {
+      "ID": 6020,
+      "Entries": [
+        "Bursting Fireball (Fire Shotgun)"
+      ]
+    },
+    {
+      "ID": 6030,
+      "Entries": [
+        "Sweeping Flame"
+      ]
+    },
+    {
+      "ID": 6040,
+      "Entries": [
+        "Plague Cure"
+      ]
+    },
+    {
+      "ID": 6050,
+      "Entries": [
+        "Inner Strength"
+      ]
+    },
+    {
+      "ID": 6060,
+      "Entries": [
+        "Greater Fire Protection"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "Giant\u0027s Fireball"
+      ]
+    },
+    {
+      "ID": 6110,
+      "Entries": [
+        "Fireball with a Will"
+      ]
+    },
+    {
+      "ID": 6120,
+      "Entries": [
+        "Firestorm"
+      ]
+    },
+    {
+      "ID": 6210,
+      "Entries": [
+        "Black Fireball"
+      ]
+    },
+    {
+      "ID": 6220,
+      "Entries": [
+        "Flame Jet"
+      ]
+    },
+    {
+      "ID": 6230,
+      "Entries": [
+        "Sweeping Black Flame"
+      ]
+    },
+    {
+      "ID": 6240,
+      "Entries": [
+        "Pyromancy (Flame Circle)"
+      ]
+    },
+    {
+      "ID": 6250,
+      "Entries": [
+        "Black Flame Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 6260,
+      "Entries": [
+        "Physical Protection"
+      ]
+    },
+    {
+      "ID": 6270,
+      "Entries": [
+        "Launching Force"
+      ]
+    },
+    {
+      "ID": 6300,
+      "Entries": [
+        "Ignition (Greater Demon)"
+      ]
+    },
+    {
+      "ID": 6310,
+      "Entries": [
+        "Single Magic_Salt Scatter"
+      ]
+    },
+    {
+      "ID": 6320,
+      "Entries": [
+        "Blood Enchant"
+      ]
+    },
+    {
+      "ID": 6330,
+      "Entries": [
+        "Magic Protection"
+      ]
+    },
+    {
+      "ID": 6340,
+      "Entries": [
+        "World Tree Protection (All Elements Except Physical)"
+      ]
+    },
+    {
+      "ID": 6400,
+      "Entries": [
+        "Force"
+      ]
+    },
+    {
+      "ID": 6410,
+      "Entries": [
+        "Wrath of Gods"
+      ]
+    },
+    {
+      "ID": 6420,
+      "Entries": [
+        "Healing Gift"
+      ]
+    },
+    {
+      "ID": 6421,
+      "Entries": [
+        "Heal"
+      ]
+    },
+    {
+      "ID": 6422,
+      "Entries": [
+        "Medium Heal"
+      ]
+    },
+    {
+      "ID": 6423,
+      "Entries": [
+        "Great Heal"
+      ]
+    },
+    {
+      "ID": 6424,
+      "Entries": [
+        "Healing of Sunlight"
+      ]
+    },
+    {
+      "ID": 6430,
+      "Entries": [
+        "Blessing of Light"
+      ]
+    },
+    {
+      "ID": 6431,
+      "Entries": [
+        "Blessing of Sunlight"
+      ]
+    },
+    {
+      "ID": 6440,
+      "Entries": [
+        "Poison Cure"
+      ]
+    },
+    {
+      "ID": 6441,
+      "Entries": [
+        "Poison/Bleed/Sleep Area Heal"
+      ]
+    },
+    {
+      "ID": 6450,
+      "Entries": [
+        "Lesser Fire Protection"
+      ]
+    },
+    {
+      "ID": 6460,
+      "Entries": [
+        "Lesser Magic Protection"
+      ]
+    },
+    {
+      "ID": 6470,
+      "Entries": [
+        "Lesser Lightning Protection"
+      ]
+    },
+    {
+      "ID": 6480,
+      "Entries": [
+        "Lesser Holy Protection"
+      ]
+    },
+    {
+      "ID": 6490,
+      "Entries": [
+        "Greater Holy Protection"
+      ]
+    },
+    {
+      "ID": 6500,
+      "Entries": [
+        "Lethal White Mist"
+      ]
+    },
+    {
+      "ID": 6510,
+      "Entries": [
+        "Stealth"
+      ]
+    },
+    {
+      "ID": 6520,
+      "Entries": [
+        "Sound Lure"
+      ]
+    },
+    {
+      "ID": 6530,
+      "Entries": [
+        "Darkness"
+      ]
+    },
+    {
+      "ID": 6600,
+      "Entries": [
+        "Firm Vow"
+      ]
+    },
+    {
+      "ID": 6700,
+      "Entries": [
+        "Order\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 6701,
+      "Entries": [
+        "Order\u0027s Ring (Multiple)"
+      ]
+    },
+    {
+      "ID": 6710,
+      "Entries": [
+        "Ring of Order"
+      ]
+    },
+    {
+      "ID": 6720,
+      "Entries": [
+        "Splitting Homing Bullet"
+      ]
+    },
+    {
+      "ID": 6730,
+      "Entries": [
+        "Cure All Status Ailments\u002BDispel Buffs/Debuffs"
+      ]
+    },
+    {
+      "ID": 6740,
+      "Entries": [
+        "Order\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 6750,
+      "Entries": [
+        "Turn Undead"
+      ]
+    },
+    {
+      "ID": 6760,
+      "Entries": [
+        "Retribution"
+      ]
+    },
+    {
+      "ID": 6770,
+      "Entries": [
+        "Holy Enchant"
+      ]
+    },
+    {
+      "ID": 6780,
+      "Entries": [
+        "Instant Death Recovery"
+      ]
+    },
+    {
+      "ID": 6800,
+      "Entries": [
+        "Beast Incantation: Shotgun"
+      ]
+    },
+    {
+      "ID": 6810,
+      "Entries": [
+        "Beast Incantation: Rock Throw"
+      ]
+    },
+    {
+      "ID": 6820,
+      "Entries": [
+        "Beast Incantation: Spear Wall"
+      ]
+    },
+    {
+      "ID": 6830,
+      "Entries": [
+        "Beast Incantation: Spear Wall (Self-Centered)"
+      ]
+    },
+    {
+      "ID": 6840,
+      "Entries": [
+        "Life Spring"
+      ]
+    },
+    {
+      "ID": 6850,
+      "Entries": [
+        "Immunity/Robustness Recovery"
+      ]
+    },
+    {
+      "ID": 6900,
+      "Entries": [
+        "Lightning Spear"
+      ]
+    },
+    {
+      "ID": 6910,
+      "Entries": [
+        "Surrounding Lightning"
+      ]
+    },
+    {
+      "ID": 6920,
+      "Entries": [
+        "Straight Lightning Strike"
+      ]
+    },
+    {
+      "ID": 6921,
+      "Entries": [
+        "Straight Ice Lightning"
+      ]
+    },
+    {
+      "ID": 6930,
+      "Entries": [
+        "Lightning Nito Sword"
+      ]
+    },
+    {
+      "ID": 6940,
+      "Entries": [
+        "Lightning Stake"
+      ]
+    },
+    {
+      "ID": 6941,
+      "Entries": [
+        "Twin Lightning Stakes"
+      ]
+    },
+    {
+      "ID": 6950,
+      "Entries": [
+        "Lightning Naginata"
+      ]
+    },
+    {
+      "ID": 6960,
+      "Entries": [
+        "Lightning Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 6970,
+      "Entries": [
+        "Lightning Buff A"
+      ]
+    },
+    {
+      "ID": 6971,
+      "Entries": [
+        "Lightning Buff B"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Breath Flame"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "Aerial Breath Flame"
+      ]
+    },
+    {
+      "ID": 7010,
+      "Entries": [
+        "Breath Lava"
+      ]
+    },
+    {
+      "ID": 7011,
+      "Entries": [
+        "Great Breath Lava"
+      ]
+    },
+    {
+      "ID": 7020,
+      "Entries": [
+        "Breath Ice"
+      ]
+    },
+    {
+      "ID": 7021,
+      "Entries": [
+        "Aerial Breath Ice"
+      ]
+    },
+    {
+      "ID": 7030,
+      "Entries": [
+        "Breath Rot"
+      ]
+    },
+    {
+      "ID": 7031,
+      "Entries": [
+        "Aerial Breath Rot"
+      ]
+    },
+    {
+      "ID": 7040,
+      "Entries": [
+        "Breath Glintstone"
+      ]
+    },
+    {
+      "ID": 7041,
+      "Entries": [
+        "Aerial Breath Glintstone"
+      ]
+    },
+    {
+      "ID": 7050,
+      "Entries": [
+        "Ancient Dragon Breath"
+      ]
+    },
+    {
+      "ID": 7060,
+      "Entries": [
+        "Dragonclaw"
+      ]
+    },
+    {
+      "ID": 7080,
+      "Entries": [
+        "Dragon Bite"
+      ]
+    },
+    {
+      "ID": 7090,
+      "Entries": [
+        "Dragon Roar"
+      ]
+    },
+    {
+      "ID": 7200,
+      "Entries": [
+        "Thread Magic"
+      ]
+    },
+    {
+      "ID": 7210,
+      "Entries": [
+        "Eroded"
+      ]
+    },
+    {
+      "ID": 7220,
+      "Entries": [
+        "Poison Mist"
+      ]
+    },
+    {
+      "ID": 7230,
+      "Entries": [
+        "Poison Enchant"
+      ]
+    },
+    {
+      "ID": 7240,
+      "Entries": [
+        "Great Rot Magic"
+      ]
+    },
+    {
+      "ID": 7300,
+      "Entries": [
+        "Madness Throw Magic"
+      ]
+    },
+    {
+      "ID": 7310,
+      "Entries": [
+        "Chaos Lightning"
+      ]
+    },
+    {
+      "ID": 7311,
+      "Entries": [
+        "Greater Chaos Lightning"
+      ]
+    },
+    {
+      "ID": 7320,
+      "Entries": [
+        "Chaos Eye Beam"
+      ]
+    },
+    {
+      "ID": 7330,
+      "Entries": [
+        "Madness War Cry"
+      ]
+    },
+    {
+      "ID": 7500,
+      "Entries": [
+        "Armor Skill (Tail)"
+      ]
+    },
+    {
+      "ID": 7510,
+      "Entries": [
+        "Armor Skill (Shoulder Horn)"
+      ]
+    },
+    {
+      "ID": 7520,
+      "Entries": [
+        "Armor Skill (Throat Sac)"
+      ]
+    },
+    {
+      "ID": 7530,
+      "Entries": [
+        "Black Blade (Maliketh)"
+      ]
+    },
+    {
+      "ID": 7900,
+      "Entries": [
+        "Burning"
+      ]
+    },
+    {
+      "ID": 7903,
+      "Entries": [
+        "Greater Lightning Protection"
+      ]
+    },
+    {
+      "ID": 8000,
+      "Entries": [
+        "[For NPC] Thorn Storm"
+      ]
+    },
+    {
+      "ID": 8001,
+      "Entries": [
+        "[For NPC] Thorn Nito Sword"
+      ]
+    },
+    {
+      "ID": 53010,
+      "Entries": [
+        "301_Battlefield Medic_Ignition"
+      ]
+    },
+    {
+      "ID": 53011,
+      "Entries": [
+        "301_Battlefield Medic_Blood Enchant"
+      ]
+    },
+    {
+      "ID": 53012,
+      "Entries": [
+        "301_Battlefield Medic_Eroded"
+      ]
+    },
+    {
+      "ID": 53040,
+      "Entries": [
+        "304_Scarred Knight_Straight Lightning Strike"
+      ]
+    },
+    {
+      "ID": 53041,
+      "Entries": [
+        "304_Scarred Knight_Twin Lightning Stakes"
+      ]
+    },
+    {
+      "ID": 53042,
+      "Entries": [
+        "304_Scarred Knight_Lightning Buff A"
+      ]
+    },
+    {
+      "ID": 53043,
+      "Entries": [
+        "304_Scarred Knight [Dark Phantom]_Chaos Lightning"
+      ]
+    },
+    {
+      "ID": 53044,
+      "Entries": [
+        "304_Scarred Knight [Dark Phantom]_Chaos Eye Beam"
+      ]
+    },
+    {
+      "ID": 53045,
+      "Entries": [
+        "304_Scarred Knight [Dark Phantom]_Madness War Cry"
+      ]
+    },
+    {
+      "ID": 53110,
+      "Entries": [
+        "311_Lord of the Peninsula Fort_Wrath of Gods"
+      ]
+    },
+    {
+      "ID": 53111,
+      "Entries": [
+        "311_Lord of the Peninsula Fort_Firm Vow"
+      ]
+    },
+    {
+      "ID": 53120,
+      "Entries": [
+        "312_Lord of Plains Fort_Placed Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53160,
+      "Entries": [
+        "316_Academy Sorceress_Soul Spear"
+      ]
+    },
+    {
+      "ID": 53161,
+      "Entries": [
+        "316_Academy Sorceress_Soul Rain"
+      ]
+    },
+    {
+      "ID": 53162,
+      "Entries": [
+        "316_Academy Sorceress_Shotgun Magic (Rennala)"
+      ]
+    },
+    {
+      "ID": 53163,
+      "Entries": [
+        "316_Academy Sorceress_Crystal Release"
+      ]
+    },
+    {
+      "ID": 53180,
+      "Entries": [
+        "318_Host of Chaos_Madness Throw Magic"
+      ]
+    },
+    {
+      "ID": 53181,
+      "Entries": [
+        "318_Host of Chaos_Greater Chaos Lightning"
+      ]
+    },
+    {
+      "ID": 53182,
+      "Entries": [
+        "318_Host of Chaos_Greater Chaos Lightning_For White Phantom"
+      ]
+    },
+    {
+      "ID": 53183,
+      "Entries": [
+        "318_Host of Chaos_Madness War Cry"
+      ]
+    },
+    {
+      "ID": 53190,
+      "Entries": [
+        "319_D_Turn Undead"
+      ]
+    },
+    {
+      "ID": 53191,
+      "Entries": [
+        "319_D_Beast Incantation: Spear Wall"
+      ]
+    },
+    {
+      "ID": 53192,
+      "Entries": [
+        "319_D_Order\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 53210,
+      "Entries": [
+        "321_Watchtower Noble_Wrath of Gods"
+      ]
+    },
+    {
+      "ID": 53240,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Soul Crystal Spear"
+      ]
+    },
+    {
+      "ID": 53241,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Soul Stream"
+      ]
+    },
+    {
+      "ID": 53242,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Enhanced Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53243,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Pyromancy (Flame Circle)"
+      ]
+    },
+    {
+      "ID": 53244,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Order\u0027s Ring (Multiple)"
+      ]
+    },
+    {
+      "ID": 53245,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Retribution"
+      ]
+    },
+    {
+      "ID": 53246,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Serpent Bullet"
+      ]
+    },
+    {
+      "ID": 53247,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Single Magic_Salt Scatter"
+      ]
+    },
+    {
+      "ID": 53248,
+      "Entries": [
+        "324_Lord of a Hundred Wisdoms_Great Rot Magic"
+      ]
+    },
+    {
+      "ID": 53250,
+      "Entries": [
+        "325_Rogier_Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53251,
+      "Entries": [
+        "325_Rogier_Raining Crystals"
+      ]
+    },
+    {
+      "ID": 53252,
+      "Entries": [
+        "325_Rogier_Magic Weapon"
+      ]
+    },
+    {
+      "ID": 53260,
+      "Entries": [
+        "326_Merkatz_World Tree Protection (All Elements Except Physical)"
+      ]
+    },
+    {
+      "ID": 53261,
+      "Entries": [
+        "326_Merkatz_Firm Vow"
+      ]
+    },
+    {
+      "ID": 53270,
+      "Entries": [
+        "327_Dragon Communion Warrior Woman_Aerial Breath Flame"
+      ]
+    },
+    {
+      "ID": 53271,
+      "Entries": [
+        "327_Dragon Communion Warrior Woman_Sky Dragon Roar"
+      ]
+    },
+    {
+      "ID": 53290,
+      "Entries": [
+        "329_Death Faction_The Pursuers"
+      ]
+    },
+    {
+      "ID": 53291,
+      "Entries": [
+        "329_Death Faction_Curse Death"
+      ]
+    },
+    {
+      "ID": 53330,
+      "Entries": [
+        "333_Glintstone Sorcerer Who Can\u0027t Return_Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53350,
+      "Entries": [
+        "335_Jiko-bo_Order\u0027s Ring (Multiple)"
+      ]
+    },
+    {
+      "ID": 53390,
+      "Entries": [
+        "339_Lord of a Hundred Wisdoms\u0027 Henchman_Multi-Warhead Pulling Gravity Bullet"
+      ]
+    },
+    {
+      "ID": 53510,
+      "Entries": [
+        "351_Gold Mask\u0027s Attendant_Heal"
+      ]
+    },
+    {
+      "ID": 53520,
+      "Entries": [
+        "352_Divine Tower NPC_Giant Arrow (No Charge)"
+      ]
+    },
+    {
+      "ID": 53521,
+      "Entries": [
+        "352_Divine Tower NPC_Giant Arrow (For Probability Padding)"
+      ]
+    },
+    {
+      "ID": 53522,
+      "Entries": [
+        "352_Divine Tower NPC_Great Funnel"
+      ]
+    },
+    {
+      "ID": 53523,
+      "Entries": [
+        "352_Divine Tower NPC_Raining Crystals"
+      ]
+    },
+    {
+      "ID": 53524,
+      "Entries": [
+        "352_Divine Tower NPC_Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 53560,
+      "Entries": [
+        "356_Circular Plaza 2-1NPC_Great Ignition"
+      ]
+    },
+    {
+      "ID": 53561,
+      "Entries": [
+        "356_Circular Plaza 2-1NPC_Fireball with a Will"
+      ]
+    },
+    {
+      "ID": 53590,
+      "Entries": [
+        "359_Raya Lucaria Knight_Soul Thrusting Greatsword"
+      ]
+    },
+    {
+      "ID": 53610,
+      "Entries": [
+        "361_Bedfellows 3_Farron\u0027s Rapid Sword"
+      ]
+    },
+    {
+      "ID": 53630,
+      "Entries": [
+        "363_Puppet A_Medium Heal"
+      ]
+    },
+    {
+      "ID": 53720,
+      "Entries": [
+        "372_Altus West Side_Poison Mist"
+      ]
+    },
+    {
+      "ID": 53750,
+      "Entries": [
+        "375_Red Phantom 3 Before Plains Colosseum_Enhanced Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53751,
+      "Entries": [
+        "375_Red Phantom 3 Before Plains Colosseum_Placed Soul Arrow"
+      ]
+    },
+    {
+      "ID": 53760,
+      "Entries": [
+        "376_Cave 3-4 (Instant Death User)_Skeleton Attack Summon"
+      ]
+    },
+    {
+      "ID": 53770,
+      "Entries": [
+        "377_Blood Swamp Area in Underground Labyrinth Plains Depths_Battlefield Medic_Eroded"
+      ]
+    },
+    {
+      "ID": 53800,
+      "Entries": [
+        "380_Roundtable First Survivor B_Soul Shotgun Sorcery"
+      ]
+    },
+    {
+      "ID": 53801,
+      "Entries": [
+        "380_Roundtable First Survivor B_Homing Lance (Top-Tier Missile)"
+      ]
+    },
+    {
+      "ID": 53802,
+      "Entries": [
+        "380_Roundtable First Survivor B_Rear Ambush Bullet"
+      ]
+    },
+    {
+      "ID": 53803,
+      "Entries": [
+        "380_Roundtable First Survivor B_Invisible Spear"
+      ]
+    },
+    {
+      "ID": 53804,
+      "Entries": [
+        "380_Roundtable First Survivor B_Rear Ambush Bullet (For Lottery Adjustment)"
+      ]
+    },
+    {
+      "ID": 53805,
+      "Entries": [
+        "380_Roundtable First Survivor B_Invisible Spear (For Lottery Adjustment)"
+      ]
+    },
+    {
+      "ID": 53820,
+      "Entries": [
+        "382_Open Snow Mountain Seaside Tower 5-1_Boss-Class_Ignition"
+      ]
+    },
+    {
+      "ID": 53821,
+      "Entries": [
+        "382_Open Snow Mountain Seaside Tower 5-1_Boss-Class_Firestorm"
+      ]
+    },
+    {
+      "ID": 53822,
+      "Entries": [
+        "382_Open Snow Mountain Seaside Tower 5-1_Boss-Class_Flame Jet"
+      ]
+    },
+    {
+      "ID": 53830,
+      "Entries": [
+        "383_Open Snow Mountain Seaside Tower 5-1_Small Fry_Sweeping Flame"
+      ]
+    },
+    {
+      "ID": 53850,
+      "Entries": [
+        "385_Base 1F Enemy_Frost Bolt"
+      ]
+    },
+    {
+      "ID": 53851,
+      "Entries": [
+        "385_Base 1F Enemy_Frost Mist"
+      ]
+    },
+    {
+      "ID": 53852,
+      "Entries": [
+        "385_Base 1F Enemy_Thorn Storm"
+      ]
+    },
+    {
+      "ID": 53860,
+      "Entries": [
+        "386_Leyndell Catacombs_Ignition (Greater Demon)"
+      ]
+    },
+    {
+      "ID": 53861,
+      "Entries": [
+        "386_Leyndell Catacombs_Eroded"
+      ]
+    },
+    {
+      "ID": 53900,
+      "Entries": [
+        "390_Millicent\u0027s Sister D_Thread Magic"
+      ]
+    },
+    {
+      "ID": 53910,
+      "Entries": [
+        "391_Varré Event Target _Beast Incantation: Shotgun"
+      ]
+    },
+    {
+      "ID": 53911,
+      "Entries": [
+        "391_Varré Event Target _Beast Incantation: Spear Wall"
+      ]
+    },
+    {
+      "ID": 53912,
+      "Entries": [
+        "391_Varré Event Target _Beast Incantation: Spear Wall (Self-Centered)"
+      ]
+    },
+    {
+      "ID": 999999999,
+      "Entries": [
+        "■■■■■ Last Entry of Param ■■■■■"
+      ]
+    }
+  ]
+}

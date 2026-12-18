@@ -1,0 +1,208 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Library</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Configurations>Debug-win;Release-win;Debug-linux;Release-linux;Debug-osx;Release-osx;Debug;Release</Configurations>
+  </PropertyGroup>
+
+  <!--
+    Where the release is assembled: Output beside this project, so it doesn't depend on $(SolutionDir) (empty when
+    this project is built on its own). Can be overridden: -p:ReleaseDir=<folder>\
+  -->
+  <PropertyGroup>
+    <ReleaseDir Condition="'$(ReleaseDir)'==''">$(MSBuildThisFileDirectory)Output\</ReleaseDir>
+  </PropertyGroup>
+
+  <!--
+    RuntimeIdentifier is NOT inferred from the Configuration name, so each configuration sets one; the apps are built
+    for it. A port picks another from the command line, which overrides these (e.g. Apple silicon:
+    dotnet build Smithbox.Release -c Release-osx -p:RuntimeIdentifier=osx-arm64). See PORTING.md.
+  -->
+  <PropertyGroup Condition="'$(Configuration)'=='Release-win' Or '$(Configuration)'=='Debug-win'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release-linux' Or '$(Configuration)'=='Debug-linux'">
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release-osx' Or '$(Configuration)'=='Debug-osx'">
+    <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <!--
+    Fallback for when the solution's active configuration is plain
+    "Debug"/"Release" (Any CPU) rather than one of the -win/-linux/-osx
+    configurations above - e.g. Visual Studio's default. In that case
+    none of the conditions above fire and RuntimeIdentifier is still
+    empty, so infer it from the host OS instead of leaving it blank.
+    Prefer explicitly switching the solution configuration to
+    Debug-win/Release-win/etc. in Configuration Manager - this is a
+    safety net, not a substitute for that.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)'=='' And $([MSBuild]::IsOSPlatform('Windows'))">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)'=='' And $([MSBuild]::IsOSPlatform('Linux'))">
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RuntimeIdentifier)'=='' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\Smithbox.Vulkan\Smithbox.Vulkan.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\src\Smithbox.OpenGL\Smithbox.OpenGL.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\src\Smithbox.Updater\Smithbox.Updater.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\src\Smithbox.Mcp\Smithbox.Mcp.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+
+  <!--
+    Safety net: explicitly (re)build the dependent projects with the
+    exact same Configuration/RuntimeIdentifier this project is using.
+    Under "Build Solution" in VS this is effectively a no-op (they're
+    already up to date), but it guarantees correctness if this project is
+    ever built standalone, from the CLI, or if solution build order
+    changes for any reason.
+  -->
+  <Target Name="BuildDependencies" BeforeTargets="AssembleRelease">
+    <ItemGroup>
+      <ProjectsToBuild Include="..\src\Smithbox.Vulkan\Smithbox.Vulkan.csproj" />
+      <ProjectsToBuild Include="..\src\Smithbox.OpenGL\Smithbox.OpenGL.csproj" />
+      <ProjectsToBuild Include="..\src\Smithbox.Updater\Smithbox.Updater.csproj" />
+      <!-- Stdio shim for the MCP server (Utilities/MCP): AI assistants that start a command run it -->
+      <ProjectsToBuild Include="..\src\Smithbox.Mcp\Smithbox.Mcp.csproj" />
+    </ItemGroup>
+    <!--
+      Only forward RuntimeIdentifier when it's actually set. Passing
+      RuntimeIdentifier="" as a global property overrides the child
+      projects' own RID inference and breaks SelfContained-inferring
+      SDK logic (NETSDK1191), which is worse than not passing it.
+    -->
+    <!--
+      TargetOutputs is each app's built assembly (…\Smithbox.Vulkan.dll), so its folder is where that app was
+      really built, whatever the output layout (bin, an artifacts path, a custom OutputPath).
+    -->
+    <MSBuild Projects="@(ProjectsToBuild)"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=$(Platform)"
+             Condition="'$(RuntimeIdentifier)'==''">
+      <Output TaskParameter="TargetOutputs" ItemName="AppBuildOutputs" />
+    </MSBuild>
+    <MSBuild Projects="@(ProjectsToBuild)"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=$(Platform);RuntimeIdentifier=$(RuntimeIdentifier)"
+             Condition="'$(RuntimeIdentifier)'!=''">
+      <Output TaskParameter="TargetOutputs" ItemName="AppBuildOutputs" />
+    </MSBuild>
+  </Target>
+
+  <Target Name="AssembleRelease" AfterTargets="Build">
+
+    <!-- The folders the apps were just built to (BuildDependencies), not paths guessed from the configuration -->
+    <PropertyGroup>
+      <VulkanOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Vulkan')->'%(RootDir)%(Directory)')</VulkanOutDir>
+      <OpenGLOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.OpenGL')->'%(RootDir)%(Directory)')</OpenGLOutDir>
+      <UpdaterOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Updater')->'%(RootDir)%(Directory)')</UpdaterOutDir>
+      <McpOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Mcp')->'%(RootDir)%(Directory)')</McpOutDir>
+    </PropertyGroup>
+
+    <!-- Fail loudly instead of assembling a partial release -->
+    <Error Text="Vulkan build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(VulkanOutDir)'=='' Or !Exists('$(VulkanOutDir)')" />
+    <Error Text="OpenGL build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(OpenGLOutDir)'=='' Or !Exists('$(OpenGLOutDir)')" />
+    <Error Text="Updater build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(UpdaterOutDir)'=='' Or !Exists('$(UpdaterOutDir)')" />
+    <Error Text="MCP shim build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(McpOutDir)'=='' Or !Exists('$(McpOutDir)')" />
+    <Error Text="ReleaseDir is empty" Condition="'$(ReleaseDir)'==''" />
+
+    <RemoveDir Directories="$(ReleaseDir)" Condition="Exists('$(ReleaseDir)')" />
+
+    <!--
+      Oodle (oo2core) is proprietary and must never ship. OodleSetup copies it from the
+      user's game folder into AppContext.BaseDirectory at runtime, which is the bin folder
+      for a dev build, so the bin globs below would otherwise pick it up.
+    -->
+    <ItemGroup>
+      <VulkanFiles Include="$(VulkanOutDir)**\*" Exclude="$(VulkanOutDir)**\oo2core_*;$(VulkanOutDir)**\liboo2core*" />
+      <OpenGLFiles Include="$(OpenGLOutDir)**\*" Exclude="$(OpenGLOutDir)**\oo2core_*;$(OpenGLOutDir)**\liboo2core*" />
+      <UpdaterFiles Include="$(UpdaterOutDir)**\*" Exclude="$(UpdaterOutDir)**\oo2core_*;$(UpdaterOutDir)**\liboo2core*" />
+      <McpFiles Include="$(McpOutDir)**\*" Exclude="$(McpOutDir)**\oo2core_*;$(McpOutDir)**\liboo2core*" />
+    </ItemGroup>
+
+    <!--
+      The MCP shim first: it shares the runtime and package DLLs with the apps (identical builds today), so if a
+      version ever differs, the apps' copies are the ones that end up in the release.
+    -->
+    <Copy SourceFiles="@(McpFiles)"
+          DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
+          SkipUnchangedFiles="false" />
+
+    <Copy SourceFiles="@(VulkanFiles)"
+          DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
+          SkipUnchangedFiles="false" />
+
+    <Copy SourceFiles="@(OpenGLFiles)"
+          DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
+          SkipUnchangedFiles="false" />
+
+    <Copy SourceFiles="@(UpdaterFiles)"
+          DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
+          SkipUnchangedFiles="false" />
+
+    <Message Importance="high" Text="Release folder assembled at $(ReleaseDir)" />
+
+  </Target>
+
+  <!--
+    Moves the runtime, package and native DLLs into Output\Libs so the top level shows the
+    executables, deps/runtimeconfig files and data folders (see Smithbox.ReleaseLayout).
+    Windows only: there LibraryFolder.Setup adds Libs to the DLL search path for native loaders
+    that bypass the .NET host's probing; Linux and macOS have no in-process equivalent, so
+    those releases keep the flat layout.
+  -->
+  <Target Name="MoveLibrariesToLibsFolder" AfterTargets="AssembleRelease" Condition="$(RuntimeIdentifier.StartsWith('win'))">
+
+    <PropertyGroup>
+      <ReleaseLayoutApps>Smithbox.Vulkan;Smithbox.OpenGL;Smithbox.Updater;Smithbox.Mcp</ReleaseLayoutApps>
+      <DotNetHost Condition="'$(DOTNET_HOST_PATH)'!=''">$(DOTNET_HOST_PATH)</DotNetHost>
+      <DotNetHost Condition="'$(DotNetHost)'==''">dotnet</DotNetHost>
+    </PropertyGroup>
+
+    <!--
+      Built here rather than through a ProjectReference: a reference to an exe project makes the
+      SDK copy its deps.json/runtimeconfig.json into this project's bin, and Visual Studio does not
+      build references first (BuildProjectReferences=false), so that copy fails on a rebuild.
+      Being in Smithbox.sln is what restores it. A no-op when it is already up to date.
+    -->
+    <!--
+      Restored first: the tool isn't referenced by this project, so building only Smithbox.Release (release.yml, a clean
+      checkout) never restores it and the build fails with NETSDK1004. A separate Restore call with its own session id
+      gives restore the fresh evaluation it needs; a no-op when the tool is already restored.
+    -->
+    <MSBuild Projects="..\src\Smithbox.ReleaseLayout\Smithbox.ReleaseLayout.csproj"
+             Targets="Restore"
+             Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+
+    <MSBuild Projects="..\src\Smithbox.ReleaseLayout\Smithbox.ReleaseLayout.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" PropertyName="ReleaseLayoutTool" />
+    </MSBuild>
+
+    <Exec Command="&quot;$(DotNetHost)&quot; &quot;$(ReleaseLayoutTool)&quot; &quot;$(ReleaseDir.TrimEnd('\'))&quot; &quot;$(ReleaseLayoutApps)&quot;" />
+
+  </Target>
+
+</Project>

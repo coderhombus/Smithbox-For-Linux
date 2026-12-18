@@ -10,7 +10,26 @@
     
     <State
     AltName="Platoon State"
-    Wiki="The default state for this ensemble." />
+    Wiki="The initial reflect state of this ensemble; 0 or 1. AI scripts change it later with the platoon Lua function SetReflectState." />
+
+    <EnableDeactiveMove
+    AltName="Enable Deactive Move"
+    Wiki="The initial value of the platoon's enable-deactive-move flag, which AI scripts change later with the platoon Lua function SetEnableDeactiveMove. ON for two retail platoons."
+    IsBool="" />
+
+    <UnkT06
+    AltName="Unknown: 0x6"
+    Wiki="Not read by the game." />
+
+    <UseMemberEntityIDs
+    AltName="Use Member Entity IDs"
+    Wiki="If ON, the characters in Member Entity IDs also join the platoon."
+    IsBool="" />
+
+    <MemberEntityIDs
+    AltName="Member Entity ID"
+    Wiki="Entity IDs of characters that join the platoon when Use Member Entity IDs is ON. 10000 is the player; 0 or -1 for none."
+    ArrayProperty="" />
     
     <GroupPartsNames
     AltName="Character Name"

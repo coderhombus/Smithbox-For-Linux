@@ -1,0 +1,564 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Encoder_Log_No_GPU",
+      "Text": "No D3D11 device for the GPU texture encoder ({0}), so BC6H/BC7 imports use the slower, lower-quality CPU encoder."
+    },
+    {
+      "Key": "TEXVIEW_ToolWindow_View_Toggle_Import_Texture",
+      "Text": "Texture Import"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Header",
+      "Text": "Import"
+    },
+    {
+      "Key": "TEXVIEW_Tool_Data_Transfer",
+      "Text": "Data Transfer"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Hint",
+      "Text": "Replace a texture's image, add textures, or replace every texture in the selected TPF that has a matching image in a folder. You can import DDS, PNG, TGA, TIFF, BMP, JPEG and WEBP files. You can undo every import."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_No_TPF",
+      "Text": "Select a TPF in the File List to import textures into it."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Read_Only_Platform",
+      "Text": "This TPF is for {0}. Only PC TPFs can be edited for now."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Header",
+      "Text": "Selected Texture"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Header_TT",
+      "Text": "The texture that Replace Selected Texture replaces, and after which new textures are added."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Info",
+      "Text": "{0}: {1} x {2}, {3}, {4} mips, format byte {5}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_None",
+      "Text": "No texture selected. New textures are added at the end of the TPF."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Header",
+      "Text": "Format"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Header_TT",
+      "Text": "The compression format to write the imported image in."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Keep",
+      "Text": "Keep the replaced texture's format"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_TT",
+      "Text": "Keep the replaced texture's format (recommended, because the game expects it), or choose one. When the format changes, the TPF format byte is set to the value the game uses for it."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Header",
+      "Text": "Mip Maps"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Header_TT",
+      "Text": "The smaller copies of the image used at a distance."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Match",
+      "Text": "Match the replaced texture"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Full",
+      "Text": "Full chain"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_None",
+      "Text": "Top level only"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_TT",
+      "Text": "Match: a texture with a full chain gets a full chain at the new size, and one with fewer levels keeps its count. New textures get a full chain unless Top level only is chosen. A DDS file with the right format, size and mips is used as is."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Size_Header",
+      "Text": "Size"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Size_Header_TT",
+      "Text": "The size of the imported image."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Match_Size",
+      "Text": "Resize to the replaced texture's size"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Match_Size_TT",
+      "Text": "Scale the imported image to the size of the texture it replaces. When off, the image keeps its own size. Block-compressed formats need sizes divisible by 4."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Header",
+      "Text": "Encoder"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Header_TT",
+      "Text": "BC6H and BC7 are compressed on the GPU (DirectXTex with a D3D11 device). Other formats are compressed on the CPU."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_GPU",
+      "Text": "BC6H/BC7 on the GPU: {0}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Pending",
+      "Text": "The GPU encoder starts with the first BC6H/BC7 import. Without a GPU, the fast CPU encoder is used."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Actions_Header_TT",
+      "Text": "Each action asks for the file or folder, encodes in the background, and applies as one undoable step."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Selected",
+      "Text": "Replace Selected Texture"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Selected_TT",
+      "Text": "Replace the selected texture's whole image with an image file. Its name, format byte and flags are kept. To change one icon of a sprite sheet, use Replace Selected Cells below."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Add",
+      "Text": "Add Textures"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Add_TT",
+      "Text": "Add one or more image files as new textures after the selected texture, named after the files."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Folder",
+      "Text": "Replace Matching Textures from Folder"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Folder_TT",
+      "Text": "Replace every texture in the selected TPF that has an image file with the same name in a folder (a .dds takes priority over other formats). Textures without a file are left unchanged."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Progress_Header",
+      "Text": "Progress"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Progress_Header_TT",
+      "Text": "The import in progress, or the result of the last one."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cancel_TT",
+      "Text": "Stop the import. Nothing is applied."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Replace",
+      "Text": "Select the image to replace the texture with"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Add",
+      "Text": "Select the images to add"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Folder",
+      "Text": "Select the folder with the replacement images"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_No_Matches",
+      "Text": "None of the {0} textures has a matching image in {1}."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Done",
+      "Text": "Applied {0} of {1} files ({2} on the GPU, {3} DDS files used as is) in {4} ms."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Cancelled",
+      "Text": "Cancelled. Nothing was changed."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Log_Failed",
+      "Text": "Failed to import {0}: {1}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Log_Done",
+      "Text": "Imported {0} of {1} texture files in {2} ms."
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Replace",
+      "Text": "Replace from File"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Replace_TT",
+      "Text": "Replace this texture's image with an image file, using the Import tool's options."
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Duplicate_TT",
+      "Text": "Add a copy of this texture after it, named with a _copy suffix."
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Delete_TT",
+      "Text": "Remove this texture from the TPF. Materials that use its name will show a missing texture."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_Texture",
+      "Text": "Add Textures from Files"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_Texture_TT",
+      "Text": "Add one or more image files to this TPF as new textures, named after the files."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Replace_Folder",
+      "Text": "Replace Matching Textures from Folder"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Header",
+      "Text": "Texture Data"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Header_TT",
+      "Text": "The selected texture's entry in the TPF. Each change is committed when you leave the field, and you can undo it."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Name_TT",
+      "Text": "The texture's name. Materials find their textures by name, so renaming a texture breaks the materials that use it."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Format_Byte",
+      "Text": "Format Byte"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Format_Byte_TT",
+      "Text": "The TPF's format value for this texture. It should match the DDS format (for example, 102 for BC7 and 0 for BC1 in Elden Ring)."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Flags1",
+      "Text": "Flags"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Flags1_TT",
+      "Text": "Unknown TPF flags: 0, 1, 2, 3 or 128 (0x80). 2 and 3 store the image compressed with DCP_EDGE."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Type",
+      "Text": "Type"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Type_TT",
+      "Text": "Texture, cubemap, volume or array. This comes from the image."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Mipmaps",
+      "Text": "Mip Count"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Mipmaps_TT",
+      "Text": "The TPF's mip count. This comes from the image."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Size",
+      "Text": "Image Size"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Size_TT",
+      "Text": "The size and mip levels in the image's DDS header."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Format",
+      "Text": "Image Format"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Format_TT",
+      "Text": "The DXGI format in the image's DDS header, and whether it uses a DX10 or legacy (DXT1/DXT5/ATI) header."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Size",
+      "Text": "Data Size"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Size_TT",
+      "Text": "The size of the stored image."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_Unk00",
+      "Text": "Float Data (Unk00)"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_TT",
+      "Text": "Extra values that some textures have (Dark Souls III and Bloodborne GI textures, Dark Souls II skies). Their meaning is unknown."
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_Value",
+      "Text": "Float Data [{0}]"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Header",
+      "Text": "Layout Cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Header_TT",
+      "Text": "This texture is a sprite sheet with a layout. These actions replace only the pixels of layout cells; the rest of the sheet keeps its exact bytes."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Selected",
+      "Text": "{0} cells selected: {1}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_None",
+      "Text": "Select cells in the viewport or the Layout window to replace them."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cell",
+      "Text": "Replace Selected Cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cell_TT",
+      "Text": "Put an image file into the selected layout cells, scaled to each cell's size. Only the sheet's blocks under the cells are re-encoded, so every other icon keeps its bytes. One undoable step."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cells_Folder",
+      "Text": "Replace Cells from Folder"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cells_Folder_TT",
+      "Text": "Put every image in a folder into the layout cell with its name (MENU_ItemIcon_00123.png goes into that cell, or a cell with the same rectangle), as one undoable step. Cells without a file are left unchanged."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Replace_Cell",
+      "Text": "Select the image for the selected cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Cells_Folder",
+      "Text": "Select the folder with images named after the cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_No_Cell_Matches",
+      "Text": "None of the {0} cells has a matching image in {1}."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Changed",
+      "Text": "{0} changed while the cells were being encoded, so nothing was applied. Try again."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_New_Cells_Header",
+      "Text": "New Cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_New_Cells_Header_TT",
+      "Text": "Add images to the sheet as new layout cells (e.g. new item icons). Each one is placed in free space on whole blocks, so no other icon is re-encoded."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_Image",
+      "Text": "New cells: the image's size"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_Selected",
+      "Text": "New cells: the selected cell's size"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_TT",
+      "Text": "The size of each new cell: the image's own size, or the size of the selected (or last) cell, with the image scaled to it."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Grow_Sheet",
+      "Text": "Grow the sheet when it is full"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Grow_Sheet_TT",
+      "Text": "When a new cell doesn't fit, double the sheet (height first, up to 8192). The existing pixels are copied unchanged, and the atlas size in the layout is updated."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Insert_Cells",
+      "Text": "Insert Images as New Cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Insert_Cells_TT",
+      "Text": "Add each image as a new cell named after its file (MENU_ItemIcon_12345.png), formatted like the selected (or last) cell, with its pixels pasted into the sheet. One undoable step."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Insert_Cells",
+      "Text": "Select the images to add as new cells"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Nothing_Inserted",
+      "Text": "No cells were added."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Nothing_Synced",
+      "Text": "Nothing was copied to the low sheet."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_No_Size",
+      "Text": "{0}: the image's size couldn't be read."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Exists",
+      "Text": "{0}: a cell with this name already exists. Use Replace Selected Cells to change it."
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_No_Space",
+      "Text": "{0}: no free {1} x {2} space on the sheet (turn on Grow the sheet when it is full)."
+    },
+    {
+      "Key": "TEXVIEW_Layout_Replace_Cell_Image",
+      "Text": "Replace Cell Image"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Accept",
+      "Text": "OK"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Accept_TT",
+      "Text": "Use this name (Enter)."
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Cancel_TT",
+      "Text": "Close without changing anything."
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Empty",
+      "Text": "Enter a name."
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Invalid",
+      "Text": "The name can't contain dots, slashes or \\ : * ? \" < > |."
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Taken",
+      "Text": "This container already has a TPF named {0}."
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Rename_Title",
+      "Text": "Rename TPF"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Rename_Hint",
+      "Text": "The new name of {0}. Its folder and extension are kept. The game finds TPFs by name, so only references to the new name will find a renamed TPF."
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Log_Copied",
+      "Text": "Copied texture {0}."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Paste_Textures",
+      "Text": "Paste Textures"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Paste_Textures_TT",
+      "Text": "Paste the copied textures into this TPF, after the selected texture. Names already in use get a number added."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_TPF",
+      "Text": "Add Empty TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_TPF_TT",
+      "Text": "Add a new, empty TPF to this container after this one, set up the same way (platform, compression, layout)."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Duplicate_TPF",
+      "Text": "Duplicate TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Duplicate_TPF_TT",
+      "Text": "Add a copy of this TPF and all its textures after it, named with a _copy suffix."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Rename_TPF",
+      "Text": "Rename TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Rename_TPF_TT",
+      "Text": "Rename this TPF inside the container."
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Delete_TPF",
+      "Text": "Delete TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Delete_TPF_TT",
+      "Text": "Remove this TPF and its textures from the container."
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Copy",
+      "Text": "Copy"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Copy_TT",
+      "Text": "Copy this texture, to paste into another PC TPF (in any container or view)."
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Paste",
+      "Text": "Paste"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Paste_TT",
+      "Text": "Paste the copied textures after this one."
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_As",
+      "Text": "Copy As"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_As_TT",
+      "Text": "Write a copy of this container, including unsaved edits, into the project under a new name, e.g. c2010_h to c2011_h for a new character. Files inside that use the old name are also renamed."
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Copy_As_Title",
+      "Text": "Copy Container As"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Copy_As_Hint",
+      "Text": "The name of the copy of {0}. It is written to the same folder in the project, with the same extensions."
+    },
+    {
+      "Key": "TEXVIEW_Copy_Exists",
+      "Text": "{0} already exists."
+    },
+    {
+      "Key": "TEXVIEW_Copy_Name_Taken",
+      "Text": "A texture container named {0} already exists. The editor finds containers by name."
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Copied_To_Project",
+      "Text": "Copied {0} into the project."
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Copied_As",
+      "Text": "Copied {0} to {1} in the project."
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Failed",
+      "Text": "Failed to copy {0}."
+    }
+  ]
+}

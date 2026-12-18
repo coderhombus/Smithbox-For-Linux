@@ -1,0 +1,305 @@
+{
+  "Name": "MapPieceTexParam",
+  "Entries": [
+    {
+      "ID": 10,
+      "Entries": [
+        "Green North: Right After Start"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Green North: Agheel Lake"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Green North: Flat Land"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Green North: Misty Forest"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Green North: Around Town"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Green 1 North Side_Multiplayer Prohibited"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Green North: Storm Land"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Green South East"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "Green South Fort"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Green South West"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Lake Main"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Lake Main Southwest"
+      ]
+    },
+    {
+      "ID": 42,
+      "Entries": [
+        "Lake Main Southeast"
+      ]
+    },
+    {
+      "ID": 43,
+      "Entries": [
+        "Lake Main East"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Lake Main West"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Lake Main Northeast"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Lake Main North"
+      ]
+    },
+    {
+      "ID": 47,
+      "Entries": [
+        "Lake Main Lake Fort"
+      ]
+    },
+    {
+      "ID": 48,
+      "Entries": [
+        "Lake Main Around Ranni\u0027s Tower"
+      ]
+    },
+    {
+      "ID": 49,
+      "Entries": [
+        "Lake Main No Multiplayer"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Lake Main Before Giant EV"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Lake Hanging Terrain"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "Lake Hanging Terrain_Master Compatible"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Altus Outside Castle Walls_Carriage Graveyard"
+      ]
+    },
+    {
+      "ID": 71,
+      "Entries": [
+        "Altus Outside Castle Walls_Fort"
+      ]
+    },
+    {
+      "ID": 72,
+      "Entries": [
+        "Altus Outside Castle Walls_Main Street"
+      ]
+    },
+    {
+      "ID": 73,
+      "Entries": [
+        "Altus Outside Castle Walls_Déraciné Forest"
+      ]
+    },
+    {
+      "ID": 74,
+      "Entries": [
+        "Altus Outside Castle Walls_Back Street"
+      ]
+    },
+    {
+      "ID": 75,
+      "Entries": [
+        "Altus Outside Castle Walls_Dragon Cult Land"
+      ]
+    },
+    {
+      "ID": 80,
+      "Entries": [
+        "Altus Inside Castle Walls"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Altus Volcano Upper Level"
+      ]
+    },
+    {
+      "ID": 91,
+      "Entries": [
+        "Altus Volcano Upper Level Around Volcano Prison"
+      ]
+    },
+    {
+      "ID": 95,
+      "Entries": [
+        "Altus Volcano Lower Level"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Plains Entrance"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Plains South Side"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Plains Fort"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Plains Radahn Desert"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Plains Main Great Rot Swamp"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Plains From Descending Ruins"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Plains From Descending Ruins Dragon Nest"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "Altus Forbidden Lands"
+      ]
+    },
+    {
+      "ID": 139,
+      "Entries": [
+        "Altus Forbidden Lands_No Multiplayer"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Snow Mountain Giant"
+      ]
+    },
+    {
+      "ID": 141,
+      "Entries": [
+        "Snow Mountain Ice Lake"
+      ]
+    },
+    {
+      "ID": 142,
+      "Entries": [
+        "Snow Mountain Sub-Route"
+      ]
+    },
+    {
+      "ID": 143,
+      "Entries": [
+        "Snow Mountain Fort"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Snow Mountain Giant Graveyard"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Snowfield"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Snowfield"
+      ]
+    },
+    {
+      "ID": 255,
+      "Entries": [
+        "Other"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
-﻿using Andre.IO.VFS;
+﻿#nullable enable annotations
+using Andre.IO.VFS;
+using StudioCore.Editors.Common;
+using StudioCore.Logger;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -22,7 +25,8 @@ public class ProjectVFS : IDisposable
 
     public VirtualFileSystem VanillaFS = EmptyVirtualFileSystem.Instance;
 
-    public VirtualFileSystem PTDE_FS = EmptyVirtualFileSystem.Instance;
+    /// <summary>File-level vanilla status (Added / Modified / Unchanged) for editors' file lists; see FileStatus</summary>
+    public ProjectFileStatus? FileStatusCache { get; private set; }
 
     public ProjectVFS(ProjectEntry project)
     {
@@ -43,6 +47,11 @@ public class ProjectVFS : IDisposable
         {
             ProjectFS = new RealVirtualFileSystem(Project.Descriptor.ProjectPath, false);
             fileSystems.Add(ProjectFS);
+
+            if (Project.Descriptor.ProjectType is ProjectType.DES)
+            {
+                ProjectFS.FileWritten += MirrorDesDcxWrite;
+            }
         }
         else
         {
@@ -53,31 +62,41 @@ public class ProjectVFS : IDisposable
         if (Directory.Exists(Project.Descriptor.DataPath))
         {
             VanillaRealFS = new RealVirtualFileSystem(Project.Descriptor.DataPath, false);
-            fileSystems.Add(VanillaRealFS);
 
             var andreGame = Project.Descriptor.ProjectType.AsAndreGame();
+
+            if(CFG.Current.Project.Project_VFS_Prefer_Loose_Files)
+            {
+                fileSystems.Add(VanillaRealFS);
+            }
 
             if (andreGame != null)
             {
                 if (!Project.Descriptor.ProjectType.IsLooseGame())
                 {
-                    try
+                    // An archive that can't be opened is skipped (and named in the log), so the others still load
+                    var archiveFailures = new List<(string Path, Exception Error)>();
+
+                    VanillaBinderFS = ArchiveBinderVirtualFileSystem.FromGameFolder(Project.Descriptor.DataPath, andreGame.Value, archiveFailures);
+                    fileSystems.Add(VanillaBinderFS);
+
+                    foreach (var (path, error) in archiveFailures)
                     {
-                        VanillaBinderFS = ArchiveBinderVirtualFileSystem.FromGameFolder(Project.Descriptor.DataPath, andreGame.Value);
-                        fileSystems.Add(VanillaBinderFS);
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[VFS] Failed to load binder archives from {Project.Descriptor.DataPath} for game {andreGame.Value}. Extraction from binder files will not work.", e);
+                        Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Archive_Skipped", path), LogPriority.High, error);
                     }
                 }
 
-                VanillaFS = new CompundVirtualFileSystem([VanillaRealFS, VanillaBinderFS]);
+                VanillaFS = new CompundVirtualFileSystem([VanillaBinderFS, VanillaRealFS]);
             }
             else
             {
                 VanillaRealFS = EmptyVirtualFileSystem.Instance;
                 VanillaFS = EmptyVirtualFileSystem.Instance;
+            }
+
+            if (!CFG.Current.Project.Project_VFS_Prefer_Loose_Files)
+            {
+                fileSystems.Add(VanillaRealFS);
             }
         }
         else
@@ -86,27 +105,63 @@ public class ProjectVFS : IDisposable
             VanillaFS = EmptyVirtualFileSystem.Instance;
         }
 
-        // PTDE File System
-        if (Directory.Exists(CFG.Current.PTDE_Data_Path))
-        {
-            PTDE_FS = new RealVirtualFileSystem(CFG.Current.PTDE_Data_Path, false);
-            fileSystems.Add(PTDE_FS);
-        }
-        else
-        {
-            PTDE_FS = EmptyVirtualFileSystem.Instance;
-        }
-
         if (fileSystems.Count == 0)
             FS = EmptyVirtualFileSystem.Instance;
         else
             FS = new CompundVirtualFileSystem(fileSystems);
+
+        FileStatusCache = new ProjectFileStatus(this, Project.Descriptor.ProjectPath);
+    }
+
+    /// <summary>
+    /// How a file in the VFS compares with the game's copy: Added (project only), Modified (bytes differ),
+    /// Unchanged (identical, or not in the project), or None (neither has it, or the compare is still running).
+    /// Cheap enough to call while drawing; see ProjectFileStatus.
+    /// </summary>
+    public VanillaStatus FileStatus(string path) => FileStatusCache?.Get(path) ?? VanillaStatus.None;
+
+    /// <summary>FileStatus for a file the project keeps at a different path from the game's</summary>
+    public VanillaStatus FileStatus(string projectPath, string vanillaPath) =>
+        FileStatusCache?.Get(projectPath, vanillaPath) ?? VanillaStatus.None;
+
+    /// <summary>
+    /// Demon's Souls ships most of its files twice, as X and X.dcx, with the same data (see
+    /// Claude/Documentation/Model Editor.md §4.1 DES display fixes). Which one the game reads can't be told from its files,
+    /// so a written X.dcx is also written, decompressed, to X wherever the game or project has X. The file lists only
+    /// show the .dcx (ProjectFileLocator), so the plain copy is never edited on its own.
+    /// </summary>
+    private void MirrorDesDcxWrite(string path)
+    {
+        // Writes outside the project (the comprehensive backups) are left alone
+        if (string.IsNullOrWhiteSpace(path) || Path.IsPathRooted(path.TrimStart('/', '\\')) ||
+            !path.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var twin = path[..^4];
+
+        try
+        {
+            if (!FS.FileExists(twin))
+                return;
+
+            var file = ProjectFS.GetFile(path);
+            if (file == null)
+                return;
+
+            var data = SoulsFormats.DCX.Decompress(file.GetData());
+            ProjectFS.WriteFile(twin, data.ToArray());
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, $"Failed to mirror {path} to its uncompressed copy {twin}", LogPriority.High, e);
+        }
     }
 
     private bool _disposed;
 
     public void Dispose()
     {
+        GC.SuppressFinalize(this);
         if (_disposed)
             return;
 
@@ -117,12 +172,15 @@ public class ProjectVFS : IDisposable
 
     private void DisposeInternal()
     {
+        // Stop the compare worker before the file systems it reads go away
+        FileStatusCache?.Dispose();
+        FileStatusCache = null;
+
         FS?.Dispose();
         ProjectFS?.Dispose();
         VanillaBinderFS?.Dispose();
         VanillaRealFS?.Dispose();
         VanillaFS?.Dispose();
-        PTDE_FS?.Dispose();
         FS?.Dispose();
 
         FS = EmptyVirtualFileSystem.Instance;
@@ -130,7 +188,6 @@ public class ProjectVFS : IDisposable
         VanillaBinderFS = EmptyVirtualFileSystem.Instance;
         VanillaRealFS = EmptyVirtualFileSystem.Instance;
         VanillaFS = EmptyVirtualFileSystem.Instance;
-        PTDE_FS = EmptyVirtualFileSystem.Instance;
         FS = EmptyVirtualFileSystem.Instance;
     }
 }

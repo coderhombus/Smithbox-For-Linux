@@ -190,7 +190,7 @@
       "Description": "NPCのみ。攻撃がはじかれるかどうかの判定に利用する値"
     },
     {
-      "Field": "unknown_1",
+      "Field": "poiseBonusHitSfxVariant",
       "Name": "unknown_1",
       "Description": ""
     },
@@ -405,7 +405,7 @@
       "Description": "脅威度通知対象除外か"
     },
     {
-      "Field": "unknown_2a",
+      "Field": "useHeroStatusAttackRate",
       "Name": "unknown_2a",
       "Description": ""
     },
@@ -910,7 +910,7 @@
       "Description": "NPCのみ。闇攻撃の追加ダメージ"
     },
     {
-      "Field": "unknown_3a",
+      "Field": "isChargeAtk",
       "Name": "pad",
       "Description": "pad"
     },
@@ -930,8 +930,13 @@
       "Description": "「無敵を貫通するか」が◯の場合、この設定は無視されます"
     },
     {
-      "Field": "unknown_4",
+      "Field": "isInvalidatedBySpecialNoDamage",
       "Name": "pad1",
+      "Description": ""
+    },
+    {
+      "Field": "pad_18A",
+      "Name": "",
       "Description": ""
     },
     {
@@ -1040,13 +1045,8 @@
       "Description": ""
     },
     {
-      "Field": "unknown_5",
+      "Field": "heroStatusAttackRateMix",
       "Name": "unknown_5",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_6",
-      "Name": "pad",
       "Description": ""
     },
     {
@@ -1065,18 +1065,13 @@
       "Description": ""
     },
     {
-      "Field": "unknown_7",
-      "Name": "unknown_7",
-      "Description": ""
-    },
-    {
       "Field": "reviveDamage",
       "Name": "reviveDamage",
       "Description": ""
     },
     {
-      "Field": "unknown_8",
-      "Name": "unknown_8",
+      "Field": "overrideAggro",
+      "Name": "",
       "Description": ""
     },
     {
@@ -1095,7 +1090,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_9",
+      "Field": "enableSpEffectWeaponTypeCheck",
       "Name": "unknown_9",
       "Description": ""
     },

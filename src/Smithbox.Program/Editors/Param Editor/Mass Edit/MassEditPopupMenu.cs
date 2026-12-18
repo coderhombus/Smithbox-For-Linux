@@ -1,5 +1,4 @@
 ﻿using Hexa.NET.ImGui;
-using Octokit;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Utilities;
@@ -110,7 +109,12 @@ public class MassEditPopupMenu
             "submitMassEdit", 
             LOC.Get("PARAM_MassEdit_Action_Submit"),
             LOC.Get("PARAM_MassEdit_Action_Submit_TT"),
-            SubmitMassEdit);
+            SubmitMassEdit,
+
+            "previewMassEdit",
+            LOC.Get("PARAM_MassEdit_Action_Preview_Script"),
+            LOC.Get("PARAM_MassEdit_Action_Preview_Script_TT"),
+            () => Parent.PreviewMassEdit(Parent.State.CurrentMenuInput));
     }
 
     public void SubmitMassEdit()
@@ -127,7 +131,7 @@ public class MassEditPopupMenu
             LOC.Get("PARAM_MassEdit_Header_CSV_Export"),
             LOC.Get("PARAM_MassEdit_Header_CSV_Export_TT"));
 
-        GUI.MultilineTextInput("csvExportText", ref Parent.State.MassEditOutput_CSV);
+        GUI.MultilineTextInput("csvExportText", ref Parent.State.MassEditOutput_CSV, true);
 
         // Actions
         GUI.Spacer();
@@ -149,7 +153,7 @@ public class MassEditPopupMenu
             LOC.Get("PARAM_MassEdit_Header_CSV_Export_Field", Parent.State.MassEdit_SingleField_CSV),
             LOC.Get("PARAM_MassEdit_Header_CSV_Export_TT"));
 
-        GUI.MultilineTextInput("csvExportText", ref Parent.State.MassEditOutput_CSV);
+        GUI.MultilineTextInput("csvExportText", ref Parent.State.MassEditOutput_CSV, true);
 
         // Actions
         GUI.Spacer();
@@ -187,16 +191,16 @@ public class MassEditPopupMenu
             LOC.Get("PARAM_MassEdit_Header_Options"),
             LOC.Get("PARAM_MassEdit_Header_Options_TT"));
 
-        // Toggle: Append New ROws
+        // Toggle: Append New Rows
         ImGui.Checkbox($"{LOC.Get("PARAM_MassEdit_Checkbox_Append_Mode")}##toggleAppendMode", 
-            ref CFG.Current.Param_CSV_Append_Only);
+            ref CFG.Current.ParamEditor.Param_CSV_Append_Only);
         GUI.Tooltip(LOC.Get("PARAM_MassEdit_Checkbox_Append_Mode_TT"));
 
-        if (CFG.Current.Param_CSV_Append_Only)
+        if (CFG.Current.ParamEditor.Param_CSV_Append_Only)
         {
             // Toggle: Replace Existing Rows
             ImGui.Checkbox($"{LOC.Get("PARAM_MassEdit_Checkbox_Replace_Existing")}##toggleReplaceExisting", 
-                ref CFG.Current.Param_CSV_Replace_Row);
+                ref CFG.Current.ParamEditor.Param_CSV_Replace_Row);
             GUI.Tooltip(LOC.Get("Replace existing rows instead of updating them (they will be moved to the end)"));
         }
 
@@ -210,7 +214,12 @@ public class MassEditPopupMenu
             "importCsv", 
             LOC.Get("PARAM_MassEdit_Action_Import_CSV"),
             LOC.Get("PARAM_MassEdit_Action_Import_CSV_TT"),
-            ImportCsv);
+            ImportCsv,
+
+            "pasteFromClipboard",
+            LOC.Get("PARAM_MassEdit_Action_Paste_Clipboard"),
+            LOC.Get("PARAM_MassEdit_Action_Paste_Clipboard_TT"),
+            PasteFromClipboard);
 
         // Result
         GUI.Spacer();
@@ -247,8 +256,13 @@ public class MassEditPopupMenu
         GUI.MultiButtonInput("csvImportActions",
             "importCsv",
             LOC.Get("PARAM_MassEdit_Action_Import_CSV"),
-            LOC.Get("PARAM_MassEdit_Action_Import_CSV_TT"), 
-            ImportSingleCsv);
+            LOC.Get("PARAM_MassEdit_Action_Import_CSV_TT"),
+            ImportSingleCsv,
+
+            "pasteFromClipboard",
+            LOC.Get("PARAM_MassEdit_Action_Paste_Clipboard"),
+            LOC.Get("PARAM_MassEdit_Action_Paste_Clipboard_TT"),
+            PasteFromClipboard);
 
         // Result
         GUI.Spacer();
@@ -269,8 +283,8 @@ public class MassEditPopupMenu
         var delimiter = CFG.Current.Param_Export_Delimiter[0];
 
         (var result, CompoundAction action) = ParamIO.ApplyCSV(Parent.Project, Parent.CurrentView.GetPrimaryBank(),
-                Parent.State.MassEditInput_CSV, Parent.CurrentView.Selection.GetActiveParam(), CFG.Current.Param_CSV_Append_Only,
-                CFG.Current.Param_CSV_Append_Only && CFG.Current.Param_CSV_Replace_Row, delimiter);
+                Parent.State.MassEditInput_CSV, Parent.CurrentView.Selection.GetActiveParam(), CFG.Current.ParamEditor.Param_CSV_Append_Only,
+                CFG.Current.ParamEditor.Param_CSV_Append_Only && CFG.Current.ParamEditor.Param_CSV_Replace_Row, delimiter);
 
         if (action != null)
         {
@@ -299,5 +313,10 @@ public class MassEditPopupMenu
         }
 
         Parent.State.MassEditResult_CSV = result;
+    }
+
+    public void PasteFromClipboard()
+    {
+        Parent.State.MassEditInput_CSV = PlatformUtils.Instance.GetClipboardText();
     }
 }

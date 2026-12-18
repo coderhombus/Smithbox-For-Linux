@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <sunRotX />
+    <sunRotY />
+    <distanceMul />
+    <sunR />
+    <sunG />
+    <sunB />
+    <sunA />
+    <pad_0 />
+    <lsHGg />
+    <lsBetaRay />
+    <lsBetaMie />
+    <blendCoef />
+    <reflectanceR />
+    <reflectanceG />
+    <reflectanceB />
+    <reflectanceA />
+    <pad_1 />
+  </Field>
+</PARAMMETA>

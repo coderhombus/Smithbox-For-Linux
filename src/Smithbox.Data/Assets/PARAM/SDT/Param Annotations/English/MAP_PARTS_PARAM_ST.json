@@ -2,17 +2,17 @@
   "Param": "MAP_PARTS_PARAM_ST",
   "Type": "MAP_PARTS_PARAM_ST",
   "Name": "MAP_PARTS_PARAM_ST",
-  "Description": null,
+  "Description": "Settings for map parts: the camera distances between which a part dither-fades out when the camera comes close to it.",
   "Fields": [
     {
       "Field": "camDitherFadeMinDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Camera Dither: Minimum Fade Distance",
+      "Description": "The minimum fade distance for camera dithering for a map part. In metres."
     },
     {
       "Field": "camDitherFadeMaxDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Camera Dither: Maximum Fade Distance",
+      "Description": "The maximum fade distance for camera dithering for a map part. In metres."
     },
     {
       "Field": "pad",

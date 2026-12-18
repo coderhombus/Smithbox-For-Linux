@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Numerics;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -7,6 +8,11 @@ public class WorldMapLayout
     public MapEditorView View;
 
     public List<WorldMapTile> Tiles { get; set; }
+
+    /// <summary>
+    /// The grid of each tile size, so a tile's place can be found whether or not it has an MSB
+    /// </summary>
+    public Dictionary<WorldMapTileType, WorldMapGrid> Grids { get; } = new();
 
     private string Prefix = "";
     private float XOffset;
@@ -29,6 +35,80 @@ public class WorldMapLayout
         }
 
         return num.ToString();
+    }
+
+    /// <summary>
+    /// The ER tiles placed where the game's map puts them, in L0 map pixels (one per metre): the centre of block
+    /// mAA_28_64_00 is at (128, 128), x east, y south (see WorldMapTileSet). A tile of size type k (0 small, 1 medium,
+    /// 2 large) covers 2^k small tiles, so tile (x, y) starts at small tile (x * 2^k, y * 2^k).
+    /// </summary>
+    public void GenerateExactTiles(List<int> xs, List<int> ys, WorldMapTileType type)
+    {
+        var mapList = MsbUtils.GetFullMapList(View.Project);
+        var k = type switch { WorldMapTileType.Medium => 1, WorldMapTileType.Large => 2, _ => 0 };
+        var span = 1 << k;
+        var size = 256f * span;
+
+        var grid = ExactGrid(type, 28, 64);
+        Grids[type] = grid;
+
+        foreach (var x in xs)
+        {
+            foreach (var y in ys)
+            {
+                var id = $"m{Prefix}_{PadNumber(x)}_{PadNumber(y)}_{PadNumber(k)}";
+
+                if (!mapList.Contains(id))
+                    continue;
+
+                var origin = grid.TileOrigin(x, y);
+                Tiles.Add(new WorldMapTile(id, origin.X, origin.Y, size, size, type));
+            }
+        }
+    }
+
+    /// <summary>
+    /// The grid of a tile size for a converter whose reference block (refX, refY) has its centre at (128, 128):
+    /// tile (x, y) of size type k starts at small tile (x * 2^k, y * 2^k), so left = (x * span - refX) * 256 and
+    /// top = (refY + 1) * 256 - size - y * size (y counts north, the image runs south).
+    /// </summary>
+    private static WorldMapGrid ExactGrid(WorldMapTileType type, int refX, int refY)
+    {
+        var k = type switch { WorldMapTileType.Medium => 1, WorldMapTileType.Large => 2, _ => 0 };
+        var size = 256f * (1 << k);
+        return new WorldMapGrid(-refX * 256f, (refY + 1) * 256f - size, 0, 0, size);
+    }
+
+    /// <summary>
+    /// NR: every map of the area (m60_XX_YY_VK, V the shifting earth variant, K the tile size) placed where the
+    /// game's map puts it, with nightreign.exe's reference block m60_41_40_00 at (128, 128). The variants share the
+    /// same blocks, so each map source keeps only its own with "Restrict by Map Source".
+    /// </summary>
+    public void GenerateExactTilesFromMapList(int refX, int refY)
+    {
+        var pattern = new System.Text.RegularExpressions.Regex($@"^m{Prefix}_(\d\d)_(\d\d)_(\d)([0-2])$");
+
+        foreach (var type in new[] { WorldMapTileType.Small, WorldMapTileType.Medium, WorldMapTileType.Large })
+            Grids[type] = ExactGrid(type, refX, refY);
+
+        foreach (var id in MsbUtils.GetFullMapList(View.Project))
+        {
+            var match = pattern.Match(id);
+
+            if (!match.Success)
+                continue;
+
+            var type = match.Groups[4].Value switch
+            {
+                "1" => WorldMapTileType.Medium,
+                "2" => WorldMapTileType.Large,
+                _ => WorldMapTileType.Small
+            };
+
+            var grid = Grids[type];
+            var origin = grid.TileOrigin(int.Parse(match.Groups[1].Value), int.Parse(match.Groups[2].Value));
+            Tiles.Add(new WorldMapTile(id, origin.X, origin.Y, grid.Size, grid.Size, type));
+        }
     }
 
     public void GenerateTiles(List<int> rows, List<int> cols, int tileOffset, float increment, WorldMapTileType type, List<int> tileIdVariants = null,
@@ -76,6 +156,9 @@ public class WorldMapLayout
                 CurY = ySmallOffset;
             }
         }
+
+        if (rows.Count > 0 && cols.Count > 0)
+            Grids[type] = new WorldMapGrid(CurX, CurY, rows[0], cols[0], increment);
 
         foreach (var row in rows)
         {
@@ -187,6 +270,16 @@ public class WorldMapLayout
             }
         }
     }
+}
+
+/// <summary>
+/// Where the tiles of one size sit on the world map image. The layouts list the first index of a map ID
+/// (mAA_XX_YY_DD) going right and the second going down, with XX rising and YY falling by one per tile.
+/// </summary>
+public readonly record struct WorldMapGrid(float StartX, float StartY, int FirstX, int FirstY, float Size)
+{
+    /// <summary>The top left of tile (x, y) on the image, before zoom</summary>
+    public Vector2 TileOrigin(int x, int y) => new(StartX + (x - FirstX) * Size, StartY + (FirstY - y) * Size);
 }
 
 public class WorldMapTile

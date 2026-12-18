@@ -26,18 +26,30 @@ public class MaterialContainerList
 
     public void Draw(float width, float height)
     {
-        GUI.SimpleHeader("Containers", "");
+        GUI.TitleHeader(
+            LOC.Get("MAT_ContainerList_Header_Containers"),
+            LOC.Get("MAT_ContainerList_Header_Containers_TT"));
 
-        EditorFilters.DisplayFramedListFilter("materialEditor_ContainerList",
-            ref ContainerListFilter, ref ExactContainerListFilter);
+        DisplayHeader();
 
         ImGui.BeginChild("ContainerList", new System.Numerics.Vector2(width, height), ImGuiChildFlags.Borders);
 
         ImGui.BeginTabBar("sourceTabs");
 
-        if (ImGui.BeginTabItem($"MTD"))
+        // The tab bar applies a requested tab on the next frame
+        var requestedType = Parent.Selection.RequestedSourceType;
+        Parent.Selection.RequestedSourceType = null;
+
+        var mtdFlags = requestedType is MaterialSourceType.MTD ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
+        var matbinFlags = requestedType is MaterialSourceType.MATBIN ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
+
+        // MTD, hidden in MATBIN games that have no MTD binders so they don't open on an empty tab
+        var showMtdTab = !MaterialUtils.SupportsMATBIN(Project) ||
+            Project.Handler.MaterialData.PrimaryBank.MTDs?.IsEmpty == false;
+
+        if (showMtdTab && ImGui.BeginTabItem($"{LOC.Get("MAT_ContainerList_Tab_MTD")}##mtdTab", mtdFlags))
         {
-            Parent.Selection.SourceType = MaterialSourceType.MTD;
+            Parent.Selection.SetSourceType(MaterialSourceType.MTD);
 
             ImGui.BeginChild("MtdListSection", ImGuiChildFlags.Borders);
 
@@ -50,9 +62,10 @@ public class MaterialContainerList
 
         if (MaterialUtils.SupportsMATBIN(Project))
         {
-            if (ImGui.BeginTabItem($"MATBIN"))
+            // MATBIN
+            if (ImGui.BeginTabItem($"{LOC.Get("MAT_ContainerList_Tab_MATBIN")}##matbinTab", matbinFlags))
             {
-                Parent.Selection.SourceType = MaterialSourceType.MATBIN;
+                Parent.Selection.SetSourceType(MaterialSourceType.MATBIN);
 
                 ImGui.BeginChild("MatbinListSection", ImGuiChildFlags.Borders);
 
@@ -67,6 +80,63 @@ public class MaterialContainerList
         ImGui.EndTabBar();
 
         ImGui.EndChild();
+    }
+
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("materialEditor_ContainerList");
+
+        CogMenu();
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("materialEditor_ContainerList",
+            ref ContainerListFilter, ref ExactContainerListFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("materialContainerSearchClear", ref ContainerListFilter);
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("materialContainerCogMenu"))
+            return;
+
+        var binder = Parent.Selection.SelectedBinder;
+
+        // Export Modified, for the selected binder
+        if (ImGui.MenuItem($"{LOC.Get("MAT_Transfer_Export_Modified_Binder", binder?.Name ?? "")}##materialContainerCogExportBinder", "", false, binder != null))
+        {
+            MatDataTransfer.ExportModified(Parent, binder);
+        }
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(LOC.Get("MAT_Transfer_Export_Modified_Binder_TT"));
+
+        // Export Modified, for every binder
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Export_Modified", "materialContainerCogExportAll",
+            LOC.Get("MAT_Transfer_Export_Modified_TT")))
+        {
+            MatDataTransfer.ExportModified(Parent, null);
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var binder = Parent.Selection.SelectedBinder;
+
+        // Export Modified, for the selected binder
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "materialContainerExportQuick",
+            $"{LOC.Get("MAT_Transfer_Export_Modified_Binder", binder?.Name ?? "")}\n\n{LOC.Get("MAT_Transfer_Export_Modified_Binder_TT")}",
+            binder != null))
+        {
+            MatDataTransfer.ExportModified(Parent, binder);
+        }
     }
 
     public void DisplayMtdList()
@@ -90,6 +160,15 @@ public class MaterialContainerList
                     }
                 }
 
+                // Binders are held in a concurrent dictionary, which has no useful order
+                filteredEntries.Sort((a, b) => string.Compare(a.Filename, b.Filename, StringComparison.OrdinalIgnoreCase));
+
+                if (Parent.Selection.ScrollToContainer && wrappers.ContainsKey(Parent.Selection.SelectedBinderEntry))
+                {
+                    Parent.Selection.ScrollToContainer = false;
+                    MaterialUtils.ScrollToIndex(filteredEntries.IndexOf(Parent.Selection.SelectedBinderEntry));
+                }
+
                 var clipper = new ImGuiListClipper();
                 clipper.Begin(filteredEntries.Count);
 
@@ -102,6 +181,12 @@ public class MaterialContainerList
 
                         var displayName = $"{key.Filename}";
 
+                        // Mark binders that contain files with unsaved changes
+                        if (curWrapper.IsDirty())
+                        {
+                            displayName = $"{displayName}*";
+                        }
+
                         if (ImGui.Selectable($"{displayName}##mtdEntry_{key.Filename}{i}", key == Parent.Selection.SelectedBinderEntry, ImGuiSelectableFlags.AllowDoubleClick))
                         {
                             Parent.Selection.SelectedBinderEntry = key;
@@ -110,6 +195,7 @@ public class MaterialContainerList
                             Parent.Selection.SelectedFileKey = "";
                             Parent.Selection.SelectedMTD = null;
                             Parent.Selection.SelectedMATBIN = null;
+                            Parent.Selection.SelectedFileWrapper = null;
                         }
                     }
                 }
@@ -144,6 +230,15 @@ public class MaterialContainerList
                         }
                     }
 
+                    // Binders are held in a concurrent dictionary, which has no useful order
+                    filteredEntries.Sort((a, b) => string.Compare(a.Filename, b.Filename, StringComparison.OrdinalIgnoreCase));
+
+                    if (Parent.Selection.ScrollToContainer && wrappers.ContainsKey(Parent.Selection.SelectedBinderEntry))
+                    {
+                        Parent.Selection.ScrollToContainer = false;
+                        MaterialUtils.ScrollToIndex(filteredEntries.IndexOf(Parent.Selection.SelectedBinderEntry));
+                    }
+
                     var clipper = new ImGuiListClipper();
                     clipper.Begin(filteredEntries.Count);
 
@@ -156,6 +251,12 @@ public class MaterialContainerList
 
                             var displayName = $"{key.Filename}";
 
+                            // Mark binders that contain files with unsaved changes
+                            if (curWrapper.IsDirty())
+                            {
+                                displayName = $"{displayName}*";
+                            }
+
                             if (ImGui.Selectable($"{displayName}##matbinEntry_{key}", key == Parent.Selection.SelectedBinderEntry, ImGuiSelectableFlags.AllowDoubleClick))
                             {
                                 Parent.Selection.SelectedBinderEntry = key;
@@ -164,6 +265,7 @@ public class MaterialContainerList
                                 Parent.Selection.SelectedFileKey = "";
                                 Parent.Selection.SelectedMTD = null;
                                 Parent.Selection.SelectedMATBIN = null;
+                                Parent.Selection.SelectedFileWrapper = null;
                             }
                         }
                     }

@@ -18,14 +18,19 @@
 		"Shaders": [
 			{
 				"Stage": "1",
-				"FileName": "FlverShader_selected.vert"
+				"FileName": "FlverShader.vert"
 			},
 			{
 				"Stage": "16",
-				"FileName": "FlverShader_selected.frag"
+				"FileName": "FlverShader.frag"
 			}
 		],
-		"Targets": []
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "SELECTED"
+			}
+		]
 	},
 	{
 		"Name": "FlverShader_blend",
@@ -41,7 +46,9 @@
 		],
 		"Targets": [],
 		"Macros": [
-			{ "Name": "MATERIAL_BLEND" }
+			{
+				"Name": "MATERIAL_BLEND"
+			}
 		]
 	},
 	{
@@ -49,16 +56,21 @@
 		"Shaders": [
 			{
 				"Stage": "1",
-				"FileName": "FlverShader_selected.vert"
+				"FileName": "FlverShader.vert"
 			},
 			{
 				"Stage": "16",
-				"FileName": "FlverShader_selected.frag"
+				"FileName": "FlverShader.frag"
 			}
 		],
 		"Targets": [],
 		"Macros": [
-			{ "Name": "MATERIAL_BLEND" }
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "SELECTED"
+			}
 		]
 	},
 	{
@@ -75,8 +87,122 @@
 		],
 		"Targets": [],
 		"Macros": [
-			{ "Name": "MATERIAL_BLEND" },
-			{ "Name": "MATERIAL_BLEND_MASK"}
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_selected",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "SELECTED"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_outline",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "OUTLINE"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend_selected",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "SELECTED"
+			}
 		]
 	},
 	{
@@ -84,17 +210,914 @@
 		"Shaders": [
 			{
 				"Stage": "1",
-				"FileName": "FlverShader_selected.vert"
+				"FileName": "FlverShader.vert"
 			},
 			{
 				"Stage": "16",
-				"FileName": "FlverShader_selected.frag"
+				"FileName": "FlverShader.frag"
 			}
 		],
 		"Targets": [],
 		"Macros": [
-			{ "Name": "MATERIAL_BLEND" },
-			{ "Name": "MATERIAL_BLEND_MASK"}
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "SELECTED"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_deform_blend_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_DEFORM"
+			},
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3_selected",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "SELECTED"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blend_uv3_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3_selected",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "SELECTED"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3_focus",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "FOCUS"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3_selected_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "SELECTED"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
+		]
+	},
+	{
+		"Name": "FlverShader_blendmask_uv3_focus_wire",
+		"Shaders": [
+			{
+				"Stage": "1",
+				"FileName": "FlverShader.vert"
+			},
+			{
+				"Stage": "8",
+				"FileName": "FlverShader.geom"
+			},
+			{
+				"Stage": "16",
+				"FileName": "FlverShader.frag"
+			}
+		],
+		"Targets": [],
+		"Macros": [
+			{
+				"Name": "MATERIAL_BLEND"
+			},
+			{
+				"Name": "MATERIAL_BLEND_MASK"
+			},
+			{
+				"Name": "MATERIAL_UV3"
+			},
+			{
+				"Name": "FOCUS"
+			},
+			{
+				"Name": "WIREFRAME"
+			}
 		]
 	}
 ]

@@ -1,11 +1,16 @@
-﻿using SoulsFormats;
+using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.TextEditor;
 
-public class ChangeFmgEntryText : EditorAction
+public class ChangeFmgEntryText : EditorAction, ITextActionTarget
 {
+    // ITextActionTarget: lets undo/redo select what this action changed
+    public TextContainerWrapper TargetContainer => Info;
+    public FMG TargetFmg => Entry.Parent;
+    public FMG.Entry TargetEntry => Entry;
+
     private TextEditorView Parent;
     private FMG.Entry Entry;
     private string NewText;
@@ -33,13 +38,13 @@ public class ChangeFmgEntryText : EditorAction
         Entry.Text = NewText;
         if (IsSyncAction)
         {
-            if (CFG.Current.TextEditor_Language_Sync_Apply_Prefix)
+            if (CFG.Current.TextEditor.TextEditor_Language_Sync_Apply_Prefix)
             {
-                Entry.Text = $"{CFG.Current.TextEditor_Language_Sync_Prefix}{NewText}";
+                Entry.Text = $"{CFG.Current.TextEditor.TextEditor_Language_Sync_Prefix}{NewText}";
             }
         }
 
-        Info.IsModified = true;
+        Info.MarkDirty(Entry.Parent);
 
         if (!IgnoreDiffCheck)
         {
@@ -52,7 +57,7 @@ public class ChangeFmgEntryText : EditorAction
     public override ActionEvent Undo()
     {
         Entry.Text = OldText;
-        Info.IsModified = false;
+        Info.MarkDirty(Entry.Parent);
 
         if (!IgnoreDiffCheck)
         {

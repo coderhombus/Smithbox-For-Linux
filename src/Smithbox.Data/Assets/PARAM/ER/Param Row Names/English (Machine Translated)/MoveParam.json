@@ -1,0 +1,317 @@
+{
+  "Name": "MoveParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Lightweight"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Lightweight\u002B"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Medium Weight"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Medium Weight\u002B"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Weight"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Overweight"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Ultralight"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Mimicry_Lightweight"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Mimicry_Lightweight\u002B"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Mimicry_Medium Weight"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "Mimicry_Medium Weight\u002B"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Mimicry_Weight"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "Mimicry_Overweight"
+      ]
+    },
+    {
+      "ID": 36,
+      "Entries": [
+        "Mimicry_Ultralight"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Underwater (Deep)_Lightweight"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Underwater (Deep)_Lightweight\u002B"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Underwater (Deep)_Medium Weight"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Underwater (Deep)_Medium Weight\u002B"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Underwater (Deep)_Weight"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "Underwater (Deep)_Overweight"
+      ]
+    },
+    {
+      "ID": 56,
+      "Entries": [
+        "Underwater (Deep)_Ultralight"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "[SP] Guard Alert_Lightweight"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "[SP] Guard Alert_Lightweight\u002B"
+      ]
+    },
+    {
+      "ID": 65,
+      "Entries": [
+        "[SP] Guard Alert_Medium Weight"
+      ]
+    },
+    {
+      "ID": 66,
+      "Entries": [
+        "[SP] Guard Alert_Medium Weight\u002B"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "[SP] Guard Alert_Weight"
+      ]
+    },
+    {
+      "ID": 75,
+      "Entries": [
+        "[SP] Guard Alert_Overweight"
+      ]
+    },
+    {
+      "ID": 76,
+      "Entries": [
+        "[SP] Guard Alert_Ultralight"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Enemy Basic In Combat"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Bird Standard"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Guard"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Dog"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "Dragon Demon"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Enemy Basic Out of Combat"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Scaled Miner In Combat"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Scaled Miner Out of Combat (Bag)"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Scaled Miner Out of Combat (Pickle)"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Giant Spider Peek In"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Gargoyle Test"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Dragon Demon (Tunnel)"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "For Storm Beast"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Storm Beast (Baby Ray) Flopping Wait"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Scaled Miner Out of Combat (Unarmed)"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Octopus Head In Combat"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Gargoyle Airborne (For 3050)"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Gargoyle Ground (For 3050)"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Shadow Woman_For Vanishing"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Blood Tick Exclusive"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Aiming for Parry"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "[DLC] Enemy Basic In Combat (Running/Version Without Turn Animation)"
+      ]
+    },
+    {
+      "ID": 900,
+      "Entries": [
+        "PG 4 Legged Type"
+      ]
+    },
+    {
+      "ID": 910,
+      "Entries": [
+        "[GR] Test_My First Logic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Name": "WwiseValueToStrParam_Switch_DamageAmount",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Small (Default Used When String Not Found)"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Large"
+      ]
+    }
+  ]
+}

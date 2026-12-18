@@ -1,0 +1,108 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Data_Failed_To_Find_Binder",
+      "Text": "Failed to find binder file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_Binder_File",
+      "Text": "Failed to read binder file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_FLVER",
+      "Text": "Failed to read FLVER file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_CLM2",
+      "Text": "Failed to read CLM2 file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_HKXPWV",
+      "Text": "Failed to read HKXPWV file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_GRASS",
+      "Text": "Failed to read GRASS file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_ACB",
+      "Text": "Failed to read ACB file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_EDGE",
+      "Text": "Failed to read EDGE file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_FLVER",
+      "Text": "Failed to write FLVER file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_CLM2",
+      "Text": "Failed to write CLM2 file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_HKXPWV",
+      "Text": "Failed to write HKXPWV file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_GRASS",
+      "Text": "Failed to write GRASS file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_ACB",
+      "Text": "Failed to write ACB file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_EDGE",
+      "Text": "Failed to write EDGE file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_FLVER_Log",
+      "Text": "Wrote FLVER file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_CLM2_Log",
+      "Text": "Wrote CLM2 file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_HKXPWV_Log",
+      "Text": "Wrote HKXPWV file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_GRASS_Log",
+      "Text": "Wrote GRASS file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_ACB_Log",
+      "Text": "Wrote ACB file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_EDGE_Log",
+      "Text": "Wrote EDGE file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_Edge_Placement",
+      "Text": "Failed to read the MSB of {0} to place the EDGE collision."
+    },
+    {
+      "Key": "MODEL_Data_Setup_Primary_Bank_PASS",
+      "Text": "Set up the primary bank."
+    },
+    {
+      "Key": "MODEL_Data_Setup_Primary_Bank_FAIL",
+      "Text": "Failed to set up the primary bank."
+    },
+    {
+      "Key": "MODEL_Data_Setup_Model_Meta_PASS",
+      "Text": "Set up the model meta."
+    },
+    {
+      "Key": "MODEL_Data_Setup_Model_Meta_FAIL",
+      "Text": "Failed to set up the model meta."
+    },
+    {
+      "Key": "MODEL_Data_Log_Failed_Model_Meta",
+      "Text": "Failed to read the model meta file: {0}"
+    }
+  ]
+}

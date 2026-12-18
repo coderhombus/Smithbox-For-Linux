@@ -1,6 +1,9 @@
-﻿using Andre.IO.VFS;
+﻿#nullable enable
+using Andre.IO.VFS;
 using SoulsFormats;
 using StudioCore.Editors.ParamEditor;
+using StudioCore.Logger;
+using StudioCore.Utilities;
 
 namespace StudioCore.Application;
 
@@ -40,6 +43,10 @@ public class ProjectUtils
                 return "AC6";
             case ProjectType.NR:
                 return "NR";
+            case ProjectType.DB_NT:
+                return "DB_NT";
+            case ProjectType.DB:
+                return "DB";
             default:
                 throw new Exception(LOC.Get("PROJECT_Util_Project_Type_Not_Set"));
         }
@@ -47,39 +54,22 @@ public class ProjectUtils
 
     public static void DeleteProject(ProjectEntry curProject)
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        // Delete the project file
-        var filename = Path.Join(localAppDataPath, "Smithbox", "Projects", $"{curProject.Descriptor.ProjectGUID}.json");
-
-        if (File.Exists(filename))
-        {
-            File.Delete(filename);
-        }
-
-        // Unload the project editor stuff
-        Smithbox.Orchestrator.SelectedProject = null;
-        Smithbox.Orchestrator.Projects.Remove(curProject);
+        Smithbox.Orchestrator.RemoveProject(curProject);
     }
 
+    /// <summary>%LocalAppData%\Smithbox\v3, kept apart from the folder Smithbox 2.x uses</summary>
     public static string GetBaseFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox");
+        return AppDataFolder.Root;
     }
 
     public static string GetConfigurationFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        return Path.Join(AppDataFolder.Root, "Configuration");
     }
     public static string GetParamDeltaFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Data", "Param Deltas");
+        return Path.Join(AppDataFolder.Root, "Data", "Param Deltas");
     }
 
     public static string GetThemeFolder()
@@ -89,9 +79,7 @@ public class ProjectUtils
 
     public static string GetProjectsFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Projects");
+        return Path.Join(AppDataFolder.Root, "Projects");
     }
 
     public static string GetLocalProjectFolder(ProjectEntry project)
@@ -109,7 +97,7 @@ public class ProjectUtils
         return looseParams;
     }
 
-    public static string NormalizePath(string path)
+    public static string? NormalizePath(string? path)
     {
         return string.IsNullOrWhiteSpace(path)
             ? null
@@ -132,41 +120,75 @@ public class ProjectUtils
         throw new InvalidOperationException(LOC.Get("PROJECT_Util_Missing_Suitable_VFS"));
     }
 
-    public static void CreateBackupFolder(ProjectEntry curProject)
+    /// <summary>
+    /// Whether <paramref name="path"/> is <paramref name="directory"/> or somewhere inside it.
+    /// </summary>
+    public static bool IsSameOrInsideDirectory(string? path, string? directory)
     {
-        if(CFG.Current.Project_Backup_Type is ProjectBackupBehaviorType.Complete)
-        {
-            var folderPath = Path.Combine(curProject.Descriptor.ProjectPath, ".backup");
+        if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(directory))
+            return false;
 
-            if(!Directory.Exists(folderPath))
-            {
-                Directory.CreateDirectory(folderPath);
-            }
+        try
+        {
+            var fullPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+            var fullDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+
+            if (fullPath.Equals(fullDirectory, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return fullPath.StartsWith(fullDirectory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 
-    public static void WriteWithBackup<T>(ProjectEntry curProject, string assetPath, T item,
+    /// <returns>Whether the file was written. A failure is logged as an error.</returns>
+    public static bool WriteWithBackup<T>(ProjectEntry curProject, string assetPath, T item,
         params object[] writeparms) where T : SoulsFile<T>, new()
     {
-        WriteWithBackup(curProject, curProject.VFS.FS, curProject.VFS.ProjectFS, assetPath, item,
+        return WriteWithBackup(curProject, curProject.VFS.FS, curProject.VFS.ProjectFS, assetPath, item,
             curProject.Descriptor.ProjectType, writeparms);
     }
 
-    public static void WriteWithBackup<T>(ProjectEntry curProject, VirtualFileSystem vanillaFs, VirtualFileSystem toFs, string assetPath,
+    /// <returns>Whether the file was written. A failure is logged as an error.</returns>
+    public static bool WriteWithBackup<T>(ProjectEntry curProject, VirtualFileSystem vanillaFs, VirtualFileSystem toFs, string assetPath,
         T item, ProjectType gameType = ProjectType.Undefined, params object[] writeparms) where T : SoulsFile<T>, new()
     {
         try
         {
+            if(CFG.Current.Project.Project_Enable_Comprehensive_Backups)
+            {
+                if(toFs.FileExists(assetPath))
+                {
+                    var filename = Path.GetFileName(assetPath);
+
+                    // Zero-padded so the backup folders sort chronologically
+                    var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+
+                    var writeDir = Path.Join($"{curProject.Descriptor.ProjectPath}", ".backup", $"{timestamp}");
+                    var writePath = Path.Join($"{curProject.Descriptor.ProjectPath}", ".backup", $"{timestamp}", $"{filename}");
+
+                    if(!Directory.Exists(writeDir))
+                    {
+                        Directory.CreateDirectory(writeDir);
+                    }
+
+                    toFs.Copy(assetPath, writePath);
+                }
+            }
+
             // Make a backup of the original file if a mod path doesn't exist
             if (toFs != curProject.VFS.ProjectFS && !toFs.FileExists($"{assetPath}.bak") && toFs.FileExists(assetPath))
             {
-                if (CFG.Current.Project_Enable_Backup_Saves)
+                if (CFG.Current.Project.Project_Enable_Backup_Saves)
                 {
                     toFs.Copy(assetPath, $"{assetPath}.bak");
                 }
             }
 
-            var compressionOverride = CFG.Current.ParamEditor_CompressionOverride;
+            var compressionOverride = CFG.Current.ParamEditor.ParamEditor_CompressionOverride;
 
             if (gameType == ProjectType.DS3 && item is BND4 bndDS3)
             {
@@ -238,17 +260,24 @@ public class ProjectUtils
                     bxf4.Dispose();
                 }
 
-                if (CFG.Current.Project_Enable_Backup_Saves)
+                if (CFG.Current.Project.Project_Enable_Backup_Saves)
                 {
                     if (toFs.FileExists(bhdPath))
                     {
                         toFs.Copy(bhdPath, bhdPath + ".prev");
                     }
+
+                    if (toFs.FileExists(assetPath))
+                    {
+                        toFs.Copy(assetPath, assetPath + ".prev");
+                    }
                 }
 
+                // Both halves are replaced, or the header would index a data file it wasn't written with
                 toFs.Move(bhdPath + ".temp", bhdPath);
+                toFs.Move(assetPath + ".temp", assetPath);
 
-                return;
+                return true;
             }
             else
             {
@@ -259,8 +288,7 @@ public class ProjectUtils
                 else
                 {
                     var currentCompression = ParamSaveCompression.GetCurrentOverride();
-                    byte[] bytes = item.Write(currentCompression);
-                    toFs.WriteFile(assetPath + ".temp", bytes);
+                    toFs.WriteFile(assetPath + ".temp", item.Write(currentCompression));
                 }
             }
 
@@ -270,7 +298,7 @@ public class ProjectUtils
                 d.Dispose();
             }
 
-            if (CFG.Current.Project_Enable_Backup_Saves)
+            if (CFG.Current.Project.Project_Enable_Backup_Saves)
             {
                 if (toFs.FileExists(assetPath))
                 {
@@ -278,89 +306,17 @@ public class ProjectUtils
                 }
             }
             toFs.Move(assetPath + ".temp", assetPath);
+
+            return true;
         }
         catch (Exception e)
         {
-            Smithbox.LogError<ProjectUtils>(LOC.Get("PROJECT_Util_Failed_To_Save", $"{Path.GetFileName(assetPath)} - {e}"));
-        }
-    }
+            // An error, not a plain log line: a locked file (e.g. the game is running) must not look like a save
+            Smithbox.LogError<ProjectUtils>(
+                LOC.Get("PROJECT_Util_Failed_To_Save", Path.GetFileName(assetPath)), LogPriority.High, e);
 
-    /// <summary>
-    /// These are checks for the editor initializations so they don't appear for project types that don't support them.
-    /// </summary>
-
-    public static bool SupportsMapEditor(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsModelEditor(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsTextEditor(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsFmgEditor(ProjectType curType)
-    {
-        if (curType is ProjectType.NR)
-        {
-            return true;
-        }
-
-        return false;
-    }
-
-    public static bool SupportsParamEditor(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsGraphicsParamEditor(ProjectType curType)
-    {
-        if (curType
-            is ProjectType.DES
-            or ProjectType.DS1
-            or ProjectType.DS1R)
-        {
             return false;
         }
-
-        return true;
-    }
-
-    public static bool SupportsMaterialEditor(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsTextureViewer(ProjectType curType)
-    {
-        return true;
-    }
-
-    public static bool SupportsFileBrowser(ProjectType curType)
-    {
-        return true;
-    }
-
-    // WIP Editors
-    public static bool SupportsAnimEditor(ProjectType curType)
-    {
-        if (!FeatureFlags.EnableAnimEditor)
-            return false;
-
-        return false;
-    }
-    public static bool SupportsMapDataEditor(ProjectType curType)
-    {
-        if (!FeatureFlags.EnableMapDataEditor)
-            return false;
-
-        return true;
     }
 
     public static List<string> GetBackupFiles(string rootDirectory)

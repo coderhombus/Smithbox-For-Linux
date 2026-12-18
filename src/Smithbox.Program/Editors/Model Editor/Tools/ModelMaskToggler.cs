@@ -1,91 +1,90 @@
 ﻿using Andre.Formats;
 using Hexa.NET.ImGui;
-using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.Extensions.Logging;
-using Octokit;
 using SoulsFormats;
-using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
-using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using Veldrid;
 
 namespace StudioCore.Editors.ModelEditor;
 
+/// <summary>
+/// The model having its masks toggled, as described by the editor hosting the tool.
+/// </summary>
+/// <param name="ModelName">Name of the loaded model.</param>
+/// <param name="Flver">The model, for its materials.</param>
+/// <param name="Meshes">The entities of its meshes.</param>
+public sealed record ModelMaskTarget(string ModelName, FLVER2 Flver, IReadOnlyList<Entity> Meshes);
+
 public class ModelMaskToggler
 {
-    public ModelEditorView View;
     public ProjectEntry Project;
+
+    // Null while no model is loaded
+    private readonly Func<ModelMaskTarget> _getTarget;
 
     private bool SelectEntry = false;
     private int SelectedID = -1;
 
-    public ModelMaskToggler(ModelEditorView view, ProjectEntry project)
+    public ModelMaskToggler(ProjectEntry project, Func<ModelMaskTarget> getTarget)
     {
-        View = view;
         Project = project;
+        _getTarget = getTarget;
     }
 
-    public void OnToolWindow()
+    /// <summary>
+    /// The mask toggles, drawn as the Masks page of a Tools window's Character Preview tool
+    /// </summary>
+    public void DisplayContent()
     {
-        // TODO: re-enable once we've sorted the sub-mesh thing
-        //var windowWidth = ImGui.GetWindowWidth();
+        GUI.WrappedText(LOC.Get("MODEL_MaskToggler_Hint"));
+        GUI.Spacer();
 
-        //if (ImGui.CollapsingHeader("Model Mask Toggler"))
-        //{
-        //    UIHelper.WrappedText("Quickly toggle between model mask combinations by selecting a NPC Param entry.");
-        //    UIHelper.WrappedText("");
+        ImGui.Separator();
 
-        //    ImGui.Separator();
-
-        //ImGui.BeginChild("ModelMAskToolSection");
-        //    Display();
-        //ImGui.EndChild();
-        //}
+        ImGui.BeginChild("ModelMaskToolSection");
+        Display();
+        ImGui.EndChild();
     }
 
     public void Display()
     {
         if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
         {
-            GUI.WrappedText("This project type is not supported by this tool.");
+            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_Invalid_Project"));
             return;
         }
 
-        if (View.Project.Handler.ParamEditor == null)
+        if (Project.Handler.ParamEditor == null)
         {
-            GUI.WrappedText("The Param Editor must be enabled for this tool to work.");
+            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_No_Param_Editor"));
 
             return;
         }
 
-        if(View.Selection.SelectedModelWrapper == null)
+        var target = _getTarget();
+
+        if (target == null)
         {
-            GUI.WrappedText("A model must be loaded first for this tool to work.");
+            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_No_Model"));
 
             return;
         }
 
-        var filename = View.Selection.SelectedModelWrapper.Name;
+        var filename = target.ModelName;
         var npcParamKey = "NpcParam";
 
-        if (!View.Project.Handler.ParamData.PrimaryBank.Params.ContainsKey(npcParamKey))
+        if (!Project.Handler.ParamData.PrimaryBank.Params.ContainsKey(npcParamKey))
         {
-            GUI.WrappedText("Failed to find associated NpcParam entry.");
+            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_No_Npc_Param"));
 
             return;
         }
 
-        var npcParam = View.Project.Handler.ParamData.PrimaryBank.Params[npcParamKey];
+        var npcParam = Project.Handler.ParamData.PrimaryBank.Params[npcParamKey];
 
         if (npcParam == null)
         {
-            GUI.WrappedText("Failed to find associated NpcParam entry.");
+            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_No_Npc_Param"));
 
             return;
         }
@@ -96,7 +95,7 @@ public class ModelMaskToggler
             {
                 if (ImGui.Selectable($"[{entry.ID}]##row{entry.ID}", entry.ID == SelectedID, ImGuiSelectableFlags.AllowDoubleClick))
                 {
-                    ToggleMeshes(entry);
+                    ToggleMeshes(target, entry);
                     SelectedID = entry.ID;
                 }
 
@@ -105,7 +104,7 @@ public class ModelMaskToggler
                 {
                     SelectEntry = false;
                     SelectedID = entry.ID;
-                    ToggleMeshes(entry);
+                    ToggleMeshes(target, entry);
                 }
 
                 if (ImGui.IsItemFocused())
@@ -137,7 +136,7 @@ public class ModelMaskToggler
         return false;
     }
 
-    public void ToggleMeshes(Param.Row row)
+    public void ToggleMeshes(ModelMaskTarget target, Param.Row row)
     {
         List<bool> maskList = new List<bool>();
 
@@ -161,8 +160,7 @@ public class ModelMaskToggler
             }
         }
 
-        var container = View.Selection.SelectedModelWrapper.Container;
-        var flver = View.Selection.SelectedModelWrapper.FLVER;
+        var flver = target.Flver;
 
         Dictionary<int, FLVER2.Material> materialDict = new();
 
@@ -173,7 +171,7 @@ public class ModelMaskToggler
             materialDict.Add(i, material);
         }
 
-        foreach (var entry in container.Meshes)
+        foreach (var entry in target.Meshes)
         {
             entry.EditorVisible = false;
 
@@ -197,7 +195,8 @@ public class ModelMaskToggler
                     }
                     catch (Exception e)
                     {
-                        Smithbox.Log(this, $"Failed to parse Mask ID: {e.Message}", LogLevel.Warning);
+                        Smithbox.LogError(this, 
+                            LOC.Get("MODEL_MaskToggler_Invalid_Mask_ID", maskIdStr), e);
                     }
                 }
                 else

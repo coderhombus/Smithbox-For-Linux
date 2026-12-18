@@ -2,57 +2,47 @@
   "Param": "SESSION_RANDOM_ASSET_TEX_REPLACE_PARAM_ST",
   "Type": "SESSION_RANDOM_ASSET_TEX_REPLACE_PARAM_ST",
   "Name": "SESSION_RANDOM_ASSET_TEX_REPLACE_PARAM_ST",
-  "Description": "",
+  "Description": "Random asset texture swaps per session: for the session's key, one group of rows is drawn and each row's texture pairs are applied.",
   "Fields": [
     {
-      "Field": "unknown_0",
-      "Name": "",
-      "Description": ""
+      "Field": "sessionKey",
+      "Name": "Session Key",
+      "Description": "The row is a candidate only when this equals the session's texture key (998 in one special session type)."
     },
     {
-      "Field": "unknown_1",
-      "Name": "",
-      "Description": ""
+      "Field": "pad0",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Field": "lotGroupId",
+      "Name": "Group",
+      "Description": "Candidate rows with the same value form a group; one group is drawn at random per session and all its rows apply."
     },
     {
-      "Field": "unknown_3",
-      "Name": "",
-      "Description": ""
+      "Field": "assetTexNameA1",
+      "Name": "Texture Pair 1 - Replaced Texture",
+      "Description": "Texture that is replaced in this session, e.g. AET801_250: any asset texture whose name starts with these 10 characters loads Texture Pair 1 - Replacement instead. Must be exactly 10 characters and pass the game's texture-name check, or the pair is skipped."
     },
     {
-      "Field": "unknown_4",
-      "Name": "",
-      "Description": ""
+      "Field": "assetTexNameB1",
+      "Name": "Texture Pair 1 - Replacement",
+      "Description": "Texture loaded in place of Texture Pair 1 - Replaced Texture (the rest of the texture name is kept). Same rules."
     },
     {
-      "Field": "unknown_5",
-      "Name": "",
-      "Description": ""
+      "Field": "assetTexNameA2",
+      "Name": "Texture Pair 2 - Replaced Texture",
+      "Description": "A second swap applied by the same row, as pair 1."
     },
     {
-      "Field": "unknown_6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_7",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_8",
-      "Name": "",
-      "Description": ""
+      "Field": "assetTexNameB2",
+      "Name": "Texture Pair 2 - Replacement",
+      "Description": "Texture loaded in place of Texture Pair 2 - Replaced Texture."
     },
     {
       "Field": "padding",
-      "Name": "",
-      "Description": ""
+      "Name": "Padding",
+      "Description": "Padding."
     }
   ]
 }

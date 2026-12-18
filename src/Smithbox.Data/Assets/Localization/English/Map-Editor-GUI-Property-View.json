@@ -1,0 +1,168 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Properties_GearMenu_Properties_List",
+      "Text": "Properties List"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties",
+      "Text": "Display Unknown Properties"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties_TT",
+      "Text": "If enabled, properties with unknown in their internal name will be displayed."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties",
+      "Text": "Display Padding Properties"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties_TT",
+      "Text": "If enabled, properties tagged as padding will be displayed."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Frame",
+      "Text": "Frame"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Frame_TT",
+      "Text": "Frame this map object in the viewport."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show",
+      "Text": "Show Map Object"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show_TT",
+      "Text": "Make this map object visible."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide",
+      "Text": "Hide Map Object"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide_TT",
+      "Text": "Make this map object invisible."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List",
+      "Text": "Go to in List"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List_TT",
+      "Text": "Jump to this map object in the Contents list."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_Internal",
+      "Text": "Display internal names for properties."
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_Community",
+      "Text": "Display community names for properties."
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_TT",
+      "Text": "Toggle which field names the property editor shows.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Go_To_TT",
+      "Text": "Go To: show the selected object in the Map Contents tree, expanding its tree nodes and scrolling to it. With several objects selected, the first is shown. Its map becomes the active map."
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_TT",
+      "Text": "Open in Havok Editor: show this collision part's collision file, {0}, in the Havok Editor. The first displayed collision type (Low, High, Fall Protection) that the map has a file for is shown.\n\nUnsaved collision edits made in the Map Editor don't appear in the Havok Editor until the map is saved."
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Unavailable_TT",
+      "Text": "Open in Havok Editor: this collision part has no collision file in its map, or the Havok Editor isn't enabled for this project."
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Navmesh_TT",
+      "Text": "Open in Havok Editor: show this navmesh entry's navmesh file, {0}, in the Havok Editor. This is the file that holds the entry's faces: its own n or o file, or its quarter's q file.\n\nUnsaved navmesh edits made in the Map Editor don't appear in the Havok Editor until the map is saved."
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Navmesh_Unavailable_TT",
+      "Text": "Open in Havok Editor: this isn't a navmesh entry, its map's navmesh binder has no file for it, or the Havok Editor isn't enabled for this project."
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_Hide",
+      "Text": "Show unknown fields"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_Show",
+      "Text": "Hide unknown fields"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_TT",
+      "Text": "Toggle unknown fields in the property editor.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_Hide",
+      "Text": "Show padding fields"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_Show",
+      "Text": "Hide padding fields"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_TT",
+      "Text": "Toggle padding fields in the property editor.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Section_TT",
+      "Text": "Double-click to show or hide this section."
+    },
+    {
+      "Key": "MAP_Properties_Summary_Header",
+      "Text": "Header"
+    },
+    {
+      "Key": "MAP_Properties_Summary_Header_TT",
+      "Text": "The selected object's type, map and name."
+    },
+    {
+      "Key": "MAP_Properties_Header",
+      "Text": "Properties"
+    },
+    {
+      "Key": "MAP_Properties_Header_TT",
+      "Text": "The selected object's fields."
+    },
+    {
+      "Key": "MAP_Properties_References_Header",
+      "Text": "References"
+    },
+    {
+      "Key": "MAP_Properties_References_Header_TT",
+      "Text": "The map objects that the selected object references."
+    },
+    {
+      "Key": "MAP_Properties_Referenced_By_Header",
+      "Text": "Referenced By"
+    },
+    {
+      "Key": "MAP_Properties_Referenced_By_Header_TT",
+      "Text": "The map objects that reference the selected object."
+    },
+    {
+      "Key": "MAP_Properties_Params_Header",
+      "Text": "Params"
+    },
+    {
+      "Key": "MAP_Properties_Params_Header_TT",
+      "Text": "The param rows that the selected object uses."
+    }
+  ]
+}

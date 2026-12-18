@@ -33,12 +33,15 @@ public class MapShortcuts
             ImGui.IsAnyItemActive())
             return;
 
+        if (activeView.ViewportHandler.ActiveViewport.Viewport == null)
+            return;
+
         if (activeView.ViewportHandler.ActiveViewport.Viewport.ViewportCamera.RightMousePressed)
             return;
 
         if (InputManager.IsPressed(KeybindID.Toggle_Tools_Menu))
         {
-            CFG.Current.Interface_MapEditor_ToolWindow = !CFG.Current.Interface_MapEditor_ToolWindow;
+            CFG.Current.Interface.Interface_MapEditor_ToolWindow = !CFG.Current.Interface.Interface_MapEditor_ToolWindow;
         }
 
         // Save
@@ -47,36 +50,41 @@ public class MapShortcuts
             Editor.Save();
         }
 
-        // Undo
-        if (activeView.ViewportActionManager.CanUndo())
-        {
-            if (InputManager.IsPressed(KeybindID.Undo))
-            {
-                activeView.ViewportActionManager.UndoAction();
-            }
+        // Undo and Redo belong to a text field being typed in, not to the map
+        var typing = ImGui.GetIO().WantTextInput;
 
+        // Undo. Modifiers are matched as "at least these", so Undo Repeat (Ctrl+Alt+Z) also matches Undo (Ctrl+Z):
+        // the more specific binding is checked first, and only one of the two acts in a frame
+        if (!typing && activeView.ViewportActionManager.CanUndo())
+        {
             if (InputManager.IsPressedOrRepeated(KeybindID.Undo_Repeat))
             {
                 activeView.ViewportActionManager.UndoAction();
             }
+            else if (InputManager.IsPressed(KeybindID.Undo) && !InputManager.IsDown(KeybindID.Undo_Repeat))
+            {
+                activeView.ViewportActionManager.UndoAction();
+            }
         }
 
-        // Redo
-        if (activeView.ViewportActionManager.CanRedo())
+        // Redo, the same way
+        if (!typing && activeView.ViewportActionManager.CanRedo())
         {
-            if (InputManager.IsPressed(KeybindID.Redo))
-            {
-                activeView.ViewportActionManager.RedoAction();
-            }
-
             if (InputManager.IsPressedOrRepeated(KeybindID.Redo_Repeat))
             {
                 activeView.ViewportActionManager.RedoAction();
             }
+            else if (InputManager.IsPressed(KeybindID.Redo) && !InputManager.IsDown(KeybindID.Redo_Repeat))
+            {
+                activeView.ViewportActionManager.RedoAction();
+            }
         }
 
+        // The Map Data window holds input fields, so don't treat typing in them as actions
+        var isMapDataFocus = FocusManager.IsFocus(EditorFocusContext.MapEditor_MapData) && !ImGui.GetIO().WantTextInput;
+
         // Actions
-        if (FocusManager.IsFocus(EditorFocusContext.MapEditor_Viewport) || FocusManager.IsFocus(EditorFocusContext.MapEditor_FileList))
+        if (FocusManager.IsFocus(EditorFocusContext.MapEditor_Viewport) || FocusManager.IsFocus(EditorFocusContext.MapEditor_ContentTree) || isMapDataFocus)
         {
             if (InputManager.IsPressed(KeybindID.Copy))
             {
@@ -96,31 +104,36 @@ public class MapShortcuts
             activeView.RotateAction.OnShortcut();
             activeView.ScrambleAction.OnShortcut();
             activeView.ReplicateAction.OnShortcut();
-            activeView.RenderTypeAction.OnShortcut();
-            activeView.ReorderAction.OnShortcut();
             activeView.GameVisibilityAction.OnShortcut();
-            activeView.PullToCameraAction.OnShortcut();
             activeView.EditorVisibilityAction.OnShortcut();
-            activeView.AdjustToGridAction.OnShortcut();
             activeView.SelectCollisionRefAction.OnShortcut();
             activeView.GotoAction.OnShortcut();
             activeView.FrameAction.OnShortcut();
             activeView.SelectAllAction.OnShortcut();
 
-            if(InputManager.IsPressed(KeybindID.MapEditor_Deselect_All))
+            if (InputManager.IsPressed(KeybindID.MapEditor_Deselect_All))
             {
                 activeView.ViewportSelection.ClearSelection();
             }
+        }
+
+        if (FocusManager.IsFocus(EditorFocusContext.MapEditor_ContentTree) || isMapDataFocus)
+        {
+            activeView.ReorderAction.OnShortcut();
+        }
+
+        if (FocusManager.IsFocus(EditorFocusContext.MapEditor_Viewport))
+        {
+            activeView.PullToCameraAction.OnShortcut();
+            activeView.AdjustToGridAction.OnShortcut();
         }
 
         activeView.SelectionOutlineAction.OnShortcut();
         activeView.EntityInfoAction.OnShortcut();
 
         // Tools
-        activeView.MassEditTool.OnShortcut();
         activeView.DisplayGroupTool.OnShortcut();
         activeView.PrefabTool.OnShortcut();
-        activeView.SelectionGroupTool.OnShortcut();
         activeView.PatrolDrawManager.OnShortcut();
 
         GizmoState.OnShortcut();

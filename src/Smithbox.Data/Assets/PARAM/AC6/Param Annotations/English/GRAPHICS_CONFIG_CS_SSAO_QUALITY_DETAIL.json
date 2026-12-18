@@ -2,17 +2,17 @@
   "Param": "GRAPHICS_CONFIG_CS_SSAO_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_SSAO_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_SSAO_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each screen space ambient occlusion quality level.",
+  "Description": "Ambient occlusion (SSAO) settings for each level of the SSAO Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "enabled",
-      "Name": "Enable Screen-space Ambient Occulsion",
+      "Name": "Enable Screen-space Ambient Occlusion",
       "Description": "If ON, enable screen-space ambient occlusion."
     },
     {
       "Field": "cs_reprojEnabledType",
       "Name": "Enable SSAO Reprojection",
-      "Description": "If reprojection is enabled, artifacts are hidden from undersampling, but ghosting may occur if reprojection fails."
+      "Description": "Reprojection setting for SSAO. When reprojection is forced on, ghost prevention is also enabled."
     },
     {
       "Field": "cs_upScaleEnabledType",

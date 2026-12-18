@@ -18,19 +18,54 @@ public class MapEntityTypeCache
         Project = project;
     }
 
+    // The same groupings, in the order the content tree draws them (categories and types by name), so the
+    // tree doesn't re-sort them every frame
+    private Dictionary<string, List<(MsbEntityType Category, List<(Type Type, List<MsbEntity> Entities)> Types)>> _sortedTypeView;
+
     public void InvalidateCache()
     {
         _cachedTypeView = null;
+        _sortedTypeView = null;
     }
 
     public void RemoveMapFromCache(MapContainer container)
     {
         if (_cachedTypeView != null &&
-            container != null && 
+            container != null &&
             _cachedTypeView.ContainsKey(container.Name))
         {
             _cachedTypeView.Remove(container.Name);
         }
+
+        if (container != null)
+        {
+            _sortedTypeView?.Remove(container.Name);
+        }
+    }
+
+    /// <summary>
+    /// The map's objects grouped by category then type, both sorted by name
+    /// </summary>
+    public List<(MsbEntityType Category, List<(Type Type, List<MsbEntity> Entities)> Types)> GetSortedTypeView(MapContainer map)
+    {
+        AddMapToCache(map);
+
+        _sortedTypeView ??= new();
+
+        if (!_sortedTypeView.TryGetValue(map.Name, out var sorted))
+        {
+            sorted = _cachedTypeView[map.Name]
+                .OrderBy(q => q.Key.ToString())
+                .Select(cat => (cat.Key, cat.Value
+                    .OrderBy(t => t.Key.Name)
+                    .Select(t => (t.Key, t.Value))
+                    .ToList()))
+                .ToList();
+
+            _sortedTypeView[map.Name] = sorted;
+        }
+
+        return sorted;
     }
 
     public void AddMapToCache(MapContainer map)
@@ -94,7 +129,9 @@ public class MapEntityTypeCache
             or ProjectType.SDT
             or ProjectType.ER
             or ProjectType.NR
-            or ProjectType.AC6)
+            or ProjectType.AC6
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
             mapcache.Add(MsbEntityType.Light, new Dictionary<Type, List<MsbEntity>>());
         }
@@ -103,6 +140,24 @@ public class MapEntityTypeCache
         if (View.AutoInvadeBank.CanUse())
         {
             mapcache.Add(MsbEntityType.AutoInvadePoint, new Dictionary<Type, List<MsbEntity>>());
+        }
+
+        // External: MPW
+        if (View.MultiPlayerWallBank.CanUse())
+        {
+            mapcache.Add(MsbEntityType.MultiPlayerWall, new Dictionary<Type, List<MsbEntity>>());
+        }
+
+        // External: FVB
+        if (View.FogVolumeBank.CanUse())
+        {
+            mapcache.Add(MsbEntityType.FogVolume, new Dictionary<Type, List<MsbEntity>>());
+        }
+
+        // External: MSLD, listed by area with the edges under each
+        if (View.MapLimitBank.CanUse())
+        {
+            mapcache.Add(MsbEntityType.MapLimitArea, new Dictionary<Type, List<MsbEntity>>());
         }
 
         // External: BTAB
@@ -115,6 +170,12 @@ public class MapEntityTypeCache
         if (View.LightProbeBank.CanUse())
         {
             mapcache.Add(MsbEntityType.LightProbeVolume, new Dictionary<Type, List<MsbEntity>>());
+        }
+
+        // External: ACB
+        if (View.AssetConfigurationBank.CanUse())
+        {
+            mapcache.Add(MsbEntityType.AssetConfiguration, new Dictionary<Type, List<MsbEntity>>());
         }
 
         // External: NVA
@@ -153,6 +214,9 @@ public class MapEntityTypeCache
                 mapcache[e.Type][typ].Add(e);
             }
         }
+
+        // The sorted view is derived from this one
+        _sortedTypeView?.Remove(map.Name);
 
         // Fill the type cache for this map
         if (!_cachedTypeView.ContainsKey(map.Name))

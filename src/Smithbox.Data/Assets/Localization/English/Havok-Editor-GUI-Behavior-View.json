@@ -1,0 +1,1495 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Clip_Generators",
+      "Text": "Animation Clips"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Anim_Selectors",
+      "Text": "Animation Selectors"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_State_Machines",
+      "Text": "State Machines"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Variables",
+      "Text": "Variables"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_No_Behavior",
+      "Text": "Select a behavior file (Behavior category) to browse it here."
+    },
+    {
+      "Key": "HAVOK_GraphView_No_Behavior",
+      "Text": "Select a behavior file (Behavior category) to see its state machines here."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Outline_TT",
+      "Text": "The behavior as a tree of state machines, states and generators. Right-click a node for Add Animation, Clone State and Add Transition."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Animations_TT",
+      "Text": "One row per animation selector (CMSG), with its animation ID, state and clips, and what the character has for it."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_State_Machines_TT",
+      "Text": "Every state machine in the file."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Selectors_TT",
+      "Text": "Every animation selector (CMSG) in the file."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Clips_TT",
+      "Text": "Every animation clip in the file."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Variables_TT",
+      "Text": "The behavior's variables, and the bindings that use each one. Add Variable is here."
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Problems_TT",
+      "Text": "Mistakes that make the game crash or silently fail: missing indices, mismatched lists, duplicate state IDs and broken bindings."
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Graph",
+      "Text": "Graph"
+    },
+    {
+      "Key": "HAVOK_GraphView_Back_TT",
+      "Text": "Return to the state machine this one was opened from."
+    },
+    {
+      "Key": "HAVOK_GraphView_No_Machine",
+      "Text": "Select something in a state machine to show it."
+    },
+    {
+      "Key": "HAVOK_GraphView_Follow",
+      "Text": "Follow selection"
+    },
+    {
+      "Key": "HAVOK_GraphView_Follow_TT",
+      "Text": "Show the state machine of the item selected in the Outline.\n\nIn the graph, links are transitions between states (hover to see their events). Wildcard transitions, which can be taken from any state, are listed on their target state (* events). Double-click a state whose generator is a state machine to open it. Drag from a state's Out to another state to add a transition."
+    },
+    {
+      "Key": "HAVOK_GraphView_Out",
+      "Text": "Out"
+    },
+    {
+      "Key": "HAVOK_GraphView_Wildcards_TT",
+      "Text": "Reached from any state on {0} events:"
+    },
+    {
+      "Key": "HAVOK_GraphView_Link_TT",
+      "Text": "{0} transitions, on:"
+    },
+    {
+      "Key": "HAVOK_GraphView_Transition",
+      "Text": "Transition {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Animation",
+      "Text": "Add Animation..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Animation_TT",
+      "Text": "Add a clip to this selector for another animation category (aCCC_ plus the selector's animation ID). The clip copies one of the selector's clips, and gets an animation name entry if the animation is new to the file."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Clone_State",
+      "Text": "Clone State..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Clone_State_TT",
+      "Text": "Copy this state into the same state machine with a new name and state ID. Its outgoing transitions are copied; incoming transitions aren't."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition_From_State",
+      "Text": "Add Transition From This State..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition",
+      "Text": "Add Transition..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition_TT",
+      "Text": "Add a transition to a state on an event, from one state or from any state (a wildcard transition). The event can be new."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Name",
+      "Text": "Copy Name"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Variable",
+      "Text": "Add Variable..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Variable_TT",
+      "Text": "Add a variable, keeping its info, bounds and initial value in sync."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Apply",
+      "Text": "Apply"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Selector",
+      "Text": "Selector: {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Category",
+      "Text": "Category"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Category_TT",
+      "Text": "The animation category: the aCCC in aCCC_YYYYYY. For the player, each category has its own time act (a000, a020 ...)."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Clip",
+      "Text": "New clip: {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_State",
+      "Text": "State: {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Shared",
+      "Text": "Copy shared generators too"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Shared_TT",
+      "Text": "Off: generators that are also used outside this state stay shared, so the copy refers to the same ones (editing them changes both).\nOn: everything below the state is copied.\n\nTransition effects always stay shared."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_State_ID",
+      "Text": "New state ID: {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_State_Machine",
+      "Text": "State machine: {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Any_State",
+      "Text": "Any state (wildcard)"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_From",
+      "Text": "From"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_From_TT",
+      "Text": "A wildcard transition can be taken from any state of the machine. Most of the game's transitions work this way."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Event",
+      "Text": "New event"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Event_Hint",
+      "Text": "Event name (e.g. W_MyAttack)"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Pick_Event",
+      "Text": "Pick an event"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_To",
+      "Text": "To"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Name_Hint",
+      "Text": "Variable name"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Type",
+      "Text": "Type"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Initial",
+      "Text": "Initial value"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Initial_TT",
+      "Text": "The variable's value when the behavior starts."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Not_Word",
+      "Text": "Starts at zero (vectors, quaternions as identity) or null (pointers). Edit it afterwards in the Variables tab."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Name",
+      "Text": "Enter a name."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Graph_Data",
+      "Text": "This file has no behavior graph data to add to."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Event_Exists",
+      "Text": "An event called {0} already exists."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Variable_Exists",
+      "Text": "A variable called {0} already exists."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Cannot_Create",
+      "Text": "Couldn't create a {0}."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Generators",
+      "Text": "This selector has no generator list."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Clip_Exists",
+      "Text": "This selector already has a clip for {0}."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Template_Clip",
+      "Text": "This file has no clip to copy."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Character_Bundle",
+      "Text": "No clip in this behavior uses {0} yet, and this behbnd has no character file animation list (Characters/cXXXX.hkx, m_animationBundleNameData) to add it to. In this game, that list names every animation the behavior plays. Where the behbnd has one, new animations are added to it automatically."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Animation_Names",
+      "Text": "This file has no animation names to add the new animation to."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_State_Machine",
+      "Text": "The state's state machine wasn't found."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_State_Exists",
+      "Text": "The state machine already has a state called {0}."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Event",
+      "Text": "Pick an event, or enter a new one."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Not_Referenced",
+      "Text": "The object is no longer referenced from there."
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink",
+      "Text": "Unlink"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink_TT",
+      "Text": "Remove this reference to the selected object. It is still used in {0} other places. You can undo this."
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink_Last_TT",
+      "Text": "Remove this reference to the selected object. It is the only reference, so the object is removed from the file. You can undo this.\n\nRemoving a state leaves any transitions to it pointing at a missing state. The Problems tab lists these."
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Animations",
+      "Text": "Animations"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Problems",
+      "Text": "Problems"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Problems_Count",
+      "Text": "Problems ({0})"
+    },
+    {
+      "Key": "HAVOK_AnimationIndex_Load_Failed",
+      "Text": "Couldn't read the animations of {0}."
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Loading",
+      "Text": "Reading the animations of {0}..."
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Load_Failed",
+      "Text": "Couldn't read the animations of {0}"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Not_An_Animation_Name",
+      "Text": "Not an animation name (aXXX_YYYYYY)"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Time_Act",
+      "Text": "Time act {0}"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_No_Time_Act",
+      "Text": "No time act entry"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_File",
+      "Text": "Animation file"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_No_File",
+      "Text": "No animation file"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Clip_TT",
+      "Text": "What {0} has for {1}: a time act entry (its events) and an animation file in its anibnds.\n\nA missing one isn't always a mistake. Shared graphs like c9997 name animations that most characters don't have, and the game skips those."
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Open_Time_Act",
+      "Text": "Open in Time Act Editor"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Open_Time_Act_TT",
+      "Text": "Show {0} in the Time Act Editor."
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector",
+      "Text": "In {0} time act categories: {1}"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector_None",
+      "Text": "No time act entry has this ID"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector_TT",
+      "Text": "The animations of {0} with a time act entry for this ID. With an offset type other than None, the game picks the category at runtime (from the weapon, stance or magic), so any of these can play."
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_File",
+      "Text": "Sort: File Order"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_Name",
+      "Text": "Sort: Name"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_AnimationID",
+      "Text": "Sort: Animation ID"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_State",
+      "Text": "Sort: State"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_TT",
+      "Text": "The order of the rows."
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Only_Missing",
+      "Text": "Missing files only"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Only_Missing_TT",
+      "Text": "Only show selectors with a clip whose animation file this character doesn't have."
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Reload",
+      "Text": "Reload Animations"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Reload_TT",
+      "Text": "Read the animations of {0} again, to include changes made since they were last read (unsaved Time Act Editor changes aren't included).\n\nTime act entries: {1}\nAnimation files: {2}"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Selector",
+      "Text": "Selector"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Animation_ID",
+      "Text": "Anim ID"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Offset",
+      "Text": "Offset Type"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_State",
+      "Text": "State"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Clips",
+      "Text": "Clips"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Time_Acts",
+      "Text": "Time Acts"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Files",
+      "Text": "Files"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Base_Pose",
+      "Text": "Base Pose"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Yes",
+      "Text": "Yes"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_No",
+      "Text": "No"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Row_TT",
+      "Text": "Click to edit this selector. Double-click to show it in the Outline.\n\nTime Acts: the categories with a time act entry for the animation ID.\nFiles: the clips whose animation file this character has."
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Check",
+      "Text": "Check"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Check_TT",
+      "Text": "Check the file again.\n\nChecked: event, variable, character property and state indices; the lengths of the lists kept alongside the name lists; duplicate state IDs; clip internal IDs against their animation names; binding member paths.\n\nThe game's own files pass every check, so any listed problem comes from an edit."
+    },
+    {
+      "Key": "HAVOK_ProblemsView_None",
+      "Text": "No problems found."
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Count",
+      "Text": "{0} problems found."
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Entry_TT",
+      "Text": "On: {0}\n\nClick to show it in the Outline."
+    },
+    {
+      "Key": "HAVOK_Validator_Index_Missing",
+      "Text": "{0}: no {1} has the index {2}"
+    },
+    {
+      "Key": "HAVOK_Validator_Length_Mismatch",
+      "Text": "{0} has {1} entries, but {2} has {3}"
+    },
+    {
+      "Key": "HAVOK_Validator_Duplicate_State_ID",
+      "Text": "State ID {0} is used by more than one state: {1}"
+    },
+    {
+      "Key": "HAVOK_Validator_Internal_ID_Missing",
+      "Text": "m_animationInternalId {0} is past the end of the animation names ({1})"
+    },
+    {
+      "Key": "HAVOK_Validator_Internal_ID_Mismatch",
+      "Text": "m_animationInternalId {0} is {1}, but m_animationName is {2}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path",
+      "Text": "Binding \"{0}\" doesn't lead to a field: {1}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_No_Field",
+      "Text": "no field {0} on {1}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Not_List",
+      "Text": "{0} isn't a list"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Past_End",
+      "Text": "{0}:{1} is past the end ({2} entries)"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Null",
+      "Text": "{0} is empty"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Outline",
+      "Text": "Outline"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Back_TT",
+      "Text": "Go back to the previously selected node."
+    },
+    {
+      "Key": "HAVOK_OutlineView_Forward_TT",
+      "Text": "Go forward again."
+    },
+    {
+      "Key": "HAVOK_OutlineView_Cycle",
+      "Text": "{0} (reference cycle, not drawn further)"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Shared",
+      "Text": "shared x{0}"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Shared_TT",
+      "Text": "This object is referenced from {0} places, so it's shown under each of them. Editing it changes it everywhere it's used.\n\nThe Used By list shows where."
+    },
+    {
+      "Key": "HAVOK_UsedBy_Header",
+      "Text": "Used By ({0})"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Header_TT",
+      "Text": "The objects that reference the selected object, and the field each one holds it in. Click one to show it in the Outline."
+    },
+    {
+      "Key": "HAVOK_UsedBy_Show_In_Outline",
+      "Text": "Show in Outline"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Show_In_Outline_TT",
+      "Text": "Select this object in the Outline tab, expanding the tree down to it."
+    },
+    {
+      "Key": "HAVOK_UsedBy_Entry_Via_TT",
+      "Text": "The Outline doesn't show this object itself, so it shows the node above it:\n{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_No_Entry_Selected",
+      "Text": "No entry selected."
+    },
+    {
+      "Key": "HAVOK_PropertyView_DisplayType_TT",
+      "Text": "How properties are displayed."
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_Show",
+      "Text": "Show Aliases"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_Hide",
+      "Text": "Hide Aliases"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_TT",
+      "Text": "Toggle aliases in some entry lists.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Event",
+      "Text": "Event"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Variable",
+      "Text": "Variable"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Character_Property",
+      "Text": "Character Property"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_State",
+      "Text": "State"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_None",
+      "Text": "None (-1)"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Unnamed",
+      "Text": "(unnamed {0})"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Missing",
+      "Text": "Missing {0} ({1})"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_TT",
+      "Text": "The {0} this number refers to. Pick another here, or edit the number in the row above."
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Missing_TT",
+      "Text": "No {0} has the index {1} in this file, so the game won't find it."
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Search_Hint",
+      "Text": "Search by name or index..."
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_No_State_Machine",
+      "Text": "No state machine found above this object."
+    },
+    {
+      "Key": "HAVOK_BehaviorBinding_Label",
+      "Text": "Bound to"
+    },
+    {
+      "Key": "HAVOK_BehaviorBinding_TT",
+      "Text": "A variable binding sets this field while the behavior runs.\n\nMember path: {0}\nIndex: {1}\nBit index: {2}\n\nClick a variable to show it in the Variables tab."
+    },
+    {
+      "Key": "HAVOK_VariableView_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "HAVOK_VariableView_Name_TT",
+      "Text": "The variable's name, at index {0} in the behavior graph's variable names."
+    },
+    {
+      "Key": "HAVOK_VariableView_Info",
+      "Text": "Info"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bounds",
+      "Text": "Bounds"
+    },
+    {
+      "Key": "HAVOK_VariableView_Initial_Value",
+      "Text": "Initial Value"
+    },
+    {
+      "Key": "HAVOK_VariableView_Initial_Value_TT",
+      "Text": "The variable's initial word value. For vector and pointer variables, this is the index of its value in the quad or variant value list."
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings",
+      "Text": "Bindings: {0}"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_TT",
+      "Text": "The objects whose fields are set from this variable."
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_Object",
+      "Text": "Object"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_Member",
+      "Text": "Member Path"
+    },
+    { "Key": "HAVOK_VariableView_Bindings_Row_TT", "Text": "Click to show the object in the Outline." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Selector", "Text": "Duplicate Selector..." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_State_Machine", "Text": "Duplicate State Machine..." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Generator_TT", "Text": "Copy this item and everything below it. A copy held by a state goes into a new state in the same state machine; a copy held by a selector's list goes at the end of that list." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Selector", "Text": "Delete Selector..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_State_Machine", "Text": "Delete State Machine..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Generator_TT", "Text": "Remove this from every place that holds it. If a state holds it, the state is also deleted, along with the transitions into that state." },
+    { "Key": "HAVOK_BehaviorActions_Bind_Variable", "Text": "Bind Variable..." },
+    { "Key": "HAVOK_BehaviorActions_Bind_Variable_TT", "Text": "Drive one of this object's fields from a behavior variable." },
+    { "Key": "HAVOK_BehaviorActions_Remove_Binding", "Text": "Remove Binding" },
+    { "Key": "HAVOK_BehaviorActions_Remove_Binding_TT", "Text": "Stop a variable or character property from driving a field of this object." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Variable", "Text": "Duplicate Variable..." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Variable_TT", "Text": "Add a copy of the selected variable (type, bounds and initial value) at the end of the list. Its bindings aren't copied." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable", "Text": "Delete Variable..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable_TT", "Text": "Remove the selected variable and its bindings. The variables after it move down one index, and every reference to them is updated." },
+    { "Key": "HAVOK_BehaviorActions_Binding_Label", "Text": "{0} <- {1}" },
+    { "Key": "HAVOK_BehaviorActions_Binding_Label_Character_Property", "Text": "{0} <- CharProp:{1}" },
+    { "Key": "HAVOK_BehaviorActions_Object", "Text": "Object: {0}" },
+    { "Key": "HAVOK_BehaviorActions_No_Bindable_Members", "Text": "This object has no fields a variable can drive." },
+    { "Key": "HAVOK_BehaviorActions_Member", "Text": "Field" },
+    { "Key": "HAVOK_BehaviorActions_Member_TT", "Text": "The field the variable sets. Fields that are already bound show their binding. Fields inside sub-objects (such as hands:0/controlData) can be bound in the property grid." },
+    { "Key": "HAVOK_BehaviorActions_Pick_Variable", "Text": "Pick a variable" },
+    { "Key": "HAVOK_BehaviorActions_Variable_Type_Mismatch", "Text": "A {0} variable may not suit a {1} field." },
+    { "Key": "HAVOK_BehaviorActions_Rebind", "Text": "This field is already bound. Its binding will change to this variable." },
+    { "Key": "HAVOK_BehaviorActions_Cannot_Duplicate", "Text": "This can't be duplicated: {0}" },
+    { "Key": "HAVOK_BehaviorActions_Cannot_Delete", "Text": "This can't be deleted: {0}" },
+    { "Key": "HAVOK_BehaviorActions_Placement", "Text": "Duplicate at" },
+    { "Key": "HAVOK_BehaviorActions_Some_Placements_Unsupported", "Text": "Not offered: {0}" },
+    { "Key": "HAVOK_BehaviorActions_Name_Hint", "Text": "Name" },
+    { "Key": "HAVOK_BehaviorActions_Animation_ID", "Text": "Animation ID" },
+    { "Key": "HAVOK_BehaviorActions_Animation_ID_TT", "Text": "The copy's m_animId. If it changes, the selector's clips are copied and pointed at the new animation (with the same categories)." },
+    { "Key": "HAVOK_BehaviorActions_Retarget_Clips", "Text": "Its clips will be copied and pointed at animation {0}." },
+    { "Key": "HAVOK_BehaviorActions_New_State_Name", "Text": "New state name" },
+    { "Key": "HAVOK_BehaviorActions_Appended_To_List", "Text": "The copy goes at the end of the list, so the other entries keep their indices." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Undo_Note", "Text": "You can undo this." },
+    { "Key": "HAVOK_BehaviorActions_Variable", "Text": "Variable: {0} (index {1}, {2})" },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Variable_Note", "Text": "The copy is added at index {0}." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable_Bindings", "Text": "{0} binding(s) to it are removed" },
+    { "Key": "HAVOK_BehaviorActions_And_More", "Text": "... and {0} more" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable_Fields", "Text": "{0} field(s) that name it are set to -1" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable_Shift", "Text": "The {0} variable(s) after it move down one index, and the bindings to them are updated" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Variable_Warning", "Text": "Scripts (HKS), other behavior files and the game may use this variable by name. These aren't checked." },
+    { "Key": "HAVOK_BehaviorActions_Delete_From_List", "Text": "Removed from {0} (entry {1})" },
+    { "Key": "HAVOK_BehaviorActions_Delete_From_List_Shift", "Text": "Removed from {0} (entry {1}). The {2} entries after it move down one, so selector indices to them change" },
+    { "Key": "HAVOK_BehaviorActions_Delete_State", "Text": "State {0} is deleted from {1}, with {2} transition(s) into it" },
+    { "Key": "HAVOK_BehaviorActions_Placement_List", "Text": "the list of {0}" },
+    { "Key": "HAVOK_BehaviorActions_Placement_State", "Text": "state {0} of {1}" },
+    { "Key": "HAVOK_BehaviorActions_Placement_Not_Found", "Text": "it isn't found in {0}" },
+    { "Key": "HAVOK_BehaviorActions_Placement_Unsupported", "Text": "it's held by {0}.{1} (only states and selector lists are supported)" },
+    { "Key": "HAVOK_BehaviorActions_Placement_Shared_Wrapper", "Text": "it's inside {0}, which is used in {1} places" },
+    { "Key": "HAVOK_BehaviorActions_Placement_Too_Deep", "Text": "no state or selector list was found above it" },
+    { "Key": "HAVOK_BehaviorActions_Error_Clip_Animation_Name", "Text": "The clip's animation name {0} isn't aXXX_YYYYYY, so it can't be pointed at the new ID." },
+    { "Key": "HAVOK_BehaviorActions_Error_Only_State", "Text": "{0} is its state machine's only state." },
+    { "Key": "HAVOK_BehaviorActions_Error_Start_State", "Text": "{0} is the start state of {1}. Change the start state first." },
+    { "Key": "HAVOK_BehaviorActions_Error_Not_Bindable", "Text": "{0} can't hold variable bindings." },
+    { "Key": "HAVOK_BehaviorActions_Error_No_Variable", "Text": "Pick a variable." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Clip", "Text": "Duplicate Clip..." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Clip_TT", "Text": "Copy this clip into its selector for another category (aCCC_ of the selector's animation ID). Each of a selector's clips has its own category." },
+    { "Key": "HAVOK_BehaviorActions_Duplicate_Clip_Category_TT", "Text": "The category of the copy. It starts one after the selector's highest category; categories the selector already has can't be used." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Clip", "Text": "Delete Clip..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Clip_TT", "Text": "Remove this clip from every selector that holds it." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Selected", "Text": "Delete {0} Selected..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Leaves_Empty", "Text": "{0} is left with no generators" },
+    { "Key": "HAVOK_BehaviorActions_Clip_No_Selector", "Text": "it isn't held by a selector" },
+    { "Key": "HAVOK_BehaviorActions_Selector_Combo", "Text": "Selector" },
+    { "Key": "HAVOK_BehaviorActions_Objects", "Text": "{0} objects:" },
+    { "Key": "HAVOK_BehaviorActions_Copy", "Text": "Copy" },
+    { "Key": "HAVOK_BehaviorActions_Copy_Selected", "Text": "Copy {0} Selected" },
+    { "Key": "HAVOK_BehaviorActions_Copy_TT", "Text": "Copy for pasting. Clips, selectors and state machines can only be pasted into the file they were copied from." },
+    { "Key": "HAVOK_BehaviorActions_Copy_Variable_TT", "Text": "Copy this variable for pasting. It can be pasted into any behavior file." },
+    { "Key": "HAVOK_BehaviorActions_Copied", "Text": "Copied {0} object(s)." },
+    { "Key": "HAVOK_BehaviorActions_Paste", "Text": "Paste" },
+    { "Key": "HAVOK_BehaviorActions_Paste_Count", "Text": "Paste ({0})" },
+    { "Key": "HAVOK_BehaviorActions_Paste_TT", "Text": "Clips go into the selected selector (or the selected clip's selector) for their category, or the next free category. Selectors and state machines go where the selected selector or state machine is held, as Duplicate would place them. Variables go at the end of the variable list." },
+    { "Key": "HAVOK_BehaviorActions_Error_Paste_Other_File", "Text": "Clips, selectors and state machines can only be pasted into the file they were copied from." },
+    { "Key": "HAVOK_BehaviorActions_Error_Paste_Version", "Text": "The copied variable is from a different Havok version." },
+    { "Key": "HAVOK_BehaviorActions_Error_Paste_Clip_Target", "Text": "{0}: select a selector (CMSG) or a clip to paste a clip into." },
+    { "Key": "HAVOK_BehaviorActions_Error_Paste_Generator_Target", "Text": "{0}: select a selector or state machine to paste next to." },
+    { "Key": "HAVOK_Register_Title", "Text": "Register in Behavior" },
+    { "Key": "HAVOK_Register_Character", "Text": "Character: {0}" },
+    { "Key": "HAVOK_Register_File", "Text": "Behavior file" },
+    { "Key": "HAVOK_Register_File_TT", "Text": "The behavior file whose selectors get the clips. An enemy's selectors are usually in the shared c9997.hkx; the player's are in c0000.hkx." },
+    { "Key": "HAVOK_Register_Summary", "Text": "{0} animations: {1} to add, {2} already registered, {3} with a category their selectors don't use, {4} with no selector." },
+    { "Key": "HAVOK_Register_Show_Registered", "Text": "Show registered" },
+    { "Key": "HAVOK_Register_Show_No_Selector", "Text": "Show animations with no selector" },
+    { "Key": "HAVOK_Register_Show_No_Selector_TT", "Text": "Animations that no selector in this file plays (no selector has their ID). They would need a new state and selector, which Register doesn't create." },
+    { "Key": "HAVOK_Register_Include_Not_Admitted", "Text": "Also add to selectors whose offset type doesn't use the category" },
+    { "Key": "HAVOK_Register_Include_Not_Admitted_TT", "Text": "A selector plays the category its offset type gives (weapon, sword art, magic, idle ...). By default, a clip is only added where another selector with the same offset type already has that category. Tick this for a category that is new to the file, such as a new weapon category." },
+    { "Key": "HAVOK_Register_Will_Add", "Text": "Clips to add: {0}" },
+    { "Key": "HAVOK_Register_Column_Animation", "Text": "Animation" },
+    { "Key": "HAVOK_Register_Column_Status", "Text": "Status" },
+    { "Key": "HAVOK_Register_Column_Selectors", "Text": "Selectors (+ add, = has it, - skipped)" },
+    { "Key": "HAVOK_Register_No_Animation_File_TT", "Text": "{0} isn't in the character's anibnds. You can still add the clip, but the game will have nothing to play." },
+    { "Key": "HAVOK_Register_Status_Add", "Text": "Add clip" },
+    { "Key": "HAVOK_Register_Status_Add_TT", "Text": "Selectors with this animation ID are missing the clip for this category." },
+    { "Key": "HAVOK_Register_Status_Registered", "Text": "Registered" },
+    { "Key": "HAVOK_Register_Status_Registered_TT", "Text": "Every selector that uses this category already has the clip." },
+    { "Key": "HAVOK_Register_Status_Not_Admitted", "Text": "Category not used" },
+    { "Key": "HAVOK_Register_Status_Not_Admitted_TT", "Text": "Selectors have this animation ID, but no selector of their offset type has a clip of this category in this file, so the game may never pick it. Tick the row to add it anyway." },
+    { "Key": "HAVOK_Register_Status_No_Selector", "Text": "No selector" },
+    { "Key": "HAVOK_Register_Status_No_Selector_TT", "Text": "No selector in this file has this animation ID (selectors without clips are ignored)." },
+    { "Key": "HAVOK_Register_Selectors_TT", "Text": "The selectors with this animation ID:" },
+    { "Key": "HAVOK_Register_Target_Has", "Text": "has the clip" },
+    { "Key": "HAVOK_Register_Target_Add", "Text": "clip added" },
+    { "Key": "HAVOK_Register_Target_Not_Admitted", "Text": "skipped: no {0} selector uses category {1} (added if forced)" },
+    { "Key": "HAVOK_Register_Nothing", "Text": "There is nothing to add." },
+    { "Key": "HAVOK_Register_Done", "Text": "Register in Behavior: added {0} clips for {1} ({2} skipped)." },
+    { "Key": "HAVOK_Register_No_Binder", "Text": "Register in Behavior: {0} has no behbnd." },
+    { "Key": "HAVOK_Register_No_Behavior_File", "Text": "Register in Behavior: the behbnd of {0} has no behavior file." },
+    { "Key": "HAVOK_Select_No_Binder", "Text": "Havok Editor: there is no binder named {0}." },
+    { "Key": "HAVOK_Select_No_File", "Text": "Havok Editor: {1} has no file named {0}." },
+    { "Key": "HAVOK_BehaviorView_Tab_Events", "Text": "Events" },
+    { "Key": "HAVOK_BehaviorCategory_Events_TT", "Text": "The behavior's events: where each event's transitions lead, and every field that sends or listens for it. Add, rename and delete events here." },
+    { "Key": "HAVOK_EventView_Suffix_Notify", "Text": "notify x{0}" },
+    { "Key": "HAVOK_EventView_Suffix_Uses", "Text": "x{0} uses" },
+    { "Key": "HAVOK_EventView_Filter_TT", "Text": "Which events the list shows." },
+    { "Key": "HAVOK_EventView_Filter_All", "Text": "All events" },
+    { "Key": "HAVOK_EventView_Filter_All_TT", "Text": "Every event in the file." },
+    { "Key": "HAVOK_EventView_Filter_Used", "Text": "Used" },
+    { "Key": "HAVOK_EventView_Filter_Used_TT", "Text": "Events that a transition or another field in this file refers to." },
+    { "Key": "HAVOK_EventView_Filter_Unused", "Text": "Unused" },
+    { "Key": "HAVOK_EventView_Filter_Unused_TT", "Text": "Events that nothing in this file refers to. A script (HKS) may still fire them, so they aren't necessarily safe to delete." },
+    { "Key": "HAVOK_EventView_Filter_Duplicates", "Text": "Duplicate names" },
+    { "Key": "HAVOK_EventView_Filter_Duplicates_TT", "Text": "Events whose name another event in the file also has (the game's DS3 files have some)." },
+    { "Key": "HAVOK_EventView_Duplicate_Tag", "Text": "[duplicate name]" },
+    { "Key": "HAVOK_EventView_Duplicate_TT", "Text": "Another event in this file has the same name. Anything that fires the event by name may reach either one." },
+    { "Key": "HAVOK_EventView_Copy_Name", "Text": "Copy Name" },
+    { "Key": "HAVOK_EventView_Copy_Name_TT", "Text": "Copy the selected events' names to the clipboard, one per line." },
+    { "Key": "HAVOK_EventView_No_Events", "Text": "This file has no events. In Elden Ring and Nightreign, a character's own behavior file has none: its events are in the binder's shared c9997.hkx (the player's are in c0000.hkx)." },
+    { "Key": "HAVOK_EventView_Open_Shared", "Text": "Open {0}" },
+    { "Key": "HAVOK_EventView_Open_Shared_TT", "Text": "Show the binder's shared behavior file, which holds the events." },
+    { "Key": "HAVOK_EventView_Name", "Text": "Name" },
+    { "Key": "HAVOK_EventView_Name_TT", "Text": "The event's name. Fields in this file refer to the event by index, so a rename doesn't break them." },
+    { "Key": "HAVOK_EventView_Rename_Warning_TT", "Text": "Scripts (HKS) fire events by name, and in Dark Souls III the binder's other behavior files also match events by name. These aren't checked, so update them by hand after a rename." },
+    { "Key": "HAVOK_EventView_Index", "Text": "Index" },
+    { "Key": "HAVOK_EventView_Index_TT", "Text": "The event's index in the behavior graph's event names. Fields that refer to the event hold this index." },
+    { "Key": "HAVOK_EventView_Info", "Text": "Info" },
+    { "Key": "HAVOK_EventView_Info_TT", "Text": "The event's hkbEventInfo. Its flags are 0 on every event in the game's files." },
+    { "Key": "HAVOK_EventView_Uses", "Text": "Uses: {0}" },
+    { "Key": "HAVOK_EventView_Uses_TT", "Text": "Every field in this file that refers to the event: the transitions it triggers, and the fields that send or listen for it." },
+    { "Key": "HAVOK_EventView_Unused", "Text": "Nothing in this file reacts to this event. A script may still fire it." },
+    { "Key": "HAVOK_EventView_Uses_Kind", "Text": "Kind" },
+    { "Key": "HAVOK_EventView_Uses_Where", "Text": "Where" },
+    { "Key": "HAVOK_EventView_Uses_Field", "Text": "Field" },
+    { "Key": "HAVOK_EventView_Kind_Transition", "Text": "Transition" },
+    { "Key": "HAVOK_EventView_Kind_Wildcard", "Text": "Any state" },
+    { "Key": "HAVOK_EventView_Kind_StateMachineField", "Text": "Machine" },
+    { "Key": "HAVOK_EventView_Kind_Notify", "Text": "Notify" },
+    { "Key": "HAVOK_EventView_Uses_Row_Transition_TT", "Text": "Click to show the state the transition leads to in the Outline. Right-click to delete the transition." },
+    { "Key": "HAVOK_EventView_Uses_Row_TT", "Text": "Click to show the object in the Outline. Right-click to set the field to None." },
+    { "Key": "HAVOK_EventView_Show_In_Outline", "Text": "Show in Outline" },
+    { "Key": "HAVOK_EventView_Set_None", "Text": "Set to None" },
+    { "Key": "HAVOK_EventView_Set_None_TT", "Text": "Set this field to -1, so it no longer names the event. You can undo this." },
+    { "Key": "HAVOK_EventView_Show_In_Events", "Text": "Show in Events" },
+    { "Key": "HAVOK_BehaviorActions_Add_Event", "Text": "Add Event..." },
+    { "Key": "HAVOK_BehaviorActions_Add_Event_TT", "Text": "Add an event at the end of the list, with a name and an event info with flags 0, like every event in the game's files." },
+    { "Key": "HAVOK_BehaviorActions_Add_Event_Note", "Text": "It is added at index {0}. Add a transition on it with Add Transition." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event", "Text": "Delete Event..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Events", "Text": "Delete {0} Events..." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_TT", "Text": "Remove the selected events and their transitions, and set any other fields that name them to None. The events after them move down, and every reference to them is updated." },
+    { "Key": "HAVOK_BehaviorActions_Event", "Text": "Event: {0} (index {1})" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Transitions", "Text": "{0} transition(s) on it are removed" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Fields", "Text": "{0} other field(s) that name it are set to None (-1)" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Machine_Field", "Text": "A state machine's return, random or next-state event becomes None." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Unused", "Text": "Nothing in this file refers to it" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Shift", "Text": "The {0} event(s) after it move down, and the fields that name them are updated" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Warning", "Text": "Scripts (HKS) and other behavior files may fire these events by name. These aren't checked." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Transition", "Text": "Delete Transition" },
+    { "Key": "HAVOK_BehaviorActions_Delete_Transition_TT", "Text": "Remove this transition. You can undo this. A state or machine left with no transitions holds an empty list, as in the game's files." },
+    { "Key": "HAVOK_Scope_File", "Text": "File" },
+    { "Key": "HAVOK_Scope_File_TT", "Text": "The behavior file shown." },
+    { "Key": "HAVOK_Scope_Binder", "Text": "Binder" },
+    { "Key": "HAVOK_Scope_Binder_TT", "Text": "Every behavior file in the shown behbnd." },
+    { "Key": "HAVOK_Scope_Modified", "Text": "Modified" },
+    { "Key": "HAVOK_Scope_Modified_TT", "Text": "Behavior files with unsaved changes, and saved files that differ from the game's copy or that the game doesn't have." },
+    { "Key": "HAVOK_Scope_All", "Text": "All" },
+    { "Key": "HAVOK_Scope_All_TT", "Text": "Every behavior file in every behbnd. Each file is read in the background, so this takes a while." },
+    { "Key": "HAVOK_Scope_Needs_File", "Text": "Open a behavior file to use this scope." },
+    { "Key": "HAVOK_Scan_Progress", "Text": "Reading behbnds: {0} / {1}" },
+    { "Key": "HAVOK_Scan_Cancel", "Text": "Cancel" },
+    { "Key": "HAVOK_Scan_Cancelled", "Text": "Cancelled. The results are incomplete." },
+    { "Key": "HAVOK_Scan_Capped", "Text": "Only the first {0} results are listed." },
+    { "Key": "HAVOK_Scan_Failed_Files", "Text": "{0} file(s) couldn't be read (hover to see the list)." },
+    { "Key": "HAVOK_Scan_Failed", "Text": "The behavior scan stopped with an error." },
+    { "Key": "HAVOK_Scan_Result_TT", "Text": "Click to show it. A result in another file opens that file first." },
+    { "Key": "HAVOK_Scan_Target_Not_Found", "Text": "Couldn't find \"{0}\" in the file. It may have been edited since the search; run the search again." },
+    { "Key": "HAVOK_ProblemsView_Check_Scope_TT", "Text": "Check every behavior file in the scope. Files with unsaved changes are checked as they are in the editor; other files as stored." },
+    { "Key": "HAVOK_ProblemsView_Not_Run", "Text": "Click Check to check the files in this scope." },
+    { "Key": "HAVOK_ProblemsView_Count_Files", "Text": "{0} problem(s) in {1} file(s)" },
+    { "Key": "HAVOK_SearchView_Mode_TT", "Text": "What to search for." },
+    { "Key": "HAVOK_SearchView_Mode_Event", "Text": "Event" },
+    { "Key": "HAVOK_SearchView_Mode_Event_TT", "Text": "Event names, and where each event's first transition leads." },
+    { "Key": "HAVOK_SearchView_Mode_Variable", "Text": "Variable" },
+    { "Key": "HAVOK_SearchView_Mode_Variable_TT", "Text": "Variable names, with their type and how many bindings use them." },
+    { "Key": "HAVOK_SearchView_Mode_Animation", "Text": "Animation" },
+    { "Key": "HAVOK_SearchView_Mode_Animation_TT", "Text": "Clips by animation name (a000_030000). A number or a full animation name also finds the selectors with that animation ID." },
+    { "Key": "HAVOK_SearchView_Mode_State", "Text": "State" },
+    { "Key": "HAVOK_SearchView_Mode_State_TT", "Text": "State names, with their state machine and state ID." },
+    { "Key": "HAVOK_SearchView_Mode_Name", "Text": "Any name" },
+    { "Key": "HAVOK_SearchView_Mode_Name_TT", "Text": "Any object with a matching m_name, with its type." },
+    { "Key": "HAVOK_SearchView_Hint_Event", "Text": "Event name, e.g. W_AttackRightLight1" },
+    { "Key": "HAVOK_SearchView_Hint_Variable", "Text": "Variable name" },
+    { "Key": "HAVOK_SearchView_Hint_Animation", "Text": "Animation, e.g. a000_030000 or 30000" },
+    { "Key": "HAVOK_SearchView_Hint_State", "Text": "State name" },
+    { "Key": "HAVOK_SearchView_Hint_Name", "Text": "Object name" },
+    { "Key": "HAVOK_SearchView_Exact", "Text": "Exact" },
+    { "Key": "HAVOK_SearchView_Exact_TT", "Text": "Match the whole name (ignoring case) instead of any part of it." },
+    { "Key": "HAVOK_SearchView_Search", "Text": "Search" },
+    { "Key": "HAVOK_SearchView_Search_TT", "Text": "Search the files in the scope." },
+    { "Key": "HAVOK_SearchView_Count", "Text": "{0} result(s)" },
+    { "Key": "HAVOK_SearchView_Unused", "Text": "unused" },
+    { "Key": "HAVOK_SearchView_Result_Event", "Text": "event {0} ({1})  {2}  [{3} use(s)]" },
+    { "Key": "HAVOK_SearchView_Result_Variable", "Text": "variable {0} ({1}, {2})  [{3} binding(s)]" },
+    { "Key": "HAVOK_SearchView_Result_Clip", "Text": "clip {0}  ({1})" },
+    { "Key": "HAVOK_SearchView_Result_Selector", "Text": "selector {0}  [anim {1}]  in {2}" },
+    { "Key": "HAVOK_SearchView_Result_State", "Text": "{0} › {1}  [id {2}]" },
+    { "Key": "HAVOK_SearchView_Result_Name", "Text": "{0}  {1}" },
+    { "Key": "HAVOK_Save_Problems", "Text": "Saved {0} with {1} problem(s). See the Problems tool in the Behavior Editor." },
+    { "Key": "HAVOK_Tool_Scope_Header", "Text": "Scope" },
+    { "Key": "HAVOK_Tool_Scope_Header_TT", "Text": "Which behavior files the tool works on." },
+    { "Key": "HAVOK_Tool_Actions_Header", "Text": "Actions" },
+    { "Key": "HAVOK_Tool_Actions_Header_TT", "Text": "Run the tool on the files in the scope." },
+    { "Key": "HAVOK_Tool_Results_Header", "Text": "Results" },
+    { "Key": "HAVOK_SearchTool_Header", "Text": "Search" },
+    { "Key": "HAVOK_SearchTool_Hint", "Text": "Find events, variables, animations, states or any named object in the behavior files." },
+    { "Key": "HAVOK_SearchTool_Search_Header", "Text": "Search For" },
+    { "Key": "HAVOK_SearchTool_Search_Header_TT", "Text": "What to search for, and the text to match." },
+    { "Key": "HAVOK_SearchTool_Results_Header_TT", "Text": "What the search found. Click a result to show it. A result in another file opens that file first." },
+    { "Key": "HAVOK_SearchTool_Not_Run", "Text": "Enter a name and click Search." },
+    { "Key": "HAVOK_ProblemsTool_Header", "Text": "Problems" },
+    { "Key": "HAVOK_ProblemsTool_Hint", "Text": "Check behavior files for mistakes that make the game crash or silently fail: indices that point at nothing, mismatched lists, duplicate state IDs, clip animation IDs and binding paths." },
+    { "Key": "HAVOK_ProblemsTool_Results_Header_TT", "Text": "The problems found. Click one to show its object. A problem in another file opens that file first." },
+    { "Key": "HAVOK_NewAction_Template_Header", "Text": "Template" },
+    { "Key": "HAVOK_NewAction_Template_Header_TT", "Text": "The state to copy the new one from: its selector, clips, outgoing transitions and the wildcard transition into it." },
+    { "Key": "HAVOK_NewAction_Template_State", "Text": "State: {0} [id {1}]" },
+    { "Key": "HAVOK_NewAction_Template_Machine", "Text": "State machine: {0}" },
+    { "Key": "HAVOK_NewAction_Template_Selector", "Text": "Selector: {0} [anim {1}]" },
+    { "Key": "HAVOK_NewAction_New_Header", "Text": "New Action" },
+    { "Key": "HAVOK_NewAction_New_Header_TT", "Text": "The new state's name, its selector's name, and the animation ID its clips play." },
+    { "Key": "HAVOK_NewAction_State_Name_Hint", "Text": "State name" },
+    { "Key": "HAVOK_NewAction_State_Name_TT", "Text": "The new state's name. It gets state ID {0}, the next free ID." },
+    { "Key": "HAVOK_NewAction_Selector_Name_Hint", "Text": "Selector name" },
+    { "Key": "HAVOK_NewAction_Selector_Name_TT", "Text": "The name of the new state's animation selector (CustomManualSelectorGenerator)." },
+    { "Key": "HAVOK_NewAction_Anim_Id_TT", "Text": "The animation ID (m_animId). The copied clips play aCCC_ followed by this ID, keeping each clip's category." },
+    { "Key": "HAVOK_NewAction_Same_Anim_Id", "Text": "This is the template's animation ID, so the new state would play the same animations." },
+    { "Key": "HAVOK_NewAction_Anim_Id_Used", "Text": "{0} other selector(s) in this file already use this animation ID." },
+    { "Key": "HAVOK_NewAction_Transition_Header", "Text": "Transition" },
+    { "Key": "HAVOK_NewAction_Transition_Header_TT", "Text": "How the new state is entered." },
+    { "Key": "HAVOK_NewAction_Add_Wildcard", "Text": "Add a transition from any state on an event" },
+    { "Key": "HAVOK_NewAction_Add_Wildcard_TT", "Text": "A wildcard transition into the new state on the event below, copied from the one into the template state (its flags, effect and intervals)." },
+    { "Key": "HAVOK_NewAction_Event_Header", "Text": "Event" },
+    { "Key": "HAVOK_NewAction_Event_Header_TT", "Text": "The event that starts the action." },
+    { "Key": "HAVOK_NewAction_Event_New", "Text": "New event" },
+    { "Key": "HAVOK_NewAction_Event_Existing", "Text": "Existing event" },
+    { "Key": "HAVOK_NewAction_Event_Script_Note", "Text": "Scripts (HKS) fire the event by name. Add it to the character's script by hand." },
+    { "Key": "HAVOK_NewAction_Created", "Text": "New Action: the action starts on event {0}. Add it to the character's script (HKS) to use it." },
+    { "Key": "HAVOK_NewAction_Error_No_State_Selected", "Text": "This selector isn't held by a state." },
+    { "Key": "HAVOK_NewAction_Menu", "Text": "New Action..." },
+    { "Key": "HAVOK_NewAction_Menu_TT", "Text": "Add a move copied from this state: a new state that plays a new animation, with an event and a transition into it, as one undo step." },
+    { "Key": "HAVOK_NewAction_Title", "Text": "New Action" },
+    { "Key": "HAVOK_NewAction_Error_Not_Selector", "Text": "The state plays a {0}, not an animation selector." },
+    { "Key": "HAVOK_Changes_Header", "Text": "Changes" },
+    { "Key": "HAVOK_Changes_Hint", "Text": "What the open behavior file adds, removes or changes compared with the game's copy, updated as you edit. The lists colour the same entries. You can revert changed values." },
+    { "Key": "HAVOK_Changes_Reading_Game", "Text": "Reading the game's copy..." },
+    { "Key": "HAVOK_Changes_Updating", "Text": "Updating after the latest edits..." },
+    { "Key": "HAVOK_Changes_Progress", "Text": "{0} {1} ({2} s)" },
+    { "Key": "HAVOK_Changes_Progress_TT", "Text": "Reading the game's copy of the file to compare it with this one (step {0} of {1}). The vanilla colours appear when it's done." },
+    { "Key": "HAVOK_Changes_Stage_ReadBinder", "Text": "Reading the game's behbnd for" },
+    { "Key": "HAVOK_Changes_Stage_Decompress", "Text": "Decompressing" },
+    { "Key": "HAVOK_Changes_Stage_Parse", "Text": "Reading the game's" },
+    { "Key": "HAVOK_Changes_Stage_Index", "Text": "Indexing the game's" },
+    { "Key": "HAVOK_Changes_Stage_Compare", "Text": "Comparing" },
+    { "Key": "HAVOK_Changes_Unavailable", "Text": "The game's copy of this file couldn't be read, so its changes can't be listed." },
+    { "Key": "HAVOK_Changes_Not_In_Game", "Text": "The game has no copy of this file, so all of it is new." },
+    { "Key": "HAVOK_Changes_Read_Failed", "Text": "Couldn't read the game's copy of {0}." },
+    { "Key": "HAVOK_Changes_Results_Header_TT", "Text": "Each added, removed or changed event, variable or object. Expand one to see its changed fields." },
+    { "Key": "HAVOK_Changes_None_Found", "Text": "No changes: the file matches the game's copy." },
+    { "Key": "HAVOK_Changes_Summary", "Text": "{0} added, {1} removed, {2} changed" },
+    { "Key": "HAVOK_Changes_Filter_All", "Text": "Everything" },
+    { "Key": "HAVOK_Changes_Filter_Events", "Text": "Events" },
+    { "Key": "HAVOK_Changes_Filter_Variables", "Text": "Variables" },
+    { "Key": "HAVOK_Changes_Filter_Objects", "Text": "Objects" },
+    { "Key": "HAVOK_Changes_Filter_Hint", "Text": "Filter by name or type" },
+    { "Key": "HAVOK_Changes_Status_Added", "Text": "[Added]" },
+    { "Key": "HAVOK_Changes_Status_Removed", "Text": "[Removed]" },
+    { "Key": "HAVOK_Changes_Status_Modified", "Text": "[Changed]" },
+    { "Key": "HAVOK_Changes_Field_Count", "Text": "{0} field(s)" },
+    { "Key": "HAVOK_Changes_Row_TT", "Text": "Click to show it. Expand it to see the changed fields." },
+    { "Key": "HAVOK_Changes_Removed_TT", "Text": "Only in the game's copy, so there is nothing to show in this file." },
+    { "Key": "HAVOK_Changes_Revert_Values", "Text": "Revert Values" },
+    { "Key": "HAVOK_Changes_Revert_Values_TT", "Text": "Revert every changed value field of this entry to the game's value, as one undo step. Structural changes stay." },
+    { "Key": "HAVOK_Changes_Revert", "Text": "Revert" },
+    { "Key": "HAVOK_Changes_Revert_TT", "Text": "Revert this field to the game's value. You can undo this. An event or variable field reverts to the same name." },
+    { "Key": "HAVOK_Changes_Revert_Missing_TT", "Text": "The event or variable that the game's field names is no longer in this file, so the field can't be reverted." },
+    { "Key": "HAVOK_Changes_Structural", "Text": "(structure)" },
+    { "Key": "HAVOK_Changes_Structural_TT", "Text": "A reference or list length that differs. These are listed but not reverted." },
+    { "Key": "HAVOK_Changes_Entries", "Text": "{0} entries" },
+    { "Key": "HAVOK_Changes_None", "Text": "none" },
+    { "Key": "HAVOK_Script_Decompile_Failed", "Text": "The script couldn't be decompiled." },
+    { "Key": "HAVOK_Script_Read_Failed", "Text": "Couldn't read the action script {0}." },
+    { "Key": "HAVOK_Script_None", "Text": "No action script goes with this behavior file (none is named after it or its character)." },
+    { "Key": "HAVOK_Script_Loading", "Text": "Reading {0}..." },
+    { "Key": "HAVOK_Script_Failed", "Text": "{0} couldn't be read: {1}" },
+    { "Key": "HAVOK_Script_Back_TT", "Text": "Return to where the last jump came from." },
+    { "Key": "HAVOK_Script_Pick_TT", "Text": "The action scripts that go with this behavior file: the one named after it, and its character's own." },
+    { "Key": "HAVOK_Script_From_Project", "Text": "Project copy" },
+    { "Key": "HAVOK_Script_From_Game", "Text": "Game copy" },
+    { "Key": "HAVOK_Script_Decompiled", "Text": "decompiled" },
+    { "Key": "HAVOK_Script_Decompiled_Annotated", "Text": "decompiled, annotated" },
+    { "Key": "HAVOK_Script_Annotate", "Text": "Annotate" },
+    { "Key": "HAVOK_Script_Annotate_TT", "Text": "Show the numbers passed to env and act by name (env(GetSpEffectID, 100) rather than env(1116, 100)), as in the community's annotated scripts. The names are listed at the top of the script. Numbers with no known name show as Unknown followed by the number." },
+    { "Key": "HAVOK_Script_Name_Official", "Text": "Name Japanese Strings" },
+    { "Key": "HAVOK_Script_Name_Official_TT", "Text": "Replace the Japanese names passed to env and act as text with their annotation names (env(\"特殊効果IDを取得\", 100) becomes env(HasSpEffect, 100)). The game reads both the same way. Names the script doesn't define yet are listed at the top of the script. Japanese names with no English name are left as they are.\n\nCalls in this script: {0}" },
+    { "Key": "HAVOK_Script_Name_Official_Log", "Text": "Named {0} Japanese env/act string(s) in {1}. Save in the editor to keep the change." },
+    { "Key": "HAVOK_Script_Annotations_Failed", "Text": "Couldn't read the script annotations {0}." },
+    { "Key": "HAVOK_Script_Check", "Text": "Check" },
+    { "Key": "HAVOK_Script_Checking", "Text": "Checking..." },
+    { "Key": "HAVOK_Script_Check_TT", "Text": "Load and run this script as the game does when it starts it, to see whether it still works: it checks for mistakes in how the script is written, errors while it sets itself up, functions replaced by something else, and env or act numbers that are missing. The character's other scripts are loaded first, as in the game." },
+    { "Key": "HAVOK_Script_Checking_Name", "Text": "Checking {0}..." },
+    { "Key": "HAVOK_Script_Check_Passed", "Text": "Check passed: the script loads and sets up {0} functions and {1} env/act names ({2} s)." },
+    { "Key": "HAVOK_Script_Check_Failed", "Text": "Check failed: {0} error(s), {1} warning(s). The game would not load this script as it is." },
+    { "Key": "HAVOK_Script_Check_Limits_TT", "Text": "The check runs the part of the script that runs when the game loads it. The insides of functions run only in game, each frame, with the game's own values, so a mistake inside a function can still only show in game." },
+    { "Key": "HAVOK_Script_Check_Close", "Text": "Close" },
+    { "Key": "HAVOK_Script_Check_At_Line", "Text": "Line {0}: {1}" },
+    { "Key": "HAVOK_Script_Check_Internal", "Text": "The check itself failed: {0}" },
+    { "Key": "HAVOK_Script_Check_Syntax", "Text": "The script isn't written correctly here: {0}" },
+    { "Key": "HAVOK_Script_Check_Runtime", "Text": "The script stops with an error while loading: {0}" },
+    { "Key": "HAVOK_Script_Check_Endless", "Text": "The script never finishes loading (it seems to loop forever)." },
+    { "Key": "HAVOK_Script_Check_Overwritten", "Text": "{0} is a function, but is later replaced by a {1}. Anything calling {0} will fail in game." },
+    { "Key": "HAVOK_Script_Check_Undefined_ID", "Text": "{0}({1}, ...) uses {1}, which isn't defined, so the game gets no number." },
+    { "Key": "HAVOK_Script_Check_Not_Number_ID", "Text": "{0}({1}, ...) uses {1}, which is a {2}, not a number." },
+    { "Key": "HAVOK_Script_Check_Game_Names", "Text": "The script uses names no script defines, so they are taken to come from the game: {0}" },
+    { "Key": "HAVOK_Script_Check_Companion_Failed", "Text": "These scripts that load with this one have errors of their own, so names they define may be missing: {0}" },
+    { "Key": "HAVOK_Script_Source_TT", "Text": "Where the script was read from: the project's copy or the game's. Compiled scripts are shown decompiled, and line numbers refer to this text." },
+    { "Key": "HAVOK_Script_Reload", "Text": "Reload" },
+    { "Key": "HAVOK_Script_Reload_TT", "Text": "Read the scripts again after changing them outside Smithbox. Scripts with unsaved edits are kept as they are." },
+    { "Key": "HAVOK_Script_Edit", "Text": "Edit" },
+    { "Key": "HAVOK_Script_Read", "Text": "Done" },
+    { "Key": "HAVOK_Script_Edit_TT", "Text": "Edit the script's text. Your changes are applied when you click out of the text box (Escape undoes what you typed since you clicked in), and are written to the project when you save in the editor. A compiled script is saved as text, which the game also loads." },
+    { "Key": "HAVOK_Script_Unsaved", "Text": "Unsaved" },
+    { "Key": "HAVOK_Script_Unsaved_TT", "Text": "The script has been edited. Save in the editor to write it to the project." },
+    { "Key": "HAVOK_Script_Revert", "Text": "Revert" },
+    { "Key": "HAVOK_Script_Revert_TT", "Text": "Throw away the unsaved edits to this script." },
+    { "Key": "HAVOK_Script_Saved", "Text": "Saved the action script {0}." },
+    { "Key": "HAVOK_Script_Save_Failed", "Text": "Couldn't save the action script {0}." },
+    { "Key": "HAVOK_Script_Save_Refused", "Text": "Didn't save the action script {0}: {1}" },
+    { "Key": "HAVOK_Script_Save_Incomplete", "Text": "the decompiler couldn't recover all of {0}, so saving it would lose code. Remove the decompiler's warning from the text once you've fixed the missing part." },
+    { "Key": "HAVOK_Script_Save_Unencodable", "Text": "{0} has a character the game can't read at line {1}, column {2} ({3})." },
+    { "Key": "HAVOK_Script_Functions", "Text": "Functions ({0})" },
+    { "Key": "HAVOK_Script_Functions_TT", "Text": "Jump to a function's definition." },
+    { "Key": "HAVOK_Script_Find_Hint", "Text": "Find in script" },
+    { "Key": "HAVOK_Script_Find_Count", "Text": "{0} / {1}" },
+    { "Key": "HAVOK_EventView_Filter_NamedByScript", "Text": "Named by script" },
+    { "Key": "HAVOK_EventView_Filter_NamedByScript_TT", "Text": "Events named by this file's action scripts, e.g. in ExecEvent(\"W_...\")." },
+    { "Key": "HAVOK_EventView_Filter_NotNamedByScript", "Text": "Not named by script" },
+    { "Key": "HAVOK_EventView_Filter_NotNamedByScript_TT", "Text": "Events that no paired action script names. The game fires many of these itself (W_Damage, W_Death, W_Fall ...), so this doesn't mean they're unused." },
+    { "Key": "HAVOK_EventView_Script_Tag", "Text": "[script]" },
+    { "Key": "HAVOK_EventView_Scripts_Loading", "Text": "Reading the action scripts: {0}..." },
+    { "Key": "HAVOK_EventView_Scripts_Missing", "Text": "The scripts name {0} event(s) this file doesn't have (hover to see the list)" },
+    { "Key": "HAVOK_EventView_Scripts_Missing_TT", "Text": "W_ names in the paired action scripts with no event in this file. The game's own files have some (placeholders, cut content, and shared enemy scripts that name events only some characters have). After a rename or delete, the new ones show here." },
+    { "Key": "HAVOK_EventView_Script_Mentions", "Text": "Named in scripts: {0} line(s)" },
+    { "Key": "HAVOK_EventView_Script_Mentions_TT", "Text": "Each line of the paired action scripts ({0}) that names this event. Click one to show it in the Script window." },
+    { "Key": "HAVOK_EventView_Script_Not_Named", "Text": "No paired action script names this event. The game may still fire it itself." },
+    { "Key": "HAVOK_EventView_Script_Column_Line", "Text": "Line" },
+    { "Key": "HAVOK_EventView_Script_Column_Function", "Text": "Function" },
+    { "Key": "HAVOK_EventView_Script_Column_Text", "Text": "Text" },
+    { "Key": "HAVOK_EventView_Script_Mention_TT", "Text": "Show this line in the Script window." },
+    { "Key": "HAVOK_EventView_Rename_Script_TT", "Text": "{0} name this event. After a rename, update them by hand (the Script window is read-only). In Dark Souls III, the binder's other behavior files also match events by name." },
+    { "Key": "HAVOK_BehaviorActions_Delete_Event_Script", "Text": "{0} names it on {1} line(s). Update the script, or it will fire an event this file no longer has" },
+    { "Key": "HAVOK_ScriptRow_Label", "Text": "Script function" },
+    { "Key": "HAVOK_ScriptRow_Found", "Text": "{0}:{1}" },
+    { "Key": "HAVOK_ScriptRow_Found_TT", "Text": "Where {0} is defined. Click to show it in the Script window." },
+    { "Key": "HAVOK_ScriptRow_Not_Found", "Text": "Not defined in {0}" },
+    { "Key": "HAVOK_ScriptRow_Not_Found_TT", "Text": "No paired action script defines {0}. Some of the game's own callbacks aren't defined either, so this may be harmless." },
+    { "Key": "HAVOK_CrossPaste_Title", "Text": "Paste from Another File" },
+    { "Key": "HAVOK_CrossPaste_Source", "Text": "From {0}: {1}" },
+    { "Key": "HAVOK_CrossPaste_Target", "Text": "Into this file, at: {0}" },
+    { "Key": "HAVOK_CrossPaste_Error_Version", "Text": "The copy is from {0} files and this file is {1}. Objects can only be pasted between files of the same Havok version." },
+    { "Key": "HAVOK_CrossPaste_Events_Header", "Text": "Events missing from this file ({0})" },
+    { "Key": "HAVOK_CrossPaste_Events_Header_TT", "Text": "Events used by the pasted objects that have no event of the same name in this file. Ticked events are added; fields that name an unticked event are set to None." },
+    { "Key": "HAVOK_CrossPaste_Variables_Header", "Text": "Variables missing from this file ({0})" },
+    { "Key": "HAVOK_CrossPaste_Variables_Header_TT", "Text": "Variables used by the pasted objects that this file doesn't have. Ticked variables are added with the source's type, bounds and initial value; bindings to an unticked variable are dropped." },
+    { "Key": "HAVOK_CrossPaste_None_Missing", "Text": "None. This file has them all." },
+    { "Key": "HAVOK_CrossPaste_Notes_Header", "Text": "Also" },
+    { "Key": "HAVOK_CrossPaste_Notes_Header_TT", "Text": "What else the paste does to fit the objects into this file." },
+    { "Key": "HAVOK_CrossPaste_Character_Properties", "Text": "{0} character propert(ies) missing from this file can't be added, so the bindings to them are dropped (hover to see the list)." },
+    { "Key": "HAVOK_CrossPaste_Animations", "Text": "Animations this file's clips don't play yet: {0} (each gets an animation name entry, where the file has them)" },
+    { "Key": "HAVOK_CrossPaste_Effects", "Text": "Transition effects reused from this file by name: {0} (the others are copied)" },
+    { "Key": "HAVOK_CrossPaste_Unticked_Note", "Text": "Events and variables are matched by name. The whole paste is one undo step." },
+    { "Key": "HAVOK_CrossPaste_All", "Text": "All" },
+    { "Key": "HAVOK_CrossPaste_None", "Text": "None" },
+    { "Key": "HAVOK_CrossPaste_Nothing", "Text": "Nothing could be pasted here." },
+    { "Key": "HAVOK_CrossPaste_Done", "Text": "Pasted {0} object(s) from another file and added {1} event(s) and {2} variable(s)." },
+    { "Key": "HAVOK_GraphView_Highlight_Hint", "Text": "Highlight event" },
+    { "Key": "HAVOK_GraphView_Highlight_TT", "Text": "Colour the transitions on events whose name contains this text, and the states they lead to. Wildcard transitions on them are drawn from the Any state node." },
+    { "Key": "HAVOK_GraphView_Find_Hint", "Text": "Find state" },
+    { "Key": "HAVOK_GraphView_Find_TT", "Text": "Centre the graph on the first state whose name contains this text, and select it." },
+    { "Key": "HAVOK_GraphView_Find_Next_TT", "Text": "The next matching state." },
+    { "Key": "HAVOK_GraphView_Any_State", "Text": "Any state" },
+    { "Key": "HAVOK_GraphView_Any_Count", "Text": "{0} wildcard(s)" },
+    { "Key": "HAVOK_BehaviorView_Tab_Modifiers", "Text": "Modifiers" },
+    { "Key": "HAVOK_BehaviorCategory_Modifiers_TT", "Text": "Every modifier in the behavior (look-at, foot and hand IK, keyframe bones, jiggler ... and modifier lists), with what holds it. Enable, duplicate, delete and add modifiers here." },
+    { "Key": "HAVOK_Modifiers_All_Types", "Text": "All types ({0})" },
+    { "Key": "HAVOK_Modifiers_Type_Filter_TT", "Text": "Show the modifiers of one type." },
+    { "Key": "HAVOK_Modifiers_None", "Text": "This file has no modifiers." },
+    { "Key": "HAVOK_Modifiers_Disabled_Tag", "Text": "(disabled)" },
+    { "Key": "HAVOK_Modifiers_Held_By", "Text": "Held by {0}, in {1}" },
+    { "Key": "HAVOK_Modifiers_Enable", "Text": "Enable" },
+    { "Key": "HAVOK_Modifiers_Disable", "Text": "Disable" },
+    { "Key": "HAVOK_Modifiers_Enable_TT", "Text": "Switch m_enable. A disabled modifier doesn't run. You can undo this." },
+    { "Key": "HAVOK_Modifiers_Duplicate", "Text": "Duplicate Modifier" },
+    { "Key": "HAVOK_Modifiers_Duplicate_TT", "Text": "Add a copy with a unique name right after it in its modifier list. You can undo this." },
+    { "Key": "HAVOK_Modifiers_Delete", "Text": "Delete Modifier" },
+    { "Key": "HAVOK_Modifiers_Delete_TT", "Text": "Remove it from its modifier list. You can undo this." },
+    { "Key": "HAVOK_Modifiers_Add", "Text": "Add Modifier" },
+    { "Key": "HAVOK_Modifiers_Add_TT", "Text": "Add a copy of {0} at the end of this list: a modifier of this type, set up as the game sets one up, ready to adjust." },
+    { "Key": "HAVOK_Modifiers_Show_In_Outline", "Text": "Show in Outline" },
+    { "Key": "HAVOK_Modifiers_Error_Not_In_List", "Text": "Only a modifier in a modifier list can be duplicated or deleted." },
+    { "Key": "HAVOK_Modifiers_Error_Generator_Holds", "Text": "{0} plays this modifier directly, so deleting it would leave the generator without one. Change the generator's m_modifier instead." },
+    { "Key": "HAVOK_OutlineView_Show_Modifiers", "Text": "Modifiers" },
+    { "Key": "HAVOK_OutlineView_Show_Modifiers_TT", "Text": "Show each modifier generator's modifiers under it (a modifier list's entries below the list)." },
+    { "Key": "HAVOK_Bookmarks_Header", "Text": "Bookmarks" },
+    { "Key": "HAVOK_Bookmarks_Hint", "Text": "States, generators, clips and modifiers you bookmarked (right-click → Bookmark) in any behavior file. Bookmarks are kept with the project, not in the files." },
+    { "Key": "HAVOK_Bookmarks_List_Header", "Text": "Bookmarks ({0})" },
+    { "Key": "HAVOK_Bookmarks_List_Header_TT", "Text": "Grouped by file, with the shown file first. Click one to show it. A bookmark in another file opens that file first." },
+    { "Key": "HAVOK_Bookmarks_None", "Text": "No bookmarks yet. Right-click a state, selector, clip, state machine or modifier and choose Bookmark." },
+    { "Key": "HAVOK_Bookmarks_Remove_TT", "Text": "Remove this bookmark." },
+    { "Key": "HAVOK_Bookmarks_Jump_TT", "Text": "Show this {0}. A bookmark finds its object by type and name, so it may not be found after the object is renamed." },
+    { "Key": "HAVOK_Bookmarks_Add", "Text": "Bookmark" },
+    { "Key": "HAVOK_Bookmarks_Remove", "Text": "Remove Bookmark" },
+    { "Key": "HAVOK_Bookmarks_Add_TT", "Text": "Add this object to the Bookmarks tool, to return to it from any file. Kept with the project." },
+    { "Key": "HAVOK_Bookmarks_Load_Failed", "Text": "Couldn't read the behavior bookmarks from {0}." },
+    { "Key": "HAVOK_Bookmarks_Save_Failed", "Text": "Couldn't save the behavior bookmarks to {0}." },
+    { "Key": "HAVOK_Hint_Categories_Used", "Text": "Categories this selector plays ({0}): {1}" },
+    { "Key": "HAVOK_Hint_Categories_Used_TT", "Text": "The categories (aCCC) of the selector's clips. In the game's files, a selector has one clip per category, so pick a category that isn't listed." },
+    { "Key": "HAVOK_Hint_Category_Taken", "Text": "Category {0} is taken: {1} already plays it" },
+    { "Key": "HAVOK_Hint_Use", "Text": "Use {0}" },
+    { "Key": "HAVOK_Hint_Use_Category_TT", "Text": "Use the category after the selector's highest, as Duplicate does." },
+    { "Key": "HAVOK_Hint_State_IDs", "Text": "The machine has {0} state(s), IDs up to {1}" },
+    { "Key": "HAVOK_Hint_State_IDs_TT", "Text": "A new state takes the ID after the machine's highest, so it never clashes with one in use (the game's IDs aren't always in order or without gaps)." },
+    { "Key": "HAVOK_Merge_Header", "Text": "Merge" },
+    { "Key": "HAVOK_Merge_Hint", "Text": "Merge another version of this behavior file (from another mod) into the project's. Changes that only the other file makes are applied; fields that both files changed differently are conflicts for you to resolve. It merges events, variables, values, and the entries the other file adds to lists (states, clips, modifiers, transitions, bindings ...), together with the objects below them, changed references, and what the other file removes." },
+    { "Key": "HAVOK_Merge_Source_Header", "Text": "Their file" },
+    { "Key": "HAVOK_Merge_Source_Header_TT", "Text": "The version to merge in: a loose .hkx, or a behbnd (.behbnd.dcx) with the behavior file inside it." },
+    { "Key": "HAVOK_Merge_Base_Header", "Text": "Base" },
+    { "Key": "HAVOK_Merge_Base_Header_TT", "Text": "The version both files started from. Each file's changes are what differs from the base." },
+    { "Key": "HAVOK_Merge_Base_Game", "Text": "The game's copy" },
+    { "Key": "HAVOK_Merge_Base_Game_TT", "Text": "Use the game's own copy of this file as the base." },
+    { "Key": "HAVOK_Merge_Base_File", "Text": "A file" },
+    { "Key": "HAVOK_Merge_Base_File_TT", "Text": "Use a file you pick as the base, such as the release of a mod both versions came from. This leaves out the changes they share." },
+    { "Key": "HAVOK_Merge_Base_Not_In_Game", "Text": "The game has no copy of this file. Pick a base file." },
+    { "Key": "HAVOK_Merge_Pick", "Text": "Pick File..." },
+    { "Key": "HAVOK_Merge_Pick_TT", "Text": "Pick a loose .hkx or a behbnd. The last folder is remembered." },
+    { "Key": "HAVOK_Merge_No_File", "Text": "No file picked" },
+    { "Key": "HAVOK_Merge_Reading_File", "Text": "Reading the file..." },
+    { "Key": "HAVOK_Merge_No_Behaviors", "Text": "The file has no behavior files." },
+    { "Key": "HAVOK_Merge_Entry_TT", "Text": "The behavior file inside the binder. The one with the open file's name is selected first." },
+    { "Key": "HAVOK_Merge_Save_First", "Text": "Save the file first. The merge compares the saved file." },
+    { "Key": "HAVOK_Merge_Analyze", "Text": "Analyze" },
+    { "Key": "HAVOK_Merge_Analyze_TT", "Text": "Read the base, the saved file and the other file in the background, and work out what to merge. Nothing changes until you click Apply." },
+    { "Key": "HAVOK_Merge_Analyzing", "Text": "Analyzing..." },
+    { "Key": "HAVOK_Merge_Results_Header_TT", "Text": "What the merge would do. Each conflict needs a side (on the object or per field), unless a strategy decides it." },
+    { "Key": "HAVOK_Merge_Stale", "Text": "The file was edited after Analyze. Analyze again." },
+    { "Key": "HAVOK_Merge_Summary", "Text": "Adds {0} event(s) and {1} variable(s) and {2} field(s) from the other file; {3} conflict(s) in {4} object(s); {5} note(s)" },
+    { "Key": "HAVOK_Merge_Strategy_Ask", "Text": "Ask for each conflict" },
+    { "Key": "HAVOK_Merge_Strategy_PreferOurs", "Text": "Prefer ours" },
+    { "Key": "HAVOK_Merge_Strategy_PreferTheirs", "Text": "Prefer theirs" },
+    { "Key": "HAVOK_Merge_Strategy_TT", "Text": "The side conflicts take when none is picked. A side picked on an object or a field always wins." },
+    { "Key": "HAVOK_Merge_Apply", "Text": "Apply" },
+    { "Key": "HAVOK_Merge_Apply_TT", "Text": "Apply the merge to the open file as one undo step. Review it with the Changes and Problems tools, then save." },
+    { "Key": "HAVOK_Merge_Apply_Unresolved_TT", "Text": "Some conflicts have no side yet. Pick one, or choose a strategy." },
+    { "Key": "HAVOK_Merge_Apply_Stale_TT", "Text": "The file was edited after Analyze. Analyze again." },
+    { "Key": "HAVOK_Merge_Nothing", "Text": "The other file makes no changes that this version can merge." },
+    { "Key": "HAVOK_Merge_Add_Events", "Text": "Events to add ({0})" },
+    { "Key": "HAVOK_Merge_Add_Variables", "Text": "Variables to add ({0})" },
+    { "Key": "HAVOK_Merge_Notes", "Text": "Notes ({0})" },
+    { "Key": "HAVOK_Merge_Notes_Hint", "Text": "Warnings, and changes in the other file that the merge can't bring in (e.g. an object it changes that the project removed). Bring those over by hand, for example with cross-file Copy and Paste." },
+    { "Key": "HAVOK_Merge_Note_Kind_AddedObject", "Text": "Objects their file adds" },
+    { "Key": "HAVOK_Merge_Note_Kind_RemovedObject", "Text": "Objects the other file no longer has (removed with their list entries or references)" },
+    { "Key": "HAVOK_Merge_Note_Kind_RemovedEvent", "Text": "Events their file removes" },
+    { "Key": "HAVOK_Merge_Note_Kind_RemovedVariable", "Text": "Variables their file removes" },
+    { "Key": "HAVOK_Merge_Note_Kind_Structural", "Text": "Structural changes" },
+    { "Key": "HAVOK_Merge_Note_Kind_OursRemoved", "Text": "Changed in the other file, removed in ours (not held by a list entry, so not offered back)" },
+    { "Key": "HAVOK_Merge_Note_Kind_Ambiguous", "Text": "Repeated names" },
+    { "Key": "HAVOK_Merge_Note_Kind_Duplicate", "Text": "Repeated events" },
+    { "Key": "HAVOK_Merge_Note_Kind_Other", "Text": "Other" },
+    { "Key": "HAVOK_Merge_Note_Added_Objects", "Text": "{0} {1}" },
+    { "Key": "HAVOK_Merge_Note_Removed_Objects", "Text": "{0} {1}" },
+    { "Key": "HAVOK_Merge_Note_Removed_Event", "Text": "{0}" },
+    { "Key": "HAVOK_Merge_Note_Removed_Variable", "Text": "{0}" },
+    { "Key": "HAVOK_Merge_Note_Structural", "Text": "{0} {1}: {2} difference(s) that can't be paired (e.g. inside an object both files replaced), not merged" },
+    { "Key": "HAVOK_Merge_Note_Ours_Removed_Object", "Text": "{0} {1}: the other file changes it, but the project's file no longer has it" },
+    { "Key": "HAVOK_Merge_Note_Ours_Removed_Variable", "Text": "{0}: the other file changes it, but the project's file no longer has it" },
+    { "Key": "HAVOK_Merge_Note_Ambiguous", "Text": "{0}: more than one {1} is named {2}. They're paired by order, which may pair the wrong ones." },
+    { "Key": "HAVOK_Merge_Note_Event_Copy", "Text": "{0}: the other file adds another copy of this event name, which can't be added (names must be unique when added)" },
+    { "Key": "HAVOK_Merge_Side_base", "Text": "Base" },
+    { "Key": "HAVOK_Merge_Side_ours", "Text": "Project's file" },
+    { "Key": "HAVOK_Merge_Side_theirs", "Text": "Their file" },
+    { "Key": "HAVOK_Merge_Show_Conflicts", "Text": "Conflicts" },
+    { "Key": "HAVOK_Merge_Show_Applied", "Text": "From their file" },
+    { "Key": "HAVOK_Merge_Show_All", "Text": "All" },
+    { "Key": "HAVOK_Merge_None_Shown", "Text": "Nothing matches the filters." },
+    { "Key": "HAVOK_Merge_Item_Counts", "Text": "{0} conflict(s), {1} from the other file" },
+    { "Key": "HAVOK_Merge_Item_Applied_TT", "Text": "Only the other file changes these fields, so its values are applied. Click to show the object." },
+    { "Key": "HAVOK_Merge_Item_Conflict_TT", "Text": "Both files change some of these fields differently. Pick a side here for all of them, or per field below. Click to show the object." },
+    { "Key": "HAVOK_Merge_Column_Field", "Text": "Field" },
+    { "Key": "HAVOK_Merge_Column_Base", "Text": "Base" },
+    { "Key": "HAVOK_Merge_Column_Ours", "Text": "Ours" },
+    { "Key": "HAVOK_Merge_Column_Theirs", "Text": "Theirs" },
+    { "Key": "HAVOK_Merge_Column_Take", "Text": "Take" },
+    { "Key": "HAVOK_Merge_Choice_Item", "Text": "Object's" },
+    { "Key": "HAVOK_Merge_Choice_Item_TT", "Text": "Take the side picked for the object (or the strategy's)." },
+    { "Key": "HAVOK_Merge_Choice_Ours", "Text": "Ours" },
+    { "Key": "HAVOK_Merge_Choice_Ours_TT", "Text": "Keep the project's value." },
+    { "Key": "HAVOK_Merge_Choice_Theirs", "Text": "Theirs" },
+    { "Key": "HAVOK_Merge_Choice_Theirs_TT", "Text": "Use the other file's value." },
+    { "Key": "HAVOK_Merge_Unresolved", "Text": "No side" },
+    { "Key": "HAVOK_Merge_Theirs_Only", "Text": "Theirs" },
+    { "Key": "HAVOK_Merge_Theirs_Only_TT", "Text": "Only the other file changes this field, so its value is applied." },
+    { "Key": "HAVOK_Merge_Applied", "Text": "Merged. Review it with Changes and Problems, then save (Undo reverses the whole merge)." },
+    { "Key": "HAVOK_Merge_Applied_Some", "Text": "Merged, except {0} part(s) that couldn't be applied (below). Review it with Changes and Problems, then save." },
+    { "Key": "HAVOK_Merge_Applied_None", "Text": "Nothing could be applied (below)." },
+    { "Key": "HAVOK_Merge_Error_Read_Ours", "Text": "The project's saved file couldn't be read." },
+    { "Key": "HAVOK_Merge_Error_Read_Theirs", "Text": "The other file couldn't be read, or has no such behavior file." },
+    { "Key": "HAVOK_Merge_Error_Read_Base", "Text": "The base couldn't be read, or has no such behavior file." },
+    { "Key": "HAVOK_Merge_Error_Not_Behavior", "Text": "One of the files isn't a behavior graph." },
+    { "Key": "HAVOK_Merge_Error_Version", "Text": "The files use different Havok versions (e.g. one from another game)." },
+    { "Key": "HAVOK_Merge_Error_Failed", "Text": "The analysis failed: {0}" },
+    { "Key": "HAVOK_Merge_Error_Missing_Variable", "Text": "Variable {0} is no longer in the file." },
+    { "Key": "HAVOK_Merge_Error_Missing_Object", "Text": "{0} {1} is no longer in the file." },
+    { "Key": "HAVOK_Merge_Error_Missing_Name", "Text": "{0} isn't in the file" },
+    { "Key": "HAVOK_Merge_Error_Missing_State", "Text": "the state machine has no state {0}" },
+    { "Key": "HAVOK_Merge_Error_Fields", "Text": "{0} {1}: couldn't set {2}" },
+    { "Key": "HAVOK_Merge_Summary_Inserts", "Text": "Adds {0} of the {1} list entries the other file adds" },
+    { "Key": "HAVOK_Merge_Inserts", "Text": "Entries to add ({0})" },
+    { "Key": "HAVOK_Merge_Inserts_Hint", "Text": "Entries the other file adds to lists of objects both files have. Each is copied with everything below it; objects the project already has (by type and name) are reused instead of copied. Untick one to leave it out." },
+    { "Key": "HAVOK_Merge_Inserts_All", "Text": "All" },
+    { "Key": "HAVOK_Merge_Inserts_None", "Text": "None" },
+    { "Key": "HAVOK_Merge_Insert_TT", "Text": "Placed after the entry before it in the other file (the first one the project has)." },
+    { "Key": "HAVOK_Merge_Insert_Append_TT", "Text": "Added at the end, because other fields refer to this list's entries by position." },
+    { "Key": "HAVOK_Merge_Insert_State_TT", "Text": "A new state. It keeps its state ID if the project's machine doesn't use it; otherwise it takes the ID after the highest. Transitions to it are updated." },
+    { "Key": "HAVOK_Merge_Renumbered", "Text": "State {0} in {1}: ID {2} was taken, so it got {3}" },
+    { "Key": "HAVOK_Merge_Error_Insert", "Text": "{0} {1}: couldn't add {2}" },
+    { "Key": "HAVOK_Merge_Error_Import", "Text": "{0} {1}: {2} was added, but: {3}" },
+    { "Key": "HAVOK_Merge_Note_Removed_Entry", "Text": "{0} {1}: {2} {3}" },
+    { "Key": "HAVOK_Merge_Note_AnimId", "Text": "{0} uses animation ID {1}, as does {2}, which the project added. They may be different moves on one ID" },
+    { "Key": "HAVOK_Merge_Note_Kind_RemovedEntry", "Text": "List entries the other file removes" },
+    { "Key": "HAVOK_Merge_Note_Kind_AnimId", "Text": "Animation IDs used by both" },
+    { "Key": "HAVOK_Merge_Removals", "Text": "Removals ({0} of {1})" },
+    { "Key": "HAVOK_Merge_Removals_Hint", "Text": "What the other file removes that the project still has. List entries are ticked unless the project changed them. Events and variables aren't ticked, as an unused one does no harm." },
+    { "Key": "HAVOK_Merge_Removals_Event", "Text": "Events" },
+    { "Key": "HAVOK_Merge_Removals_Variable", "Text": "Variables" },
+    { "Key": "HAVOK_Merge_Removal_Entry_TT", "Text": "Remove this entry from the list. An object it held stays if something else uses it." },
+    { "Key": "HAVOK_Merge_Removal_Event_TT", "Text": "Delete the event (every copy of its name) like Delete Event: transitions on it are removed, and other fields that name it become None." },
+    { "Key": "HAVOK_Merge_Removal_Variable_TT", "Text": "Delete the variable like Delete Variable: bindings to it are removed, and other fields that name it become None." },
+    { "Key": "HAVOK_Merge_Removal_Ours_Changed", "Text": "Changed in the project" },
+    { "Key": "HAVOK_Merge_Removal_Ours_Changed_TT", "Text": "The project changed this entry since the base, so it isn't removed unless you tick it." },
+    { "Key": "HAVOK_Merge_Error_Remove", "Text": "{0} {1}: couldn't remove {2}" },
+    { "Key": "HAVOK_Merge_Insert_Ours_Removed", "Text": "Removed in the project" },
+    { "Key": "HAVOK_Merge_Insert_Ours_Removed_TT", "Text": "The project removed this entry, but the other file changed it since the base. Tick it to restore it as the other file has it." },
+    { "Key": "HAVOK_Merge_Reorders", "Text": "Order ({0} of {1})" },
+    { "Key": "HAVOK_Merge_Reorders_Hint", "Text": "Lists that the other file puts in a different order (e.g. transitions, which are tried in order). Entries that all files have take the other file's order in their positions; entries only one file has stay where they are." },
+    { "Key": "HAVOK_Merge_Reorder_TT", "Text": "Other file's order:\n{0}" },
+    { "Key": "HAVOK_Merge_Reorder_Ours_Changed", "Text": "Reordered in the project too" },
+    { "Key": "HAVOK_Merge_Reorder_Ours_Changed_TT", "Text": "The project also reordered these entries, so the project's order is kept unless you tick it." },
+    { "Key": "HAVOK_Merge_Restore_Variables", "Text": "Variables the project removed ({0} of {1})" },
+    { "Key": "HAVOK_Merge_Restore_Variables_Hint", "Text": "The other file changes these variables, which the project removed. Tick one to restore it as the other file defines it." },
+    { "Key": "HAVOK_Merge_Error_Reorder", "Text": "{0} {1}: couldn't reorder {2}" },
+    { "Key": "HAVOK_Merge_Error_Variable_Part_None", "Text": "the other file removes it, and a variable's info and value can't be removed" },
+    { "Key": "HAVOK_Merge_Error_Variable_No_Bounds", "Text": "the project's file has no variable bounds (there is either one per variable or none)" },
+    { "Key": "HAVOK_Templates_Header", "Text": "Templates" },
+    { "Key": "HAVOK_Templates_Hint", "Text": "Apply a gameplay pattern to the shown behavior file as one undo step: a new animation category (an Ash of War, a weapon moveset, an idle), or new states copied from a vanilla one (event animations, NPC attack slots)." },
+    { "Key": "HAVOK_Templates_Template_Header", "Text": "Template" },
+    { "Key": "HAVOK_Templates_Template_Header_TT", "Text": "Templates are JSON files. Built-in:\n{0}\n\nProject (a file of the same name replaces the built-in one):\n{1}" },
+    { "Key": "HAVOK_Templates_None", "Text": "No templates for this game." },
+    { "Key": "HAVOK_Templates_Project_Mark", "Text": "(project)" },
+    { "Key": "HAVOK_Templates_Needs_File", "Text": "Show a behavior file to use a template." },
+    { "Key": "HAVOK_Templates_Other_File", "Text": "This template is for {0}, but the shown file is {1}." },
+    { "Key": "HAVOK_Templates_Reload", "Text": "Reload Templates" },
+    { "Key": "HAVOK_Templates_Reload_TT", "Text": "Read the template files again (after editing one, or adding one to the project)." },
+    { "Key": "HAVOK_Templates_Inputs_Header", "Text": "Inputs" },
+    { "Key": "HAVOK_Templates_Inputs_Header_TT", "Text": "The new animation category, and optionally a category to copy from. The preview below updates as you type; nothing changes until you click Apply." },
+    { "Key": "HAVOK_Templates_Category", "Text": "New Category" },
+    { "Key": "HAVOK_Templates_Category_TT", "Text": "The category of the new animations (aCCC_ in their names), {0} to {1}." },
+    { "Key": "HAVOK_Templates_Category_In_Use", "Text": "{0} already has {1} clips under this template's offset types. Those selectors are skipped." },
+    { "Key": "HAVOK_Templates_Reference", "Text": "Reference Category" },
+    { "Key": "HAVOK_Templates_Reference_TT", "Text": "Optional (-1 for none): an existing category whose clips the new ones copy (playback mode, variable bindings). With the Reference Category source, its animations can be copied as a whole." },
+    { "Key": "HAVOK_Templates_Reference_Required_TT", "Text": "The existing category to copy. Every selector of this template's offset types that plays one of its animations gets the new category's clip, copied from the reference's." },
+    { "Key": "HAVOK_Templates_Reference_Unused", "Text": "{0} has no clips under this template's offset types." },
+    { "Key": "HAVOK_Templates_Reference_Same", "Text": "The reference is the new category itself." },
+    { "Key": "HAVOK_Templates_Source_Groups", "Text": "Animation Groups" },
+    { "Key": "HAVOK_Templates_Source_Groups_TT", "Text": "The animations of the groups ticked below." },
+    { "Key": "HAVOK_Templates_Source_Reference", "Text": "Reference Category" },
+    { "Key": "HAVOK_Templates_Source_Reference_TT", "Text": "Every animation of the reference category, in the selectors that have it: an exact copy of where the reference is registered. Needs a reference category." },
+    { "Key": "HAVOK_Templates_Groups_Header", "Text": "Animation Groups" },
+    { "Key": "HAVOK_Templates_Groups_Header_TT", "Text": "The sets of animations to add. Hover one to see its animation IDs." },
+    { "Key": "HAVOK_Templates_Preview_Header", "Text": "Preview" },
+    { "Key": "HAVOK_Templates_Preview_Header_TT", "Text": "What Apply adds: one row per animation, with the selectors that get its clip (+) or already have it (=). Untick a row to leave it out." },
+    { "Key": "HAVOK_Templates_Summary", "Text": "{0} animations: {1} to add, {2} already registered, {3} with no selector. {4} clips will be added." },
+    { "Key": "HAVOK_Templates_Show_Registered", "Text": "Show registered" },
+    { "Key": "HAVOK_Templates_Show_No_Selector", "Text": "Show without selector" },
+    { "Key": "HAVOK_Templates_Show_No_Selector_TT", "Text": "Animations that no selector of this template's offset types plays. They would need a new state, so the template can't add them here." },
+    { "Key": "HAVOK_Templates_Column_Animation", "Text": "Animation" },
+    { "Key": "HAVOK_Templates_Column_Status", "Text": "Status" },
+    { "Key": "HAVOK_Templates_Column_Selectors", "Text": "Selectors" },
+    { "Key": "HAVOK_Templates_Status_Add", "Text": "Add" },
+    { "Key": "HAVOK_Templates_Status_Add_TT", "Text": "At least one selector gets the clip." },
+    { "Key": "HAVOK_Templates_Status_Registered", "Text": "Registered" },
+    { "Key": "HAVOK_Templates_Status_Registered_TT", "Text": "Every selector already has the clip." },
+    { "Key": "HAVOK_Templates_Status_No_Selector", "Text": "No selector" },
+    { "Key": "HAVOK_Templates_Status_No_Selector_TT", "Text": "No selector of this template's offset types plays the animation ID in this file." },
+    { "Key": "HAVOK_Templates_Selectors_TT", "Text": "+ gets the clip, = already has it" },
+    { "Key": "HAVOK_Templates_Target_Copy", "Text": "adds the clip, copied from {0}" },
+    { "Key": "HAVOK_Templates_Notes_Header", "Text": "After Applying" },
+    { "Key": "HAVOK_Templates_Notes_Header_TT", "Text": "What else the pattern needs outside the behavior file. This is also written to the log when the template is applied." },
+    { "Key": "HAVOK_Templates_Actions_Header", "Text": "Actions" },
+    { "Key": "HAVOK_Templates_Actions_Header_TT", "Text": "Apply the template to the shown file, as one undo step." },
+    { "Key": "HAVOK_Templates_Apply", "Text": "Apply ({0} clips)" },
+    { "Key": "HAVOK_Templates_Apply_TT", "Text": "Add the ticked rows' clips to the shown behavior file. Undo removes them all." },
+    { "Key": "HAVOK_Templates_Nothing", "Text": "Nothing to add." },
+    { "Key": "HAVOK_Templates_Done", "Text": "{0}: added {1} clips for {2} ({3} skipped)." },
+    { "Key": "HAVOK_Templates_Error_No_Name", "Text": "Template {0} has no Name." },
+    { "Key": "HAVOK_Templates_Error_Kind", "Text": "Template {0}: unknown Kind {1} (Category or State)." },
+    { "Key": "HAVOK_Templates_Error_State_Fields", "Text": "Template {0}: a State template needs StateMachine and TemplateMatch." },
+    { "Key": "HAVOK_Templates_Error_Event_Name", "Text": "The template state's event {0} doesn't hold its ID {1}, so the new event can't be named." },
+    { "Key": "HAVOK_Templates_No_Machine", "Text": "The shown file has no state machine named {0}." },
+    { "Key": "HAVOK_Templates_No_Template_State", "Text": "{0} has no state to copy: none is named as {1}, with its number as its selector's animation ID and a wildcard into it." },
+    { "Key": "HAVOK_Templates_State_Inputs_Header_TT", "Text": "The new states' animation IDs and their clip category. The preview below updates as you type; nothing changes until you click Apply." },
+    { "Key": "HAVOK_Templates_First_Id", "Text": "First ID" },
+    { "Key": "HAVOK_Templates_First_Id_TT", "Text": "The first new animation ID ({0} to {1}). Like the template state's ID, it names the state, its selector, its events and its clip." },
+    { "Key": "HAVOK_Templates_Count", "Text": "Count" },
+    { "Key": "HAVOK_Templates_Count_TT", "Text": "How many states to add, with consecutive IDs (see Step)." },
+    { "Key": "HAVOK_Templates_Step", "Text": "Step" },
+    { "Key": "HAVOK_Templates_Step_TT", "Text": "The difference between one new ID and the next." },
+    { "Key": "HAVOK_Templates_Clip_Category", "Text": "Clip Category" },
+    { "Key": "HAVOK_Templates_Clip_Category_TT", "Text": "The category of each new state's clip (aCCC_ in its name). The new selector has this one clip, copied from the template's clip of the same category (or its first clip)." },
+    { "Key": "HAVOK_Templates_Template_State", "Text": "Copy of: {0}" },
+    { "Key": "HAVOK_Templates_Template_State_TT", "Text": "The vanilla state that each new state copies: its selector settings, its clip and its wildcards ({0}), with its ID replaced. The list shows the categories of its clips." },
+    { "Key": "HAVOK_Templates_Category_Moved", "Text": "{1} has no {0} clip: its first clip is copied and moved to {0}." },
+    { "Key": "HAVOK_Templates_State_Preview_Header_TT", "Text": "What Apply adds: one state per ID, with its clip and the events of its wildcards (+ new, = already in the file and reused). Untick a row to leave it out." },
+    { "Key": "HAVOK_Templates_State_Summary", "Text": "{0} states: {1} to add, {2} already in the machine." },
+    { "Key": "HAVOK_Templates_Column_State", "Text": "State" },
+    { "Key": "HAVOK_Templates_Column_Events", "Text": "Events" },
+    { "Key": "HAVOK_Templates_State_Exists_TT", "Text": "The machine already has a state named {0}, so it's skipped." },
+    { "Key": "HAVOK_Templates_Id_In_Use_TT", "Text": "{1} selectors of this machine already play animation {0}." },
+    { "Key": "HAVOK_Templates_Events_TT", "Text": "+ a new event, = an existing event in the file, which the wildcard reuses" },
+    { "Key": "HAVOK_Templates_Snippet_Header", "Text": "Script" },
+    { "Key": "HAVOK_Templates_Snippet_Header_TT", "Text": "Script functions the new states need, one per state. These are also written to the log when the template is applied." },
+    { "Key": "HAVOK_Templates_Copy_Snippet", "Text": "Copy" },
+    { "Key": "HAVOK_Templates_Copy_Snippet_TT", "Text": "Copy the script to the clipboard." },
+    { "Key": "HAVOK_Templates_Apply_States", "Text": "Apply ({0} states)" },
+    { "Key": "HAVOK_Templates_Apply_States_TT", "Text": "Add the ticked states, with their events and wildcards, to the shown behavior file. Undo removes them all." },
+    { "Key": "HAVOK_Templates_Done_States", "Text": "{0}: added {1} states to {2} ({3} problems; see the log)." },
+    { "Key": "HAVOK_Templates_Error_Read", "Text": "Template {0} couldn't be read: {1}" },
+    { "Key": "HAVOK_VarAssign_Header", "Text": "Variable Assignment" },
+    { "Key": "HAVOK_VarAssign_Hint", "Text": "Link a variable to a field of many behavior objects at once, for example every greatsword clip's playback speed to a SwingSpeed variable. The script (HKS) can then change that variable by name to control the field while the game runs. Find the objects first, then pick the variable and field in the Assign tab." },
+    { "Key": "HAVOK_VarAssign_Tab_Find", "Text": "Find" },
+    { "Key": "HAVOK_VarAssign_Tab_Find_TT", "Text": "Choose which objects get the variable." },
+    { "Key": "HAVOK_VarAssign_Tab_Assign", "Text": "Assign" },
+    { "Key": "HAVOK_VarAssign_Tab_Assign_TT", "Text": "Choose the variable and field, check the preview, and apply." },
+    { "Key": "HAVOK_VarAssign_Scope_Header_TT", "Text": "Which behavior files to look in. Binder opens every behavior file in the shown behbnd." },
+    { "Key": "HAVOK_VarAssign_Target_Header", "Text": "Objects" },
+    { "Key": "HAVOK_VarAssign_Target_Header_TT", "Text": "The kind of object to find." },
+    { "Key": "HAVOK_VarAssign_Target_Clips", "Text": "Animation clips" },
+    { "Key": "HAVOK_VarAssign_Target_Clips_TT", "Text": "Clip generators: each plays one animation. Its playback speed is the usual field to control." },
+    { "Key": "HAVOK_VarAssign_Target_Selectors", "Text": "Animation selectors" },
+    { "Key": "HAVOK_VarAssign_Target_Selectors_TT", "Text": "Selectors (CustomManualSelectorGenerator): each picks one of its clips. The animation filter matches any of its clips." },
+    { "Key": "HAVOK_VarAssign_Target_AnyBindable", "Text": "Any object" },
+    { "Key": "HAVOK_VarAssign_Target_AnyBindable_TT", "Text": "Any object that can have variables linked to its fields (modifiers, blenders, state machines and more)." },
+    { "Key": "HAVOK_VarAssign_Type", "Text": "Type" },
+    { "Key": "HAVOK_VarAssign_Type_TT", "Text": "Only objects whose type name contains this text, e.g. hkbBlenderGenerator. Leave empty for every type." },
+    { "Key": "HAVOK_VarAssign_Type_Hint", "Text": "Type name, e.g. Modifier" },
+    { "Key": "HAVOK_VarAssign_Name", "Text": "Name" },
+    { "Key": "HAVOK_VarAssign_Name_TT", "Text": "Only objects whose name contains this text. Leave empty for every name." },
+    { "Key": "HAVOK_VarAssign_Name_Hint", "Text": "Object name" },
+    { "Key": "HAVOK_VarAssign_Animation", "Text": "Animation" },
+    { "Key": "HAVOK_VarAssign_Animation_TT", "Text": "Only objects that play a matching animation. Separate several with commas. * matches any characters and ? one character (a000_03* is every a000_03xxxx animation). Without * or ?, any animation containing the text matches. Leave empty for every animation." },
+    { "Key": "HAVOK_VarAssign_Animation_Hint", "Text": "e.g. a000_03*, a000_04*" },
+    { "Key": "HAVOK_VarAssign_State_Machine", "Text": "State Machine" },
+    { "Key": "HAVOK_VarAssign_State_Machine_TT", "Text": "Only objects inside a state machine whose name contains this text. Leave empty for any." },
+    { "Key": "HAVOK_VarAssign_State_Machine_Hint", "Text": "State machine name" },
+    { "Key": "HAVOK_VarAssign_Options_Header", "Text": "Options" },
+    { "Key": "HAVOK_VarAssign_Options_Header_TT", "Text": "How the text filters match." },
+    { "Key": "HAVOK_VarAssign_Exact_TT", "Text": "Name and State Machine must match the whole name (ignoring case) instead of any part of it." },
+    { "Key": "HAVOK_VarAssign_Find_Actions_TT", "Text": "Find the objects, or clear the filters." },
+    { "Key": "HAVOK_VarAssign_Find", "Text": "Find" },
+    { "Key": "HAVOK_VarAssign_Find_TT", "Text": "Find the objects that match every filter in the scope." },
+    { "Key": "HAVOK_VarAssign_Clear", "Text": "Clear" },
+    { "Key": "HAVOK_VarAssign_Clear_TT", "Text": "Clear the filters and the matches." },
+    { "Key": "HAVOK_VarAssign_Conditions_Header", "Text": "Conditions" },
+    { "Key": "HAVOK_VarAssign_Conditions_Header_TT", "Text": "Only objects whose fields match every condition." },
+    { "Key": "HAVOK_VarAssign_Condition_Field_Hint", "Text": "Field, e.g. playbackSpeed" },
+    { "Key": "HAVOK_VarAssign_Condition_Field_TT", "Text": "The field to check, with or without m_ (m_playbackSpeed or playbackSpeed). Objects without it don't match." },
+    { "Key": "HAVOK_VarAssign_Condition_Value_Hint", "Text": "Value" },
+    { "Key": "HAVOK_VarAssign_Condition_Value_TT", "Text": "The value to compare with. Numbers are compared as numbers, other values as text." },
+    { "Key": "HAVOK_VarAssign_Condition_Remove_TT", "Text": "Remove this condition." },
+    { "Key": "HAVOK_VarAssign_Condition_Add", "Text": "Add Condition" },
+    { "Key": "HAVOK_VarAssign_Condition_Add_TT", "Text": "Add a condition on a field." },
+    { "Key": "HAVOK_VarAssign_Comparison_Equals", "Text": "=" },
+    { "Key": "HAVOK_VarAssign_Comparison_NotEquals", "Text": "!=" },
+    { "Key": "HAVOK_VarAssign_Comparison_Less", "Text": "<" },
+    { "Key": "HAVOK_VarAssign_Comparison_Greater", "Text": ">" },
+    { "Key": "HAVOK_VarAssign_Comparison_Contains", "Text": "contains" },
+    { "Key": "HAVOK_VarAssign_Not_Run", "Text": "Set the filters and click Find." },
+    { "Key": "HAVOK_VarAssign_Matches_Header", "Text": "Matches" },
+    { "Key": "HAVOK_VarAssign_Matches_Header_TT", "Text": "The objects found. Click one to show it." },
+    { "Key": "HAVOK_VarAssign_Matches", "Text": "{0} match(es)" },
+    { "Key": "HAVOK_VarAssign_Matches_Files", "Text": "{0} match(es) in {1} of {2} file(s)" },
+    { "Key": "HAVOK_VarAssign_Failed_Files", "Text": "{0} file(s) couldn't be read (hover to see the list)." },
+    { "Key": "HAVOK_VarAssign_Matches_Stale", "Text": "The filters have changed since Find. Click Find again to update the matches." },
+    { "Key": "HAVOK_VarAssign_Matches_Data_Stale", "Text": "The files have changed since Find (an edit, undo, or another file shown). Click Find again before assigning." },
+    { "Key": "HAVOK_VarAssign_Assign_No_Matches", "Text": "Find the objects in the Find tab first." },
+    { "Key": "HAVOK_VarAssign_Variable_Header", "Text": "Variable" },
+    { "Key": "HAVOK_VarAssign_Variable_Header_TT", "Text": "The variable to link. A file that already has a variable with this name uses it." },
+    { "Key": "HAVOK_VarAssign_Variable_Hint", "Text": "Variable name, e.g. SwingSpeed" },
+    { "Key": "HAVOK_VarAssign_Variable_TT", "Text": "The variable's name, as the script uses it. Names are case-sensitive." },
+    { "Key": "HAVOK_VarAssign_Variable_Pick_TT", "Text": "Pick one of the shown file's variables." },
+    { "Key": "HAVOK_VarAssign_New_Variable_Header", "Text": "New Variable" },
+    { "Key": "HAVOK_VarAssign_New_Variable_Header_TT", "Text": "What a file that lacks the variable gets." },
+    { "Key": "HAVOK_VarAssign_Create_Missing", "Text": "Create where missing" },
+    { "Key": "HAVOK_VarAssign_Create_Missing_TT", "Text": "Add the variable to each file that doesn't have it. Unticked, those files are left alone." },
+    { "Key": "HAVOK_VarAssign_Variable_Type_TT", "Text": "The new variable's type. It follows the field picked below; a real (decimal number) for a speed." },
+    { "Key": "HAVOK_VarAssign_Initial_Value_TT", "Text": "The new variable's value until the script changes it. For a playback speed, 1 is normal speed." },
+    { "Key": "HAVOK_VarAssign_Member_Header", "Text": "Field" },
+    { "Key": "HAVOK_VarAssign_Member_Header_TT", "Text": "The field of each object that the variable controls." },
+    { "Key": "HAVOK_VarAssign_Member_TT", "Text": "The field the variable controls. Objects without this field are skipped." },
+    { "Key": "HAVOK_VarAssign_Member_Some", "Text": "{0} have it" },
+    { "Key": "HAVOK_VarAssign_No_Members", "Text": "The matches have no fields a variable can control." },
+    { "Key": "HAVOK_VarAssign_When_Bound_Header", "Text": "Already Linked" },
+    { "Key": "HAVOK_VarAssign_When_Bound_Header_TT", "Text": "What to do when the field is already linked to another variable." },
+    { "Key": "HAVOK_VarAssign_When_Bound_Skip", "Text": "Keep" },
+    { "Key": "HAVOK_VarAssign_When_Bound_Skip_TT", "Text": "Leave the existing link as it is." },
+    { "Key": "HAVOK_VarAssign_When_Bound_Replace", "Text": "Replace" },
+    { "Key": "HAVOK_VarAssign_When_Bound_Replace_TT", "Text": "Link the field to this variable instead." },
+    { "Key": "HAVOK_VarAssign_Assign_Actions_TT", "Text": "Apply the preview below. You can undo it in one step." },
+    { "Key": "HAVOK_VarAssign_Apply", "Text": "Apply ({0} links)" },
+    { "Key": "HAVOK_VarAssign_Apply_TT", "Text": "Create the variable where needed and link it to the field of each object marked Link or Replace. One undo step undoes it all." },
+    { "Key": "HAVOK_VarAssign_Applied", "Text": "Linked {0} object(s) in {1} file(s) to {3}, and created it in {2} file(s). {4} couldn't be linked. Save the behbnd, then set {3} from the script." },
+    { "Key": "HAVOK_VarAssign_Applied_None", "Text": "Nothing could be linked. See the reasons below." },
+    { "Key": "HAVOK_VarAssign_Preview_Header", "Text": "Preview" },
+    { "Key": "HAVOK_VarAssign_Preview_Header_TT", "Text": "What each file and object will get. Click an object to show it." },
+    { "Key": "HAVOK_VarAssign_Preview_Needs_Inputs", "Text": "Enter a variable name and pick a field." },
+    { "Key": "HAVOK_VarAssign_Preview_Create", "Text": "{0} ({1}) will be created." },
+    { "Key": "HAVOK_VarAssign_Preview_Exists", "Text": "{0} ({1}) is already there (#{2})." },
+    { "Key": "HAVOK_VarAssign_Preview_Missing", "Text": "{0} isn't in this file, and Create where missing is off." },
+    { "Key": "HAVOK_VarAssign_Status_Bind", "Text": "Link" },
+    { "Key": "HAVOK_VarAssign_Status_Replace", "Text": "Replace" },
+    { "Key": "HAVOK_VarAssign_Status_Already", "Text": "Already linked" },
+    { "Key": "HAVOK_VarAssign_Status_SkipBound", "Text": "Keep" },
+    { "Key": "HAVOK_VarAssign_Status_SkipNoMember", "Text": "No field" },
+    { "Key": "HAVOK_VarAssign_Status_SkipNoVariable", "Text": "No variable" },
+    { "Key": "HAVOK_VarAssign_Status_SkipType", "Text": "Wrong type" },
+    { "Key": "HAVOK_VarAssign_Error_No_Member", "Text": "{0} has no field {1}." },
+    { "Key": "HAVOK_VarAssign_Error_No_Variable", "Text": "{0}: the variable couldn't be created." },
+
+    { "Key": "HAVOK_MassEdit_Header", "Text": "Mass Edit" },
+    { "Key": "HAVOK_MassEdit_Hint", "Text": "Change a field of many behavior objects at once, for example multiply every greatsword clip's playback speed by 1.2. Find the objects first, then set the changes in the Edit tab." },
+    { "Key": "HAVOK_MassEdit_Tab_Find", "Text": "Find" },
+    { "Key": "HAVOK_MassEdit_Tab_Find_TT", "Text": "Choose which objects to change." },
+    { "Key": "HAVOK_MassEdit_Tab_Edit", "Text": "Edit" },
+    { "Key": "HAVOK_MassEdit_Tab_Edit_TT", "Text": "Choose the changes, check them, and apply them." },
+    { "Key": "HAVOK_MassEdit_Scope_Header_TT", "Text": "Which behavior files to look in." },
+    { "Key": "HAVOK_MassEdit_Category_Header", "Text": "Category" },
+    { "Key": "HAVOK_MassEdit_Category_Header_TT", "Text": "The kind of object to find." },
+    { "Key": "HAVOK_MassEdit_Category_All", "Text": "All Objects" },
+    { "Key": "HAVOK_MassEdit_Category_All_TT", "Text": "Every object in the file." },
+    { "Key": "HAVOK_MassEdit_Category_Clips", "Text": "Animation Clips" },
+    { "Key": "HAVOK_MassEdit_Category_Clips_TT", "Text": "Objects that play one animation (hkbClipGenerator)." },
+    { "Key": "HAVOK_MassEdit_Category_Selectors", "Text": "Animation Selectors" },
+    { "Key": "HAVOK_MassEdit_Category_Selectors_TT", "Text": "Objects that pick between animation clips (CustomManualSelectorGenerator)." },
+    { "Key": "HAVOK_MassEdit_Category_StateMachines", "Text": "State Machines" },
+    { "Key": "HAVOK_MassEdit_Category_StateMachines_TT", "Text": "State machines (hkbStateMachine)." },
+    { "Key": "HAVOK_MassEdit_Category_States", "Text": "States" },
+    { "Key": "HAVOK_MassEdit_Category_States_TT", "Text": "The states of state machines (hkbStateMachineStateInfo)." },
+    { "Key": "HAVOK_MassEdit_Category_Generators", "Text": "Generators" },
+    { "Key": "HAVOK_MassEdit_Category_Generators_TT", "Text": "Everything that produces a pose: clips, selectors, blenders, state machines and so on." },
+    { "Key": "HAVOK_MassEdit_Category_Modifiers", "Text": "Modifiers" },
+    { "Key": "HAVOK_MassEdit_Category_Modifiers_TT", "Text": "Objects that adjust a pose or send events." },
+    { "Key": "HAVOK_MassEdit_Type", "Text": "Type" },
+    { "Key": "HAVOK_MassEdit_Type_TT", "Text": "Only objects whose type name contains this text, e.g. hkbBlenderGenerator. Leave empty for every type." },
+    { "Key": "HAVOK_MassEdit_Type_Hint", "Text": "Type name, e.g. Blender" },
+    { "Key": "HAVOK_MassEdit_Name", "Text": "Name" },
+    { "Key": "HAVOK_MassEdit_Name_TT", "Text": "Only objects whose name contains this text. Leave empty for every name." },
+    { "Key": "HAVOK_MassEdit_Name_Hint", "Text": "Object name" },
+    { "Key": "HAVOK_MassEdit_Animation", "Text": "Animation" },
+    { "Key": "HAVOK_MassEdit_Animation_TT", "Text": "Only objects that play a matching animation. Separate several with commas. * matches any characters and ? one character (a000_03* is every a000_03xxxx animation). Without * or ?, any animation containing the text matches. Leave empty for every animation." },
+    { "Key": "HAVOK_MassEdit_Animation_Hint", "Text": "e.g. a000_03*, a000_04*" },
+    { "Key": "HAVOK_MassEdit_State_Machine", "Text": "State Machine" },
+    { "Key": "HAVOK_MassEdit_State_Machine_TT", "Text": "Only objects inside a state machine whose name contains this text. Leave empty for any." },
+    { "Key": "HAVOK_MassEdit_State_Machine_Hint", "Text": "State machine name" },
+    { "Key": "HAVOK_MassEdit_Conditions_Header", "Text": "Conditions" },
+    { "Key": "HAVOK_MassEdit_Conditions_Header_TT", "Text": "Only objects whose fields match every condition." },
+    { "Key": "HAVOK_MassEdit_Options_Header", "Text": "Options" },
+    { "Key": "HAVOK_MassEdit_Options_Header_TT", "Text": "How the filters match." },
+    { "Key": "HAVOK_MassEdit_Exact_TT", "Text": "Type, Name and State Machine must match the whole name (ignoring case) instead of any part of it." },
+    { "Key": "HAVOK_MassEdit_Find_Actions_TT", "Text": "Find the objects, or clear the filters." },
+    { "Key": "HAVOK_MassEdit_Find", "Text": "Find" },
+    { "Key": "HAVOK_MassEdit_Find_TT", "Text": "Find the objects that match the filters. In the Binder scope, the behbnd's other behavior files are loaded first." },
+    { "Key": "HAVOK_MassEdit_Clear", "Text": "Clear" },
+    { "Key": "HAVOK_MassEdit_Clear_TT", "Text": "Clear the filters and the matches." },
+    { "Key": "HAVOK_MassEdit_Not_Run", "Text": "Set the filters and click Find." },
+    { "Key": "HAVOK_MassEdit_Matches_Header", "Text": "Matches" },
+    { "Key": "HAVOK_MassEdit_Matches_Header_TT", "Text": "The objects found. Click one to show it." },
+    { "Key": "HAVOK_MassEdit_Matches", "Text": "{0} match(es)" },
+    { "Key": "HAVOK_MassEdit_Matches_Files", "Text": "{0} match(es) in {1} of {2} file(s)" },
+    { "Key": "HAVOK_MassEdit_Matches_Stale", "Text": "The filters have changed since Find. Click Find again to update the matches." },
+    { "Key": "HAVOK_MassEdit_Matches_Data_Stale", "Text": "The files have changed since Find (an edit, undo, or another file shown). Click Find again before editing." },
+    { "Key": "HAVOK_MassEdit_Edit_No_Matches", "Text": "Find the objects to change in the Find tab first." },
+    { "Key": "HAVOK_MassEdit_Steps_Header", "Text": "Steps" },
+    { "Key": "HAVOK_MassEdit_Steps_Header_TT", "Text": "The changes to make, applied in order to each object. An object is changed by every step or, if any step can't apply to it, by none." },
+    { "Key": "HAVOK_MassEdit_Step_Pick_Field", "Text": "Pick a field" },
+    { "Key": "HAVOK_MassEdit_Step_Field_TT", "Text": "The field to change. The list holds the fields of the objects found. Links to other objects can't be changed here." },
+    { "Key": "HAVOK_MassEdit_Step_Field_Filter_Hint", "Text": "Filter" },
+    { "Key": "HAVOK_MassEdit_Step_Field_Count", "Text": "(in {0} objects)" },
+    { "Key": "HAVOK_MassEdit_Step_Field_Type_TT", "Text": "Type: {0}" },
+    { "Key": "HAVOK_MassEdit_Step_Remove_TT", "Text": "Remove this step." },
+    { "Key": "HAVOK_MassEdit_Step_Add", "Text": "Add Step" },
+    { "Key": "HAVOK_MassEdit_Step_Add_TT", "Text": "Add a step." },
+    { "Key": "HAVOK_MassEdit_Skip_No_Field", "Text": "Has no field {0}" },
+    { "Key": "HAVOK_MassEdit_Changes_Header", "Text": "Changes" },
+    { "Key": "HAVOK_MassEdit_Changes_Header_TT", "Text": "What the steps will change. Nothing is changed until you click Apply. Click a row to show its object." },
+    { "Key": "HAVOK_MassEdit_Changes_No_Steps", "Text": "Pick a field for a step to see what it will change." },
+    { "Key": "HAVOK_MassEdit_Changes_Summary", "Text": "{0} change(s) to {1} object(s) in {2} file(s)" },
+    { "Key": "HAVOK_MassEdit_Changes_Unchanged", "Text": "{0} object(s) already have these values." },
+    { "Key": "HAVOK_MassEdit_Changes_Bound", "Text": "{0} change(s) are to fields linked to a variable. In game the variable sets these fields, so the new value is only used until the variable changes it." },
+    { "Key": "HAVOK_MassEdit_Change_Bound", "Text": "(linked to a variable)" },
+    { "Key": "HAVOK_MassEdit_Changes_Skipped", "Text": "{0} object(s) are left unchanged:" },
+    { "Key": "HAVOK_MassEdit_Changes_Stale", "Text": "The filters have changed since Find. Click Find again before applying." },
+    { "Key": "HAVOK_MassEdit_Apply", "Text": "Apply" },
+    { "Key": "HAVOK_MassEdit_Apply_TT", "Text": "Make the changes. They are one undo step, and are kept when the behbnd is saved." },
+    { "Key": "HAVOK_MassEdit_Applied", "Text": "Changed {0} object(s) in {1} file(s)." },
+    { "Key": "HAVOK_MassEdit_Applied_Stale", "Text": "{0} object(s) were left alone, as they changed after Find." },
+    { "Key": "HAVOK_MassEdit_Applied_Save", "Text": "Save to keep the changes. Undo takes them all back." },
+    { "Key": "HAVOK_MassEdit_Applied_Find_Again", "Text": "Click Find again to make more changes." },
+    { "Key": "HAVOK_MassEdit_Applied_Log", "Text": "Mass Edit: changed {0} object(s) in {1} file(s), {2} left alone as they had changed." }
+  ]
+}

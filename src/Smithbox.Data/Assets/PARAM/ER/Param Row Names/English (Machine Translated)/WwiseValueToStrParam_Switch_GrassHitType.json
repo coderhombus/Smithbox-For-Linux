@@ -1,0 +1,17 @@
+{
+  "Name": "WwiseValueToStrParam_Switch_GrassHitType",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Not Touching (Default Used When String Not Found)"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Touching (Normal Grass)"
+      ]
+    }
+  ]
+}

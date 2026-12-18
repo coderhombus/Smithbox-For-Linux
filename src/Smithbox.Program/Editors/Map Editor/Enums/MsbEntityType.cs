@@ -22,5 +22,10 @@ public enum MsbEntityType
     AutoInvadePoint,
     LightAtlas,
     LightProbeVolume,
-    Navmesh
+    Navmesh,
+    AssetConfiguration,
+    MultiPlayerWall,
+    MapLimitArea,
+    MapLimitEdge,
+    FogVolume
 }

@@ -1,0 +1,707 @@
+{
+  "Name": "EquipParamAccessory",
+  "Entries": [
+    {
+      "ID": 1000,
+      "Entries": [
+        "HP Up"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "HP Up\u002B1"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "HP Up\u002B2"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "FP Up"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "FP Up\u002B1"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "FP Up\u002B2"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "Stamina Up"
+      ]
+    },
+    {
+      "ID": 1021,
+      "Entries": [
+        "Stamina Up\u002B1"
+      ]
+    },
+    {
+      "ID": 1022,
+      "Entries": [
+        "Stamina Up\u002B2"
+      ]
+    },
+    {
+      "ID": 1030,
+      "Entries": [
+        "Max Equip Load UP"
+      ]
+    },
+    {
+      "ID": 1031,
+      "Entries": [
+        "Max Equip Load UP\u002B1"
+      ]
+    },
+    {
+      "ID": 1032,
+      "Entries": [
+        "Max Equip Load UP\u002B2"
+      ]
+    },
+    {
+      "ID": 1040,
+      "Entries": [
+        "Favor"
+      ]
+    },
+    {
+      "ID": 1041,
+      "Entries": [
+        "Favor\u002B1"
+      ]
+    },
+    {
+      "ID": 1042,
+      "Entries": [
+        "Favor\u002B2"
+      ]
+    },
+    {
+      "ID": 1050,
+      "Entries": [
+        "Stat Boost with Drawback A_Lesser"
+      ]
+    },
+    {
+      "ID": 1051,
+      "Entries": [
+        "Stat Boost with Drawback A_Upper"
+      ]
+    },
+    {
+      "ID": 1060,
+      "Entries": [
+        "Strength Up"
+      ]
+    },
+    {
+      "ID": 1070,
+      "Entries": [
+        "Dexterity Up"
+      ]
+    },
+    {
+      "ID": 1080,
+      "Entries": [
+        "Intelligence Up"
+      ]
+    },
+    {
+      "ID": 1090,
+      "Entries": [
+        "Faith Up"
+      ]
+    },
+    {
+      "ID": 1100,
+      "Entries": [
+        "Greedy Gold Serpent Ring"
+      ]
+    },
+    {
+      "ID": 1110,
+      "Entries": [
+        "Greedy Silver Serpent Ring"
+      ]
+    },
+    {
+      "ID": 1140,
+      "Entries": [
+        "Dark Moon Ring"
+      ]
+    },
+    {
+      "ID": 1150,
+      "Entries": [
+        "Green Flower Ring"
+      ]
+    },
+    {
+      "ID": 1160,
+      "Entries": [
+        "Stalwart Talisman"
+      ]
+    },
+    {
+      "ID": 1161,
+      "Entries": [
+        "Stalwart Talisman\u002B1"
+      ]
+    },
+    {
+      "ID": 1170,
+      "Entries": [
+        "Immunizing Talisman"
+      ]
+    },
+    {
+      "ID": 1171,
+      "Entries": [
+        "Immunizing Talisman\u002B1"
+      ]
+    },
+    {
+      "ID": 1180,
+      "Entries": [
+        "Mind Talisman"
+      ]
+    },
+    {
+      "ID": 1181,
+      "Entries": [
+        "Mind Talisman\u002B1"
+      ]
+    },
+    {
+      "ID": 1190,
+      "Entries": [
+        "Twinned Talisman"
+      ]
+    },
+    {
+      "ID": 1191,
+      "Entries": [
+        "Twinned Talisman\u002B1"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "All-Element Talisman"
+      ]
+    },
+    {
+      "ID": 1201,
+      "Entries": [
+        "All-Element Talisman\u002B1"
+      ]
+    },
+    {
+      "ID": 1210,
+      "Entries": [
+        "Poise UP"
+      ]
+    },
+    {
+      "ID": 1220,
+      "Entries": [
+        "Stat Boost with Drawback B_Lesser"
+      ]
+    },
+    {
+      "ID": 1221,
+      "Entries": [
+        "Stat Boost with Drawback B_Upper"
+      ]
+    },
+    {
+      "ID": 1230,
+      "Entries": [
+        "Jar Mayer\u0027s Contents (Small)"
+      ]
+    },
+    {
+      "ID": 1231,
+      "Entries": [
+        "Jar Mayer\u0027s Contents (Large)"
+      ]
+    },
+    {
+      "ID": 1250,
+      "Entries": [
+        "Prosthetic Arm Talisman"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Magic Scorpion Charm"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Lightning Scorpion Charm"
+      ]
+    },
+    {
+      "ID": 2020,
+      "Entries": [
+        "Fire Scorpion Charm"
+      ]
+    },
+    {
+      "ID": 2030,
+      "Entries": [
+        "Sacred Scorpion Charm"
+      ]
+    },
+    {
+      "ID": 2040,
+      "Entries": [
+        "Stat Up at Low HP (Attack)"
+      ]
+    },
+    {
+      "ID": 2050,
+      "Entries": [
+        "Stat Up at Full HP (Attack)"
+      ]
+    },
+    {
+      "ID": 2060,
+      "Entries": [
+        "Thrust Counter Enhancement"
+      ]
+    },
+    {
+      "ID": 2070,
+      "Entries": [
+        "Shield Guard Break Enhancement"
+      ]
+    },
+    {
+      "ID": 2080,
+      "Entries": [
+        "Pontiff\u0027s Right Eye"
+      ]
+    },
+    {
+      "ID": 2081,
+      "Entries": [
+        "Pontiff\u0027s Right Eye\u002B1"
+      ]
+    },
+    {
+      "ID": 2090,
+      "Entries": [
+        "Hornet Ring"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Arrow Range UP"
+      ]
+    },
+    {
+      "ID": 2110,
+      "Entries": [
+        "Light Armor Stat Boost"
+      ]
+    },
+    {
+      "ID": 2120,
+      "Entries": [
+        "Combo Final Hit Enhancement"
+      ]
+    },
+    {
+      "ID": 2130,
+      "Entries": [
+        "Charge Attack Enhancement"
+      ]
+    },
+    {
+      "ID": 2140,
+      "Entries": [
+        "Mounted Attack Enhancement"
+      ]
+    },
+    {
+      "ID": 2150,
+      "Entries": [
+        "Arrow Power UP"
+      ]
+    },
+    {
+      "ID": 2160,
+      "Entries": [
+        "Bleed Rapture"
+      ]
+    },
+    {
+      "ID": 2170,
+      "Entries": [
+        "Poison Rapture"
+      ]
+    },
+    {
+      "ID": 2180,
+      "Entries": [
+        "Jump Attack Enhancement"
+      ]
+    },
+    {
+      "ID": 2190,
+      "Entries": [
+        "War Cry/Breath Enhancement"
+      ]
+    },
+    {
+      "ID": 2200,
+      "Entries": [
+        "Guard Counter Enhancement"
+      ]
+    },
+    {
+      "ID": 2210,
+      "Entries": [
+        "Pot Attack UP"
+      ]
+    },
+    {
+      "ID": 2220,
+      "Entries": [
+        "Perfume Attack Power UP"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Glintstone Sorcery Power Up"
+      ]
+    },
+    {
+      "ID": 3001,
+      "Entries": [
+        "Glintstone Sorcery Power Up\u002B1"
+      ]
+    },
+    {
+      "ID": 3040,
+      "Entries": [
+        "Mourn Ring"
+      ]
+    },
+    {
+      "ID": 3050,
+      "Entries": [
+        "Sun\u0027s Firstborn Ring"
+      ]
+    },
+    {
+      "ID": 3060,
+      "Entries": [
+        "Dragoncrest Ring Standing"
+      ]
+    },
+    {
+      "ID": 3070,
+      "Entries": [
+        "Elder\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 3080,
+      "Entries": [
+        "Dusk Crown Ring"
+      ]
+    },
+    {
+      "ID": 3090,
+      "Entries": [
+        "Magic/Skill Charge Enhancement"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Physical Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4001,
+      "Entries": [
+        "Physical Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4002,
+      "Entries": [
+        "Physical Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4003,
+      "Entries": [
+        "Physical Cut Rate UP\u002B3"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Magic Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4011,
+      "Entries": [
+        "Magic Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4012,
+      "Entries": [
+        "Magic Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "Fire Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4021,
+      "Entries": [
+        "Fire Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4022,
+      "Entries": [
+        "Fire Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4030,
+      "Entries": [
+        "Lightning Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4031,
+      "Entries": [
+        "Lightning Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4032,
+      "Entries": [
+        "Lightning Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4040,
+      "Entries": [
+        "Holy Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4041,
+      "Entries": [
+        "Holy Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4042,
+      "Entries": [
+        "Holy Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4050,
+      "Entries": [
+        "All Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 4051,
+      "Entries": [
+        "All Cut Rate UP\u002B1"
+      ]
+    },
+    {
+      "ID": 4052,
+      "Entries": [
+        "All Cut Rate UP\u002B2"
+      ]
+    },
+    {
+      "ID": 4060,
+      "Entries": [
+        "Dragoncrest Shield Talisman"
+      ]
+    },
+    {
+      "ID": 4070,
+      "Entries": [
+        "Kindred of Rot\u0027s Exultation"
+      ]
+    },
+    {
+      "ID": 4080,
+      "Entries": [
+        "Stat Up at Low HP (Defense)"
+      ]
+    },
+    {
+      "ID": 4090,
+      "Entries": [
+        "Stat Up at Full HP (Defense)"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "Bull-Goat\u0027s Talisman"
+      ]
+    },
+    {
+      "ID": 4110,
+      "Entries": [
+        "Headshot Immunity"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Estus Ring"
+      ]
+    },
+    {
+      "ID": 5010,
+      "Entries": [
+        "Ashen Estus Ring"
+      ]
+    },
+    {
+      "ID": 5020,
+      "Entries": [
+        "Sun Princess Ring"
+      ]
+    },
+    {
+      "ID": 5030,
+      "Entries": [
+        "Evil Eye Ring"
+      ]
+    },
+    {
+      "ID": 5040,
+      "Entries": [
+        "Pontiff\u0027s Left Eye"
+      ]
+    },
+    {
+      "ID": 5050,
+      "Entries": [
+        "Critical Hit Bonus Effect (HP Recovery)"
+      ]
+    },
+    {
+      "ID": 5060,
+      "Entries": [
+        "Critical Hit Bonus Effect (FP Recovery)"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Dragoncrest Ring Quietly Sleeping"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Concealment"
+      ]
+    },
+    {
+      "ID": 6020,
+      "Entries": [
+        "Farron Ring"
+      ]
+    },
+    {
+      "ID": 6040,
+      "Entries": [
+        "Fall Damage Reduction"
+      ]
+    },
+    {
+      "ID": 6050,
+      "Entries": [
+        "Aggro"
+      ]
+    },
+    {
+      "ID": 6060,
+      "Entries": [
+        "Damage Taken UP"
+      ]
+    },
+    {
+      "ID": 6070,
+      "Entries": [
+        "Avoid Death Penalty"
+      ]
+    },
+    {
+      "ID": 6080,
+      "Entries": [
+        "Disguise (Host)"
+      ]
+    },
+    {
+      "ID": 6090,
+      "Entries": [
+        "Disguise (Guest)"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "Gender Change"
+      ]
+    },
+    {
+      "ID": 6110,
+      "Entries": [
+        "Ancestral Spirit Talisman"
+      ]
+    },
+    {
+      "ID": 999999999,
+      "Entries": [
+        "■■■■■ Last Entry of Param ■■■■■"
+      ]
+    }
+  ]
+}

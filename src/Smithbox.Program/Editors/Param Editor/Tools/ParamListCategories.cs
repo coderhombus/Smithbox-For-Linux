@@ -30,7 +30,7 @@ public class ParamListCategories
 
     public void Display()
     {
-        if (ImGui.CollapsingHeader($"{LOC.Get("PARAM_ListCat_Header")}##paramListCategoriesHeader"))
+        if (ToolSections.Header($"{LOC.Get("PARAM_ListCat_Header")}##paramListCategoriesHeader"))
         {
             ImGui.BeginChild("ParamListCategories", ImGuiChildFlags.Borders);
 
@@ -251,7 +251,7 @@ public class ParamListCategories
         isNewEntryMode = false;
 
         var nameEntry = new ParamCategoryNameEntry();
-        nameEntry.Language = CFG.Current.ParamEditor_Annotation_Language;
+        nameEntry.Language = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
         nameEntry.Name = NewEntryName;
 
         var newCategoryEntry = new ParamCategoryEntry();
@@ -417,11 +417,8 @@ public class ParamListCategories
         try
         {
             string jsonString = JsonSerializer.Serialize(Project.Handler.ParamData.ParamCategories, typeof(ParamCategories), ParamEditorJsonSerializerContext.Default);
-            var fs = new FileStream(modResourcePath, System.IO.FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
+            // Temp file + move; the stream is never left open if the write fails
+            StudioCore.Application.ConfigFiles.Write(modResourcePath, jsonString);
         }
         catch (Exception ex)
         {

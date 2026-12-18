@@ -1,0 +1,224 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_FileList_Header_File_List",
+      "Text": "File List"
+    },
+    {
+      "Key": "MAT_FileList_Header_File_List_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Hide",
+      "Text": "Hide Full Path"
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Show",
+      "Text": "Display Full Path"
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Hint",
+      "Text": "Toggle the full path.\nCurrent Mode: {0}"
+    },
+    {
+      "Key": "MAT_FileList_Action_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "MAT_FileList_Action_Duplicate_TT",
+      "Text": "Add a copy of this material to its binder under a new name, for a model of your own to use."
+    },
+    {
+      "Key": "MAT_FileList_Action_Rename",
+      "Text": "Rename"
+    },
+    {
+      "Key": "MAT_FileList_Action_Rename_TT",
+      "Text": "Rename this material. Models refer to their materials by name, so any model using the old name will no longer find it."
+    },
+    {
+      "Key": "MAT_FileList_Action_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "MAT_FileList_Action_Delete_TT",
+      "Text": "Remove this material from its binder. Undo restores it."
+    },
+    {
+      "Key": "MAT_FileList_Duplicate_Title",
+      "Text": "Duplicate Material"
+    },
+    {
+      "Key": "MAT_FileList_Duplicate_Hint",
+      "Text": "A copy of {0} is added to {1}, after the original. A MATBIN's Source Path and key are updated to the new name."
+    },
+    {
+      "Key": "MAT_FileList_Rename_Title",
+      "Text": "Rename Material"
+    },
+    {
+      "Key": "MAT_FileList_Rename_Hint",
+      "Text": "{0} in {1} gets a new name in the same folder. A MATBIN's Source Path and key are updated to the new name."
+    },
+    {
+      "Key": "MAT_FileList_Name_Header",
+      "Text": "Name"
+    },
+    {
+      "Key": "MAT_FileList_Name_Header_TT",
+      "Text": "The material's name, without folder or extension. This is the name a model's material refers to."
+    },
+    {
+      "Key": "MAT_FileList_Name_Empty",
+      "Text": "Enter a name."
+    },
+    {
+      "Key": "MAT_FileList_Name_Invalid",
+      "Text": "The name can't contain folder separators or characters that aren't allowed in file names."
+    },
+    {
+      "Key": "MAT_FileList_Name_Taken",
+      "Text": "A material named {0} already exists. Models find materials by name, so only one of them could be used."
+    },
+    {
+      "Key": "MAT_FileList_Name_Result",
+      "Text": "File: {0}"
+    },
+    {
+      "Key": "MAT_FileList_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Title",
+      "Text": "Delete Material"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Confirm",
+      "Text": "Remove {0} from {1}?"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Warning",
+      "Text": "Models that use this material will no longer find it. Undo restores it until the editor is closed."
+    },
+    {
+      "Key": "MAT_FileList_Unreadable_File_TT",
+      "Text": "This file couldn't be read, so it can't be edited. See the log for the error.\nSaving this binder keeps the file unchanged."
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Off_TT",
+      "Text": "Show only materials of chosen kinds, such as emissive, metallic or scrolling."
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_On_TT",
+      "Text": "Showing only materials that are all of: {0}."
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Header",
+      "Text": "Material Kinds"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Header_TT",
+      "Text": "A material is listed when it is every ticked kind. Kinds are read from the material and shader names, the texture types and the params, so a few may be missed or misread."
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "MAT_Kind_AlbedoOnly",
+      "Text": "Albedo Only"
+    },
+    {
+      "Key": "MAT_Kind_AlbedoOnly_TT",
+      "Text": "Only a colour texture: [A] or [D] materials, or ones whose every texture is an albedo."
+    },
+    {
+      "Key": "MAT_Kind_Metallic",
+      "Text": "Metallic"
+    },
+    {
+      "Key": "MAT_Kind_Metallic_TT",
+      "Text": "Has a metallic map."
+    },
+    {
+      "Key": "MAT_Kind_Emissive",
+      "Text": "Emissive"
+    },
+    {
+      "Key": "MAT_Kind_Emissive_TT",
+      "Text": "Gives off light: emissive or glow shaders (_em in older games), an emissive map or emissive params."
+    },
+    {
+      "Key": "MAT_Kind_Scrolling",
+      "Text": "Scrolling"
+    },
+    {
+      "Key": "MAT_Kind_Scrolling_TT",
+      "Text": "Moves its textures: scroll shaders, or a scroll param that isn't zero."
+    },
+    {
+      "Key": "MAT_Kind_Transparent",
+      "Text": "Transparent"
+    },
+    {
+      "Key": "MAT_Kind_Transparent_TT",
+      "Text": "Blends with what's behind it: a blended blend mode (Blend, Add, Sub and so on), or an alpha or translucent shader."
+    },
+    {
+      "Key": "MAT_Kind_Cutout",
+      "Text": "Alpha Cutout"
+    },
+    {
+      "Key": "MAT_Kind_Cutout_TT",
+      "Text": "Cuts holes by alpha: the TexEdge blend mode, or an edge shader (_e, _Edge)."
+    },
+    {
+      "Key": "MAT_Kind_Layered",
+      "Text": "Layered"
+    },
+    {
+      "Key": "MAT_Kind_Layered_TT",
+      "Text": "Blends several texture layers: [Mb2], [Multiple], [DetailBlend], _2m or _m, or more than one albedo."
+    },
+    {
+      "Key": "MAT_Kind_Overlay",
+      "Text": "Overlay / Detail"
+    },
+    {
+      "Key": "MAT_Kind_Overlay_TT",
+      "Text": "Adds an overlay or detail texture on top: [Ov_N], [Ov_AN], or a detail texture."
+    },
+    {
+      "Key": "MAT_Kind_Unlit",
+      "Text": "Unlit"
+    },
+    {
+      "Key": "MAT_Kind_Unlit_TT",
+      "Text": "Not lit by the scene: NoLight shaders."
+    },
+    {
+      "Key": "MAT_Kind_FurHair",
+      "Text": "Fur / Hair"
+    },
+    {
+      "Key": "MAT_Kind_FurHair_TT",
+      "Text": "Fur and hair shaders."
+    },
+    {
+      "Key": "MAT_Kind_Water",
+      "Text": "Water"
+    },
+    {
+      "Key": "MAT_Kind_Water_TT",
+      "Text": "Water and ocean shaders, or a water blend mode."
+    },
+    {
+      "Key": "MAT_Kind_Snow",
+      "Text": "Snow"
+    },
+    {
+      "Key": "MAT_Kind_Snow_TT",
+      "Text": "Snow shaders."
+    }
+  ]
+}

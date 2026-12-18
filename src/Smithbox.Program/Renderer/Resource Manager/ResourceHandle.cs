@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace StudioCore.Renderer;
 
@@ -34,7 +35,32 @@ public enum AccessLevel
 
 public interface IResourceHandle
 {
-    public string AssetVirtualPath { get; }
+    /// <summary>
+    /// Pool this handle belongs to. Null for temporary handles.
+    /// </summary>
+    public ResourcePool Pool { get; }
+
+    /// <summary>
+    /// Lookup name of the resource within its pool (see ResourceName)
+    /// </summary>
+    public string Name { get; }
+
+    /// <summary>
+    /// Where the loaded resource came from (container path, entry path). Null until it has been loaded.
+    /// </summary>
+    public ResourceLoadContext Source { get; }
+
+    public void _SetSource(ResourceLoadContext ctx);
+
+    /// <summary>
+    /// "pool:type:name", unique across all pools. For tooling and logging.
+    /// </summary>
+    public string FullName { get; }
+
+    /// <summary>
+    /// The type of resource this handle holds
+    /// </summary>
+    public Type ResourceType { get; }
 
     public AccessLevel AccessLevel { get; }
 
@@ -80,16 +106,27 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
     public bool IsLoaded { get; protected set; }
     public AccessLevel AccessLevel { get; protected set; } = AccessLevel.AccessUnloaded;
 
-    /// <summary>
-    /// Virtual path of the entire asset. Used to implement loading
-    /// </summary>
-    public string AssetVirtualPath { get; }
+    public ResourcePool Pool { get; }
+
+    public string Name { get; }
+
+    public string FullName => $"{Pool?.Name}:{typeof(T).Name}:{Name}";
+
+    public ResourceLoadContext Source { get; private set; }
+
+    public void _SetSource(ResourceLoadContext ctx)
+    {
+        Source = ctx;
+    }
+
+    public Type ResourceType => typeof(T);
 
     protected T Resource;
 
-    public ResourceHandle(string virtualPath)
+    public ResourceHandle(ResourcePool pool, string name)
     {
-        AssetVirtualPath = virtualPath;
+        Pool = pool;
+        Name = name;
     }
 
     /// <summary>
@@ -100,7 +137,15 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
     /// <param name="handler"></param>
     public void AddResourceEventListener(IResourceEventListener listener, AccessLevel accessLevel, int tag = 0)
     {
-        EventListeners.Add(new EventListener(new WeakReference<IResourceEventListener>(listener), accessLevel, tag));
+        // The list is never changed in place: a map load on a thread pool thread may be removing a listener
+        // (or a notification may be iterating the list) while the main thread adds one.
+        lock (HandlerLock)
+        {
+            List<EventListener> grown = new(EventListeners.Count + 1);
+            grown.AddRange(EventListeners);
+            grown.Add(new EventListener(new WeakReference<IResourceEventListener>(listener), accessLevel, tag));
+            EventListeners = grown;
+        }
 
         if (IsLoaded)
         {
@@ -113,7 +158,24 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
 
     public void RemoveResourceEventListener(IResourceEventListener listener)
     {
-        // To implement
+        // Copy-on-write so a load/unload notification that is iterating the old list isn't disturbed.
+        // Dead (collected) listeners are dropped at the same time.
+        // Locked with Add: this is called from thread pool threads during a map load (MsbEntity drawables).
+        lock (HandlerLock)
+        {
+            List<EventListener> current = EventListeners;
+            List<EventListener> kept = new(current.Count);
+            foreach (EventListener entry in current)
+            {
+                if (entry.Listener.TryGetTarget(out IResourceEventListener target) &&
+                    !ReferenceEquals(target, listener))
+                {
+                    kept.Add(entry);
+                }
+            }
+
+            EventListeners = kept;
+        }
     }
 
     public int EventListenerCount => EventListeners.Count;
@@ -185,29 +247,30 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
         return ReferenceCount;
     }
 
+    // Interlocked: mesh providers acquire and release handles both on the main thread and on map load threads
     public void Acquire()
     {
-        ReferenceCount++;
+        Interlocked.Increment(ref ReferenceCount);
     }
 
     public void CompleteRelease()
     {
         ResourceManager.UnloadResource(this, true);
-        ReferenceCount = 0;
+        Interlocked.Exchange(ref ReferenceCount, 0);
     }
 
     public void Release(bool force = false)
     {
         var unload = false;
-        ReferenceCount--;
-        if (ReferenceCount == 0 && IsLoaded)
+        var count = Interlocked.Decrement(ref ReferenceCount);
+        if (count == 0 && IsLoaded)
         {
             unload = true;
         }
 
-        if (ReferenceCount < 0)
+        if (count < 0)
         {
-            //Smithbox.Log(this, $@"Resource {AssetVirtualPath} reference count already 0", Microsoft.Extensions.Logging.LogLevel.Error);
+            //Smithbox.Log(this, $@"Resource {FullName} reference count already 0", Microsoft.Extensions.Logging.LogLevel.Error);
         }
 
         if (unload)
@@ -230,7 +293,7 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
     /// <returns></returns>
     public static ResourceHandle<T> TempHandleFromResource(T res)
     {
-        var ret = new ResourceHandle<T>("temp");
+        var ret = new ResourceHandle<T>(null, "temp");
         ret.AccessLevel = AccessLevel.AccessFull;
         ret.IsLoaded = true;
         ret.Resource = res;
@@ -239,7 +302,7 @@ public class ResourceHandle<T> : IResourceHandle where T : class, IResource, IDi
 
     public override string ToString()
     {
-        return AssetVirtualPath;
+        return FullName;
     }
 
     protected readonly record struct EventListener(

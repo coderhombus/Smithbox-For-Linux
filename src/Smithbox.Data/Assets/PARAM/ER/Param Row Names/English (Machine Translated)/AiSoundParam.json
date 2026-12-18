@@ -1,0 +1,1223 @@
+{
+  "Name": "AiSoundParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Default (Do Not Edit)"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Walk"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Run"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "Dash"
+      ]
+    },
+    {
+      "ID": 1030,
+      "Entries": [
+        "Roll"
+      ]
+    },
+    {
+      "ID": 1040,
+      "Entries": [
+        "Landing (Tiny)"
+      ]
+    },
+    {
+      "ID": 1050,
+      "Entries": [
+        "Landing (Small)"
+      ]
+    },
+    {
+      "ID": 1060,
+      "Entries": [
+        "Landing (Normal)"
+      ]
+    },
+    {
+      "ID": 1070,
+      "Entries": [
+        "Landing (Large)"
+      ]
+    },
+    {
+      "ID": 1080,
+      "Entries": [
+        "Step"
+      ]
+    },
+    {
+      "ID": 1090,
+      "Entries": [
+        "Jump"
+      ]
+    },
+    {
+      "ID": 1500,
+      "Entries": [
+        "Fake Target: Soul Coin"
+      ]
+    },
+    {
+      "ID": 1501,
+      "Entries": [
+        "Fake Target: Beast Lure"
+      ]
+    },
+    {
+      "ID": 1510,
+      "Entries": [
+        "PC Generic Skill: Phantom Summon"
+      ]
+    },
+    {
+      "ID": 1520,
+      "Entries": [
+        "PC Magic: Sound Lure"
+      ]
+    },
+    {
+      "ID": 1530,
+      "Entries": [
+        "Item: Chaos Pot (Human Type)"
+      ]
+    },
+    {
+      "ID": 1531,
+      "Entries": [
+        "Item: Chaos Pot (Demi-Human Type)"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Attack Hit Sound_Small"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Attack Hit Sound_Medium"
+      ]
+    },
+    {
+      "ID": 2020,
+      "Entries": [
+        "Attack Hit Sound_Large"
+      ]
+    },
+    {
+      "ID": 2030,
+      "Entries": [
+        "Attack Hit Sound_Extra Large"
+      ]
+    },
+    {
+      "ID": 2090,
+      "Entries": [
+        "Attack Hit Sound_Sound Arrow"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Attack Sound_Small"
+      ]
+    },
+    {
+      "ID": 2110,
+      "Entries": [
+        "Attack Sound_Medium"
+      ]
+    },
+    {
+      "ID": 2120,
+      "Entries": [
+        "Attack Sound_Large"
+      ]
+    },
+    {
+      "ID": 2130,
+      "Entries": [
+        "Attack Sound_Extra Large"
+      ]
+    },
+    {
+      "ID": 2200,
+      "Entries": [
+        "Attack Hit Sound_Small (Normal Sound)"
+      ]
+    },
+    {
+      "ID": 2210,
+      "Entries": [
+        "Attack Hit Sound_Large (For Darkness Magic)"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "Object Destruction Sound Small"
+      ]
+    },
+    {
+      "ID": 3010,
+      "Entries": [
+        "Object Destruction Sound Medium"
+      ]
+    },
+    {
+      "ID": 3020,
+      "Entries": [
+        "Object Destruction Sound Large"
+      ]
+    },
+    {
+      "ID": 3030,
+      "Entries": [
+        "Object Destruction Sound Extra Large"
+      ]
+    },
+    {
+      "ID": 3100,
+      "Entries": [
+        "Object Destruction Sound_For Stormveil Barracks"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Wake Up Sound"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "Call Allies Sound: Medium"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "Call Allies Sound: Small"
+      ]
+    },
+    {
+      "ID": 4050,
+      "Entries": [
+        "c4070_Wolf_Bark (Alert)"
+      ]
+    },
+    {
+      "ID": 4100,
+      "Entries": [
+        "c4100_Gray Demi-Human: Reinforcements_Transmission"
+      ]
+    },
+    {
+      "ID": 4130,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Hyper Frenzy_Contagion_For Basic"
+      ]
+    },
+    {
+      "ID": 4131,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Hyper Frenzy_Contagion_For Small Ones"
+      ]
+    },
+    {
+      "ID": 4132,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Loss of Will to Fight_Contagion_For Basic"
+      ]
+    },
+    {
+      "ID": 4133,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Loss of Will to Fight_Contagion_For Small Ones"
+      ]
+    },
+    {
+      "ID": 4134,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Hyper Frenzy_Contagion_For Berserkers"
+      ]
+    },
+    {
+      "ID": 4135,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Loss of Will to Fight_Contagion_For Berserkers"
+      ]
+    },
+    {
+      "ID": 4136,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Simultaneous Attack_Command"
+      ]
+    },
+    {
+      "ID": 4200,
+      "Entries": [
+        "c4200_Bat_Alert via Intimidation"
+      ]
+    },
+    {
+      "ID": 4201,
+      "Entries": [
+        "c4200_Bat_Bleed Reaction"
+      ]
+    },
+    {
+      "ID": 4300,
+      "Entries": [
+        "c3000_Lost Soldier_Lookout Trumpet Blowing: Soldiers Assemble"
+      ]
+    },
+    {
+      "ID": 4310,
+      "Entries": [
+        "c3000_Lost Soldier_Lookout Trumpet Blowing: Soldiers Assemble From PC\u0027s Feet"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Curious Sound 1"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "c7000_Buddy_Generic_Make Noise with Shield"
+      ]
+    },
+    {
+      "ID": 6200,
+      "Entries": [
+        "Giant Enemy Reaction Sound (Mercenary)"
+      ]
+    },
+    {
+      "ID": 6201,
+      "Entries": [
+        "Giant Enemy Reaction Sound (Noble)"
+      ]
+    },
+    {
+      "ID": 6202,
+      "Entries": [
+        "Giant Enemy Reaction Sound (Wolf)"
+      ]
+    },
+    {
+      "ID": 6203,
+      "Entries": [
+        "Giant Enemy Reaction Sound (Rune Citizen)"
+      ]
+    },
+    {
+      "ID": 6300,
+      "Entries": [
+        "c4000_Attendant_Targeting"
+      ]
+    },
+    {
+      "ID": 6301,
+      "Entries": [
+        "c4000_Attendant_Neigh Buff_Targeting"
+      ]
+    },
+    {
+      "ID": 6320,
+      "Entries": [
+        "c4020_Nazgul_Position Locate"
+      ]
+    },
+    {
+      "ID": 6321,
+      "Entries": [
+        "c4020_Nazgul_Lost Sight Call"
+      ]
+    },
+    {
+      "ID": 6390,
+      "Entries": [
+        "c4020_Nazgul_Sound Target Reset Sound"
+      ]
+    },
+    {
+      "ID": 6391,
+      "Entries": [
+        "c4000_Attendant_Sound Target Reset Sound"
+      ]
+    },
+    {
+      "ID": 6400,
+      "Entries": [
+        "Open Map 1_Meteorite Luring Sound"
+      ]
+    },
+    {
+      "ID": 6410,
+      "Entries": [
+        "Open Snow Mountain Fleeing Noble Trigger Sound"
+      ]
+    },
+    {
+      "ID": 6500,
+      "Entries": [
+        "c3210_Red-Eyed Gypsy\u0027s Donkey_Alert via Cry"
+      ]
+    },
+    {
+      "ID": 6600,
+      "Entries": [
+        "Buddy Aggression Item_Gather at Impact Point"
+      ]
+    },
+    {
+      "ID": 6610,
+      "Entries": [
+        "c4354_Royal Army Knight_Plains Faction_Arrow Rain Activation"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Clapper Trap Activation Sound"
+      ]
+    },
+    {
+      "ID": 203000,
+      "Entries": [
+        "c2030_Fertile Rennala (Pre-HU)_Gravestone Bullet Gathering Target"
+      ]
+    },
+    {
+      "ID": 203100,
+      "Entries": [
+        "c2031_Fertile Rennala (Post-HU)_Behavior Sound for Event Kick"
+      ]
+    },
+    {
+      "ID": 212000,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3000"
+      ]
+    },
+    {
+      "ID": 212001,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3001"
+      ]
+    },
+    {
+      "ID": 212002,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3002"
+      ]
+    },
+    {
+      "ID": 212003,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3003"
+      ]
+    },
+    {
+      "ID": 212004,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3004"
+      ]
+    },
+    {
+      "ID": 212005,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3005"
+      ]
+    },
+    {
+      "ID": 212006,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3006"
+      ]
+    },
+    {
+      "ID": 212007,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3007"
+      ]
+    },
+    {
+      "ID": 212008,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3008"
+      ]
+    },
+    {
+      "ID": 212009,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3009"
+      ]
+    },
+    {
+      "ID": 212010,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3010"
+      ]
+    },
+    {
+      "ID": 212011,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3011"
+      ]
+    },
+    {
+      "ID": 212012,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3012"
+      ]
+    },
+    {
+      "ID": 212013,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3013"
+      ]
+    },
+    {
+      "ID": 212014,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3014"
+      ]
+    },
+    {
+      "ID": 212015,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3015"
+      ]
+    },
+    {
+      "ID": 212016,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3016"
+      ]
+    },
+    {
+      "ID": 212017,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3017"
+      ]
+    },
+    {
+      "ID": 212018,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3018"
+      ]
+    },
+    {
+      "ID": 212019,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3019"
+      ]
+    },
+    {
+      "ID": 212020,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3020"
+      ]
+    },
+    {
+      "ID": 212021,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3021"
+      ]
+    },
+    {
+      "ID": 212022,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3022"
+      ]
+    },
+    {
+      "ID": 212023,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3023"
+      ]
+    },
+    {
+      "ID": 212024,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3024"
+      ]
+    },
+    {
+      "ID": 212025,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3025"
+      ]
+    },
+    {
+      "ID": 212026,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3026"
+      ]
+    },
+    {
+      "ID": 212027,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3027"
+      ]
+    },
+    {
+      "ID": 212028,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3028"
+      ]
+    },
+    {
+      "ID": 212029,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3029"
+      ]
+    },
+    {
+      "ID": 212030,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3030"
+      ]
+    },
+    {
+      "ID": 212031,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3031"
+      ]
+    },
+    {
+      "ID": 212032,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3032"
+      ]
+    },
+    {
+      "ID": 212033,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3033"
+      ]
+    },
+    {
+      "ID": 212034,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3034"
+      ]
+    },
+    {
+      "ID": 212035,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3035"
+      ]
+    },
+    {
+      "ID": 212036,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3036"
+      ]
+    },
+    {
+      "ID": 212037,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3037"
+      ]
+    },
+    {
+      "ID": 212038,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3038"
+      ]
+    },
+    {
+      "ID": 212039,
+      "Entries": [
+        "c2120_Arbiter Malenia_Phantom Attack Command_3039"
+      ]
+    },
+    {
+      "ID": 307000,
+      "Entries": [
+        "c3070_Man-Eating Hag: Call Allies_Hearing Range_5m"
+      ]
+    },
+    {
+      "ID": 307001,
+      "Entries": [
+        "c3070_Man-Eating Hag: Call Allies_Hearing Range_15m"
+      ]
+    },
+    {
+      "ID": 307002,
+      "Entries": [
+        "c3070_Man-Eating Hag: Call Allies_Hearing Range_25m"
+      ]
+    },
+    {
+      "ID": 337000,
+      "Entries": [
+        "c3670_Ancestor Worshipper (Female)_Animal Gathering"
+      ]
+    },
+    {
+      "ID": 337001,
+      "Entries": [
+        "c3670_Ancestor Worshipper (Female)_Male Type Gathering"
+      ]
+    },
+    {
+      "ID": 356000,
+      "Entries": [
+        "c3560_Godskin Priest: Tag Battle_AI Sound Combo"
+      ]
+    },
+    {
+      "ID": 357000,
+      "Entries": [
+        "c3570_Godskin Priest (Another): Tag Battle_AI Sound Combo"
+      ]
+    },
+    {
+      "ID": 357001,
+      "Entries": [
+        "c3570_Godskin Priest (Another): Tag Battle_AI Sound Combo 2"
+      ]
+    },
+    {
+      "ID": 365000,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Flower-Blooming Old Man Buff Application"
+      ]
+    },
+    {
+      "ID": 366000,
+      "Entries": [
+        "c3660_Rune Citizen_Coordinated Stone Throw"
+      ]
+    },
+    {
+      "ID": 366100,
+      "Entries": [
+        "c3661_Rotten Hollow Sound of Someone\u0027s Throw Success"
+      ]
+    },
+    {
+      "ID": 366110,
+      "Entries": [
+        "c3661_Rotten Hollow Cursed Blood Variant Sound of Someone\u0027s Explosive Scatter Death"
+      ]
+    },
+    {
+      "ID": 367000,
+      "Entries": [
+        "c3670_Cripple_Restraint Type: Scream_Hearing Range_5m"
+      ]
+    },
+    {
+      "ID": 367001,
+      "Entries": [
+        "c3670_Cripple_Restraint Type: Scream_Hearing Range_15m"
+      ]
+    },
+    {
+      "ID": 367002,
+      "Entries": [
+        "c3670_Cripple_Restraint Type: Scream_Hearing Range_25m"
+      ]
+    },
+    {
+      "ID": 375000,
+      "Entries": [
+        "c3750_Rune Eater: On Throw Success, Entourage Retreat Command"
+      ]
+    },
+    {
+      "ID": 385000,
+      "Entries": [
+        "c3850_Balloon Puppet Soldier_Draw Attention With Crystal Breaking Sound"
+      ]
+    },
+    {
+      "ID": 395000,
+      "Entries": [
+        "c3950_Children of the Ghouls_Call Allies"
+      ]
+    },
+    {
+      "ID": 397000,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Call Allies"
+      ]
+    },
+    {
+      "ID": 407000,
+      "Entries": [
+        "c4070_Wolf_Howl"
+      ]
+    },
+    {
+      "ID": 418000,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Turn Hostile"
+      ]
+    },
+    {
+      "ID": 420100,
+      "Entries": [
+        "c4201_Crone Bat: Bat Coordinated Attack_Hearing Range_5m"
+      ]
+    },
+    {
+      "ID": 420101,
+      "Entries": [
+        "c4201_Crone Bat: Bat Coordinated Attack_Hearing Range_15m"
+      ]
+    },
+    {
+      "ID": 420102,
+      "Entries": [
+        "c4201_Crone Bat: Bat Coordinated Attack_Hearing Range_25m"
+      ]
+    },
+    {
+      "ID": 430000,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_10m"
+      ]
+    },
+    {
+      "ID": 430001,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_20m"
+      ]
+    },
+    {
+      "ID": 430002,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_30m"
+      ]
+    },
+    {
+      "ID": 430003,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_40m (For Caravan)"
+      ]
+    },
+    {
+      "ID": 430004,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_50m (For Caravan)"
+      ]
+    },
+    {
+      "ID": 430005,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Horn_Hearing Range_60m (For Caravan)"
+      ]
+    },
+    {
+      "ID": 431000,
+      "Entries": [
+        "c4310_Wandering Royal Army Trumpet Sound Retreat"
+      ]
+    },
+    {
+      "ID": 431001,
+      "Entries": [
+        "c4310_Wandering Royal Army Trumpet Sound Enemy Spotted"
+      ]
+    },
+    {
+      "ID": 431002,
+      "Entries": [
+        "c4310_Wandering Royal Army Trumpet Sound Charge"
+      ]
+    },
+    {
+      "ID": 432100,
+      "Entries": [
+        "c4321_Wandering Lowly Soldier (Dwarf)_Sound When Poison Trap Activates"
+      ]
+    },
+    {
+      "ID": 432101,
+      "Entries": [
+        "c4321_Wandering Lowly Soldier (Dwarf)_Smoke Ball Detection"
+      ]
+    },
+    {
+      "ID": 432102,
+      "Entries": [
+        "c4321_Wandering Lowly Soldier (Dwarf)_Circling Movement\u0026Attack Start Signal (Buddy Only)"
+      ]
+    },
+    {
+      "ID": 434000,
+      "Entries": [
+        "c4340_Pumpkin Head Horn Sound for When Sleeping"
+      ]
+    },
+    {
+      "ID": 438300,
+      "Entries": [
+        "c4383_Gem Carver: Call Allies_Hearing Range_5m"
+      ]
+    },
+    {
+      "ID": 438301,
+      "Entries": [
+        "c4383_Gem Carver: Call Allies_Hearing Range_15m"
+      ]
+    },
+    {
+      "ID": 438302,
+      "Entries": [
+        "c4383_Gem Carver: Call Allies_Hearing Range_25m"
+      ]
+    },
+    {
+      "ID": 452000,
+      "Entries": [
+        "c4520_Ancient Dragon_Guardian Descendant Summon"
+      ]
+    },
+    {
+      "ID": 452001,
+      "Entries": [
+        "c4520_Ancient Dragon_Guardian Descendant Summon"
+      ]
+    },
+    {
+      "ID": 452002,
+      "Entries": [
+        "c4520_Ancient Dragon_Guardian Descendant Double Summon"
+      ]
+    },
+    {
+      "ID": 452003,
+      "Entries": [
+        "c4520_Ancient Dragon_Guardian Descendant Double Summon"
+      ]
+    },
+    {
+      "ID": 452004,
+      "Entries": [
+        "c4520_Ancient Dragon_Guardian Descendant Double Summon"
+      ]
+    },
+    {
+      "ID": 455000,
+      "Entries": [
+        "c4550_Wild Dog Tyranno_Discovery Sound"
+      ]
+    },
+    {
+      "ID": 456000,
+      "Entries": [
+        "c4560_Crow Tyranno_Wild Dog Tyranno Frighten Check"
+      ]
+    },
+    {
+      "ID": 462000,
+      "Entries": [
+        "c4620_Astel Main Body AI Sound 0"
+      ]
+    },
+    {
+      "ID": 462001,
+      "Entries": [
+        "c4620_Astel Main Body AI Sound 1"
+      ]
+    },
+    {
+      "ID": 462010,
+      "Entries": [
+        "c4620_Astel Clone A AI Sound 0"
+      ]
+    },
+    {
+      "ID": 462011,
+      "Entries": [
+        "c4620_Astel Clone A AI Sound 1"
+      ]
+    },
+    {
+      "ID": 462020,
+      "Entries": [
+        "c4620_Astel Clone B AI Sound 0"
+      ]
+    },
+    {
+      "ID": 462021,
+      "Entries": [
+        "c4620_Astel Clone B AI Sound 1"
+      ]
+    },
+    {
+      "ID": 462030,
+      "Entries": [
+        "c4620_Astel Clone C AI Sound 0"
+      ]
+    },
+    {
+      "ID": 462031,
+      "Entries": [
+        "c4620_Astel Clone C AI Sound 1"
+      ]
+    },
+    {
+      "ID": 463000,
+      "Entries": [
+        "c4630_Runebear_Sound for Bear Bell"
+      ]
+    },
+    {
+      "ID": 467000,
+      "Entries": [
+        "c4670_Ancestral Spirit_Behavior Sound for Event Kick"
+      ]
+    },
+    {
+      "ID": 477000,
+      "Entries": [
+        "c4770_Leyndell Gargoyle Underground Labyrinth Plains_Two-Boss Fight When One Side Retreated"
+      ]
+    },
+    {
+      "ID": 495000,
+      "Entries": [
+        "c4950_Night King\u0027s Kindred_Giant Skeleton Summon"
+      ]
+    },
+    {
+      "ID": 496000,
+      "Entries": [
+        "c4960_Night King\u0027s Kindred_Giant Skeleton_During Attack Check"
+      ]
+    },
+    {
+      "ID": 603000,
+      "Entries": [
+        "c3000_Lost Soldier_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 603070,
+      "Entries": [
+        "c3070_Man-Eating Hag: Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 603370,
+      "Entries": [
+        "c3370_Ancestor Worshipper (Female): Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 603670,
+      "Entries": [
+        "c3670_Cripple_Restraint Type: Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 603950,
+      "Entries": [
+        "c3950_Children of the Ghouls_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 603970,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604070,
+      "Entries": [
+        "c4070_Wolf_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604100,
+      "Entries": [
+        "c4100_Gray Demi-Human_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604300,
+      "Entries": [
+        "c4300_Grave-Robbing Noble_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604310,
+      "Entries": [
+        "c4310_Wandering Royal Army_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604370,
+      "Entries": [
+        "c4370_Wandering Royal Army (Foot Soldier)_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604383,
+      "Entries": [
+        "c4383_Gem Carver_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 604550,
+      "Entries": [
+        "c4550_Wild Dog Tyranno_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 607000,
+      "Entries": [
+        "c7000_Buddy Generic_Call Allies: PC-Generated AI Sound"
+      ]
+    },
+    {
+      "ID": 700000,
+      "Entries": [
+        "c7000_Buddy_Generic_For Coordinated Attack"
+      ]
+    },
+    {
+      "ID": 900000,
+      "Entries": [
+        "[GR] Item for Buddy Commands"
+      ]
+    },
+    {
+      "ID": 900200,
+      "Entries": [
+        "Ally Call Test: Blue"
+      ]
+    },
+    {
+      "ID": 900300,
+      "Entries": [
+        "Unused"
+      ]
+    },
+    {
+      "ID": 900400,
+      "Entries": [
+        "Bullet Hit"
+      ]
+    },
+    {
+      "ID": 900500,
+      "Entries": [
+        "Wall Hit"
+      ]
+    },
+    {
+      "ID": 900600,
+      "Entries": [
+        "Soul Coin"
+      ]
+    },
+    {
+      "ID": 900700,
+      "Entries": [
+        "Auditory Hallucination"
+      ]
+    },
+    {
+      "ID": 900800,
+      "Entries": [
+        "Alarm"
+      ]
+    },
+    {
+      "ID": 999900,
+      "Entries": [
+        "Fake Target_Auditory Hallucination"
+      ]
+    },
+    {
+      "ID": 999901,
+      "Entries": [
+        "Fake Target_Soul Coin (Human Type)"
+      ]
+    },
+    {
+      "ID": 999902,
+      "Entries": [
+        "Fake Target_Soul Coin (Beast Type)"
+      ]
+    },
+    {
+      "ID": 999903,
+      "Entries": [
+        "Fake Target_Soul Coin (Demi-Human Type)"
+      ]
+    },
+    {
+      "ID": 999904,
+      "Entries": [
+        "Fake Target_Soul Coin (Phantom Skill)"
+      ]
+    },
+    {
+      "ID": 999910,
+      "Entries": [
+        "Fake Target_Auditory Hallucination"
+      ]
+    },
+    {
+      "ID": 999911,
+      "Entries": [
+        "Fake Target_Soul Coin (Human Type)"
+      ]
+    },
+    {
+      "ID": 999912,
+      "Entries": [
+        "Fake Target_Soul Coin (Beast Type)"
+      ]
+    },
+    {
+      "ID": 999913,
+      "Entries": [
+        "Fake Target_Soul Coin (Demi-Human Type)"
+      ]
+    },
+    {
+      "ID": 999914,
+      "Entries": [
+        "Fake Target_Soul Coin (Phantom Skill)"
+      ]
+    },
+    {
+      "ID": 999999999,
+      "Entries": [
+        "■■■■■ Last Entry of Param ■■■■■"
+      ]
+    }
+  ]
+}

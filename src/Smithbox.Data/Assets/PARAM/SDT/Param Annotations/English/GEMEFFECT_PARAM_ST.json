@@ -2,46 +2,46 @@
   "Param": "GEMEFFECT_PARAM_ST",
   "Type": "GEMEFFECT_PARAM_ST",
   "Name": "GEMEFFECT_PARAM_ST",
-  "Description": null,
+  "Description": "Magic stone (gem) effects that gem generation (GemGenParam) can pick: the SpEffect applied, its category and rank, and the rank range it can appear in.",
   "Fields": [
     {
       "Field": "speffectId",
-      "Name": "",
-      "Description": ""
+      "Name": "SpEffect ID",
+      "Description": "SpEffect applied by this effect."
     },
     {
       "Field": "categoryId",
-      "Name": "",
-      "Description": ""
+      "Name": "Category ID",
+      "Description": "Effect category (GemCategoryParam)."
     },
     {
       "Field": "effectRank",
-      "Name": "",
+      "Name": "Effect Rank",
       "Description": ""
     },
     {
       "Field": "rankMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rank: Lower Limit",
+      "Description": "Lowest rank at which this effect can appear. -1: no lower limit."
     },
     {
       "Field": "rankMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Appearance Rank: Upper Limit",
+      "Description": "Highest rank at which this effect can appear. -1: no upper limit."
     },
     {
       "Field": "equipCost",
-      "Name": "",
+      "Name": "Attach Cost",
       "Description": ""
     },
     {
       "Field": "removeCost",
-      "Name": "",
+      "Name": "Removal Cost",
       "Description": ""
     },
     {
       "Field": "prefixNameId",
-      "Name": "",
+      "Name": "Name Prefix ID",
       "Description": ""
     }
   ]

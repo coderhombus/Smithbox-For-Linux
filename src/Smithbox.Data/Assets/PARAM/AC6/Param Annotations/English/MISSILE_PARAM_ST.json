@@ -1,0 +1,98 @@
+{
+  "Param": "MISSILE_PARAM_ST",
+  "Type": "MISSILE_PARAM_ST",
+  "Name": "MISSILE_PARAM_ST",
+  "Description": "Appears unused by the game. Would hold missile definitions: particle effect, lifetime, hit sphere, speed, gravity, acceleration and damage.",
+  "Fields": [
+    {
+      "Field": "FFXID",
+      "Name": "Particle ID",
+      "Description": "Particle ID of this missile."
+    },
+    {
+      "Field": "LifeTime",
+      "Name": "Duration",
+      "Description": "How long the missile exists in flight. In frames."
+    },
+    {
+      "Field": "HitSphereRadius",
+      "Name": "Hit Sphere Radius",
+      "Description": "The radius of the hit sphere. In centimetres."
+    },
+    {
+      "Field": "HitDamage",
+      "Name": "Hit Damage",
+      "Description": "The damage incurred upon impact."
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InitVelocity",
+      "Name": "Initial Velocity",
+      "Description": "Initial speed of the missile. In metres per second."
+    },
+    {
+      "Field": "distance",
+      "Name": "Range",
+      "Description": "Range of the missile. Past this flight distance the out-of-range gravity and acceleration apply."
+    },
+    {
+      "Field": "gravityInRange",
+      "Name": "Gravity: In Range",
+      "Description": "Gravity applied downward within range. In metres per second ^ 2."
+    },
+    {
+      "Field": "gravityOutRange",
+      "Name": "Gravity: Out of Range",
+      "Description": "Gravity applied downward outside of range. In metres per second ^ 2."
+    },
+    {
+      "Field": "mp",
+      "Name": "MP Consumption",
+      "Description": "MP consumed when this missile is fired."
+    },
+    {
+      "Field": "accelInRange",
+      "Name": "Acceleration: In Range",
+      "Description": "Acceleration whilst projectile is within distance threshold. In metres per second ^ 2."
+    },
+    {
+      "Field": "accelOutRange",
+      "Name": "Acceleration: Out of Range",
+      "Description": "Acceleration whilst projectile is beyond the distance threshold. In metres per second ^ 2."
+    },
+    {
+      "Field": "reserve1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "HitMissileID",
+      "Name": "Impact ID",
+      "Description": "ID spawned when the missile impacts. Target param uncertain."
+    },
+    {
+      "Field": "DiedNaturaly",
+      "Name": "Expires With Lifetime",
+      "Description": "If ON, the missile dies when its lifetime runs out."
+    },
+    {
+      "Field": "ExplosionDie",
+      "Name": "Impact on Expiry",
+      "Description": "If ON, the missile impacts when its lifetime runs out."
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "Behavior ID on Hit",
+      "Description": "The behavior ID to apply to the victim when this missile hits."
+    },
+    {
+      "Field": "reserve_last",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

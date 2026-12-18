@@ -44,10 +44,9 @@ public class EntityIdentifierTool
         GUI.Spacer();
         GUI.SimpleHeader("List", "");
 
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild($"framedListFilter_EntityIdTool", searchHeight, ImGuiChildFlags.Borders);
+        ImGui.BeginChild($"framedListFilter_EntityIdTool", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        EditorFilters.DisplayListFilter("EntityIdTool", ref EntityIdSearch, ref ExactEntityIdSearch);
+        EditorFilters.DisplaySearchbar("EntityIdTool", ref EntityIdSearch, ref ExactEntityIdSearch);
 
         ImGui.SameLine();
 
@@ -279,9 +278,8 @@ public class EntityIdentifierTool
             {
                 var obj = map.Objects[i];
 
-                var val = PropFinderUtil.FindPropertyValue("EntityID", obj.WrappedObject);
-
-                if (val == null)
+                // Wherever the format keeps it (NR parts in EntityData, NR regions in Common_EntityID)
+                if (!MsbEntityIds.TryGet(obj.WrappedObject, out var val))
                     continue;
 
                 foreach (var entry in identifiers)
@@ -322,6 +320,8 @@ public class EntityIdentifierTool
 
             case ProjectType.ER:
             case ProjectType.NR:
+            case ProjectType.DB_NT:
+            case ProjectType.DB:
                 topID = $"{baseIdStr.Substring(0, 2)}";
                 midID = $"{baseIdStr.Substring(2, 2)}"; // Grab the fourth digit, then swap to third digit position
 

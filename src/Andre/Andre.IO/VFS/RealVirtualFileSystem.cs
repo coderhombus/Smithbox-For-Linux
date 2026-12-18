@@ -62,6 +62,7 @@ namespace Andre.IO.VFS
             from = from.TrimStart('/').TrimStart('\\');
             to = to.TrimStart('/').TrimStart('\\');
             File.Copy(Path.Combine(rootPath, from), Path.Combine(rootPath, to), true);
+            OnFileWritten(to);
         }
 
         public override void Move(string from, string to)
@@ -70,6 +71,7 @@ namespace Andre.IO.VFS
             from = from.TrimStart('/').TrimStart('\\');
             to = to.TrimStart('/').TrimStart('\\');
             File.Move(Path.Combine(rootPath, from), Path.Combine(rootPath, to), true);
+            OnFileWritten(to);
         }
 
         public class RealVirtualDirectory(string path, bool isReadOnly) : VirtualDirectory
@@ -84,7 +86,7 @@ namespace Andre.IO.VFS
                 return File.Exists(Path.Combine(path, fileName.TrimStart('/').TrimStart('\\')));
             }
 
-            public override bool TryGetFile(string fileName, out VirtualFile file)
+            public override bool TryGetFile(string fileName, [MaybeNullWhen(false)] out VirtualFile file)
             {
                 if (!FileExists(fileName))
                 {
@@ -159,7 +161,7 @@ namespace Andre.IO.VFS
 
             public override IEnumerable<string> EnumerateFileNames()
             {
-                return Directory.EnumerateFiles(path).Select(Path.GetFileName);
+                return Directory.EnumerateFiles(path).Select(f => Path.GetFileName(f));
             }
 
             public override IEnumerable<(string, VirtualFile)> EnumerateFiles()
@@ -188,14 +190,49 @@ namespace Andre.IO.VFS
 
             public override IMemoryOwner<byte> MemoryMapData()
             {
-                var mmf = MemoryMappedFile.CreateFromFile(path, FileMode.Open);
-                return mmf.CreateMemoryAccessor(access: MemoryMappedFileAccess.Read);
+                // Mapped read-only: the default asked for write access, which fails on a read-only install and
+                // stops anything else from writing the file while it is mapped
+                var mmf = MemoryMappedFile.CreateFromFile(path, FileMode.Open, null, 0, MemoryMappedFileAccess.Read);
+                try
+                {
+                    return new MappedFileMemory(mmf, mmf.CreateMemoryAccessor(access: MemoryMappedFileAccess.Read));
+                }
+                catch
+                {
+                    mmf.Dispose();
+                    throw;
+                }
+            }
+
+            /// <summary>The mapped memory, closing the mapping (and so the file) with it</summary>
+            private sealed class MappedFileMemory(MemoryMappedFile file, IMemoryOwner<byte> accessor) : IMemoryOwner<byte>
+            {
+                public Memory<byte> Memory => accessor.Memory;
+
+                public void Dispose()
+                {
+                    accessor.Dispose();
+                    file.Dispose();
+                }
             }
 
             public override void WriteData(byte[] data)
             {
                 if (isReadOnly) throw ThrowWriteNotSupported();
-                File.WriteAllBytes(path, data);
+
+                // Written to a temporary file and then moved over the target, so a crash, a kill or a full disk
+                // during the write can't leave the user's file truncated: either the old or the new file is there
+                var temp = path + ".tmp";
+                try
+                {
+                    File.WriteAllBytes(temp, data);
+                    File.Move(temp, path, true);
+                }
+                catch
+                {
+                    try { File.Delete(temp); } catch { }
+                    throw;
+                }
             }
 
             public override void Delete()

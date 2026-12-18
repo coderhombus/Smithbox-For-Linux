@@ -1,0 +1,911 @@
+{
+  "Name": "ObjActParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Required"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Treasure Chest"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Treasure Chest"
+      ]
+    },
+    {
+      "ID": 350,
+      "Entries": [
+        "m93_01_Door_Candle Room"
+      ]
+    },
+    {
+      "ID": 351,
+      "Entries": [
+        "m93_01_Door_Candle Room"
+      ]
+    },
+    {
+      "ID": 360,
+      "Entries": [
+        "m96_00 Door Concept Map_Entrance"
+      ]
+    },
+    {
+      "ID": 370,
+      "Entries": [
+        "m96_00 Door Concept Map_Cathedral Entrance"
+      ]
+    },
+    {
+      "ID": 371,
+      "Entries": [
+        "m96_00 Door Concept Map_Distant View Entrance"
+      ]
+    },
+    {
+      "ID": 475,
+      "Entries": [
+        "m20_01_Door_Orphanage 2F_Small"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Carriage Door"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "test_Door Test"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "test_Door Test"
+      ]
+    },
+    {
+      "ID": 1104,
+      "Entries": [
+        "m60 World Fragment Stele"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "Catapult"
+      ]
+    },
+    {
+      "ID": 3402,
+      "Entries": [
+        "m60 World Fragment 1 Village Locked Door"
+      ]
+    },
+    {
+      "ID": 99020,
+      "Entries": [
+        "Generic Single Door"
+      ]
+    },
+    {
+      "ID": 99026,
+      "Entries": [
+        "Open Generic Lever"
+      ]
+    },
+    {
+      "ID": 27002,
+      "Entries": [
+        "Small Exploration: Lever"
+      ]
+    },
+    {
+      "ID": 1027002,
+      "Entries": [
+        "Small Exploration: Lever"
+      ]
+    },
+    {
+      "ID": 27006,
+      "Entries": [
+        "Tunnel Boss Room Entrance"
+      ]
+    },
+    {
+      "ID": 27019,
+      "Entries": [
+        "m35_00_One-Way Door (Single)_"
+      ]
+    },
+    {
+      "ID": 1027019,
+      "Entries": [
+        "m35_00_One-Way Door (Single)_Dung Eater\u0027s Cell Key"
+      ]
+    },
+    {
+      "ID": 27030,
+      "Entries": [
+        "m35_00_One-Way Door (Both)_Sewer Entrance"
+      ]
+    },
+    {
+      "ID": 27031,
+      "Entries": [
+        "m35_00_One-Way Door (Both)_Sewer Entrance"
+      ]
+    },
+    {
+      "ID": 27039,
+      "Entries": [
+        "m18_00_One-Way Door (Both)_Catacombs Entrance"
+      ]
+    },
+    {
+      "ID": 27041,
+      "Entries": [
+        "m30_** Underground Small Exploration Double Doors"
+      ]
+    },
+    {
+      "ID": 27043,
+      "Entries": [
+        "m31_** Underground Small Exploration One-Way Door"
+      ]
+    },
+    {
+      "ID": 27056,
+      "Entries": [
+        "m30_** Underground Small Exploration Lift Door"
+      ]
+    },
+    {
+      "ID": 27080,
+      "Entries": [
+        "m31_21 Cave 4-1_Lever_Prison Cell"
+      ]
+    },
+    {
+      "ID": 27115,
+      "Entries": [
+        "m30_**_Lever_Boss Room"
+      ]
+    },
+    {
+      "ID": 27143,
+      "Entries": [
+        "m34_14 One-Way Door (Both) Leyndell~Snow Mountain EV Study Entrance"
+      ]
+    },
+    {
+      "ID": 127201,
+      "Entries": [
+        "m34_10_Green Divine Tower Double Doors"
+      ]
+    },
+    {
+      "ID": 227201,
+      "Entries": [
+        "m34_11_Lake Divine Tower Double Doors"
+      ]
+    },
+    {
+      "ID": 327201,
+      "Entries": [
+        "m34_12_Altus Divine Tower Double Doors"
+      ]
+    },
+    {
+      "ID": 427201,
+      "Entries": [
+        "m34_13_Plains Divine Tower Double Doors"
+      ]
+    },
+    {
+      "ID": 527201,
+      "Entries": [
+        "m34_14_Snow Mountain Divine Tower Double Doors"
+      ]
+    },
+    {
+      "ID": 627201,
+      "Entries": [
+        "m34_15_Divine Tower on the Sea Double Doors"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "m60_51_57 Fort Single Door_Lower Entrance"
+      ]
+    },
+    {
+      "ID": 30183,
+      "Entries": [
+        "m60_51_57 Fort Snow-Processed Elevator Lever"
+      ]
+    },
+    {
+      "ID": 99013,
+      "Entries": [
+        "Treasure Chest"
+      ]
+    },
+    {
+      "ID": 99182,
+      "Entries": [
+        "Lever"
+      ]
+    },
+    {
+      "ID": 99290,
+      "Entries": [
+        "Warp Treasure Chest"
+      ]
+    },
+    {
+      "ID": 99340,
+      "Entries": [
+        "Storm Ruler-"
+      ]
+    },
+    {
+      "ID": 99630,
+      "Entries": [
+        "Treasure Chest A"
+      ]
+    },
+    {
+      "ID": 199630,
+      "Entries": [
+        "Treasure Chest A For Rennala Boss Room"
+      ]
+    },
+    {
+      "ID": 99631,
+      "Entries": [
+        "Treasure Chest B"
+      ]
+    },
+    {
+      "ID": 99632,
+      "Entries": [
+        "Treasure Chest Marika Ruins"
+      ]
+    },
+    {
+      "ID": 199632,
+      "Entries": [
+        "Treasure Chest Marika Ruins For Underground Labyrinth Plains Event"
+      ]
+    },
+    {
+      "ID": 100101,
+      "Entries": [
+        "m60_00 Carriage Door"
+      ]
+    },
+    {
+      "ID": 110063,
+      "Entries": [
+        "m60_00 Double Doors Open Generic (Catacombs)"
+      ]
+    },
+    {
+      "ID": 1110063,
+      "Entries": [
+        "m60_00 Double Doors Open Generic (Catacombs) Possible in Multiplayer"
+      ]
+    },
+    {
+      "ID": 110064,
+      "Entries": [
+        "m60_00_One-Way Door (Lift)_Catacombs (Statue)_Entrance Door_Back"
+      ]
+    },
+    {
+      "ID": 1110064,
+      "Entries": [
+        "m60_00_One-Way Door (Lift)_Catacombs (Statue)_Entrance Door_Front"
+      ]
+    },
+    {
+      "ID": 110100,
+      "Entries": [
+        "m60 World Fragment 1 Village Locked Door"
+      ]
+    },
+    {
+      "ID": 219000,
+      "Entries": [
+        "m10_00_Single Door_Lower Entrance"
+      ]
+    },
+    {
+      "ID": 1219000,
+      "Entries": [
+        "m10_00_Single Door_Castle Wall Interior Powder Magazine"
+      ]
+    },
+    {
+      "ID": 2219000,
+      "Entries": [
+        "m10_01_Single Door_Stormveil Outbuilding Beside Church"
+      ]
+    },
+    {
+      "ID": 219001,
+      "Entries": [
+        "m10_00_Double Doors_Cathedral Entrance"
+      ]
+    },
+    {
+      "ID": 219002,
+      "Entries": [
+        "m10_00_Double Doors_Detached Church Entrance"
+      ]
+    },
+    {
+      "ID": 219003,
+      "Entries": [
+        "m10_00_Single Door_Castle Wall Interior Ladder Room"
+      ]
+    },
+    {
+      "ID": 219010,
+      "Entries": [
+        "m10_00_Generic Lever"
+      ]
+    },
+    {
+      "ID": 219030,
+      "Entries": [
+        "m10_00_Lever_Main Gate"
+      ]
+    },
+    {
+      "ID": 227010,
+      "Entries": [
+        "m11_00_One-Way Door (Single)_District 1_Shortcut"
+      ]
+    },
+    {
+      "ID": 227011,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 2_Shortcut"
+      ]
+    },
+    {
+      "ID": 227012,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 2_Shortcut"
+      ]
+    },
+    {
+      "ID": 227013,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 3_Shortcut"
+      ]
+    },
+    {
+      "ID": 1227013,
+      "Entries": [
+        "m11_10_One-Way Door (Both)_District 3_For Roundtable Back Room Entrance"
+      ]
+    },
+    {
+      "ID": 227020,
+      "Entries": [
+        "m11_00_One-Way Door (Single)_District 2_Shortcut"
+      ]
+    },
+    {
+      "ID": 227030,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 3_Shortcut"
+      ]
+    },
+    {
+      "ID": 227032,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 2_Floodgate"
+      ]
+    },
+    {
+      "ID": 227033,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_Base"
+      ]
+    },
+    {
+      "ID": 1227033,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_Base"
+      ]
+    },
+    {
+      "ID": 227040,
+      "Entries": [
+        "m11_00_One-Way Door (Both)_District 3_Shortcut"
+      ]
+    },
+    {
+      "ID": 227050,
+      "Entries": [
+        "m11_00_Elevator Lever District 1"
+      ]
+    },
+    {
+      "ID": 227051,
+      "Entries": [
+        "m11_00_Elevator Lever District 3"
+      ]
+    },
+    {
+      "ID": 227052,
+      "Entries": [
+        "m11_00_Elevator Lever Divine Gate"
+      ]
+    },
+    {
+      "ID": 227070,
+      "Entries": [
+        "m11_00_One-Way Door (Single)_District 2_Prison"
+      ]
+    },
+    {
+      "ID": 239001,
+      "Entries": [
+        "m60_00_Double Doors_Underground Labyrinth Entrance"
+      ]
+    },
+    {
+      "ID": 239020,
+      "Entries": [
+        "m12_00_Lever_Underground Labyrinth Floodgate Elevator"
+      ]
+    },
+    {
+      "ID": 239021,
+      "Entries": [
+        "m60_00_Lever_Underground Labyrinth Entrance"
+      ]
+    },
+    {
+      "ID": 1239021,
+      "Entries": [
+        "m60_00_Lever_Underground Labyrinth Plains Elevator"
+      ]
+    },
+    {
+      "ID": 257002,
+      "Entries": [
+        "m14_00_Elevator Lever"
+      ]
+    },
+    {
+      "ID": 257013,
+      "Entries": [
+        "m14_00_One-Way Door (Single)_Garden Stairs Room"
+      ]
+    },
+    {
+      "ID": 257016,
+      "Entries": [
+        "m14_00_Double Doors_Boss Room Entrance"
+      ]
+    },
+    {
+      "ID": 257018,
+      "Entries": [
+        "m14_00_One-Way Door (Both)"
+      ]
+    },
+    {
+      "ID": 267023,
+      "Entries": [
+        "m15_00 Elevator Lever"
+      ]
+    },
+    {
+      "ID": 267038,
+      "Entries": [
+        "m15_00 Elevator Lever"
+      ]
+    },
+    {
+      "ID": 277000,
+      "Entries": [
+        "m16_00_Elevator Lever_Execution Ground etc."
+      ]
+    },
+    {
+      "ID": 277009,
+      "Entries": [
+        "m16_00_One-Way Door (Lift)_Prison"
+      ]
+    },
+    {
+      "ID": 277010,
+      "Entries": [
+        "m16_00_One-Way Door (Direction)_Castle Tower"
+      ]
+    },
+    {
+      "ID": 277013,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Manor Entrance"
+      ]
+    },
+    {
+      "ID": 277014,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Throne"
+      ]
+    },
+    {
+      "ID": 277015,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Monastery"
+      ]
+    },
+    {
+      "ID": 277016,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Manor Exit"
+      ]
+    },
+    {
+      "ID": 277017,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Annex Entrance"
+      ]
+    },
+    {
+      "ID": 277018,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Annex Guest Room"
+      ]
+    },
+    {
+      "ID": 1277018,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Annex Guest Room"
+      ]
+    },
+    {
+      "ID": 2277018,
+      "Entries": [
+        "m16_00_One-Way Door (Both)_Annex Guest Room"
+      ]
+    },
+    {
+      "ID": 277021,
+      "Entries": [
+        "m16_00_Elevator Lever_Inside Cathedral"
+      ]
+    },
+    {
+      "ID": 277081,
+      "Entries": [
+        "m16_00_Lever_Lava Great Bridge"
+      ]
+    },
+    {
+      "ID": 300004,
+      "Entries": [
+        "c4450_Walking Mausoleum Door"
+      ]
+    },
+    {
+      "ID": 300005,
+      "Entries": [
+        "c4450_Walking Mausoleum Treasure"
+      ]
+    },
+    {
+      "ID": 400655,
+      "Entries": [
+        "Colosseum Entrance Door"
+      ]
+    },
+    {
+      "ID": 300300,
+      "Entries": [
+        "m30_00_Door_Mausoleum Shortcut"
+      ]
+    },
+    {
+      "ID": 300310,
+      "Entries": [
+        "m30_00_Door_Castle Wall Shortcut"
+      ]
+    },
+    {
+      "ID": 300311,
+      "Entries": [
+        "m30_00_Door_Castle Wall Shortcut"
+      ]
+    },
+    {
+      "ID": 300312,
+      "Entries": [
+        "m30_00_Door_Mausoleum Shortcut"
+      ]
+    },
+    {
+      "ID": 300320,
+      "Entries": [
+        "m30_01_Door_Old Garden Building"
+      ]
+    },
+    {
+      "ID": 300371,
+      "Entries": [
+        "m30_00_Door_Mausoleum Exit Door"
+      ]
+    },
+    {
+      "ID": 300500,
+      "Entries": [
+        "m30_00_Lever_Mausoleum Front Elevator"
+      ]
+    },
+    {
+      "ID": 300510,
+      "Entries": [
+        "m30_00_Lever_Castle Wall Elevator"
+      ]
+    },
+    {
+      "ID": 304873,
+      "Entries": [
+        "m30_01_Lever_Great Hall Elevator"
+      ]
+    },
+    {
+      "ID": 302420,
+      "Entries": [
+        "m30_02_Lever_Archive Elevator"
+      ]
+    },
+    {
+      "ID": 314027,
+      "Entries": [
+        "m31_00_Door_Before Boss Room"
+      ]
+    },
+    {
+      "ID": 324012,
+      "Entries": [
+        "m32_00 Lever_Great Bell"
+      ]
+    },
+    {
+      "ID": 324051,
+      "Entries": [
+        "m32_00 Lever_Bridge Elevator"
+      ]
+    },
+    {
+      "ID": 331312,
+      "Entries": [
+        "m33_00 Lever Poison Swamp Forest Elevator"
+      ]
+    },
+    {
+      "ID": 331321,
+      "Entries": [
+        "m33_00 Double Doors Before Boss"
+      ]
+    },
+    {
+      "ID": 350003,
+      "Entries": [
+        "m35_00 Lever_Elevator"
+      ]
+    },
+    {
+      "ID": 350005,
+      "Entries": [
+        "m35_00 Large Door_Both Sides of Cathedral"
+      ]
+    },
+    {
+      "ID": 350021,
+      "Entries": [
+        "m35_00 Lever_Shutter"
+      ]
+    },
+    {
+      "ID": 350206,
+      "Entries": [
+        "m35_00 Large Door_Cathedral Main Gate"
+      ]
+    },
+    {
+      "ID": 351000,
+      "Entries": [
+        "m35_00 Double Doors"
+      ]
+    },
+    {
+      "ID": 360320,
+      "Entries": [
+        "m36_00 Double Doors Before Mid-Boss"
+      ]
+    },
+    {
+      "ID": 360330,
+      "Entries": [
+        "m36_00 Double Doors Shortcut"
+      ]
+    },
+    {
+      "ID": 370301,
+      "Entries": [
+        "m37_00_Door_Landmark Church Front Plaza"
+      ]
+    },
+    {
+      "ID": 370502,
+      "Entries": [
+        "m37_00_Lever"
+      ]
+    },
+    {
+      "ID": 390301,
+      "Entries": [
+        "m39_00 Shortcut Door"
+      ]
+    },
+    {
+      "ID": 394051,
+      "Entries": [
+        "m39_00_Dungeon Shortcut Elevator"
+      ]
+    },
+    {
+      "ID": 394027,
+      "Entries": [
+        "m39_00_Underground Prison Door"
+      ]
+    },
+    {
+      "ID": 394028,
+      "Entries": [
+        "m39_01_Dungeon Shortcut Door"
+      ]
+    },
+    {
+      "ID": 400340,
+      "Entries": [
+        "m40_00_Final Boss Room Door"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Default"
+      ]
+    },
+    {
+      "ID": 1227050,
+      "Entries": [
+        "m11_00_Castle Gate Release Lever District 1"
+      ]
+    },
+    {
+      "ID": 1300311,
+      "Entries": [
+        "m30_00_Door_Castle Wall Shortcut 1"
+      ]
+    },
+    {
+      "ID": 2300311,
+      "Entries": [
+        "m30_00_Door_Castle Wall Shortcut 2"
+      ]
+    },
+    {
+      "ID": 90000,
+      "Entries": [
+        "GR_For Testing_Generic Door (Double-Opening)"
+      ]
+    },
+    {
+      "ID": 90001,
+      "Entries": [
+        "GR_For Testing_Locked Door (Double-Opening)"
+      ]
+    },
+    {
+      "ID": 90002,
+      "Entries": [
+        "GR_For Testing_Inner Lock Door"
+      ]
+    },
+    {
+      "ID": 90010,
+      "Entries": [
+        "GR_For Testing_Generic Door (Single-Opening)"
+      ]
+    },
+    {
+      "ID": 90011,
+      "Entries": [
+        "GR_For Testing_Locked Door (Single-Opening)"
+      ]
+    },
+    {
+      "ID": 90012,
+      "Entries": [
+        "GR_For Testing_Inner Lock Door (Single-Opening)"
+      ]
+    },
+    {
+      "ID": 90013,
+      "Entries": [
+        "GR_For Testing_Playable Operation Check A"
+      ]
+    },
+    {
+      "ID": 90014,
+      "Entries": [
+        "GR_For Testing_Playable Operation Check B"
+      ]
+    },
+    {
+      "ID": 90015,
+      "Entries": [
+        "GR_For Testing_Playable Operation Check B"
+      ]
+    },
+    {
+      "ID": 90016,
+      "Entries": [
+        "GR_For Testing_For Hanging Event Support"
+      ]
+    },
+    {
+      "ID": 90017,
+      "Entries": [
+        "GR_For Testing_For Plant Gathering Verification"
+      ]
+    },
+    {
+      "ID": 90018,
+      "Entries": [
+        "GR_For Testing_Ruins Gargoyle Statue for Presentation"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "m70_50_50_Camp_Wyvern Summon"
+      ]
+    },
+    {
+      "ID": 100001,
+      "Entries": [
+        "m60_00__World Fragment"
+      ]
+    },
+    {
+      "ID": 100002,
+      "Entries": [
+        "m60_00__Spring of Recovery_Test"
+      ]
+    }
+  ]
+}

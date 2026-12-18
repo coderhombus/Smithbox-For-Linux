@@ -1,17 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Drawing;
 using System.Numerics;
 
 namespace SoulsFormats
 {
     /// <summary>
-    /// Point light sources in a map, used in BB, DS3, and Sekiro.
+    /// Point light sources in a map, used in BB, DS3, Sekiro and ER.
     /// </summary>
     public class BTL : SoulsFile<BTL>
     {
         /// <summary>
-        /// Indicates the version, probably.
+        /// Format version. ER picks the light record size from it (15: 0xF0, 13 and up: 0xE8, 8 to 12: 0xD8,
+        /// 1 to 7: 0xC8, 0: 0x88) and gates some fields on it (<see cref="Light.AntiExposureRate"/> from 16,
+        /// <see cref="Light.ShadowSpecLevel"/> at 18, <see cref="Light.UnkE5"/> at 19). Sekiro, NR and AC6 use the same
+        /// table. DS3 (1 to 6) reads 0xC8 records, and 0x88 below version 1.
         /// </summary>
         public int Version { get; set; }
 
@@ -36,6 +38,7 @@ namespace SoulsFormats
         public BTL()
         {
             Version = 16;
+            LightSize = 0xE8;
             LongOffsets = true;
             Lights = new List<Light>();
         }
@@ -80,19 +83,27 @@ namespace SoulsFormats
             bw.WritePattern(0x24, 0x00);
 
             long namesStart = bw.Position;
+            long WriteName(string name)
+            {
+                long offset = bw.Position - namesStart;
+                bw.WriteUTF16(name, true);
+                if (offset % 0x10 != 0)
+                    bw.WritePattern((int)(0x10 - (offset % 0x10)), 0x00);
+                return offset;
+            }
+
             var nameOffsets = new List<long>(Lights.Count);
             foreach (Light entry in Lights)
-            {
-                long nameOffset = bw.Position - namesStart;
-                nameOffsets.Add(nameOffset);
-                bw.WriteUTF16(entry.Name, true);
-                if (nameOffset % 0x10 != 0)
-                    bw.WritePattern((int)(0x10 - (nameOffset % 0x10)), 0x00);
-            }
+                nameOffsets.Add(WriteName(entry.Name));
+
+            // Projection texture names follow the light names; 0 means none (always the case in retail files)
+            var textureOffsets = new List<long>(Lights.Count);
+            foreach (Light entry in Lights)
+                textureOffsets.Add(string.IsNullOrEmpty(entry.ProjectionTextureName) ? 0 : WriteName(entry.ProjectionTextureName));
 
             bw.FillInt32("NamesLength", (int)(bw.Position - namesStart));
             for (int i = 0; i < Lights.Count; i++)
-                Lights[i].Write(bw, nameOffsets[i], LightSize);
+                Lights[i].Write(bw, nameOffsets[i], textureOffsets[i], LightSize);
         }
 
         /// <summary>
@@ -137,41 +148,15 @@ namespace SoulsFormats
             public Vector3 Position { get; set; }
 
             /// <summary>
-            /// Rotation of a spot light.
+            /// Rotation of a spot light, in radians.
             /// </summary>
             [RotationRadians]
             public Vector3 Rotation { get; set; }
 
             /// <summary>
-            /// Distance the light shines.
+            /// Distance the light shines. Far plane of a spot light or radius of a point light.
             /// </summary>
             public float Radius { get; set; }
-
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public float Sharpness { get; set; }
-
-            /// <summary>
-            /// Distance from start before light appears.
-            /// </summary>
-            public float LightStartCutoff { get; set; }
-
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public bool ShadowModelCullFlip { get; set; }
-
-            /// <summary>
-            /// Distance required for a light to transition into view. 0 = always enabled.
-            /// </summary>
-            public float EnableDist { get; set; }
-
-            /// <summary>
-            /// Unknown; 4 bytes.
-            /// Affects if a light appears normally, but details are unknown.
-            /// </summary>
-            public byte[] EnableState_UnkC0 { get; set; }
 
             /// <summary>
             /// Color of the light on diffuse surfaces.
@@ -222,19 +207,19 @@ namespace SoulsFormats
             public float FlickerBrightnessMult { get; set; }
 
             /// <summary>
-            /// Stretches the spot light beam.
+            /// Vertical FoV of a spot light. Identical to <see cref="HorizontalFov"/> when set to 0.
             /// </summary>
-            public float Width { get; set; }
+            public float VerticalFov { get; set; }
 
             /// <summary>
-            /// Distance at which spot light beam starts.
+            /// Horizontal FoV of a spot light. Identical to <see cref="VerticalFov"/> when set to 0.
             /// </summary>
-            public float NearClip { get; set; }
+            public float HorizontalFov { get; set; }
 
             /// <summary>
-            /// Tightness of the spot light beam.
+            /// Near plane of a spot light. Defaults to <see cref="Radius"/>/100 when set to 0.
             /// </summary>
-            public float ConeAngle { get; set; }
+            public float NearDistance { get; set; }
 
             /// <summary>
             /// Referenced by map events. Only used in DS2.
@@ -242,153 +227,237 @@ namespace SoulsFormats
             public int EventID { get; set; }
 
             /// <summary>
-            /// Unknown; not present before Sekiro.
+            /// Strength of the light passing through translucent and thin surfaces.
             /// </summary>
-            public float VolumeDensity { get; set; }
+            public float TranslucencyIntensity { get; set; }
+
+            /// <summary>
+            /// Exponent of the light passing through translucent surfaces, at least 0.01.
+            /// </summary>
+            public float TranslucencyPower { get; set; }
+
+            /// <summary>
+            /// Depth bias of the light's shadow map in the range of [-7, 7). Offsets the depth of shadows cast
+            /// by this light.
+            /// </summary>
+            public sbyte ShadowDepthBias { get; set; }
+
+            /// <summary>
+            /// Unknown. Likely inverts the face culling test for the shadow pass.
+            /// </summary>
+            public bool ShadowModelCullFlip { get; set; }
+
+            /// <summary>
+            /// Radius of the light source.
+            /// </summary>
+            public float SourceRadius { get; set; }
+
+            /// <summary>
+            /// How dark the light's shadow is in range of [0, 1). Higher values draw darker shadows.
+            /// </summary>
+            public float ShadowIntensity { get; set; }
+
+            /// <summary>
+            /// Controls whether this light contributes to baked lighting.
+            /// </summary>
+            public bool BakesIrradianceVolumeDirect { get; set; }
+
+            /// <summary>
+            /// Controls whether this light contributes to baked indirect lighting.
+            /// </summary>
+            public bool BakesIrradianceVolumeIndirect { get; set; }
+
+            /// <summary>
+            /// Unknown. Named "Shadow Cache" in debug menu.
+            /// </summary>
+            public bool CachesShadow { get; set; }
 
             /// <summary>
             /// Unknown.
+            /// </summary>
+            public bool BakesShadow { get; set; }
+
+            /// <summary>
+            /// Distance from the camera this light is shown within. 0 = always shown.
+            /// </summary>
+            public float ViewDistance { get; set; }
+
+            /// <summary>
+            /// Unknown. Likely scales the light baked into the irradiance volume's direct light. Not present before Sekiro.
+            /// </summary>
+            public float IrradianceVolumeDirectScale { get; set; }
+
+            /// <summary>
+            /// Unknown. Likely scales the light baked into the irradiance volume's indirect light. Not present before Sekiro.
+            /// </summary>
+            public float IrradianceVolumeIndirectScale { get; set; }
+
+            /// <summary>
+            /// Scales the diffuse color in volumetric fog. Not present before Sekiro.
+            /// </summary>
+            public float ScatteringScale { get; set; }
+
+            /// <summary>
+            /// Unknown. Not present before Sekiro.
+            /// </summary>
+            public float ScatteringFlickerInfluence { get; set; }
+
+            /// <summary>
+            /// Scattering anisotropy in volumetric fog, -1 to 1. Not present before Sekiro.
+            /// <see href="https://bartwronski.com/wp-content/uploads/2014/08/bwronski_volumetric_fog_siggraph2014.pdf"/>
+            /// </summary>
+            public float ScatteringG { get; set; }
+
+            /// <summary>
+            /// Whether <see cref="ScatteringG"/> replaces the fog's own anisotropy for this light. Not present before Sekiro.
+            /// </summary>
+            public bool OverridesScatteringG { get; set; }
+
+            /// <summary>
+            /// Unknown; not present before Sekiro.
+            /// </summary>
+            public float AntiExposureRate { get; set; }
+
+            /// <summary>
+            /// The lowest shadow quality level this light casts shadows at. Not present before Sekiro.
+            /// Only read in version 18 (ER, AC6); always 1 or 5 there, 0 in Sekiro's version 16.
+            /// </summary>
+            public byte ShadowSpecLevel { get; set; }
+
+            /// <summary>
+            /// Unknown. Only read in version 19 (NR), as a signed byte copied into the runtime light next to
+            /// <see cref="ShadowSpecLevel"/>. Always 0 in retail files.
+            /// </summary>
+            public sbyte UnkE5 { get; set; }
+
+            /// <summary>
+            /// Whether <see cref="ProjectionTextureName"/> is used. Spot lights only; the game ignores the name when
+            /// this is false. Never set in retail files.
+            /// </summary>
+            public bool UsesProjectionTexture { get; set; }
+
+            /// <summary>
+            /// Name of a texture projected by a spot light. The game looks it up by name and uses a default one while
+            /// it isn't loaded. In DS3 a spot light with one is drawn as a separate light kind (0x69, or 0x70 with
+            /// <see cref="LightingModel"/> 1). Stored in the names block. Never set in retail files.
+            /// </summary>
+            public string ProjectionTextureName { get; set; }
+
+            /// <summary>
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always true in retail files.
             /// </summary>
             public bool Unk1C { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6. Spot lights only in DS3 (2 to 70); always 0 in Sekiro, ER, NR and AC6.
             /// </summary>
             public float Unk30 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6. 2 on spot lights and 0 on other lights in every game from DS3 on.
             /// </summary>
             public float Unk34 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always 4 from Sekiro on (DS3: 4, 2, or 0 on directional lights).
             /// </summary>
             public int Unk50 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6. Usually 0; when set it is nearly always less than <see cref="Radius"/>.
             /// </summary>
             public float Unk54 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always -1 (DS3: 0 on directional lights).
             /// </summary>
             public int Unk5C { get; set; }
 
             /// <summary>
-            /// Unknown; 4 bytes.
+            /// Unknown; 4 bytes. Not read by DS3, Sekiro, ER, NR or AC6; always 00 00 00 01 (DS3: FF FF FF 01 on directional lights).
             /// </summary>
             public byte[] Unk64 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always 0 from Sekiro on.
             /// </summary>
             public float Unk68 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always 0 from Sekiro on (DS3: 1 on directional lights).
             /// </summary>
             public float Unk70 { get; set; }
 
-            
             /// <summary>
-            /// Unknown; 4 bytes.
+            /// Unknown; 4 bytes. Not read by DS3, Sekiro, ER, NR or AC6; always 0.
             /// </summary>
             public byte[] Unk84 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always 0.
             /// </summary>
             public float Unk88 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Not read by DS3, Sekiro, ER, NR or AC6; always 0.
             /// </summary>
             public float Unk90 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Which of two banks of light kinds the light is drawn with: 0 = standard, 1 = second bank (probably the
+            /// legacy lighting path). DS3 and Sekiro read it; at 1 the light's draw kind moves 7 up (point 0x65 → 0x6C,
+            /// spot 0x67 → 0x6E), and each bank has its own enable toggle in the lighting system. ER, NR and AC6 don't
+            /// read it and have no "Legacy" light shaders. Usually 1 in DS3, always 0 from Sekiro on.
             /// </summary>
-            public float Unk98 { get; set; }
-            
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public byte UnkA0 { get; set; }
+            public byte LightingModel { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. When nonzero, sets a bit of the runtime light's mask: 0x10 in DS3 (version 5 and up), 0x80 in
+            /// Sekiro, ER, NR and AC6 (the mask is 0x1 otherwise). Rare in ER; common in Sekiro, DS3 and AC6.
             /// </summary>
             public byte UnkA1 { get; set; }
 
             /// <summary>
-            /// Unknown.
-            /// </summary>
-            public byte UnkA2 { get; set; }
-            
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public float UnkAC { get; set; }
-            
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public float UnkC8 { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public float UnkCC { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public float UnkD4 { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public float UnkD8 { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public int UnkDC { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public float UnkE0 { get; set; }
-
-            /// <summary>
-            /// Unknown; not present before Sekiro.
-            /// </summary>
-            public int UnkE4 { get; set; }
-
-            /// <summary>
-            /// Unknown; only present in version 15 BTLs in ER (of which there are only 2).
+            /// Unknown. Only present in version 15 BTLs (2 files in ER); not read by ER.
             /// </summary>
             public int UnkE8 { get; set; }
 
             /// <summary>
-            /// Unknown; only present in version 15 BTLs in ER (of which there are only 2).
+            /// Unknown. Only present in version 15 BTLs (2 files in ER); not read by ER.
             /// </summary>
-            public int UnkEB { get; set; }
+            public int UnkEC { get; set; }
+
+            // The 16-byte unique ID at the start of the record, which ER copies into the runtime light. All four parts
+            // are stored big-endian, so their hex reads in the same order as the file bytes.
 
             /// <summary>
-            /// Unknown.
+            /// Unique ID, bytes 0-3: when the light was created, as a Unix time in seconds.
             /// </summary>
-            public byte[] Unk00 { get; private set; }
+            public uint UniqueIdTime { get; set; }
+
+            /// <summary>
+            /// Unique ID, bytes 4-7. Meaning unknown; looks random.
+            /// </summary>
+            public uint UniqueIdPart1 { get; set; }
+
+            /// <summary>
+            /// Unique ID, bytes 8-11. Meaning unknown; looks random.
+            /// </summary>
+            public uint UniqueIdPart2 { get; set; }
+
+            /// <summary>
+            /// Unique ID, bytes 12-15. Meaning unknown; looks random.
+            /// </summary>
+            public uint UniqueIdPart3 { get; set; }
 
             /// <summary>
             /// Creates a Light with default values.
             /// </summary>
             public Light()
             {
-                Unk00 = new byte[16];
+                RegenerateUniqueId();
                 Name = "";
+                ProjectionTextureName = "";
                 Unk1C = true;
                 DiffuseColor = Color.White;
                 DiffusePower = 1;
@@ -402,14 +471,13 @@ namespace SoulsFormats
                 FlickerBrightnessMult = 1;
                 EventID = -1;
                 Unk84 = new byte[4];
-                Unk98 = 1;
-                NearClip = 1;
-                UnkA0 = 1;
+                TranslucencyIntensity = 1;
+                TranslucencyPower = 1;
+                LightingModel = 0;
                 UnkA1 = 0;
-                UnkA2 = 2;
+                ShadowDepthBias = 2;
                 ShadowModelCullFlip = true;
-                Sharpness = 1;
-                EnableState_UnkC0 = new byte[4];
+                SourceRadius = 1;
             }
 
             /// <summary>
@@ -418,16 +486,30 @@ namespace SoulsFormats
             public Light Clone()
             {
                 var clone = (Light)MemberwiseClone();
-                clone.Unk00 = (byte[])Unk00.Clone();
                 clone.Unk64 = (byte[])Unk64.Clone();
                 clone.Unk84 = (byte[])Unk84.Clone();
-                clone.EnableState_UnkC0 = (byte[])EnableState_UnkC0.Clone();
                 return clone;
+            }
+
+            /// <summary>
+            /// Gives this light a new unique ID, as a light created now would get: the current time and three random parts.
+            /// </summary>
+            public void RegenerateUniqueId()
+            {
+                UniqueIdTime = (uint)System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                UniqueIdPart1 = (uint)System.Random.Shared.NextInt64(0, 1L << 32);
+                UniqueIdPart2 = (uint)System.Random.Shared.NextInt64(0, 1L << 32);
+                UniqueIdPart3 = (uint)System.Random.Shared.NextInt64(0, 1L << 32);
             }
 
             internal Light(BinaryReaderEx br, long namesStart, int lightSize)
             {
-                Unk00 = br.ReadBytes(16);
+                br.BigEndian = true;
+                UniqueIdTime = br.ReadUInt32();
+                UniqueIdPart1 = br.ReadUInt32();
+                UniqueIdPart2 = br.ReadUInt32();
+                UniqueIdPart3 = br.ReadUInt32();
+                br.BigEndian = false;
                 Name = br.GetUTF16(namesStart + br.ReadVarint());
                 Type = br.ReadEnum32<LightType>();
                 Unk1C = br.ReadBoolean();
@@ -436,7 +518,7 @@ namespace SoulsFormats
                 SpecularColor = ReadRGB(br);
                 CastShadows = br.ReadBoolean();
                 SpecularPower = br.ReadSingle();
-                ConeAngle = br.ReadSingle();
+                VerticalFov = br.ReadSingle();
                 Unk30 = br.ReadSingle();
                 Unk34 = br.ReadSingle();
                 Position = br.ReadVector3();
@@ -459,45 +541,60 @@ namespace SoulsFormats
                 br.AssertInt32(0);
                 Unk90 = br.ReadSingle();
                 br.AssertInt32(0);
-                Unk98 = br.ReadSingle();
-                NearClip = br.ReadSingle();
-                UnkA0 = br.ReadByte();
+                TranslucencyIntensity = br.ReadSingle();
+                TranslucencyPower = br.ReadSingle();
+                LightingModel = br.ReadByte();
                 UnkA1 = br.ReadByte();
-                UnkA2 = br.ReadByte();
+                ShadowDepthBias = br.ReadSByte();
                 ShadowModelCullFlip = br.ReadBoolean();
-                Sharpness = br.ReadSingle();
-                br.AssertInt32(0);
-                UnkAC = br.ReadSingle();
-                br.AssertVarint(0);
-                Width = br.ReadSingle();
-                LightStartCutoff = br.ReadSingle();
-                EnableState_UnkC0 = br.ReadBytes(4);
-                EnableDist = br.ReadSingle();
+                SourceRadius = br.ReadSingle();
+                UsesProjectionTexture = br.ReadBoolean();
+                br.AssertByte(0);
+                br.AssertInt16(0);
+                ShadowIntensity = br.ReadSingle();
+                // Offset into the names block, like the name; kept even when the flag is off so it round-trips
+                long textureOffset = br.ReadVarint();
+                ProjectionTextureName = textureOffset != 0 ? br.GetUTF16(namesStart + textureOffset) : "";
+                HorizontalFov = br.ReadSingle();
+                NearDistance = br.ReadSingle();
+                BakesIrradianceVolumeDirect = br.ReadBoolean();
+                BakesIrradianceVolumeIndirect = br.ReadBoolean();
+                CachesShadow = br.ReadBoolean();
+                BakesShadow = br.ReadBoolean();
+                ViewDistance = br.ReadSingle();
 
                 // Variable light sizes start here
 
                 if (lightSize > 0xC8)
                 {
-                    UnkC8 = br.ReadSingle();
-                    UnkCC = br.ReadSingle();
-                    VolumeDensity = br.ReadSingle();
-                    UnkD4 = br.ReadSingle();
-                    UnkD8 = br.ReadSingle();
-                    UnkDC = br.ReadInt32();
-                    UnkE0 = br.ReadSingle();
-                    UnkE4 = br.ReadInt32();
+                    IrradianceVolumeDirectScale = br.ReadSingle();
+                    IrradianceVolumeIndirectScale = br.ReadSingle();
+                    ScatteringScale = br.ReadSingle();
+                    ScatteringFlickerInfluence = br.ReadSingle();
+                    ScatteringG = br.ReadSingle();
+                    // Asserted so a value other than 0/1 fails loudly instead of being lost on save
+                    OverridesScatteringG = br.AssertInt32([0, 1]) == 1;
+                    AntiExposureRate = br.ReadSingle();
+                    ShadowSpecLevel = br.ReadByte();
+                    UnkE5 = br.ReadSByte();
+                    br.AssertInt16(0);
                 }
 
                 if (lightSize > 0xE8)
                 {
                     UnkE8 = br.ReadInt32();
-                    UnkEB = br.ReadInt32();
+                    UnkEC = br.ReadInt32();
                 }
             }
 
-            internal void Write(BinaryWriterEx bw, long nameOffset, int lightSize)
+            internal void Write(BinaryWriterEx bw, long nameOffset, long textureOffset, int lightSize)
             {
-                bw.WriteBytes(Unk00);
+                bw.BigEndian = true;
+                bw.WriteUInt32(UniqueIdTime);
+                bw.WriteUInt32(UniqueIdPart1);
+                bw.WriteUInt32(UniqueIdPart2);
+                bw.WriteUInt32(UniqueIdPart3);
+                bw.BigEndian = false;
                 bw.WriteVarint(nameOffset);
                 bw.WriteUInt32((uint)Type);
                 bw.WriteBoolean(Unk1C);
@@ -506,7 +603,7 @@ namespace SoulsFormats
                 WriteRGB(bw, SpecularColor);
                 bw.WriteBoolean(CastShadows);
                 bw.WriteSingle(SpecularPower);
-                bw.WriteSingle(ConeAngle);
+                bw.WriteSingle(VerticalFov);
                 bw.WriteSingle(Unk30);
                 bw.WriteSingle(Unk34);
                 bw.WriteVector3(Position);
@@ -529,41 +626,47 @@ namespace SoulsFormats
                 bw.WriteInt32(0);
                 bw.WriteSingle(Unk90);
                 bw.WriteInt32(0);
-                bw.WriteSingle(Unk98);
-                bw.WriteSingle(NearClip);
-                bw.WriteByte(UnkA0);
+                bw.WriteSingle(TranslucencyIntensity);
+                bw.WriteSingle(TranslucencyPower);
+                bw.WriteByte(LightingModel);
                 bw.WriteByte(UnkA1);
-                bw.WriteByte(UnkA2);
+                bw.WriteSByte(ShadowDepthBias);
                 bw.WriteBoolean(ShadowModelCullFlip);
-                bw.WriteSingle(Sharpness);
-                bw.WriteInt32(0);
-                bw.WriteSingle(UnkAC);
-                bw.WriteVarint(0);
-                bw.WriteSingle(Width);
-                bw.WriteSingle(LightStartCutoff);
-                bw.WriteBytes(EnableState_UnkC0);
-                bw.WriteSingle(EnableDist);
+                bw.WriteSingle(SourceRadius);
+                bw.WriteBoolean(UsesProjectionTexture);
+                bw.WriteByte(0);
+                bw.WriteInt16(0);
+                bw.WriteSingle(ShadowIntensity);
+                bw.WriteVarint(textureOffset);
+                bw.WriteSingle(HorizontalFov);
+                bw.WriteSingle(NearDistance);
+                bw.WriteBoolean(BakesIrradianceVolumeDirect);
+                bw.WriteBoolean(BakesIrradianceVolumeIndirect);
+                bw.WriteBoolean(CachesShadow);
+                bw.WriteBoolean(BakesShadow);
+                bw.WriteSingle(ViewDistance);
 
                 // Variable light sizes start here
 
                 if (lightSize > 0xC8)
                 {
-                    bw.WriteSingle(UnkC8);
-                    bw.WriteSingle(UnkCC);
-                    bw.WriteSingle(VolumeDensity);
-                    bw.WriteSingle(UnkD4);
-                    bw.WriteSingle(UnkD8);
-                    bw.WriteInt32(UnkDC);
-                    bw.WriteSingle(UnkE0);
-                    bw.WriteInt32(UnkE4);
+                    bw.WriteSingle(IrradianceVolumeDirectScale);
+                    bw.WriteSingle(IrradianceVolumeIndirectScale);
+                    bw.WriteSingle(ScatteringScale);
+                    bw.WriteSingle(ScatteringFlickerInfluence);
+                    bw.WriteSingle(ScatteringG);
+                    bw.WriteInt32(OverridesScatteringG ? 1 : 0);
+                    bw.WriteSingle(AntiExposureRate);
+                    bw.WriteByte(ShadowSpecLevel);
+                    bw.WriteSByte(UnkE5);
+                    bw.WriteInt16(0);
                 }
 
                 if (lightSize > 0xE8)
                 {
                     bw.WriteInt32(UnkE8);
-                    bw.WriteInt32(UnkEB);
+                    bw.WriteInt32(UnkEC);
                 }
-
             }
 
             /// <summary>

@@ -1,0 +1,101 @@
+{
+  "Name": "ClearCountCorrectParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Cycle 1 (Unused)"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Cycle 2"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Cycle 3"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Cycle 4"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Cycle 5"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Cycle 6"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Cycle 7"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "Cycle 8 Onward"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "DLC First Cycle_Cycle 1 (Unused)"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "DLC First Cycle_Cycle 2"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "DLC First Cycle_Cycle 3"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "DLC First Cycle_Cycle 4"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "DLC First Cycle_Cycle 5"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "DLC First Cycle_Cycle 6"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "DLC First Cycle_Cycle 7"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "DLC First Cycle_Cycle 8 Onward"
+      ]
+    }
+  ]
+}

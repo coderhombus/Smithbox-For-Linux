@@ -1,14 +1,16 @@
 using Hexa.NET.ImGui;
-using Octokit;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.GparamEditor;
+using StudioCore.Renderer;
 using StudioCore.Utilities;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -24,9 +26,17 @@ public class PrefabTool
     public string Prefab_EditName = "";
     public string Prefab_EditFlags = "";
     
-    public (string, ObjectContainer) TargetMap = ("None", null);
+    // Follows the active map unless another is picked
+    public (string, ObjectContainer) TargetMap = MapTargetPicker.ActiveMap;
 
-    public PrefabTool(MapEditorView view, ProjectEntry project) 
+    // How long an import may hold up each frame
+    private static readonly TimeSpan ImportFrameBudget = TimeSpan.FromMilliseconds(20);
+
+    private record PrefabImport(string Name, string ProgressName, MapContainer Map, Task<EntAddAction> Prepare);
+
+    private PrefabImport ActiveImport;
+
+    public PrefabTool(MapEditorView view, ProjectEntry project)
     { 
         View = view;
         Project = project;
@@ -75,76 +85,65 @@ public class PrefabTool
         GUI.WrappedText("Use this to import a set of pre-defined map objects into the target loaded map.");
 
         GUI.Spacer();
-        GUI.SimpleHeader("Target Map", "The target map to duplicate the current selection to.");
+        GUI.SimpleHeader("Target Map", "The map to import the prefab into.");
 
-        GUI.SetInputWidth();
-        if (ImGui.BeginCombo("##targetMapSelect", TargetMap.Item1))
-        {
-            foreach (var entry in Project.Handler.MapData.PrimaryBank.Maps)
-            {
-                var map = entry.Value.MapContainer;
-
-                if (map == null)
-                    continue;
-
-                var mapID = entry.Key.Filename;
-                var mapName = AliasHelper.GetMapNameAlias(View.Project, mapID);
-                var displayName = $"{mapID}: {mapName}";
-
-                if (ImGui.Selectable(displayName, TargetMap.Item1 == mapID))
-                {
-                    TargetMap = (mapID, map);
-                }
-            }
-
-            ImGui.EndCombo();
-        }
+        MapTargetPicker.Display(View, "targetMapSelect", ref TargetMap);
 
         GUI.Spacer();
         GUI.SimpleHeader("Options", "");
 
-        ImGui.Checkbox("Override import name##prefabOverrideImportName", ref CFG.Current.Prefab_ApplyOverrideName);
+        ImGui.Checkbox("Override import name##prefabOverrideImportName", ref CFG.Current.MapEditor.Prefab_ApplyOverrideName);
         GUI.Tooltip("Spawned prefab objects will be prepended with this instead of the prefab name");
 
-        if (!CFG.Current.Prefab_ApplyOverrideName)
-            CFG.Current.Prefab_OverrideName = "";
+        if (!CFG.Current.MapEditor.Prefab_ApplyOverrideName)
+            CFG.Current.MapEditor.Prefab_OverrideName = "";
 
-        ImGui.Checkbox("Import on Placement Orb Origin##prefabPlaceAtPlacementOrb", ref CFG.Current.Prefab_PlaceAtPlacementOrb);
+        ImGui.Checkbox("Import on Placement Orb Origin##prefabPlaceAtPlacementOrb", ref CFG.Current.MapEditor.Prefab_PlaceAtPlacementOrb);
         GUI.Tooltip("Spawned prefab objects will be placed at the placement orb origin rather than their original co-ordinates.");
 
-        ImGui.Checkbox("Apply Unique Entity ID##prefabApplyUniqueEntityID", ref CFG.Current.Prefab_ApplyUniqueEntityID);
+        ImGui.Checkbox("Apply Unique Entity ID##prefabApplyUniqueEntityID", ref CFG.Current.MapEditor.Prefab_ApplyUniqueEntityID);
         GUI.Tooltip("Spawned prefab objects will be given unique Entity IDs.");
 
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.AC6 or ProjectType.NR)
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER 
+            or ProjectType.AC6 
+            or ProjectType.NR 
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
-            ImGui.Checkbox("Apply Unique Instance ID##prefabApplyUniqueInstanceID", ref CFG.Current.Prefab_ApplyUniqueInstanceID);
+            ImGui.Checkbox("Apply Unique Instance ID##prefabApplyUniqueInstanceID", ref CFG.Current.MapEditor.Prefab_ApplyUniqueInstanceID);
             GUI.Tooltip("Spawned prefab objects will be given unique Instance IDs.");
         }
 
-        if (View.Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.ER or ProjectType.AC6 or ProjectType.NR)
+        if (View.Project.Descriptor.ProjectType is ProjectType.DS3 
+            or ProjectType.SDT 
+            or ProjectType.ER 
+            or ProjectType.AC6 
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
-            ImGui.Checkbox("Apply Entity Group ID##prefabApplyEntityGroupID", ref CFG.Current.Prefab_ApplySpecificEntityGroupID);
+            ImGui.Checkbox("Apply Entity Group ID##prefabApplyEntityGroupID", ref CFG.Current.MapEditor.Prefab_ApplySpecificEntityGroupID);
 
-            if (!CFG.Current.Prefab_ApplySpecificEntityGroupID)
-                CFG.Current.Prefab_SpecificEntityGroupID = 0;
+            if (!CFG.Current.MapEditor.Prefab_ApplySpecificEntityGroupID)
+                CFG.Current.MapEditor.Prefab_SpecificEntityGroupID = 0;
 
             GUI.Tooltip("Spawned prefab objects will be given this specific Entity Group ID within an empty Entity Group ID slot.");
         }
 
-        if (CFG.Current.Prefab_ApplyOverrideName)
+        if (CFG.Current.MapEditor.Prefab_ApplyOverrideName)
         {
             GUI.Spacer();
             GUI.SimpleHeader("Override Name", "The name to prepend to the imported map object names.");
 
-            GUI.SinglelineTextInput("OverrideName", ref CFG.Current.Prefab_OverrideName);
+            GUI.SinglelineTextInput("OverrideName", ref CFG.Current.MapEditor.Prefab_OverrideName);
         }
 
-        if (CFG.Current.Prefab_ApplySpecificEntityGroupID)
+        if (CFG.Current.MapEditor.Prefab_ApplySpecificEntityGroupID)
         {
             GUI.Spacer();
             GUI.SimpleHeader("Entity Group ID", "The entity group ID to give to the imported map objects.");
 
-            GUI.IntInput("OverrideEntityGroupID", ref CFG.Current.Prefab_SpecificEntityGroupID);
+            GUI.IntInput("OverrideEntityGroupID", ref CFG.Current.MapEditor.Prefab_SpecificEntityGroupID);
         }
 
         GUI.Spacer();
@@ -174,10 +173,10 @@ public class PrefabTool
         GUI.Spacer();
         GUI.SimpleHeader("Options", "");
 
-        ImGui.Checkbox("Retain Entity ID##prefabRetainEntityID", ref CFG.Current.Prefab_IncludeEntityID);
+        ImGui.Checkbox("Retain Entity ID##prefabRetainEntityID", ref CFG.Current.MapEditor.Prefab_IncludeEntityID);
         GUI.Tooltip("Saved objects within a prefab will retain their Entity ID. If false, their Entity ID is set to 0.");
 
-        ImGui.Checkbox("Retain Entity Group IDs##prefabRetainGroupEntityIDs", ref CFG.Current.Prefab_IncludeEntityGroupIDs);
+        ImGui.Checkbox("Retain Entity Group IDs##prefabRetainGroupEntityIDs", ref CFG.Current.MapEditor.Prefab_IncludeEntityGroupIDs);
         GUI.Tooltip("Saved objects within a prefab will retain their Entity Group IDs. If false, their Entity Group IDs will be set to 0.");
 
         GUI.Spacer();
@@ -398,7 +397,9 @@ public class PrefabTool
             return;
         }
 
-        if (TargetMap.Item2 is not MapContainer)
+        var targetMap = View.Selection.ResolveTargetMap(TargetMap);
+
+        if (targetMap == null)
         {
             Smithbox.LogError<PrefabTool>("No loaded map has been selected.");
             return;
@@ -406,40 +407,180 @@ public class PrefabTool
 
         string prefixName = null;
 
-        if (CFG.Current.Prefab_ApplyOverrideName)
+        if (CFG.Current.MapEditor.Prefab_ApplyOverrideName)
         {
-            prefixName = CFG.Current.Prefab_OverrideName;
+            prefixName = CFG.Current.MapEditor.Prefab_OverrideName;
         }
 
-        var loadedPrefab = GetLoadedPrefab(SelectedPrefab.PrefabName);
+        var name = SelectedPrefab.PrefabName;
+        var prefabPath = Path.Join(PrefabUtils.GetPrefabStorageDirectory(View.Project), $"{name}.json");
 
-        if (loadedPrefab != null)
-        {
-            loadedPrefab.ImportToMap(View, TargetMap.Item2 as MapContainer, View.ViewportHandler.ActiveViewport.RenderScene, View.ViewportActionManager, prefixName);
-        }
+        BeginImport(name, prefabPath, targetMap, prefixName);
     }
 
     public void ImportPrefabFromFileAction()
     {
+        // Checked before the file dialog, as an import with no map would fail after picking the file
+        var targetMap = View.Selection.ResolveTargetMap(TargetMap);
+
+        if (targetMap == null)
+        {
+            Smithbox.LogError<PrefabTool>("No loaded map has been selected.");
+            return;
+        }
+
         var dialog = PlatformUtils.Instance.OpenFileDialog("Select JSON", out var path);
 
         if (dialog && path.EndsWith(".json") && Path.Exists(path))
         {
-            var newPrefab = GetLoadedPrefabFromFile(path);
-
             string prefixName = null;
 
-            if (CFG.Current.Prefab_ApplyOverrideName)
+            if (CFG.Current.MapEditor.Prefab_ApplyOverrideName)
             {
-                prefixName = CFG.Current.Prefab_OverrideName;
+                prefixName = CFG.Current.MapEditor.Prefab_OverrideName;
             }
 
-            if (newPrefab != null)
+            BeginImport(Path.GetFileNameWithoutExtension(path), path, targetMap, prefixName);
+        }
+
+    }
+
+    /// <summary>
+    /// Starts an import. The prefab is read on a background thread, and Update then adds its objects
+    /// over several frames, so the viewport keeps drawing and the load panel can show the progress.
+    /// </summary>
+    private void BeginImport(string name, string path, MapContainer targetMap, string prefixName)
+    {
+        if (ActiveImport != null)
+        {
+            Smithbox.LogError<PrefabTool>($"Failed to import prefab {name}: another prefab is being imported.");
+            return;
+        }
+
+        if (targetMap is null)
+        {
+            Smithbox.LogError<PrefabTool>($"Failed to import prefab {name}: Target map is null.");
+            return;
+        }
+
+        var prefab = LoadedPrefabs.GetValueOrDefault(name);
+        var isRead = prefab != null;
+
+        prefab ??= Prefab.New(View);
+
+        if (prefab == null)
+        {
+            Smithbox.Log(this, "Prefabs are not supported for this project type.");
+            return;
+        }
+
+        Vector3? placementOrigin = CFG.Current.MapEditor.Prefab_PlaceAtPlacementOrb ? View.ViewportWindow.GetPlacementPosition() : null;
+
+        var progressName = LOC.Get("MAP_ResourceManager_Prefab_Objects");
+
+        ResourceLoadTracker.BeginSession(name);
+        ResourceLoadTracker.Reserve(progressName);
+
+        var prepare = Task.Run(() =>
+        {
+            if (!isRead && !prefab.ImportJson(path))
+                return null;
+
+            return prefab.CreateImportAction(View, targetMap, placementOrigin, prefixName);
+        });
+
+        ActiveImport = new PrefabImport(name, progressName, targetMap, prepare);
+    }
+
+    /// <summary>
+    /// Advances the current import. Runs once per frame, regardless of whether the tool window is displayed.
+    /// </summary>
+    public void Update()
+    {
+        if (ActiveImport == null || !ActiveImport.Prepare.IsCompleted)
+            return;
+
+        if (ActiveImport.Prepare.Exception != null)
+        {
+            Smithbox.LogError<PrefabTool>($"Failed to import prefab {ActiveImport.Name}.", ActiveImport.Prepare.Exception.GetBaseException());
+            EndImport();
+            return;
+        }
+
+        var action = ActiveImport.Prepare.Result;
+
+        // The error has already been logged if the prefab could not be read
+        if (action == null)
+        {
+            EndImport();
+            return;
+        }
+
+        if (ActiveImport.Map.LoadState is not MapListType.Loaded)
+        {
+            Smithbox.LogError<PrefabTool>($"Failed to import prefab {ActiveImport.Name}: the target map was unloaded.");
+            EndImport();
+            return;
+        }
+
+        // Paused while maps load: it adds objects step by step before its action is recorded, which the edit lock
+        // would otherwise refuse once the objects are in (RemoveView refuses while loading, so FinishImport never
+        // waits here)
+        if (View.ViewportActionManager.IsEditLocked)
+            return;
+
+        // Before the first object goes in: the prefix alone doesn't keep a second import of the same prefab (or one
+        // with an empty prefix) apart from what the map already has, so clashing names are numbered on, with the
+        // references within the prefab following. Done here on the UI thread, where the map can't change under it.
+        if (action.AddedCount == 0)
+        {
+            var renamed = MsbNaming.MakeUniqueWithReferences(
+                action.Entities.Select(e => e.WrappedObject as SoulsFormats.IMsbEntry).ToList(), ActiveImport.Map);
+
+            if (renamed > 0)
             {
-                newPrefab.ImportToMap(View, TargetMap.Item2 as MapContainer, View.ViewportHandler.ActiveViewport.RenderScene, View.ViewportActionManager, prefixName);
+                // The entities cache their names
+                foreach (var entity in action.Entities)
+                {
+                    entity.Name = (entity.WrappedObject as SoulsFormats.IMsbEntry)?.Name ?? entity.Name;
+                }
+
+                Smithbox.Log<PrefabTool>(LOC.Get("MAP_Prefab_Import_Renamed", ActiveImport.Name, renamed));
             }
         }
 
+        var finished = action.ExecuteStep(ImportFrameBudget);
+
+        ResourceLoadTracker.SetTaskProgress(ActiveImport.ProgressName, action.AddedCount, action.TotalCount);
+
+        if (finished)
+        {
+            View.ViewportActionManager.ExecuteAction(action);
+            EndImport();
+        }
+    }
+
+    /// <summary>
+    /// Finishes the current import at once, for when the view is closing and Update would stop being called.
+    /// </summary>
+    public void FinishImport()
+    {
+        if (ActiveImport == null)
+            return;
+
+        ((IAsyncResult)ActiveImport.Prepare).AsyncWaitHandle.WaitOne();
+
+        while (ActiveImport != null)
+        {
+            Update();
+        }
+    }
+
+    private void EndImport()
+    {
+        // The session ending leaves the panel displaying any model loads the import started
+        ResourceLoadTracker.EndSession(ActiveImport.Name);
+        ActiveImport = null;
     }
 
     public void RefreshPrefabList()
@@ -453,7 +594,10 @@ public class PrefabTool
             {
                 Directory.CreateDirectory(prefabDir);
             }
-            catch { }
+            catch
+            {
+                // Checked just below: without the folder there are no prefabs to list
+            }
         }
 
         if (Directory.Exists(prefabDir))

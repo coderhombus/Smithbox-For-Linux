@@ -25,11 +25,30 @@ public class MapContainer : ObjectContainer
     [XmlIgnore]
     private MapEditorView View;
 
+    /// <summary>
+    /// The view that loaded this map. Its entities, render meshes, havok banks and undo history belong to this view.
+    /// </summary>
+    [XmlIgnore]
+    public MapEditorView OwnerView => View;
+
+    /// <summary>
+    /// True if other maps are focused, which leaves this one ghosted.
+    /// </summary>
+    public bool IsOutOfFocus
+    {
+        get
+        {
+            HashSet<MapContainer> focused = View.Project.Handler.MapData.FocusedMaps;
+
+            return focused.Count > 0 && !focused.Contains(this);
+        }
+    }
+
     // This keeps all models that exist when loading a map, so that saves
     // can be byte perfect
     private readonly Dictionary<string, IMsbModel> LoadedModels;
 
-    public MapContentLoadState LoadState = MapContentLoadState.Unloaded;
+    public MapListType LoadState = MapListType.Unloaded;
 
     [XmlIgnore]
     public List<Entity> BTLParents;
@@ -44,13 +63,63 @@ public class MapContainer : ObjectContainer
     public List<Entity> LightProbeParents;
 
     [XmlIgnore]
+    public Entity AssetConfigurationParent = null;
+
+    /// <summary>
+    /// Wraps the whole NVA, which is saved as it is held. Its children are the entries drawn in the viewport
+    /// </summary>
+    [XmlIgnore]
     public Entity NavmeshParent = null;
+
+    /// <summary>
+    /// The nav volume for flying movement (AC6). As for the navmesh, it wraps the whole NVVA
+    /// </summary>
+    [XmlIgnore]
+    public Entity NavVolumeParent = null;
+
+    [XmlIgnore]
+    public Entity MultiPlayerWallParent = null;
+
+    /// <summary>
+    /// The limits of the mission area (AC6). Its children are the areas, and theirs are the edges of each area.
+    /// </summary>
+    [XmlIgnore]
+    public Entity MapLimitParent = null;
+
+    /// <summary>
+    /// The fog volume banks of the map (AC6, ER, NR), one per FVB file. Their children are the volumes.
+    /// </summary>
+    [XmlIgnore]
+    public List<Entity> FogVolumeParents;
 
     public Entity MapOffsetNode { get; set; }
 
-    public List<Entity> Parts;
-    public List<Entity> Events;
-    public List<Entity> Regions;
+    /// <summary>
+    /// The MSB parts, regions and events of the map, in Objects order (the order they are saved in). Built from
+    /// Objects on each read, so objects added, duplicated or deleted after load are included: a stored list missed
+    /// them, as those actions only change Objects. Each read makes a new list, so take a local copy when reading
+    /// one more than once, and add or remove objects through Objects.
+    /// </summary>
+    public List<Entity> Parts => ObjectsOfType(MsbEntityType.Part);
+
+    /// <inheritdoc cref="Parts"/>
+    public List<Entity> Events => ObjectsOfType(MsbEntityType.Event);
+
+    /// <inheritdoc cref="Parts"/>
+    public List<Entity> Regions => ObjectsOfType(MsbEntityType.Region);
+
+    private List<Entity> ObjectsOfType(MsbEntityType type)
+    {
+        var result = new List<Entity>();
+
+        foreach (var obj in Objects)
+        {
+            if (obj is MsbEntity msbEntity && msbEntity.Type == type)
+                result.Add(obj);
+        }
+
+        return result;
+    }
 
     public List<Entity> Models;
     public List<Entity> Layers;
@@ -58,8 +127,124 @@ public class MapContainer : ObjectContainer
 
     public List<Entity> PartPoses;
 
+    /// <summary>
+    /// The MSB this map was loaded from. Saving serializes the entities instead, so this is only for reading the
+    /// entries that have no entity (routes and layers).
+    /// </summary>
+    [XmlIgnore]
+    public IMsb SourceMsb;
+
     [XmlIgnore]
     public LightAtlasResolver LightAtlasResolver;
+
+    /// <summary>
+    /// The files of this map that have been modified since they were last loaded or saved
+    /// </summary>
+    [XmlIgnore]
+    public MapFileType DirtyFiles { get; private set; } = MapFileType.None;
+
+    /// <summary>
+    /// Why the last save of this map failed, or null if it succeeded (or hasn't been saved).
+    /// Shown in the Map List, as an autosave failure opens no dialog.
+    /// </summary>
+    [XmlIgnore]
+    public string SaveError { get; set; }
+
+    /// <summary>
+    /// DS2: whether the map's generator, event and object instance params were loaded as objects. When they
+    /// weren't, saving leaves those param files alone, as writing them would empty them.
+    /// </summary>
+    [XmlIgnore]
+    public bool DS2GeneratorsLoaded { get; set; }
+
+    public void MarkDirty(MapFileType fileType)
+    {
+        // Ties the running action to this map, so unloading the map drops only the history that touched it
+        ViewportActionManager.RecordScope(Name);
+
+        if (fileType is MapFileType.None)
+            return;
+
+        DirtyFiles |= fileType;
+        HasUnsavedChanges = true;
+    }
+
+    public bool IsDirty(MapFileType fileType)
+    {
+        return (DirtyFiles & fileType) != 0;
+    }
+
+    public void ClearDirty(MapFileType fileType)
+    {
+        DirtyFiles &= ~fileType;
+        HasUnsavedChanges = DirtyFiles != MapFileType.None;
+    }
+
+    /// <summary>
+    /// The map file that the entity is saved to
+    /// </summary>
+    public static MapFileType GetFileType(Entity ent)
+    {
+        if (ent is not MsbEntity msbEnt)
+            return MapFileType.MSB;
+
+        return msbEnt.Type switch
+        {
+            MsbEntityType.MapRoot => MapFileType.None,
+            MsbEntityType.Editor => MapFileType.None,
+            MsbEntityType.Light => MapFileType.BTL,
+            MsbEntityType.AutoInvadePoint => MapFileType.AIP,
+            MsbEntityType.LightAtlas => MapFileType.BTAB,
+            MsbEntityType.LightProbeVolume => MapFileType.BTPB,
+            MsbEntityType.Navmesh => IsNavVolumeEntity(msbEnt) ? MapFileType.NVVA : MapFileType.NVA,
+            MsbEntityType.AssetConfiguration => MapFileType.ACB,
+            MsbEntityType.MultiPlayerWall => MapFileType.MPW,
+            MsbEntityType.MapLimitArea => MapFileType.MSLD,
+            MsbEntityType.MapLimitEdge => MapFileType.MSLD,
+            MsbEntityType.FogVolume => MapFileType.FVB,
+            _ => MapFileType.MSB
+        };
+    }
+
+    /// <summary>
+    /// Nav volume entries are the same types as navmesh entries, so they are told apart by the volume's root
+    /// </summary>
+    private static bool IsNavVolumeEntity(Entity ent)
+    {
+        return ent.Container is MapContainer map
+            && map.NavVolumeParent != null
+            && (ent == map.NavVolumeParent || ent.Parent == map.NavVolumeParent);
+    }
+
+    /// <summary>
+    /// Mark the file that the entity is saved to as modified, on the passed map
+    /// </summary>
+    public static void MarkEntityDirty(MapContainer map, Entity ent)
+    {
+        if (map == null || ent == null)
+            return;
+
+        map.MarkDirty(GetFileType(ent));
+    }
+
+    /// <summary>
+    /// Mark the file that the entity is saved to as modified, on the map that contains the entity
+    /// </summary>
+    public static void MarkEntityDirty(Entity ent)
+    {
+        if (ent == null)
+            return;
+
+        MarkEntityDirty(ent.Container as MapContainer, ent);
+    }
+
+    public static void MarkEntitiesDirty(IEnumerable<Entity> ents)
+    {
+        foreach (var ent in ents)
+        {
+            MarkEntityDirty(ent);
+        }
+    }
 
     public MapContainer(MapEditorView view, string mapid)
     {
@@ -73,10 +258,7 @@ public class MapContainer : ObjectContainer
         BTLParents = new();
         LightAtlasParents = new();
         LightProbeParents = new();
-
-        Parts = new();
-        Events = new();
-        Regions = new();
+        FogVolumeParents = new();
 
         Models = new();
         Layers = new();
@@ -93,8 +275,8 @@ public class MapContainer : ObjectContainer
 
 
     /// <summary>
-    ///     The map offset used to transform BTL lights, DS2 Generators, and Navmesh.
-    ///     Only DS2, Bloodborne, DS3, and Sekiro define map offsets.
+    ///     The map offset used to transform BTL lights, DS2 Generators, and Navmesh (not DS3's, whose entries carry it).
+    ///     Only DS2, Bloodborne, DS3, Sekiro, and AC6 define map offsets.
     /// </summary>
     public Transform MapOffset
     {
@@ -120,15 +302,31 @@ public class MapContainer : ObjectContainer
                 obj.Dispose();
             }
         }
+
+        foreach (Entity model in Models)
+        {
+            model.Dispose();
+        }
     }
 
     public void LoadMSB(IMsb msb)
     {
         using var __loadMSBZone = Profiler.TracyZoneAuto("LoadMSB");
+
+        SourceMsb = msb;
+
         foreach (IMsbModel m in msb.Models.GetEntries())
         {
             using var __modelScope = Profiler.TracyZoneAuto();
             LoadedModels.Add(m.Name, m);
+
+            // Held apart from Objects, as models have no presence in the map: nothing should place, render or search them
+            var n = new MsbEntity(View.Universe, this, m, MsbEntityType.Models);
+
+            // The name is the key parts use to find their model, so it cannot be edited freely
+            n.SupportsName = false;
+
+            Models.Add(n);
             __modelScope.Dispose();
         }
 
@@ -136,7 +334,6 @@ public class MapContainer : ObjectContainer
         {
             using var __partScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Part);
-            Parts.Add(n);
             Objects.Add(n);
             RootObject.AddChild(n);
             __partScope.Dispose();
@@ -146,7 +343,6 @@ public class MapContainer : ObjectContainer
         {
             using var __regionScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Region);
-            Regions.Add(n);
             Objects.Add(n);
             RootObject.AddChild(n);
             __regionScope.Dispose();
@@ -156,7 +352,6 @@ public class MapContainer : ObjectContainer
         {
             using var __eventScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Event);
-            Events.Add(n);
 
             if (p is MSB2.Event.MapOffset mo1)
             {
@@ -183,6 +378,13 @@ public class MapContainer : ObjectContainer
                 var t = Transform.Default;
                 t.Position = mo4.Position;
                 t.EulerRotation = new Vector3(0f, Utils.DegToRadians(mo4.RotationY), 0f);
+                MapOffset = t;
+            }
+            else if (p is MSB_AC6.Event.MapOffset mo5)
+            {
+                var t = Transform.Default;
+                t.Position = mo5.Translation;
+                t.EulerRotation = new Vector3(0f, Utils.DegToRadians(mo5.Rotation), 0f);
                 MapOffset = t;
             }
 
@@ -255,6 +457,76 @@ public class MapContainer : ObjectContainer
         AutoInvadeParent = autoInvadeParent;
     }
 
+    public void LoadMPW(string mapName, MPW mpw)
+    {
+        using var __scope = Profiler.TracyZoneAuto();
+        var wallParent = new MsbEntity(View.Universe, this, $"{mapName} (MPW)", MsbEntityType.Editor);
+
+        MapOffsetNode.AddChild(wallParent);
+
+        foreach (var panel in mpw.Panels)
+        {
+            var newEntity = new MsbEntity(View.Universe, this, panel, MsbEntityType.MultiPlayerWall);
+
+            newEntity.SupportsName = false;
+
+            Objects.Add(newEntity);
+            wallParent.AddChild(newEntity);
+        }
+
+        MultiPlayerWallParent = wallParent;
+    }
+
+    /// <summary>
+    /// Adds the volumes of an FVB file under a parent named after the file, so they are saved back to it
+    /// </summary>
+    public void LoadFVB(string fileName, FVB fvb)
+    {
+        using var __scope = Profiler.TracyZoneAuto();
+        var fogParent = new MsbEntity(View.Universe, this, fileName, MsbEntityType.Editor);
+
+        MapOffsetNode.AddChild(fogParent);
+
+        foreach (var volume in fvb.Volumes)
+        {
+            var newEntity = new MsbEntity(View.Universe, this, volume, MsbEntityType.FogVolume);
+
+            Objects.Add(newEntity);
+            fogParent.AddChild(newEntity);
+        }
+
+        FogVolumeParents.Add(fogParent);
+    }
+
+    public void LoadMSLD(string mapName, MSLD msld)
+    {
+        using var __scope = Profiler.TracyZoneAuto();
+        var limitParent = new MsbEntity(View.Universe, this, $"{mapName} (MSLD)", MsbEntityType.Editor);
+
+        MapOffsetNode.AddChild(limitParent);
+
+        foreach (var area in msld.Areas)
+        {
+            var areaEntity = new MsbEntity(View.Universe, this, area, MsbEntityType.MapLimitArea);
+            areaEntity.SupportsName = false;
+
+            Objects.Add(areaEntity);
+            limitParent.AddChild(areaEntity);
+
+            // The edges are saved from the children of their area, so the area's own list is left as it was read
+            foreach (var edge in area.Edges)
+            {
+                var edgeEntity = new MsbEntity(View.Universe, this, edge, MsbEntityType.MapLimitEdge);
+                edgeEntity.SupportsName = false;
+
+                Objects.Add(edgeEntity);
+                areaEntity.AddChild(edgeEntity);
+            }
+        }
+
+        MapLimitParent = limitParent;
+    }
+
     public void LoadBTAB(string fileName, BTAB btab)
     {
         var lightAtlasParent = new MsbEntity(View.Universe, this, fileName, MsbEntityType.Editor);
@@ -291,811 +563,196 @@ public class MapContainer : ObjectContainer
         LightProbeParents.Add(lightProbeParent);
     }
 
-    public void LoadHavokNVA(string mapName, NVA nva)
+    public void LoadACB(string mapName, ACB acb)
     {
-        var nvaParent = new MsbEntity(View.Universe, this, mapName, MsbEntityType.Editor);
+        using var __scope = Profiler.TracyZoneAuto();
+        var acbParent = new MsbEntity(View.Universe, this, mapName, MsbEntityType.Editor);
 
-        MapOffsetNode.AddChild(nvaParent);
+        MapOffsetNode.AddChild(acbParent);
 
-        // Navmesh Info
-        foreach (var curNavmesh in nva.NavmeshInfoEntries)
+        foreach (var asset in acb.Assets)
         {
-            var newEntity = new MsbEntity(View.Universe, this, curNavmesh, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            var navid = $@"n{curNavmesh.ModelID:D6}";
-            var navname = "n" + ModelLocator.MapModelNameToAssetName(View.Project, mapName, navid).Substring(1);
-
-            ResourceDescriptor nasset = ModelLocator.GetHavokNavmeshModel(View.Project, mapName, navname);
-
-            var mesh = MeshRenderableProxy.MeshRenderableFromHavokNavmeshResource(
-                View.Universe.GetCurrentScene(), nasset.AssetVirtualPath, ModelMarkerType.Other);
-
-            mesh.World = newEntity.GetWorldMatrix();
-            mesh.SetSelectable(newEntity);
-            mesh.DrawFilter = RenderFilter.Navmesh;
-            newEntity.RenderSceneMesh = mesh;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Face Data
-        foreach (var curEntry in nva.FaceDataEntries)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
+            var newEntity = new MsbEntity(View.Universe, this, asset, MsbEntityType.AssetConfiguration);
 
             newEntity.SupportsName = false;
 
             Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
+            acbParent.AddChild(newEntity);
         }
 
-        // Node Bank Data
-        foreach (var curEntry in nva.NodeBankEntries)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Connectors
-        foreach (var curEntry in nva.ConnectorEntries)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Level Connectors
-        foreach (var curEntry in nva.LevelConnectorEntries)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            var mesh = RenderableHelper.GetLevelConnectorSphereProxy(View.ViewportHandler.ActiveViewport.RenderScene);
-
-            mesh.World = newEntity.GetWorldMatrix();
-            mesh.SetSelectable(newEntity);
-            mesh.DrawFilter = RenderFilter.Navmesh;
-            newEntity.RenderSceneMesh = mesh;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        if (nva.Version == NVA.NVAVersion.EldenRing)
-        {
-            // Section 10
-            foreach (var curEntry in nva.Section10Entries)
-            {
-                var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-                newEntity.SupportsName = false;
-
-                Objects.Add(newEntity);
-                nvaParent.AddChild(newEntity);
-            }
-
-            // Section 11
-            foreach (var curEntry in nva.Section11Entries)
-            {
-                var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-                newEntity.SupportsName = false;
-
-                Objects.Add(newEntity);
-                nvaParent.AddChild(newEntity);
-            }
-
-            // Section 13
-            foreach (var curEntry in nva.Section13Entries)
-            {
-                var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-                newEntity.SupportsName = false;
-
-                Objects.Add(newEntity);
-                nvaParent.AddChild(newEntity);
-            }
-        }
-
-        NavmeshParent = nvaParent;
+        AssetConfigurationParent = acbParent;
     }
 
-    // ER specific
-    public void LoadHavokNVA(string mapName, NVA_ER nva)
+    // The navmesh files are held whole by one entity each, like the havok files are, and edited through its
+    // properties. Some sections have an entry for every navmesh face, hundreds of thousands in a map, so they
+    // can't be given entities. Only the entries drawn in the viewport are, which wrap the same objects as the file
+
+    // Every game with an NVA (BB, DS3, SDT, ER, AC6, NR, DB_NT): NVA reads them all
+    public void LoadNVA(string mapName, NVA nva)
     {
-        var nvaParent = new MsbEntity(View.Universe, this, mapName, MsbEntityType.Editor);
+        var nvaRoot = CreateNavmeshRoot(nva);
 
-        MapOffsetNode.AddChild(nvaParent);
-
-        // Navmesh Info
-        foreach (var curNavmesh in nva.Navmeshes)
+        foreach (var curNavmesh in nva.Navmeshes ?? new NVA.NavmeshSection(4))
         {
-            var newEntity = new MsbEntity(View.Universe, this, curNavmesh, MsbEntityType.Navmesh);
+            // ER lists each navmesh twice: its n file in the first half, its o file in the second, and the quarters of a
+            // split n file as entries of their own (see NavigationMap). AC6 has only n files.
+            if (View.Project.Descriptor.ProjectType is ProjectType.ER)
+                AddNavmeshInfo(nvaRoot, mapName, curNavmesh, null, NavigationMap.FileNameFromEntry(mapName, curNavmesh));
+            // NR has the same n/o/q sets. Its NameIDs don't hold the _DD digits ER's do, so an open world tile version
+            // (_10, _20…) whose files carry the _00 tile's name is told by the binder's file names, read from its headers
+            else if (View.Project.Descriptor.ProjectType is ProjectType.NR)
+                AddNavmeshInfo(nvaRoot, mapName, curNavmesh, null, NavigationMap.FileNameFromEntry(mapName, curNavmesh, NavGameProfile.NR,
+                    NavigationMap.IsOpenWorld(mapName) && !mapName.EndsWith("_00") ? View.Project.Handler.MapData.HavokNavmeshBank.GetBinderFileNames(mapName) : null));
+            // DB_NT has ER's n/o halves and NameID rule but no quarter files, and its entries have no Unk50 (the
+            // quarter mark) as that slot holds the connected navmesh list's offset; its profile names by set alone
+            else if (View.Project.Descriptor.ProjectType is ProjectType.DB_NT)
+                AddNavmeshInfo(nvaRoot, mapName, curNavmesh, null, NavigationMap.FileNameFromEntry(mapName, curNavmesh, NavGameProfile.DB_NT));
+            // AC6, DS3, BB and SDT: the n file of the model
+            else
+                AddNavmeshInfo(nvaRoot, mapName, curNavmesh, $@"n{curNavmesh.ModelID:D6}");
+        }
 
-            newEntity.SupportsName = false;
+        foreach (var curEntry in nva.LevelConnectors ?? new NVA.LevelConnectorSection())
+        {
+            AddLevelConnector(nvaRoot, curEntry);
+        }
 
-            var navid = $@"n{curNavmesh.ModelID:D6}";
-            var navname = "n" + ModelLocator.MapModelNameToAssetName(View.Project, mapName, navid).Substring(1);
+        NavmeshParent = nvaRoot;
+    }
 
+    // AC6 specific
+    public void LoadNVVA(string mapName, NVA nvva)
+    {
+        var nvvaRoot = CreateNavmeshRoot(nvva);
+
+        // There is a single entry, for the one volume of the map
+        foreach (var curVolume in nvva.Navmeshes)
+        {
+            AddNavVolumeInfo(nvvaRoot, mapName, curVolume);
+        }
+
+        foreach (var curEntry in nvva.LevelConnectors)
+        {
+            AddLevelConnector(nvvaRoot, curEntry, RenderFilter.NavVolume);
+        }
+
+        NavVolumeParent = nvvaRoot;
+    }
+
+    private MsbEntity CreateNavmeshRoot(object file)
+    {
+        var nvaRoot = CreateNavmeshEntity(file);
+
+        Objects.Add(nvaRoot);
+
+        // DS3's NVA entries already carry the map offset: on every map with a MapOffset event, each entry's Position and
+        // Rotation (radians) equal the event's, and so do the map's collision parts (NavSurvey mapalign). Under the map
+        // offset node the offset would apply twice, so they hang from the map root like the parts.
+        // SDT, AC6 and most BB maps leave their entries at the origin under a nonzero offset, so they keep the node
+        if (View.Project.Descriptor.ProjectType is ProjectType.DS3)
+            RootObject.AddChild(nvaRoot);
+        else
+            MapOffsetNode.AddChild(nvaRoot);
+
+        return nvaRoot;
+    }
+
+    private MsbEntity CreateNavmeshEntity(object entry)
+    {
+        var newEntity = new MsbEntity(View.Universe, this, entry, MsbEntityType.Navmesh);
+
+        newEntity.SupportsName = false;
+
+        return newEntity;
+    }
+
+    private void AttachNavmeshEntity(Entity nvaParent, MsbEntity newEntity)
+    {
+        Objects.Add(newEntity);
+        nvaParent.AddChild(newEntity);
+    }
+
+    // The render meshes below take the entity's world matrix before it is parented, as the original loaders did
+
+    /// <param name="fileName">The navmesh file's name when it is known as a whole (ER); otherwise built from navid.</param>
+    private void AddNavmeshInfo(Entity nvaParent, string mapName, object curNavmesh, string navid, string fileName = null)
+    {
+        var newEntity = CreateNavmeshEntity(curNavmesh);
+
+        var navname = fileName ?? "n" + ModelLocator.MapModelNameToAssetName(View.Project, mapName, navid).Substring(1);
+
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
+        {
             ResourceDescriptor nasset = ModelLocator.GetHavokNavmeshModel(View.Project, mapName, navname);
 
             var mesh = MeshRenderableProxy.MeshRenderableFromHavokNavmeshResource(
-                View.Universe.GetCurrentScene(), nasset.AssetVirtualPath, ModelMarkerType.Other);
+                View.Universe.GetCurrentScene(), ResourceManager.DefaultPool.Find<HavokNavmeshResource>(nasset.Name), ModelMarkerType.Other);
 
             mesh.World = newEntity.GetWorldMatrix();
             mesh.SetSelectable(newEntity);
             mesh.DrawFilter = RenderFilter.Navmesh;
             newEntity.RenderSceneMesh = mesh;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
         }
 
-        // Face Data
-        foreach (var curEntry in nva.FaceDatas)
+        AttachNavmeshEntity(nvaParent, newEntity);
+    }
+
+    private void AddNavVolumeInfo(Entity nvvaParent, string mapName, object curVolume)
+    {
+        var newEntity = CreateNavmeshEntity(curVolume);
+
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
         {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
+            ResourceDescriptor vasset = ModelLocator.GetHavokNavVolumeModel(View.Project, mapName);
 
-            newEntity.SupportsName = false;
+            var mesh = MeshRenderableProxy.MeshRenderableFromHavokNavmeshResource(
+                View.Universe.GetCurrentScene(), ResourceManager.DefaultPool.Find<HavokNavmeshResource>(vasset.Name), ModelMarkerType.Other);
 
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
+            mesh.World = newEntity.GetWorldMatrix();
+            mesh.SetSelectable(newEntity);
+            mesh.DrawFilter = RenderFilter.NavVolume;
+            newEntity.RenderSceneMesh = mesh;
         }
 
-        // Node Bank Data
-        foreach (var curEntry in nva.NodeBanks)
+        AttachNavmeshEntity(nvvaParent, newEntity);
+    }
+
+    private void AddLevelConnector(Entity nvaParent, object curEntry, RenderFilter drawFilter = RenderFilter.Navmesh)
+    {
+        var newEntity = CreateNavmeshEntity(curEntry);
+
+        if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
         {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Connectors
-        foreach (var curEntry in nva.Connectors)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Level Connectors
-        foreach (var curEntry in nva.LevelConnectors)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
             var mesh = RenderableHelper.GetLevelConnectorSphereProxy(View.ViewportHandler.ActiveViewport.RenderScene);
 
             mesh.World = newEntity.GetWorldMatrix();
             mesh.SetSelectable(newEntity);
-            mesh.DrawFilter = RenderFilter.Navmesh;
+            mesh.DrawFilter = drawFilter;
             newEntity.RenderSceneMesh = mesh;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
         }
 
-        // Section 10
-        foreach (var curEntry in nva.Entries10)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Section 11
-        foreach (var curEntry in nva.Entries11)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        // Section 13
-        foreach (var curEntry in nva.Entries13)
-        {
-            var newEntity = new MsbEntity(View.Universe, this, curEntry, MsbEntityType.Navmesh);
-
-            newEntity.SupportsName = false;
-
-            Objects.Add(newEntity);
-            nvaParent.AddChild(newEntity);
-        }
-
-        NavmeshParent = nvaParent;
+        AttachNavmeshEntity(nvaParent, newEntity);
     }
 
     public IMsbModel GetModel(string name) {
         return LoadedModels[name];
     }
 
-    private void AddModelDeS(IMsb m, MSBD.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSBD.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\DemonsSoul\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSBD.Model.Object)
-        {
-            model.SibPath = $@"N:\DemonsSoul\data\Model\obj\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBD.Model.Enemy)
-        {
-            model.SibPath = $@"N:\DemonsSoul\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBD.Model.Collision)
-        {
-            model.SibPath = $@"N:\DemonsSoul\data\Model\map\{Name}\hkxwin\{name}.hkxwin";
-        }
-        else if (model is MSBD.Model.Navmesh)
-        {
-            model.SibPath = $@"N:\DemonsSoul\data\Model\map\{Name}\navimesh\{name}.SIB";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelDS1(IMsb m, MSB1.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSB1.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\FRPG\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSB1.Model.Object)
-        {
-            model.SibPath = $@"N:\FRPG\data\Model\obj\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB1.Model.Enemy)
-        {
-            model.SibPath = $@"N:\FRPG\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB1.Model.Collision)
-        {
-            model.SibPath = $@"N:\FRPG\data\Model\map\{Name}\hkxwin\{name}.hkxwin";
-        }
-        else if (model is MSB1.Model.Navmesh)
-        {
-            model.SibPath = $@"N:\FRPG\data\Model\map\{Name}\navimesh\{name}.sib";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelDS2(IMsb m, MSB2.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            m.Models.Add(LoadedModels[name]);
-            return;
-        }
-
-        model.Name = name;
-        m.Models.Add(model);
-    }
-
-    private void AddModelBB(IMsb m, MSBB.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        var a = $@"A{Name.Substring(1, 2)}";
-        model.Name = name;
-        if (model is MSBB.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\SPRJ\data\Model\map\{Name}\sib\{name}{a}.sib";
-        }
-        else if (model is MSBB.Model.Object)
-        {
-            model.SibPath = $@"N:\SPRJ\data\Model\obj\{name.Substring(0, 3)}\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBB.Model.Enemy)
-        {
-            // Not techincally required but doing so means that unedited bloodborne maps
-            // will write identical to the original byte for byte
-            if (name == "c0000")
-            {
-                model.SibPath = $@"N:\SPRJ\data\Model\chr\{name}\sib\{name}.SIB";
-            }
-            else
-            {
-                model.SibPath = $@"N:\SPRJ\data\Model\chr\{name}\sib\{name}.sib";
-            }
-        }
-        else if (model is MSBB.Model.Collision)
-        {
-            model.SibPath = $@"N:\SPRJ\data\Model\map\{Name}\hkt\{name}{a}.hkt";
-        }
-        else if (model is MSBB.Model.Navmesh)
-        {
-            model.SibPath = $@"N:\SPRJ\data\Model\map\{Name}\navimesh\{name}{a}.sib";
-        }
-        else if (model is MSBB.Model.Other)
-        {
-            model.SibPath = @"";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelDS3(IMsb m, MSB3.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSB3.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSB3.Model.Object)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\obj\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB3.Model.Enemy)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB3.Model.Collision)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\map\{Name}\hkt\{name}.hkt";
-        }
-        else if (model is MSB3.Model.Other)
-        {
-            model.SibPath = @"";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelSekiro(IMsb m, MSBS.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSBS.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSBS.Model.Object)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\obj\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBS.Model.Enemy)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBS.Model.Collision)
-        {
-            model.SibPath = $@"N:\FDP\data\Model\map\{Name}\hkt\{name}.hkt";
-        }
-        else if (model is MSBS.Model.Player)
-        {
-            model.SibPath = @"";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelER(IMsb m, MSBE.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSBE.Model.MapPiece)
-        {
-            model.SibPath = $@"N:\GR\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSBE.Model.Asset)
-        {
-            model.SibPath = $@"N:\GR\data\Asset\Environment\geometry\{name.Substring(0, 6)}\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBE.Model.Enemy)
-        {
-            model.SibPath = $@"N:\GR\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSBE.Model.Collision)
-        {
-            model.SibPath = $@"N:\GR\data\Model\map\{Name}\hkt\{name}.hkt";
-        }
-        else if (model is MSBE.Model.Player)
-        {
-            model.SibPath = $@"N:\GR\data\Model\chr\{name}\sib\{name}.sib";
-        }
-
-        m.Models.Add(model);
-    }
-    private void AddModelNR(IMsb m, MSB_NR.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSB_NR.Model.MapPiece)
-        {
-            model.SibPath = $@"W:\CL\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSB_NR.Model.Asset)
-        {
-            model.SibPath = $@"W:\CL\data\Asset\Environment\geometry\{name.Substring(0, 6)}\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB_NR.Model.Enemy)
-        {
-            model.SibPath = $@"W:\CL\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB_NR.Model.Collision)
-        {
-            model.SibPath = $@"W:\CL\data\Model\map\{Name}\hkt\{name}.hkt";
-        }
-        else if (model is MSB_NR.Model.Player)
-        {
-            model.SibPath = $@"W:\CL\data\Model\chr\{name}\sib\{name}.sib";
-        }
-
-        m.Models.Add(model);
-    }
-
-
-    private void AddModelAC6(IMsb m, MSB_AC6.Model model, string name)
-    {
-        if (LoadedModels.TryGetValue(name, out var existing))
-        {
-            if (existing != null)
-            {
-                m.Models.Add(existing);
-                return;
-            }
-        }
-
-        model.Name = name;
-        if (model is MSB_AC6.Model.MapPiece)
-        {
-            model.SourcePath = $@"N:\FNR\data\Model\map\{Name}\sib\{name}.sib";
-        }
-        else if (model is MSB_AC6.Model.Asset)
-        {
-            model.SourcePath = $@"N:\FNR\data\Asset\Environment\geometry\{name.Substring(0, 6)}\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB_AC6.Model.Enemy)
-        {
-            model.SourcePath = $@"N:\FNR\data\Model\chr\{name}\sib\{name}.sib";
-        }
-        else if (model is MSB_AC6.Model.Collision)
-        {
-            model.SourcePath = $@"N:\FNR\data\Model\map\{Name}\hkt\{name}.hkt";
-        }
-        else if (model is MSB_AC6.Model.Player)
-        {
-            model.SourcePath = $@"N:\FNR\data\Model\chr\{name}\sib\{name}.sib";
-        }
-
-        m.Models.Add(model);
-    }
-
-    private void AddModelsDeS(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDeS(msb, new MSBD.Model.MapPiece(), m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDeS(msb, new MSBD.Model.Collision(), m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDeS(msb, new MSBD.Model.Object(), m);
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDeS(msb, new MSBD.Model.Enemy(), m);
-            }
-            else if (m.StartsWith("n", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDeS(msb, new MSBD.Model.Navmesh(), m);
-            }
-        }
-    }
-
-    private void AddModelsDS1(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS1(msb, new MSB1.Model.MapPiece(), m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS1(msb, new MSB1.Model.Collision(), m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS1(msb, new MSB1.Model.Object(), m);
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS1(msb, new MSB1.Model.Enemy(), m);
-            }
-            else if (m.StartsWith("n", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS1(msb, new MSB1.Model.Navmesh(), m);
-            }
-        }
-    }
-
-    private void AddModelsDS2(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS2(msb, new MSB2.Model.MapPiece(), m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS2(msb, new MSB2.Model.Collision(), m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS2(msb, new MSB2.Model.Object(), m);
-            }
-            else if (m.StartsWith("n", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS2(msb, new MSB2.Model.Navmesh(), m);
-            }
-        }
-    }
-
-    private void AddModelsBB(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelBB(msb, new MSBB.Model.MapPiece { Name = m }, m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelBB(msb, new MSBB.Model.Collision { Name = m }, m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelBB(msb, new MSBB.Model.Object { Name = m }, m);
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelBB(msb, new MSBB.Model.Enemy { Name = m }, m);
-            }
-            else if (m.StartsWith("n", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelBB(msb, new MSBB.Model.Navmesh { Name = m }, m);
-            }
-        }
-    }
-
-    private void AddModelsDS3(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS3(msb, new MSB3.Model.MapPiece { Name = m }, m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS3(msb, new MSB3.Model.Collision { Name = m }, m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS3(msb, new MSB3.Model.Object { Name = m }, m);
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelDS3(msb, new MSB3.Model.Enemy { Name = m }, m);
-            }
-        }
-    }
-
-    private void AddModelsSekiro(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelSekiro(msb, new MSBS.Model.MapPiece { Name = m }, m);
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelSekiro(msb, new MSBS.Model.Collision { Name = m }, m);
-            }
-            else if (m.StartsWith("o", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelSekiro(msb, new MSBS.Model.Object { Name = m }, m);
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelSekiro(msb, new MSBS.Model.Enemy { Name = m }, m);
-            }
-        }
-    }
-
-    private void AddModelsER(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelER(msb, new MSBE.Model.MapPiece { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelER(msb, new MSBE.Model.Collision { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("aeg", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelER(msb, new MSBE.Model.Asset { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelER(msb, new MSBE.Model.Enemy { Name = m }, m);
-                continue;
-            }
-        }
-    }
-    private void AddModelsNR(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelNR(msb, new MSB_NR.Model.MapPiece { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelNR(msb, new MSB_NR.Model.Collision { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("aeg", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelNR(msb, new MSB_NR.Model.Asset { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelNR(msb, new MSB_NR.Model.Enemy { Name = m }, m);
-                continue;
-            }
-        }
-    }
-
-    private void AddModelsAC6(IMsb msb)
-    {
-        foreach (KeyValuePair<string, IMsbModel> mk in LoadedModels.OrderBy(q => q.Key))
-        {
-            var m = mk.Key;
-            if (m.StartsWith("m", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelAC6(msb, new MSB_AC6.Model.MapPiece { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("h", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelAC6(msb, new MSB_AC6.Model.Collision { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("aeg", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelAC6(msb, new MSB_AC6.Model.Asset { Name = m }, m);
-                continue;
-            }
-            else if (m.StartsWith("c", StringComparison.OrdinalIgnoreCase))
-            {
-                AddModelAC6(msb, new MSB_AC6.Model.Enemy { Name = m }, m);
-                continue;
-            }
-        }
-    }
-
     public void SerializeToMSB(IMsb msb, ProjectType game)
     {
+        // The models written: every model the MSB had when it was loaded (LoadedModels, kept as they are), plus a
+        // new entry for each model a part names now that it didn't have. Built per save, so a model added by an
+        // edit (or a mistyped name) is dropped again once no part uses it.
+        var models = new Dictionary<string, IMsbModel>(LoadedModels);
+
         foreach (Entity m in Objects)
         {
             if (m.WrappedObject != null && m.WrappedObject is IMsbPart p)
             {
                 msb.Parts.Add(p);
-                if (p.ModelName != null && !LoadedModels.ContainsKey(p.ModelName))
+                if (p.ModelName != null && !models.ContainsKey(p.ModelName))
                 {
-                    LoadedModels.Add(p.ModelName, null);
+                    models.Add(p.ModelName, null);
                 }
             }
             else if (m.WrappedObject != null && m.WrappedObject is IMsbRegion r)
@@ -1122,42 +779,7 @@ public class MapContainer : ObjectContainer
             }
         }
 
-        if (game == ProjectType.DES)
-        {
-            AddModelsDeS(msb);
-        }
-        else if (game == ProjectType.DS1 || game == ProjectType.DS1R)
-        {
-            AddModelsDS1(msb);
-        }
-        else if (game == ProjectType.DS2 || game == ProjectType.DS2S)
-        {
-            AddModelsDS2(msb);
-        }
-        else if (game == ProjectType.BB)
-        {
-            AddModelsBB(msb);
-        }
-        else if (game == ProjectType.DS3)
-        {
-            AddModelsDS3(msb);
-        }
-        else if (game == ProjectType.SDT)
-        {
-            AddModelsSekiro(msb);
-        }
-        else if (game == ProjectType.ER)
-        {
-            AddModelsER(msb);
-        }
-        else if (game == ProjectType.NR)
-        {
-            AddModelsNR(msb);
-        }
-        else if (game == ProjectType.AC6)
-        {
-            AddModelsAC6(msb);
-        }
+        MsbGameAdapter.For(game)?.AddModels(msb, Name, models);
     }
 
     /// <summary>
@@ -1179,7 +801,7 @@ public class MapContainer : ObjectContainer
                     }
                     else
                     {
-                        throw new Exception($"WrappedObject \"{e.WrappedObject}\" is not a BTL Light.");
+                        throw new Exception(LOC.Get("MAP_Data_BTL_Seralize_FAIL", e.WrappedObject));
                     }
                 }
             }
@@ -1196,7 +818,7 @@ public class MapContainer : ObjectContainer
                         }
                         else
                         {
-                            throw new Exception($"WrappedObject \"{e.WrappedObject}\" is not a BTL Light.");
+                            throw new Exception(LOC.Get("MAP_Data_BTL_Seralize_FAIL", e.WrappedObject));
                         }
                     }
                 }
@@ -1225,9 +847,7 @@ public class MapContainer : ObjectContainer
                 }
                 else
                 {
-                    PlatformUtils.Instance.MessageBox(
-                        $@"{mp.Name} has an ID that's already used. Please change it to something unique and save again.",
-                        "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_DS2_Generator_ID_Collision", mp.ID, mp.Name));
                     return false;
                 }
 
@@ -1270,9 +890,7 @@ public class MapContainer : ObjectContainer
                 }
                 else
                 {
-                    PlatformUtils.Instance.MessageBox(
-                        $@"{mp.Name} has an ID that's already used. Please change it to something unique and save again.",
-                        "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_DS2_Generator_ID_Collision", mp.ID, mp.Name));
                     return false;
                 }
 
@@ -1296,9 +914,7 @@ public class MapContainer : ObjectContainer
                 }
                 else
                 {
-                    PlatformUtils.Instance.MessageBox(
-                        $@"{mp.Name} has an ID that's already used. Please change it to something unique and save again.",
-                        "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_DS2_Generator_ID_Collision", mp.ID, mp.Name));
                     return false;
                 }
 
@@ -1324,9 +940,7 @@ public class MapContainer : ObjectContainer
                 }
                 else
                 {
-                    PlatformUtils.Instance.MessageBox(
-                        $@"{mp.Name} has an ID that's already used. Please change it to something unique and save again.",
-                        "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_DS2_Generator_ID_Collision", mp.ID, mp.Name));
                     return false;
                 }
 
@@ -1359,9 +973,7 @@ public class MapContainer : ObjectContainer
                 }
                 else
                 {
-                    PlatformUtils.Instance.MessageBox(
-                        $@"{mp.Name} has an ID that's already used. Please change it to something unique and save again.",
-                        "", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_DS2_Generator_ID_Collision", mp.ID, mp.Name));
                     return false;
                 }
 

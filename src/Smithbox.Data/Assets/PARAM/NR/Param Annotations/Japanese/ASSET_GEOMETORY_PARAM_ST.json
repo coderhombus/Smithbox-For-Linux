@@ -455,12 +455,12 @@
       "Description": "弾丸がヒットして着弾するか？を決める時に、どの弾丸パラを参照するか？を決める値。"
     },
     {
-      "Field": "unkR3",
+      "Field": "rayTracingCullingMode",
       "Name": "リザーブ3",
       "Description": ""
     },
     {
-      "Field": "unkR4",
+      "Field": "overrideRayTracingEnableDist",
       "Name": "リザーブ4",
       "Description": ""
     },
@@ -545,7 +545,7 @@
       "Description": "アセット上にいるときサイン/血文字の作成可能かを設定する(破壊後)〇：可能、×：不可能(詳細：SEQ122568)"
     },
     {
-      "Field": "unkR1",
+      "Field": "rayTracingTargetType",
       "Name": "リザーブ1",
       "Description": ""
     },

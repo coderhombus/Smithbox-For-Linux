@@ -15,51 +15,156 @@ public class ModelViewportFilters
         Project = project;
     }
 
+    /// <summary>
+    /// Keeps the scene in line with the saved toggles, which all the views of the editor share
+    /// </summary>
+    public void Update()
+    {
+        View.RenderScene.SetDrawFilter(RenderFilter.Dummies, CFG.Current.ModelEditor.ModelEditor_DisplayDummies);
+        View.RenderScene.SetDrawFilter(RenderFilter.Nodes, CFG.Current.ModelEditor.ModelEditor_DisplayNodes);
+    }
+
+    private void ViewportFilterEntry(string name, string desc, RenderFilter type)
+    {
+        var ticked = View.RenderScene.DrawFilter.HasFlag(type);
+
+        ImGui.Checkbox(LOC.Get(name), ref ticked);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            View.RenderScene.ToggleDrawFilter(type);
+        }
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
     public void Display()
     {
-        bool ticked;
-
-        if (ImGui.BeginMenu("Filters"))
+        if (ImGui.BeginMenu($"{LOC.Get("MODEL_Framework_Filters_Header")}##filtersMenuHeader"))
         {
             // Meshes
-            if (ImGui.MenuItem("Meshes"))
-            {
-                View.RenderScene.ToggleDrawFilter(RenderFilter.Meshes);
-            }
-            ticked = View.RenderScene.DrawFilter.HasFlag(RenderFilter.Meshes);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip("Toggle the display of meshes.");
+            ViewportFilterEntry($"MODEL_Framework_Filter_Mesh", "MODEL_Framework_Filter_Mesh_TT", RenderFilter.Meshes);
 
             // Dummies
-            if (ImGui.MenuItem("Dummy Polygons"))
-            {
-                View.RenderScene.ToggleDrawFilter(RenderFilter.Dummies);
-            }
-            ticked = View.RenderScene.DrawFilter.HasFlag(RenderFilter.Dummies);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip("Toggle the display of dummy polygons.");
+            ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_DummyPoly"), ref CFG.Current.ModelEditor.ModelEditor_DisplayDummies);
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_DummyPoly_TT"));
 
+            // Dummy Labels
+            ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_DummyPoly_Labels"), ref CFG.Current.ModelEditor.ModelEditor_DisplayDummyLabels);
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_DummyPoly_Labels_TT"));
 
             // Nodes
-            if (ImGui.MenuItem("Bones"))
-            {
-                View.RenderScene.ToggleDrawFilter(RenderFilter.Nodes);
-            }
-            ticked = View.RenderScene.DrawFilter.HasFlag(RenderFilter.Nodes);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip("Toggle the display of bones.");
+            ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_Bone"), ref CFG.Current.ModelEditor.ModelEditor_DisplayNodes);
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_Bone_TT"));
+
+            // Bone Labels
+            ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_Bone_Labels"), ref CFG.Current.ModelEditor.ModelEditor_DisplayNodeLabels);
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_Bone_Labels_TT"));
 
             // Collision
-            if (ImGui.MenuItem("Collision"))
+            ViewportFilterEntry($"MODEL_Framework_Filter_Collision", "MODEL_Framework_Filter_Collision_TT", RenderFilter.Collision);
+
+            // EDGE Points (Sekiro)
+            if (Project.Descriptor.ProjectType is ProjectType.SDT)
             {
-                View.RenderScene.ToggleDrawFilter(RenderFilter.Collision);
+                ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_EdgePoints"), ref CFG.Current.ModelEditor.ModelEditor_DisplayEdgePoints);
+                GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_EdgePoints_TT"));
             }
-            ticked = View.RenderScene.DrawFilter.HasFlag(RenderFilter.Collision);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip("Toggle the display of collision.");
+
+            ImGui.Separator();
+
+            // Labels on the selection only
+            ImGui.Checkbox(LOC.Get("MODEL_Framework_Filter_Labels_Selected_Only"), ref CFG.Current.ModelEditor.ModelEditor_Labels_Selected_Only);
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_Labels_Selected_Only_TT"));
 
             ImGui.EndMenu();
         }
+    }
 
+    private void ViewportFilterButton(string icon, string desc, RenderFilter type)
+    {
+        bool ticked = View.RenderScene.DrawFilter.HasFlag(type);
+
+        if (ticked)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button(icon, DPI.IconButtonSize))
+        {
+            View.RenderScene.ToggleDrawFilter(type);
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
+    public void QuickActionBar()
+    {
+        // Meshes
+        ViewportFilterButton($"{Icons.Cube}", "MODEL_Framework_Filter_Mesh_TT", RenderFilter.Meshes);
+
+        // Dummies
+        if (CFG.Current.ModelEditor.ModelEditor_DisplayDummies)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button($"{Icons.Star}", DPI.IconButtonSize))
+        {
+            CFG.Current.ModelEditor.ModelEditor_DisplayDummies = !CFG.Current.ModelEditor.ModelEditor_DisplayDummies;
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_DummyPoly_TT"));
+
+        // Nodes
+        if (CFG.Current.ModelEditor.ModelEditor_DisplayNodes)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button($"{Icons.Sun}", DPI.IconButtonSize))
+        {
+            CFG.Current.ModelEditor.ModelEditor_DisplayNodes = !CFG.Current.ModelEditor.ModelEditor_DisplayNodes;
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_Bone_Labels_TT"));
+
+        // Collision
+        ViewportFilterButton($"{Icons.SocialHome}", "MODEL_Framework_Filter_Collision_TT", RenderFilter.Collision);
+
+        // EDGE Points (Sekiro)
+        if (Project.Descriptor.ProjectType is ProjectType.SDT)
+        {
+            if (CFG.Current.ModelEditor.ModelEditor_DisplayEdgePoints)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
+            }
+            else
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+            }
+
+            if (ImGui.Button($"{Icons.Hubzilla}", DPI.IconButtonSize))
+            {
+                CFG.Current.ModelEditor.ModelEditor_DisplayEdgePoints = !CFG.Current.ModelEditor.ModelEditor_DisplayEdgePoints;
+            }
+            ImGui.PopStyleColor();
+
+            GUI.Tooltip(LOC.Get("MODEL_Framework_Filter_EdgePoints_TT"));
+        }
     }
 }

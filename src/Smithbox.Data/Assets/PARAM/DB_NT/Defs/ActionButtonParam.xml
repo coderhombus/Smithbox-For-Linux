@@ -1,0 +1,56 @@
+<PARAMDEF XmlVersion="2">
+  <ParamType>ACTIONBUTTON_PARAM_ST</ParamType>
+  <DataVersion>0</DataVersion>
+  <BigEndian>False</BigEndian>
+  <Unicode>True</Unicode>
+  <FormatVersion>0</FormatVersion>
+  <Fields>
+    <Field Def="u8 regionType" />
+    <Field Def="u8 category" />
+    <Field Def="dummy8 padding1[2]" />
+    
+    <Field Def="s32 dummyPoly1 = -1" />
+    <Field Def="s32 dummyPoly2 = -1" />
+    <Field Def="f32 radius" />
+    <Field Def="s32 angle = 180" />
+    <Field Def="f32 depth" />
+    <Field Def="f32 width" />
+    <Field Def="f32 height" />
+    <Field Def="f32 baseHeightOffset" />
+    <Field Def="u8 angleCheckType" />
+    <Field Def="u8 unk08" />
+    <Field Def="dummy8 padding2[2]" />
+    <Field Def="s32 allowAngle = 180" />
+    <Field Def="u8 unk0Ba" />
+    <Field Def="u8 unk0Bb" />
+    <Field Def="u8 unk0Bc" />
+    <Field Def="u8 unk0Bd" />
+    <Field Def="s32 textId" />
+    <Field Def="s32 unk0D" />
+    <Field Def="s32 unk0E" />
+    <Field Def="s32 unk0F" />
+    <Field Def="f32 unk10" />
+    <Field Def="u8 unk11a" />
+    <Field Def="u8 unk11b" />
+    <Field Def="u8 unk11c" />
+    <Field Def="u8 unk11d" />
+    <Field Def="f32 unk12" />
+    <Field Def="f32 unk13" />
+    <Field Def="f32 unk14" />
+    <Field Def="f32 unk15" />
+    <Field Def="f32 unk16" />
+    <Field Def="f32 unk17" />
+    <Field Def="f32 unk18" />
+    <Field Def="f32 unk19" />
+    <Field Def="f32 unk1A" />
+    <Field Def="s32 unk1B" />
+    <Field Def="s32 unk1C" />
+    <Field Def="s32 unk1D" />
+    <Field Def="f32 unk1E" />
+    <Field Def="s32 unk1F" />
+    <Field Def="s32 unk20" />
+    <Field Def="f32 unk21" />
+    <Field Def="s32 unk22" />
+    <Field Def="s32 unk23" />
+  </Fields>
+</PARAMDEF>

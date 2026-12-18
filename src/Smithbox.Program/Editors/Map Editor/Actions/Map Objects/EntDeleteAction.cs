@@ -7,14 +7,19 @@ using System.Linq;
 
 namespace StudioCore.Editors.MapEditor;
 
-public class EntDeleteAction : ViewportAction
+public class EntDeleteAction : ViewportAction, IMapHistoryItem
 {
+    public string Describe()
+    {
+        return LOC.Get("MAP_History_Delete", MapHistory.NameObjects(Deletables));
+    }
+
     private MapEditorView View;
 
     private readonly List<MsbEntity> Deletables = new();
     private readonly bool SetSelection;
 
-    private readonly List<DeleteRecord> Records = new();
+    private readonly List<(Entity Entity, EntityPlacement Placement)> Records = new();
 
     public EntDeleteAction(MapEditorView view, List<MsbEntity> objects, bool setSelection)
     {
@@ -27,56 +32,45 @@ public class EntDeleteAction : ViewportAction
     {
         Records.Clear();
 
+        // Capture every placement before removing anything, so the indices are all relative to the original lists
         foreach (var obj in Deletables)
         {
             var map = View.Selection.GetMapContainerFromMapID(obj.MapID);
 
-            int mapIndex = -1;
-            if (map != null)
-                mapIndex = map.Objects.IndexOf(obj);
-
-            var parent = (MsbEntity)obj.Parent;
-            int parentIndex = -1;
-
-            if (parent != null)
-                parentIndex = parent.ChildIndex(obj);
-
-            Records.Add(new DeleteRecord
-            {
-                Map = map,
-                Entity = obj,
-                MapIndex = mapIndex,
-                Parent = parent,
-                ParentIndex = parentIndex
-            });
+            Records.Add((obj, EntityPlacement.Capture(map, obj)));
         }
 
-        // Remove map objects safely
-        Records.Sort((a, b) =>
+        // The light atlas entries of a deleted part go with it, unless they are being deleted themselves
+        var captured = new HashSet<Entity>(Deletables);
+
+        foreach (var obj in Deletables)
         {
-            int mapCmp = Comparer<MapContainer>.Default.Compare(a.Map, b.Map);
-            if (mapCmp != 0)
-                return mapCmp;
+            var map = View.Selection.GetMapContainerFromMapID(obj.MapID);
 
-            return b.MapIndex.CompareTo(a.MapIndex);
-        });
+            if (map == null)
+                continue;
 
-        foreach (var r in Records)
+            foreach (var entry in map.LightAtlasResolver.AutomaticDeletion(obj))
+            {
+                if (captured.Add(entry))
+                {
+                    Records.Add((entry, EntityPlacement.Capture(map, entry)));
+                }
+            }
+        }
+
+        foreach (var (ent, placement) in Records)
         {
-            if (r.Map != null && r.MapIndex >= 0)
-            {
-                r.Map.HasUnsavedChanges = true;
-                r.Map.Objects.RemoveAt(r.MapIndex);
-            }
+            MapContainer.MarkEntityDirty(placement.Map, ent);
 
-            if (r.Parent != null)
-            {
-                r.Parent.RemoveChild(r.Entity);
-                r.Entity.Parent = null;
-            }
+            EntityPlacement.Detach(placement.Map, ent);
 
-            r.Entity.RenderSceneMesh?.Dispose();
-            r.Entity.RenderSceneMesh = null;
+            (ent as MsbEntity)?.ClearGrass();
+            (ent as MsbEntity)?.ClearEdgePoints();
+            (ent as MsbEntity)?.ClearWalls();
+
+            ent.RenderSceneMesh?.Dispose();
+            ent.RenderSceneMesh = null;
         }
 
         if (SetSelection)
@@ -87,45 +81,16 @@ public class EntDeleteAction : ViewportAction
 
     public override ActionEvent Undo()
     {
-        // Restore map objects FIRST
-        var mapOrdered = Records
-            .Where(r => r.Map != null && r.MapIndex >= 0)
-            .OrderBy(r => r.Map)
-            .ThenBy(r => r.MapIndex);
+        EntityPlacement.RestoreAll(Records);
 
-        foreach (var r in mapOrdered)
+        foreach (var (ent, placement) in Records)
         {
-            int idx = r.MapIndex;
-            if (idx > r.Map.Objects.Count)
-                idx = r.Map.Objects.Count;
+            MapContainer.MarkEntityDirty(placement.Map, ent);
 
-            r.Map.Objects.Insert(idx, r.Entity);
-        }
-
-        // Restore hierarchy SECOND
-        var parentGroups = Records
-            .Where(r => r.Parent != null && r.ParentIndex >= 0)
-            .GroupBy(r => r.Parent);
-
-        foreach (var group in parentGroups)
-        {
-            foreach (var r in group.OrderBy(x => x.ParentIndex))
+            if (ent is MsbEntity msbEnt)
             {
-                int idx = r.ParentIndex;
-                if (idx > r.Parent.Children.Count)
-                    idx = r.Parent.Children.Count;
-
-                if (r.Entity.Parent != null)
-                    r.Entity.Parent.RemoveChild(r.Entity);
-
-                r.Entity.Parent = r.Parent;
-                r.Parent.AddChild(r.Entity, idx);
+                msbEnt.AssignDrawable();
             }
-        }
-
-        foreach (var r in Records)
-        {
-            r.Entity.AssignDrawable();
         }
 
         if (SetSelection)
@@ -133,28 +98,12 @@ public class EntDeleteAction : ViewportAction
             var sel = View.Universe.View.ViewportSelection;
             sel.ClearSelection();
 
-            foreach (var r in Records)
+            foreach (var ent in Deletables)
             {
-                if (r.Entity != null)
-                    sel.AddSelection(r.Entity);
+                sel.AddSelection(ent);
             }
         }
 
         return ActionEvent.ObjectAddedRemoved;
-    }
-
-    public override string GetEditMessage()
-    {
-        return "";
-    }
-
-    private struct DeleteRecord
-    {
-        public MapContainer Map;
-        public MsbEntity Entity;
-        public int MapIndex;
-
-        public MsbEntity Parent;
-        public int ParentIndex;
     }
 }

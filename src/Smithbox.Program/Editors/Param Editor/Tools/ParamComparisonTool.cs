@@ -44,7 +44,7 @@ public class ParamComparisonTool
 
     public void Display()
     {
-        if (ImGui.CollapsingHeader($"{LOC.Get("PARAM_Comparison_Header")}##dataComparisonHeader"))
+        if (ToolSections.Header($"{LOC.Get("PARAM_Comparison_Header")}##dataComparisonHeader"))
         {
             ImGui.BeginChild("ComparisonSection", ImGuiChildFlags.Borders);
 
@@ -414,7 +414,16 @@ public class ParamComparisonTool
 
     public async void LoadComparisonParams()
     {
-        await Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+        // async void: an exception after the await would end the program without the crash save.
+        // A project that was moved or has a broken regulation fails here; the user can pick another.
+        try
+        {
+            await Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", TargetProject?.Descriptor?.ProjectName), e);
+        }
     }
 
     public void ViewReport()
@@ -447,7 +456,7 @@ public class ParamComparisonTool
             RowNameHelper.ImportRowNames(
                 Project,
                 Project.Handler.ParamData.PrimaryBank,
-                CFG.Current.ParamEditor_Import_Language);
+                CFG.Current.ParamEditor.ParamEditor_Import_Language);
         }
 
         if (ImportNamesOnGeneration_Compare)
@@ -457,7 +466,7 @@ public class ParamComparisonTool
                 RowNameHelper.ImportRowNames(
                     Project,
                     Project.Handler.ParamData.VanillaBank,
-                    CFG.Current.ParamEditor_Import_Language);
+                    CFG.Current.ParamEditor.ParamEditor_Import_Language);
             }
             else
             {
@@ -466,12 +475,12 @@ public class ParamComparisonTool
                     RowNameHelper.ImportRowNames(
                         Project,
                         auxBankValue,
-                        CFG.Current.ParamEditor_Import_Language);
+                        CFG.Current.ParamEditor.ParamEditor_Import_Language);
                 }
             }
         }
 
-        AddLog(LOC.Get("PARAM_Comparison_Report_Hint"));
+        AddLog(LOC.Get("PARAM_Comparison_Report_Hint", TargetProject.Descriptor.ProjectName, Project.Descriptor.ProjectName));
 
         var targetedSet = TargetedParams.Count > 0 ? new HashSet<string>(TargetedParams) : null;
 
@@ -492,7 +501,7 @@ public class ParamComparisonTool
             }
             else
             {
-                AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Param_Key"));
+                AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Param_Key", param.Key, TargetProject.Descriptor.ProjectName));
             }
         }
         ReportText = _reportBuilder.ToString();
@@ -528,11 +537,11 @@ public class ParamComparisonTool
 
                 if (!string.IsNullOrEmpty(primaryRow.Name))
                 {
-                    AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Row_ID_With_Name", primaryRow.ID, primaryRow.Name));
+                    AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Row_ID_With_Name", primaryRow.ID, primaryRow.Name, TargetProject.Descriptor.ProjectName));
                 }
                 else
                 {
-                    AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Row_ID", primaryRow.ID));
+                    AddLog(LOC.Get("PARAM_Comparison_Report_Missing_Row_ID", primaryRow.ID, TargetProject.Descriptor.ProjectName));
                 }
 
                 continue;
@@ -858,8 +867,20 @@ public class ParamComparisonTool
 
             AllowGenerate = false;
 
-            await View.Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
-            AllowGenerate = true;
+            // async void: an exception after the await would end the program without the crash save.
+            // AllowGenerate is restored either way, or the report could never be generated again.
+            try
+            {
+                await View.Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", TargetProject?.Descriptor?.ProjectName), e);
+            }
+            finally
+            {
+                AllowGenerate = true;
+            }
         }
     }
 }

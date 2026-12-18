@@ -132,10 +132,12 @@ public class GlobalTextSearch
 
         if (searchResults.Count > 0)
         {
-            foreach (var result in searchResults)
+            for(int i = 0; i < searchResults.Count; i++)
             {
+                var result = searchResults[i];
+
                 // Ignore results from unused containers if in Simple mode
-                if (CFG.Current.TextEditor_Container_List_Hide_Unused_Containers)
+                if (CFG.Current.TextEditor.TextEditor_Container_List_Hide_Unused_Containers)
                 {
                     if (result.ContainerWrapper.IsContainerUnused())
                     {
@@ -161,21 +163,21 @@ public class GlobalTextSearch
 
                 // Container
                 var containerName = result.ContainerName;
-                if (CFG.Current.TextEditor_Container_List_Display_Community_Names)
+                if (CFG.Current.TextEditor.TextEditor_Container_List_Display_Community_Names)
                 {
                     containerName = result.ContainerWrapper.GetContainerDisplayName();
                 }
 
                 // FMG
                 var fmgName = result.FmgName;
-                if (CFG.Current.TextEditor_Text_File_List_Display_Community_Names)
+                if (CFG.Current.TextEditor.TextEditor_Text_File_List_Display_Community_Names)
                 {
                     fmgName = TextUtils.GetFmgDisplayName(Project, result.ContainerWrapper, result.FmgID, result.FmgName);
                 }
 
                 var displayText = $"{containerName} - {fmgName} - {result.Entry.ID}: {foundText}";
 
-                if (ImGui.Selectable(displayText))
+                if (ImGui.Selectable($"{displayText}##searchResult{i}"))
                 {
                     EditorCommandQueue.AddCommand($"text/select/{category}/{result.ContainerName}/{result.FmgName}/{result.Entry.ID}");
                 }
@@ -200,17 +202,8 @@ public class GlobalTextSearch
             return;
         }
 
-        // Check the regex before entering GetGlobalTextResult
-        try
-        {
-            var match = Regex.Match("example", searchTerm);
-        }
-        catch (Exception ex)
-        {
-            Smithbox.LogError<GlobalTextReplacement>(LOC.Get("TEXT_TextSearch_Invalid_Regex"), ex);
-            return;
-        }
-
+        // The search is plain text (TextFinder matches with Contains), so the term isn't checked as a regex: that
+        // check rejected ordinary searches such as "Ring (" or "[Boss"
 
         hasAlreadySearched = true;
         searchResults = TextFinder.GetGlobalTextResult(View, searchTerm, filterType, matchType, ignoreCase);

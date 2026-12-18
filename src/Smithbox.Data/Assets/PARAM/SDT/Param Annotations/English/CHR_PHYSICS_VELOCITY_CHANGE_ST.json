@@ -2,32 +2,32 @@
   "Param": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
   "Type": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
   "Name": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
-  "Description": null,
+  "Description": "Velocity changes for character physics: each row scales and adds to a character's horizontal and vertical velocity, and can set the fall type and homing used afterwards.",
   "Fields": [
     {
       "Field": "horizontalVelocityScale",
-      "Name": "",
-      "Description": ""
+      "Name": "Horizontal Velocity Scale",
+      "Description": "The percentage of the current horizontal velocity that should be retained. 1.0 means current velocity remains as is."
     },
     {
       "Field": "verticalVelocityScale",
-      "Name": "",
-      "Description": ""
+      "Name": "Vertical Velocity Scale",
+      "Description": "The percentage of the current vertical velocity that should be retained. 1.0 means current velocity remains as is."
     },
     {
       "Field": "horizontalVelocityChange",
-      "Name": "",
-      "Description": ""
+      "Name": "Horizontal Velocity Change",
+      "Description": "The velocity given to the character in the current frame. The final velocity is determined by adding this to the current velocity modified by the Horizontal Velocity Scale. In metres per second."
     },
     {
       "Field": "verticalVelocityChange",
-      "Name": "",
-      "Description": ""
+      "Name": "Vertical Velocity Change",
+      "Description": "The velocity given to the character in the current frame. The final velocity is determined by adding this to the current velocity modified by the Vertical Velocity Scale. In metres per second."
     },
     {
       "Field": "horizontalVelocityAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "Horizontal Velocity Change Direction",
+      "Description": "The velocity change direction for Horizontal Velocity Change when the front of the character is 0 degrees."
     },
     {
       "Field": "deleted0",
@@ -36,13 +36,13 @@
     },
     {
       "Field": "fallType",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Type After Velocity Change",
+      "Description": "Once this velocity change is applied, falling is controlled with this fall type. The fall type affects the fall speed and whether stick input can fine-tune the fall."
     },
     {
       "Field": "homingTargetType",
-      "Name": "",
-      "Description": ""
+      "Name": "Homing Target Type",
+      "Description": "If a target of this type is active, character physics homing moves the character to reach it. None: no homing."
     },
     {
       "Field": "pad0",
@@ -51,8 +51,8 @@
     },
     {
       "Field": "homingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Homing ID",
+      "Description": "ChrPhysicsHomingParam row (character physics homing settings)."
     },
     {
       "Field": "pad1",

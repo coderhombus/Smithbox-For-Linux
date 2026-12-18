@@ -1,0 +1,316 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_SearchTool_Header",
+      "Text": "Search"
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Material_Search",
+      "Text": "Material Search"
+    },
+    {
+      "Key": "MAT_SearchTool_Hint",
+      "Text": "Find materials, and the params, samplers and textures in them, across the binders of the current tab. Every filled-in box must match. You can then edit the results together."
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Header",
+      "Text": "Scope"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Header_TT",
+      "Text": "Which binders to search."
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_All",
+      "Text": "Every binder in this tab"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Binder",
+      "Text": "Selected binder"
+    },
+    {
+      "Key": "MAT_SearchTool_No_Binder",
+      "Text": "Select a binder first."
+    },
+    {
+      "Key": "MAT_SearchTool_Material_Header",
+      "Text": "Material Name"
+    },
+    {
+      "Key": "MAT_SearchTool_Material_Header_TT",
+      "Text": "Part of the material's name (e.g. c4800_ or AEG007)."
+    },
+    {
+      "Key": "MAT_SearchTool_Shader_Header",
+      "Text": "Shader"
+    },
+    {
+      "Key": "MAT_SearchTool_Shader_Header_TT",
+      "Text": "Part of the material's shader path (e.g. [Sway] or DetailBlend)."
+    },
+    {
+      "Key": "MAT_SearchTool_Entry_Header",
+      "Text": "Param / Sampler Name"
+    },
+    {
+      "Key": "MAT_SearchTool_Entry_Header_TT",
+      "Text": "Part of a param's name, or a sampler's or texture's type (e.g. snp_0_color or AlbedoMap). When this, the value or the path is filled in, the results are entries, not materials."
+    },
+    {
+      "Key": "MAT_SearchTool_Value_Header",
+      "Text": "Param Value"
+    },
+    {
+      "Key": "MAT_SearchTool_Value_Header_TT",
+      "Text": "A param's value. Write lists of numbers separated by commas (1, 0.5, 0). All comparisons except Contains read it as a number, and a list matches when any of its numbers matches."
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_TT",
+      "Text": "How the value is compared."
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_Contains",
+      "Text": "Contains"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_Equals",
+      "Text": "Equals (number)"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_LessThan",
+      "Text": "Less than"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_GreaterThan",
+      "Text": "Greater than"
+    },
+    {
+      "Key": "MAT_SearchTool_Path_Header",
+      "Text": "Texture Path"
+    },
+    {
+      "Key": "MAT_SearchTool_Path_Header_TT",
+      "Text": "Part of a sampler's or texture's path (e.g. _a.tif or AEG007)."
+    },
+    {
+      "Key": "MAT_SearchTool_Exact",
+      "Text": "Exact"
+    },
+    {
+      "Key": "MAT_SearchTool_Exact_TT",
+      "Text": "Text must equal the input instead of containing it (not case-sensitive). Exact numbers are compared as numbers, so 1 finds 1.0."
+    },
+    {
+      "Key": "MAT_SearchTool_Actions_Header",
+      "Text": "Actions"
+    },
+    {
+      "Key": "MAT_SearchTool_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_SearchTool_Search",
+      "Text": "Search"
+    },
+    {
+      "Key": "MAT_SearchTool_Search_TT",
+      "Text": "Find what matches every filled-in box."
+    },
+    {
+      "Key": "MAT_SearchTool_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "MAT_SearchTool_Clear_TT",
+      "Text": "Clear the inputs and the results."
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Header",
+      "Text": "Results"
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Header_TT",
+      "Text": "Click a result to open the material and search its properties for the entry."
+    },
+    {
+      "Key": "MAT_SearchTool_Not_Run",
+      "Text": "Not run yet."
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Summary",
+      "Text": "{0} results in {1} materials."
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Capped",
+      "Text": "The list shows the first {0}, but editing applies to all of them."
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Values_Header",
+      "Text": "Edit Param Values ({0})"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Values_Header_TT",
+      "Text": "Change the value of every param in the results. Each keeps its type and length."
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_TT",
+      "Text": "Set: the value to use (one number for every component, or one per component; true/false for bools). Add / Multiply: numbers to add to or multiply each component by."
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Set",
+      "Text": "Set"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Add",
+      "Text": "Add"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Multiply",
+      "Text": "Multiply"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply",
+      "Text": "Apply"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply_Values_TT",
+      "Text": "Change every param result as one undo step. Values that don't fit the input are left unchanged."
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Paths_Header",
+      "Text": "Edit Texture Paths ({0})"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Paths_Header_TT",
+      "Text": "Replace text in the path of every sampler or texture in the results (not case-sensitive), for example to point them at your own textures."
+    },
+    {
+      "Key": "MAT_SearchTool_Find",
+      "Text": "Find"
+    },
+    {
+      "Key": "MAT_SearchTool_Replace",
+      "Text": "Replace with"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply_Paths_TT",
+      "Text": "Change every path result that contains the text, as one undo step."
+    },
+    {
+      "Key": "MAT_SearchTool_Applied",
+      "Text": "Changed {0}, and left {1} that the input didn't fit."
+    },
+    {
+      "Key": "MAT_Transfer_Menu_Hint",
+      "Text": "Right-click a material in the File List to copy, paste, export or import it as JSON."
+    },
+    {
+      "Key": "MAT_Transfer_Copy",
+      "Text": "Copy as JSON"
+    },
+    {
+      "Key": "MAT_Transfer_Copy_TT",
+      "Text": "Copy the whole material to the clipboard as JSON, to paste over another material or keep elsewhere."
+    },
+    {
+      "Key": "MAT_Transfer_Paste",
+      "Text": "Paste Over"
+    },
+    {
+      "Key": "MAT_Transfer_Paste_TT",
+      "Text": "Replace this material's contents with the material on the clipboard (copied as JSON). Its name stays the same. One undo restores it."
+    },
+    {
+      "Key": "MAT_Transfer_Export",
+      "Text": "Export as JSON..."
+    },
+    {
+      "Key": "MAT_Transfer_Export_TT",
+      "Text": "Save the material to a JSON file, to share or edit by hand."
+    },
+    {
+      "Key": "MAT_Transfer_Import",
+      "Text": "Import JSON as New Material..."
+    },
+    {
+      "Key": "MAT_Transfer_Import_TT",
+      "Text": "Add the material from a JSON file to this binder, after this one and in its folder, using the name from the file (numbered if taken)."
+    },
+    {
+      "Key": "MAT_Transfer_Copied",
+      "Text": "Copied {0} to the clipboard as JSON."
+    },
+    {
+      "Key": "MAT_Transfer_Pasted",
+      "Text": "Pasted over {0}."
+    },
+    {
+      "Key": "MAT_Transfer_Exported",
+      "Text": "Exported to {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Imported",
+      "Text": "Imported {0} into {1}."
+    },
+    {
+      "Key": "MAT_Transfer_Export_Failed",
+      "Text": "Couldn't export to {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Import_Failed",
+      "Text": "Couldn't read {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Not_Material",
+      "Text": "That isn't a material copied or exported from the Material Editor."
+    },
+    {
+      "Key": "MAT_Transfer_Wrong_Kind",
+      "Text": "That is a {0}, but this is a {1} binder."
+    },
+    {
+      "Key": "MAT_Transfer_Bad_Param",
+      "Text": "Param {0} has a type or value that doesn't fit, so nothing was changed."
+    },
+    {
+      "Key": "MAT_Entry_Copy",
+      "Text": "Copy Entry"
+    },
+    {
+      "Key": "MAT_Entry_Copy_TT",
+      "Text": "Copy this param, sampler or texture to the clipboard as JSON, to paste into another material's list of the same kind."
+    },
+    {
+      "Key": "MAT_Entry_Paste_After",
+      "Text": "Paste Entry After"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Over",
+      "Text": "Paste Entry Over"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Over_TT",
+      "Text": "Replace this entry with the one on the clipboard. Undo restores it."
+    },
+    {
+      "Key": "MAT_Entry_Paste_End",
+      "Text": "Paste Entry"
+    },
+    {
+      "Key": "MAT_Entry_Paste_TT",
+      "Text": "Add the entry on the clipboard (copied with Copy Entry) to this list. A MATBIN's keys are calculated from its text."
+    },
+    {
+      "Key": "MAT_Entry_Paste_Not_Entry",
+      "Text": "The clipboard doesn't hold an entry copied with Copy Entry."
+    },
+    {
+      "Key": "MAT_Entry_Paste_Wrong_List",
+      "Text": "That entry is from a {0}'s {1}, but this is a {2}'s {3}."
+    },
+    {
+      "Key": "MAT_Entry_Paste_Bad",
+      "Text": "The entry on the clipboard has a type or value that doesn't fit, so nothing was changed."
+    }
+  ]
+}

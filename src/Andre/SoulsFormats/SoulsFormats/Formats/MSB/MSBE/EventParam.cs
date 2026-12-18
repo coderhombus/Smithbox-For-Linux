@@ -253,9 +253,24 @@ namespace SoulsFormats
             public byte UnkE0C { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. The game reads it as a byte.
             /// </summary>
-            public int UnkS04 { get; set; }
+            public byte UnkS04 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS05 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS06 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS07 { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -333,7 +348,10 @@ namespace SoulsFormats
                 // Unk3
                 br.Position = start + unk3Offset;
                 MapID = br.ReadInt32();
-                UnkS04 = br.ReadInt32();
+                UnkS04 = br.ReadByte();
+                UnkS05 = br.ReadByte();
+                UnkS06 = br.ReadByte();
+                UnkS07 = br.ReadByte();
                 UnkS08 = br.ReadInt32();
                 UnkS0C = br.ReadInt32();
                 br.AssertInt32(0);
@@ -392,7 +410,10 @@ namespace SoulsFormats
 
                 bw.FillInt64("Unk3Offset", bw.Position - start);
                 bw.WriteInt32(MapID);
-                bw.WriteInt32(UnkS04);
+                bw.WriteByte(UnkS04);
+                bw.WriteByte(UnkS05);
+                bw.WriteByte(UnkS06);
+                bw.WriteByte(UnkS07);
                 bw.WriteInt32(UnkS08);
                 bw.WriteInt32(UnkS0C);
                 bw.WriteInt32(0);
@@ -432,7 +453,8 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// An item pickup in the open or inside a container.
+            /// An item pickup in the open or inside a container. On map load the lot's items are placed as one
+            /// grouped pickup at the treasure part; a chest's ObjAct on the same part enables a disabled one.
             /// </summary>
             public class Treasure : Event
             {
@@ -440,34 +462,36 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// The part that the treasure is attached to.
+                /// The part the pickup is placed at (an Asset or DummyAsset in retail).
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string TreasurePartName { get; set; }
                 private int TreasurePartIndex { get; set; }
 
                 /// <summary>
-                /// The item lot to be given.
+                /// The ItemLotParam_map row to be given; no pickup is placed when the row doesn't exist.
                 /// </summary>
                 public int ItemLotID { get; set; }
 
                 /// <summary>
-                /// If not -1, uses an entry from ActionButtonParam for the pickup prompt.
+                /// If not -1, an ActionButtonParam row for the prompt; the pickup is then placed at that row's
+                /// region instead of the part's origin.
                 /// </summary>
                 public int ActionButtonID { get; set; }
 
                 /// <summary>
-                /// Animation to play when taking this treasure.
+                /// Player animation to play when taking this treasure; -1 for the default.
                 /// </summary>
                 public int PickupAnimID { get; set; }
 
                 /// <summary>
-                /// Changes the text of the pickup prompt.
+                /// Container type, not a bool: 0 corpse or loose, 1 chest, 2 item glow (names from retail use).
                 /// </summary>
                 public byte InChest { get; set; }
 
                 /// <summary>
-                /// Whether the treasure should be hidden by default.
+                /// If nonzero, the pickup is placed disabled (hidden, can't be taken) until enabled, e.g. by a
+                /// chest's ObjAct opening.
                 /// </summary>
                 public byte StartDisabled { get; set; }
 
@@ -533,7 +557,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// An enemy spawner.
+            /// An enemy spawner. It reuses its own enemy parts: dead (or not yet spawned) parts are warped to a spawn
+            /// region and revived. Runtime steps: Check (every 1-2 s) -> Wait (interval) -> Regist (batch size) ->
+            /// Recovery (one spawn per spawn delay) -> Check.
             /// </summary>
             public class Generator : Event
             {
@@ -541,57 +567,60 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Most of the generator's parts that may be alive at once.
                 /// </summary>
                 public byte MaxNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// 2 = starts disabled until EMEVD Set Generator State enables it; 3 = spawns only when EMEVD Invoke
+                /// Enemy Generator runs; any other value (1 in retail) = spawns on its own.
                 /// </summary>
                 public sbyte GenType { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Total spawns over the generator's life (the initial parts don't count); negative = unlimited.
                 /// </summary>
                 public short LimitNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Fewest parts spawned per batch; clamped to MaxNum minus the parts alive.
                 /// </summary>
                 public short MinGenNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Most parts spawned per batch (inclusive); at or below MinGenNum, MinGenNum is used.
                 /// </summary>
                 public short MaxGenNum { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Shortest wait in seconds before a batch, rolled again after each batch.
                 /// </summary>
                 public float MinInterval { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Longest wait in seconds before a batch.
                 /// </summary>
                 public float MaxInterval { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// How many of the listed parts stay where they are placed when the map loads; the rest are held back
+                /// until the generator spawns them.
                 /// </summary>
                 public byte InitialSpawnCount { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Shortest delay in seconds between two spawns of one batch (the first spawn is immediate).
                 /// </summary>
-                public float UnkT14 { get; set; }
+                public float MinSpawnDelay { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Longest delay in seconds between two spawns of one batch.
                 /// </summary>
-                public float UnkT18 { get; set; }
+                public float MaxSpawnDelay { get; set; }
 
                 /// <summary>
-                /// Regions where parts will spawn from.
+                /// Regions the parts spawn at, used in turn; a region with one of the generator's live parts inside
+                /// is skipped.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Region))]
                 public string[] SpawnRegionNames { get; set; }
@@ -599,7 +628,8 @@ namespace SoulsFormats
                 private int[] SpawnRegionIndices { get; set; }
 
                 /// <summary>
-                /// Parts that will be respawned.
+                /// The enemy parts the generator spawns and revives. Held-back parts go first, then the dead part
+                /// farthest from the player.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string[] SpawnPartNames { get; set; }
@@ -611,6 +641,10 @@ namespace SoulsFormats
                 /// </summary>
                 public Generator() : base($"{nameof(Event)}: {nameof(Generator)}")
                 {
+                    MaxNum = 1;
+                    LimitNum = -1;
+                    MinGenNum = 1;
+                    MaxGenNum = 1;
                     SpawnRegionNames = new string[8];
                     SpawnPartNames = new string[32];
                 }
@@ -637,8 +671,8 @@ namespace SoulsFormats
                     br.AssertByte(0);
                     br.AssertByte(0);
                     br.AssertByte(0);
-                    UnkT14 = br.ReadSingle();
-                    UnkT18 = br.ReadSingle();
+                    MinSpawnDelay = br.ReadSingle();
+                    MaxSpawnDelay = br.ReadSingle();
                     br.AssertPattern(0x14, 0x00);
                     SpawnRegionIndices = br.ReadInt32s(8);
                     br.AssertPattern(0x10, 0x00);
@@ -659,8 +693,8 @@ namespace SoulsFormats
                     bw.WriteByte(0);
                     bw.WriteByte(0);
                     bw.WriteByte(0);
-                    bw.WriteSingle(UnkT14);
-                    bw.WriteSingle(UnkT18);
+                    bw.WriteSingle(MinSpawnDelay);
+                    bw.WriteSingle(MaxSpawnDelay);
                     bw.WritePattern(0x14, 0x00);
                     bw.WriteInt32s(SpawnRegionIndices);
                     bw.WritePattern(0x10, 0x00);
@@ -949,12 +983,35 @@ namespace SoulsFormats
                 public int PlatoonIDScriptActivate { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The initial reflect state of the platoon; 0 or 1 in retail. AI scripts change it later with the
+                /// platoon Lua function SetReflectState.
                 /// </summary>
-                public int State { get; set; }
+                public byte State { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The initial value of the platoon's enable-deactive-move flag (0 or 1), which AI scripts change later
+                /// with the platoon Lua function SetEnableDeactiveMove. 1 on two retail platoons.
+                /// </summary>
+                public byte EnableDeactiveMove { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte UnkT06 { get; set; }
+
+                /// <summary>
+                /// If set, the characters in MemberEntityIDs also join the platoon. 0 in retail.
+                /// </summary>
+                public byte UseMemberEntityIDs { get; set; }
+
+                /// <summary>
+                /// Entity IDs of characters that join the platoon when UseMemberEntityIDs is set; 10000 is the player, 0 or -1
+                /// for none.
+                /// </summary>
+                public int[] MemberEntityIDs { get; set; }
+
+                /// <summary>
+                /// The enemies in the platoon.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string[] GroupPartsNames { get; set; }
@@ -967,12 +1024,14 @@ namespace SoulsFormats
                 public PlatoonInfo() : base($"{nameof(Event)}: {nameof(PlatoonInfo)}")
                 {
                     GroupPartsNames = new string[32];
+                    MemberEntityIDs = new int[2];
                 }
 
                 private protected override void DeepCopyTo(Event evnt)
                 {
                     var groupTour = (PlatoonInfo)evnt;
                     groupTour.GroupPartsNames = (string[])GroupPartsNames.Clone();
+                    groupTour.MemberEntityIDs = (int[])MemberEntityIDs.Clone();
                 }
 
                 internal PlatoonInfo(BinaryReaderEx br) : base(br) { }
@@ -980,18 +1039,22 @@ namespace SoulsFormats
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     PlatoonIDScriptActivate = br.ReadInt32();
-                    State = br.ReadInt32();
-                    br.AssertInt32(0);
-                    br.AssertInt32(0);
+                    State = br.ReadByte();
+                    EnableDeactiveMove = br.ReadByte();
+                    UnkT06 = br.ReadByte();
+                    UseMemberEntityIDs = br.ReadByte();
+                    MemberEntityIDs = br.ReadInt32s(2);
                     GroupPartsIndices = br.ReadInt32s(32);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(PlatoonIDScriptActivate);
-                    bw.WriteInt32(State);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
+                    bw.WriteByte(State);
+                    bw.WriteByte(EnableDeactiveMove);
+                    bw.WriteByte(UnkT06);
+                    bw.WriteByte(UseMemberEntityIDs);
+                    bw.WriteInt32s(MemberEntityIDs);
                     bw.WriteInt32s(GroupPartsIndices);
                 }
 
@@ -1020,6 +1083,11 @@ namespace SoulsFormats
                 /// Determines patrol behavior. 0 = return to first region on loop, 1 = go through list backwards on loop, etc.
                 /// </summary>
                 public byte PatrolType { get; set; }
+
+                /// <summary>
+                /// If set (always, in retail), all 64 walk regions are used; otherwise only the first 24.
+                /// </summary>
+                public byte UseAllWalkRegions { get; set; } = 1;
 
                 /// <summary>
                 /// Unknown.
@@ -1051,7 +1119,7 @@ namespace SoulsFormats
                     PatrolType = br.ReadByte();
                     br.AssertByte(0);
                     br.AssertByte(0);
-                    br.AssertByte(1);
+                    UseAllWalkRegions = br.ReadByte();
                     br.AssertInt32(-1);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1063,7 +1131,7 @@ namespace SoulsFormats
                     bw.WriteByte(PatrolType);
                     bw.WriteByte(0);
                     bw.WriteByte(0);
-                    bw.WriteByte(1);
+                    bw.WriteByte(UseAllWalkRegions);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);

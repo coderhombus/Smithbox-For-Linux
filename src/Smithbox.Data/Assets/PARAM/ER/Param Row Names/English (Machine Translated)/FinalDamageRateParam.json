@@ -1,0 +1,2267 @@
+{
+  "Name": "FinalDamageRateParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Default"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Straight Sword"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Straight Sword_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Colossal Sword_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Thrusting Sword"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Thrusting Sword_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Heavy Thrusting Sword"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "Heavy Thrusting Sword_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Curved Sword"
+      ]
+    },
+    {
+      "ID": 71,
+      "Entries": [
+        "Curved Sword_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Katana"
+      ]
+    },
+    {
+      "ID": 91,
+      "Entries": [
+        "Katana_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Twinblade"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Twinblade_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Axe"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Axe_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Spear"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Spear_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 231,
+      "Entries": [
+        "Colossal Axe-Hammer_Dual Wield Jump Attack"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Skill Base"
+      ]
+    },
+    {
+      "ID": 10001,
+      "Entries": [
+        "Skill_0.75x"
+      ]
+    },
+    {
+      "ID": 10002,
+      "Entries": [
+        "Skill_0.7x"
+      ]
+    },
+    {
+      "ID": 10003,
+      "Entries": [
+        "Skill_0.65x"
+      ]
+    },
+    {
+      "ID": 10004,
+      "Entries": [
+        "Skill_0.6x"
+      ]
+    },
+    {
+      "ID": 10005,
+      "Entries": [
+        "Skill_0.55x"
+      ]
+    },
+    {
+      "ID": 10006,
+      "Entries": [
+        "Skill_0.5x"
+      ]
+    },
+    {
+      "ID": 10010,
+      "Entries": [
+        "Skill Base_Weak SA Attack"
+      ]
+    },
+    {
+      "ID": 10102,
+      "Entries": [
+        "Skill_SA Attack 2x"
+      ]
+    },
+    {
+      "ID": 10103,
+      "Entries": [
+        "Skill_SA Attack 3x"
+      ]
+    },
+    {
+      "ID": 10104,
+      "Entries": [
+        "Skill_SA Attack 4x"
+      ]
+    },
+    {
+      "ID": 10105,
+      "Entries": [
+        "Skill_SA Attack 5x"
+      ]
+    },
+    {
+      "ID": 10106,
+      "Entries": [
+        "Skill_SA Attack 6x"
+      ]
+    },
+    {
+      "ID": 10107,
+      "Entries": [
+        "Skill_SA Attack 7x"
+      ]
+    },
+    {
+      "ID": 10108,
+      "Entries": [
+        "Skill_SA Attack 8x"
+      ]
+    },
+    {
+      "ID": 10109,
+      "Entries": [
+        "Skill_SA Attack 9x"
+      ]
+    },
+    {
+      "ID": 10110,
+      "Entries": [
+        "Skill_SA Attack 10x"
+      ]
+    },
+    {
+      "ID": 10205,
+      "Entries": [
+        "Drain Attack"
+      ]
+    },
+    {
+      "ID": 20000,
+      "Entries": [
+        "Magic Basic"
+      ]
+    },
+    {
+      "ID": 20001,
+      "Entries": [
+        "Magic_0.8x"
+      ]
+    },
+    {
+      "ID": 24020,
+      "Entries": [
+        "Soul Spear"
+      ]
+    },
+    {
+      "ID": 24021,
+      "Entries": [
+        "Soul Crystal Spear"
+      ]
+    },
+    {
+      "ID": 24080,
+      "Entries": [
+        "Soul Cannon"
+      ]
+    },
+    {
+      "ID": 24100,
+      "Entries": [
+        "Blasting Magic"
+      ]
+    },
+    {
+      "ID": 24120,
+      "Entries": [
+        "Soul Great Hammer"
+      ]
+    },
+    {
+      "ID": 24300,
+      "Entries": [
+        "Giant Floating Soul Arrow"
+      ]
+    },
+    {
+      "ID": 24360,
+      "Entries": [
+        "Crystal Moon"
+      ]
+    },
+    {
+      "ID": 24361,
+      "Entries": [
+        "Frost Moon"
+      ]
+    },
+    {
+      "ID": 24370,
+      "Entries": [
+        "Soul Rain"
+      ]
+    },
+    {
+      "ID": 24380,
+      "Entries": [
+        "Giant Arrow"
+      ]
+    },
+    {
+      "ID": 24381,
+      "Entries": [
+        "Multi-Warhead Giant Arrow"
+      ]
+    },
+    {
+      "ID": 24390,
+      "Entries": [
+        "Placed Soul Arrow"
+      ]
+    },
+    {
+      "ID": 24410,
+      "Entries": [
+        "Frost Tornado"
+      ]
+    },
+    {
+      "ID": 24430,
+      "Entries": [
+        "Soul Greatsword"
+      ]
+    },
+    {
+      "ID": 24431,
+      "Entries": [
+        "Ice Greatsword"
+      ]
+    },
+    {
+      "ID": 24440,
+      "Entries": [
+        "Carian Quickblade"
+      ]
+    },
+    {
+      "ID": 24450,
+      "Entries": [
+        "Soul Thrusting Greatsword"
+      ]
+    },
+    {
+      "ID": 24500,
+      "Entries": [
+        "Shotgun Magic (Rennala)"
+      ]
+    },
+    {
+      "ID": 24620,
+      "Entries": [
+        "Invisible Spear"
+      ]
+    },
+    {
+      "ID": 24700,
+      "Entries": [
+        "Meteor"
+      ]
+    },
+    {
+      "ID": 24701,
+      "Entries": [
+        "Meteor (Astel)"
+      ]
+    },
+    {
+      "ID": 24710,
+      "Entries": [
+        "Gravity Magic (Rock)"
+      ]
+    },
+    {
+      "ID": 24720,
+      "Entries": [
+        "Pulling Gravity Bullet"
+      ]
+    },
+    {
+      "ID": 24800,
+      "Entries": [
+        "Chaos Fireball"
+      ]
+    },
+    {
+      "ID": 24820,
+      "Entries": [
+        "Seething Chaos"
+      ]
+    },
+    {
+      "ID": 24910,
+      "Entries": [
+        "Thorn Nito Sword"
+      ]
+    },
+    {
+      "ID": 25010,
+      "Entries": [
+        "Daimonji Explosion"
+      ]
+    },
+    {
+      "ID": 25100,
+      "Entries": [
+        "Small Bubble"
+      ]
+    },
+    {
+      "ID": 25101,
+      "Entries": [
+        "Large Bubble"
+      ]
+    },
+    {
+      "ID": 26000,
+      "Entries": [
+        "Ignition/Great Ignition"
+      ]
+    },
+    {
+      "ID": 26001,
+      "Entries": [
+        "Fireball"
+      ]
+    },
+    {
+      "ID": 26020,
+      "Entries": [
+        "Bursting Fireball (Fire Shotgun)"
+      ]
+    },
+    {
+      "ID": 26100,
+      "Entries": [
+        "Giant\u0027s Fireball"
+      ]
+    },
+    {
+      "ID": 26110,
+      "Entries": [
+        "Willful Fire"
+      ]
+    },
+    {
+      "ID": 26210,
+      "Entries": [
+        "Black Fireball"
+      ]
+    },
+    {
+      "ID": 26230,
+      "Entries": [
+        "Sweeping Black Flame"
+      ]
+    },
+    {
+      "ID": 26240,
+      "Entries": [
+        "Launching Force"
+      ]
+    },
+    {
+      "ID": 26300,
+      "Entries": [
+        "Ignition (Greater)"
+      ]
+    },
+    {
+      "ID": 26400,
+      "Entries": [
+        "Force"
+      ]
+    },
+    {
+      "ID": 26410,
+      "Entries": [
+        "Wrath of Gods"
+      ]
+    },
+    {
+      "ID": 26710,
+      "Entries": [
+        "Ring of Order"
+      ]
+    },
+    {
+      "ID": 26800,
+      "Entries": [
+        "Rock Scatter Shot"
+      ]
+    },
+    {
+      "ID": 26810,
+      "Entries": [
+        "Rock Throw"
+      ]
+    },
+    {
+      "ID": 26820,
+      "Entries": [
+        "Spear Wall_Straight_Ground-Crawling Claw"
+      ]
+    },
+    {
+      "ID": 26830,
+      "Entries": [
+        "Spear Wall_Self-Centered"
+      ]
+    },
+    {
+      "ID": 26900,
+      "Entries": [
+        "Lightning Spear"
+      ]
+    },
+    {
+      "ID": 26940,
+      "Entries": [
+        "Lightning Stake"
+      ]
+    },
+    {
+      "ID": 26941,
+      "Entries": [
+        "Twin Lightning Stakes"
+      ]
+    },
+    {
+      "ID": 26950,
+      "Entries": [
+        "Lightning Naginata"
+      ]
+    },
+    {
+      "ID": 27010,
+      "Entries": [
+        "Lava Breath"
+      ]
+    },
+    {
+      "ID": 27050,
+      "Entries": [
+        "Ancient Dragon Breath"
+      ]
+    },
+    {
+      "ID": 27060,
+      "Entries": [
+        "Dragonclaw"
+      ]
+    },
+    {
+      "ID": 27080,
+      "Entries": [
+        "Dragon Bite"
+      ]
+    },
+    {
+      "ID": 27090,
+      "Entries": [
+        "Dragon Roar"
+      ]
+    },
+    {
+      "ID": 27240,
+      "Entries": [
+        "Great Rot Magic"
+      ]
+    },
+    {
+      "ID": 27300,
+      "Entries": [
+        "Madness Throw"
+      ]
+    },
+    {
+      "ID": 27320,
+      "Entries": [
+        "Chaos Eye Beam"
+      ]
+    },
+    {
+      "ID": 27500,
+      "Entries": [
+        "Armor Skill (Tail)"
+      ]
+    },
+    {
+      "ID": 27510,
+      "Entries": [
+        "Armor Skill (Shoulder Horn)"
+      ]
+    },
+    {
+      "ID": 27530,
+      "Entries": [
+        "Black Blade (Maliketh)"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "Corpse Sword_Up to 15m"
+      ]
+    },
+    {
+      "ID": 30001,
+      "Entries": [
+        "Corpse Sword_Up to 20m"
+      ]
+    },
+    {
+      "ID": 30002,
+      "Entries": [
+        "Corpse Sword_Up to 25m"
+      ]
+    },
+    {
+      "ID": 30003,
+      "Entries": [
+        "Corpse Sword_25m or More"
+      ]
+    },
+    {
+      "ID": 30010,
+      "Entries": [
+        "Margit\u0027s Sword of Death"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "Dagger R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 100010,
+      "Entries": [
+        "Dagger R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 100100,
+      "Entries": [
+        "Dagger R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 100105,
+      "Entries": [
+        "Dagger High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 100800,
+      "Entries": [
+        "Dagger Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 100805,
+      "Entries": [
+        "Dagger Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 100860,
+      "Entries": [
+        "Dagger Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 100890,
+      "Entries": [
+        "Dagger Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 200000,
+      "Entries": [
+        "Straight Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 200010,
+      "Entries": [
+        "Straight Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 200100,
+      "Entries": [
+        "Straight Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 200105,
+      "Entries": [
+        "Straight Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 200800,
+      "Entries": [
+        "Straight Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 200805,
+      "Entries": [
+        "Straight Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 200860,
+      "Entries": [
+        "Straight Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 200890,
+      "Entries": [
+        "Straight Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 300000,
+      "Entries": [
+        "Greatsword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 300010,
+      "Entries": [
+        "Greatsword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 300100,
+      "Entries": [
+        "Greatsword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 300105,
+      "Entries": [
+        "Greatsword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 300800,
+      "Entries": [
+        "Greatsword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 300805,
+      "Entries": [
+        "Greatsword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 300860,
+      "Entries": [
+        "Greatsword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 300890,
+      "Entries": [
+        "Greatsword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 400000,
+      "Entries": [
+        "Colossal Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 400010,
+      "Entries": [
+        "Colossal Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 400100,
+      "Entries": [
+        "Colossal Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 400105,
+      "Entries": [
+        "Colossal Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 400800,
+      "Entries": [
+        "Colossal Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 400805,
+      "Entries": [
+        "Colossal Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 400860,
+      "Entries": [
+        "Colossal Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 400890,
+      "Entries": [
+        "Colossal Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 500000,
+      "Entries": [
+        "Thrusting Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 500010,
+      "Entries": [
+        "Thrusting Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 500100,
+      "Entries": [
+        "Thrusting Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 500105,
+      "Entries": [
+        "Thrusting Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 500800,
+      "Entries": [
+        "Thrusting Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 500805,
+      "Entries": [
+        "Thrusting Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 500860,
+      "Entries": [
+        "Thrusting Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 500890,
+      "Entries": [
+        "Thrusting Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 600000,
+      "Entries": [
+        "Heavy Thrusting Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 600010,
+      "Entries": [
+        "Heavy Thrusting Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 600100,
+      "Entries": [
+        "Heavy Thrusting Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 600105,
+      "Entries": [
+        "Heavy Thrusting Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 600800,
+      "Entries": [
+        "Heavy Thrusting Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 600805,
+      "Entries": [
+        "Heavy Thrusting Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 600860,
+      "Entries": [
+        "Heavy Thrusting Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 600890,
+      "Entries": [
+        "Heavy Thrusting Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 700000,
+      "Entries": [
+        "Curved Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 700010,
+      "Entries": [
+        "Curved Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 700100,
+      "Entries": [
+        "Curved Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 700105,
+      "Entries": [
+        "Curved Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 700800,
+      "Entries": [
+        "Curved Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 700805,
+      "Entries": [
+        "Curved Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 700860,
+      "Entries": [
+        "Curved Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 700890,
+      "Entries": [
+        "Curved Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 800000,
+      "Entries": [
+        "Curved Greatsword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 800010,
+      "Entries": [
+        "Curved Greatsword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 800100,
+      "Entries": [
+        "Curved Greatsword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 800105,
+      "Entries": [
+        "Curved Greatsword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 800800,
+      "Entries": [
+        "Curved Greatsword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 800805,
+      "Entries": [
+        "Curved Greatsword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 800860,
+      "Entries": [
+        "Curved Greatsword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 800890,
+      "Entries": [
+        "Curved Greatsword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 900000,
+      "Entries": [
+        "Katana R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 900010,
+      "Entries": [
+        "Katana R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 900100,
+      "Entries": [
+        "Katana R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 900105,
+      "Entries": [
+        "Katana High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 900800,
+      "Entries": [
+        "Katana Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 900805,
+      "Entries": [
+        "Katana Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 900860,
+      "Entries": [
+        "Katana Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 900890,
+      "Entries": [
+        "Katana Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1000000,
+      "Entries": [
+        "Twinblade R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1000010,
+      "Entries": [
+        "Twinblade R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1000100,
+      "Entries": [
+        "Twinblade R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1000105,
+      "Entries": [
+        "Twinblade High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1000800,
+      "Entries": [
+        "Twinblade Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1000805,
+      "Entries": [
+        "Twinblade Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1000860,
+      "Entries": [
+        "Twinblade Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1000890,
+      "Entries": [
+        "Twinblade Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1100000,
+      "Entries": [
+        "Hammer R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1100010,
+      "Entries": [
+        "Hammer R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1100100,
+      "Entries": [
+        "Hammer R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1100105,
+      "Entries": [
+        "Hammer High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1100800,
+      "Entries": [
+        "Hammer Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1100805,
+      "Entries": [
+        "Hammer Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1100860,
+      "Entries": [
+        "Hammer Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1100890,
+      "Entries": [
+        "Hammer Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1200000,
+      "Entries": [
+        "Great Hammer R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1200010,
+      "Entries": [
+        "Great Hammer R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1200100,
+      "Entries": [
+        "Great Hammer R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1200105,
+      "Entries": [
+        "Great Hammer High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1200800,
+      "Entries": [
+        "Great Hammer Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1200805,
+      "Entries": [
+        "Great Hammer Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1200860,
+      "Entries": [
+        "Great Hammer Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1200890,
+      "Entries": [
+        "Great Hammer Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1300000,
+      "Entries": [
+        "Flail R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1300010,
+      "Entries": [
+        "Flail R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1300100,
+      "Entries": [
+        "Flail R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1300105,
+      "Entries": [
+        "Flail High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1300800,
+      "Entries": [
+        "Flail Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1300805,
+      "Entries": [
+        "Flail Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1300860,
+      "Entries": [
+        "Flail Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1300890,
+      "Entries": [
+        "Flail Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1400000,
+      "Entries": [
+        "Axe R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1400010,
+      "Entries": [
+        "Axe R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1400100,
+      "Entries": [
+        "Axe R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1400105,
+      "Entries": [
+        "Axe High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1400800,
+      "Entries": [
+        "Axe Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1400805,
+      "Entries": [
+        "Axe Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1400860,
+      "Entries": [
+        "Axe Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1400890,
+      "Entries": [
+        "Axe Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1500000,
+      "Entries": [
+        "Greataxe R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1500010,
+      "Entries": [
+        "Greataxe R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1500100,
+      "Entries": [
+        "Greataxe R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1500105,
+      "Entries": [
+        "Greataxe High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1500800,
+      "Entries": [
+        "Greataxe Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1500805,
+      "Entries": [
+        "Greataxe Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1500860,
+      "Entries": [
+        "Greataxe Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1500890,
+      "Entries": [
+        "Greataxe Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1600000,
+      "Entries": [
+        "Spear R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1600010,
+      "Entries": [
+        "Spear R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1600100,
+      "Entries": [
+        "Spear R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1600105,
+      "Entries": [
+        "Spear High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1600800,
+      "Entries": [
+        "Spear Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1600805,
+      "Entries": [
+        "Spear Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1600860,
+      "Entries": [
+        "Spear Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1600890,
+      "Entries": [
+        "Spear Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1700000,
+      "Entries": [
+        "Heavy Spear R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1700010,
+      "Entries": [
+        "Heavy Spear R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1700100,
+      "Entries": [
+        "Heavy Spear R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1700105,
+      "Entries": [
+        "Heavy Spear High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1700800,
+      "Entries": [
+        "Heavy Spear Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1700805,
+      "Entries": [
+        "Heavy Spear Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1700860,
+      "Entries": [
+        "Heavy Spear Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1700890,
+      "Entries": [
+        "Heavy Spear Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1800000,
+      "Entries": [
+        "Halberd R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1800010,
+      "Entries": [
+        "Halberd R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1800100,
+      "Entries": [
+        "Halberd R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1800105,
+      "Entries": [
+        "Halberd High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1800800,
+      "Entries": [
+        "Halberd Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1800805,
+      "Entries": [
+        "Halberd Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1800860,
+      "Entries": [
+        "Halberd Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1800890,
+      "Entries": [
+        "Halberd Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 1900000,
+      "Entries": [
+        "Reaper R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 1900010,
+      "Entries": [
+        "Reaper R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1900100,
+      "Entries": [
+        "Reaper R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 1900105,
+      "Entries": [
+        "Reaper High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 1900800,
+      "Entries": [
+        "Reaper Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 1900805,
+      "Entries": [
+        "Reaper Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 1900860,
+      "Entries": [
+        "Reaper Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 1900890,
+      "Entries": [
+        "Reaper Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 2000000,
+      "Entries": [
+        "Whip R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 2000010,
+      "Entries": [
+        "Whip R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2000100,
+      "Entries": [
+        "Whip R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 2000105,
+      "Entries": [
+        "Whip High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 2000800,
+      "Entries": [
+        "Whip Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 2000805,
+      "Entries": [
+        "Whip Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2000860,
+      "Entries": [
+        "Whip Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 2000890,
+      "Entries": [
+        "Whip Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 2100000,
+      "Entries": [
+        "Fist R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 2100010,
+      "Entries": [
+        "Fist R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2100100,
+      "Entries": [
+        "Fist R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 2100105,
+      "Entries": [
+        "Fist High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 2100800,
+      "Entries": [
+        "Fist Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 2100805,
+      "Entries": [
+        "Fist Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2100860,
+      "Entries": [
+        "Fist Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 2100890,
+      "Entries": [
+        "Fist Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 2200000,
+      "Entries": [
+        "Claw R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 2200010,
+      "Entries": [
+        "Claw R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2200100,
+      "Entries": [
+        "Claw R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 2200105,
+      "Entries": [
+        "Claw High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 2200800,
+      "Entries": [
+        "Claw Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 2200805,
+      "Entries": [
+        "Claw Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2200860,
+      "Entries": [
+        "Claw Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 2200890,
+      "Entries": [
+        "Claw Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 2300000,
+      "Entries": [
+        "Colossal Axe-Hammer R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 2300010,
+      "Entries": [
+        "Colossal Axe-Hammer R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2300100,
+      "Entries": [
+        "Colossal Axe-Hammer R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 2300105,
+      "Entries": [
+        "Colossal Axe-Hammer High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 2300800,
+      "Entries": [
+        "Colossal Axe-Hammer Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 2300805,
+      "Entries": [
+        "Colossal Axe-Hammer Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2300860,
+      "Entries": [
+        "Colossal Axe-Hammer Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 2300890,
+      "Entries": [
+        "Colossal Axe-Hammer Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 2400000,
+      "Entries": [
+        "Torch R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 2400010,
+      "Entries": [
+        "Torch R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2400100,
+      "Entries": [
+        "Torch R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 2400105,
+      "Entries": [
+        "Torch High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 2400800,
+      "Entries": [
+        "Torch Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 2400805,
+      "Entries": [
+        "Torch Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 2400860,
+      "Entries": [
+        "Torch Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 2400890,
+      "Entries": [
+        "Torch Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3000000,
+      "Entries": [
+        "Small Shield R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3000010,
+      "Entries": [
+        "Small Shield R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3000100,
+      "Entries": [
+        "Small Shield R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3000105,
+      "Entries": [
+        "Small Shield High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3000800,
+      "Entries": [
+        "Small Shield Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3000805,
+      "Entries": [
+        "Small Shield Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3000860,
+      "Entries": [
+        "Small Shield Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3000890,
+      "Entries": [
+        "Small Shield Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3100000,
+      "Entries": [
+        "Medium Shield R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3100010,
+      "Entries": [
+        "Medium Shield R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3100100,
+      "Entries": [
+        "Medium Shield R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3100105,
+      "Entries": [
+        "Medium Shield High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3100800,
+      "Entries": [
+        "Medium Shield Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3100805,
+      "Entries": [
+        "Medium Shield Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3100860,
+      "Entries": [
+        "Medium Shield Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3100890,
+      "Entries": [
+        "Medium Shield Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3200000,
+      "Entries": [
+        "Greatshield R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3200010,
+      "Entries": [
+        "Greatshield R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3200100,
+      "Entries": [
+        "Greatshield R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3200105,
+      "Entries": [
+        "Greatshield High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3200800,
+      "Entries": [
+        "Greatshield Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3200805,
+      "Entries": [
+        "Greatshield Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3200860,
+      "Entries": [
+        "Greatshield Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3200890,
+      "Entries": [
+        "Greatshield Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3300000,
+      "Entries": [
+        "Catalyst R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3300010,
+      "Entries": [
+        "Catalyst R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3300100,
+      "Entries": [
+        "Catalyst R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3300105,
+      "Entries": [
+        "Catalyst High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3300800,
+      "Entries": [
+        "Catalyst Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3300805,
+      "Entries": [
+        "Catalyst Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3300860,
+      "Entries": [
+        "Catalyst Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3300890,
+      "Entries": [
+        "Catalyst Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3400000,
+      "Entries": [
+        "Catalyst R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3400010,
+      "Entries": [
+        "Catalyst R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3400100,
+      "Entries": [
+        "Catalyst R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3400105,
+      "Entries": [
+        "Catalyst High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3400800,
+      "Entries": [
+        "Catalyst Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3400805,
+      "Entries": [
+        "Catalyst Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3400860,
+      "Entries": [
+        "Catalyst Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3400890,
+      "Entries": [
+        "Catalyst Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3500000,
+      "Entries": [
+        "Reverse-Grip Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3500001,
+      "Entries": [
+        "Reverse-Grip Sword R1 Dash"
+      ]
+    },
+    {
+      "ID": 3500010,
+      "Entries": [
+        "Reverse-Grip Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3500100,
+      "Entries": [
+        "Reverse-Grip Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3500105,
+      "Entries": [
+        "Reverse-Grip Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3500800,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3500805,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3500810,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield R1 Dash Stage 1"
+      ]
+    },
+    {
+      "ID": 3500815,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield R1 Dash Stage 2"
+      ]
+    },
+    {
+      "ID": 3500860,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3500890,
+      "Entries": [
+        "Reverse-Grip Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3550000,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3550001,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword R1 Dash"
+      ]
+    },
+    {
+      "ID": 3550010,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3550100,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3550105,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3550800,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3550805,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3550810,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield R1 Dash Stage 1"
+      ]
+    },
+    {
+      "ID": 3550815,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield R1 Dash Stage 2"
+      ]
+    },
+    {
+      "ID": 3550860,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3550890,
+      "Entries": [
+        "Guardian\u0027s Reverse-Grip Sword Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 3600000,
+      "Entries": [
+        "Pata R1 Opener Type (Including Dash Etc)"
+      ]
+    },
+    {
+      "ID": 3600010,
+      "Entries": [
+        "Pata R1 Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3600100,
+      "Entries": [
+        "Pata R1 Charge Interrupt"
+      ]
+    },
+    {
+      "ID": 3600105,
+      "Entries": [
+        "Pata High Multiplier Type (Jump, Max Charge)"
+      ]
+    },
+    {
+      "ID": 3600800,
+      "Entries": [
+        "Pata Dual Wield Multi-Hit Stage 1"
+      ]
+    },
+    {
+      "ID": 3600805,
+      "Entries": [
+        "Pata Dual Wield Multi-Hit Stage 2 Onward"
+      ]
+    },
+    {
+      "ID": 3600860,
+      "Entries": [
+        "Pata Dual Wield Simultaneous Hit"
+      ]
+    },
+    {
+      "ID": 3600890,
+      "Entries": [
+        "Pata Dual Wield Jump"
+      ]
+    },
+    {
+      "ID": 22004710,
+      "Entries": [
+        "Supernova Explosion_Suction"
+      ]
+    },
+    {
+      "ID": 22006210,
+      "Entries": [
+        "Heavy Oil Large Ball"
+      ]
+    },
+    {
+      "ID": 22006300,
+      "Entries": [
+        "Shrinking Step Ignition"
+      ]
+    },
+    {
+      "ID": 22006900,
+      "Entries": [
+        "Death Knight Lightning Spear_Opener"
+      ]
+    },
+    {
+      "ID": 22006901,
+      "Entries": [
+        "Death Knight Lightning Spear_Pursuit"
+      ]
+    },
+    {
+      "ID": 22007600,
+      "Entries": [
+        "Stand Magic"
+      ]
+    },
+    {
+      "ID": 22007730,
+      "Entries": [
+        "Tornado Launch"
+      ]
+    },
+    {
+      "ID": 22007731,
+      "Entries": [
+        "Tornado Launch_Push Out"
+      ]
+    },
+    {
+      "ID": 22007740,
+      "Entries": [
+        "Machine Gun Feathers"
+      ]
+    },
+    {
+      "ID": 22007820,
+      "Entries": [
+        "Charge Fireball_Rush/Landing"
+      ]
+    }
+  ]
+}

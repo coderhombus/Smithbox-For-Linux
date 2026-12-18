@@ -1,0 +1,84 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Editor_View_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "MODEL_Editor_View_Screenshot_Mode",
+      "Text": "Screenshot Mode"
+    },
+    {
+      "Key": "MODEL_Editor_View_Screenshot_Mode_TT",
+      "Text": "Hide all windows except the viewport."
+    },
+    {
+      "Key": "MODEL_Editor_Option_Container_Header",
+      "Text": "Containers"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Files_Header",
+      "Text": "Files"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Contents_Header",
+      "Text": "Contents"
+    },
+    {
+      "Key": "MODEL_Editor_Container_Include_Alias_in_Search",
+      "Text": "Include Alias in Search"
+    },
+    {
+      "Key": "MODEL_Editor_Container_Include_Alias_in_Search_TT",
+      "Text": "When enabled, filtering the source list also matches aliases. This can be slower."
+    },
+    {
+      "Key": "MODEL_Editor_Files_AutoSelect_First",
+      "Text": "Auto-Select First Entries"
+    },
+    {
+      "Key": "MODEL_Editor_Files_AutoSelect_First_TT",
+      "Text": "When enabled, the first entry in the list loads automatically."
+    },
+    {
+      "Key": "MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry",
+      "Text": "Display Node Name in Mesh Entry"
+    },
+    {
+      "Key": "MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry_TT",
+      "Text": "When enabled, mesh entries show the name of their linked node."
+    },
+    {
+      "Key": "MODEL_Editor_Option_Viewport_Header",
+      "Text": "Viewport"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Live_Preview",
+      "Text": "Live Preview"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Live_Preview_TT",
+      "Text": "When enabled, the model is redrawn from its edits shortly after each change, so the viewport shows the model as it would be saved.\nWhen disabled, the viewport shows the stored model until you use Refresh Viewport."
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Refresh",
+      "Text": "Refresh Viewport"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Refresh_TT",
+      "Text": "Redraw the loaded model from its edits now."
+    },
+    {
+      "Key": "MODEL_Preview_Write_Failed",
+      "Text": "Couldn't build the viewport preview of {0}: the edited model can't be written. The viewport shows the last preview."
+    },
+    {
+      "Key": "MODEL_Editor_Invalid_Save_Project_Type_DES",
+      "Text": "The Model Editor doesn't support DES."
+    },
+    {
+      "Key": "MODEL_Editor_Unsaved_Count",
+      "Text": "({0} unsaved)"
+    }
+  ]
+}

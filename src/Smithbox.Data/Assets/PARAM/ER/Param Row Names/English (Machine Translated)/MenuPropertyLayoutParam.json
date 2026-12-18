@@ -1,0 +1,755 @@
+{
+  "Name": "MenuPropertyLayoutParam",
+  "Entries": [
+    {
+      "ID": 1000,
+      "Entries": [
+        "Detailed Stats: Tools"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1020,
+      "Entries": [
+        "Detailed Stats: Tools: End"
+      ]
+    },
+    {
+      "ID": 1100,
+      "Entries": [
+        "Detailed Stats: Talisman"
+      ]
+    },
+    {
+      "ID": 1101,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1120,
+      "Entries": [
+        "Detailed Stats: Talisman: End"
+      ]
+    },
+    {
+      "ID": 1200,
+      "Entries": [
+        "Detailed Stats: Covenant Amulet"
+      ]
+    },
+    {
+      "ID": 1201,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1220,
+      "Entries": [
+        "Detailed Stats: Ring: End"
+      ]
+    },
+    {
+      "ID": 1300,
+      "Entries": [
+        "Detailed Stats: Elixir"
+      ]
+    },
+    {
+      "ID": 1301,
+      "Entries": [
+        "02_059_DetailStatus_Elixir"
+      ]
+    },
+    {
+      "ID": 1316,
+      "Entries": [
+        "Detailed Stats: Elixir: End"
+      ]
+    },
+    {
+      "ID": 1400,
+      "Entries": [
+        "Detailed Stats: Jar"
+      ]
+    },
+    {
+      "ID": 1401,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1420,
+      "Entries": [
+        "Detailed Stats: Jar: End"
+      ]
+    },
+    {
+      "ID": 1500,
+      "Entries": [
+        "Detailed Stats: Other"
+      ]
+    },
+    {
+      "ID": 1501,
+      "Entries": [
+        "※ Upgrade Material, Valuables"
+      ]
+    },
+    {
+      "ID": 1502,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1520,
+      "Entries": [
+        "Detailed Stats: Other: End"
+      ]
+    },
+    {
+      "ID": 1600,
+      "Entries": [
+        "Detailed Stats: Buddy Item"
+      ]
+    },
+    {
+      "ID": 1601,
+      "Entries": [
+        "02_048_DetailStatus_Buddy"
+      ]
+    },
+    {
+      "ID": 1620,
+      "Entries": [
+        "Detailed Stats: Buddy Item: End"
+      ]
+    },
+    {
+      "ID": 1700,
+      "Entries": [
+        "Detailed Stats: Item Crafting Material"
+      ]
+    },
+    {
+      "ID": 1701,
+      "Entries": [
+        "02_051_DetailStatus_Item"
+      ]
+    },
+    {
+      "ID": 1720,
+      "Entries": [
+        "Detailed Stats: Item Crafting Material: End"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "Detailed Stats: Weapon ※Except Catalysts"
+      ]
+    },
+    {
+      "ID": 2070,
+      "Entries": [
+        "Detailed Stats: Weapon ※Except Catalysts End"
+      ]
+    },
+    {
+      "ID": 2100,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon ※Except Catalysts"
+      ]
+    },
+    {
+      "ID": 2170,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon ※Except Catalysts End"
+      ]
+    },
+    {
+      "ID": 2300,
+      "Entries": [
+        "Detailed Stats: Weapon: Catalyst Only Only Attribute Scaling Item Help Differs"
+      ]
+    },
+    {
+      "ID": 2301,
+      "Entries": [
+        "※ Sorcery Type"
+      ]
+    },
+    {
+      "ID": 2370,
+      "Entries": [
+        "Detailed Stats: Weapon: Catalyst Only End"
+      ]
+    },
+    {
+      "ID": 2400,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon: Catalyst Only Only Attribute Scaling Item Help Differs"
+      ]
+    },
+    {
+      "ID": 2401,
+      "Entries": [
+        "※ Sorcery Type"
+      ]
+    },
+    {
+      "ID": 2470,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon: Catalyst Only End"
+      ]
+    },
+    {
+      "ID": 2500,
+      "Entries": [
+        "Detailed Stats: Weapon: Catalyst Only Only Attribute Scaling Item Help Differs"
+      ]
+    },
+    {
+      "ID": 2501,
+      "Entries": [
+        "※ Incantation Type"
+      ]
+    },
+    {
+      "ID": 2570,
+      "Entries": [
+        "Detailed Stats: Weapon: Catalyst Only End"
+      ]
+    },
+    {
+      "ID": 2600,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon: Catalyst Only Only Attribute Scaling Item Help Differs"
+      ]
+    },
+    {
+      "ID": 2601,
+      "Entries": [
+        "※ Incantation Type"
+      ]
+    },
+    {
+      "ID": 2670,
+      "Entries": [
+        "Ash Selected: Detailed Stats: Weapon: Catalyst Only End"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Detailed Stats: Armor"
+      ]
+    },
+    {
+      "ID": 4027,
+      "Entries": [
+        "Detailed Stats: Armor: End"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Detailed Stats: Spells"
+      ]
+    },
+    {
+      "ID": 5018,
+      "Entries": [
+        "Detailed Stats: Spells: End"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Detailed Stats: Arrow, Bolt"
+      ]
+    },
+    {
+      "ID": 6030,
+      "Entries": [
+        "Detailed Stats: Arrow, Bolt: End"
+      ]
+    },
+    {
+      "ID": 6500,
+      "Entries": [
+        "Detailed Stats: Magic Stone"
+      ]
+    },
+    {
+      "ID": 6520,
+      "Entries": [
+        "Detailed Stats: Magic Stone: End"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Recipe Details: Tools"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "02_056_DetailStatus_Recipe"
+      ]
+    },
+    {
+      "ID": 7034,
+      "Entries": [
+        "Recipe Details: Tools: End"
+      ]
+    },
+    {
+      "ID": 7100,
+      "Entries": [
+        "Recipe Details: Arrow/Bolt"
+      ]
+    },
+    {
+      "ID": 7101,
+      "Entries": [
+        "02_056_DetailStatus_Recipe"
+      ]
+    },
+    {
+      "ID": 7134,
+      "Entries": [
+        "Recipe Details: Arrow/Bolt: End"
+      ]
+    },
+    {
+      "ID": 7200,
+      "Entries": [
+        "Recipe Details: Jar"
+      ]
+    },
+    {
+      "ID": 7201,
+      "Entries": [
+        "02_056_DetailStatus_Recipe"
+      ]
+    },
+    {
+      "ID": 7234,
+      "Entries": [
+        "Recipe Details: Tools: End"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Player Status (Character Data) : Page 1"
+      ]
+    },
+    {
+      "ID": 10027,
+      "Entries": [
+        "Player Status (Character Data) : Page 1: End"
+      ]
+    },
+    {
+      "ID": 11000,
+      "Entries": [
+        "Player Status (Character Data) : Page 2"
+      ]
+    },
+    {
+      "ID": 11040,
+      "Entries": [
+        "Player Status (Character Data) : Page 2: End"
+      ]
+    },
+    {
+      "ID": 15000,
+      "Entries": [
+        "Status: Page 2: Center"
+      ]
+    },
+    {
+      "ID": 15007,
+      "Entries": [
+        "Status: Page 2: Center: End"
+      ]
+    },
+    {
+      "ID": 15500,
+      "Entries": [
+        "Status: 1"
+      ]
+    },
+    {
+      "ID": 15519,
+      "Entries": [
+        "Status: 1"
+      ]
+    },
+    {
+      "ID": 16000,
+      "Entries": [
+        "Status: Page 1 (Player Status)"
+      ]
+    },
+    {
+      "ID": 16046,
+      "Entries": [
+        "Status: Page 1: End"
+      ]
+    },
+    {
+      "ID": 20000,
+      "Entries": [
+        "Inventory: Upper Section"
+      ]
+    },
+    {
+      "ID": 20002,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20100,
+      "Entries": [
+        "Sales Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 20102,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20200,
+      "Entries": [
+        "Sell Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 20202,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20300,
+      "Entries": [
+        "Equipment: Upper Section"
+      ]
+    },
+    {
+      "ID": 20303,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20400,
+      "Entries": [
+        "Weapon Upgrade: Upper Section"
+      ]
+    },
+    {
+      "ID": 20402,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20500,
+      "Entries": [
+        "Ash Attachment: Upper Section"
+      ]
+    },
+    {
+      "ID": 20502,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20600,
+      "Entries": [
+        "Repair: Upper Section"
+      ]
+    },
+    {
+      "ID": 20602,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20700,
+      "Entries": [
+        "Refining Furnace: Upper Section"
+      ]
+    },
+    {
+      "ID": 20702,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20800,
+      "Entries": [
+        "Dragon Communion Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 20802,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 20900,
+      "Entries": [
+        "Other Item Selection: Upper Section"
+      ]
+    },
+    {
+      "ID": 20902,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21000,
+      "Entries": [
+        "Ash Attachment: Selected Magic Stone Data"
+      ]
+    },
+    {
+      "ID": 21006,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21100,
+      "Entries": [
+        "Soul Smelting: Upper Section"
+      ]
+    },
+    {
+      "ID": 21102,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21200,
+      "Entries": [
+        "Free Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 21202,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21300,
+      "Entries": [
+        "Dragon Communion Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 21301,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21400,
+      "Entries": [
+        "Puppet Buddy Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 21401,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21500,
+      "Entries": [
+        "Empty Magic Stone Copy: Upper Section"
+      ]
+    },
+    {
+      "ID": 21501,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 21600,
+      "Entries": [
+        "Dragon Communion (Veil Exclusive) Shop: Upper Section"
+      ]
+    },
+    {
+      "ID": 21601,
+      "Entries": [
+        "End"
+      ]
+    },
+    {
+      "ID": 22000,
+      "Entries": [
+        "Quantity Selection Dialog: Tools, Arrow/Bolt"
+      ]
+    },
+    {
+      "ID": 22030,
+      "Entries": [
+        "Quantity Selection Dialog: Tools, Arrow/Bolt: End"
+      ]
+    },
+    {
+      "ID": 23000,
+      "Entries": [
+        "Quantity Selection Dialog: Jar"
+      ]
+    },
+    {
+      "ID": 23030,
+      "Entries": [
+        "Quantity Selection Dialog: Jar: End"
+      ]
+    },
+    {
+      "ID": 23800,
+      "Entries": [
+        "Elixir Mixing"
+      ]
+    },
+    {
+      "ID": 23804,
+      "Entries": [
+        "Elixir: End"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "Level Up Left Side"
+      ]
+    },
+    {
+      "ID": 30016,
+      "Entries": [
+        "Level Up Left Side: End"
+      ]
+    },
+    {
+      "ID": 31000,
+      "Entries": [
+        "Level Up Right Side"
+      ]
+    },
+    {
+      "ID": 31032,
+      "Entries": [
+        "Level Up Right Side: End"
+      ]
+    },
+    {
+      "ID": 32000,
+      "Entries": [
+        "Multiplayer Bottom: Co-op Sign"
+      ]
+    },
+    {
+      "ID": 32003,
+      "Entries": [
+        "Multiplayer Bottom: Co-op Sign: End"
+      ]
+    },
+    {
+      "ID": 32100,
+      "Entries": [
+        "Multiplayer Bottom: Hostile Sign"
+      ]
+    },
+    {
+      "ID": 32103,
+      "Entries": [
+        "Multiplayer Bottom: Hostile Sign: End"
+      ]
+    },
+    {
+      "ID": 32200,
+      "Entries": [
+        "Multiplayer Bottom: Invasion A"
+      ]
+    },
+    {
+      "ID": 32203,
+      "Entries": [
+        "Multiplayer Bottom: Invasion A: End"
+      ]
+    },
+    {
+      "ID": 32300,
+      "Entries": [
+        "Multiplayer Bottom: Invasion B"
+      ]
+    },
+    {
+      "ID": 32303,
+      "Entries": [
+        "Multiplayer Bottom: Invasion B: End"
+      ]
+    },
+    {
+      "ID": 32400,
+      "Entries": [
+        "Multiplayer Bottom: Rescue"
+      ]
+    },
+    {
+      "ID": 32403,
+      "Entries": [
+        "Multiplayer Bottom: Rescue"
+      ]
+    },
+    {
+      "ID": 40000,
+      "Entries": [
+        "Character Creation Top: Upper Section"
+      ]
+    },
+    {
+      "ID": 40005,
+      "Entries": [
+        "Character Creation Top: Lower Section"
+      ]
+    },
+    {
+      "ID": 40015,
+      "Entries": [
+        "Character Creation Top: End"
+      ]
+    }
+  ]
+}

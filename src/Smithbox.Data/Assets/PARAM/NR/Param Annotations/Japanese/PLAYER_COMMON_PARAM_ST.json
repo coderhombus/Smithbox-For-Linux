@@ -125,7 +125,7 @@
       "Description": "騎乗精密射撃カメラオフセット高さ"
     },
     {
-      "Field": "unknownInt_2",
+      "Field": "clawShotAtkParamId",
       "Name": "unknownInt_2",
       "Description": ""
     },
@@ -180,7 +180,7 @@
       "Description": "NPCプレイヤー用アナログ重量比率[%]。超軽量。"
     },
     {
-      "Field": "unknownInt_1",
+      "Field": "executorBeastNpcParamId",
       "Name": "unknownInt_1",
       "Description": ""
     },
@@ -205,13 +205,8 @@
       "Description": "矢、ボルトモデルを表示する際に、本数による表示マスクをかけるときの閾値の２段階判定値[%]。（この値より多ければ２段階表示）"
     },
     {
-      "Field": "unknownByte_3",
+      "Field": "heroLevelMax",
       "Name": "unknownByte_3",
-      "Description": ""
-    },
-    {
-      "Field": "unknownByte_4",
-      "Name": "unknownByte_4",
       "Description": ""
     },
     {
@@ -310,17 +305,27 @@
       "Description": "敵耐性値回復量_発狂[point/s]"
     },
     {
-      "Field": "unknown_1",
+      "Field": "resistCurseItemId",
       "Name": "unknown_1",
       "Description": ""
     },
     {
-      "Field": "unknown_2",
+      "Field": "pad_C0",
       "Name": "unknown_2",
       "Description": ""
     },
     {
-      "Field": "unknown_3",
+      "Field": "jamaisVuTargetNumMax",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "markingWeakPointDuration",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "resistCurseItemSpEffectBaseId",
       "Name": "unknown_3",
       "Description": ""
     },
@@ -330,52 +335,52 @@
       "Description": ""
     },
     {
-      "Field": "unknown_5",
+      "Field": "jamaisVuRecordTime",
       "Name": "unknown_5",
       "Description": ""
     },
     {
-      "Field": "unknown_6",
+      "Field": "jamaisVuDamageRate",
       "Name": "unknown_6",
       "Description": ""
     },
     {
-      "Field": "unknown_7",
+      "Field": "jamaisVuToughnessDamageRate",
       "Name": "unknown_7",
       "Description": ""
     },
     {
-      "Field": "unknown_8",
+      "Field": "jamaisVuEffectRate",
       "Name": "unknown_8",
       "Description": ""
     },
     {
-      "Field": "unknown_9",
+      "Field": "jamaisVuReplaySpeed",
       "Name": "unknown_9",
       "Description": ""
     },
     {
-      "Field": "unknown_10",
+      "Field": "jamaisVuPhantomParamId",
       "Name": "unknown_10",
       "Description": ""
     },
     {
-      "Field": "unknown_11",
+      "Field": "jamaisVuFadeInTime",
       "Name": "unknown_11",
       "Description": ""
     },
     {
-      "Field": "unknown_12",
+      "Field": "jamaisVuFadeOutTime",
       "Name": "unknown_12",
       "Description": ""
     },
     {
-      "Field": "unknown_13",
+      "Field": "jamaisVuStartSfxId",
       "Name": "unknown_13",
       "Description": ""
     },
     {
-      "Field": "unknown_14",
+      "Field": "jamaisVuEndSfxId",
       "Name": "unknown_14",
       "Description": ""
     },
@@ -415,7 +420,7 @@
       "Description": ""
     },
     {
-      "Field": "executorBeastEffect_unk1",
+      "Field": "executorBeastSpEffectBaseId",
       "Name": "executorBeastEffect_unk1",
       "Description": ""
     },
@@ -425,7 +430,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_24",
+      "Field": "clawShotWireSpeed",
       "Name": "unknown_24",
       "Description": ""
     },
@@ -435,8 +440,13 @@
       "Description": ""
     },
     {
-      "Field": "unknown_26",
+      "Field": "aimSnapAngle",
       "Name": "unknown_26",
+      "Description": ""
+    },
+    {
+      "Field": "pad_121",
+      "Name": "",
       "Description": ""
     },
     {
@@ -450,12 +460,12 @@
       "Description": ""
     },
     {
-      "Field": "unknown_29",
+      "Field": "soulbloodSongHpRecoverRate",
       "Name": "unknown_29",
       "Description": ""
     },
     {
-      "Field": "unknown_30",
+      "Field": "soulbloodSongMpRecoverRate",
       "Name": "unknown_30",
       "Description": ""
     },
@@ -465,32 +475,42 @@
       "Description": ""
     },
     {
-      "Field": "unknown_32",
+      "Field": "targetSearchDist",
       "Name": "unknown_32",
       "Description": ""
     },
     {
-      "Field": "unknown_33",
+      "Field": "targetSearchAngleH",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "targetSearchAngleV",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "aimTargetSearchDist",
       "Name": "unknown_33",
       "Description": ""
     },
     {
-      "Field": "unknown_34",
+      "Field": "aimTargetSearchRadius",
       "Name": "unknown_34",
       "Description": ""
     },
     {
-      "Field": "unknown_35",
+      "Field": "aimTargetCameraTurnRate",
       "Name": "unknown_35",
       "Description": ""
     },
     {
-      "Field": "unknown_36",
+      "Field": "cameraTurnStickCurve",
       "Name": "unknown_36",
       "Description": ""
     },
     {
-      "Field": "unknown_37",
+      "Field": "aimRayDist",
       "Name": "unknown_37",
       "Description": ""
     },
@@ -530,7 +550,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_45",
+      "Field": "necromancyRange",
       "Name": "unknown_45",
       "Description": ""
     },
@@ -540,7 +560,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_47",
+      "Field": "aimTargetDistMin",
       "Name": "unknown_47",
       "Description": ""
     },
@@ -550,12 +570,12 @@
       "Description": ""
     },
     {
-      "Field": "unknown_49",
+      "Field": "necromancyEffectId_4",
       "Name": "unknown_49",
       "Description": ""
     },
     {
-      "Field": "unknown_50",
+      "Field": "necromancyEffectId_5",
       "Name": "unknown_50",
       "Description": ""
     },
@@ -570,7 +590,7 @@
       "Description": ""
     },
     {
-      "Field": "analyseBaseSpeed_unknown",
+      "Field": "analyseBaseSpeed",
       "Name": "analyseBaseSpeed_unknown",
       "Description": ""
     },
@@ -610,7 +630,7 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_00",
+      "Field": "communionAtkParamId",
       "Name": "fh_unknown_00",
       "Description": ""
     },
@@ -675,7 +695,7 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_13",
+      "Field": "communionLinkRange",
       "Name": "fh_unknown_13",
       "Description": ""
     },
@@ -720,12 +740,12 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_22",
+      "Field": "loathsomeHexAtkParamId",
       "Name": "fh_unknown_22",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_23",
+      "Field": "tranceBuffThreshold",
       "Name": "fh_unknown_23",
       "Description": ""
     },
@@ -735,7 +755,7 @@
       "Description": ""
     },
     {
-      "Field": "tranceSuccessiveThreshold_unk",
+      "Field": "tranceSuccessiveThreshold2",
       "Name": "tranceSuccessiveThreshold_unk",
       "Description": ""
     },
@@ -870,12 +890,12 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_43a",
+      "Field": "analyseTargetScreenRadius",
       "Name": "fh_unknown_43a",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_43b",
+      "Field": "analyseDecaySpeed",
       "Name": "fh_unknown_43b",
       "Description": ""
     },
@@ -895,7 +915,7 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_47",
+      "Field": "analyseDistCorrectGraphId",
       "Name": "fh_unknown_47",
       "Description": ""
     },
@@ -990,18 +1010,18 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_66",
-      "Name": "fh_unknown_66",
+      "Field": "communionShareInterval",
+      "Name": "communionShareInterval",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_67",
-      "Name": "fh_unknown_67",
+      "Field": "alternateLethalHitEffectId",
+      "Name": "alternateLethalHitEffectId",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_68",
-      "Name": "fh_unknown_68",
+      "Field": "specialInvincibilityEffectId",
+      "Name": "specialInvincibilityEffectId",
       "Description": ""
     },
     {

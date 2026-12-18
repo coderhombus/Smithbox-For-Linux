@@ -2,12 +2,12 @@
   "Param": "EQUIP_PARAM_ANTIQUE_ST",
   "Type": "EQUIP_PARAM_ANTIQUE_ST",
   "Name": "EQUIP_PARAM_ANTIQUE_ST",
-  "Description": "",
+  "Description": "Relics. Each relic has a colour, rolls up to three effects from its effect tables and, for Deep relics, up to three curse effects from its curse tables.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Parameters marked with  are excluded in the NT version package."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,82 +22,77 @@
     {
       "Field": "relicColor",
       "Name": "Relic Color",
-      "Description": "The color this relic slots into."
+      "Description": "Colour of the relic, which decides the vessel slots it fits: 0 Burning (red), 1 Drizzly (blue), 2 Luminous (yellow), 3 Tranquil (green), as AntiqueStandParam's slot colours."
     },
     {
       "Field": "sortGroupId",
-      "Name": "Sort Group ID",
-      "Description": ""
+      "Name": "Sort Group",
+      "Description": "Group value given to the relic menus (sorting/grouping)."
     },
     {
       "Field": "isSalable",
       "Name": "Is Salable",
-      "Description": "Determines if item can be sold"
+      "Description": "When on, the relic can be sold."
     },
     {
       "Field": "isDeepRelic",
       "Name": "Is Depths Relic",
-      "Description": "Determines if relic goes in standard or depths slots"
+      "Description": "When on, this is a Depths relic: its curse tables are rolled when it is created and its curse effects are applied. When off, the curse tables are ignored."
     },
     {
       "Field": "colorIcon",
       "Name": "Use Color Icon",
-      "Description": "Displays the relic's color as an icon if true"
+      "Description": "When on, menus show the relic's colour as an icon."
     },
     {
       "Field": "unknown_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": ""
-    },
-    {
-      "Field": "padding",
-      "Name": "",
-      "Description": ""
+      "Description": "Sort order of the relic in menus."
     },
     {
       "Field": "sortId_unk",
-      "Name": "",
-      "Description": ""
+      "Name": "Collection Entry ID",
+      "Description": "When the relic is obtained this ID is recorded in a list of up to 150 distinct entries; relics with the same value count as one entry. -1: not recorded. Where the list is shown is not established."
     },
     {
       "Field": "attachEffectTableId_1",
       "Name": "Attached Effect Table: 1",
-      "Description": "The attached effect table to use."
+      "Description": "AttachEffectTableParam table rolled for the relic's first effect when the relic is created. -1: no effect in this slot (the relic size is the number of tables set)."
     },
     {
       "Field": "attachEffectTableId_2",
       "Name": "Attached Effect Table: 2",
-      "Description": "The attached effect table to use."
+      "Description": "As Attached Effect Table: 1, for the second effect; an effect already rolled, or one with the same Compatibility ID, is excluded."
     },
     {
       "Field": "attachEffectTableId_3",
       "Name": "Attached Effect Table: 3",
-      "Description": "The attached effect table to use."
+      "Description": "As Attached Effect Table: 1, for the third effect."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon for relic"
+      "Description": "Icon of the relic in menus."
     },
     {
       "Field": "attachEffectTableId_curse1",
       "Name": "Attached Effect Table: Curse 1",
-      "Description": "The attached effect table to use for a cursed effect."
+      "Description": "AttachEffectTableParam table rolled for the first curse (demerit). Only rolled when Is Depths Relic is set. -1: none."
     },
     {
       "Field": "attachEffectTableId_curse2",
       "Name": "Attached Effect Table: Curse 2",
-      "Description": "The attached effect table to use for a cursed effect."
+      "Description": "As Curse 1, for the second curse; excludes the effects and curses already rolled."
     },
     {
       "Field": "attachEffectTableId_curse3",
       "Name": "Attached Effect Table: Curse 3",
-      "Description": "The attached effect table to use for a cursed effect."
+      "Description": "As Curse 1, for the third curse."
     },
     {
       "Field": "endPadding",

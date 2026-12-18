@@ -77,29 +77,40 @@ namespace Andre.IO.VFS
                     else
                     {
                         f = new(null, h, b.BdtStream, b.BdtMmf);
+#if DEBUG
                         AndreLogging.For(this).LogWarning("Couldn't find name for file hash: {}", h.FileNameHash);
+#endif
                     }
                     fileList.Add(f);
                 }
             }
         }
 
-        public static BhdDictionary GetDictionaryForGame(Game game)
-            => game switch
+        /// <param name="dictionaryFolder">
+        /// The folder holding the UXM dictionaries. Default: "Assets/UXM Dictionaries" relative to the working directory,
+        /// which the app sets to its program folder; tests and tools pass Smithbox.Data's folder.
+        /// </param>
+        public static BhdDictionary GetDictionaryForGame(Game game, string? dictionaryFolder = null)
+        {
+            dictionaryFolder ??= Path.Join("Assets", "UXM Dictionaries");
+            string Read(string fileName) => File.ReadAllText(Path.Join(dictionaryFolder, fileName));
+
+            return game switch
             {
                 Game.DES => throw new NotImplementedException(),
-                Game.DS1 => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","DarkSoulsDictionary.txt")), BHD5.Game.DarkSouls1),
-                Game.DS1R => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","DarkSoulsDictionary.txt")), BHD5.Game.DarkSouls1),
-                Game.DS2S => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","DarkSouls2Dictionary.txt")), BHD5.Game.DarkSouls2),
-                Game.DS3 => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","DarkSouls3Dictionary.txt")), BHD5.Game.DarkSouls3),
+                Game.DS1 => new(Read("DarkSoulsDictionary.txt"), BHD5.Game.DarkSouls1),
+                Game.DS1R => new(Read("DarkSoulsDictionary.txt"), BHD5.Game.DarkSouls1),
+                Game.DS2S => new(Read("DarkSouls2Dictionary.txt"), BHD5.Game.DarkSouls2),
+                Game.DS3 => new(Read("DarkSouls3Dictionary.txt"), BHD5.Game.DarkSouls3),
                 Game.BB => throw new NotImplementedException(),
-                Game.SDT => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","SekiroDictionary.txt")), BHD5.Game.DarkSouls3),
-                Game.ER => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","EldenRingDictionary.txt")), BHD5.Game.EldenRing),
-                Game.NR => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","EldenRingNightreignDictionary.txt")), BHD5.Game.EldenRing),
-                Game.AC6 => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","ArmoredCore6Dictionary.txt")), BHD5.Game.EldenRing),
-                Game.DS2 => new(File.ReadAllText(Path.Join(AppContext.BaseDirectory, "Assets","UXM Dictionaries","ScholarDictionary.txt")), BHD5.Game.DarkSouls2),
+                Game.SDT => new(Read("SekiroDictionary.txt"), BHD5.Game.DarkSouls3),
+                Game.ER => new(Read("EldenRingDictionary.txt"), BHD5.Game.EldenRing),
+                Game.NR => new(Read("EldenRingNightreignDictionary.txt"), BHD5.Game.EldenRing),
+                Game.AC6 => new(Read("ArmoredCore6Dictionary.txt"), BHD5.Game.EldenRing),
+                Game.DS2 => new(Read("ScholarDictionary.txt"), BHD5.Game.DarkSouls2),
                 _ => throw new ArgumentOutOfRangeException(nameof(game), game, null)
             };
+        }
 
         /// <summary>
         /// Constructs an ArchiveBinderVirtualFileSystem from a game folder and the type of game.
@@ -107,16 +118,42 @@ namespace Andre.IO.VFS
         /// </summary>
         /// <param name="folder"></param>
         /// <param name="game"></param>
+        /// <param name="dictionaryFolder">See <see cref="GetDictionaryForGame"/>; null for the default</param>
         /// <returns></returns>
-        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game)
+        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game, string? dictionaryFolder = null)
+            => FromGameFolder(folder, game, null, dictionaryFolder);
+
+        /// <summary>
+        /// As <see cref="FromGameFolder(string, Game, string?)"/>. With <paramref name="failures"/> given, an archive
+        /// that can't be opened (a damaged or modded .bhd, a missing .bdt, a failed decrypt) is skipped and added to
+        /// it, so the other archives are still mounted. Without it, the first failure throws.
+        /// </summary>
+        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game,
+            List<(string Path, Exception Error)>? failures, string? dictionaryFolder = null)
         {
-            BhdDictionary dictionary = GetDictionaryForGame(game);
-            var binders = BinderArchive.FindBHDs(folder, game)
-                .Select(s => new BinderArchive(s, s.Replace(".bhd5", ".bdt").Replace(".bhd", ".bdt"), game))
-                .Where(b => b.BdtStream != null)
-                .ToArray();
-            AndreLogging.For(typeof(ArchiveBinderVirtualFileSystem)).LogInformation("Loaded {} binder archives from {}", binders.Length, folder);
-            return new(binders, dictionary);
+            BhdDictionary dictionary = GetDictionaryForGame(game, dictionaryFolder);
+            var binders = new List<BinderArchive>();
+
+            foreach (var bhdPath in BinderArchive.FindBHDs(folder, game))
+            {
+                try
+                {
+                    binders.Add(new BinderArchive(bhdPath, bhdPath.Replace(".bhd5", ".bdt").Replace(".bhd", ".bdt"), game));
+                }
+                catch (Exception e) when (failures != null)
+                {
+                    failures.Add((bhdPath, e));
+                }
+                catch
+                {
+                    // Release the archives already opened, so their files aren't left locked
+                    foreach (var opened in binders)
+                        opened.Dispose();
+                    throw;
+                }
+            }
+
+            return new(binders.ToArray(), dictionary);
         }
 
         public override bool TryGetFile(VirtualFileSystem.VFSPath path, [MaybeNullWhen(false)] out VirtualFile file)
@@ -156,7 +193,9 @@ namespace Andre.IO.VFS
                     //AndreLogging.For(this).LogWarning($"Warning: Found more than one file for path: \"{canonicalPath}\", hash: {hash}");
                     break;
             }
+#if DEBUG
             AndreLogging.For(this).LogWarning("File for path \"{p}\" wasn't cached in the file lookup table correctly. Hash: {h}", canonicalPath, hash);
+#endif
             file = tmp[0];
             return true;
 
@@ -185,17 +224,17 @@ namespace Andre.IO.VFS
             }
         }
 
-        public class BinderVirtualFile(string? name, BHD5.FileHeader fileHeader, FileStream bdt, MemoryMappedFile btfMmf) : VirtualFile
+        public class BinderVirtualFile(string? name, BHD5.FileHeader fileHeader, FileStream? bdt, MemoryMappedFile btfMmf) : VirtualFile
         {
             public string? Name { get; } = name;
             public override bool IsReadOnly => true;
             public BHD5.FileHeader FileHeader { get; } = fileHeader;
-            public FileStream Bdt { get; } = bdt;
+            public FileStream? Bdt { get; } = bdt;
             private MemoryMappedFile btfMmf = btfMmf;
 
             public override Memory<byte> GetData() => FileHeader.ReadFileThreaded(Bdt);
             public override IMemoryOwner<byte> MemoryMapData()
-                => fileHeader.GetFile(btfMmf);
+                => FileHeader.GetFile(btfMmf);
         }
 
         public class BinderVirtualDirectory(string name) : VirtualDirectory

@@ -27,13 +27,13 @@ public class NVMNavmeshResource : IResource, IDisposable
 
     public BoundingBox Bounds { get; set; }
 
-    public bool _Load(Memory<byte> bytes, AccessLevel al, string virtPath)
+    public bool _Load(Memory<byte> bytes, AccessLevel al, ResourceLoadContext ctx)
     {
         Nvm = NVM.Read(bytes);
         return LoadInternal(al);
     }
 
-    public bool _Load(string relativePath, AccessLevel al, string virtPath)
+    public bool _Load(string relativePath, AccessLevel al, ResourceLoadContext ctx)
     {
         if (Smithbox.Orchestrator.SelectedProject == null)
             return false;
@@ -43,12 +43,6 @@ public class NVMNavmeshResource : IResource, IDisposable
         try
         {
             var fileData = curProject.VFS.FS.ReadFile(relativePath);
-
-            // Intercept and load the collision from PTDE FS for DS1R projects
-            if (CFG.Current.MapEditor_Use_PTDE_Collisions_In_DS1R_Projects && curProject.Descriptor.ProjectType is ProjectType.DS1R)
-            {
-                fileData = curProject.VFS.PTDE_FS.ReadFile(relativePath);
-            }
 
             Nvm = NVM.Read(fileData.Value);
             return LoadInternal(al);
@@ -64,14 +58,14 @@ public class NVMNavmeshResource : IResource, IDisposable
 
     private unsafe void ProcessMesh(NVM mesh)
     {
-        byte navR = (byte)CFG.Current.Viewport_Navmesh_Color.X;
-        byte navG = (byte)CFG.Current.Viewport_Navmesh_Color.Y;
-        byte navB = (byte)CFG.Current.Viewport_Navmesh_Color.Z;
+        byte navR = (byte)RenderSettings.Viewport.Viewport_Navmesh_Color.X;
+        byte navG = (byte)RenderSettings.Viewport.Viewport_Navmesh_Color.Y;
+        byte navB = (byte)RenderSettings.Viewport.Viewport_Navmesh_Color.Z;
         byte navA = 255;
 
-        byte navGateR = (byte)CFG.Current.Viewport_Navmesh_Gate_Color.X;
-        byte navGateG = (byte)CFG.Current.Viewport_Navmesh_Gate_Color.Y;
-        byte navGateB = (byte)CFG.Current.Viewport_Navmesh_Gate_Color.Z;
+        byte navGateR = (byte)RenderSettings.Viewport.Viewport_Navmesh_Gate_Color.X;
+        byte navGateG = (byte)RenderSettings.Viewport.Viewport_Navmesh_Gate_Color.Y;
+        byte navGateB = (byte)RenderSettings.Viewport.Viewport_Navmesh_Gate_Color.Z;
         byte navGateA = 255;
 
         List<Vector3> verts = mesh.Vertices;
@@ -181,6 +175,10 @@ public class NVMNavmeshResource : IResource, IDisposable
 
     private bool LoadInternal(AccessLevel al)
     {
+        // Its mesh goes into GPU buffers, which don't exist without a renderer
+        if (!SceneRenderer.IsInitialized)
+            return false;
+
         if (al == AccessLevel.AccessFull || al == AccessLevel.AccessGPUOptimizedOnly)
         {
             Bounds = new BoundingBox();

@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "EDITOR_Help_Button_TT",
+      "Text": "Click for a description of this feature and how to use it."
+    },
+    {
       "Key": "EDITOR_Short_Project_Type_Undefined",
       "Text": "Undefined"
     },
@@ -49,12 +53,24 @@
       "Text": "NR"
     },
     {
+      "Key": "EDITOR_Short_Project_Type_DB",
+      "Text": "DB"
+    },
+    {
+      "Key": "EDITOR_Short_Project_Type_DB_NT",
+      "Text": "DB NT"
+    },
+    {
       "Key": "EDITOR_List_Filter_Exact_Match_TT",
-      "Text": "Filter will ignore partial matches when enabled."
+      "Text": "When enabled, the filter ignores partial matches."
     },
     {
       "Key": "EDITOR_List_Filter_Input_TT",
-      "Text": "Enter the search term to filter this list by.\n\nSeparate terms that behave as an AND are split with the {0} character.\n\nSeparate terms that behave as an OR are split with the {1} character."
+      "Text": "Enter a term to filter this list.\n\nSeparate terms with {0} to match all of them (AND).\n\nSeparate terms with {1} to match any of them (OR).\n\nStart a term with ! to exclude the items it matches (e.g. c1000{0}!c1000_9000).\n\nIn lists that colour items by vanilla state, the terms modified and added show only modified or added items, and combine with other terms (e.g. modified{0}c1000)."
+    },
+    {
+      "Key": "EDITOR_Search_Size_Toggle_TT",
+      "Text": "Minimize or expand the search bar."
     },
     {
       "Key": "EDITOR_Add_New_View",
@@ -81,6 +97,22 @@
       "Text": "Close View"
     },
     {
+      "Key": "EDITOR_Add_Viewport",
+      "Text": "Add Viewport"
+    },
+    {
+      "Key": "EDITOR_Add_Axis_Viewports",
+      "Text": "Add Top, Front and Right Viewports"
+    },
+    {
+      "Key": "EDITOR_Add_Axis_Viewports_TT",
+      "Text": "Add three orthographic viewports, looking down, along +Z and along -X, at the active viewport's focus and scale. Dock them next to it for a four-view layout."
+    },
+    {
+      "Key": "EDITOR_Close_Viewport",
+      "Text": "Close Current Viewport"
+    },
+    {
       "Key": "EDITOR_Menubar_Header_File",
       "Text": "File"
     },
@@ -101,12 +133,100 @@
       "Text": "Options"
     },
     {
-      "Key": "EDITOR_Menubar_Action_Save",
-      "Text": "Save"
+      "Key": "EDITOR_Options_Tools_Header",
+      "Text": "Tools"
     },
     {
-      "Key": "EDITOR_Menubar_Action_SaveAll",
-      "Text": "Save All"
+      "Key": "EDITOR_ToolSections_Dropdown_TT",
+      "Text": "The tool to show. Tools are grouped by category."
+    },
+    {
+      "Key": "EDITOR_ToolSections_Category_TT",
+      "Text": "Double-click to show or hide the tools in this category."
+    },
+    {
+      "Key": "EDITOR_ToolSections_Filter_No_Match",
+      "Text": "No tools match the search."
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Selection",
+      "Text": "Selection"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Search",
+      "Text": "Search & Edit"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Validation",
+      "Text": "Validation"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Browse",
+      "Text": "Browse"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Preview",
+      "Text": "Preview"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Viewport",
+      "Text": "Viewport"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Rows",
+      "Text": "Rows"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Data",
+      "Text": "Data"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Organization",
+      "Text": "Organization"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Game_Memory",
+      "Text": "Game Memory"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Simulation",
+      "Text": "Simulation"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_General",
+      "Text": "General"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Placement",
+      "Text": "Placement"
+    },
+    {
+      "Key": "EDITOR_Tool_Search",
+      "Text": "Search"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Local",
+      "Text": "Local"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Global",
+      "Text": "Global"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Authoring",
+      "Text": "Authoring"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Transform",
+      "Text": "Transform"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Rendering",
+      "Text": "Rendering"
     },
     {
       "Key": "EDITOR_Menubar_Action_Undo",
@@ -138,15 +258,79 @@
     },
     {
       "Key": "EDITOR_Editor_Is_Loading",
-      "Text": "Editor is loading..."
+      "Text": "The editor is loading..."
+    },
+    {
+      "Key": "EDITOR_Fault_Title",
+      "Text": "The {0} stopped because of an error"
+    },
+    {
+      "Key": "EDITOR_Fault_Body",
+      "Text": "The rest of Smithbox is still working, and your changes in this editor and the others are kept. The last thing you did here may not have finished, so check it before you save. Retry opens the editor again."
+    },
+    {
+      "Key": "EDITOR_Fault_Crash_Log",
+      "Text": "The details are in the crash log: {0}"
+    },
+    {
+      "Key": "EDITOR_Fault_No_Crash_Log",
+      "Text": "The crash log couldn't be written. Use Copy Error Details to keep them."
+    },
+    {
+      "Key": "EDITOR_Fault_Retry",
+      "Text": "Retry"
+    },
+    {
+      "Key": "EDITOR_Fault_Retry_TT",
+      "Text": "Open the editor again. If the same error happens, this panel comes back."
+    },
+    {
+      "Key": "EDITOR_Fault_Copy",
+      "Text": "Copy Error Details"
+    },
+    {
+      "Key": "EDITOR_Fault_Copy_TT",
+      "Text": "Copy the error and where it happened, for a bug report."
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder",
+      "Text": "Open Crash Log Folder"
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder_TT",
+      "Text": "Open the folder that holds the crash log."
+    },
+    {
+      "Key": "EDITOR_Fault_Log",
+      "Text": "The {0} stopped because of an error and shows an error panel until Retry. Crash log: {1}"
+    },
+    {
+      "Key": "EDITOR_Invalid_File_Name",
+      "Text": "\"{0}\" can't be used as a file name. Remove characters such as \\ / : * ? < > | and try again."
+    },
+    {
+      "Key": "DEV_Tool_Failed",
+      "Text": "Developer tool: {0} failed: {1}"
+    },
+    {
+      "Key": "EDITOR_List_Value_Not_Applied",
+      "Text": "A value picked from a list couldn't be applied. Its type may not match the field's type."
+    },
+    {
+      "Key": "EDITOR_Field_Input_Failed",
+      "Text": "A field's value couldn't be shown or edited. Its type may not match the field's definition."
+    },
+    {
+      "Key": "EDITOR_Fault_Log_Recovered",
+      "Text": "The {0} hit an error and recovered without closing. The action that caused it may not have finished. Crash log: {1}"
+    },
+    {
+      "Key": "EDITOR_Menubar_Manual_Save_Output_TT",
+      "Text": "Choose which files a manual save writes."
     },
     {
       "Key": "EDITOR_Menubar_Manual_Save_Output",
       "Text": "Output on Manual Save"
-    },
-    {
-      "Key": "EDITOR_Menubar_Manual_Save_Output_TT",
-      "Text": "Determines which files are outputted during the manual saving process."
     },
     {
       "Key": "EDITOR_Menubar_Auto_Save_Output",
@@ -154,7 +338,7 @@
     },
     {
       "Key": "EDITOR_Menubar_Auto_Save_Output_TT",
-      "Text": "Determines which files are outputted during the automatic saving process."
+      "Text": "Choose which files an automatic save writes."
     },
     {
       "Key": "EDITOR_SaveOutput_FMG",
@@ -162,7 +346,7 @@
     },
     {
       "Key": "EDITOR_SaveOutput_FMG_TT",
-      "Text": "If enabled, the text files are outputted on save."
+      "Text": "When enabled, saving writes the text files."
     },
     {
       "Key": "EDITOR_SaveOutput_PARAM",
@@ -170,7 +354,179 @@
     },
     {
       "Key": "EDITOR_SaveOutput_PARAM_TT",
-      "Text": "If enabled, the param files are outputted on save."
+      "Text": "When enabled, saving writes the param files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FLVER",
+      "Text": "FLVER"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FLVER_TT",
+      "Text": "When enabled, saving writes the FLVER files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MTD",
+      "Text": "MTD"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MTD_TT",
+      "Text": "When enabled, saving writes the material files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MATBIN",
+      "Text": "MATBIN"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MATBIN_TT",
+      "Text": "When enabled, saving writes the material bin files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MSB",
+      "Text": "Map"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MSB_TT",
+      "Text": "When enabled, saving writes the map files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTL",
+      "Text": "Light"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTL_TT",
+      "Text": "When enabled, saving writes the light binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_CollisionHKX",
+      "Text": "Collision"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_CollisionHKX_TT",
+      "Text": "When enabled, saving writes the collision binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NavmeshHKX",
+      "Text": "Navmesh"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NavmeshHKX_TT",
+      "Text": "When enabled, saving writes the navmesh binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_AIP",
+      "Text": "Invasion Points"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_AIP_TT",
+      "Text": "When enabled, saving writes the invasion point files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NVA",
+      "Text": "Navmesh"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NVA_TT",
+      "Text": "When enabled, saving writes the navmesh binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTAB",
+      "Text": "Light Atlases"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTAB_TT",
+      "Text": "When enabled, saving writes the light atlas binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTPB",
+      "Text": "Light Probes"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTPB_TT",
+      "Text": "When enabled, saving writes the light probe binder files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_HKX",
+      "Text": "HKX"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_HKX_TT",
+      "Text": "When enabled, saving writes the Havok files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_ACB",
+      "Text": "Asset Configurations"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_ACB_TT",
+      "Text": "When enabled, saving writes the asset configuration files."
+    },
+    {
+      "Key": "EDITOR_SaveOutput_GPARAM",
+      "Text": "GPARAM"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_GPARAM_TT",
+      "Text": "When enabled, saving writes the graphics param files."
+    },
+    {
+      "Key": "EDITOR_Options_Header_Editor_Display",
+      "Text": "Editor Display Type"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_Windows",
+      "Text": "Windows"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_Windows_TT",
+      "Text": "Display the editor as a set of individual windows."
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_TabbedPanels",
+      "Text": "Tabbed Panels"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_TabbedPanels_TT",
+      "Text": "Display the editor as three main panels with tabbed sections."
+    },
+    {
+      "Key": "EDITOR_Window_RightPanel",
+      "Text": "Right Panel"
+    },
+    {
+      "Key": "EDITOR_Window_LeftPanel",
+      "Text": "Left Panel"
+    },
+    {
+      "Key": "EDITOR_Window_CenterPanel",
+      "Text": "Center Panel"
+    },
+    {
+      "Key": "EDITOR_Vanilla_Modified_TT",
+      "Text": "Modified: differs from the game's data."
+    },
+    {
+      "Key": "EDITOR_Vanilla_Added_TT",
+      "Text": "Added: the game's data doesn't have this."
+    },
+    {
+      "Key": "EDITOR_Vanilla_NoVanilla_TT",
+      "Text": "The game's data has no copy of this to compare with."
+    },
+    {
+      "Key": "EDITOR_Alias_Display",
+      "Text": "Show Aliases"
+    },
+    {
+      "Key": "EDITOR_Alias_Display_TT",
+      "Text": "Show each entry's alias after its name in this list."
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate",
+      "Text": "Truncate Aliases"
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate_TT",
+      "Text": "Cut long aliases short at the edge of the window. Hover a shortened alias to see all of it."
     }
   ]
 }

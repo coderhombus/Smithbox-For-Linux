@@ -1,0 +1,208 @@
+{
+  "Param": "AI_STANDARD_INFO_BANK",
+  "Type": "AI_STANDARD_INFO_BANK",
+  "Name": "AI_STANDARD_INFO_BANK",
+  "Description": "Basic AI behaviour for a character: how far and how wide it recognises enemies, its territory, and up to four attack slots with their range, frequency and delay.",
+  "Fields": [
+    {
+      "Field": "RadarRange",
+      "Name": "Recognition Distance",
+      "Description": "Distance at which enemy characters are recognised. In metres."
+    },
+    {
+      "Field": "RadarAngleX",
+      "Name": "Recognition Angle: X",
+      "Description": "Angle on the X axis within which enemy characters are recognised. 0 degrees is the current line of sight; upward is positive. In degrees."
+    },
+    {
+      "Field": "RadarAngleY",
+      "Name": "Recognition Angle: Y",
+      "Description": "Angle on the Y axis within which enemy characters are recognised. 0 degrees is the current line of sight. In degrees."
+    },
+    {
+      "Field": "TerritorySize",
+      "Name": "Territory Distance",
+      "Description": "Radius of the character's territory. If the recognised player moves beyond this distance, the character returns to its initial position. In metres."
+    },
+    {
+      "Field": "ThreatBeforeAttackRate",
+      "Name": "Threat Rate Before Attack",
+      "Description": "Chance of performing a threat action before attacking. 0 to 100."
+    },
+    {
+      "Field": "ForceThreatOnFirstLocked",
+      "Name": "Threat on First Recognition",
+      "Description": "If ON, the character always performs a threat action when it recognises the player for the first time."
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Attack1_Distance",
+      "Name": "Attack 1: Distance",
+      "Description": "Range at which this attack is used. In metres."
+    },
+    {
+      "Field": "Attack1_Margin",
+      "Name": "Attack 1: Range Margin",
+      "Description": "Tolerance around the attack range, so the character does not jitter back and forth near that distance. In metres."
+    },
+    {
+      "Field": "Attack1_Rate",
+      "Name": "Attack 1: Frequency",
+      "Description": "Relative frequency of this attack. 0 to 100."
+    },
+    {
+      "Field": "Attack1_ActionID",
+      "Name": "Attack 1: Action ID",
+      "Description": "The type of attack this attack slot is."
+    },
+    {
+      "Field": "Attack1_DelayMin",
+      "Name": "Attack 1: Minimum Delay",
+      "Description": "Shortest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack1_DelayMax",
+      "Name": "Attack 1: Maximum Delay",
+      "Description": "Longest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack1_ConeAngle",
+      "Name": "Attack 1: Cone Angle",
+      "Description": "The attack is allowed when the angle between the line of sight and the direction to the target is within this angle. In degrees."
+    },
+    {
+      "Field": "reserve10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Attack2_Distance",
+      "Name": "Attack 2: Distance",
+      "Description": "Range at which this attack is used. In metres."
+    },
+    {
+      "Field": "Attack2_Margin",
+      "Name": "Attack 2: Range Margin",
+      "Description": "Tolerance around the attack range, so the character does not jitter back and forth near that distance. In metres."
+    },
+    {
+      "Field": "Attack2_Rate",
+      "Name": "Attack 2: Frequency",
+      "Description": "Relative frequency of this attack. 0 to 100."
+    },
+    {
+      "Field": "Attack2_ActionID",
+      "Name": "Attack 2: Action ID",
+      "Description": "The type of attack this attack slot is."
+    },
+    {
+      "Field": "Attack2_DelayMin",
+      "Name": "Attack 2: Minimum Delay",
+      "Description": "Shortest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack2_DelayMax",
+      "Name": "Attack 2: Maximum Delay",
+      "Description": "Longest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack2_ConeAngle",
+      "Name": "Attack 2: Cone Angle",
+      "Description": "The attack is allowed when the angle between the line of sight and the direction to the target is within this angle. In degrees."
+    },
+    {
+      "Field": "reserve11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Attack3_Distance",
+      "Name": "Attack 3: Distance",
+      "Description": "Range at which this attack is used. In metres."
+    },
+    {
+      "Field": "Attack3_Margin",
+      "Name": "Attack 3: Range Margin",
+      "Description": "Tolerance around the attack range, so the character does not jitter back and forth near that distance. In metres."
+    },
+    {
+      "Field": "Attack3_Rate",
+      "Name": "Attack 3: Frequency",
+      "Description": "Relative frequency of this attack. 0 to 100."
+    },
+    {
+      "Field": "Attack3_ActionID",
+      "Name": "Attack 3: Action ID",
+      "Description": "The type of attack this attack slot is."
+    },
+    {
+      "Field": "Attack3_DelayMin",
+      "Name": "Attack 3: Minimum Delay",
+      "Description": "Shortest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack3_DelayMax",
+      "Name": "Attack 3: Maximum Delay",
+      "Description": "Longest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack3_ConeAngle",
+      "Name": "Attack 3: Cone Angle",
+      "Description": "The attack is allowed when the angle between the line of sight and the direction to the target is within this angle. In degrees."
+    },
+    {
+      "Field": "reserve12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Attack4_Distance",
+      "Name": "Attack 4: Distance",
+      "Description": "Range at which this attack is used. In metres."
+    },
+    {
+      "Field": "Attack4_Margin",
+      "Name": "Attack 4: Range Margin",
+      "Description": "Tolerance around the attack range, so the character does not jitter back and forth near that distance. In metres."
+    },
+    {
+      "Field": "Attack4_Rate",
+      "Name": "Attack 4: Frequency",
+      "Description": "Relative frequency of this attack. 0 to 100."
+    },
+    {
+      "Field": "Attack4_ActionID",
+      "Name": "Attack 4: Action ID",
+      "Description": "The type of attack this attack slot is."
+    },
+    {
+      "Field": "Attack4_DelayMin",
+      "Name": "Attack 4: Minimum Delay",
+      "Description": "Shortest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack4_DelayMax",
+      "Name": "Attack 4: Maximum Delay",
+      "Description": "Longest delay from when the attack becomes possible until it is performed. In frames."
+    },
+    {
+      "Field": "Attack4_ConeAngle",
+      "Name": "Attack 4: Cone Angle",
+      "Description": "The attack is allowed when the angle between the line of sight and the direction to the target is within this angle. In degrees."
+    },
+    {
+      "Field": "reserve13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "reserve_last",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

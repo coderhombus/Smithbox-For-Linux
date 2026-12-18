@@ -43,11 +43,14 @@ public class DuplicateAction
     /// </summary>
     public void OnContext()
     {
-        if (ImGui.Selectable("Duplicate"))
+        // Duplicate
+        var flags = View.GetEditableSelectionCount() > 0 ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled;
+
+        if (ImGui.Selectable($"{LOC.Get("MODEL_Tools_Action_Duplicate_Title")}##duplicateAction", false, flags))
         {
             ApplyDuplicate();
         }
-        GUI.Tooltip($"Duplicate the currently selected map objects.\n\nShortcut: {InputManager.GetHint(KeybindID.Duplicate)}");
+        GUI.Tooltip(LOC.Get("MODEL_Tools_Action_Duplicate_Context_TT", InputManager.GetHint(KeybindID.Duplicate)));
 
     }
 
@@ -56,37 +59,13 @@ public class DuplicateAction
     /// </summary>
     public void OnMenu()
     {
-        if (ImGui.MenuItem("Duplicate", InputManager.GetHint(KeybindID.Duplicate)))
+        // Duplicate
+        if (ImGui.MenuItem($"{LOC.Get("MODEL_Tools_Action_Duplicate_Title")}##duplicateAction", InputManager.GetHint(KeybindID.Duplicate),
+            false, View.GetEditableSelectionCount() > 0))
         {
             ApplyDuplicate();
         }
-        GUI.Tooltip($"Duplicate the currently selected map objects.");
-    }
-
-    /// <summary>
-    /// Tool Window
-    /// </summary>
-    public void OnToolWindow()
-    {
-        var windowWidth = ImGui.GetWindowWidth();
-
-        if (ImGui.CollapsingHeader("Duplicate"))
-        {
-            DisplayMenu();
-        }
-    }
-
-    /// <summary>
-    /// Menu
-    /// </summary>
-    public void DisplayMenu()
-    {
-        var windowWidth = ImGui.GetWindowWidth();
-
-        if (ImGui.Button("Duplicate Selection", DPI.WholeWidthButton(windowWidth, 24)))
-        {
-            ApplyDuplicate();
-        }
+        GUI.Tooltip(LOC.Get("MODEL_Tools_Action_Duplicate_Menu_TT"));
     }
 
     /// <summary>
@@ -97,20 +76,23 @@ public class DuplicateAction
         if (View.Selection.SelectedModelWrapper == null)
             return;
 
-        if (View.Selection.SelectedModelWrapper.Container == null)
+        var container = View.Selection.SelectedModelWrapper.Container;
+
+        if (container == null)
             return;
 
-        if (View.ViewportSelection.IsSelection())
-        {
-            var selection = View.ViewportSelection.GetFilteredSelection<ModelEntity>().ToList();
+        // The model root can't be duplicated
+        var selection = ModelIndexRemapper.GetEditableSelection(View, container);
 
-            var action = new CloneModelObjectAction(View, Project, View.Selection.SelectedModelWrapper.Container, selection);
+        if (selection.Count > 0)
+        {
+            var action = new CloneModelObjectAction(View, Project, container, selection);
 
             View.ViewportActionManager.ExecuteAction(action);
         }
         else
         {
-            Smithbox.LogError<DuplicateAction>("No object selected.");
+            Smithbox.LogError<DuplicateAction>(LOC.Get("MODEL_Tools_Log_No_Object_Selected"));
         }
     }
 }

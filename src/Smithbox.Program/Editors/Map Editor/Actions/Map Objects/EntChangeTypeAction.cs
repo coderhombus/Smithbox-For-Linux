@@ -1,13 +1,25 @@
-﻿using StudioCore.Editors.Common;
+﻿using SoulsFormats;
+using StudioCore.Editors.Common;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
 namespace StudioCore.Editors.MapEditor;
 
-public class EntChangeTypeAction : ViewportAction
+public class EntChangeTypeAction : ViewportAction, IMapHistoryItem
 {
+    public string Describe()
+    {
+        var objects = MapHistory.NameObjects(Entities);
+        var types = NewTypes?.Distinct().ToList();
+
+        return types is { Count: 1 }
+            ? LOC.Get("MAP_History_Change_Type_To", objects, types[0])
+            : LOC.Get("MAP_History_Change_Type", objects);
+    }
+
     private MapEditorView View;
 
     private readonly List<MsbEntity> Entities = new();
@@ -50,10 +62,11 @@ public class EntChangeTypeAction : ViewportAction
                 Type currentType = ent.WrappedObject.GetType();
                 if (currentType == sourceType)
                 {
-                    MapContainer map = View.Selection.GetMapContainerFromMapID(ent.MapID);
-                    map.HasUnsavedChanges = true;
-
                     var sourceObj = ent.WrappedObject;
+
+                    // Values are read from a deep copy, so the new object shares nothing (arrays, the class-typed
+                    // sub-structs of later games) with the old one that undo puts back
+                    object readFrom = sourceObj is IMsbPart part ? part.DeepCopy() : sourceObj;
                     var targetObj = targetType.GetConstructor(Type.EmptyTypes).Invoke(Array.Empty<object>());
 
                     // Go through properties of source type and set them to target type (if they exist under the same name)
@@ -64,7 +77,7 @@ public class EntChangeTypeAction : ViewportAction
                         PropertyInfo targetProp = targetObj.GetType().GetProperty(property.Name);
                         if (targetProp != null)
                         {
-                            targetProp.SetValue(targetObj, property.GetValue(sourceObj, null), null);
+                            targetProp.SetValue(targetObj, CopyValue(property.GetValue(readFrom, null)), null);
                         }
                     }
 
@@ -76,7 +89,7 @@ public class EntChangeTypeAction : ViewportAction
                         if (targetProp != null)
                         {
                             PropertyInfo targetPropInner = targetProp.DeclaringType.GetProperty(property.Name);
-                            targetPropInner.SetValue(targetObj, property.GetValue(sourceObj, null),
+                            targetPropInner.SetValue(targetObj, CopyValue(property.GetValue(readFrom, null)),
                                 BindingFlags.NonPublic | BindingFlags.Instance, null, null, null);
                         }
                     }
@@ -87,13 +100,47 @@ public class EntChangeTypeAction : ViewportAction
         }
     }
 
+    /// <summary>
+    /// Arrays and lists are copied, so the new object doesn't share them with the old one: an edit made after
+    /// the change would otherwise also change the object that undo puts back
+    /// </summary>
+    private static object CopyValue(object value)
+    {
+        return value switch
+        {
+            Array array => array.Clone(),
+            IList list when value.GetType().IsGenericType => Activator.CreateInstance(value.GetType(), list),
+            _ => value
+        };
+    }
+
+    /// <summary>
+    /// The entity now wraps another object, so its model, its group arrays and its map's references are rebuilt
+    /// </summary>
+    private static void Refresh(IEnumerable<MsbEntity> entities)
+    {
+        foreach (var ent in entities)
+        {
+            ent.UpdateRenderModel();
+        }
+
+        foreach (var container in entities.Select(e => e.Container).Where(c => c != null).Distinct())
+        {
+            Entity.BuildReferenceMaps(container.Objects);
+        }
+    }
+
     public override ActionEvent Execute(bool isRedo = false)
     {
         foreach (MapObjectChange mapChangeObj in MapObjectChanges)
         {
             // Assign new dummied/undummied wrappedObj to entity
             mapChangeObj.Entity.WrappedObject = mapChangeObj.NewObject;
+
+            MapContainer.MarkEntityDirty(mapChangeObj.Entity);
         }
+
+        Refresh(MapObjectChanges.Select(c => c.Entity));
 
         return ActionEvent.ObjectAddedRemoved;
     }
@@ -106,7 +153,11 @@ public class EntChangeTypeAction : ViewportAction
         {
             // Restore old, stored WrappedObject to entity.
             mapChangeObj.Entity.WrappedObject = mapChangeObj.OldObject;
+
+            MapContainer.MarkEntityDirty(mapChangeObj.Entity);
         }
+
+        Refresh(MapObjectChanges.Select(c => c.Entity));
 
         if (SetSelection)
         {
@@ -122,8 +173,4 @@ public class EntChangeTypeAction : ViewportAction
 
     private record MapObjectChange(object OldObject, object NewObject, MsbEntity Entity);
 
-    public override string GetEditMessage()
-    {
-        return "";
-    }
 }

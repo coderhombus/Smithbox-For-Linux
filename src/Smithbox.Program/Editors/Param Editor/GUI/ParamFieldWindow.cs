@@ -1,15 +1,9 @@
 ﻿using Andre.Formats;
 using Hexa.NET.ImGui;
-using HKLib.hk2018.hkHashMapDetail;
-using Octokit;
 using SoulsFormats;
-using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -85,7 +79,7 @@ public class ParamFieldWindow
     }
     public void DisplayTitle()
     {
-        GUI.SimpleHeader(
+        GUI.TitleHeader(
             LOC.Get("PARAM_FieldWindow_Title"),
             LOC.Get("PARAM_FieldWindow_Title_TT"));
     }
@@ -101,13 +95,16 @@ public class ParamFieldWindow
         var showRowCompare = compareRow != null;
 
         DisplayHeader(isActiveView, ref propSearchString);
+        DisplayNotice(meta);
         DisplayGraph(isActiveView, curRow, meta);
+        ParentView.RandomAppearPanel.Display(activeParam, curRow);
+        ParentView.MapPlacementPanel.Display(curRow);
 
         bool useGroups = false;
 
         if (meta != null)
         {
-            useGroups = CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts
+            useGroups = CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts
                              && Project.Handler.ParamData.FieldLayouts.Entries.Any(e => e.Name == meta.FieldLayout);
         }
 
@@ -137,59 +134,22 @@ public class ParamFieldWindow
             List<string> pinnedFields =
                 Editor.Project.Descriptor.PinnedFields.GetValueOrDefault(activeParam, null);
 
-            if (CFG.Current.ParamEditor_Field_List_Pinned_Stay_Visible)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Pinned_Stay_Visible)
             {
-                ImGui.TableSetupScrollFreeze(columnCount, (showParamCompare ? 3 : 2) + (1 + pinnedFields?.Count ?? 0));
+                // Header row + ID and Name rows + pinned fields
+                ImGui.TableSetupScrollFreeze(columnCount, 3 + GetPinnedFrozenRowCount(pinnedFields));
             }
 
-            if (showParamCompare)
-            {
-                ImGui.TableNextColumn();
-
-                // Main
-                if (ImGui.TableNextColumn())
-                {
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Current"));
-                }
-
-                // Vanilla
-                if (CFG.Current.Param_ShowVanillaColumn && ImGui.TableNextColumn())
-                {
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Vanilla"));
-                }
-
-                // Aux
-                if (CFG.Current.Param_ShowAuxColumn)
-                {
-                    foreach ((var name, Param.Row r) in auxRows)
-                    {
-                        if (ImGui.TableNextColumn())
-                        {
-                            ImGui.AlignTextToFramePadding();
-                            ImGui.Text(name);
-                        }
-                    }
-                }
-            }
+            DisplayColumnHeaders(showParamCompare, auxRows);
 
             int infoImGuiID = 1000;
 
             // ID and Name
             DisplayRowFields(curRow, meta, annotations, vanillaRow, auxRows, compareRow, ref infoImGuiID, activeParam, columnCount);
 
-            var search = propSearchString;
-            List<(ParamEditorPseudoColumn, Param.Column)> cols = CacheBank.GetCached(Editor, curRow, "fieldFilter",
-                () => ParentView.MassEdit.CSE.Search((activeParam, curRow), search, true, true));
+            var (cols, vcols, auxCols) = GetFilteredColumns(curRow, auxRows, propSearchString, activeParam);
 
-            List<(ParamEditorPseudoColumn, Param.Column)> vcols = CacheBank.GetCached(Editor, vanillaRow, "vFieldFilter",
-                () => cols.Select((x, i) => x.GetAs(ParentView.GetVanillaBank().GetParamFromName(activeParam))).ToList());
-
-            List<List<(ParamEditorPseudoColumn, Param.Column)>> auxCols = CacheBank.GetCached(Editor, auxRows,
-                "auxFieldFilter", () => auxRows.Select((r, i) => cols.Select((c, j) => c.GetAs(Editor.Project.Handler.ParamData.AuxBanks[r.Item1].GetParamFromName(activeParam))).ToList()).ToList());
-
-            if (CFG.Current.ParamEditor_Field_List_Pinned_Stay_Visible)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Pinned_Stay_Visible)
             {
                 if (pinnedFields?.Count > 0)
                 {
@@ -220,57 +180,20 @@ public class ParamFieldWindow
         // Determine column count
         var columnCount = GetColumnCount(showParamCompare, showRowCompare, auxRows);
 
-        var search = propSearchString;
-        var cols = CacheBank.GetCached(Editor, curRow, "fieldFilter",
-            () => ParentView.MassEdit.CSE.Search((activeParam, curRow), search, true, true));
-
-        var vcols = CacheBank.GetCached(Editor, vanillaRow, "vFieldFilter",
-             () => cols.Select((x, i) => x.GetAs(ParentView.GetVanillaBank().GetParamFromName(activeParam))).ToList());
-
-        var auxCols = CacheBank.GetCached(Editor, auxRows,
-            "auxFieldFilter", () => auxRows.Select((r, i) => cols.Select((c, j) => c.GetAs(Editor.Project.Handler.ParamData.AuxBanks[r.Item1].GetParamFromName(activeParam))).ToList()).ToList());
+        var (cols, vcols, auxCols) = GetFilteredColumns(curRow, auxRows, propSearchString, activeParam);
 
         var pinnedFields = Editor.Project.Descriptor.PinnedFields.GetValueOrDefault(activeParam, null);
 
         // Field Table
         if (EditorTableUtils.ImGuiTableGroupedColumns("ParamFieldsT", columnCount))
         {
-            if (CFG.Current.ParamEditor_Field_List_Pinned_Stay_Visible)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Pinned_Stay_Visible)
             {
-                ImGui.TableSetupScrollFreeze(columnCount, (showParamCompare ? 3 : 2) + (1 + pinnedFields?.Count ?? 0));
+                // Header row + ID and Name rows + pinned fields
+                ImGui.TableSetupScrollFreeze(columnCount, 3 + GetPinnedFrozenRowCount(pinnedFields));
             }
 
-            if (showParamCompare)
-            {
-                ImGui.TableNextColumn();
-
-                // Main
-                if (ImGui.TableNextColumn())
-                {
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Current"));
-                }
-
-                // Vanilla
-                if (CFG.Current.Param_ShowVanillaColumn && ImGui.TableNextColumn())
-                {
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Vanilla"));
-                }
-
-                // Aux
-                if (CFG.Current.Param_ShowAuxColumn)
-                {
-                    foreach ((var name, Param.Row r) in auxRows)
-                    {
-                        if (ImGui.TableNextColumn())
-                        {
-                            ImGui.AlignTextToFramePadding();
-                            ImGui.Text(name);
-                        }
-                    }
-                }
-            }
+            DisplayColumnHeaders(showParamCompare, auxRows);
 
             int infoImGuiID = 1000;
 
@@ -278,7 +201,7 @@ public class ParamFieldWindow
             DisplayRowFields(curRow, meta, annotations, vanillaRow, auxRows, compareRow, ref infoImGuiID, activeParam, columnCount);
 
             // Pinned Fields
-            if (CFG.Current.ParamEditor_Field_List_Pinned_Stay_Visible)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Pinned_Stay_Visible)
             {
                 if (pinnedFields?.Count > 0)
                 {
@@ -294,7 +217,7 @@ public class ParamFieldWindow
             ImGui.EndTable();
         }
 
-        bool useLayout = CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts
+        bool useLayout = CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts
                          && Project.Handler.ParamData.FieldLayouts.Entries.Any(e => e.Name == meta.FieldLayout);
 
         var groupsDef = useLayout
@@ -315,12 +238,99 @@ public class ParamFieldWindow
         ImGui.EndChild();
     }
 
+    /// <summary>
+    /// The columns that pass the field search, for the current row and the matching vanilla and aux columns.
+    /// <para>
+    /// Every key here must be stable from frame to frame, because CacheBank compares context objects by reference
+    /// and only drops entries on a global clear, so a fresh object each frame adds an entry that's never read again. All three use the current row as the context. The vanilla row isn't used,
+    /// since it is null for every row the mod added, so those rows would all share one entry. The aux row list
+    /// isn't used either, since it's rebuilt each frame. The view index is in the key, so two views showing the
+    /// same row with different field searches don't share results.
+    /// </para>
+    /// </summary>
+    private (List<(ParamEditorPseudoColumn, Param.Column)> cols,
+        List<(ParamEditorPseudoColumn, Param.Column)> vcols,
+        List<List<(ParamEditorPseudoColumn, Param.Column)>> auxCols)
+        GetFilteredColumns(Param.Row curRow, List<(string, Param.Row)> auxRows, string propSearchString, string activeParam)
+    {
+        var search = propSearchString;
+        var viewIndex = ParentView.ViewIndex;
+
+        // The matching fields and why the search failed, if it did (shown at the search box next frame)
+        var (cols, searchError) = CacheBank.GetCached(Editor, curRow, $"fieldFilter_{viewIndex}",
+            () =>
+            {
+                using var errors = SearchErrors.Begin();
+                var result = ParentView.MassEdit.CSE.Search((activeParam, curRow), search, true, true);
+                return (result, errors.FirstError);
+            });
+
+        _fieldSearchError = searchError;
+
+        var vcols = CacheBank.GetCached(Editor, curRow, $"vFieldFilter_{viewIndex}",
+            () => cols.Select((x, i) => x.GetAs(ParentView.GetVanillaBank().GetParamFromName(activeParam))).ToList());
+
+        // The aux columns depend on which aux banks are loaded, so their names go in the key
+        var auxBankKey = string.Join("|", auxRows.Select(r => r.Item1));
+
+        var auxCols = CacheBank.GetCached(Editor, curRow, $"auxFieldFilter_{viewIndex}_{auxBankKey}",
+            () => auxRows.Select((r, i) => cols.Select((c, j) => c.GetAs(Editor.Project.Handler.ParamData.AuxBanks[r.Item1].GetParamFromName(activeParam))).ToList()).ToList());
+
+        // Count for the search bar (U6), shown in the header next frame. Only real fields, not pseudo-columns.
+        _shownFieldCount = cols.Count(c => c.Item2 != null);
+        _totalFieldCount = curRow.Columns.Count();
+
+        return (cols, vcols, auxCols);
+    }
+
+    // Why the field search didn't apply (from the previous frame), or null
+    private string _fieldSearchError;
+
+    private int _shownFieldCount = -1;
+    private int _totalFieldCount = -1;
+
+    /// <summary>
+    /// The title row above the value columns: Project for the primary bank, Vanilla, then each aux bank's project name.
+    /// The first cell (the field name column) is left empty.
+    /// </summary>
+    private void DisplayColumnHeaders(bool showParamCompare, List<(string, Param.Row)> auxRows)
+    {
+        ImGui.TableNextColumn();
+
+        // Primary
+        if (ImGui.TableNextColumn())
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Project"));
+        }
+
+        // Vanilla
+        if (CFG.Current.ParamEditor.Param_ShowVanillaColumn && ImGui.TableNextColumn())
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Vanilla"));
+        }
+
+        // Aux: the bank key is the source project's name
+        if (CFG.Current.ParamEditor.Param_ShowAuxColumn && showParamCompare)
+        {
+            foreach ((var name, Param.Row r) in auxRows)
+            {
+                if (ImGui.TableNextColumn())
+                {
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.Text(name);
+                }
+            }
+        }
+    }
+
     private int GetColumnCount(bool showParamCompare, bool showRowCompare, List<(string, Param.Row)> auxRows)
     {
         // Determine column count
         var columnCount = 2;
 
-        if (CFG.Current.Param_ShowVanillaColumn)
+        if (CFG.Current.ParamEditor.Param_ShowVanillaColumn)
         {
             columnCount++;
         }
@@ -330,7 +340,7 @@ public class ParamFieldWindow
             columnCount++;
         }
 
-        if (CFG.Current.Param_ShowAuxColumn && showParamCompare)
+        if (CFG.Current.ParamEditor.Param_ShowAuxColumn && showParamCompare)
         {
             columnCount += auxRows.Count;
         }
@@ -340,159 +350,216 @@ public class ParamFieldWindow
 
     private void DisplayHeader(bool isActiveView, ref string propSearchString)
     {
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild("ParamFieldListHeaderSection", searchHeight, ImGuiChildFlags.Borders);
+        ImGui.BeginChild("ParamFieldListHeaderSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
         if (propSearchString != null)
         {
+            CogMenu();
+            ImGui.SameLine();
+
+            // Collapse / stretch toggle, shared with the other editors' search bars
+            ImGui.AlignTextToFramePadding();
+            EditorFilters.DisplaySearchbarSizeToggle();
+
+            // Right before the input, so the focus keybind focuses the input (it used to come before the autofill
+            // button, so the keybind focused that button instead)
             if (isActiveView && InputManager.IsPressed(KeybindID.ParamEditor_Focus_Searchbar))
             {
                 ImGui.SetKeyboardFocusHere();
             }
 
-            // Autofill
-            if (ParentView.MassEdit.AutoFill != null)
-            {
-                ImGui.AlignTextToFramePadding();
-                var resAutoCol = ParentView.MassEdit.AutoFill.ColumnSearchBarAutoFill();
-                if (resAutoCol != null)
-                {
-                    propSearchString = resAutoCol;
-                    CacheBank.ClearCaches();
-                }
-            }
-
-            ImGui.SameLine();
-
-            // Field search
+            // Search
             ImGui.AlignTextToFramePadding();
+            EditorFilters.ApplySearchbarWidth();
             ImGui.InputTextWithHint("##fieldSearch", LOC.Get("PARAM_FieldWindow_Search_Hint"), ref propSearchString,
                 255);
             GUI.Tooltip(
                 LOC.Get("PARAM_FieldWindow_Search_TT", InputManager.GetHint(KeybindID.ParamEditor_Focus_Searchbar)));
 
+            ParamFieldUtils.OutlineSearchBoxOnError(_fieldSearchError);
+
             if (ImGui.IsItemEdited())
             {
-                CacheBank.ClearCaches();
+                // Only the Param Editor's cached lists depend on the search
+                CacheBank.RemoveCache(Editor);
             }
 
-            // Toggle Community Field Names
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.Book}"))
+            // Autofill, on the right of the search bar
+            if (ParentView.MassEdit.AutoFill != null)
             {
-                if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Source)
+                ImGui.SameLine();
+                ImGui.AlignTextToFramePadding();
+                var resAutoCol = ParentView.MassEdit.AutoFill.ColumnSearchBarAutoFill();
+                if (resAutoCol != null)
                 {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
-                }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Community)
-                {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
-                }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Source_Community)
-                {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
-                }
-                else if (CFG.Current.ParamEditor_FieldNameMode is ParamFieldNameMode.Community_Source)
-                {
-                    CFG.Current.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
+                    propSearchString = resAutoCol;
+                    CacheBank.RemoveCache(Editor);
                 }
             }
-
-            GUI.Tooltip(
-                LOC.Get("PARAM_FieldWindow_FieldNameMode_Hint", LOC.Get(CFG.Current.ParamEditor_FieldNameMode.GetDisplayName())));
-
-            // Toggle Vanilla Columns
+            
             ImGui.SameLine();
 
-            if (ImGui.Button($"{Icons.AddressBook}"))
+            QuickActionBar();
+
+            // Match count while a field search is active (without one, hidden padding would make it misleading)
+            if (!string.IsNullOrEmpty(propSearchString) && _shownFieldCount >= 0 && _totalFieldCount >= 0)
             {
-                CFG.Current.Param_ShowVanillaColumn = !CFG.Current.Param_ShowVanillaColumn;
+                ImGui.SameLine();
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextDisabled(LOC.Get("PARAM_FieldWindow_Search_Match_Count",
+                    _shownFieldCount.ToString("N0"), _totalFieldCount.ToString("N0")));
             }
 
-            var vanillaColumnMode = LOC.Get("PARAM_FieldWindow_VanillaCol_Hidden");
-            if (CFG.Current.Param_ShowVanillaColumn)
-                vanillaColumnMode = LOC.Get("PARAM_FieldWindow_VanillaCol_Visible");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_VanillaCol_Hint", vanillaColumnMode));
-
-            // Toggle Auxiliary Columns
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.AddressBookO}"))
-            {
-                CFG.Current.Param_ShowAuxColumn = !CFG.Current.Param_ShowAuxColumn;
-            }
-
-            var auxColumnMode = LOC.Get("PARAM_FieldWindow_AuxCol_Hidden");
-            if (CFG.Current.Param_ShowAuxColumn)
-                auxColumnMode = LOC.Get("PARAM_FieldWindow_AuxCol_Visible");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_AuxCol_Hint", auxColumnMode));
-
-            // Toggle Field Layouts
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.Cubes}"))
-            {
-                CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts = !CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts;
-            }
-
-            var fieldLayoutsState = LOC.Get("PARAM_FieldWindow_FieldLayout_Hidden");
-            if (CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts)
-                fieldLayoutsState = LOC.Get("PARAM_FieldWindow_FieldLayout_Visible");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_FieldLayout_Hint", fieldLayoutsState));
-
-            // Toggle Field Offset Column
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.MapSigns}"))
-            {
-                CFG.Current.ParamEditor_Field_List_Display_Offsets = !CFG.Current.ParamEditor_Field_List_Display_Offsets;
-            }
-
-            var fieldOffsetColumnMode = LOC.Get("PARAM_FieldWindow_FieldOffset_Hidden");
-            if (CFG.Current.ParamEditor_Field_List_Display_Offsets)
-                fieldOffsetColumnMode = LOC.Get("PARAM_FieldWindow_FieldOffset_Visible");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_FieldOffset_Hint", fieldOffsetColumnMode));
-
-            // Toggle Field Padding
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.Hubzilla}"))
-            {
-                CFG.Current.ParamEditor_Field_List_Display_Padding = !CFG.Current.ParamEditor_Field_List_Display_Padding;
-            }
-
-            var fieldPaddingMode = LOC.Get("PARAM_FieldWindow_FieldPadding_Visible");
-            if (!CFG.Current.ParamEditor_Field_List_Display_Padding)
-                fieldPaddingMode = LOC.Get("PARAM_FieldWindow_FieldPadding_Hidden");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_FieldPadding_Hint", fieldPaddingMode));
-
-            // Toggle Modified Background
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.Bars}"))
-            {
-                CFG.Current.ParamEditor_Field_List_Display_Modified_Field_Bg = !CFG.Current.ParamEditor_Field_List_Display_Modified_Field_Bg;
-            }
-
-            var rowModifiedBgMode = LOC.Get("PARAM_FieldWindow_ModifiedBg_Hidden");
-            if (CFG.Current.ParamEditor_Field_List_Display_Modified_Field_Bg)
-                rowModifiedBgMode = LOC.Get("PARAM_FieldWindow_ModifiedBg_Visible");
-
-            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_ModifiedBg_Hint", rowModifiedBgMode));
+            ParamFieldUtils.DisplaySearchError(_fieldSearchError);
         }
 
         ImGui.EndChild();
     }
 
+    private void CogMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("paramFieldsCogMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"paramFieldsCogMenu"))
+        {
+            // Filter by Modified
+            if (ImGui.MenuItem($"{LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified")}##filterModifiedAction"))
+            {
+                if (ParentView.Selection.GetCurrentPropSearchString() == "modified")
+                {
+                    ParentView.Selection.SetCurrentPropSearchString("");
+                    CacheBank.RemoveCache(Editor);
+                }
+                else
+                {
+                    ParentView.Selection.SetCurrentPropSearchString("modified");
+                    CacheBank.RemoveCache(Editor);
+                }
+            }
+            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT"));
+
+            ImGui.Separator();
+
+            // Presentation
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Presentation")}##presentationMenu"))
+            {
+                // Display Field Layouts
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Field_Layouts")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Field_Layouts_TT"));
+
+                // Display Field Offset
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Offset")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Offsets);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Offset_TT"));
+
+                // Display Padding Fields
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Padding")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Padding_TT"));
+
+                // Display Modified Background
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Modified_Background")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Modified_Background_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Name Display
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display")}##nameDisplayMenu"))
+            {
+                var internalNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Source;
+                var communityNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Community;
+                var internalCommunityNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Source_Community;
+                var communityInternalNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Community_Source;
+
+                // Internal
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal")}##internalToggle", ref internalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_TT"));
+
+                // Community
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community")}##communityToggle", ref communityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_TT"));
+
+                // Internal (Community)
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community")}##internalCommunityToggle", ref internalCommunityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community_TT"));
+
+                // Community (Internal)
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal")}##communityInternalToggle", ref communityInternalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Column Display
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display")}##columnDisplayMenu"))
+            {
+                // Display Vanilla Column
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Vanilla")}", ref CFG.Current.ParamEditor.Param_ShowVanillaColumn);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Vanilla_TT"));
+
+                // Display Vanilla Column
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Aux")}", ref CFG.Current.ParamEditor.Param_ShowAuxColumn);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Aux_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void QuickActionBar()
+    {
+        // Filter by Modified
+        if (ImGui.Button($"{Icons.Filter}", DPI.IconButtonSize))
+        {
+            if (ParentView.Selection.GetCurrentPropSearchString() == "modified")
+            {
+                ParentView.Selection.SetCurrentPropSearchString("");
+                CacheBank.RemoveCache(Editor);
+            }
+            else
+            {
+                ParentView.Selection.SetCurrentPropSearchString("modified");
+                CacheBank.RemoveCache(Editor);
+            }
+        }
+        GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT"));
+    }
+
+    /// <summary>
+    /// The param's notice from its meta (Self Notice, a localization key), e.g. that the game doesn't read it
+    /// </summary>
+    private void DisplayNotice(ParamMeta meta)
+    {
+        if (string.IsNullOrEmpty(meta?.Notice))
+            return;
+
+        GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, $"{Icons.ExclamationTriangle} {LOC.Get(meta.Notice)}");
+        ImGui.Spacing();
+    }
+
     private void DisplayGraph(bool isActiveView, Param.Row row, ParamMeta meta)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Display_Graph)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Graph)
             return;
 
         if (meta == null)
@@ -511,6 +578,15 @@ public class ParamFieldWindow
 
             ImGui.EndChild();
         }
+    }
+
+    /// <summary>
+    /// Extra rows to freeze below Name and ID when pinned fields stay visible: the pins plus the separator
+    /// drawn after them, or nothing when there are no pins (no separator is drawn then either).
+    /// </summary>
+    private static int GetPinnedFrozenRowCount(List<string> pinnedFields)
+    {
+        return pinnedFields?.Count > 0 ? pinnedFields.Count + 1 : 0;
     }
 
     private void DisplayRowFields(Param.Row row, ParamMeta meta, ParamAnnotationEntry annotations, Param.Row vrow,
@@ -583,7 +659,7 @@ public class ParamFieldWindow
         if (meta == null)
             return;
 
-        List<string> fieldOrder = meta is { AlternateOrder: not null } && CFG.Current.ParamEditor_Field_List_Allow_Rearrangement
+        List<string> fieldOrder = meta is { AlternateOrder: not null } && CFG.Current.ParamEditor.ParamEditor_Field_List_Allow_Rearrangement
             ? [.. meta.AlternateOrder]
             : [];
 
@@ -596,13 +672,13 @@ public class ParamFieldWindow
         }
 
         if (meta != null
-            && CFG.Current.ParamEditor_Field_List_Allow_Rearrangement
+            && CFG.Current.ParamEditor.ParamEditor_Field_List_Allow_Rearrangement
             && (meta is { AlternateOrder: null } || meta.AlternateOrder.Count != fieldOrder.Count))
         {
             meta.AlternateOrder = [.. fieldOrder];
         }
 
-        bool useLayout = CFG.Current.ParamEditor_Field_List_Enable_Field_Layouts
+        bool useLayout = CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts
                          && Project.Handler.ParamData.FieldLayouts.Entries.Any(e => e.Name == meta.FieldLayout);
 
         var groupsDef = useLayout
@@ -621,19 +697,14 @@ public class ParamFieldWindow
         }
         else
         {
-            // Pinned Fields
-            if (CFG.Current.ParamEditor_Field_List_Pinned_Stay_Visible && pinnedFields?.Count > 0)
-            {
-                int pi = 0;
-                DisplayPinnedFields(pinnedFields, meta, annotations, row, vrow, auxRows, crow,
-                    cols, vcols, auxCols, ref imguiId, activeParam, ref pi, columnCount);
-            }
+            // Pinned fields are not drawn here: grouped mode is only reached from DisplayLayoutTable, which
+            // already draws them in its top table when "Pinned stay visible" is on
 
             // Grouped Mode
             var groupedFieldNames = new HashSet<string>(
                 groupsDef.Groups.SelectMany(g => g.Fields.Select(f => f)));
 
-            if (CFG.Current.ParamEditor_Field_List_Unsorted_Field_Placement is FieldLayoutUnsortedPlacement.Top)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Unsorted_Field_Placement is FieldLayoutUnsortedPlacement.Top)
             {
                 DisplayUnsortedFields(fieldOrder, groupedFieldNames, meta, annotations, row, vrow, auxRows, crow, cols, vcols, auxCols, activeParam, columnCount);
             }
@@ -649,10 +720,10 @@ public class ParamFieldWindow
                 if (layoutFields.Count == 0)
                     continue;
 
-                if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Collapsible)
+                if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Collapsible)
                 {
                     var name = layout.GetName();
-                    if (!CFG.Current.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
+                    if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
                         name = "";
 
                     bool open = ImGui.CollapsingHeader(
@@ -675,9 +746,9 @@ public class ParamFieldWindow
                         ImGui.EndTable();
                     }
                 }
-                else if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Header)
+                else if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Header)
                 {
-                    if (CFG.Current.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
+                    if (CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
                     {
                         GUI.SimpleHeader($"{layout.GetName()}", "");
                     }
@@ -698,12 +769,12 @@ public class ParamFieldWindow
                         ImGui.EndTable();
                     }
 
-                    if (!CFG.Current.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
+                    if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layout_Category_Names)
                     {
                         ImGui.Separator();
                     }
                 }
-                else if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Separator)
+                else if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Separator)
                 {
                     if (hasChanceLot)
                     {
@@ -725,7 +796,7 @@ public class ParamFieldWindow
                 }
             }
 
-            if (CFG.Current.ParamEditor_Field_List_Unsorted_Field_Placement is FieldLayoutUnsortedPlacement.Bottom)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Unsorted_Field_Placement is FieldLayoutUnsortedPlacement.Bottom)
             {
                 DisplayUnsortedFields(fieldOrder, groupedFieldNames, meta, annotations, row, vrow, auxRows, crow, cols, vcols, auxCols, activeParam, columnCount);
             }
@@ -734,7 +805,7 @@ public class ParamFieldWindow
 
     private void DisplayChance(Param.Row row, FieldLayoutEntry layout)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints)
             return;
 
         var chanceLot = layout.ChanceLot;
@@ -803,7 +874,7 @@ public class ParamFieldWindow
 
     private void DisplayTotalChance(Param.Row row, FieldLayout layout)
     {
-        if (!CFG.Current.ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layout_Chance_Hints)
             return;
 
         var chanceLot = layout.TotalChanceLot;
@@ -912,6 +983,15 @@ public class ParamFieldWindow
 
         foreach (var f in fieldOrder)
         {
+            var fieldMeta = Project.Handler.ParamData.GetParamFieldMeta(meta, f);
+
+            // Ignore padding fields
+            if(fieldMeta != null)
+            {
+                if (fieldMeta.IsPaddingField)
+                    continue;
+            }
+
             if (f.Equals("-"))
             {
                 if (prevWasMisc)
@@ -940,7 +1020,7 @@ public class ParamFieldWindow
 
         if (miscFieldOrder.Count > 0)
         {
-            if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Collapsible)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Collapsible)
             {
                 bool open = ImGui.CollapsingHeader(
                     $"Unsorted##grp_{activeParam}_misc",
@@ -957,7 +1037,7 @@ public class ParamFieldWindow
                     ImGui.EndTable();
                 }
             }
-            else if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Header)
+            else if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Header)
             {
                 GUI.SimpleHeader($"{LOC.Get("PARAM_FieldWindow_Header_Unsorted")}", "");
 
@@ -972,7 +1052,7 @@ public class ParamFieldWindow
                     ImGui.EndTable();
                 }
             }
-            else if (CFG.Current.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Separator)
+            else if (CFG.Current.ParamEditor.ParamEditor_Field_List_Field_Layout_Display_Type is FieldLayoutMode.Separator)
             {
                 if (BeginGroupTable($"ParamFieldsG_{activeParam}_misc", columnCount))
                 {
@@ -1052,7 +1132,7 @@ public class ParamFieldWindow
 
         object newval = null;
 
-        if (!CFG.Current.ParamEditor_Field_List_Display_Padding && metaContext.IsPadding)
+        if (!CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding && metaContext.IsPadding)
         {
             return;
         }
@@ -1118,8 +1198,9 @@ public class ParamFieldWindow
 
         var matchDefault = nullableCell?.Def.Default != null && nullableCell.Value.Def.Default.Equals(oldval);
 
-        // Ignore for the Name field as this is almost always true if the user has named rows
-        if (internalName == "Name")
+        // Ignore for the Name field as this is almost always true if the user has named rows.
+        // Check the property itself: internalName holds the localised label, which is only "Name" in English.
+        if (col == null && proprow?.Name == nameof(Param.Row.Name))
             diffVanilla = false;
 
         if (ImGui.TableNextColumn())
@@ -1133,13 +1214,13 @@ public class ParamFieldWindow
             }
             else if (diffVanilla)
             {
-                if (CFG.Current.ParamEditor_Field_List_Display_Modified_Field_Bg)
+                if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg)
                 {
                     ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ParamDiffBackgroundColor);
                 }
                 else
                 {
-                    ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_PrimaryChanged_Text);
+                    ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Vanilla_Modified_Text);
                 }
 
                 pushedStyle = true;
@@ -1160,7 +1241,7 @@ public class ParamFieldWindow
             }
 
             // Property Editor UI
-            ParentView.FieldInputHandler.DisplayFieldInput(metaContext, propType, oldval, ref newval);
+            ParentView.FieldInputHandler.DisplayFieldInput(metaContext, propType, oldval, ref newval, col?.Def.BitSize ?? -1);
 
             if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
             {
@@ -1173,11 +1254,16 @@ public class ParamFieldWindow
             // Clicks
             ParentView.FieldDecorators.HandleClick(metaContext, row, oldval);
 
+            // The row's ID property (not a column). The row-level link buttons go in its value column, near the top.
+            // This used to test imguiId == 1, which was the ID row's index before the info rows moved to a separate
+            // ID range; afterwards it only matched by accident (after a hidden padding field or a separator).
+            var isRowIdField = col == null && proprow?.Name == nameof(Param.Row.ID);
+
             // Param Reference Buttons
-            if (CFG.Current.ParamEditor_Field_List_Display_Map_Link)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Map_Link)
             {
-                // These are placed at the top, below the ID row
-                if (imguiId == 1)
+                // These are placed at the top, in the ID row
+                if (isRowIdField)
                 {
                     ParamMapReferences.ReturnPointParam(Editor, activeParam, row, internalName);
                     ParamMapReferences.BonfireWarpParam(Editor, activeParam, row, internalName);
@@ -1186,10 +1272,10 @@ public class ParamFieldWindow
                 }
             }
 
-            if (CFG.Current.ParamEditor_Field_List_Display_Model_Link)
+            if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Model_Link)
             {
-                // These are placed at the top, below the ID row
-                if (imguiId == 1)
+                // These are placed at the top, in the ID row
+                if (isRowIdField)
                 {
                     ParamMapReferences.AssetGeometryParam(Editor, activeParam, row, internalName);
                     ParamMapReferences.BuddyStoneParam(Editor, activeParam, row, internalName);
@@ -1222,20 +1308,38 @@ public class ParamFieldWindow
             ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ImGui_Input_Conflict_Background);
         }
 
-        if (CFG.Current.Param_ShowVanillaColumn && ImGui.TableNextColumn())
+        if (CFG.Current.ParamEditor.Param_ShowVanillaColumn && ImGui.TableNextColumn())
         {
+            // Read-only tint, unless the conflict background is already showing
+            if (!conflict)
+            {
+                ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ImGui_Input_Vanilla_Background);
+            }
+
             Comparison_ValueColumn(metaContext, activeParam, vanillaval, propType, row, "vanilla", cellMeta, internalName);
+
+            if (!conflict)
+            {
+                ImGui.PopStyleColor();
+            }
         }
 
-        if (CFG.Current.Param_ShowAuxColumn)
+        if (CFG.Current.ParamEditor.Param_ShowAuxColumn)
         {
             for (var i = 0; i < auxVals.Count; i++)
             {
                 if (ImGui.TableNextColumn())
                 {
+                    // Read-only tint, unless the conflict background is already showing.
+                    // A diff background pushed below sits on top of it.
+                    if (!conflict)
+                    {
+                        ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ImGui_Input_Vanilla_Background);
+                    }
+
                     if (!conflict && diffAuxVanilla[i])
                     {
-                        if (CFG.Current.ParamEditor_Field_List_Display_Modified_Field_Bg)
+                        if (CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg)
                         {
                             ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ParamDiffBackgroundColor);
                         }
@@ -1251,6 +1355,11 @@ public class ParamFieldWindow
                     {
                         ImGui.PopStyleColor();
                     }
+
+                    if (!conflict)
+                    {
+                        ImGui.PopStyleColor();
+                    }
                 }
             }
         }
@@ -1262,6 +1371,9 @@ public class ParamFieldWindow
 
         if (compareval != null && ImGui.TableNextColumn())
         {
+            // Read-only tint; the compare diff background sits on top of it
+            ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ImGui_Input_Vanilla_Background);
+
             if (diffCompare)
             {
                 ImGui.PushStyleColor(ImGuiCol.FrameBg, UI.Current.ParamCompareDiffBackgroundColor);
@@ -1273,6 +1385,8 @@ public class ParamFieldWindow
             {
                 ImGui.PopStyleColor();
             }
+
+            ImGui.PopStyleColor();
         }
 
         //if (ImGui.BeginPopup("ParamRowCommonMenu"))
@@ -1345,6 +1459,8 @@ public class ParamFieldWindow
             }
 
             ImGui.AlignTextToFramePadding();
+            // Fill the cell, so the last column reaches the scrollbar like the primary column does
+            ImGui.SetNextItemWidth(-1);
             ImGui.InputText("##colval" + imguiSuffix, ref value, 256, ImGuiInputTextFlags.ReadOnly);
 
             // Hints
@@ -1382,7 +1498,7 @@ public class ParamFieldWindow
 
         if (!string.IsNullOrWhiteSpace(altName))
         {
-            switch (CFG.Current.ParamEditor_FieldNameMode)
+            switch (CFG.Current.ParamEditor.ParamEditor_FieldNameMode)
             {
                 case ParamFieldNameMode.Source:
                     printedName = internalName;
@@ -1402,13 +1518,46 @@ public class ParamFieldWindow
             }
         }
 
-        if (fieldOffset != null && CFG.Current.ParamEditor_Field_List_Display_Offsets)
+        if (fieldOffset != null && CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Offsets)
         {
             printedName = $"{fieldOffset} {printedName}";
         }
 
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(printedName);
+        // Display coloring if field is not covered by META or Annotations
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+        {
+            if (cellMeta == null && fieldAnnotation == null)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0.78f, 0.01f, 0.99f, 1));
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(printedName);
+                ImGui.PopStyleColor(1);
+            }
+            else if(cellMeta == null)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0.01f, 0.99f, 0.86f, 1));
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(printedName);
+                ImGui.PopStyleColor(1);
+            }
+            else if(fieldAnnotation == null)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, new Vector4(0.99f, 0.01f, 0.55f, 1));
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(printedName);
+                ImGui.PopStyleColor(1);
+            }
+            else
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(printedName);
+            }
+        }
+        else
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted(printedName);
+        }
     }
 
     private void DefaultContextMenu(FieldMetaContext metaContext, string internalName, string activeParam, bool showPinOptions, bool isPinned, Param.Column col, Type propType, dynamic oldval, bool isNameMenu)
@@ -1418,8 +1567,8 @@ public class ParamFieldWindow
         // Information
         if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_Context_Info_Header")}##infoMenuHeader"))
         {
-            var displayAttributes = CFG.Current.ParamEditor_Field_Context_Display_Field_Attributes;
-            var displayDescription = CFG.Current.ParamEditor_Field_Context_Display_Field_Description;
+            var displayAttributes = CFG.Current.ParamEditor.ParamEditor_Field_Context_Display_Field_Attributes;
+            var displayDescription = CFG.Current.ParamEditor.ParamEditor_Field_Context_Display_Field_Description;
 
             // Field Information
             if (col != null)
@@ -1493,8 +1642,14 @@ public class ParamFieldWindow
         // Value
         if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_Context_Value_Header")}##valueMenuHeader"))
         {
-            // Reset to vanilla
-            if (ImGui.Selectable($"{LOC.Get("PARAM_FieldWindow_Context_Action_Reset_to_Vanilla")}##resetToVanillaAction"))
+            // Reset to vanilla: applies to every selected row that exists in vanilla (the "!added" filter), so the
+            // label says how many rows that is
+            var vanillaParam = ParentView.GetVanillaBank()?.GetParamFromName(activeParam);
+            var resetCount = ParentView.Selection.GetSelectedRows()?
+                .Count(r => r != null && vanillaParam?[r.ID] != null) ?? 0;
+
+            if (ImGui.Selectable($"{LOC.Get("PARAM_FieldWindow_Context_Action_Reset_to_Vanilla_Count", resetCount)}##resetToVanillaAction",
+                false, resetCount > 0 ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
             {
                 ParentView.MassEdit.ApplyMassEdit($"selection && !added: {Regex.Escape(internalName)}: = vanilla;");
             }
@@ -1509,7 +1664,7 @@ public class ParamFieldWindow
         }
 
         // Mass Edit
-        if (ImGui.BeginMenu("Mass Edit"))
+        if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_Context_MassEdit_Header")}##massEditMenuHeader"))
         {
             // Add to Palette
             if (ImGui.MenuItem($"{LOC.Get("PARAM_FieldWindow_Context_Action_Add_to_Palette")}##addToPaletteAction"))
@@ -1578,11 +1733,22 @@ public class ParamFieldWindow
                         internalName);
                 }
 
-                // Unpin All
+                // Unpin All (this param only)
                 if (ImGui.Selectable($"{LOC.Get("PARAM_FieldWindow_Context_Action_Unpin_All")}##unpinAllAction"))
+                {
+                    if (activeParam != null)
+                    {
+                        Editor.Project.Descriptor.PinnedFields.Remove(activeParam);
+                    }
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_Context_Action_Unpin_All_TT"));
+
+                // Unpin All in All Params (the old Unpin All behaviour)
+                if (ImGui.Selectable($"{LOC.Get("PARAM_FieldWindow_Context_Action_Unpin_All_Params")}##unpinAllParamsAction"))
                 {
                     Editor.Project.Descriptor.PinnedFields.Clear();
                 }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_Context_Action_Unpin_All_Params_TT"));
 
                 ImGui.EndMenu();
             }
@@ -1610,7 +1776,8 @@ public class ParamFieldWindow
         }
 
         // Name Manipulation
-        if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_Context_Comparison_Name_Manipulation")}##nameManipMenuHeader"))
+        // Not shown for the Name and ID rows: they're row properties, not columns, so there's no field to target
+        if (col != null && ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_Context_Comparison_Name_Manipulation")}##nameManipMenuHeader"))
         {
             // Set Target Field
             if (ImGui.Selectable($"{LOC.Get("PARAM_FieldWindow_Context_Action_Set_Target_Field")}##setTargetFieldAction"))
@@ -1638,7 +1805,7 @@ public class ParamFieldWindow
             isDisplayingAdditionalElements = true;
         }
 
-        if (CFG.Current.ParamEditor_Field_Context_Display_Reference_Search)
+        if (CFG.Current.ParamEditor.ParamEditor_Field_Context_Display_Reference_Search)
         {
             if (metaContext.DisplayVirtualReference || metaContext.DisplayExternalReference)
             {

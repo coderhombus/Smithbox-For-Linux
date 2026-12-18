@@ -37,16 +37,16 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                     return false;
                 }
 
-                HashSet<int> cache = bank.GetVanillaDiffRows(bank.GetKeyForParam(param.Item2));
+                HashSet<Param.Row> cache = bank.GetVanillaDiffRows(bank.GetKeyForParam(param.Item2));
                 return cache.Count > 0;
             }))));
 
-        filterList.Add("param", newCmd(new[] { 
+        filterList.Add("param", newCmd(new[] {
             LOC.Get("PARAM_PSE_Param_Hint_1")},
-            LOC.Get("PARAM_PSE_Param_TT"), 
+            LOC.Get("PARAM_PSE_Param_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false
@@ -55,7 +55,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                             : bank.GetKeyForParam(param.Item2)));
             }));
 
-        filterList.Add("auxparam", newCmd(new[] { 
+        filterList.Add("auxparam", newCmd(new[] {
             LOC.Get("PARAM_PSE_AuxParam_Hint_1"),
             LOC.Get("PARAM_PSE_AuxParam_Hint_2")},
             LOC.Get("PARAM_PSE_AuxParam_TT"),
@@ -64,7 +64,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                 var auxBanks = CurrentView.GetParamData().AuxBanks;
 
                 ParamBank auxBank = auxBanks[args[0]];
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 return noContext(param =>
                     param.Item1 != auxBank
                         ? false
@@ -73,11 +73,11 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                             : auxBank.GetKeyForParam(param.Item2)));
             }, () => auxBanks.Count > 0));
 
-        filterList.Add("paramtype", newCmd(new[] { 
+        filterList.Add("paramtype", newCmd(new[] {
             LOC.Get("PARAM_PSE_ParamType_Hint_1")},
             LOC.Get("PARAM_PSE_ParamType_TT"), (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false
@@ -86,11 +86,11 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                             : bank.GetTypeForParam(param.Item2)));
             }));
 
-        defaultFilter = newCmd(new[] { 
+        defaultFilter = newCmd(new[] {
             LOC.Get("PARAM_PSE_Default_Hint_1")},
             LOC.Get("PARAM_PSE_Default_TT"), (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false

@@ -80,13 +80,18 @@
       "Description": ""
     },
     {
-      "Field": "unknown_5",
+      "Field": "attackRateSub",
       "Name": "unknown_5",
       "Description": ""
     },
     {
       "Field": "executorBeastReinforce",
       "Name": "executorBeastReinforce",
+      "Description": ""
+    },
+    {
+      "Field": "pad_19",
+      "Name": "",
       "Description": ""
     }
   ]

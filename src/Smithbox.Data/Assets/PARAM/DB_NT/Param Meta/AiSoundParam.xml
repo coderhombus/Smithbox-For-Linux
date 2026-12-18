@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <radius DefaultValue="0" />
+    <lifeFrame DefaultValue="1" />
+    <bSpEffectEnable DefaultValue="0" IsBool="" />
+    <type DefaultValue="0" Enum="AI_SOUND_RATE_TYPE" />
+    <opposeTarget DefaultValue="1" IsBool="" />
+    <friendlyTarget DefaultValue="0" IsBool="" />
+    <selfTarget DefaultValue="0" IsBool="" />
+    <disableOnTargetPCompany DefaultValue="0" IsBool="" />
+    <rank DefaultValue="0" Enum="AI_SOUND_RANK" />
+    <forgetTime DefaultValue="-1" />
+    <priority DefaultValue="100" />
+    <soundBehaviorId DefaultValue="-1" />
+    <aiSoundLevel DefaultValue="50" />
+    <replaningState DefaultValue="0" Enum="AI_SOUND_REPLANNING_STATE_TYPE" />
+    <pad1 Padding="" />
+  </Field>
+</PARAMMETA>

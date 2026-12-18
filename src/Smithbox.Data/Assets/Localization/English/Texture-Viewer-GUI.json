@@ -1,0 +1,44 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Texture_Viewer_Stub",
+      "Text": "Texture Editor"
+    },
+    {
+      "Key": "TEXVIEW_Window_Container_List",
+      "Text": "Container List"
+    },
+    {
+      "Key": "TEXVIEW_Window_File_List",
+      "Text": "File List"
+    },
+    {
+      "Key": "TEXVIEW_Window_Texture_List",
+      "Text": "Texture List"
+    },
+    {
+      "Key": "TEXVIEW_Window_Viewer",
+      "Text": "Viewer"
+    },
+    {
+      "Key": "TEXVIEW_Window_Properties",
+      "Text": "Properties"
+    },
+    {
+      "Key": "TEXVIEW_Window_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "TEXVIEW_Modal_Texture_Export",
+      "Text": "Texture Export"
+    },
+    {
+      "Key": "TEXVIEW_FileList_Modified_TT",
+      "Text": "This file has unsaved changes. Save (Ctrl+S by default) writes it to the project."
+    },
+    {
+      "Key": "TEXVIEW_FileList_Project_File_TT",
+      "Text": "This file is in your project. Files in the default colour come from the game data."
+    }
+  ]
+}

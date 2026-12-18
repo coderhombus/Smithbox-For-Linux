@@ -1,0 +1,164 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_FileList_Header",
+      "Text": "Files"
+    },
+    {
+      "Key": "GPARAM_FileList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_Show",
+      "Text": "Show file aliases"
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_Hide",
+      "Text": "Hide file aliases"
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_TT",
+      "Text": "Toggle the display of file aliases.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_GPARAMBND",
+      "Text": "Display GPARAMBND files"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_GPARAM",
+      "Text": "Display GPARAM files"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_TT",
+      "Text": "Toggle the display of GPARAM files.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_Cog_Bnd_TT",
+      "Text": "List the GPARAMBND files instead of the loose GPARAM files."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_As_Header",
+      "Text": "Copy As"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_As_Action_TT",
+      "Text": "Copy this GPARAM to a new file in your project, under a new name.\n\nThe copy holds the GPARAM as it is in the editor, including unsaved changes."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Delete_Action",
+      "Text": "Delete"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Delete_Action_TT",
+      "Text": "Delete your project's copy of this GPARAM.\n\nIf the game has this file, it reverts to the game's version; otherwise it is removed from the list. Asks first."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Name_Action",
+      "Text": "Copy Name"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Name_Action_TT",
+      "Text": "Copy the file name to the clipboard."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Path_Action",
+      "Text": "Copy Path"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Path_Action_TT",
+      "Text": "Copy the file path to the clipboard."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_Header",
+      "Text": "Quick Target"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_In_Global_Search",
+      "Text": "Target in Global Search"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_In_Global_Search_TT",
+      "Text": "Fill the Global Search with this file, to find it in every file in the project."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Filename_Hint",
+      "Text": "Enter the file name for the copy..."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Filename_TT",
+      "Text": "The file name to give the copy."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Submit",
+      "Text": "Submit"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Filename_Empty",
+      "Text": "The Copy As file name can't be empty."
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Missing_Source_Path",
+      "Text": "Failed to find the source file: {0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Filename_Invalid",
+      "Text": "The Copy As file name contains characters that aren't allowed in file names: {0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Unexpected_Path",
+      "Text": "Copy As couldn't determine the new path, because the file name doesn't start with the GPARAM's name: {0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Exists",
+      "Text": "A GPARAM already exists at {0}. Choose another name."
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Failed",
+      "Text": "Failed to write the copy to {0}."
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Done",
+      "Text": "Copied {0} to {1}."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Title",
+      "Text": "Delete GPARAM"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Text_Revert",
+      "Text": "Delete your project's copy of {0}?\n\nThe file reverts to the game's version. Unsaved changes to it are lost, and the undo history is cleared. This can't be undone."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Text_Remove",
+      "Text": "Delete {0} from your project?\n\nThe game doesn't have this file, so it is removed from the list. Unsaved changes to it are lost, and the undo history is cleared. This can't be undone."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm",
+      "Text": "Delete"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_TT",
+      "Text": "Delete the project's copy of the file."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Cancel_TT",
+      "Text": "Keep the file."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Failed",
+      "Text": "Failed to delete {0}."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Done_Revert",
+      "Text": "Deleted the project's copy of {0}. It now shows the game's version."
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Done_Remove",
+      "Text": "Deleted {0} from the project."
+    }
+  ]
+}

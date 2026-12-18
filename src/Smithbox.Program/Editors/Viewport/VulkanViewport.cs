@@ -1,19 +1,19 @@
-﻿using Hexa.NET.ImGui;
-using Microsoft.AspNetCore.Components.Forms;
-using StudioCore.Application;
-using StudioCore.Editors.AnimEditor;
+using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.CutsceneEditor;
+using StudioCore.Editors.FxEditor;
+using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ModelEditor;
+using StudioCore.Editors.ProjectileEditor;
+using StudioCore.Editors.TimeActEditor;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
 using StudioCore.Utilities;
-using System;
 using System.Numerics;
 using Veldrid;
 using Veldrid.Sdl2;
 using Veldrid.Utilities;
-using Vortice.Vulkan;
 
 namespace StudioCore.Editors.Viewport;
 
@@ -28,22 +28,18 @@ public class VulkanViewport : IViewport
     public readonly string ID = "";
 
     public ViewportActionManager ActionManager;
-    public FullScreenQuad ClearQuad;
     public GraphicsDevice Device;
 
     public Gizmos Gizmos;
 
-    public MapGrid MapPrimaryGrid;
-    public MapGrid MapSecondaryGrid;
-    public MapGrid MapTertiaryGrid;
+    public ViewportGrid PrimaryGrid;
+    public ViewportGrid SecondaryGrid;
+    public ViewportGrid TertiaryGrid;
 
-    public ModelGrid ModelPrimaryGrid;
-    public ModelGrid ModelSecondaryGrid;
-    public ModelGrid ModelTertiaryGrid;
-
-    public AnimGrid AnimPrimaryGrid;
-    public AnimGrid AnimSecondaryGrid;
-    public AnimGrid AnimTertiaryGrid;
+    /// <summary>
+    /// Gizmo target for grid movement mode, see <see cref="ViewportGridMovement" />.
+    /// </summary>
+    private ViewportGridGizmoTarget GridGizmoTarget;
 
     public RenderScene RenderScene;
     public ViewportSelection ViewportSelection;
@@ -53,6 +49,7 @@ public class VulkanViewport : IViewport
 
     public ViewportMenu ViewportMenu;
     public ViewportOverlay ViewportOverlay;
+    public ResourceLoadWindow ResourceLoadWindow;
 
     public ClickSelection ClickSelection;
     public BoxSelection BoxSelection;
@@ -83,6 +80,11 @@ public class VulkanViewport : IViewport
     public bool IsViewportSelected { get; set; }
 
     /// <summary>
+    /// The dock node this viewport was last displayed in.
+    /// </summary>
+    public uint LastDockId { get; private set; }
+
+    /// <summary>
     /// Viewport window position: X coordinate
     /// </summary>
     public int X;
@@ -107,11 +109,25 @@ public class VulkanViewport : IViewport
     /// </summary>
     public int Height { get; private set; }
 
+    /// <summary>Takes this viewport's tone mapped scene off the GPU, for the render snapshots</summary>
+    public ViewportSnapshot Snapshot { get; } = new();
+
+    /// <summary>
+    ///     While set, the scene is drawn at this size whatever the window's, so render snapshots are the same size on
+    ///     every run. The scene may run past the window's edge meanwhile. Overlays such as the grid are hidden too.
+    /// </summary>
+    public (int Width, int Height)? CaptureSize { get; set; }
+
     private bool Instantiated = false;
 
     public bool Visible = false;
 
     public bool IsActiveViewport = false;
+
+    /// <summary>
+    ///     While set, the camera ignores the user's fly and orbit input, as something else places it every frame.
+    /// </summary>
+    public bool CameraInputLocked;
 
     public VulkanViewport(IUniverse owner, string id, int width, int height, RenderScene scene)
     {
@@ -121,6 +137,7 @@ public class VulkanViewport : IViewport
 
         ViewportMenu = new(this);
         ViewportOverlay = new(this);
+        ResourceLoadWindow = new();
 
         Width = width;
         Height = height;
@@ -145,115 +162,252 @@ public class VulkanViewport : IViewport
             ActionManager = modelUniverse.View.ViewportActionManager;
         }
 
-        if (owner is AnimUniverse animUniverse)
+        if (owner is TimeActUniverse timeActUniverse)
         {
-            RenderScene = animUniverse.View.RenderScene;
-            ViewportSelection = animUniverse.View.ViewportSelection;
-            ActionManager = animUniverse.View.ViewportActionManager;
+            RenderScene = timeActUniverse.View.RenderScene;
+            ViewportSelection = timeActUniverse.View.ViewportSelection;
+            ActionManager = timeActUniverse.View.ViewportActionManager;
+        }
+
+        if (owner is GparamUniverse gparamUniverse)
+        {
+            RenderScene = gparamUniverse.View.RenderScene;
+            ViewportSelection = gparamUniverse.View.ViewportSelection;
+            ActionManager = gparamUniverse.View.ViewportActionManager;
+        }
+
+        if (owner is FxUniverse fxUniverse)
+        {
+            RenderScene = fxUniverse.RenderScene;
+            ViewportSelection = fxUniverse.ViewportSelection;
+            ActionManager = fxUniverse.ViewportActionManager;
+        }
+
+        if (owner is CutsceneUniverse cutsceneUniverse)
+        {
+            RenderScene = cutsceneUniverse.RenderScene;
+            ViewportSelection = cutsceneUniverse.ViewportSelection;
+            ActionManager = cutsceneUniverse.ViewportActionManager;
+        }
+
+        if (owner is ProjectileUniverse projectileUniverse)
+        {
+            RenderScene = projectileUniverse.RenderScene;
+            ViewportSelection = projectileUniverse.ViewportSelection;
+            ActionManager = projectileUniverse.ViewportActionManager;
+        }
+
+        if (owner is StudioCore.Editors.FaceGenEditor.FaceGenUniverse faceGenUniverse)
+        {
+            RenderScene = faceGenUniverse.RenderScene;
+            ViewportSelection = faceGenUniverse.ViewportSelection;
+            ActionManager = faceGenUniverse.ViewportActionManager;
+        }
+
+        if (owner is StudioCore.Editors.AnimationEditor.AnimationUniverse animationUniverse)
+        {
+            RenderScene = animationUniverse.RenderScene;
+            ViewportSelection = animationUniverse.ViewportSelection;
+            ActionManager = animationUniverse.ViewportActionManager;
+        }
+
+        if (owner is StudioCore.Editors.LuaEditor.LuaUniverse luaUniverse)
+        {
+            RenderScene = luaUniverse.RenderScene;
+            ViewportSelection = luaUniverse.ViewportSelection;
+            ActionManager = luaUniverse.ViewportActionManager;
+        }
+
+        if (owner is StudioCore.Editors.BehaviorEditor.BehaviorUniverse behaviorUniverse)
+        {
+            RenderScene = behaviorUniverse.RenderScene;
+            ViewportSelection = behaviorUniverse.ViewportSelection;
+            ActionManager = behaviorUniverse.ViewportActionManager;
         }
 
         if (RenderScene != null && Device != null)
         {
             ViewPipeline = new SceneRenderPipeline(RenderScene, Device, width, height);
 
+            // The screen effects run here, TAA among them, which the scene is jittered for
+            ViewPipeline.AllowTaa = true;
+
+            // The irradiance volume table holds the Map Editor's loaded maps
+            ViewPipeline.UseIrradianceVolumes = Owner is MapUniverse;
+
+            // So is the lighting of their GPARAMs, and their BTL lights
+            ViewPipeline.UseMapLighting = Owner is MapUniverse;
+            ViewPipeline.UseMapLights = Owner is MapUniverse;
+
+            // Game mode lights its maps with their BTL lights alone for a game whose profile asks for it (DS3)
+            ViewPipeline.CanReduceToMapLights = Owner is MapUniverse;
+
+            // The Model, Time Act and FX Editors have no map, so they borrow the lighting and a volume of one
+            var environmentProject = owner switch
+            {
+                ModelUniverse model => model.Project,
+                TimeActUniverse timeAct => timeAct.Project,
+                FxUniverse fx => fx.Project,
+                CutsceneUniverse cutscene => cutscene.Project,
+                ProjectileUniverse projectile => projectile.Project,
+                StudioCore.Editors.FaceGenEditor.FaceGenUniverse faceGen => faceGen.Project,
+                StudioCore.Editors.AnimationEditor.AnimationUniverse animation => animation.Project,
+                StudioCore.Editors.LuaEditor.LuaUniverse lua => lua.Project,
+                StudioCore.Editors.BehaviorEditor.BehaviorUniverse behavior => behavior.Project,
+                _ => null
+            };
+
+            if (environmentProject?.Handler.ViewportEnvironment is { } environment && environment.CanUse())
+            {
+                ViewPipeline.UseMapLighting = true;
+                ViewPipeline.MapLightingSource = () => environment.ActiveLighting;
+
+                if (environment.Table != null)
+                {
+                    ViewPipeline.UseIrradianceVolumes = true;
+                    ViewPipeline.VolumeTable = environment.Table;
+                }
+            }
+
+            // The Gparam Editor shows a map of its own, lit by the GPARAM it has selected, unsaved edits and all.
+            // The viewport is made while its window is, so the window is looked up when the lighting is drawn.
+            if (owner is GparamUniverse gparamOwner &&
+                GparamProfile.For(gparamOwner.Project.Descriptor.ProjectType).Supported)
+            {
+                var gparamView = gparamOwner.View;
+
+                ViewPipeline.UseMapLighting = true;
+                ViewPipeline.MapLightingSource = () => gparamView.ViewportWindow?.Lighting;
+            }
+
+            // Its map's volumes go in a table of its own, and its BTL lights in the shared one, which the editor in
+            // focus fills (see GparamMapEnvironment)
+            if (owner is GparamUniverse gparamMap)
+            {
+                ViewPipeline.UseMapLights = true;
+
+                if (gparamMap.Environment.VolumeTable != null)
+                {
+                    ViewPipeline.UseIrradianceVolumes = true;
+                    ViewPipeline.VolumeTable = gparamMap.Environment.VolumeTable;
+                }
+            }
+
             ViewportCamera.UpdateProjectionMatrix();
 
+            // The scene is drawn into the pipeline's HDR target, which is the size of the viewport, on the
+            // offscreen list. Something has to be bound for its draws, so a hidden viewport keeps a 1x1 target.
             ViewPipeline.SetViewportSetupAction((d, cl) =>
             {
+                ViewPipeline.Target.EnsureSize(d, (uint)Math.Max(Width, 1), (uint)Math.Max(Height, 1));
+                ViewPipeline.Target.BeginScene(cl, ViewPipeline.BackgroundColor);
+            });
+
+            // The overlays are drawn on the swapchain, once the scene has been tone mapped onto it, so their colors
+            // are kept as they are
+            ViewPipeline.SetOverlayViewportSetupAction((d, cl) =>
+            {
+                // A snapshot taken frames ago is read once they are done
+                Snapshot.Update(d);
+                ViewPipeline.Oracle.Update(d);
+
+                // The Map Editor's region icons are tested against this frame's scene depth
+                if (IsViewportVisible)
+                {
+                    ViewPipeline.IconOcclusion?.Run(d, cl);
+                }
+
+                // The screen effects run on the scene first, binding their own targets
+                var frameLighting = ViewPipeline.ActiveMapLighting;
+                var toneMapSource = IsViewportVisible
+                    ? ViewPipeline.PostProcess.Run(d, cl, ViewPipeline.Target, frameLighting, ViewPipeline.PostEffects)
+                    : null;
+
+                // A debug view of display values is shown as it is, and so is Editor mode's fullbright albedo, which
+                // no exposure or curve should change; Game mode reduced to the map's lights keeps Editor mode's base,
+                // so it is shown the same way
+                var passThrough = ViewPipeline.SurfaceView.ShowsDisplayValues || !RenderMode.IsGame ||
+                                  ViewPipeline.MapLightsOnly;
+
+                // With FXAA the tone map goes into its image first, and FXAA takes that to the screen
+                var fxaa = IsViewportVisible && ViewPipeline.PostEffects && ViewPipeline.Fxaa.IsActive(frameLighting);
+
+                if (fxaa)
+                {
+                    ViewPipeline.Fxaa.BeginImage(d, cl, ViewPipeline.Target);
+                    ViewPipeline.ToneMap.Draw(d, cl, toneMapSource, FxaaPass.ImageOutputs, Vector2.Zero,
+                        frameLighting, ViewPipeline.AutoExposure, passThrough);
+                }
+
+                // A requested snapshot draws the same image into a target of its own, before the overlays
+                if (IsViewportVisible && Snapshot.Pending)
+                {
+                    Snapshot.Record(d, cl, ViewPipeline, toneMapSource, frameLighting, passThrough, fxaa);
+                }
+
                 cl.SetFramebuffer(Device.SwapchainFramebuffer);
                 cl.SetViewport(0, RenderViewport);
                 if (IsViewportVisible)
                 {
-                    ClearQuad.Render(d, cl);
+                    var offset = new Vector2(RenderViewport.X, RenderViewport.Y);
+
+                    if (fxaa)
+                    {
+                        ViewPipeline.Fxaa.Draw(d, cl, Device.SwapchainFramebuffer.OutputDescription, offset, frameLighting);
+                    }
+                    else
+                    {
+                        ViewPipeline.ToneMap.Draw(d, cl, toneMapSource, Device.SwapchainFramebuffer.OutputDescription,
+                            offset, frameLighting, ViewPipeline.AutoExposure, passThrough);
+                    }
                 }
                 IsViewportVisible = false;
-            });
-
-            ViewPipeline.SetOverlayViewportSetupAction((d, cl) =>
-            {
-                cl.SetFramebuffer(Device.SwapchainFramebuffer);
-                cl.SetViewport(0, RenderViewport);
                 cl.ClearDepthStencil(0);
             });
 
-            if (owner is MapUniverse)
+            if (owner is MapUniverse || owner is ModelUniverse || owner is TimeActUniverse || owner is GparamUniverse || owner is FxUniverse || owner is CutsceneUniverse || owner is ProjectileUniverse ||
+                owner is StudioCore.Editors.FaceGenEditor.FaceGenUniverse || owner is StudioCore.Editors.LuaEditor.LuaUniverse ||
+                owner is StudioCore.Editors.AnimationEditor.AnimationUniverse ||
+                owner is StudioCore.Editors.BehaviorEditor.BehaviorUniverse)
             {
                 Gizmos = new Gizmos(this, RenderScene.OverlayRenderables);
 
-                MapPrimaryGrid = new MapGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.MapEditor_PrimaryGrid_Size,
-                    CFG.Current.MapEditor_PrimaryGrid_SectionSize,
-                    CFG.Current.MapEditor_PrimaryGrid_Color);
-
-                MapSecondaryGrid = new MapGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.MapEditor_SecondaryGrid_Size,
-                    CFG.Current.MapEditor_SecondaryGrid_SectionSize,
-                    CFG.Current.MapEditor_SecondaryGrid_Color);
-
-                MapTertiaryGrid = new MapGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.MapEditor_TertiaryGrid_Size,
-                    CFG.Current.MapEditor_TertiaryGrid_SectionSize,
-                    CFG.Current.MapEditor_TertiaryGrid_Color);
-            }
-
-            if (owner is ModelUniverse)
-            {
-                Gizmos = new Gizmos(this, RenderScene.OverlayRenderables);
-
-                ModelPrimaryGrid = new ModelGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.ModelEditor_PrimaryGrid_Size,
-                    CFG.Current.ModelEditor_PrimaryGrid_SectionSize,
-                    CFG.Current.ModelEditor_PrimaryGrid_Color);
-
-                ModelSecondaryGrid = new ModelGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.ModelEditor_SecondaryGrid_Size,
-                    CFG.Current.ModelEditor_SecondaryGrid_SectionSize,
-                    CFG.Current.ModelEditor_SecondaryGrid_Color);
-
-                ModelTertiaryGrid = new ModelGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.ModelEditor_TertiaryGrid_Size,
-                    CFG.Current.ModelEditor_TertiaryGrid_SectionSize,
-                    CFG.Current.ModelEditor_TertiaryGrid_Color);
-            }
-
-            if (owner is AnimUniverse)
-            {
-                Gizmos = new Gizmos(this, RenderScene.OverlayRenderables);
-
-                AnimPrimaryGrid = new AnimGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.AnimEditor_PrimaryGrid_Size,
-                    CFG.Current.AnimEditor_PrimaryGrid_SectionSize,
-                    CFG.Current.AnimEditor_PrimaryGrid_Color);
-
-                AnimSecondaryGrid = new AnimGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.AnimEditor_SecondaryGrid_Size,
-                    CFG.Current.AnimEditor_SecondaryGrid_SectionSize,
-                    CFG.Current.AnimEditor_SecondaryGrid_Color);
-
-                AnimTertiaryGrid = new AnimGrid(owner, RenderScene.OpaqueRenderables,
-                    CFG.Current.AnimEditor_TertiaryGrid_Size,
-                    CFG.Current.AnimEditor_TertiaryGrid_SectionSize,
-                    CFG.Current.AnimEditor_TertiaryGrid_Color);
+                PrimaryGrid = new ViewportGrid(RenderScene.OpaqueRenderables);
+                SecondaryGrid = new ViewportGrid(RenderScene.OpaqueRenderables);
+                TertiaryGrid = new ViewportGrid(RenderScene.OpaqueRenderables);
             }
 
             ClickSelection = new(this);
             BoxSelection = new(this);
-
-            ClearQuad = new FullScreenQuad();
-
-            SceneRenderer.AddBackgroundUploadTask((gd, cl) =>
-            {
-                ClearQuad.CreateDeviceObjects(gd, cl);
-            });
-
         }
 
         Instantiated = true;
     }
 
+    /// <summary>
+    ///     Releases the viewport's render pipeline (its targets, passes and queues), gizmos and grids, for a viewport
+    ///     that is being closed. GPU resources are released once frames in flight are done with them. The viewport
+    ///     must not be displayed, updated or drawn afterwards. The render scene isn't touched, as it can be shared.
+    /// </summary>
+    public void Dispose()
+    {
+        Snapshot.Dispose();
+        Gizmos?.Dispose();
+        PrimaryGrid?.Dispose();
+        SecondaryGrid?.Dispose();
+        TertiaryGrid?.Dispose();
+        ViewPipeline?.Dispose();
+
+        Visible = false;
+        IsActiveViewport = false;
+    }
+
     public void Display()
     {
-        var flags = ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.MenuBar;
+        // The resource load panel ends at the very bottom of the window, which would otherwise make it scrollable
+        var flags = ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.MenuBar
+            | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse
+            | EditorHost.AppearingFlags;
 
         ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0, 0, 0, 0)); // Transparent
 
@@ -261,20 +415,49 @@ public class VulkanViewport : IViewport
         {
             Visible = true;
 
+            LastDockId = ImGui.GetWindowDockID();
+
             HandleMapEditorFocus();
             HandleModelEditorFocus();
-            HandleAnimEditorFocus();
+            HandleTimeActEditorFocus();
+            HandleGparamEditorFocus();
+            HandleFxEditorFocus();
+            HandleCutsceneEditorFocus();
+            HandleProjectileEditorFocus();
+            HandleFaceGenEditorFocus();
+            HandleAnimationEditorFocus();
+            HandleLuaEditorFocus();
+            HandleBehaviorEditorFocus();
+
+            HandleCompass();
 
             ViewportMenu.Draw();
             ViewportOverlay.Draw();
 
             Vector2 p = ImGui.GetWindowPos();
             Vector2 s = ImGui.GetWindowSize();
-            Rectangle newViewportSize = new((int)p.X, (int)p.Y + 3, (int)s.X, (int)s.Y - 3);
+
+            // The viewport gives up the space that the resource load panel needs
+            var loadPanelHeight = (int)(IsFocusedViewport() ? ResourceLoadWindow.GetHeight(s) : 0);
+
+            Rectangle newViewportSize = new((int)p.X, (int)p.Y + 3, (int)s.X, (int)s.Y - 3 - loadPanelHeight);
+
+            // Render snapshots are drawn at their own size, so every run's images match
+            if (CaptureSize is { } captureSize)
+            {
+                newViewportSize = new Rectangle(newViewportSize.X, newViewportSize.Y, captureSize.Width, captureSize.Height);
+            }
 
             ResizeViewport(Device, newViewportSize);
 
             // Inputs
+            if (Owner is MapUniverse walkUniverse && walkUniverse.View.FirstPersonTool.TakeViewportFocus(this) ||
+                Owner is IViewportWalkerHost { Walker: { } walker } && walker.TakeViewportFocus(this))
+            {
+                // Starting to walk: the keys go to the viewport, not to the button that started it
+                ImGui.SetWindowFocus();
+            }
+
             if (InputManager.IsMouseDown(MousebindID.Viewport_Enable_Viewport_Movement) && MouseInViewport())
             {
                 ImGui.SetWindowFocus();
@@ -285,10 +468,22 @@ public class VulkanViewport : IViewport
                 IsViewportSelected = false;
             }
 
-            CanInteract = ImGui.IsWindowFocused();
+            // While edits are paused (maps loading in the Map Editor, whose scene isn't drawn then anyway), the gizmo,
+            // painting and the tools' drags don't start; the camera still moves
+            CanInteract = ImGui.IsWindowFocused() && ActionManager?.IsEditLocked != true;
 
             ClickSelection.Update();
-            BoxSelection.Update();
+
+            // Dragging paints while walls are being painted, so it mustn't start a box selection
+            if (!IsWallPainting())
+            {
+                BoxSelection.Update();
+            }
+
+            if (loadPanelHeight > 0)
+            {
+                ResourceLoadWindow.Display(p, s, loadPanelHeight);
+            }
 
             IsViewportVisible = true;
         }
@@ -305,8 +500,12 @@ public class VulkanViewport : IViewport
     {
         ViewportCamera.UpdateProjectionMatrix(true);
 
-        ViewPipeline.UpdateSceneParameters(ViewportCamera.ProjectionMatrix, ViewportCamera.CameraTransform.CameraViewMatrixLH,
-            ViewportCamera.CameraTransform.Position, CursorX, CursorY);
+        // An orthographic view's shadows are centred on the focus
+        ViewPipeline.FocusDepth = ViewportCamera.FocusDistance;
+
+        // The scene's pixels start at the viewport's corner, in its own target; the overlays' are the window's
+        ViewPipeline.UpdateSceneParameters(ViewportCamera.ProjectionMatrix, ViewportCamera.DrawnViewMatrix,
+            ViewportCamera.CameraTransform.Position, CursorX, CursorY, (int)RenderViewport.X, (int)RenderViewport.Y);
 
         ViewPipeline.RenderScene(ViewportCamera.Frustum);
 
@@ -318,26 +517,240 @@ public class VulkanViewport : IViewport
         if (!Instantiated)
             return false;
 
+        // Walking in first person takes all of this viewport's input: no gizmo, picking or camera keys
+        if (Owner is MapUniverse walkUniverse && walkUniverse.View.FirstPersonTool.UpdateWalking(this, window, dt))
+            return true;
+
+        // Another editor's first person mode (the Lua Editor's)
+        if (Owner is IViewportWalkerHost { Walker: { } walker } && walker.UpdateWalking(this, window, dt))
+            return true;
+
         Vector2 pos = InputManager.MousePosition;
         Ray ray = GetRay(pos.X - X, pos.Y - Y);
         CursorX = (int)pos.X; // - X;
         CursorY = (int)pos.Y; // - Y;
 
+        UpdateGizmoTarget();
+
         Gizmos.Update(ray, CanInteract && MouseInViewport(), IsActiveViewport);
 
-        UpdateGrids(ray);
+        UpdateGrids();
 
         bool kbbusy = false;
 
-        if (!Gizmos.IsMouseBusy() && !BoxSelection.IsBoxSelecting() && CanInteract && MouseInViewport())
-        {
-            kbbusy = ViewportCamera.UpdateInput(window, dt);
+        var canPick = !Gizmos.IsMouseBusy() && !BoxSelection.IsBoxSelecting() && CanInteract && MouseInViewport();
 
-            ClickSelection.HandlePickingRequest();
+        // Only the active viewport is updated, so it is the one that paints
+        var painting = Owner is MapUniverse mapUniverse &&
+                       mapUniverse.View.WallPaintTool.HandleViewportInput(ray, canPick);
+
+        // Dragging a collision vertex takes the clicks too
+        if (Owner is MapUniverse collisionUniverse &&
+            collisionUniverse.View.CollisionEditorTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // So does placing or picking a point of the Light Shell tool's shape
+        if (Owner is MapUniverse lightShellUniverse &&
+            lightShellUniverse.View.LightShellTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // So does picking a navmesh face in the Navigation tool
+        if (Owner is MapUniverse navigationUniverse &&
+            navigationUniverse.View.NavigationTool.HandleViewportInput(ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And placing or picking a ruler point
+        if (Owner is MapUniverse rulerUniverse &&
+            rulerUniverse.View.RulerTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // The Map List's tile outlines (takes no clicks)
+        if (Owner is MapUniverse tileUniverse)
+        {
+            tileUniverse.View.TileOutlineTool.Update(this);
+            tileUniverse.View.ForbiddenRegionTool.Update(this);
+        }
+
+        // And placing a point in the Create tool's Create at Point tab
+        if (Owner is MapUniverse createUniverse &&
+            createUniverse.View.CreateAction.CreateAtPoint.HandleViewportInput(this, canPick))
+        {
+            painting = true;
+        }
+
+        // And picking and dragging EDGE points in the EDGE Editor
+        if (Owner is MapUniverse edgeUniverse &&
+            edgeUniverse.View.EdgeEditorTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And picking and placing forbidden region boxes in the Forbidden Region Editor
+        if (Owner is MapUniverse mfrUniverse &&
+            mfrUniverse.View.MfrEditorTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And picking, moving and placing EDGE points in the Model Editor's EDGE Editor
+        if (Owner is ModelUniverse modelEdgeUniverse &&
+            modelEdgeUniverse.View.EdgeEditorTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And brushing or painting collision in the Model Editor's Collision tool
+        if (Owner is ModelUniverse modelCollisionUniverse &&
+            modelCollisionUniverse.View.CollisionTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And clicking a region's icon, with the Region Icons viewport filter on
+        if (!painting && Owner is MapUniverse regionIconUniverse &&
+            regionIconUniverse.View.RegionIconTool.HandleViewportInput(this, canPick))
+        {
+            painting = true;
+        }
+
+        // And clicking a bone's joint in the Animation Editor
+        if (Owner is StudioCore.Editors.AnimationEditor.AnimationUniverse animationPickUniverse &&
+            animationPickUniverse.View.ViewportWindow.HandleViewportInput(this, canPick))
+        {
+            painting = true;
+        }
+
+        // And placing the cut's player in the Cutscene Editor (Place Player > Pick in Viewport)
+        if (Owner is CutsceneUniverse cutsceneUniverse &&
+            cutsceneUniverse.View.ViewportPick.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // And picking the First Person tool's spawn
+        if (Owner is MapUniverse firstPersonUniverse &&
+            firstPersonUniverse.View.FirstPersonTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        if (canPick)
+        {
+            // Another source drives the camera (looking through a cutscene camera): no fly or orbit input
+            if (!CameraInputLocked)
+                kbbusy = ViewportCamera.UpdateInput(window, dt);
+
+            if (!painting)
+            {
+                ClickSelection.HandlePickingRequest();
+            }
         }
 
         //Gizmos.DebugGui();
         return kbbusy;
+    }
+
+    /// <summary>
+    /// True if this is the viewport the user last used, out of the viewports in all of the editor's views.
+    /// Unlike <see cref="IsActiveViewport"/>, this stays true when the mouse leaves the viewport.
+    /// </summary>
+    private bool IsFocusedViewport()
+    {
+        if (Owner is MapUniverse mapUniverse)
+        {
+            var view = mapUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportHandler.ActiveViewport?.Viewport == this;
+        }
+
+        if (Owner is ModelUniverse modelUniverse)
+        {
+            var view = modelUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportWindow.Viewport == this;
+        }
+
+        if (Owner is TimeActUniverse timeActUniverse)
+        {
+            var view = timeActUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportWindow.Viewport == this;
+        }
+
+        if (Owner is GparamUniverse gparamUniverse)
+        {
+            var view = gparamUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportWindow.Viewport == this;
+        }
+
+        if (Owner is FxUniverse fxUniverse)
+        {
+            var view = fxUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportWindow?.Viewport == this;
+        }
+
+        if (Owner is CutsceneUniverse cutsceneUniverse)
+        {
+            var view = cutsceneUniverse.View;
+
+            return view.Editor.ViewHandler.ActiveView == view
+                && view.ViewportWindow?.Viewport == this;
+        }
+
+        if (Owner is ProjectileUniverse projectileUniverse)
+        {
+            return projectileUniverse.View.ViewportWindow?.Viewport == this;
+        }
+
+        if (Owner is StudioCore.Editors.FaceGenEditor.FaceGenUniverse faceGenUniverse)
+        {
+            return faceGenUniverse.View.ViewportWindow?.Viewport == this;
+        }
+
+        if (Owner is StudioCore.Editors.AnimationEditor.AnimationUniverse animationUniverse)
+        {
+            return animationUniverse.View.ViewportWindow?.Viewport == this;
+        }
+
+        if (Owner is StudioCore.Editors.LuaEditor.LuaUniverse luaUniverse)
+        {
+            return luaUniverse.Viewport == this;
+        }
+
+        if (Owner is StudioCore.Editors.BehaviorEditor.BehaviorUniverse behaviorUniverse)
+        {
+            return behaviorUniverse.Viewport == this;
+        }
+
+        return false;
+    }
+
+    private bool IsWallPainting()
+    {
+        return Owner is MapUniverse mapUniverse && mapUniverse.View.WallPaintTool.IsPainting;
+    }
+
+    public void HandleCompass()
+    {
+        if (Owner is MapUniverse mapUniverse)
+        {
+            mapUniverse.View.CompassTool.DisplayCompass();
+        }
     }
 
     public void HandleMapEditorFocus()
@@ -347,6 +760,10 @@ public class VulkanViewport : IViewport
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.MapEditor_Viewport);
+
+                // Only the active view's viewport is updated (MapEditorScreen.Update), so hovering a viewport
+                // makes its view the active one, as hovering its other panels does
+                mapUniverse.View.Editor.ViewHandler.ActiveView = mapUniverse.View;
 
                 // Need to loop through since we can't easily pass in the wrapper since this is a shared class with the Model Editor
                 foreach (var wrapper in mapUniverse.View.ViewportHandler.Viewports)
@@ -366,7 +783,7 @@ public class VulkanViewport : IViewport
                 IsActiveViewport = false;
             }
 
-            if (CFG.Current.QuickView_DisplayTooltip)
+            if (CFG.Current.MapEditor.QuickView_DisplayTooltip)
             {
                 mapUniverse.View.AutomaticPreviewTool.HandleQuickViewTooltip();
             }
@@ -398,14 +815,176 @@ public class VulkanViewport : IViewport
             }
         }
     }
-    public void HandleAnimEditorFocus()
+    public void HandleTimeActEditorFocus()
     {
-        if (Owner is AnimUniverse animUniverse)
+        if (Owner is TimeActUniverse timeActUniverse)
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
-                FocusManager.SetFocus(EditorFocusContext.AnimEditor_Viewport);
-                animUniverse.View.Editor.ViewHandler.ActiveView = animUniverse.View;
+                FocusManager.SetFocus(EditorFocusContext.TimeActEditor_Viewport);
+
+                foreach (var wrapper in timeActUniverse.View.Editor.ViewHandler.Views)
+                {
+                    if (wrapper == null)
+                        continue;
+
+                    if (wrapper.ViewportWindow.Viewport == this)
+                    {
+                        timeActUniverse.View.Editor.ViewHandler.ActiveView = wrapper;
+                        IsActiveViewport = true;
+                    }
+                }
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleGparamEditorFocus()
+    {
+        if (Owner is GparamUniverse gparamUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.GparamEditor_Viewport);
+
+                foreach (var view in gparamUniverse.View.Editor.ViewHandler.TexViews)
+                {
+                    if (view == null)
+                        continue;
+
+                    if (view.ViewportWindow.Viewport == this)
+                    {
+                        gparamUniverse.View.Editor.ViewHandler.ActiveView = view;
+                        IsActiveViewport = true;
+                    }
+                }
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleCutsceneEditorFocus()
+    {
+        if (Owner is CutsceneUniverse cutsceneUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.CutsceneEditor_Viewport);
+
+                // Only the active view's viewport is updated (CutsceneEditorScreen.Update), so hovering a viewport
+                // makes its view the active one
+                cutsceneUniverse.View.Editor.ViewHandler.ActiveView = cutsceneUniverse.View;
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleLuaEditorFocus()
+    {
+        if (Owner is StudioCore.Editors.LuaEditor.LuaUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.LuaEditor_Viewport);
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleBehaviorEditorFocus()
+    {
+        if (Owner is StudioCore.Editors.BehaviorEditor.BehaviorUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.BehaviorEditor_Viewport);
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleAnimationEditorFocus()
+    {
+        if (Owner is StudioCore.Editors.AnimationEditor.AnimationUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.AnimationEditor_Viewport);
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleFaceGenEditorFocus()
+    {
+        if (Owner is StudioCore.Editors.FaceGenEditor.FaceGenUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.FaceGenEditor_Viewport);
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleProjectileEditorFocus()
+    {
+        if (Owner is ProjectileUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.ProjectileEditor_Viewport);
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
+            }
+        }
+    }
+
+    public void HandleFxEditorFocus()
+    {
+        if (Owner is FxUniverse fxUniverse)
+        {
+            if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
+            {
+                FocusManager.SetFocus(EditorFocusContext.FxEditor_Viewport);
+
+                // Only the active view's viewport is updated (FxEditorScreen.Update), so hovering a viewport makes its
+                // view the active one
+                fxUniverse.View.Editor.ViewHandler.ActiveView = fxUniverse.View;
+                IsActiveViewport = true;
+            }
+            else
+            {
+                IsActiveViewport = false;
             }
         }
     }
@@ -442,19 +1021,135 @@ public class VulkanViewport : IViewport
     /// <param name="box">The bounding box to frame</param>
     public void FrameBox(BoundingBox box, Vector3 offset, float distance = 5)
     {
-        Vector3 camdir = Vector3.Transform(Vector3.UnitZ, ViewportCamera.CameraTransform.RotationMatrix);
         Vector3 pos = box.GetCenter();
         float radius = Vector3.Distance(box.Max, box.Min);
-        ViewportCamera.CameraTransform.Position = pos - camdir * (radius + distance) + offset; 
+
         // 5 here is a offset so entities with 0 radius have a decent framing
+        FramePosition(pos, radius + distance);
+
+        ViewportCamera.CameraTransform.Position += offset;
     }
 
     /// <summary>
-    ///     Moves the camera position such that it is directly looking at a position.
+    ///     Moves the camera such that the whole bounding box is visible, whichever way the camera
+    ///     is facing. Camera will face the same direction as before.
+    /// </summary>
+    /// <param name="box">The bounding box to fit into the view</param>
+    public void FitBox(BoundingBox box)
+    {
+        // Slightly larger than the box so the model doesn't touch the viewport edges
+        float radius = Vector3.Distance(box.Max, box.Min) * 0.5f * 1.05f;
+
+        if (radius <= 0 || Width <= 0 || Height <= 0)
+        {
+            return;
+        }
+
+        float aspectRatio = Width / (float)Height;
+        float dist = radius;
+
+        if (ViewportCamera.ViewMode is ViewMode.Perspective)
+        {
+            float halfFovY = CFG.Current.Viewport.Viewport_Camera_FOV * (float)Math.PI / 360.0f;
+            float halfFovX = (float)Math.Atan(Math.Tan(halfFovY) * aspectRatio);
+
+            // The near clip is added so that small models aren't cut by it
+            dist = radius / (float)Math.Sin(Math.Min(halfFovX, halfFovY)) + CFG.Current.Viewport.Viewport_Perspective_Near_Clip;
+        }
+        else
+        {
+            // FramePosition sizes the view as a perspective would see it from this far, which fits the box
+            float size = radius * 2.0f / Math.Min(aspectRatio, 1.0f);
+            dist = size / (2.0f * Math.Max(ViewportCamera.HalfFovTangent, 1e-4f));
+        }
+
+        FramePosition(box.GetCenter(), dist);
+    }
+
+    /// <summary>
+    ///     Moves the camera position such that it is directly looking at a position from a distance. An orthographic
+    ///     or oblique view is also zoomed to show what a perspective one would from there, and the position becomes the
+    ///     focus, where an oblique view is unsheared.
+    /// </summary>
     public void FramePosition(Vector3 pos, float dist)
     {
-        Vector3 camdir = Vector3.Transform(Vector3.UnitZ, ViewportCamera.CameraTransform.RotationMatrix);
-        ViewportCamera.CameraTransform.Position = pos - camdir * dist;
+        var camera = ViewportCamera;
+        Vector3 camdir = Vector3.Transform(Vector3.UnitZ, camera.CameraTransform.RotationMatrix);
+        camera.CameraTransform.Position = pos - camdir * dist;
+        camera.FocusDistance = dist;
+
+        if (camera.ViewMode is not ViewMode.Perspective)
+        {
+            camera.OrthographicSize = Math.Clamp(2.0f * dist * ViewportCamera.HalfFovTangent,
+                camera.OrthographicMinSize, camera.OrthographicMaxSize);
+        }
+
+        // Drawing remakes it every frame; this is so picking before the next draw sees the new view
+        if (Width > 0 && Height > 0)
+        {
+            camera.UpdateProjectionMatrix();
+        }
+    }
+
+    /// <summary>
+    /// Converts a world position to screen space, relative to the viewport's top-left corner
+    /// Works correctly for perspective, orthographic, and oblique projections
+    /// Returns whether the point is in front of the camera
+    /// </summary>
+    public Vector2 WorldToScreen(Vector3 worldPos, out bool inFront)
+    {
+        Vector4 world = new(worldPos, 1.0f);
+
+        // Get the view-projection matrix
+        Matrix4x4 viewProjection = ViewportCamera.CameraTransform.CameraViewMatrixLH * ViewportCamera.ProjectionMatrix;
+        Vector4 clip = Vector4.Transform(world, viewProjection);
+
+        bool isOrthographic = ViewportCamera.ViewMode is ViewMode.Orthographic or ViewMode.Oblique;
+
+        if (isOrthographic)
+        {
+            // In orthographic projection, check if Z is within valid range (0..1, reversed). Lenient so objects
+            // near the clipping planes are caught, except while slicing, where the slab is the point: box selection
+            // then only takes what is in the slice
+            var margin = ViewportCamera.IsSlicing ? 0.001f : 0.5f;
+            inFront = clip.Z >= -margin && clip.Z <= 1.0f + margin;
+
+            // No perspective divide needed for orthographic
+            Vector2 ndc = new Vector2(clip.X, clip.Y);
+
+            return new Vector2(
+                (ndc.X + 1f) / 2f * Width,
+                (1f - ndc.Y) / 2f * Height
+            );
+        }
+        else
+        {
+            // Perspective projection
+            // Point is in front if W > 0
+            inFront = clip.W > 0.001f; // Small epsilon to avoid division issues
+
+            if (!inFront)
+            {
+                // Return position far off-screen
+                return new Vector2(-100000, -100000);
+            }
+
+            // Perspective divide
+            Vector3 ndc = new(clip.X / clip.W, clip.Y / clip.W, clip.Z / clip.W);
+
+            if (ndc.X < -1f || ndc.X > 1f ||
+                ndc.Y < -1f || ndc.Y > 1f ||
+                ndc.Z < 0f || ndc.Z > 1f)
+            {
+                // Return position far off-screen
+                return new Vector2(-100000, -100000);
+            }
+
+            return new Vector2(
+                (ndc.X + 1f) / 2f * Width,
+                (1f - ndc.Y) / 2f * Height
+            );
+        }
     }
 
     public Ray GetRay(float sx, float sy)
@@ -494,23 +1189,32 @@ public class VulkanViewport : IViewport
         return new Ray(ViewportCamera.CameraTransform.Position, worldCoords);
     }
 
+    /// <summary>
+    ///     The ray under a screen point for an orthographic or oblique camera. The rays are parallel, but an oblique's
+    ///     are sheared away from the camera's forward, so the ray runs between the point's spots on the near and far
+    ///     planes. Depth is reversed (near is 1, far is 0), and the near plane is usually behind the camera, so the ray
+    ///     starts there to reach everything that is drawn.
+    /// </summary>
     private Ray GetRayOrthographic(float x, float y)
     {
-        // For orthographic/oblique, all rays are parallel to the view direction
-        Vector3 direction = Vector3.Transform(Vector3.UnitZ, ViewportCamera.CameraTransform.RotationMatrix);
+        Matrix4x4 viewProjection = ViewportCamera.CameraTransform.CameraViewMatrixLH * ViewportCamera.ProjectionMatrix;
 
-        // Calculate world position at near plane
-        Vector4 clipCoords = new Vector4(x, y, -1.0f, 1.0f);
+        if (!Matrix4x4.Invert(viewProjection, out Matrix4x4 inverse))
+        {
+            Vector3 forward = Vector3.Transform(Vector3.UnitZ, ViewportCamera.CameraTransform.RotationMatrix);
+            return new Ray(ViewportCamera.CameraTransform.Position, Vector3.Normalize(forward));
+        }
 
-        Matrix4x4 invProj;
-        Matrix4x4.Invert(ViewportCamera.ProjectionMatrix, out invProj);
-        Vector4 viewCoords = Vector4.Transform(clipCoords, invProj);
+        Vector3 nearPoint = Unproject(new Vector4(x, y, 1.0f, 1.0f), inverse);
+        Vector3 farPoint = Unproject(new Vector4(x, y, 0.0f, 1.0f), inverse);
 
-        Matrix4x4 invView;
-        Matrix4x4.Invert(ViewportCamera.CameraTransform.CameraViewMatrixLH, out invView);
-        Vector3 worldPos = Vector4.Transform(viewCoords, invView).XYZ();
+        return new Ray(nearPoint, Vector3.Normalize(farPoint - nearPoint));
+    }
 
-        return new Ray(worldPos, Vector3.Normalize(direction));
+    private static Vector3 Unproject(Vector4 clip, Matrix4x4 inverseViewProjection)
+    {
+        Vector4 world = Vector4.Transform(clip, inverseViewProjection);
+        return world.XYZ() / (MathF.Abs(world.W) > 1e-12f ? world.W : 1.0f);
     }
 
     public bool MouseInViewport()
@@ -527,143 +1231,191 @@ public class VulkanViewport : IViewport
         return true;
     }
 
-    public void UpdateGrids(Ray ray)
+    /// <summary>
+    /// The grid editor this viewport belongs to, and whether that editor is focused. False if it has no grids.
+    /// </summary>
+    private bool TryGetGridEditor(out ViewportGridEditor editor, out bool isEditorFocused)
     {
-        if (Owner is MapUniverse mapUniverse)
+        switch (Owner)
         {
-            MapPrimaryGrid.Update(
-                CFG.Current.MapEditor_DisplayPrimaryGrid,
-                ray,
-                CFG.Current.MapEditor_PrimaryGrid_Size,
-                CFG.Current.MapEditor_PrimaryGrid_SectionSize,
-                CFG.Current.MapEditor_PrimaryGrid_Color,
-                CFG.Current.MapEditor_PrimaryGrid_Position_X,
-                CFG.Current.MapEditor_PrimaryGrid_Position_Y,
-                CFG.Current.MapEditor_PrimaryGrid_Position_Z,
-                CFG.Current.MapEditor_PrimaryGrid_Rotation_X,
-                CFG.Current.MapEditor_PrimaryGrid_Rotation_Y,
-                CFG.Current.MapEditor_PrimaryGrid_Rotation_Z,
-                ref CFG.Current.MapEditor_RegeneratePrimaryGrid);
+            case MapUniverse mapUniverse:
+                editor = ViewportGridEditor.Map;
+                isEditorFocused = mapUniverse.Project.Handler.FocusedEditor is MapEditorScreen;
+                return true;
 
-            MapSecondaryGrid.Update(
-                CFG.Current.MapEditor_DisplaySecondaryGrid,
-                ray,
-                CFG.Current.MapEditor_SecondaryGrid_Size,
-                CFG.Current.MapEditor_SecondaryGrid_SectionSize,
-                CFG.Current.MapEditor_SecondaryGrid_Color,
-                CFG.Current.MapEditor_SecondaryGrid_Position_X,
-                CFG.Current.MapEditor_SecondaryGrid_Position_Y,
-                CFG.Current.MapEditor_SecondaryGrid_Position_Z,
-                CFG.Current.MapEditor_SecondaryGrid_Rotation_X,
-                CFG.Current.MapEditor_SecondaryGrid_Rotation_Y,
-                CFG.Current.MapEditor_SecondaryGrid_Rotation_Z,
-                ref CFG.Current.MapEditor_RegenerateSecondaryGrid);
+            case ModelUniverse modelUniverse:
+                editor = ViewportGridEditor.Model;
+                isEditorFocused = modelUniverse.Project.Handler.FocusedEditor is ModelEditorScreen;
+                return true;
 
-            MapTertiaryGrid.Update(
-                CFG.Current.MapEditor_DisplayTertiaryGrid,
-                ray,
-                CFG.Current.MapEditor_TertiaryGrid_Size,
-                CFG.Current.MapEditor_TertiaryGrid_SectionSize,
-                CFG.Current.MapEditor_TertiaryGrid_Color,
-                CFG.Current.MapEditor_TertiaryGrid_Position_X,
-                CFG.Current.MapEditor_TertiaryGrid_Position_Y,
-                CFG.Current.MapEditor_TertiaryGrid_Position_Z,
-                CFG.Current.MapEditor_TertiaryGrid_Rotation_X,
-                CFG.Current.MapEditor_TertiaryGrid_Rotation_Y,
-                CFG.Current.MapEditor_TertiaryGrid_Rotation_Z,
-                ref CFG.Current.MapEditor_RegenerateTertiaryGrid);
+            case TimeActUniverse timeActUniverse:
+                editor = ViewportGridEditor.TimeAct;
+                isEditorFocused = timeActUniverse.Project.Handler.FocusedEditor is TimeActEditorScreen;
+                return true;
 
+            case GparamUniverse gparamUniverse:
+                editor = ViewportGridEditor.Gparam;
+                isEditorFocused = gparamUniverse.Project.Handler.FocusedEditor is GparamEditorScreen;
+                return true;
+
+            case FxUniverse fxUniverse:
+                editor = ViewportGridEditor.Fx;
+                isEditorFocused = fxUniverse.Project.Handler.FocusedEditor is FxEditorScreen;
+                return true;
+
+            case StudioCore.Editors.LuaEditor.LuaUniverse luaUniverse:
+                editor = ViewportGridEditor.Lua;
+                isEditorFocused = luaUniverse.Project.Handler.FocusedEditor is StudioCore.Editors.LuaEditor.LuaEditorScreen;
+                return true;
+
+            case StudioCore.Editors.AnimationEditor.AnimationUniverse animationUniverse:
+                editor = ViewportGridEditor.Animation;
+                isEditorFocused = animationUniverse.Project.Handler.FocusedEditor is StudioCore.Editors.AnimationEditor.AnimationEditorScreen;
+                return true;
         }
 
-        if (Owner is ModelUniverse modelUniverse)
+        editor = default;
+        isEditorFocused = false;
+        return false;
+    }
+
+    /// <summary>
+    /// Points the gizmo at the moving grid while grid movement mode is on, otherwise at the selection.
+    /// </summary>
+    private void UpdateGizmoTarget()
+    {
+        if (Gizmos == null)
         {
-            ModelPrimaryGrid.Update(
-                CFG.Current.ModelEditor_DisplayPrimaryGrid,
-                ray,
-                CFG.Current.ModelEditor_PrimaryGrid_Size,
-                CFG.Current.ModelEditor_PrimaryGrid_SectionSize,
-                CFG.Current.ModelEditor_PrimaryGrid_Color,
-                CFG.Current.ModelEditor_PrimaryGrid_Position_X,
-                CFG.Current.ModelEditor_PrimaryGrid_Position_Y,
-                CFG.Current.ModelEditor_PrimaryGrid_Position_Z,
-                CFG.Current.ModelEditor_PrimaryGrid_Rotation_X,
-                CFG.Current.ModelEditor_PrimaryGrid_Rotation_Y,
-                CFG.Current.ModelEditor_PrimaryGrid_Rotation_Z,
-                ref CFG.Current.ModelEditor_RegeneratePrimaryGrid);
-
-            ModelSecondaryGrid.Update(
-                CFG.Current.ModelEditor_DisplaySecondaryGrid,
-                ray,
-                CFG.Current.ModelEditor_SecondaryGrid_Size,
-                CFG.Current.ModelEditor_SecondaryGrid_SectionSize,
-                CFG.Current.ModelEditor_SecondaryGrid_Color,
-                CFG.Current.ModelEditor_SecondaryGrid_Position_X,
-                CFG.Current.ModelEditor_SecondaryGrid_Position_Y,
-                CFG.Current.ModelEditor_SecondaryGrid_Position_Z,
-                CFG.Current.ModelEditor_SecondaryGrid_Rotation_X,
-                CFG.Current.ModelEditor_SecondaryGrid_Rotation_Y,
-                CFG.Current.ModelEditor_SecondaryGrid_Rotation_Z,
-                ref CFG.Current.ModelEditor_RegenerateSecondaryGrid);
-
-            ModelTertiaryGrid.Update(
-                CFG.Current.ModelEditor_DisplayTertiaryGrid,
-                ray,
-                CFG.Current.ModelEditor_TertiaryGrid_Size,
-                CFG.Current.ModelEditor_TertiaryGrid_SectionSize,
-                CFG.Current.ModelEditor_TertiaryGrid_Color,
-                CFG.Current.ModelEditor_TertiaryGrid_Position_X,
-                CFG.Current.ModelEditor_TertiaryGrid_Position_Y,
-                CFG.Current.ModelEditor_TertiaryGrid_Position_Z,
-                CFG.Current.ModelEditor_TertiaryGrid_Rotation_X,
-                CFG.Current.ModelEditor_TertiaryGrid_Rotation_Y,
-                CFG.Current.ModelEditor_TertiaryGrid_Rotation_Z,
-                ref CFG.Current.ModelEditor_RegenerateTertiaryGrid);
+            return;
         }
 
-        if (Owner is AnimUniverse animUniverse)
+        Gizmos.SnapGrid = null;
+
+        if (TryGetGridEditor(out var editor, out var isEditorFocused))
         {
-            AnimPrimaryGrid.Update(
-                CFG.Current.AnimEditor_DisplayPrimaryGrid,
-                ray,
-                CFG.Current.AnimEditor_PrimaryGrid_Size,
-                CFG.Current.AnimEditor_PrimaryGrid_SectionSize,
-                CFG.Current.AnimEditor_PrimaryGrid_Color,
-                CFG.Current.AnimEditor_PrimaryGrid_Position_X,
-                CFG.Current.AnimEditor_PrimaryGrid_Position_Y,
-                CFG.Current.AnimEditor_PrimaryGrid_Position_Z,
-                CFG.Current.AnimEditor_PrimaryGrid_Rotation_X,
-                CFG.Current.AnimEditor_PrimaryGrid_Rotation_Y,
-                CFG.Current.AnimEditor_PrimaryGrid_Rotation_Z,
-                ref CFG.Current.AnimEditor_RegeneratePrimaryGrid);
+            GridGizmoTarget ??= new ViewportGridGizmoTarget(editor);
 
-            AnimSecondaryGrid.Update(
-                CFG.Current.AnimEditor_DisplaySecondaryGrid,
-                ray,
-                CFG.Current.AnimEditor_SecondaryGrid_Size,
-                CFG.Current.AnimEditor_SecondaryGrid_SectionSize,
-                CFG.Current.AnimEditor_SecondaryGrid_Color,
-                CFG.Current.AnimEditor_SecondaryGrid_Position_X,
-                CFG.Current.AnimEditor_SecondaryGrid_Position_Y,
-                CFG.Current.AnimEditor_SecondaryGrid_Position_Z,
-                CFG.Current.AnimEditor_SecondaryGrid_Rotation_X,
-                CFG.Current.AnimEditor_SecondaryGrid_Rotation_Y,
-                CFG.Current.AnimEditor_SecondaryGrid_Rotation_Z,
-                ref CFG.Current.AnimEditor_RegenerateSecondaryGrid);
+            // Snap to the grid shown in the grid tool, while it is drawn
+            var snapGrid = ViewportGridConfig.Get(editor, ViewportGridConfig.GetCurrentGrid(editor));
+            if (isEditorFocused && snapGrid.Display)
+            {
+                Gizmos.SnapGrid = snapGrid;
+            }
 
-            AnimTertiaryGrid.Update(
-                CFG.Current.AnimEditor_DisplayTertiaryGrid,
-                ray,
-                CFG.Current.AnimEditor_TertiaryGrid_Size,
-                CFG.Current.AnimEditor_TertiaryGrid_SectionSize,
-                CFG.Current.AnimEditor_TertiaryGrid_Color,
-                CFG.Current.AnimEditor_TertiaryGrid_Position_X,
-                CFG.Current.AnimEditor_TertiaryGrid_Position_Y,
-                CFG.Current.AnimEditor_TertiaryGrid_Position_Z,
-                CFG.Current.AnimEditor_TertiaryGrid_Rotation_X,
-                CFG.Current.AnimEditor_TertiaryGrid_Rotation_Y,
-                CFG.Current.AnimEditor_TertiaryGrid_Rotation_Z,
-                ref CFG.Current.AnimEditor_RegenerateTertiaryGrid);
+            // The grids are only drawn while their editor is focused, see ViewportGrid.Update
+            if (isEditorFocused && GridGizmoTarget.HasTarget)
+            {
+                Gizmos.Target = GridGizmoTarget;
+                return;
+            }
         }
+
+        // A picked ruler point in the Map Editor
+        if (Owner is MapUniverse mapUniverse && mapUniverse.View.RulerTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = mapUniverse.View.RulerTool.GizmoTarget;
+            return;
+        }
+
+        // A picked handle of the EDGE Editor
+        if (Owner is MapUniverse edgeUniverse && edgeUniverse.View.EdgeEditorTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = edgeUniverse.View.EdgeEditorTool.GizmoTarget;
+            return;
+        }
+
+        // The Forbidden Region Editor's selected box
+        if (Owner is MapUniverse mfrUniverse && mfrUniverse.View.MfrEditorTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = mfrUniverse.View.MfrEditorTool.GizmoTarget;
+            return;
+        }
+
+        // A picked handle of the Model Editor's EDGE Editor
+        if (Owner is ModelUniverse modelEdgeUniverse && modelEdgeUniverse.View.EdgeEditorTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = modelEdgeUniverse.View.EdgeEditorTool.GizmoTarget;
+            return;
+        }
+
+        // The Cutscene Editor's selected camera key
+        if (Owner is CutsceneUniverse cutsceneKeyUniverse && cutsceneKeyUniverse.View.CameraKeyGizmo.HasTarget)
+        {
+            Gizmos.Target = cutsceneKeyUniverse.View.CameraKeyGizmo;
+            return;
+        }
+
+        // The Cutscene Editor's selected Model event: its actor
+        if (Owner is CutsceneUniverse cutsceneActorUniverse && cutsceneActorUniverse.View.ActorGizmo.HasTarget)
+        {
+            Gizmos.Target = cutsceneActorUniverse.View.ActorGizmo;
+            return;
+        }
+
+        // The Cutscene Editor's selected cut placement (offset.sib)
+        if (Owner is CutsceneUniverse cutsceneUniverse && cutsceneUniverse.View.PlacementGizmo.HasTarget)
+        {
+            Gizmos.Target = cutsceneUniverse.View.PlacementGizmo;
+            return;
+        }
+
+        // The Animation Editor's selected bone, keyed at the playing frame
+        if (Owner is StudioCore.Editors.AnimationEditor.AnimationUniverse animationUniverse && animationUniverse.View.BoneGizmo.HasTarget)
+        {
+            Gizmos.Target = animationUniverse.View.BoneGizmo;
+            return;
+        }
+
+        // The Lua Editor's AI simulation target character
+        if (Owner is StudioCore.Editors.LuaEditor.LuaUniverse luaUniverse && luaUniverse.GizmoTarget?.HasTarget == true)
+        {
+            Gizmos.Target = luaUniverse.GizmoTarget;
+            return;
+        }
+
+        // A picked User-Defined point of the Collision Editor's Create tab
+        if (Owner is MapUniverse collisionUniverse && collisionUniverse.View.CollisionEditorTool.PointGizmoTarget.HasTarget)
+        {
+            Gizmos.Target = collisionUniverse.View.CollisionEditorTool.PointGizmoTarget;
+            return;
+        }
+
+        // A picked point of the Light Shell tool's shape
+        if (Owner is MapUniverse lightShellGizmoUniverse && lightShellGizmoUniverse.View.LightShellTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = lightShellGizmoUniverse.View.LightShellTool.GizmoTarget;
+            return;
+        }
+
+        // The box of the Collision Editor's Subtract tab
+        if (Owner is MapUniverse subtractUniverse && subtractUniverse.View.CollisionEditorTool.SubtractGizmoTarget.HasTarget)
+        {
+            Gizmos.Target = subtractUniverse.View.CollisionEditorTool.SubtractGizmoTarget;
+            return;
+        }
+
+        Gizmos.Target = null;
+    }
+
+    public void UpdateGrids()
+    {
+        if (TryGetGridEditor(out var editor, out var isEditorFocused))
+        {
+            UpdateGrids(editor, isEditorFocused);
+        }
+    }
+
+    private void UpdateGrids(ViewportGridEditor editor, bool isEditorFocused)
+    {
+        // Render snapshots show the model alone
+        if (CaptureSize != null)
+        {
+            isEditorFocused = false;
+        }
+
+        PrimaryGrid.Update(isEditorFocused, ViewportGridConfig.Get(editor, ViewportGridType.Primary), ViewportCamera.CameraTransform.Position);
+        SecondaryGrid.Update(isEditorFocused, ViewportGridConfig.Get(editor, ViewportGridType.Secondary), ViewportCamera.CameraTransform.Position);
+        TertiaryGrid.Update(isEditorFocused, ViewportGridConfig.Get(editor, ViewportGridType.Tertiary), ViewportCamera.CameraTransform.Position);
     }
 
     public void DelayPicking()

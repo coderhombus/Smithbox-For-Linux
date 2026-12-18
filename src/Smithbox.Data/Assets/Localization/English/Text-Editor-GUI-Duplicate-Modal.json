@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_DuplicateModal_Offset_Input",
+      "Text": "Offset"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Offset_Input_TT",
+      "Text": "The offset to add to the entry ID for each duplicate."
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Amount_Input",
+      "Text": "Amount"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Amount_Input_TT",
+      "Text": "How many duplicates to create per entry."
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Checkbox_Auto_Adjust",
+      "Text": "Adjust Offset Automatically"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Checkbox_Auto_Adjust_TT",
+      "Text": "With more than one duplicate, multiply the offset for each one (e.g. with an offset of 100, the first duplicate is ID + 100, the second ID + 200, and so on)."
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Action_Submit",
+      "Text": "Submit"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Skipped_Collisions",
+      "Text": "Skipped {0} duplicates whose new ID already exists (Allow Duplicate ID is off)."
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Invalid_Offset",
+      "Text": "The offset must be a whole number."
+    }
+  ]
+}

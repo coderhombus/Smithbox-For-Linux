@@ -50,7 +50,9 @@ namespace Veldrid
                     dstAlphaBlendFactor = vdDesc.DestinationAlphaFactor,
                     alphaBlendOp = vdDesc.AlphaFunction,
                     blendEnable = vdDesc.BlendEnabled,
-                    colorWriteMask = VkColorComponentFlags.R | VkColorComponentFlags.G | VkColorComponentFlags.B | VkColorComponentFlags.A
+                    colorWriteMask = vdDesc.ColorWriteDisabled
+                        ? VkColorComponentFlags.None
+                        : VkColorComponentFlags.R | VkColorComponentFlags.G | VkColorComponentFlags.B | VkColorComponentFlags.A
                 };
                 attachmentsPtr[i] = attachmentState;
             }
@@ -74,6 +76,9 @@ namespace Veldrid
                 polygonMode = rsDesc.FillMode,
                 depthClampEnable = !rsDesc.DepthClipEnabled,
                 frontFace = rsDesc.FrontFace,
+                depthBiasEnable = rsDesc.DepthBiasConstant != 0 || rsDesc.DepthBiasSlope != 0,
+                depthBiasConstantFactor = rsDesc.DepthBiasConstant,
+                depthBiasSlopeFactor = rsDesc.DepthBiasSlope,
                 lineWidth = 1f
             };
 
@@ -129,6 +134,9 @@ namespace Veldrid
             var inputAssemblyCI = new VkPipelineInputAssemblyStateCreateInfo
             {
                 topology = description.PrimitiveTopology,
+                // Strips mark their ends with the highest index. Without restart that index is read as a vertex
+                primitiveRestartEnable = description.PrimitiveTopology is VkPrimitiveTopology.TriangleStrip
+                    or VkPrimitiveTopology.LineStrip,
             };
 
             // Vertex Input State

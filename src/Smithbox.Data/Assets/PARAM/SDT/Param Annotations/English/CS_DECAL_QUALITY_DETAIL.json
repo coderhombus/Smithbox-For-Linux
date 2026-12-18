@@ -1,0 +1,18 @@
+{
+  "Param": "CS_DECAL_QUALITY_DETAIL",
+  "Type": "CS_DECAL_QUALITY_DETAIL",
+  "Name": "CS_DECAL_QUALITY_DETAIL",
+  "Description": "Decal settings for each graphics quality level.",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "Decals Enabled",
+      "Description": "Turns decal drawing on for this level."
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

@@ -7,7 +7,7 @@ namespace StudioCore.Renderer;
 
 public class TextureResource : IResource, IDisposable
 {
-    private readonly int TPFIndex;
+    private int TPFIndex;
 
     public TextureResource()
     {
@@ -24,6 +24,52 @@ public class TextureResource : IResource, IDisposable
 
     public TexturePool.TextureHandle GPUTexture { get; private set; }
 
+    /// <summary>
+    ///     A PC DDS with a legacy DXT1 header (no DX10 header), which TexturePool reads as sRGB unless the TPF says it is
+    ///     linear (format 108). Known when the texture loads, before its deferred upload sets the GPU format. AC6's paint
+    ///     masks are these, and hold linear codes (MaterialPaint.FlagMaskSrgb)
+    /// </summary>
+    public bool LegacySrgbBc1 { get; private set; }
+
+    /// <summary>
+    ///     Whether <see cref="TexturePool.TextureHandle.TpfTexture" />, and with it the texture's file data, is kept
+    ///     once the texture is on the GPU. True for textures made on their own (the Texture Viewer's, previews), which
+    ///     are read back. Textures loaded into a pool drop it, as a map holds thousands of them, which would otherwise
+    ///     keep a copy of each in memory as well as on the GPU: read one again with <see cref="TextureSourceReader" />.
+    /// </summary>
+    public bool KeepSourceData { get; init; } = true;
+
+    private long _budgetBytes;
+
+    /// <summary>
+    ///     This texture's share of the <see cref="LoadMemoryBudget" />, given back once it is uploaded (or its upload
+    ///     is given up), as its data is held until then.
+    /// </summary>
+    public long BudgetBytes
+    {
+        get => Interlocked.Read(ref _budgetBytes);
+        init => _budgetBytes = value;
+    }
+
+    /// <summary>
+    ///     Gives back this texture's share of the load memory budget. Only the first call does anything.
+    /// </summary>
+    public void ReleaseBudget()
+    {
+        LoadMemoryBudget.Release(Interlocked.Exchange(ref _budgetBytes, 0));
+    }
+
+    /// <summary>
+    ///     Called on the render thread once the texture has been filled.
+    /// </summary>
+    private void OnUploaded(TexturePool.TextureHandle handle)
+    {
+        if (!KeepSourceData && handle != null)
+        {
+            handle.TpfTexture = null;
+        }
+    }
+
     public bool _LoadTexture(AccessLevel al)
     {
         if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan)
@@ -36,9 +82,43 @@ public class TextureResource : IResource, IDisposable
 
     public bool LoadVulkanTexture(AccessLevel al)
     {
+        // Switch 2 textures are deswizzled (and ASTC decoded) here on the resource loader's thread, rather than in
+        // the upload task on the render thread, and then go through the PC path as a plain DDS
+        if (Texture.Platform == TPF.TPFPlatform.NintendoSwitch2)
+        {
+            var source = Texture.Textures[TPFIndex];
+            byte[] dds;
+
+            try
+            {
+                dds = source.Headerize();
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("REND_Texture_Load_Error", source.Name, source.Format), e);
+                return false;
+            }
+
+            var converted = new TPF.Texture(TPF.TPFPlatform.PC)
+            {
+                Name = source.Name,
+                Format = source.Format,
+                Type = source.Type,
+                Mipmaps = source.Mipmaps,
+                Bytes = dds
+            };
+
+            Texture = new TPF { Platform = TPF.TPFPlatform.PC, Textures = { converted } };
+            TPFIndex = 0;
+        }
+
         if (TexturePool.TextureHandle.IsTPFCube(Texture.Textures[TPFIndex], Texture.Platform))
         {
             GPUTexture = SceneRenderer.GlobalCubeTexturePool.AllocateTextureDescriptor();
+        }
+        else if (TexturePool.TextureHandle.IsTPFVolume(Texture.Textures[TPFIndex], Texture.Platform))
+        {
+            GPUTexture = SceneRenderer.GlobalVolumeTexturePool.AllocateTextureDescriptor();
         }
         else
         {
@@ -53,26 +133,67 @@ public class TextureResource : IResource, IDisposable
 
         if (Texture.Platform == TPF.TPFPlatform.PC || Texture.Platform == TPF.TPFPlatform.PS3)
         {
+            // The FourCC sits at 84 in a DDS file (after the magic); "DX10" has the format in the extended header instead.
+            // 108 is TexturePool.LinearBC1Format
+            if (Texture.Platform == TPF.TPFPlatform.PC && Texture.Textures[TPFIndex] is { } source)
+            {
+                var head = source.Bytes;
+                LegacySrgbBc1 = head.Length >= 88 && head[84] == (byte)'D' && head[85] == (byte)'X' && head[86] == (byte)'T' &&
+                                head[87] == (byte)'1' && source.Format != 108;
+            }
+
             var capturedTexture = Texture;
             var capturedIndex = TPFIndex;
             Texture = null;
 
-            SceneRenderer.AddLowPriorityBackgroundUploadTask((d, cl) =>
+            // The DDS is read and copied into a staging image here, on the loader's thread: done in the upload task,
+            // it held the UI thread for milliseconds a texture, thousands of times a map load. Only creating the GPU
+            // image and recording the copy are left to the render thread.
+            TexturePool.TextureHandle.PreparedTexture prepared = null;
+
+            // Intercept unsupported DDS textures here
+            if (capturedIndex < capturedTexture.Textures.Count && capturedTexture.Textures[capturedIndex] is { } uploadSource)
             {
-                if (GPUTexture == null)
+                try
                 {
-                    return;
+                    prepared = GPUTexture.PrepareTPF(SceneRenderer.Device, capturedTexture.Platform, uploadSource, uploadSource.Name);
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("REND_Texture_Load_Error", uploadSource.Name, uploadSource.Format), e);
                 }
 
-                // Intercept unsupported DDS textures here
-                if (capturedIndex < capturedTexture.Textures.Count)
+                // Its data is in the staging image now, so a pooled texture needn't hold it while the upload waits
+                if (prepared != null && !KeepSourceData)
                 {
-                    if (capturedTexture.Textures[capturedIndex] != null)
+                    prepared.Tpf = null;
+                }
+            }
+
+            capturedTexture = null;
+
+            SceneRenderer.AddLowPriorityBackgroundUploadTask((d, cl) =>
+            {
+                try
+                {
+                    var gpuTexture = GPUTexture;
+                    if (gpuTexture == null)
                     {
-                        GPUTexture.FillWithTPF(d, cl, capturedTexture.Platform, capturedTexture.Textures[capturedIndex], capturedTexture.Textures[capturedIndex].Name);
+                        prepared?.Discard();
+                        return;
                     }
+
+                    gpuTexture.CommitPrepared(d, cl, prepared);
+
+                    OnUploaded(gpuTexture);
+                }
+                finally
+                {
+                    ReleaseBudget();
                 }
             });
+
+            return true;
         }
         else if (Texture.Platform == TPF.TPFPlatform.PS4)
         {
@@ -82,16 +203,37 @@ public class TextureResource : IResource, IDisposable
 
             SceneRenderer.AddLowPriorityBackgroundUploadTask((d, cl) =>
             {
-                if (GPUTexture == null)
+                try
                 {
-                    return;
-                }
+                    var gpuTexture = GPUTexture;
+                    if (gpuTexture == null)
+                    {
+                        return;
+                    }
 
-                GPUTexture.FillWithPS4TPF(d, cl, capturedTexture.Platform, capturedTexture.Textures[capturedIndex],
-                    capturedTexture.Textures[capturedIndex].Name);
+                    try
+                    {
+                        gpuTexture.FillWithPS4TPF(d, cl, capturedTexture.Platform, capturedTexture.Textures[capturedIndex],
+                            capturedTexture.Textures[capturedIndex].Name);
+                    }
+                    catch (Exception)
+                    {
+                        throw;
+                    }
+
+                    OnUploaded(gpuTexture);
+                }
+                finally
+                {
+                    ReleaseBudget();
+                }
             });
+
+            return true;
         }
 
+        // Nothing was queued for upload, so nothing will give the budget back later
+        ReleaseBudget();
         return true;
     }
 
@@ -132,12 +274,12 @@ public class TextureResource : IResource, IDisposable
         GC.SuppressFinalize(this);
     }
 
-    bool IResource._Load(Memory<byte> bytes, AccessLevel al, string virtPath)
+    bool IResource._Load(Memory<byte> bytes, AccessLevel al, ResourceLoadContext ctx)
     {
         return _LoadTexture(al);
     }
 
-    bool IResource._Load(string file, AccessLevel al, string virtPath)
+    bool IResource._Load(string file, AccessLevel al, ResourceLoadContext ctx)
     {
         return _LoadTexture(al);
     }

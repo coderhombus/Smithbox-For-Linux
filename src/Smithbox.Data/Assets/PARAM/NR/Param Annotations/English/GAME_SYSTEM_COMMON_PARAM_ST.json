@@ -2,7 +2,7 @@
   "Param": "GAME_SYSTEM_COMMON_PARAM_ST",
   "Type": "GAME_SYSTEM_COMMON_PARAM_ST",
   "Name": "GAME_SYSTEM_COMMON_PARAM_ST",
-  "Description": "",
+  "Description": "Global gameplay settings: treasure and item drops, the in-game clock, stealth and AI sight, spectral bird flight, revival and dropped runes, and other system values. Single row.",
   "Fields": [
     {
       "Field": "baseToughnessRecoverTime",
@@ -60,9 +60,9 @@
       "Description": "This is the difference angle at which the animation playback of the motion during the conversation of the NPC conversation is stopped."
     },
     {
-      "Field": "sleepCollectorItemActionButtonParamId",
-      "Name": "Sleep Collector Item Action Button Param ID",
-      "Description": "Nemuri Item Acquisition Range_Action Button Para ID. TAE flag Used as the default value when not overwriting with Event> Nemuri item registration."
+      "Field": "randomSpawnAreaRadius_m16",
+      "Name": "Random Spawn Area Radius (m16_00)",
+      "Description": "As Random Spawn Area Radius, in map m16_00 (Balancers arena)."
     },
     {
       "Field": "allowUseBuddyItem_sfxInterval",
@@ -105,24 +105,24 @@
       "Description": "Buddy Summoning_Initial Range_Occurrence SFXID"
     },
     {
-      "Field": "onBuddySummon_inActivateRange_spEffectId_pc",
-      "Name": "Spirit Summon - Activation Range - Player SpEffect ID",
-      "Description": "Buddy Summoning_Initial range Special effect ID_For PC"
+      "Field": "arrivalPointEntityId_m16",
+      "Name": "m16_00 Arrival Point Entity",
+      "Description": "Arrival point entity for map m16_00, read with the other maps' arrival point entities. In NR this is an entity ID, not an SpEffect."
     },
     {
-      "Field": "onBuddySummon_inWarnRange_spEffectId_pc",
-      "Name": "Spirit Summon - Warn Range - Player SpEffect ID",
-      "Description": "Buddy Summoning_Warning Range Special Effect ID_For PC"
+      "Field": "randomSpawnAnchorEntityId_m16",
+      "Name": "Random Spawn Anchor Entity (m16_00)",
+      "Description": "As Random Spawn Anchor Entity (Default), in map m16_00. In NR this is an entity ID, not an SpEffect."
     },
     {
-      "Field": "onBuddySummon_atBuddyUnsummon_spEffectId_pc",
-      "Name": "Spirit Summon - Unsummoned - Player SpEffect ID",
-      "Description": "Buddy Summoning_Buddy Return Special Effect ID_For PC"
+      "Field": "arrivalPointEntityId_m16_10",
+      "Name": "m16_10 Arrival Point Entity",
+      "Description": "Arrival point entity for map m16_10, read with the other maps' arrival point entities. In NR this is an entity ID, not an SpEffect."
     },
     {
-      "Field": "onBuddySummon_inWarnRange_spEffectId_buddy",
-      "Name": "Spirit Summon - Warn Range - Spirit SpEffect ID",
-      "Description": "Buddy Summoning_Warning Range Special Effect ID_For Buddy"
+      "Field": "randomSpawnAnchorEntityId_m16_10",
+      "Name": "Random Spawn Anchor Entity (m16_10)",
+      "Description": "As Random Spawn Anchor Entity (Default), in map m16_10. In NR this is an entity ID, not an SpEffect."
     },
     {
       "Field": "morningIngameHour",
@@ -231,38 +231,38 @@
     },
     {
       "Field": "unknown_74",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra Party Member Entity ID",
+      "Description": "Entity ID of a non-player character the HUD shows in the party slot after the players, while that character exists. −1: none."
     },
     {
-      "Field": "unknown_78",
-      "Name": "",
-      "Description": ""
+      "Field": "examineTreasureSfxId",
+      "Name": "Examine Treasure SFX",
+      "Description": "SFX shown on examine-type treasure objects in place of the usual item-category glow."
     },
     {
-      "Field": "unknown_7C",
-      "Name": "",
-      "Description": ""
+      "Field": "examineTreasureActionButtonParamId",
+      "Name": "Examine Treasure Action Button",
+      "Description": "ActionButtonParam ID of the prompt on examine-type treasure objects."
     },
     {
-      "Field": "unknown_80",
-      "Name": "",
-      "Description": ""
+      "Field": "examineTreasureItemGetAnimId",
+      "Name": "Examine Treasure Pick-up Animation",
+      "Description": "Animation the player plays when taking an examine-type treasure."
     },
     {
-      "Field": "unknown_84",
-      "Name": "",
-      "Description": ""
+      "Field": "poiseBonusHitSfxId_1",
+      "Name": "Poise Bonus Hit SFX (Variant 1)",
+      "Description": "As Poise Bonus Hit SFX (Variant 0), for attacks whose AtkParam Poise Bonus Hit SFX Variant is 1."
     },
     {
-      "Field": "retryPointAreaRadius",
-      "Name": "Marika Stake Area Radius",
-      "Description": "Retry area radius_default value (m). It is used as the default value when the radius and area are not set in the event type Retry Point of MapStudio."
+      "Field": "resultTrackRecordInterval",
+      "Name": "Route Record Interval (Self)",
+      "Description": "Seconds between the position samples recorded for your own route during an expedition (the track kept for the result screen)."
     },
     {
-      "Field": "sleepCollectorSpEffectId",
-      "Name": "Sleep Collector SpEffect ID",
-      "Description": "A special effect ID that activates when a Nemuri item can be acquired. TAE flag Used as the default value when not overwriting with Event> Nemuri item registration."
+      "Field": "randomSpawnAreaRadius_m16_10",
+      "Name": "Random Spawn Area Radius (m16_10)",
+      "Description": "As Random Spawn Area Radius, in map m16_10 (Dreglord arena)."
     },
     {
       "Field": "recoverBelowMaxHpCompletionNoticeSpEffectId",
@@ -295,26 +295,6 @@
       "Description": "Time from the start of est absorption SFX playback to the start of est addition processing"
     },
     {
-      "Field": "unknown_A8",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_AC",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "defeatMultiModeBossOfSoulCorrectRate_byHost",
-      "Name": "Rune Absorption Multiplier - Boss - Host",
-      "Description": "Correction value of the amount of soul acquired by the host when defeating the boss in multiplayer"
-    },
-    {
-      "Field": "unknown_B4",
-      "Name": "",
-      "Description": ""
-    },
-    {
       "Field": "enemyHpGaugeScreenOffset_byUp",
       "Name": "Enemy HP Gauge - Cutoff Pixel Offset",
       "Description": "Offset value [pixel] (FullHD standard) that fits in the screen when the enemy's HP gauge is cut off on the screen"
@@ -325,24 +305,44 @@
       "Description": "Collection radius of the play area around the PC"
     },
     {
-      "Field": "enemyDetectionSpEffect_ShootBulletDummypolyId",
-      "Name": "Enemy Detection - Shoot Bullet Dummy Poly ID",
-      "Description": "Detect bullet firing position Damipoli ID"
+      "Field": "superArmorDamageAdd",
+      "Name": "Poise Damage Bonus (Character State)",
+      "Description": "Added to the poise damage of each hit a character takes while a certain character state flag is set on it (which state is not known)."
     },
     {
-      "Field": "bigRuneGreaterDemonBreakInGoodsNum",
-      "Name": "Phantom Great Rune - Amount given for Invasion",
-      "Description": "Large Rune Number of tools granted when the Greater Demon invades"
+      "Field": "sessionTimeLimit",
+      "Name": "Session Time Limit [min]",
+      "Description": "Once a session has run this many minutes, the game raises its time-limit notice."
     },
     {
-      "Field": "bigRuneGreaterDemonBreakInGoodsId",
-      "Name": "Phantom Great Rune - Goods ID",
-      "Description": "Large Rune Greater Demon Invasion Tool Item ID"
+      "Field": "resultTrackRecordIntervalParty",
+      "Name": "Route Record Interval (Party Members)",
+      "Description": "Seconds between the position samples recorded for the other two party members' routes (the track kept for the result screen)."
     },
     {
       "Field": "rideJumpRegionDefaultSfxId",
-      "Name": "Spiritspring Jump SFX ID",
-      "Description": "SFX ID in the riding large jump area"
+      "Name": "Spirit Spring Default SFX",
+      "Description": "SFX ID used for spirit spring (ride jump) regions that set none of their own."
+    },
+    {
+      "Field": "saAttackRate_forVsRideAtk",
+      "Name": "Poise Damage - Vs. Ride Attack",
+      "Description": "Appears unused by the game."
+    },
+    {
+      "Field": "enemySpEffectIdAfterSleepCollectorItemLot",
+      "Name": "Sleep Collector Item Lot - Enemy SpEffect ID",
+      "Description": "SpEffect applied to the sleeping enemy after its item is taken."
+    },
+    {
+      "Field": "unknown_C0",
+      "Name": "Matchmaking Camera Angle Offset 1",
+      "Description": "Degrees added to the player camera's first rotation angle (likely the vertical one) when the matchmaking sequence resets the camera at one of its steps."
+    },
+    {
+      "Field": "unknown_C4",
+      "Name": "Matchmaking Camera Angle Offset 2",
+      "Description": "Degrees added to the player camera's second rotation angle (likely the horizontal one) at the same matchmaking step as Camera Angle Offset 1."
     },
     {
       "Field": "shopVariationStartFlag",
@@ -355,29 +355,9 @@
       "Description": ""
     },
     {
-      "Field": "afterEndingMapUid",
-      "Name": "After Ending Map UID",
-      "Description": "Map UID on hold for lap, enter in 8 digits (example ... m60_42_36_00-> 60423600)"
-    },
-    {
-      "Field": "afterEndingReturnPointEntityId",
-      "Name": "After Ending Return Point Entity ID",
-      "Description": "Entity ID of return point on hold"
-    },
-    {
-      "Field": "enemyDetectionSpEffect_BulletId_byCoopRing_RedHunter",
-      "Name": "Enemy Detection - Bullet ID (Co-op/Anti-Invader)",
-      "Description": "Bullet ID to fly depending on enemy power / type (also used for multi-automatic firing)"
-    },
-    {
-      "Field": "enemyDetectionSpEffect_BulletId_byInvadeOrb_None",
-      "Name": "Enemy Detection - Bullet ID (Invader)",
-      "Description": "Bullet ID to fly depending on enemy power / type (also used for multi-automatic firing)"
-    },
-    {
-      "Field": "unknown_E0",
-      "Name": "",
-      "Description": ""
+      "Field": "tutorialFlagOnAccessDistView",
+      "Name": "Tutorial Flag Accessing Birdseye Telescope",
+      "Description": "Event flag set when the player first uses a telescope (for tutorials)."
     },
     {
       "Field": "tutorialFlagOnAccessRetryPoint",
@@ -395,94 +375,109 @@
       "Description": "For tutorial judgment Event flag to turn on when entering the riding big jump point"
     },
     {
-      "Field": "unknown_F0",
-      "Name": "",
-      "Description": ""
+      "Field": "tutorialCheckRideJumpRegionExpandRange",
+      "Name": "Spirit Spring Tutorial Check Range",
+      "Description": "Extra range (m) around a spirit spring region within which the player counts as entering it for the spirit spring tutorial; checked only while that tutorial's event flag is off."
     },
     {
-      "Field": "unknown_F4",
-      "Name": "",
-      "Description": ""
+      "Field": "arrivalPointEntityId_m12",
+      "Name": "m12 Arrival Point Entity",
+      "Description": "Likely the arrival point entity for map m12, as m18 Arrival Point Entity is for m18: it is read together with the map's ID and numbered the same way."
     },
     {
-      "Field": "unknown_F8",
-      "Name": "",
-      "Description": ""
+      "Field": "arrivalPointEntityId_m19",
+      "Name": "m19 Arrival Point Entity",
+      "Description": "Likely the arrival point entity for map m19, as m18 Arrival Point Entity is for m18: it is read together with the map's ID and numbered the same way."
     },
     {
-      "Field": "retryPointActivatedDialogTextId",
-      "Name": "Activated Marika Stake Dialog Text ID",
-      "Description": "The text ID of the dialog when the retry point is started. Set the text in EventText_ForMap.xlsm. If it is -1, the dialog is not displayed."
+      "Field": "randomSpawnAnchorEntityId_m19",
+      "Name": "Random Spawn Anchor Entity (Default)",
+      "Description": "Base entity ID the random spawn uses as its anchor in maps without their own (m16_00, m16_10 and m18_00 have one); a count-based offset is added. −1: 0."
     },
     {
       "Field": "signPuddleOpenPcAnimId",
-      "Name": "Opened Summoning Pool Player Animation ID",
-      "Description": "PC animation ID at the time of sign accumulation startup. If it is -1, it will not be played."
+      "Name": "Sign Pool Open Animation",
+      "Description": "Animation the player plays when a sign pool is activated (-1: none)."
     },
     {
       "Field": "signPuddleOpenDialogDelayTime",
-      "Name": "Opened Summoning Pool Dialog Display Delay",
-      "Description": "Delay time of dialog display at startup of sign accumulation [seconds]"
+      "Name": "Sign Pool Open Dialog Delay",
+      "Description": "Seconds after that animation starts before the dialog opens."
     },
     {
-      "Field": "activityOfDeadSpEffect_BulletId",
-      "Name": "Corpse Explosion - Bullet ID",
-      "Description": "Bullet ID fired when the Activity of the Dead special effect is activated"
+      "Field": "endingRequestEventFlagId",
+      "Name": "Ending Request Flag",
+      "Description": "Event flag the map-move step checks: while it is on, the game starts the ending sequence. Ending Request Flag 2 is the flag for the other ending path."
     },
     {
-      "Field": "activityOfDeadSpEffect_ShootBulletDummypolyId",
-      "Name": "Corpse Explosion - Bullet Dummy Poly ID",
-      "Description": "Damipoli ID at the position where the bullet is generated when the Activity of the Dead special effect is activated"
+      "Field": "endingRequestEventFlagId2",
+      "Name": "Ending Request Flag 2",
+      "Description": "Second event flag the map-move step checks, for the other ending path (see Ending Request Flag)."
     },
     {
-      "Field": "activityOfDeadSpEffect_DeadFadeOutTime",
-      "Name": "Corpse Explosion - Dead Fadeout Time",
-      "Description": "Fade time when the corpse fades out when the Activity of the Dead special effect is activated"
+      "Field": "unknown_100",
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_114",
-      "Name": "",
-      "Description": ""
+      "Field": "ignorNetStateSyncTime_ForThrow",
+      "Name": "Ignore Network State Sync Time for Throw",
+      "Description": "Seconds at the start of a throw during which network state updates are ignored."
     },
     {
-      "Field": "unknown_118",
-      "Name": "",
-      "Description": ""
+      "Field": "netPenaltyPointLanDisconnect",
+      "Name": "Disconnect Penalty - Lost Connection",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_11C",
-      "Name": "",
-      "Description": ""
+      "Field": "netPenaltyPointProfileSignout",
+      "Name": "Disconnect Penalty - Profile Sign-out",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_120",
-      "Name": "",
-      "Description": ""
+      "Field": "netPenaltyPointReboot",
+      "Name": "Disconnect Penalty - Power Off",
+      "Description": "Penalty points added when the game is quit during multiplayer."
     },
     {
-      "Field": "unknown_124",
-      "Name": "",
-      "Description": ""
+      "Field": "netPnaltyPointSuspend",
+      "Name": "Disconnect Penalty - Suspend",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "enemyDetectionSpEffect_BulletId_byNpcEnemy",
-      "Name": "Enemy Detection - Bullet ID (NPC Enemy)",
-      "Description": "Bullet ID to shoot to hostile NPCs / enemy characters when hostility detection fails"
+      "Field": "netPenaltyForgiveItemLimitTime",
+      "Name": "Disconnect Penalty - Forgiveness Item Delay",
+      "Description": "Seconds of waiting before the penalty-clearing item can be obtained."
     },
     {
-      "Field": "activityOfDeadTargetSearchSpEffect_OnHitSpEffect",
-      "Name": "Corpse Explosion - On Hit SpEffect",
-      "Description": "Special effects applied to the searched target"
+      "Field": "netPenaltyPointThreshold",
+      "Name": "Network Penalty Threshold",
+      "Description": "Network penalty points at which a penalty is applied and the count resets."
     },
     {
-      "Field": "activityOfDeadTargetSearchSpEffect_MaxLength",
-      "Name": "Corpse Explosion - Max Length",
-      "Description": "Maximum searchable distance"
+      "Field": "uncontrolledMoveThresholdTime",
+      "Name": "Idle Limit [s]",
+      "Description": "Seconds a player may stand idle before the idle state triggers. A warning comes first, at Idle Warning Time."
+    },
+    {
+      "Field": "poiseBonusHitSfxId_0",
+      "Name": "Poise Bonus Hit SFX (Variant 0)",
+      "Description": "SFX played at a hit whose poise damage is raised by a poise bonus (the target's poise bonus rates give a total above 1), for attacks whose AtkParam Poise Bonus Hit SFX Variant is 0."
+    },
+    {
+      "Field": "arrivalPointEntityId_m18",
+      "Name": "m18 Arrival Point Entity",
+      "Description": "Base entity ID of the arrival point used when moving into map m18_00; the game adds the player's party index."
+    },
+    {
+      "Field": "randomSpawnAnchorEntityId_m18",
+      "Name": "Random Spawn Anchor Entity (m18_00)",
+      "Description": "As Random Spawn Anchor Entity (Default), in map m18_00."
     },
     {
       "Field": "sightRangeLowerPromiseRate",
-      "Name": "Field of View - Minimum Guaranteed Distance",
-      "Description": "Field of view_Minimum guaranteed distance [magnification conversion]"
+      "Name": "AI Sight Range Lower Limit Rate",
+      "Description": "Lowest fraction of its normal sight range an AI's sight can be reduced to by darkness, weather or stealth."
     },
     {
       "Field": "saLargeDamageHitSfx_MinDamage",
@@ -495,24 +490,19 @@
       "Description": "SA large damage hit production SFX_ Occurrence condition SA damage forced occurrence minimum value [pt]"
     },
     {
-      "Field": "unknown_13C",
-      "Name": "",
-      "Description": ""
+      "Field": "soloBreakInMaxPoint",
+      "Name": "Maximum Solo Intrusion Point",
+      "Description": "Solo-invasion points above which a host can be invaded while alone."
     },
     {
-      "Field": "unknown_13E",
-      "Name": "",
-      "Description": ""
+      "Field": "npcTalkTimeOutThreshold",
+      "Name": "NPC Talk Timeout Threshold",
+      "Description": "Seconds before an NPC line moves on if its voice hasn't finished."
     },
     {
-      "Field": "unknown_140",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_144",
-      "Name": "",
-      "Description": ""
+      "Field": "sendPlayLogIntervalTime",
+      "Name": "Send Play Log Interval",
+      "Description": "Seconds between play-log uploads to the server."
     },
     {
       "Field": "item370_MaxSfxNum",
@@ -525,74 +515,29 @@
       "Description": "Distance allowed to activate during character deactivation (valid only for open placement characters)"
     },
     {
-      "Field": "unknown_14A",
-      "Name": "",
-      "Description": ""
+      "Field": "summonDataCoopMatchingLevelUpperAbs",
+      "Name": "Coop - Host Level Addition Correction",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_14B",
-      "Name": "",
-      "Description": ""
+      "Field": "summonDataCoopMatchingLevelUpperRel",
+      "Name": "Co-op Sync - Level Percent",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_14C",
-      "Name": "",
-      "Description": ""
+      "Field": "summonDataCoopMatchingWepLevelMul",
+      "Name": "Co-op Sync - Weapon Level Percent",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_14D",
-      "Name": "",
-      "Description": ""
+      "Field": "pickUpBerserkerSignSpEffectBulletId",
+      "Name": "Pickup Berserker Sign - Bullet ID",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_14E",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_14F",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_150",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_151",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_152",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_153",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_154",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_155",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_156",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_157",
-      "Name": "",
-      "Description": ""
+      "Field": "succeedBerserkerSelfKillingEffectId",
+      "Name": "Berserker Success Player Kill - SpEffect ID",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingLevelWhiteSignUpperRel",
@@ -607,72 +552,72 @@
     {
       "Field": "machingLevelRedSignUpperRel",
       "Name": "Hostile Phantom - Level Coefficient 1",
-      "Description": "Soul level coefficient of whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingLevelRedSignUpperAbs",
       "Name": "Hostile Phantom - Level Coefficient 2",
-      "Description": "Soul level coefficient of whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_0",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 0",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_1",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 1",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_2",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 2",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_3",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 3",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_4",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 4",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_5",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 5",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_6",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 6",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_7",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 7",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_8",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 8",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_9",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 9",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_10",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 10",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperRedSign_0",
       "Name": "Hostile Phantom - Max Reinforcement Coefficient 0",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperRedSign_1",
@@ -740,29 +685,19 @@
       "Description": "Interval to send global event log to server"
     },
     {
-      "Field": "addSoloBreakInPoint_White",
-      "Name": "Solo Intrusion Point - White Phantom",
-      "Description": "Solo intrusion point addition value_white sign"
+      "Field": "randomSpawnAreaRadius",
+      "Name": "Random Spawn Area Radius",
+      "Description": "Random spawn: a candidate position is rejected when it lies farther than this horizontal distance (m) from the map's spawn centre. Used for maps without their own value (m16_00, m16_10 and m18_00 have one)."
     },
     {
-      "Field": "addSoloBreakInPoint_Black",
-      "Name": "Solo Intrusion Point - Black Phantom",
-      "Description": "Solo intrusion point addition value_red sign"
+      "Field": "randomSpawnAreaRadius_m18",
+      "Name": "Random Spawn Area Radius (m18_00)",
+      "Description": "As Random Spawn Area Radius, in map m18_00 (final Nightlord)."
     },
     {
-      "Field": "addSoloBreakInPoint_ForceJoin",
-      "Name": "Solo Intrusion Point - Force Join",
-      "Description": "Solo intrusion point addition value_intrusion"
-    },
-    {
-      "Field": "addSoloBreakInPoint_VisitorGuardian",
-      "Name": "Solo Intrusion Point - Visitor Guardian",
-      "Description": "Solo intrusion point addition value_Map guardian visit"
-    },
-    {
-      "Field": "addSoloBreakInPoint_VisitorRedHunter",
-      "Name": "Solo Intrusion Point - Red Hunter",
-      "Description": "Solo intrusion point addition value_Red Scare visit"
+      "Field": "superArmorDamageMax",
+      "Name": "Poise Damage Cap per Hit",
+      "Description": "Highest poise damage a single hit can deal (after Poise Damage Bonus); negative results become 0. -1: no cap."
     },
     {
       "Field": "invincibleTimer_forNetPC_initSync",
@@ -780,19 +715,19 @@
       "Description": "Soul that you can get red hunting when the host passes through the white door = Soul required for red hunting to change from the previous Lv to the current Lv * This magnification"
     },
     {
-      "Field": "unknown_188",
-      "Name": "",
-      "Description": ""
+      "Field": "ghostFootprintDecalParamId",
+      "Name": "Ghost Footprint Decal Param ID",
+      "Description": "Decal left by wandering ghosts as they walk."
     },
     {
-      "Field": "unknown_18C",
-      "Name": "",
-      "Description": ""
+      "Field": "leaveAroundHostWarningTime",
+      "Name": "Leaving Host - Warning Time",
+      "Description": "Seconds a phantom can stay beyond the leave distance before being sent home."
     },
     {
-      "Field": "unknown_190",
-      "Name": "",
-      "Description": ""
+      "Field": "hostModeCostItemId",
+      "Name": "Host Mode Cost Item ID",
+      "Description": "Item consumed to start hosting."
     },
     {
       "Field": "aIJump_DecelerateParam",
@@ -801,8 +736,8 @@
     },
     {
       "Field": "buddyDisappearDelaySec",
-      "Name": "Spirit Summon - Disappearance Delay",
-      "Description": "The time from the death flag to the actual disappearance of the instance"
+      "Name": "Buddy Disappear Delay",
+      "Description": "Seconds a summoned ally waits after the character it is tied to is gone before it disappears."
     },
     {
       "Field": "aIJump_AnimYMoveCorrectRate_onJumpOff",
@@ -811,8 +746,8 @@
     },
     {
       "Field": "stealthSystemSightRate_NotInStealthRigid_NotSightHide_StealthMode",
-      "Name": "Stealth Visibility - Crouch - No Stealth Effect",
-      "Description": "Stealth visibility magnification_Crouching without stealth effect"
+      "Name": "Stealth Sight Rate: Crouching, No Cover",
+      "Description": "AI sight-range multiplier against a target that is crouching, not behind cover and not in a stealth area."
     },
     {
       "Field": "stealthSystemSightRate_NotInStealthRigid_SightHide_NotStealthMode",
@@ -825,139 +760,139 @@
       "Description": "Stealth visibility magnification_Crouching in stealth ray shielded area"
     },
     {
-      "Field": "unknown_1AC",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightRate_InStealthRigid_NotSightHide_NotStealthMode",
+      "Name": "Stealth Visibility - Standing, Stealth Zone",
+      "Description": "AI sight multiplier against a standing player inside a stealth zone (such as tall grass)."
     },
     {
-      "Field": "unknown_1B0",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightRate_InStealthRigid_NotSightHide_StealthMode",
+      "Name": "Stealth Visibility - Crouching, Stealth Zone",
+      "Description": "AI sight multiplier against a crouching player inside a stealth zone."
     },
     {
-      "Field": "unknown_1B4",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightRate_InStealthRigid_SightHide_NotStealthMode",
+      "Name": "Stealth Visibility - Standing, Hidden, Stealth Zone",
+      "Description": "AI sight multiplier against a standing player in a stealth zone and behind cover."
     },
     {
-      "Field": "unknown_1B8",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightRate_InStealthRigid_SightHide_StealthMode",
+      "Name": "Stealth Visibility - Crouching, Hidden, Stealth Zone",
+      "Description": "AI sight multiplier against a crouching player in a stealth zone and behind cover."
     },
     {
-      "Field": "unknown_1BC",
-      "Name": "",
-      "Description": ""
+      "Field": "treasurePickUpActionButtonParamIdBase",
+      "Name": "Pick-up Action Button Base",
+      "Description": "Base ActionButtonParam ID of item pick-up prompts; the game adds an offset for the item (weapon type for weapons, +100 for goods, +200 for talismans)."
     },
     {
-      "Field": "unknown_1C0",
-      "Name": "",
-      "Description": ""
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_corpse",
+      "Name": "Corpse Treasure Pick-up Animation",
+      "Description": "Animation the player plays when looting a corpse-type treasure, unless the treasure sets its own."
     },
     {
-      "Field": "unknown_1C4",
-      "Name": "",
-      "Description": ""
+      "Field": "playAreaTimeScale",
+      "Name": "Storm Circle Clock Speed",
+      "Description": "In-game seconds per real second used to turn the storm circle's phase times (in-game hours and minutes) into real time: higher values make each phase shorter. Clamped to 1-999."
     },
     {
-      "Field": "unknown_1C8",
-      "Name": "",
-      "Description": ""
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_box",
+      "Name": "Box Treasure Pick-up Animation",
+      "Description": "Animation the player plays when looting a chest-type treasure (two treasure types use it), unless the treasure sets its own."
     },
     {
-      "Field": "unknown_1CC",
-      "Name": "",
-      "Description": ""
+      "Field": "ingameTimeScale",
+      "Name": "In-game Clock Speed",
+      "Description": "How fast the in-game clock runs: in-game seconds per real second."
     },
     {
-      "Field": "unknown_1D0",
-      "Name": "",
-      "Description": ""
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_shine",
+      "Name": "FFX Treasure - Item Get Anim ID",
+      "Description": "Default pickup animation for map treasure of type Glowing Item."
     },
     {
-      "Field": "unknown_1D4",
-      "Name": "",
-      "Description": ""
+      "Field": "signPuddleAssetId",
+      "Name": "Summoning Pool - Asset ID",
+      "Description": "Asset used for summoning pools."
     },
     {
-      "Field": "unknown_1D8",
-      "Name": "",
-      "Description": ""
+      "Field": "treasureGroundSnapDist",
+      "Name": "Item Ground Snap Distance",
+      "Description": "Dropped items within this distance (m) of the player are snapped onto the ground (up to 10 at a time)."
     },
     {
-      "Field": "unknown_1DC",
-      "Name": "",
-      "Description": ""
+      "Field": "treasureGroundSnapOffset",
+      "Name": "Item Ground Snap Offset",
+      "Description": "Vertical offset (m) from the ground hit point at which a snapped item is placed; also the tolerance before it is moved."
     },
     {
-      "Field": "unknown_1E0",
-      "Name": "",
-      "Description": ""
+      "Field": "treasureGroundSnapRayHeight",
+      "Name": "Item Ground Ray Start Height",
+      "Description": "Height (m) above the item from which the ground-snap ray is cast."
     },
     {
-      "Field": "unknown_1E4",
-      "Name": "",
-      "Description": ""
+      "Field": "treasureGroundSnapRayLength",
+      "Name": "Item Ground Ray Length",
+      "Description": "Length (m) of the downward ground-snap ray."
     },
     {
-      "Field": "unknown_1E8",
-      "Name": "",
-      "Description": ""
+      "Field": "fallDamageRate_forRidePC",
+      "Name": "Fall Damage Rate: Riding Player",
+      "Description": "Fall damage multiplier for a player who lands while riding."
     },
     {
-      "Field": "unknown_1EC",
-      "Name": "",
-      "Description": ""
+      "Field": "fallDamageRate_forRideNPC",
+      "Name": "Fall Damage Rate: Ridden Mount",
+      "Description": "Fall damage multiplier for a mount that lands while ridden, further reduced by the mount's own fall damage reduction."
     },
     {
-      "Field": "OldMonkOfYellow_CreateSignSpEffectId",
-      "Name": "Old Monk of Yellow - Create Sign SpEffect ID",
-      "Description": "Special effect ID when creating the old man sign of yellow robe"
+      "Field": "respawnPointPlayAreaMargin",
+      "Name": "Respawn Point Circle Margin",
+      "Description": "A respawn point can be chosen only if it lies at least this far (m) inside the current play-area circle (the night's shrinking circle); once the circle is small, its minimum radius is used instead."
     },
     {
-      "Field": "unknown_1F4",
-      "Name": "",
-      "Description": ""
+      "Field": "StragglerActivateDist",
+      "Name": "Straggler Activate Distance",
+      "Description": "Distance (m) within which straggler characters activate."
     },
     {
-      "Field": "unknown_1F8",
-      "Name": "",
-      "Description": ""
+      "Field": "SpEffectId_EnableUseItem_StragglerActivate",
+      "Name": "Straggler Item-Use SpEffect",
+      "Description": "SpEffect that allows using the item while a straggler is active."
     },
     {
-      "Field": "unknown_1FC",
-      "Name": "",
-      "Description": ""
+      "Field": "SpEffectId_StragglerWakeUp",
+      "Name": "Straggler Wake-up SpEffect",
+      "Description": "SpEffect applied when a straggler wakes up."
     },
     {
-      "Field": "unknown_200",
-      "Name": "",
-      "Description": ""
+      "Field": "SpEffectId_StragglerTarget",
+      "Name": "Straggler - Target SpEffect ID",
+      "Description": "SpEffect on characters the stragglers target."
     },
     {
-      "Field": "unknown_204",
-      "Name": "",
-      "Description": ""
+      "Field": "SpEffectId_StragglerOppose",
+      "Name": "Straggler Hostile SpEffect",
+      "Description": "SpEffect that marks a straggler as hostile."
     },
     {
       "Field": "buddyWarp_TriggerTimeRayBlocked",
       "Name": "Spirit Summon - Trigger Time for Warp when Raycast is blocked",
-      "Description": "Time for a buddy to warp a player with a ray block [s]"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "buddyWarp_TriggerDistToPlayer",
       "Name": "Spirit Summon - Trigger Warp Distance to Player",
-      "Description": "Distance at which the buddy warps the player at a straight line distance [m]"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "buddyWarp_ThresholdTimePathStacked",
       "Name": "Spirit Summon - Time Threshold for Stuck Spirit",
-      "Description": "Judgment time when the buddy is stuck in the pass movement [s]"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "buddyWarp_ThresholdRangePathStacked",
       "Name": "Spirit Summon - Distance Threshold for Stuck Spirit",
-      "Description": "Distance [m] that the buddy considers to be clogged with a pass move"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "aiSightRate_morning",
@@ -990,9 +925,9 @@
       "Description": "[Midnight] AI visibility magnification"
     },
     {
-      "Field": "unknown_230",
-      "Name": "",
-      "Description": ""
+      "Field": "respawnPointSearchHeightRate",
+      "Name": "Respawn Point Height Weight",
+      "Description": "When the nearest respawn point to the player is chosen, height differences are multiplied by this before distances are compared (1: plain distance; 0: horizontal distance only)."
     },
     {
       "Field": "aiSightRate_sunloss_light",
@@ -1011,8 +946,8 @@
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_NotSightHide_StealthMode",
-      "Name": "Stealth View Angle Attenuation - Crouch - No Stealth Effect",
-      "Description": "Stealth view angle attenuation factor_ crouching without stealth effect"
+      "Name": "Stealth Sight Angle Cut: Crouching, No Cover",
+      "Description": "Percent the AI's sight angle is reduced against a target that is crouching, not behind cover and not in a stealth area."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_SightHide_NotStealthMode",
@@ -1025,219 +960,199 @@
       "Description": "Stealth visibility angle attenuation _ crouching in stealth ray shielded area"
     },
     {
-      "Field": "unknown_24C",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_NotStealthMode",
+      "Name": "Stealth Sight Angle Cut - Standing, Stealth Zone",
+      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone."
     },
     {
-      "Field": "unknown_24E",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_StealthMode",
+      "Name": "Stealth Sight Angle Cut - Crouching, Stealth Zone",
+      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone."
     },
     {
-      "Field": "unknown_250",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_NotStealthMode",
+      "Name": "Stealth Sight Angle Cut - Standing, Hidden, Zone",
+      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone and behind cover."
     },
     {
-      "Field": "unknown_252",
-      "Name": "",
-      "Description": ""
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_StealthMode",
+      "Name": "Stealth Sight Angle Cut - Crouching, Hidden, Zone",
+      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone and behind cover."
     },
     {
-      "Field": "unknown_254",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Morning_Hour",
+      "Name": "Weather Time Zone Start: Morning - Hour",
+      "Description": "Hour the morning weather time zone starts."
     },
     {
-      "Field": "unknown_258",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Morning_Minute",
+      "Name": "Weather Time Zone Start: Morning - Minute",
+      "Description": "Minute the morning weather time zone starts."
     },
     {
-      "Field": "unknown_25A",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Day_Hour",
+      "Name": "Weather Time Zone Start: Day - Hour",
+      "Description": "Hour the day weather time zone starts."
     },
     {
-      "Field": "unknown_25C",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Day_Minute",
+      "Name": "Weather Time Zone Start: Day - Minute",
+      "Description": "Minute the day weather time zone starts."
     },
     {
-      "Field": "unknown_260",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Evening_Hour",
+      "Name": "Weather Time Zone Start: Evening - Hour",
+      "Description": "Hour the evening weather time zone starts."
     },
     {
-      "Field": "unknown_264",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Evening_Minute",
+      "Name": "Weather Time Zone Start: Evening - Minute",
+      "Description": "Minute the evening weather time zone starts."
     },
     {
-      "Field": "unknown_268",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Night_Hour",
+      "Name": "Weather Time Zone Start: Night - Hour",
+      "Description": "Hour the night weather time zone starts."
     },
     {
-      "Field": "unknown_26C",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_Night_Minute",
+      "Name": "Weather Time Zone Start: Night - Minute",
+      "Description": "Minute the night weather time zone starts."
     },
     {
-      "Field": "unknown_26D",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_DayBreak_Hour",
+      "Name": "Weather Time Zone Start: Daybreak - Hour",
+      "Description": "Hour the daybreak weather time zone starts."
     },
     {
-      "Field": "unknown_26E",
-      "Name": "",
-      "Description": ""
+      "Field": "weatherLotConditionStart_DayBreak_Minute",
+      "Name": "Weather Time Zone Start: Daybreak - Minute",
+      "Description": "Minute the daybreak weather time zone starts."
     },
     {
-      "Field": "unknown_26F",
+      "Field": "weatherLotCondition_reserved",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
-      "Field": "unknown_270",
-      "Name": "",
-      "Description": ""
+      "Field": "pclightScaleChangeStart_Hour",
+      "Name": "Player Light Scale Start - Hour",
+      "Description": "Hour of day the player light scale starts."
     },
     {
-      "Field": "unknown_271",
-      "Name": "",
-      "Description": ""
+      "Field": "pclightScaleChangeStart_Minute",
+      "Name": "Player Light Scale Start - Minute",
+      "Description": "Minute of the hour the player light scale starts."
     },
     {
-      "Field": "unknown_272",
-      "Name": "",
-      "Description": ""
+      "Field": "pclightScaleChangeEnd_Hour",
+      "Name": "Player Light Scale End - Hour",
+      "Description": "Hour of day the player light scale ends."
     },
     {
-      "Field": "unknown_273",
-      "Name": "",
-      "Description": ""
+      "Field": "pclightScaleChangeEnd_Minute",
+      "Name": "Player Light Scale End - Minute",
+      "Description": "Minute of the hour the player light scale ends."
     },
     {
-      "Field": "unknown_274",
-      "Name": "",
-      "Description": ""
+      "Field": "pclightScaleByTimezone",
+      "Name": "Player Light Scale",
+      "Description": "Multiplier on the player's light between Player Light Scale Start Time and End Time."
     },
     {
-      "Field": "unknown_275",
-      "Name": "",
-      "Description": ""
+      "Field": "randomSpawnDistMin",
+      "Name": "Random Spawn Distance Min",
+      "Description": "Minimum distance (m) from the spawn anchor when the game picks a random spawn position on entering a map."
     },
     {
-      "Field": "unknown_276",
-      "Name": "",
-      "Description": ""
+      "Field": "randomSpawnDistMax",
+      "Name": "Random Spawn Distance Max",
+      "Description": "Maximum distance (m) from the spawn anchor when the game picks a random spawn position on entering a map."
     },
     {
-      "Field": "unknown_277",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_278",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_279",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_27A",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_27B",
-      "Name": "",
-      "Description": ""
+      "Field": "homeBonfireParamId",
+      "Name": "Home Site of Grace",
+      "Description": "BonfireWarpParam ID of the home site of grace."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_11",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 11",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_12",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 12",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_13",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 13",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_14",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 14",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_15",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 15",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_16",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 16",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_17",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 17",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_18",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 18",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_19",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 19",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_20",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 20",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_21",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 21",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_22",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 22",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_23",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 23",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_24",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 24",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_25",
       "Name": "Friendly Phantom - Max Reinforcement Coefficient 25",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperRedSign_11",
       "Name": "Hostile Phantom - Max Reinforcement Coefficient 11",
-      "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "machingWeaponLevelUpperRedSign_12",
@@ -1300,9 +1215,24 @@
       "Description": "Maximum weapon enhancement level factor for whether to apply level sync"
     },
     {
-      "Field": "unknown_298",
-      "Name": "",
-      "Description": ""
+      "Field": "machingWeaponLevelUpperRedSign_24",
+      "Name": "Hostile Sync - Weapon Cap at Host +24",
+      "Description": "Highest weapon upgrade a hostile phantom may have without being synced, when the host's highest weapon is +24."
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_25",
+      "Name": "Hostile Sync - Weapon Cap at Host +25",
+      "Description": "Highest weapon upgrade a hostile phantom may have without being synced, when the host's highest weapon is +25."
+    },
+    {
+      "Field": "menuTimezoneStart_Morning_Hour",
+      "Name": "Menu Timezone - Morning Hour",
+      "Description": "Hour the menus start showing the time as Morning."
+    },
+    {
+      "Field": "menuTimezoneStart_Morning_Minute",
+      "Name": "Menu Timezone - Morning Minute",
+      "Description": "Minute of the start time, with the matching Hour field."
     },
     {
       "Field": "menuTimezoneStart_Day1_Hour",
@@ -1345,34 +1275,39 @@
       "Description": "Menu time zone display_night_start time_minute (SEQ22108)"
     },
     {
-      "Field": "unknown_2A4",
-      "Name": "",
-      "Description": ""
+      "Field": "menuTimezoneStart_Midnight_Hour",
+      "Name": "Menu Timezone - Midnight Hour",
+      "Description": "Hour the menus start showing the time as Midnight."
     },
     {
-      "Field": "unknown_2A8",
-      "Name": "",
-      "Description": ""
+      "Field": "menuTimezoneStart_Midnight_Minute",
+      "Name": "Menu Timezone - Midnight Minute",
+      "Description": "Minute of the start time, with the matching Hour field."
     },
     {
-      "Field": "unknown_2AA",
-      "Name": "",
-      "Description": ""
+      "Field": "remotePlayerThreatLvNotify_ThreatLv",
+      "Name": "Network Player Threat Notification - Threat Level",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_2AC",
-      "Name": "",
-      "Description": ""
+      "Field": "remotePlayerThreatLvNotify_NotifyDist",
+      "Name": "Network Player Threat Notification - Notify Distance",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_2B0",
-      "Name": "",
-      "Description": ""
+      "Field": "remotePlayerThreatLvNotify_EndNotifyDist",
+      "Name": "Network Player Threat Notification - Max Notify Distance",
+      "Description": "Distance beyond which a threat notification ends."
+    },
+    {
+      "Field": "worldMapPointDiscoveryExpandRange",
+      "Name": "World Map Point - Discovery Expand Range",
+      "Description": "Metres a map point's own area is grown by to make its discovery area, when the point doesn't set one."
     },
     {
       "Field": "worldMapPointReentryExpandRange",
-      "Name": "World Map Point - Re-entry Expand Range",
-      "Description": "The default extended distance for the map point's entry area. When the participation area overwrite area of the map point is invalid (-1), the participation area is generated by expanding from its own area. Its extended distance"
+      "Name": "World Map Point Re-entry Range",
+      "Description": "Extra range (m) around world map points used when checking whether the player has re-entered them."
     },
     {
       "Field": "remotePlayerThreatLvNotify_NotifyTime",
@@ -1387,87 +1322,102 @@
     {
       "Field": "breakIn_A_rebreakInGoodsId",
       "Name": "Phantom Bloody Finger - Goods ID",
-      "Description": "Tool item ID of re-invasion item given at the time of intrusion Invasion item_Greater system (ID102)"
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "rideJumpoff_SfxId",
       "Name": "Spiritspring SFX ID",
-      "Description": "Big jump to get off _ sky SFXID"
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_2C4",
+      "Field": "rideJumpoff_SfxHeightOffset",
+      "Name": "Spiritspring Jump - SFX Height Offset",
+      "Description": "Height offset of the Spiritspring jump SFX."
+    },
+    {
+      "Field": "rideJumpoff_SpEffectId",
+      "Name": "Spiritspring SpEffect ID (Horse)",
+      "Description": "SpEffect on Torrent during a Spiritspring jump."
+    },
+    {
+      "Field": "rideJumpoff_SpEffectIdPc",
+      "Name": "Spiritspring SpEffect ID (Player)",
+      "Description": "SpEffect on the player during a Spiritspring jump."
+    },
+    {
+      "Field": "unlockExchangeMenuEventFlagId",
+      "Name": "Unlock Exchange Menu - Event Flag ID",
+      "Description": "Event flag that unlocks the Crafting menu."
+    },
+    {
+      "Field": "unlockMessageMenuEventFlagId",
+      "Name": "Unlock Message Menu - Event Flag ID",
+      "Description": "Event flag that unlocks the Message menu."
+    },
+    {
+      "Field": "deathLevelDownNum",
+      "Name": "Levels Lost on Death",
+      "Description": "Levels the player loses on death (never below level 1). The lost levels are stored with the dropped runes."
+    },
+    {
+      "Field": "pad_2C9",
       "Name": "",
       "Description": ""
     },
     {
-      "Field": "unknown_2C8",
-      "Name": "",
-      "Description": ""
+      "Field": "downCountDecayTime",
+      "Name": "Down Count Decay Time",
+      "Description": "Seconds after which the player's down count drops by one; the count picks which Required Revive Progress and Revive Rate Decay level applies."
     },
     {
-      "Field": "unknown_2CA",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_2CC",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainHolderSpEffectId",
+      "Name": "Bloodstain Holder SpEffect",
+      "Description": "SpEffect given to the character that holds a dropped bloodstain's runes; it is removed when the hold ends."
     },
     {
       "Field": "unknown_2D0",
-      "Name": "",
-      "Description": ""
+      "Name": "Alternate Clock Start Hour",
+      "Description": "Hour of a second in-game clock start time set up with the field area. Which mode uses it is not known."
     },
     {
       "Field": "unknown_2D1",
-      "Name": "",
-      "Description": ""
+      "Name": "Alternate Clock Start Minute",
+      "Description": "Minute of that second clock start time."
     },
     {
-      "Field": "unknown_2D2",
-      "Name": "",
-      "Description": ""
+      "Field": "ingameStartHour",
+      "Name": "Clock Start Hour",
+      "Description": "Hour the in-game clock is set to when the field is set up."
     },
     {
-      "Field": "unknown_2D3",
-      "Name": "",
-      "Description": ""
+      "Field": "ingameStartMinute",
+      "Name": "Clock Start Minute",
+      "Description": "Minute the in-game clock is set to when the field is set up."
     },
     {
-      "Field": "unknown_2D4",
-      "Name": "",
-      "Description": ""
+      "Field": "tutorialIngameStartHour",
+      "Name": "Tutorial Clock Start Hour",
+      "Description": "Hour the in-game clock starts at in the tutorial."
     },
     {
-      "Field": "unknown_2D5",
-      "Name": "",
-      "Description": ""
+      "Field": "tutorialIngameStartMinute",
+      "Name": "Tutorial Clock Start Minute",
+      "Description": "Minute the in-game clock starts at in the tutorial."
     },
     {
-      "Field": "unknown_2D6",
-      "Name": "",
-      "Description": ""
+      "Field": "uncontrolledMoveWarningTime",
+      "Name": "Idle Warning Time",
+      "Description": "Seconds of standing idle after which the game warns the player (the idle state itself triggers at the idle limit)."
     },
     {
-      "Field": "unknown_2D7",
-      "Name": "",
-      "Description": ""
+      "Field": "actionButtonHoldTime",
+      "Name": "Action Button Hold Time",
+      "Description": "Seconds the action button must be held to trigger an action-button prompt by holding (used when only one prompt is offered). Negative: holding never triggers it."
     },
     {
-      "Field": "breakInOnce_A_rebreakInGoodsNum",
-      "Name": "Phantom Bloody Finger - Count",
-      "Description": "Number of re-invasion items to be given at the time of intrusion Intrusion item_Greater disposable (ID111)"
-    },
-    {
-      "Field": "breakIn_B_rebreakInGoodsNum",
-      "Name": "Phantom Recusant Finger - Count",
-      "Description": "Number of re-invasion items to be given at the time of invasion Invasion item_Volcano building system (ID112)"
-    },
-    {
-      "Field": "unknown_2DC",
-      "Name": "",
-      "Description": ""
+      "Field": "blockClearBonusDelayTime",
+      "Name": "Area Clear Bonus Delay",
+      "Description": "Seconds before the area-clear bonus is granted."
     },
     {
       "Field": "FlaskRechargeTimer",
@@ -1475,24 +1425,24 @@
       "Description": "The amount of time in seconds it takes to receive an automatic flask recharge, while on expedition and outside of night bosses/Nightlord battles. 0 disables the mechanic."
     },
     {
-      "Field": "unknown_2E4",
-      "Name": "",
-      "Description": ""
+      "Field": "mimicryParamChange_SpEffectId",
+      "Name": "Mimic Parameter Change SpEffect",
+      "Description": "SpEffect used when a mimic character changes its parameters."
     },
     {
-      "Field": "unknown_2E8",
-      "Name": "",
-      "Description": ""
+      "Field": "flaskRechargeDisableEventFlagId",
+      "Name": "Disable Flask Recharge Flag",
+      "Description": "Event flag that, while on, stops flasks recharging over time."
     },
     {
       "Field": "unknown_2EC",
-      "Name": "",
-      "Description": ""
+      "Name": "Flask Recharge Effect",
+      "Description": "Effect played on the player each time the recharge timer restores a flask charge."
     },
     {
       "Field": "unknown_2F0",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "BossArenaNearDeathDuration",
@@ -1506,168 +1456,168 @@
     },
     {
       "Field": "unknown_2FC",
-      "Name": "",
-      "Description": ""
+      "Name": "Revive HP Rate",
+      "Description": "Fraction of maximum HP a downed player gets back when revived."
     },
     {
       "Field": "unknown_300",
-      "Name": "",
-      "Description": ""
+      "Name": "Nearby Player Distance (On)",
+      "Description": "A character counts as near another player once within this distance (m)."
     },
     {
       "Field": "unknown_304",
-      "Name": "",
-      "Description": ""
+      "Name": "Nearby Player Distance (Off)",
+      "Description": "A character stops counting as near another player once beyond this distance (m)."
     },
     {
       "Field": "unknown_308",
-      "Name": "",
-      "Description": ""
+      "Name": "Nearby Player SFX",
+      "Description": "SFX spawned on the character when it comes near another player (-1: none)."
     },
     {
-      "Field": "unknown_30C",
-      "Name": "",
-      "Description": ""
+      "Field": "pcAttackDamageRate",
+      "Name": "Player Attack Damage Rate",
+      "Description": "Multiplier on the damage of every hit dealt by a player character, applied after all other damage factors. Flat damage added to a hit (a charged attack's stored bonus, SpEffect Current Health Attack %) is divided by this value first, so a player's flat bonus arrives unscaled."
     },
     {
-      "Field": "unknown_310",
-      "Name": "",
-      "Description": ""
+      "Field": "npcAttackDamageRate",
+      "Name": "Enemy Attack Damage Rate",
+      "Description": "Multiplier on the damage of every hit dealt by a non-player character (enemies, summons), applied after all other damage factors."
     },
     {
-      "Field": "unknown_314",
-      "Name": "",
-      "Description": ""
+      "Field": "tutorialCharaInitParamId",
+      "Name": "Tutorial Character",
+      "Description": "CharaInitParam ID of the character used in the tutorial."
     },
     {
-      "Field": "unknown_318",
-      "Name": "",
-      "Description": ""
+      "Field": "attachEffectParamIdBase",
+      "Name": "Attach Effect Base ID",
+      "Description": "Base AttachEffectParam ID: the game adds 100 x one index plus a second index from the item's data to pick the effect."
     },
     {
-      "Field": "unknown_31C",
-      "Name": "",
-      "Description": ""
+      "Field": "ultimateChargeRate",
+      "Name": "Ultimate Art Charge Rate",
+      "Description": "Global multiplier on the Ultimate Art gauge an attack earns, applied with the attack's Ultimate Charge Correction (%)."
     },
     {
       "Field": "unknown_320",
-      "Name": "",
-      "Description": ""
+      "Name": "Map Item Hold Release Distance",
+      "Description": "Map items on the item manager's hold list (skipped when the items near the player are gathered) leave the list once the player is at least this far (m) from them. Which items are put on the list is not known."
     },
     {
       "Field": "unknown_324",
-      "Name": "",
-      "Description": ""
+      "Name": "Model Placement Offset 1 X",
+      "Description": "Horizontal offset (m) of the first of two placements made by one character-model routine; the next field is its other axis. Its use is not known."
     },
     {
       "Field": "unknown_328",
-      "Name": "",
-      "Description": ""
+      "Name": "Model Placement Offset 1 Z",
+      "Description": "Second axis of Model Placement Offset 1."
     },
     {
       "Field": "unknown_32C",
-      "Name": "",
-      "Description": ""
+      "Name": "Model Placement Offset 2 X",
+      "Description": "As Model Placement Offset 1 X, for the second placement."
     },
     {
       "Field": "unknown_330",
-      "Name": "",
-      "Description": ""
+      "Name": "Model Placement Offset 2 Z",
+      "Description": "Second axis of Model Placement Offset 2."
     },
     {
       "Field": "unknown_334",
-      "Name": "",
-      "Description": ""
+      "Name": "Physics Contact Timeout",
+      "Description": "Seconds a character's physics contact condition (checked on its collision capsule's contacts) must persist before its physics module switches its movement handling; the timer restarts whenever the condition ends. The condition and handling are not known."
     },
     {
       "Field": "unknown_338",
-      "Name": "",
-      "Description": ""
+      "Name": "Turn Speed Override",
+      "Description": "Turn speed (degrees per second) a character uses instead of its normal turn speed while one of its modules is in a particular state. Which state is not known."
     },
     {
-      "Field": "unknown_33C",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveTurnSpeed",
+      "Name": "Bird Flight Turn Speed",
+      "Description": "Turn speed (degrees per second) while riding a spectral bird."
     },
     {
-      "Field": "unknown_340",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveSpeedRateMax",
+      "Name": "Bird Flight Speed Rate Max",
+      "Description": "Maximum speed multiplier a spectral bird ramps up to."
     },
     {
-      "Field": "unknown_344",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveTiltMax",
+      "Name": "Bird Flight Steer Max",
+      "Description": "Maximum steering offset per axis at full stick input while riding a spectral bird."
     },
     {
-      "Field": "unknown_348",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveRangeHalfWidth",
+      "Name": "Bird Flight Range Half-width",
+      "Description": "Half-width (m) of the corridor a spectral bird may fly in around its route."
     },
     {
-      "Field": "unknown_34C",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveRangeHalfHeight",
+      "Name": "Bird Flight Range Half-height",
+      "Description": "Half-height (m) of the corridor a spectral bird may fly in around its route."
     },
     {
-      "Field": "unknown_350",
-      "Name": "",
-      "Description": ""
+      "Field": "dlcRideJumpRegionDefaultSfxId",
+      "Name": "DLC Ride Jump Region Default SFX",
+      "Description": "SFX a DLC Ride Jump map region shows while it is enabled, when the region's own SFX ID is below 0. Below 0: none."
     },
     {
-      "Field": "unknown_354",
-      "Name": "",
-      "Description": ""
+      "Field": "dlcRideJumpRegionDefaultDisabledSfxId",
+      "Name": "DLC Ride Jump Region Default Disabled SFX",
+      "Description": "SFX a DLC Ride Jump map region shows while it is disabled, when the region's own Disabled SFX ID is below 0. Below 0: none."
     },
     {
-      "Field": "unknown_358",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureAltSearchRadius",
+      "Name": "Rune Capture Search Radius (Flag On)",
+      "Description": "While the alternate flag is on: radius (m) around the dropped runes within which an enemy is picked to carry them."
     },
     {
-      "Field": "unknown_35C",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureAltHeightUpper",
+      "Name": "Rune Capture Height Upper (Flag On)",
+      "Description": "While the alternate flag is on: height limit (m) above the dropped runes for that search."
     },
     {
-      "Field": "unknown_360",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureAltHeightLower",
+      "Name": "Rune Capture Height Lower (Flag On)",
+      "Description": "While the alternate flag is on: height offset (m, negative is below) of the bottom of that search."
     },
     {
-      "Field": "unknown_364",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureAltEventFlagId",
+      "Name": "Rune Capture Alternate Flag",
+      "Description": "Event flag that switches the dropped-rune capture search to the Flag On values (0: always use the normal values)."
     },
     {
       "Field": "unknown_368",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_36C",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_370",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_374",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_378",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_37C",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "RequiredReviveProgress_Level1",
@@ -1700,179 +1650,134 @@
       "Description": "Similar to above, for nearDeathSeverityLevel greater than 2."
     },
     {
-      "Field": "unknown_398",
-      "Name": "",
-      "Description": ""
+      "Field": "pinFocusScreenRadius",
+      "Name": "Pin Focus Screen Radius",
+      "Description": "A placed map pin whose on-screen marker lies within this distance (pixels, on a 1920×1080 screen) of the screen centre counts as looked at; the nearest such pin is the one focused."
     },
     {
       "Field": "unknown_39C",
-      "Name": "",
-      "Description": ""
+      "Name": "HUD Element Display Time",
+      "Description": "Seconds a HUD element stays before it advances or hides."
     },
     {
-      "Field": "unknown_3A0",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveRangeMargin",
+      "Name": "Bird Flight Range Margin",
+      "Description": "Inset (m) from the corridor edges used for the hard limit."
     },
     {
-      "Field": "unknown_3A4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3A6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3A8",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3AA",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3AC",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3AE",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3B0",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3B4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3B8",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3BC",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_3C0",
-      "Name": "",
-      "Description": ""
+      "Field": "defaultPlayerName",
+      "Name": "Default Player Name",
+      "Description": "Default player name, a 16-character UTF-16 text."
     },
     {
       "Field": "unknown_3C4",
-      "Name": "",
-      "Description": ""
+      "Name": "Unknown",
+      "Description": "Appears unused by the game."
     },
     {
-      "Field": "unknown_3C8",
-      "Name": "",
-      "Description": ""
+      "Field": "unknown_3C6",
+      "Name": "Character Sort Distance",
+      "Description": "A distance in metres compared with characters' distances when the game sorts the characters around the player."
     },
     {
-      "Field": "unknown_3CC",
-      "Name": "",
-      "Description": ""
+      "Field": "relicSellPrice_1Effect",
+      "Name": "Relic Sell Price: 1 Effect",
+      "Description": "Sell price of a relic with one effect (Deep relics use their own values)."
     },
     {
-      "Field": "unknown_3D0",
-      "Name": "",
-      "Description": ""
+      "Field": "relicSellPrice_2Effect",
+      "Name": "Relic Sell Price: 2 Effects",
+      "Description": "Sell price of a relic with two effects."
     },
     {
-      "Field": "unknown_3D4",
-      "Name": "",
-      "Description": ""
+      "Field": "relicSellPrice_3Effect",
+      "Name": "Relic Sell Price: 3 Effects",
+      "Description": "Sell price of a relic with three effects."
     },
     {
-      "Field": "unknown_3D8",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveLookAheadDist",
+      "Name": "Bird Flight Look-ahead Distance",
+      "Description": "Distance (m) ahead of the bird along its direction used as the target point."
     },
     {
-      "Field": "unknown_3DC",
-      "Name": "",
-      "Description": ""
+      "Field": "birdRouteCornerBlendDist1",
+      "Name": "Bird Route Corner Blend Distance 1",
+      "Description": "Spectral bird route: length (m) of the curved part at one end of each segment between two route points; with Corner Blend Distance 2 it is scaled down to fit when the two add up to more than the segment."
     },
     {
-      "Field": "unknown_3E0",
-      "Name": "",
-      "Description": ""
+      "Field": "birdRouteCornerBlendDist2",
+      "Name": "Bird Route Corner Blend Distance 2",
+      "Description": "As Bird Route Corner Blend Distance 1, for the other end of the segment."
     },
     {
-      "Field": "unknown_3E4",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveTiltSpeed",
+      "Name": "Bird Flight Steer Speed",
+      "Description": "How fast (per second) the steering offset moves towards its target."
     },
     {
-      "Field": "unknown_3E8",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveSpeedRateGain",
+      "Name": "Bird Flight Speed Rate Gain",
+      "Description": "How fast (per second) the bird's speed multiplier ramps up towards its maximum."
     },
     {
-      "Field": "unknown_3EC",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveSpeedRateDelay",
+      "Name": "Bird Flight Speed Ramp Delay",
+      "Description": "Seconds before the bird's speed ramp starts."
     },
     {
-      "Field": "unknown_3F0",
-      "Name": "",
-      "Description": ""
+      "Field": "itemDropScatterDistMin",
+      "Name": "Item Drop Scatter Distance Min",
+      "Description": "Minimum distance (m) from the source at which a dropped item lands."
     },
     {
-      "Field": "unknown_3F4",
-      "Name": "",
-      "Description": ""
+      "Field": "itemDropScatterDistMax",
+      "Name": "Item Drop Scatter Distance Max",
+      "Description": "Maximum distance (m) from the source at which a dropped item lands."
     },
     {
-      "Field": "unknown_3F8",
-      "Name": "",
-      "Description": ""
+      "Field": "itemDropScatterAngle",
+      "Name": "Item Drop Scatter Angle",
+      "Description": "Dropped items land within this many degrees either side of the source's facing."
     },
     {
-      "Field": "unknown_3FC",
-      "Name": "",
-      "Description": ""
+      "Field": "itemDropArcHeight",
+      "Name": "Item Drop Arc Height",
+      "Description": "Peak height (m) of a dropped item's flight arc."
     },
     {
-      "Field": "unknown_400",
-      "Name": "",
-      "Description": ""
+      "Field": "itemDropFlightTime",
+      "Name": "Item Drop Flight Time",
+      "Description": "Seconds a dropped item takes to fly to where it lands."
     },
     {
-      "Field": "unknown_404",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureSearchRadius",
+      "Name": "Rune Capture Search Radius",
+      "Description": "Radius (m) around a dead player's dropped runes within which an enemy is picked to carry them."
     },
     {
-      "Field": "unknown_408",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureHeightUpper",
+      "Name": "Rune Capture Height Upper",
+      "Description": "Height limit (m) above the dropped runes for that search."
     },
     {
-      "Field": "rewardBaseAmount1",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodStainCaptureHeightLower",
+      "Name": "Rune Capture Height Lower",
+      "Description": "Height offset (m, negative is below) of the bottom of that search."
     },
     {
-      "Field": "rewardBaseAmount2",
-      "Name": "",
-      "Description": ""
+      "Field": "reviveRateSmallParty_Level1",
+      "Name": "Revive Rate (Under 3 Players): Death Severity 1",
+      "Description": "Multiplier on the revive progress each hit on a downed ally adds while the party has fewer than three players, when the downed player's near death severity level is 1."
     },
     {
-      "Field": "rewardBaseAmount3",
-      "Name": "",
-      "Description": ""
+      "Field": "reviveRateSmallParty_Level2",
+      "Name": "Revive Rate (Under 3 Players): Death Severity 2",
+      "Description": "Same as Revive Rate (Under 3 Players): Death Severity 1, for near death severity level 2."
+    },
+    {
+      "Field": "reviveRateSmallParty_Level3",
+      "Name": "Revive Rate (Under 3 Players): Death Severity 3",
+      "Description": "Same as Revive Rate (Under 3 Players): Death Severity 1, for near death severity level 3 or higher."
     },
     {
       "Field": "rewardBaseAmount4",
@@ -1941,23 +1846,23 @@
     },
     {
       "Field": "unknown_44C",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_450",
-      "Name": "",
-      "Description": ""
+      "Name": "AI Targeting State Grace Time",
+      "Description": "Seconds an AI character's check stays true after its targeting system enters a particular state; the countdown runs only while that state holds. Which state and check are not known."
     },
     {
-      "Field": "unknown_454",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveRangeEdgeHeight",
+      "Name": "Bird Flight Edge Zone Height",
+      "Description": "Depth (m) of the vertical edge zone in which the bird is pushed back towards the route."
     },
     {
-      "Field": "unknown_458",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveRangeEdgeWidth",
+      "Name": "Bird Flight Edge Zone Width",
+      "Description": "Depth (m) of the horizontal edge zone in which the bird is pushed back towards the route."
     },
     {
       "Field": "newArrivalMarkFlag",
@@ -1965,14 +1870,14 @@
       "Description": ""
     },
     {
-      "Field": "unknown_460",
-      "Name": "",
-      "Description": ""
+      "Field": "eventWarpFadeOutTimeLong",
+      "Name": "Event Warp Fade-out Time (Long)",
+      "Description": "Fade-out duration (s) of the long event warp."
     },
     {
-      "Field": "unknown_464",
-      "Name": "",
-      "Description": ""
+      "Field": "eventWarpFadeInTimeLong",
+      "Name": "Event Warp Fade-in Time (Long)",
+      "Description": "Fade-in duration (s) of the long event warp."
     },
     {
       "Field": "nightTimeFlag",
@@ -1980,24 +1885,24 @@
       "Description": ""
     },
     {
-      "Field": "unknown_46C",
-      "Name": "",
-      "Description": ""
+      "Field": "birdMoveTurnSpeedAlt",
+      "Name": "Bird Flight Turn Speed (Alternate)",
+      "Description": "Turn speed (degrees per second) while riding a spectral bird in the alternate flight state."
     },
     {
-      "Field": "rewardMultiplierSuperTargetBoss0",
-      "Name": "",
-      "Description": ""
+      "Field": "deepRelicSellPrice_1Effect",
+      "Name": "Deep Relic Sell Price: 1 Effect",
+      "Description": "Sell price of a Deep relic with one effect."
     },
     {
-      "Field": "rewardMultiplierSuperTargetBoss1",
-      "Name": "",
-      "Description": ""
+      "Field": "deepRelicSellPrice_2Effect",
+      "Name": "Deep Relic Sell Price: 2 Effects",
+      "Description": "Sell price of a Deep relic with two effects."
     },
     {
-      "Field": "rewardMultiplierSuperTargetBoss2",
-      "Name": "",
-      "Description": ""
+      "Field": "deepRelicSellPrice_3Effect",
+      "Name": "Deep Relic Sell Price: 3 Effects",
+      "Description": "Sell price of a Deep relic with three effects."
     },
     {
       "Field": "rewardMultiplierSuperTargetBoss3",
@@ -2020,19 +1925,19 @@
       "Description": ""
     },
     {
-      "Field": "unknown_48C",
-      "Name": "",
-      "Description": ""
+      "Field": "eventWarpFadeOutTime",
+      "Name": "Event Warp Fade-out Time",
+      "Description": "Fade-out duration (s) of the event warp."
     },
     {
-      "Field": "unknown_490",
-      "Name": "",
-      "Description": ""
+      "Field": "eventWarpFadeWaitTime",
+      "Name": "Event Warp Fade Wait Time",
+      "Description": "Seconds the event warp waits before it continues."
     },
     {
-      "Field": "unknown_494",
-      "Name": "",
-      "Description": ""
+      "Field": "eventWarpFadeInTime",
+      "Name": "Event Warp Fade-in Time",
+      "Description": "Fade-in duration (s) of the event warp."
     },
     {
       "Field": "specialRewardFirstTime",

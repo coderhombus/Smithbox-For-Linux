@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
 using System.Xml.Serialization;
-using static SoulsFormats.MSBE.Region;
 
 namespace SoulsFormats
 {
@@ -23,32 +22,32 @@ namespace SoulsFormats
             Connection = 21,
             PatrolRoute22 = 22,
             BuddySummonPoint = 26,
-            DisableTumbleweed = 27,
-            MufflingBox = 28,
-            MufflingPortal = 29,
+            RollingObjectOverride = 27,
+            OcclusionBox = 28,
+            OcclusionPortal = 29,
             SoundRegion = 30,
             MufflingPlane = 31,
             PatrolRoute = 32,
-            MapPoint = 33,
-            WeatherOverride = 35,
+            WorldMapPoint = 33,
+            WeatherLotRegion = 35,
             AutoDrawGroupPoint = 36,
-            GroupDefeatReward = 37,
-            MapPointDiscoveryOverride = 38,
-            MapPointParticipationOverride = 39,
+            GroupPlacementPoint = 37,
+            WorldMapDiscoveryPoint = 38,
+            WorldMapReentryPoint = 39,
             Hitset = 40,
-            FastTravelRestriction = 41,
+            FastTravelOverride = 41,
             WeatherCreateAssetPoint = 42,
-            PlayArea = 43,
+            PlayRegion = 43,
             EnvironmentMapOutput = 44,
-            MountJump = 46,
-            Dummy = 48,
+            RideJump = 46,
+            SoundDummy = 48,
             FallPreventionRemoval = 49,
             NavmeshCutting = 50,
-            MapNameOverride = 51,
-            MountJumpFall = 52,
-            HorseRideOverride = 53,
-            LockedMountJump = 54,
-            LockedMountJumpFall = 55,
+            MapPlaceNameOverride = 51,
+            RideJumpoff = 52,
+            DisableHorseOverride = 53,
+            DlcRideJump = 54,
+            DlcRideJumpoff = 55,
             Other = 0xFFFFFFFF,
         }
 
@@ -118,19 +117,19 @@ namespace SoulsFormats
             public List<Region.BuddySummonPoint> BuddySummonPoints { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Regions that change which RollingObjLotParam row rolling objects spawn from.
             /// </summary>
-            public List<Region.DisableTumbleweed> DisableTumbleweeds { get; set; }
+            public List<Region.RollingObjectOverride> RollingObjectOverrides { get; set; }
 
             /// <summary>
             /// Areas where sound is muffled.
             /// </summary>
-            public List<Region.MufflingBox> MufflingBoxes { get; set; }
+            public List<Region.OcclusionBox> OcclusionBoxes { get; set; }
 
             /// <summary>
             /// Entrances to muffling boxes.
             /// </summary>
-            public List<Region.MufflingPortal> MufflingPortals { get; set; }
+            public List<Region.OcclusionPortal> OcclusionPortals { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -150,12 +149,12 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MapPoint> MapPoints { get; set; }
+            public List<Region.WorldMapPoint> WorldMapPoints { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.WeatherOverride> WeatherOverrides { get; set; }
+            public List<Region.WeatherLotRegion> WeatherLotRegions { get; set; }
 
 
             /// <summary>
@@ -166,17 +165,17 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.GroupDefeatReward> GroupDefeatRewards { get; set; }
+            public List<Region.GroupPlacementPoint> GroupPlacementPoints { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MapPointDiscoveryOverride> MapPointDiscoveryOverrides { get; set; }
+            public List<Region.WorldMapDiscoveryPoint> WorldMapDiscoveryPoints { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MapPointParticipationOverride> MapPointParticipationOverrides { get; set; }
+            public List<Region.WorldMapReentryPoint> WorldMapReentryPoints { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -186,7 +185,7 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.FastTravelRestriction> FastTravelRestriction { get; set; }
+            public List<Region.FastTravelOverride> FastTravelOverrides { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -196,7 +195,7 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.PlayArea> PlayAreas { get; set; }
+            public List<Region.PlayRegion> PlayRegions { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -206,12 +205,12 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MountJump> MountJumps { get; set; }
+            public List<Region.RideJump> RideJumps { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.Dummy> Dummies { get; set; }
+            public List<Region.SoundDummy> SoundDummies { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -226,27 +225,27 @@ namespace SoulsFormats
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MapNameOverride> MapNameOverrides { get; set; }
+            public List<Region.MapPlaceNameOverride> MapPlaceNameOverrides { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.MountJumpFall> MountJumpFalls { get; set; }
+            public List<Region.RideJumpoff> RideJumpoffs { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.HorseRideOverride> HorseRideOverrides { get; set; }
+            public List<Region.DisableHorseOverride> DisableHorseOverrides { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.LockedMountJump> LockedMountJumps { get; set; }
+            public List<Region.DlcRideJump> DlcRideJumps { get; set; }
 
             /// <summary>
             /// Unknown.
             /// </summary>
-            public List<Region.LockedMountJumpFall> LockedMountJumpFalls { get; set; }
+            public List<Region.DlcRideJumpoff> DlcRideJumpoffs { get; set; }
 
             /// <summary>
             /// Most likely a dumping ground for unused regions.
@@ -270,32 +269,32 @@ namespace SoulsFormats
                 Connections = new List<Region.Connection>();
                 PatrolRoute22s = new List<Region.PatrolRoute22>();
                 BuddySummonPoints = new List<Region.BuddySummonPoint>();
-                DisableTumbleweeds = new List<Region.DisableTumbleweed>();
-                MufflingBoxes = new List<Region.MufflingBox>();
-                MufflingPortals = new List<Region.MufflingPortal>();
+                RollingObjectOverrides = new List<Region.RollingObjectOverride>();
+                OcclusionBoxes = new List<Region.OcclusionBox>();
+                OcclusionPortals = new List<Region.OcclusionPortal>();
                 SoundRegions = new List<Region.SoundRegion>();
                 MufflingPlanes = new List<Region.MufflingPlane>();
                 PatrolRoutes = new List<Region.PatrolRoute>();
-                MapPoints = new List<Region.MapPoint>();
-                WeatherOverrides = new List<Region.WeatherOverride>();
+                WorldMapPoints = new List<Region.WorldMapPoint>();
+                WeatherLotRegions = new List<Region.WeatherLotRegion>();
                 AutoDrawGroupPoints = new List<Region.AutoDrawGroupPoint>();
-                GroupDefeatRewards = new List<Region.GroupDefeatReward>();
-                MapPointDiscoveryOverrides = new List<Region.MapPointDiscoveryOverride>();
-                MapPointParticipationOverrides = new List<Region.MapPointParticipationOverride>();
+                GroupPlacementPoints = new List<Region.GroupPlacementPoint>();
+                WorldMapDiscoveryPoints = new List<Region.WorldMapDiscoveryPoint>();
+                WorldMapReentryPoints = new List<Region.WorldMapReentryPoint>();
                 Hitsets = new List<Region.Hitset>();
-                FastTravelRestriction = new List<Region.FastTravelRestriction>();
+                FastTravelOverrides = new List<Region.FastTravelOverride>();
                 WeatherCreateAssetPoints = new List<Region.WeatherCreateAssetPoint>();
-                PlayAreas = new List<Region.PlayArea>();
+                PlayRegions = new List<Region.PlayRegion>();
                 EnvironmentMapOutputs = new List<Region.EnvironmentMapOutput>();
-                MountJumps = new List<Region.MountJump>();
-                Dummies = new List<Region.Dummy>();
+                RideJumps = new List<Region.RideJump>();
+                SoundDummies = new List<Region.SoundDummy>();
                 FallPreventionRemovals = new List<Region.FallPreventionRemoval>();
                 NavmeshCuttings = new List<Region.NavmeshCutting>();
-                MapNameOverrides = new List<Region.MapNameOverride>();
-                MountJumpFalls = new List<Region.MountJumpFall>();
-                HorseRideOverrides = new List<Region.HorseRideOverride>();
-                LockedMountJumps = new List<Region.LockedMountJump>();
-                LockedMountJumpFalls = new List<Region.LockedMountJumpFall>();
+                MapPlaceNameOverrides = new List<Region.MapPlaceNameOverride>();
+                RideJumpoffs = new List<Region.RideJumpoff>();
+                DisableHorseOverrides = new List<Region.DisableHorseOverride>();
+                DlcRideJumps = new List<Region.DlcRideJump>();
+                DlcRideJumpoffs = new List<Region.DlcRideJumpoff>();
                 Others = new List<Region.Other>();
             }
 
@@ -318,32 +317,32 @@ namespace SoulsFormats
                     case Region.Connection r: Connections.Add(r); break;
                     case Region.PatrolRoute22 r: PatrolRoute22s.Add(r); break;
                     case Region.BuddySummonPoint r: BuddySummonPoints.Add(r); break;
-                    case Region.MufflingBox r: MufflingBoxes.Add(r); break;
-                    case Region.MufflingPortal r: MufflingPortals.Add(r); break;
+                    case Region.OcclusionBox r: OcclusionBoxes.Add(r); break;
+                    case Region.OcclusionPortal r: OcclusionPortals.Add(r); break;
                     case Region.SoundRegion r: SoundRegions.Add(r); break;
                     case Region.MufflingPlane r: MufflingPlanes.Add(r); break;
                     case Region.PatrolRoute r: PatrolRoutes.Add(r); break;
-                    case Region.MapPoint r: MapPoints.Add(r); break;
-                    case Region.WeatherOverride r: WeatherOverrides.Add(r); break;
+                    case Region.WorldMapPoint r: WorldMapPoints.Add(r); break;
+                    case Region.WeatherLotRegion r: WeatherLotRegions.Add(r); break;
                     case Region.AutoDrawGroupPoint r: AutoDrawGroupPoints.Add(r); break;
-                    case Region.GroupDefeatReward r: GroupDefeatRewards.Add(r); break;
-                    case Region.MapPointDiscoveryOverride r: MapPointDiscoveryOverrides.Add(r); break;
-                    case Region.MapPointParticipationOverride r: MapPointParticipationOverrides.Add(r); break;
+                    case Region.GroupPlacementPoint r: GroupPlacementPoints.Add(r); break;
+                    case Region.WorldMapDiscoveryPoint r: WorldMapDiscoveryPoints.Add(r); break;
+                    case Region.WorldMapReentryPoint r: WorldMapReentryPoints.Add(r); break;
                     case Region.Hitset r: Hitsets.Add(r); break;
-                    case Region.FastTravelRestriction r: FastTravelRestriction.Add(r); break;
+                    case Region.FastTravelOverride r: FastTravelOverrides.Add(r); break;
                     case Region.WeatherCreateAssetPoint r: WeatherCreateAssetPoints.Add(r); break;
-                    case Region.PlayArea r: PlayAreas.Add(r); break;
+                    case Region.PlayRegion r: PlayRegions.Add(r); break;
                     case Region.EnvironmentMapOutput r: EnvironmentMapOutputs.Add(r); break;
-                    case Region.MountJump r: MountJumps.Add(r); break;
-                    case Region.Dummy r: Dummies.Add(r); break;
+                    case Region.RideJump r: RideJumps.Add(r); break;
+                    case Region.SoundDummy r: SoundDummies.Add(r); break;
                     case Region.FallPreventionRemoval r: FallPreventionRemovals.Add(r); break;
                     case Region.NavmeshCutting r: NavmeshCuttings.Add(r); break;
-                    case Region.MapNameOverride r: MapNameOverrides.Add(r); break;
-                    case Region.MountJumpFall r: MountJumpFalls.Add(r); break;
-                    case Region.HorseRideOverride r: HorseRideOverrides.Add(r); break;
-                    case Region.LockedMountJump r: LockedMountJumps.Add(r); break;
-                    case Region.LockedMountJumpFall r: LockedMountJumpFalls.Add(r); break;
-                    case Region.DisableTumbleweed r: DisableTumbleweeds.Add(r); break;
+                    case Region.MapPlaceNameOverride r: MapPlaceNameOverrides.Add(r); break;
+                    case Region.RideJumpoff r: RideJumpoffs.Add(r); break;
+                    case Region.DisableHorseOverride r: DisableHorseOverrides.Add(r); break;
+                    case Region.DlcRideJump r: DlcRideJumps.Add(r); break;
+                    case Region.DlcRideJumpoff r: DlcRideJumpoffs.Add(r); break;
+                    case Region.RollingObjectOverride r: RollingObjectOverrides.Add(r); break;
                     case Region.Other r: Others.Add(r); break;
 
                     default:
@@ -361,13 +360,13 @@ namespace SoulsFormats
                 return SFUtil.ConcatAll<Region>(
                     InvasionPoints, EnvironmentMapPoints, Sounds, SFX, WindSFX,
                     SpawnPoints, Messages, EnvironmentMapEffectBoxes, WindAreas,
-                    Connections, PatrolRoute22s, BuddySummonPoints, DisableTumbleweeds, MufflingBoxes,
-                    MufflingPortals, SoundRegions, MufflingPlanes, PatrolRoutes,
-                    MapPoints, WeatherOverrides, AutoDrawGroupPoints, GroupDefeatRewards,
-                    MapPointDiscoveryOverrides, MapPointParticipationOverrides, Hitsets,
-                    FastTravelRestriction, WeatherCreateAssetPoints, PlayAreas, EnvironmentMapOutputs,
-                    MountJumps, Dummies, FallPreventionRemovals, NavmeshCuttings, MapNameOverrides,
-                    MountJumpFalls, HorseRideOverrides, LockedMountJumps, LockedMountJumpFalls, Others);
+                    Connections, PatrolRoute22s, BuddySummonPoints, RollingObjectOverrides, OcclusionBoxes,
+                    OcclusionPortals, SoundRegions, MufflingPlanes, PatrolRoutes,
+                    WorldMapPoints, WeatherLotRegions, AutoDrawGroupPoints, GroupPlacementPoints,
+                    WorldMapDiscoveryPoints, WorldMapReentryPoints, Hitsets,
+                    FastTravelOverrides, WeatherCreateAssetPoints, PlayRegions, EnvironmentMapOutputs,
+                    RideJumps, SoundDummies, FallPreventionRemovals, NavmeshCuttings, MapPlaceNameOverrides,
+                    RideJumpoffs, DisableHorseOverrides, DlcRideJumps, DlcRideJumpoffs, Others);
             }
             IReadOnlyList<IMsbRegion> IMsbParam<IMsbRegion>.GetEntries() => GetEntries();
 
@@ -412,14 +411,14 @@ namespace SoulsFormats
                     case RegionType.BuddySummonPoint:
                         return BuddySummonPoints.EchoAdd(new Region.BuddySummonPoint(br));
 
-                    case RegionType.DisableTumbleweed:
-                        return DisableTumbleweeds.EchoAdd(new Region.DisableTumbleweed(br));
+                    case RegionType.RollingObjectOverride:
+                        return RollingObjectOverrides.EchoAdd(new Region.RollingObjectOverride(br));
 
-                    case RegionType.MufflingBox:
-                        return MufflingBoxes.EchoAdd(new Region.MufflingBox(br));
+                    case RegionType.OcclusionBox:
+                        return OcclusionBoxes.EchoAdd(new Region.OcclusionBox(br));
 
-                    case RegionType.MufflingPortal:
-                        return MufflingPortals.EchoAdd(new Region.MufflingPortal(br));
+                    case RegionType.OcclusionPortal:
+                        return OcclusionPortals.EchoAdd(new Region.OcclusionPortal(br));
 
                     case RegionType.SoundRegion:
                         return SoundRegions.EchoAdd(new Region.SoundRegion(br));
@@ -430,44 +429,44 @@ namespace SoulsFormats
                     case RegionType.PatrolRoute:
                         return PatrolRoutes.EchoAdd(new Region.PatrolRoute(br));
 
-                    case RegionType.MapPoint:
-                        return MapPoints.EchoAdd(new Region.MapPoint(br));
+                    case RegionType.WorldMapPoint:
+                        return WorldMapPoints.EchoAdd(new Region.WorldMapPoint(br));
 
-                    case RegionType.WeatherOverride:
-                        return WeatherOverrides.EchoAdd(new Region.WeatherOverride(br));
+                    case RegionType.WeatherLotRegion:
+                        return WeatherLotRegions.EchoAdd(new Region.WeatherLotRegion(br));
 
                     case RegionType.AutoDrawGroupPoint:
                         return AutoDrawGroupPoints.EchoAdd(new Region.AutoDrawGroupPoint(br));
 
-                    case RegionType.GroupDefeatReward:
-                        return GroupDefeatRewards.EchoAdd(new Region.GroupDefeatReward(br));
+                    case RegionType.GroupPlacementPoint:
+                        return GroupPlacementPoints.EchoAdd(new Region.GroupPlacementPoint(br));
 
-                    case RegionType.MapPointDiscoveryOverride:
-                        return MapPointDiscoveryOverrides.EchoAdd(new Region.MapPointDiscoveryOverride(br));
+                    case RegionType.WorldMapDiscoveryPoint:
+                        return WorldMapDiscoveryPoints.EchoAdd(new Region.WorldMapDiscoveryPoint(br));
 
-                    case RegionType.MapPointParticipationOverride:
-                        return MapPointParticipationOverrides.EchoAdd(new Region.MapPointParticipationOverride(br));
+                    case RegionType.WorldMapReentryPoint:
+                        return WorldMapReentryPoints.EchoAdd(new Region.WorldMapReentryPoint(br));
 
                     case RegionType.Hitset:
                         return Hitsets.EchoAdd(new Region.Hitset(br));
 
-                    case RegionType.FastTravelRestriction:
-                        return FastTravelRestriction.EchoAdd(new Region.FastTravelRestriction(br));
+                    case RegionType.FastTravelOverride:
+                        return FastTravelOverrides.EchoAdd(new Region.FastTravelOverride(br));
 
                     case RegionType.WeatherCreateAssetPoint:
                         return WeatherCreateAssetPoints.EchoAdd(new Region.WeatherCreateAssetPoint(br));
 
-                    case RegionType.PlayArea:
-                        return PlayAreas.EchoAdd(new Region.PlayArea(br));
+                    case RegionType.PlayRegion:
+                        return PlayRegions.EchoAdd(new Region.PlayRegion(br));
 
                     case RegionType.EnvironmentMapOutput:
                         return EnvironmentMapOutputs.EchoAdd(new Region.EnvironmentMapOutput(br));
 
-                    case RegionType.MountJump:
-                        return MountJumps.EchoAdd(new Region.MountJump(br));
+                    case RegionType.RideJump:
+                        return RideJumps.EchoAdd(new Region.RideJump(br));
 
-                    case RegionType.Dummy:
-                        return Dummies.EchoAdd(new Region.Dummy(br));
+                    case RegionType.SoundDummy:
+                        return SoundDummies.EchoAdd(new Region.SoundDummy(br));
 
                     case RegionType.FallPreventionRemoval:
                         return FallPreventionRemovals.EchoAdd(new Region.FallPreventionRemoval(br));
@@ -475,20 +474,20 @@ namespace SoulsFormats
                     case RegionType.NavmeshCutting:
                         return NavmeshCuttings.EchoAdd(new Region.NavmeshCutting(br));
 
-                    case RegionType.MapNameOverride:
-                        return MapNameOverrides.EchoAdd(new Region.MapNameOverride(br));
+                    case RegionType.MapPlaceNameOverride:
+                        return MapPlaceNameOverrides.EchoAdd(new Region.MapPlaceNameOverride(br));
 
-                    case RegionType.MountJumpFall:
-                        return MountJumpFalls.EchoAdd(new Region.MountJumpFall(br));
+                    case RegionType.RideJumpoff:
+                        return RideJumpoffs.EchoAdd(new Region.RideJumpoff(br));
 
-                    case RegionType.HorseRideOverride:
-                        return HorseRideOverrides.EchoAdd(new Region.HorseRideOverride(br));
+                    case RegionType.DisableHorseOverride:
+                        return DisableHorseOverrides.EchoAdd(new Region.DisableHorseOverride(br));
 
-                    case RegionType.LockedMountJump:
-                        return LockedMountJumps.EchoAdd(new Region.LockedMountJump(br));
+                    case RegionType.DlcRideJump:
+                        return DlcRideJumps.EchoAdd(new Region.DlcRideJump(br));
 
-                    case RegionType.LockedMountJumpFall:
-                        return LockedMountJumpFalls.EchoAdd(new Region.LockedMountJumpFall(br));
+                    case RegionType.DlcRideJumpoff:
+                        return DlcRideJumpoffs.EchoAdd(new Region.DlcRideJumpoff(br));
 
                     case RegionType.Other:
                         return Others.EchoAdd(new Region.Other(br));
@@ -558,9 +557,24 @@ namespace SoulsFormats
             public int MapID { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. The game reads it as a byte.
             /// </summary>
-            public int UnkS04 { get; set; }
+            public byte UnkS04 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS05 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS06 { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkS07 { get; set; }
 
             /// <summary>
             /// Unknown.
@@ -679,7 +693,10 @@ namespace SoulsFormats
                 // Unk4
                 br.Position = start + unkOffset4;
                 MapID = br.ReadInt32();
-                UnkS04 = br.ReadInt32();
+                UnkS04 = br.ReadByte();
+                UnkS05 = br.ReadByte();
+                UnkS06 = br.ReadByte();
+                UnkS07 = br.ReadByte();
                 br.AssertInt32(0);
                 UnkS0C = br.ReadInt32();
                 br.AssertInt32(0);
@@ -743,7 +760,8 @@ namespace SoulsFormats
                 bw.WriteByte(0);
                 bw.WriteInt32(0);
 
-                if (Type > RegionType.BuddySummonPoint && Type != RegionType.Other)
+                // Types up to RollingObjectOverride (27) pad after the type data, later types before it
+                if (Type > RegionType.RollingObjectOverride && Type != RegionType.Other)
                 {
                     bw.Pad(8);
                 }
@@ -758,14 +776,17 @@ namespace SoulsFormats
                     bw.FillInt64("TypeDataOffset", 0);
                 }
 
-                if (Type <= RegionType.BuddySummonPoint || Type == RegionType.Other)
+                if (Type <= RegionType.RollingObjectOverride || Type == RegionType.Other)
                 {
                     bw.Pad(8);
                 }
 
                 bw.FillInt64("Unk4Offset", bw.Position - start);
                 bw.WriteInt32(MapID);
-                bw.WriteInt32(UnkS04);
+                bw.WriteByte(UnkS04);
+                bw.WriteByte(UnkS05);
+                bw.WriteByte(UnkS06);
+                bw.WriteByte(UnkS07);
                 bw.WriteInt32(0);
                 bw.WriteInt32(UnkS0C);
                 bw.WriteInt32(0);
@@ -802,7 +823,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A point where a player can invade your world.
+            /// A point where an invader can appear. Vanilla names are 侵入ポイント_ID_PRIORITY.
             /// </summary>
             public class InvasionPoint : Region
             {
@@ -810,7 +831,7 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Not sure what this does.
+                /// Ranks candidate invasion points together with their distance to the target player; vanilla points carry it in their name suffix (2182 of 2184).
                 /// </summary>
                 public int Priority { get; set; }
 
@@ -833,7 +854,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An environment map capture point (vanilla: Env_PointNNN). EnvironmentMapEffectBoxes use the point whose name ends in their env map number.
             /// </summary>
             public class EnvironmentMapPoint : Region
             {
@@ -876,7 +897,7 @@ namespace SoulsFormats
                 public float UnkT14 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Map the point belongs to: bytes 0-2 are compared with a map ID's AA/BB/CC (byte 0 = 0: none). Byte 3 is not read.
                 /// </summary>
                 public byte[] UnkMapID { get; set; }
 
@@ -990,7 +1011,7 @@ namespace SoulsFormats
                 private int[] ChildRegionIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Not seen read by the game.
                 /// </summary>
                 public bool UnkT49 { get; set; }
 
@@ -1059,9 +1080,15 @@ namespace SoulsFormats
                 public int EffectID { get; set; }
 
                 /// <summary>
-                /// If true, the effect is off by default until enabled by event scripts.
+                /// If non-zero, the effect is off by default until enabled by event scripts. The game reads it as a
+                /// byte.
                 /// </summary>
-                public int StartDisabled { get; set; }
+                public byte StartDisabled { get; set; }
+
+                /// <summary>
+                /// Unknown flag, read as a byte and passed to the SFX creation (non-zero = true). 0 in retail.
+                /// </summary>
+                public byte UnkT05 { get; set; }
 
                 /// <summary>
                 /// Creates an SFX with default values.
@@ -1073,18 +1100,22 @@ namespace SoulsFormats
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     EffectID = br.ReadInt32();
-                    StartDisabled = br.ReadInt32();
+                    StartDisabled = br.ReadByte();
+                    UnkT05 = br.ReadByte();
+                    br.AssertInt16(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(EffectID);
-                    bw.WriteInt32(StartDisabled);
+                    bw.WriteByte(StartDisabled);
+                    bw.WriteByte(UnkT05);
+                    bw.WriteInt16(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A wind effect: an SFX placed with a WindArea region.
             /// </summary>
             public class WindSFX : Region
             {
@@ -1104,7 +1135,7 @@ namespace SoulsFormats
                 private int WindAreaIndex { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// When 0 or more, sets a value on the created wind effect; -1 (every retail region) leaves the effect's own value.
                 /// </summary>
                 public float UnkT08 { get; set; }
 
@@ -1143,7 +1174,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A point where the player can spawn into the map.
+            /// A warp destination or retry point (vanilla: ワープ先, リトライポイント), used by event scripts through its entity ID. NR calls the type ReturnPoint.
             /// </summary>
             public class SpawnPoint : Region
             {
@@ -1188,7 +1219,8 @@ namespace SoulsFormats
                 public short MessageID { get; set; }
 
                 /// <summary>
-                /// Unknown. Always 0 or 2.
+                /// Unknown. Always 0 or 2 (2 on seven hint messages). Copied into the blood message instance right after
+                /// MessageID (CS::BloodMessageIns +30h, MessageID at +2Ch), and the two are read together as one value.
                 /// </summary>
                 public short UnkT02 { get; set; }
 
@@ -1273,7 +1305,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// An environment map effect box (vanilla: Env_BoxNNN): applies the env map of the Env_PointNNN point with its env map number, and links to irradiance volume GIIV NNN.
             /// </summary>
             public class EnvironmentMapEffectBox : Region
             {
@@ -1291,69 +1323,92 @@ namespace SoulsFormats
                 public float FadeDistance { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Applies parallax correction to the env map (non-zero = on).
                 /// </summary>
                 public byte ParallaxCorrection { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The box priority for MSB versions before 0x38. Later versions (every retail map with boxes) use
+                /// Priority instead; 10 in retail.
                 /// </summary>
-                public byte Priority { get; set; }
+                public byte LegacyPriority { get; set; } = 10;
 
                 /// <summary>
-                /// Unknown.
+                /// The env map number this box uses (Env_Point and GIIV volume). -1: the three digits at the end of the
+                /// box name (Env_Box015 = 15).
                 /// </summary>
-                public short UnkT0A { get; set; }
+                public short EnvMapNumber { get; set; } = -1;
 
                 /// <summary>
-                /// Strength of ambient fiffuse light .
+                /// Extends the influence bounds of the box beyond its shape on the negative X/Y/Z sides (local, metres).
+                /// The game uses min = -size/2 - this. 0 in retail.
                 /// </summary>
-                public float AmbientDiffuseIntensity { get; set; }
+                public Vector3 BoundsExpandNegative { get; set; }
 
                 /// <summary>
-                /// Strength of ambient specular light.
+                /// Extends the influence bounds of the box beyond its shape on the positive X/Y/Z sides (local, metres).
+                /// The game uses max = size/2 + this. 0 in retail.
                 /// </summary>
-                public float AmbientSpecularIntensity { get; set; }
+                public Vector3 BoundsExpandPositive { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Strength of ambient specular light (+24): the EnvMapRegion "Specular Color Scale". Was read as the
+                /// diffuse intensity; the loader (140B39A99) copies it to the same param slot AC6 labels specular.
                 /// </summary>
-                public short UnkT2C { get; set; }
+                public float AmbientSpecularIntensity { get; set; } = 1;
+
+                /// <summary>
+                /// Strength of ambient diffuse light (+28): the EnvMapRegion "Diffuse Color Scale" (140B39A8B).
+                /// </summary>
+                public float AmbientDiffuseIntensity { get; set; } = 1;
+
+                /// <summary>
+                /// Selects two irradiance volume flags, stored in the volume record next to the ambient intensities: 0 = both
+                /// on, 1 = only the second, 2 = only the first, other = default (both on). 0 in retail except two boxes (1).
+                /// </summary>
+                public byte UnkT2C { get; set; }
+
+                /// <summary>
+                /// Unknown. Copied with the UnkT2C flags but never read, so it has no effect in ER. 0 in retail.
+                /// </summary>
+                public byte UnkT2D { get; set; }
 
                 /// <summary>
                 /// Affects lighting with other fields when true. Possibly normalizes light when false.
                 /// </summary>
-                public bool IsModifyLight { get; set; }
+                public bool IsModifyLight { get; set; } = true;
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Passed to the irradiance volume setup (140B37F90), which never reads it: no effect in ER.
                 /// </summary>
-                public bool UnkT2F { get; set; }
+                public bool UnkT2F { get; set; } = true;
 
                 /// <summary>
-                /// Unknown.
+                /// A second env map / irradiance volume number for this box; when 0 or more, the volume setup runs a
+                /// second time with it. -1: none.
                 /// </summary>
-                public short UnkT30 { get; set; }
+                public short AdditionalEnvMapNumber { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Passed to the irradiance volume setup (140B37F90), which never reads it: no effect in ER.
                 /// </summary>
                 public bool UnkT32 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Passed to the irradiance volume setup (140B37F90), which never reads it: no effect in ER.
                 /// </summary>
-                public bool UnkT33 { get; set; }
+                public bool UnkT33 { get; set; } = true;
 
                 /// <summary>
-                /// Unknown.
+                /// The box priority (MSB version 0x38 and later). Retail: 10, 20, 30, 21, 31, 22 and others.
                 /// </summary>
-                public short UnkT34 { get; set; }
+                public short Priority { get; set; } = 10;
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Passed (MSB version 0x3F and later; older versions pass 1) to the irradiance volume setup
+                /// (140B37F90), which never reads it: no effect in ER.
                 /// </summary>
-                public short UnkT36 { get; set; }
+                public bool UnkT36 { get; set; } = true;
 
                 /// <summary>
                 /// Creates an EnvironmentMapEffectBox with default values.
@@ -1367,19 +1422,22 @@ namespace SoulsFormats
                     DisplayDistance = br.ReadSingle();
                     FadeDistance = br.ReadSingle();
                     ParallaxCorrection = br.ReadByte();
-                    Priority = br.ReadByte();
-                    UnkT0A = br.ReadInt16();
-                    br.AssertPattern(0x18, 0x00);
-                    AmbientDiffuseIntensity = br.ReadSingle();
+                    LegacyPriority = br.ReadByte();
+                    EnvMapNumber = br.ReadInt16();
+                    BoundsExpandNegative = br.ReadVector3();
+                    BoundsExpandPositive = br.ReadVector3();
                     AmbientSpecularIntensity = br.ReadSingle();
-                    UnkT2C = br.ReadInt16();
+                    AmbientDiffuseIntensity = br.ReadSingle();
+                    UnkT2C = br.ReadByte();
+                    UnkT2D = br.ReadByte();
                     IsModifyLight = br.ReadBoolean();
                     UnkT2F = br.ReadBoolean();
-                    UnkT30 = br.ReadInt16();
+                    AdditionalEnvMapNumber = br.ReadInt16();
                     UnkT32 = br.ReadBoolean();
                     UnkT33 = br.ReadBoolean();
-                    UnkT34 = br.ReadInt16();
-                    UnkT36 = br.ReadInt16();
+                    Priority = br.ReadInt16();
+                    UnkT36 = br.ReadBoolean();
+                    br.AssertByte(0);
                     br.AssertInt32(0);
                 }
 
@@ -1388,25 +1446,28 @@ namespace SoulsFormats
                     bw.WriteSingle(DisplayDistance);
                     bw.WriteSingle(FadeDistance);
                     bw.WriteByte(ParallaxCorrection);
-                    bw.WriteByte(Priority);
-                    bw.WriteInt16(UnkT0A);
-                    bw.WritePattern(0x18, 0x00);
-                    bw.WriteSingle(AmbientDiffuseIntensity);
+                    bw.WriteByte(LegacyPriority);
+                    bw.WriteInt16(EnvMapNumber);
+                    bw.WriteVector3(BoundsExpandNegative);
+                    bw.WriteVector3(BoundsExpandPositive);
                     bw.WriteSingle(AmbientSpecularIntensity);
-                    bw.WriteInt16(UnkT2C);
+                    bw.WriteSingle(AmbientDiffuseIntensity);
+                    bw.WriteByte(UnkT2C);
+                    bw.WriteByte(UnkT2D);
                     bw.WriteBoolean(IsModifyLight);
                     bw.WriteBoolean(UnkT2F);
-                    bw.WriteInt16(UnkT30);
+                    bw.WriteInt16(AdditionalEnvMapNumber);
                     bw.WriteBoolean(UnkT32);
                     bw.WriteBoolean(UnkT33);
-                    bw.WriteInt16(UnkT34);
-                    bw.WriteInt16(UnkT36);
+                    bw.WriteInt16(Priority);
+                    bw.WriteBoolean(UnkT36);
+                    bw.WriteByte(0);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// An area for wind effects (WindSFX reference it); no type data. NR calls the type WindPlacement.
             /// </summary>
             public class WindArea : Region
             {
@@ -1468,7 +1529,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown
+            /// An automatically generated walk route point (vanilla: walk_route_MAP-CHR_N). NR calls the type SourceWaypoint.
             /// </summary>
             public class PatrolRoute22 : Region
             {
@@ -1497,7 +1558,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown
+            /// A spirit ash summon point (vanilla: バディ召喚ポイント), carrying an entity ID. No lookup of the type by number was found in the exe; its type data is four zero ints.
             /// </summary>
             public class BuddySummonPoint : Region
             {
@@ -1529,53 +1590,55 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// An area where sound is muffled.
+            /// The exe's CSMsbPointOcclusionBox (formerly MufflingBox): a room of the sound occlusion graph. Its
+            /// OcclusionPortals are the openings, and routes (MufflingPortalLink / MufflingBoxLink) join the portals.
             /// </summary>
-            public class MufflingBox : Region
+            public class OcclusionBox : Region
             {
-                private protected override RegionType Type => RegionType.MufflingBox;
+                private protected override RegionType Type => RegionType.OcclusionBox;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// The room number. Several boxes can share a number and form one room; each OcclusionPortal names the
+                /// room it belongs to with the same number.
                 /// </summary>
-                public int UnkT00 { get; set; }
+                public int BoxNumber { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. 100 in every retail box; not seen read.
                 /// </summary>
                 public float UnkT24 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. 100 in every retail box; not seen read.
                 /// </summary>
                 public float UnkT34 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. -1 in every retail box; not seen read.
                 /// </summary>
                 public float UnkT3C { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. -1 in every retail box; not seen read.
                 /// </summary>
                 public float UnkT40 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. -1 in every retail box; not seen read.
                 /// </summary>
                 public float UnkT44 { get; set; }
 
                 /// <summary>
-                /// Creates a MufflingBox with default values.
+                /// Creates a OcclusionBox with default values.
                 /// </summary>
-                public MufflingBox() : base($"{nameof(Region)}: {nameof(MufflingBox)}") { }
+                public OcclusionBox() : base($"{nameof(Region)}: {nameof(OcclusionBox)}") { }
 
-                internal MufflingBox(BinaryReaderEx br) : base(br) { }
+                internal OcclusionBox(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt32();
+                    BoxNumber = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1597,7 +1660,7 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkT00);
+                    bw.WriteInt32(BoxNumber);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1619,28 +1682,30 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// An entrance to a muffling box.
+            /// The exe's CSMsbPointOcclusionPortal (formerly MufflingPortal): an opening of an OcclusionBox. Routes
+            /// reference portals by their RegionID.
             /// </summary>
-            public class MufflingPortal : Region
+            public class OcclusionPortal : Region
             {
-                private protected override RegionType Type => RegionType.MufflingPortal;
+                private protected override RegionType Type => RegionType.OcclusionPortal;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// The BoxNumber of the OcclusionBox this portal belongs to (414 of 414 retail portals match a box in
+                /// their map).
                 /// </summary>
-                public int UnkT00 { get; set; }
+                public int BoxNumber { get; set; }
 
                 /// <summary>
-                /// Creates a MufflingPortal with default values.
+                /// Creates a OcclusionPortal with default values.
                 /// </summary>
-                public MufflingPortal() : base($"{nameof(Region)}: {nameof(MufflingPortal)}") { }
+                public OcclusionPortal() : base($"{nameof(Region)}: {nameof(OcclusionPortal)}") { }
 
-                internal MufflingPortal(BinaryReaderEx br) : base(br) { }
+                internal OcclusionPortal(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt32();
+                    BoxNumber = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1658,7 +1723,7 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkT00);
+                    bw.WriteInt32(BoxNumber);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1676,7 +1741,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSMsbPointSoundRegion: overrides map sound settings while the listener is inside it. The
+            /// sound-region manager picks the active region separately for each field; a field only counts when it
+            /// is not -1 and the region's shape is a Box.
             /// </summary>
             public class SoundRegion : Region
             {
@@ -1684,45 +1751,52 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Reverb type used inside the region, replacing MapDefaultInfoParam ReverbDefaultType and the automatic
+                /// reverb selection. -1: no override.
                 /// </summary>
-                public byte UnkT00 { get; set; }
+                public sbyte ReverbType { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Water body type for the region's water sound: 0 none, 1 sea (海), 2 lake (湖), 3 river (川). Regions
+                /// with the same WaterType and WaterID form one water sound, named "type_ID:n" by the game.
                 /// </summary>
-                public byte UnkT01 { get; set; }
+                public byte WaterType { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// ID of the water sound group within its WaterType. Only used when WaterType is above 0.
                 /// </summary>
-                public byte UnkT02 { get; set; }
+                public byte WaterID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Outdoor/indoor override, like Collision OutdoorIndoorType: 0 outdoor, 1 half indoor, 2 indoor
+                /// (Wwise OutdoorIndoor states). -1 = no override.
                 /// </summary>
-                public byte UnkT03 { get; set; }
+                public sbyte OutdoorIndoorType { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Wwise environment place type used inside the region. -1 = no override.
                 /// </summary>
                 [MSBParamReference(ParamName = "WwiseValueToStrParam_EnvPlaceType")]
-                public int WwiseEnvPlaceTypeID { get; set; }
+                public int WwiseEnvPlaceTypeID { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Replaces MapDefaultInfoParam EnvPlaceInfo inside the region; the game looks it up in
+                /// WwiseValueToStrParam_EnvPlaceType and sets the Wwise state from its string. -1 = no override.
                 /// </summary>
-                public short UnkT08 { get; set; }
+                [MSBParamReference(ParamName = "WwiseValueToStrParam_EnvPlaceType")]
+                public short EnvPlaceInfo { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Common place type used inside the region (-1 = none); the sound update switches to it after a
+                /// 2-second delay.
                 /// </summary>
-                public short CommonPlaceType { get; set; }
+                public short CommonPlaceType { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Replaces MapDefaultInfoParam isDisableAutoCliffWind inside the region: 1 disables the automatic
+                /// cliff wind sound, 0 enables it, -1 = no override. Only read in DLC (m61) maps.
                 /// </summary>
-                public byte UnkT0C { get; set; }
+                public sbyte DisableAutoCliffWind { get; set; } = -1;
 
                 /// <summary>
                 /// Creates a SoundRegion with default values.
@@ -1733,33 +1807,33 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadByte();
-                    UnkT01 = br.ReadByte();
-                    UnkT02 = br.ReadByte();
-                    UnkT03 = br.ReadByte();
+                    ReverbType = br.ReadSByte();
+                    WaterType = br.ReadByte();
+                    WaterID = br.ReadByte();
+                    OutdoorIndoorType = br.ReadSByte();
                     WwiseEnvPlaceTypeID = br.ReadInt32();
-                    UnkT08 = br.ReadInt16();
+                    EnvPlaceInfo = br.ReadInt16();
                     CommonPlaceType = br.ReadInt16();
-                    UnkT0C = br.ReadByte();
+                    DisableAutoCliffWind = br.ReadSByte();
                     br.AssertPattern(19, 0x00);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteByte(UnkT00);
-                    bw.WriteByte(UnkT01);
-                    bw.WriteByte(UnkT02);
-                    bw.WriteByte(UnkT03);
+                    bw.WriteSByte(ReverbType);
+                    bw.WriteByte(WaterType);
+                    bw.WriteByte(WaterID);
+                    bw.WriteSByte(OutdoorIndoorType);
                     bw.WriteInt32(WwiseEnvPlaceTypeID);
-                    bw.WriteInt16(UnkT08);
+                    bw.WriteInt16(EnvPlaceInfo);
                     bw.WriteInt16(CommonPlaceType);
-                    bw.WriteByte(UnkT0C);
+                    bw.WriteSByte(DisableAutoCliffWind);
                     bw.WritePattern(19, 0x00);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// Sound muffling plane. No retail ER map uses it and the game never references the type.
             /// </summary>
             public class MufflingPlane : Region
             {
@@ -1783,9 +1857,10 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Action ID that AI scripts read for this point through the Lua function GetMovePointActionId.
+                /// -1: none. Retail mostly 900001-900006.
                 /// </summary>
-                public int UnkT00 { get; set; }
+                public int ActionID { get; set; } = -1;
 
                 /// <summary>
                 /// Creates a PatrolRoute with default values.
@@ -1796,21 +1871,22 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt32();
+                    ActionID = br.ReadInt32();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkT00);
+                    bw.WriteInt32(ActionID);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSMsbPointWorldMapPoint (formerly MapPoint): a point shown on the world map, with a discovery
+            /// area and a re-entry area.
             /// </summary>
-            public class MapPoint : Region
+            public class WorldMapPoint : Region
             {
-                private protected override RegionType Type => RegionType.MapPoint;
+                private protected override RegionType Type => RegionType.WorldMapPoint;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
@@ -1819,99 +1895,147 @@ namespace SoulsFormats
                 public int WorldMapPointParamID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// A WorldMapDiscoveryPoint region that replaces this point's discovery area. Empty: the discovery
+                /// area is this region's shape, expanded by DiscoveryExpandRangeXZ / DiscoveryExpandRangeY.
                 /// </summary>
-                public int UnkT04 { get; set; }
+                [MSBReference(ReferenceType = typeof(Region))]
+                public string DiscoveryRegionName { get; set; }
+                private int DiscoveryRegionIndex { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Horizontal expansion of the shape for the discovery area. Negative: GameSystemCommonParam
+                /// worldMapPointDiscoveryExpandRange.
                 /// </summary>
-                public float UnkT08 { get; set; }
+                public float DiscoveryExpandRangeXZ { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Vertical expansion of the shape for the discovery area. Negative: GameSystemCommonParam
+                /// worldMapPointDiscoveryExpandRange.
                 /// </summary>
-                public float UnkT0C { get; set; }
+                public float DiscoveryExpandRangeY { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// A WorldMapReentryPoint region that replaces this point's re-entry area. Empty: the re-entry
+                /// area is this region's shape, expanded by ReentryExpandRangeXZ / ReentryExpandRangeY.
                 /// </summary>
-                public int UnkT10 { get; set; }
+                [MSBReference(ReferenceType = typeof(Region))]
+                public string ReentryRegionName { get; set; }
+                private int ReentryRegionIndex { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Horizontal expansion of the shape for the re-entry area. Negative: GameSystemCommonParam
+                /// worldMapPointReentryExpandRange.
                 /// </summary>
-                public float UnkT14 { get; set; }
+                public float ReentryExpandRangeXZ { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Vertical expansion of the shape for the re-entry area. Negative: GameSystemCommonParam
+                /// worldMapPointReentryExpandRange.
                 /// </summary>
-                public float UnkT18 { get; set; }
+                public float ReentryExpandRangeY { get; set; } = -1;
 
                 /// <summary>
-                /// Creates a MapPoint with default values.
+                /// Creates a WorldMapPoint with default values.
                 /// </summary>
-                public MapPoint() : base($"{nameof(Region)}: {nameof(MapPoint)}") { }
+                public WorldMapPoint() : base($"{nameof(Region)}: {nameof(WorldMapPoint)}") { }
 
-                internal MapPoint(BinaryReaderEx br) : base(br) { }
+                internal WorldMapPoint(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     WorldMapPointParamID = br.ReadInt32();
-                    UnkT04 = br.ReadInt32();
-                    UnkT08 = br.ReadSingle();
-                    UnkT0C = br.ReadSingle();
-                    UnkT10 = br.ReadInt32();
-                    UnkT14 = br.ReadSingle();
-                    UnkT18 = br.ReadSingle();
+                    DiscoveryRegionIndex = br.ReadInt32();
+                    DiscoveryExpandRangeXZ = br.ReadSingle();
+                    DiscoveryExpandRangeY = br.ReadSingle();
+                    ReentryRegionIndex = br.ReadInt32();
+                    ReentryExpandRangeXZ = br.ReadSingle();
+                    ReentryExpandRangeY = br.ReadSingle();
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(WorldMapPointParamID);
-                    bw.WriteInt32(UnkT04);
-                    bw.WriteSingle(UnkT08);
-                    bw.WriteSingle(UnkT0C);
-                    bw.WriteInt32(UnkT10);
-                    bw.WriteSingle(UnkT14);
-                    bw.WriteSingle(UnkT18);
+                    bw.WriteInt32(DiscoveryRegionIndex);
+                    bw.WriteSingle(DiscoveryExpandRangeXZ);
+                    bw.WriteSingle(DiscoveryExpandRangeY);
+                    bw.WriteInt32(ReentryRegionIndex);
+                    bw.WriteSingle(ReentryExpandRangeXZ);
+                    bw.WriteSingle(ReentryExpandRangeY);
                     bw.WriteInt32(0);
+                }
+
+                internal override void GetNames(Entries entries)
+                {
+                    base.GetNames(entries);
+                    DiscoveryRegionName = MSB.FindName(entries.Regions, DiscoveryRegionIndex);
+                    ReentryRegionName = MSB.FindName(entries.Regions, ReentryRegionIndex);
+                }
+
+                internal override void GetIndices(Entries entries)
+                {
+                    base.GetIndices(entries);
+                    DiscoveryRegionIndex = MSB.FindIndex(this, entries.Regions, DiscoveryRegionName);
+                    ReentryRegionIndex = MSB.FindIndex(this, entries.Regions, ReentryRegionName);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSWeatherLotRegionMan region (formerly WeatherOverride). While the player is inside, each
+            /// field that is not -1 overrides the map's value; with overlapping regions, the first match per field wins.
             /// </summary>
-            public class WeatherOverride : Region
+            public class WeatherLotRegion : Region
             {
-                private protected override RegionType Type => RegionType.WeatherOverride;
+                private protected override RegionType Type => RegionType.WeatherLotRegion;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Determines which WeatherLotParam ID to use.
+                /// Determines which WeatherLotParam ID to use. -1: no override.
                 /// </summary>
-                public int WeatherLotParamID { get; set; }
+                public int WeatherLotParamID { get; set; } = -1;
 
-                public sbyte UnkT08 { get; set; }
-                public sbyte UnkT09 { get; set; }
-                public sbyte UnkT0A { get; set; }
+                /// <summary>
+                /// Unknown, -1 = none (always -1 in retail; the loader sets it to -1 for MSB versions before 0x42).
+                /// The manager merges it like the other fields and stores it, but nothing in the exe reads the stored
+                /// value, so it has no effect in ER.
+                /// </summary>
+                public int UnkT04 { get; set; } = -1;
+
+                /// <summary>
+                /// Overrides MimicryEstablishmentTexParam isApplyMimicryLotLimitSpEffect0: -1 none, 0 off, 1 on. The
+                /// loader sets the three overrides to -1 for MSB versions before 0x4A.
+                /// </summary>
+                public sbyte ApplyMimicryLotLimitSpEffect0 { get; set; } = -1;
+
+                /// <summary>
+                /// Overrides MimicryEstablishmentTexParam isApplyMimicryLotLimitSpEffect1: -1 none, 0 off, 1 on.
+                /// </summary>
+                public sbyte ApplyMimicryLotLimitSpEffect1 { get; set; } = -1;
+
+                /// <summary>
+                /// Overrides MimicryEstablishmentTexParam isApplyMimicryLotLimitSpEffect2: -1 none, 0 off, 1 on.
+                /// </summary>
+                public sbyte ApplyMimicryLotLimitSpEffect2 { get; set; } = -1;
+
+                /// <summary>
+                /// Unknown; 0 in retail and never read.
+                /// </summary>
                 public sbyte UnkT0B { get; set; }
 
                 /// <summary>
-                /// Creates a WeatherOverride with default values.
+                /// Creates a WeatherLotRegion with default values.
                 /// </summary>
-                public WeatherOverride() : base($"{nameof(Region)}: {nameof(WeatherOverride)}") { }
+                public WeatherLotRegion() : base($"{nameof(Region)}: {nameof(WeatherLotRegion)}") { }
 
-                internal WeatherOverride(BinaryReaderEx br) : base(br) { }
+                internal WeatherLotRegion(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     WeatherLotParamID = br.ReadInt32();
-                    br.AssertInt32(-1);
-                    UnkT08 = br.ReadSByte();
-                    UnkT09 = br.ReadSByte();
-                    UnkT0A = br.ReadSByte();
+                    UnkT04 = br.ReadInt32();
+                    ApplyMimicryLotLimitSpEffect0 = br.ReadSByte();
+                    ApplyMimicryLotLimitSpEffect1 = br.ReadSByte();
+                    ApplyMimicryLotLimitSpEffect2 = br.ReadSByte();
                     UnkT0B = br.ReadSByte();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1923,10 +2047,10 @@ namespace SoulsFormats
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(WeatherLotParamID);
-                    bw.WriteInt32(-1);
-                    bw.WriteSByte(UnkT08);
-                    bw.WriteSByte(UnkT09);
-                    bw.WriteSByte(UnkT0A);
+                    bw.WriteInt32(UnkT04);
+                    bw.WriteSByte(ApplyMimicryLotLimitSpEffect0);
+                    bw.WriteSByte(ApplyMimicryLotLimitSpEffect1);
+                    bw.WriteSByte(ApplyMimicryLotLimitSpEffect2);
                     bw.WriteSByte(UnkT0B);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1937,7 +2061,9 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A sample point for the offline automatic draw-group generation (NR names the type
+            /// AutoDrawGroupSample). Retail points are all named AutoDrawGroupPoint_NNN, in legacy dungeons only.
+            /// Never read by the game.
             /// </summary>
             public class AutoDrawGroupPoint : Region
             {
@@ -1945,7 +2071,8 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. -1, or a value always below the map's collision count (362 of 362 retail points), so
+                /// probably an index into the map's collisions. Never read by the game.
                 /// </summary>
                 public int UnkT00 { get; set; }
 
@@ -1982,27 +2109,26 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// A group placement point (the game's CSMsbPointGroupPlacementPoint): a group of enemies, placed from a
+            /// RandomAppearParam row and tied to platoons, that gives a reward when all of them are defeated.
             /// </summary>
-            public class GroupDefeatReward : Region
+            public class GroupPlacementPoint : Region
             {
-                private protected override RegionType Type => RegionType.GroupDefeatReward;
+                private protected override RegionType Type => RegionType.GroupPlacementPoint;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// RandomAppearParam row the group's enemies are placed from; 0 for none. 7 of the 12 distinct retail
+                /// values are rows; the other 5 are on test points.
                 /// </summary>
-                public int UnkT00 { get; set; }
+                public int RandomAppearParamID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// PlatoonInfo events of the group (up to 4); the game checks a defeated character's platoon against them.
                 /// </summary>
-                public int UnkT04 { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public int UnkT08 { get; set; }
+                [MSBReference(ReferenceType = typeof(Event))]
+                public string[] PlatoonEventNames { get; set; }
+                private int[] PlatoonEventIndices { get; set; }
 
                 /// <summary>
                 /// References to enemies to defeat to receive the reward.
@@ -2012,53 +2138,44 @@ namespace SoulsFormats
                 private int[] PartIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Assets tied to the group (up to 8). The group registers itself on each asset, and the asset only
+                /// activates while the group does. Retail: three regions, all with a RandomAppearParamID.
                 /// </summary>
-                public int UnkT34 { get; set; }
+                [MSBReference(ReferenceType = typeof(Part))]
+                public string[] LinkedAssetNames { get; set; }
+                private int[] LinkedAssetIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// </summary>
-                public int UnkT38 { get; set; }
-
-                /// <summary>
-                /// Unknown.
+                /// HP/MPEstusFlaskRecoveryParam row applied when the whole group is defeated.
                 /// </summary>
                 public int EstusFlaskRecoveryID { get; set; }
 
                 /// <summary>
-                /// Creates a GroupDefeatReward with default values.
+                /// Creates a GroupPlacementPoint with default values.
                 /// </summary>
-                public GroupDefeatReward() : base($"{nameof(Region)}: {nameof(GroupDefeatReward)}")
+                public GroupPlacementPoint() : base($"{nameof(Region)}: {nameof(GroupPlacementPoint)}")
                 {
+                    PlatoonEventNames = new string[4];
                     PartNames = new string[8];
+                    LinkedAssetNames = new string[8];
                 }
 
                 private protected override void DeepCopyTo(Region region)
                 {
-                    var reward = (GroupDefeatReward)region;
+                    var reward = (GroupPlacementPoint)region;
+                    reward.PlatoonEventNames = (string[])PlatoonEventNames.Clone();
                     reward.PartNames = (string[])PartNames.Clone();
+                    reward.LinkedAssetNames = (string[])LinkedAssetNames.Clone();
                 }
 
-                internal GroupDefeatReward(BinaryReaderEx br) : base(br) { }
+                internal GroupPlacementPoint(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt32();
-                    UnkT04 = br.ReadInt32();
-                    UnkT08 = br.ReadInt32();
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
+                    RandomAppearParamID = br.ReadInt32();
+                    PlatoonEventIndices = br.ReadInt32s(4);
                     PartIndices = br.ReadInt32s(8);
-
-                    UnkT34 = br.ReadInt32();
-                    UnkT38 = br.ReadInt32();
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
-                    br.AssertInt32(-1);
+                    LinkedAssetIndices = br.ReadInt32s(8);
                     EstusFlaskRecoveryID = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -2066,21 +2183,10 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkT00);
-                    bw.WriteInt32(UnkT04);
-                    bw.WriteInt32(UnkT08);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
+                    bw.WriteInt32(RandomAppearParamID);
+                    bw.WriteInt32s(PlatoonEventIndices);
                     bw.WriteInt32s(PartIndices);
-
-                    bw.WriteInt32(UnkT34);
-                    bw.WriteInt32(UnkT38);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(-1);
+                    bw.WriteInt32s(LinkedAssetIndices);
                     bw.WriteInt32(EstusFlaskRecoveryID);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -2089,50 +2195,58 @@ namespace SoulsFormats
                 internal override void GetNames(Entries entries)
                 {
                     base.GetNames(entries);
+                    PlatoonEventNames = MSB.FindNames(entries.Events, PlatoonEventIndices);
                     PartNames = MSB.FindNames(entries.Parts, PartIndices);
+                    LinkedAssetNames = MSB.FindNames(entries.Parts, LinkedAssetIndices);
                 }
 
                 internal override void GetIndices(Entries entries)
                 {
                     base.GetIndices(entries);
+                    PlatoonEventIndices = MSB.FindIndices(this, entries.Events, PlatoonEventNames);
                     PartIndices = MSB.FindIndices(this, entries.Parts, PartNames);
+                    LinkedAssetIndices = MSB.FindIndices(this, entries.Parts, LinkedAssetNames);
                 }
             }
-
             /// <summary>
-            /// Unknown.
+            /// The exe's CSWorldMapDiscoveryPointIns (formerly MapPointDiscoveryOverride): the area in which the
+            /// player discovers a map point. A WorldMapPoint uses it when its DiscoveryRegionName names this region;
+            /// otherwise the game expands the WorldMapPoint's own shape.
             /// </summary>
-            public class MapPointDiscoveryOverride : Region
+            public class WorldMapDiscoveryPoint : Region
             {
-                private protected override RegionType Type => RegionType.MapPointDiscoveryOverride;
+                private protected override RegionType Type => RegionType.WorldMapDiscoveryPoint;
                 private protected override bool HasTypeData => false;
 
                 /// <summary>
-                /// Creates an MapPointDiscoveryOverride with default values.
+                /// Creates an WorldMapDiscoveryPoint with default values.
                 /// </summary>
-                public MapPointDiscoveryOverride() : base($"{nameof(Region)}: {nameof(MapPointDiscoveryOverride)}") { }
+                public WorldMapDiscoveryPoint() : base($"{nameof(Region)}: {nameof(WorldMapDiscoveryPoint)}") { }
 
-                internal MapPointDiscoveryOverride(BinaryReaderEx br) : base(br) { }
+                internal WorldMapDiscoveryPoint(BinaryReaderEx br) : base(br) { }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSWorldMapReentryPointIns (formerly MapPointParticipationOverride; vanilla: 出場領域). The
+            /// re-entry area of a map point. A WorldMapPoint uses it when its ReentryRegionName names this region;
+            /// otherwise the game expands the WorldMapPoint's own shape.
             /// </summary>
-            public class MapPointParticipationOverride : Region
+            public class WorldMapReentryPoint : Region
             {
-                private protected override RegionType Type => RegionType.MapPointParticipationOverride;
+                private protected override RegionType Type => RegionType.WorldMapReentryPoint;
                 private protected override bool HasTypeData => false;
 
                 /// <summary>
-                /// Creates an MapPointParticipationOverride with default values.
+                /// Creates an WorldMapReentryPoint with default values.
                 /// </summary>
-                public MapPointParticipationOverride() : base($"{nameof(Region)}: {nameof(MapPointParticipationOverride)}") { }
+                public WorldMapReentryPoint() : base($"{nameof(Region)}: {nameof(WorldMapReentryPoint)}") { }
 
-                internal MapPointParticipationOverride(BinaryReaderEx br) : base(br) { }
+                internal WorldMapReentryPoint(BinaryReaderEx br) : base(br) { }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A build-time marker named after a collision model (hitset_hAABBCCNN), usually one tile-sized box per
+            /// open-world tile. Never read by the game.
             /// </summary>
             public class Hitset : Region
             {
@@ -2140,7 +2254,7 @@ namespace SoulsFormats
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown set ID (-1 to ~150), shared by the sub-boxes of one collision. Never read by the game.
                 /// </summary>
                 public int UnkT00 { get; set; }
 
@@ -2163,40 +2277,43 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Region that disables fast travel.
+            /// The exe's CSFastTravelOverrideRegionIns (formerly FastTravelRestriction): while the player is inside it,
+            /// its flag replaces the EnableFastTravelEventFlagID of the collision and of MapDefaultInfoParam.
             /// </summary>
-            public class FastTravelRestriction : Region
+            public class FastTravelOverride : Region
             {
-                private protected override RegionType Type => RegionType.FastTravelRestriction;
+                private protected override RegionType Type => RegionType.FastTravelOverride;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Disables fast travel when flag is OFF.
+                /// Fast travel is allowed only while this event flag is ON. 0: no override.
                 /// </summary>
-                public uint EventFlagID { get; set; }
+                public uint EnableFastTravelEventFlagID { get; set; }
 
                 /// <summary>
-                /// Creates a FastTravelRestriction with default values.
+                /// Creates a FastTravelOverride with default values.
                 /// </summary>
-                public FastTravelRestriction() : base($"{nameof(Region)}: {nameof(FastTravelRestriction)}") { }
+                public FastTravelOverride() : base($"{nameof(Region)}: {nameof(FastTravelOverride)}") { }
 
-                internal FastTravelRestriction(BinaryReaderEx br) : base(br) { }
+                internal FastTravelOverride(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    EventFlagID = br.ReadUInt32();
+                    EnableFastTravelEventFlagID = br.ReadUInt32();
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteUInt32(EventFlagID);
+                    bw.WriteUInt32(EnableFastTravelEventFlagID);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A spawn point for weather assets. WeatherAssetCreateParam CreatePoint0-3 pick it by the 3-digit suffix
+            /// of its name, which must be exactly "WeatherCreateAssetPoint_NNN"; the asset is created at its position
+            /// and rotation. The type data is never read.
             /// </summary>
             public class WeatherCreateAssetPoint : Region
             {
@@ -2222,45 +2339,52 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSMsbPointPlayRegion (formerly PlayArea): inside it, its PlayRegionID competes with the
+            /// PlayRegionID of the collision the player stands on. The one with the higher priority wins (collisions
+            /// have a fixed priority of 10); a tie goes to the larger ID.
             /// </summary>
-            public class PlayArea : Region
+            public class PlayRegion : Region
             {
-                private protected override RegionType Type => RegionType.PlayArea;
+                private protected override RegionType Type => RegionType.PlayRegion;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// The PlayRegionParam row used inside this region. -1: the region is ignored.
                 /// </summary>
-                public int PlayRegionID { get; set; }
+                [MSBParamReference(ParamName = "PlayRegionParam")]
+                public int PlayRegionID { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Priority against the collision's play region, whose priority is always 10. Negative: the region is
+                /// ignored. The game reads it as a signed short.
                 /// </summary>
-                public int UnkT04 { get; set; }
+                public short Priority { get; set; }
 
                 /// <summary>
-                /// Creates a PlayArea with default values.
+                /// Creates a PlayRegion with default values.
                 /// </summary>
-                public PlayArea() : base($"{nameof(Region)}: {nameof(PlayArea)}") { }
+                public PlayRegion() : base($"{nameof(Region)}: {nameof(PlayRegion)}") { }
 
-                internal PlayArea(BinaryReaderEx br) : base(br) { }
+                internal PlayRegion(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     PlayRegionID = br.ReadInt32();
-                    UnkT04 = br.ReadInt32();
+                    Priority = br.ReadInt16();
+                    br.AssertInt16(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteInt32(PlayRegionID);
-                    bw.WriteInt32(UnkT04);
+                    bw.WriteInt16(Priority);
+                    bw.WriteInt16(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// Mid-range environment map output marker (vanilla: 中景環境マップ出力目印ポイント). A build-time marker in
+            /// the _10 LOD maps; never read by the game.
             /// </summary>
             public class EnvironmentMapOutput : Region
             {
@@ -2276,78 +2400,85 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's ride jump region in CSRideJumpRegionManImpl (formerly MountJump): a spiritspring that
+            /// launches Torrent upwards, marked by an SFX.
             /// </summary>
-            public class MountJump : Region
+            public class RideJump : Region
             {
-                private protected override RegionType Type => RegionType.MountJump;
+                private protected override RegionType Type => RegionType.RideJump;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Height the player will move upwards when activating a MountJump.
+                /// Height the player will move upwards when activating this spiritspring.
                 /// </summary>
                 public float JumpHeight { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// SFX shown at the spiritspring. Negative uses GameSystemCommonParam rideJumpRegionDefaultSfxId (806730 in retail).
                 /// </summary>
-                public int UnkT04 { get; set; }
+                public int SfxID { get; set; } = -1;
 
                 /// <summary>
-                /// Creates a MountJump with default values.
+                /// Creates a RideJump with default values.
                 /// </summary>
-                public MountJump() : base($"{nameof(Region)}: {nameof(MountJump)}") { }
+                public RideJump() : base($"{nameof(Region)}: {nameof(RideJump)}") { }
 
-                internal MountJump(BinaryReaderEx br) : base(br) { }
+                internal RideJump(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     JumpHeight = br.ReadSingle();
-                    UnkT04 = br.ReadInt32();
+                    SfxID = br.ReadInt32();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteSingle(JumpHeight);
-                    bw.WriteInt32(UnkT04);
+                    bw.WriteInt32(SfxID);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// A sound dummy point (formerly Dummy; NR calls it SoundDummy). The sound system registers its world
+            /// position and feeds the listener's distance to it into the Wwise RTPC DistanceFromDummyPoint_0N, where N is
+            /// DummyPointIndex.
             /// </summary>
-            public class Dummy : Region
+            public class SoundDummy : Region
             {
-                private protected override RegionType Type => RegionType.Dummy;
+                private protected override RegionType Type => RegionType.SoundDummy;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Unknown.
+                /// Which RTPC the point drives: 0-4 = DistanceFromDummyPoint_00-04. The game reads a byte and clamps it to 5.
                 /// </summary>
-                public int UnkT00 { get; set; }
+                public byte DummyPointIndex { get; set; }
 
                 /// <summary>
-                /// Creates a Dummy with default values.
+                /// Creates a SoundDummy with default values.
                 /// </summary>
-                public Dummy() : base($"{nameof(Region)}: {nameof(Dummy)}") { }
+                public SoundDummy() : base($"{nameof(Region)}: {nameof(SoundDummy)}") { }
 
-                internal Dummy(BinaryReaderEx br) : base(br) { }
+                internal SoundDummy(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt32();
+                    DummyPointIndex = br.ReadByte();
+                    br.AssertByte(0);
+                    br.AssertInt16(0);
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkT00);
+                    bw.WriteByte(DummyPointIndex);
+                    bw.WriteByte(0);
+                    bw.WriteInt16(0);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// Build-time marker: the generated fall-prevention walls are left out inside it (vanilla: 落下防止壁削除). Never read by the game.
             /// </summary>
             public class FallPreventionRemoval : Region
             {
@@ -2375,7 +2506,7 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// Build-time marker for the offline navmesh build (vanilla: navmesh adjacent-cutting merge areas). Never read by the game.
             /// </summary>
             public class NavmeshCutting : Region
             {
@@ -2403,210 +2534,260 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSMapPlaceNameOverrideRegionMan region (formerly MapNameOverride): while the player is inside
+            /// it, its LocationTextID replaces the one from the collision the player stands on.
             /// </summary>
-            public class MapNameOverride : Region
+            public class MapPlaceNameOverride : Region
             {
-                private protected override RegionType Type => RegionType.MapNameOverride;
+                private protected override RegionType Type => RegionType.MapPlaceNameOverride;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// FMG id to use for popup titlecards. Negative values apply when entering, Positive values apply on map load.
+                /// Place-name text (PlaceName FMG) used instead of the collision's LocationTextID, with the same sign
+                /// convention: negative values show the title card when entering, positive ones on map load.
                 /// </summary>
-                public int TextID { get; set; }
+                public int LocationTextID { get; set; }
 
                 /// <summary>
-                /// Creates a MapNameOverride with default values.
+                /// Creates a MapPlaceNameOverride with default values.
                 /// </summary>
-                public MapNameOverride() : base($"{nameof(Region)}: {nameof(MapNameOverride)}") { }
+                public MapPlaceNameOverride() : base($"{nameof(Region)}: {nameof(MapPlaceNameOverride)}") { }
 
-                internal MapNameOverride(BinaryReaderEx br) : base(br) { }
+                internal MapPlaceNameOverride(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    TextID = br.ReadInt32();
+                    LocationTextID = br.ReadInt32();
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(TextID);
+                    bw.WriteInt32(LocationTextID);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's ride jump-off region in CSRideJumpRegionManImpl (formerly MountJumpFall): the descent area of
+            /// a spiritspring. Riding into it gives the rider and Torrent the jump-off SpEffects
+            /// (GameSystemCommonParam rideJumpoff_SpEffectIdPc / rideJumpoff_SpEffectId), and an SFX can mark it.
             /// </summary>
-            public class MountJumpFall : Region
+            public class RideJumpoff : Region
             {
-                private protected override RegionType Type => RegionType.MountJumpFall;
+                private protected override RegionType Type => RegionType.RideJumpoff;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Creates a MountJumpFall with default values.
+                /// SFX shown at the region. Negative uses GameSystemCommonParam rideJumpoff_SfxId (-1 in retail: none).
                 /// </summary>
-                public MountJumpFall() : base($"{nameof(Region)}: {nameof(MountJumpFall)}") { }
+                public int SfxID { get; set; } = -1;
 
-                internal MountJumpFall(BinaryReaderEx br) : base(br) { }
+                /// <summary>
+                /// Height of the SFX above the region's position. 0 or less uses GameSystemCommonParam
+                /// rideJumpoff_SfxHeightOffset.
+                /// </summary>
+                public float SfxHeightOffset { get; set; } = 0;
+
+                /// <summary>
+                /// Creates a RideJumpoff with default values.
+                /// </summary>
+                public RideJumpoff() : base($"{nameof(Region)}: {nameof(RideJumpoff)}") { }
+
+                internal RideJumpoff(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    br.AssertInt32(-1);
+                    SfxID = br.ReadInt32();
+                    SfxHeightOffset = br.ReadSingle();
+                }
+
+                private protected override void WriteTypeData(BinaryWriterEx bw)
+                {
+                    bw.WriteInt32(SfxID);
+                    bw.WriteSingle(SfxHeightOffset);
+                }
+            }
+
+            /// <summary>
+            /// The exe's CSDisableHorseOverrideRegionMan region (formerly HorseRideOverride): overrides whether Torrent
+            /// can be summoned and ridden inside it, ahead of the collision's own setting.
+            /// </summary>
+            public class DisableHorseOverride : Region
+            {
+                private protected override RegionType Type => RegionType.DisableHorseOverride;
+                private protected override bool HasTypeData => true;
+
+                /// <summary>
+                /// 1 = riding disabled, 2 = riding allowed (cancels a disable from the map). Other values: no override.
+                /// The game reads it as a byte.
+                /// </summary>
+                public byte OverrideType { get; set; } = 1;
+
+                /// <summary>
+                /// Creates a DisableHorseOverride with default values.
+                /// </summary>
+                public DisableHorseOverride() : base($"{nameof(Region)}: {nameof(DisableHorseOverride)}") { }
+
+                internal DisableHorseOverride(BinaryReaderEx br) : base(br) { }
+
+                private protected override void ReadTypeData(BinaryReaderEx br)
+                {
+                    OverrideType = br.ReadByte();
+                    br.AssertByte(0);
+                    br.AssertInt16(0);
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(-1);
+                    bw.WriteByte(OverrideType);
+                    bw.WriteByte(0);
+                    bw.WriteInt16(0);
                     bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Affects where torrent can be summoned.
+            /// The exe's CSDlcRideJumpRegionIns (formerly LockedMountJump): a sealable DLC spiritspring. It only
+            /// launches Torrent while its event flag is ON; it shows one SFX while active and another while sealed.
             /// </summary>
-            public class HorseRideOverride : Region
+            public class DlcRideJump : Region
             {
-                private protected override RegionType Type => RegionType.HorseRideOverride;
+                private protected override RegionType Type => RegionType.DlcRideJump;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// 1 = Forbid riding torrent, 2 = Permit riding torrent
-                /// </summary>
-                public uint OverrideType { get; set; } = 1;
-
-                /// <summary>
-                /// Creates a HorseRideOverride with default values.
-                /// </summary>
-                public HorseRideOverride() : base($"{nameof(Region)}: {nameof(HorseRideOverride)}") 
-                {
-                    OverrideType = 1;
-                }
-
-                internal HorseRideOverride(BinaryReaderEx br) : base(br) { }
-
-                private protected override void ReadTypeData(BinaryReaderEx br)
-                {
-                    OverrideType = br.ReadUInt32();
-                    br.AssertInt32(0);
-                }
-
-                private protected override void WriteTypeData(BinaryWriterEx bw)
-                {
-                    bw.WriteUInt32((uint)OverrideType);
-                    bw.WriteInt32(0);
-                }
-            }
-
-            /// <summary>
-            /// Unknown.
-            /// </summary>
-            public class LockedMountJump : Region
-            {
-                private protected override RegionType Type => RegionType.LockedMountJump;
-                private protected override bool HasTypeData => true;
-
-                /// <summary>
-                /// Height the player will move upwards when activating a MountJump.
+                /// Height the player will move upwards when activating this spiritspring.
                 /// </summary>
                 public float JumpHeight { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// SFX shown while the spiritspring is active. Negative uses GameSystemCommonParam
+                /// dlcRideJumpRegionDefaultSfxId (841070 in retail).
                 /// </summary>
-                public int UnkT04 { get; set; }
+                public int SfxID { get; set; } = -1;
 
                 /// <summary>
-                /// Probably event flag to enable.
+                /// The spiritspring is active only while this event flag is ON. 0 or -1: always active.
                 /// </summary>
                 public int EnableEventFlagID { get; set; }
 
                 /// <summary>
-                /// Creates a LockedMountJump with default values.
+                /// SFX shown while the spiritspring is sealed (flag OFF). Negative uses GameSystemCommonParam
+                /// dlcRideJumpRegionDefaultDisableSfxId (841071 in retail).
                 /// </summary>
-                public LockedMountJump() : base($"{nameof(Region)}: {nameof(LockedMountJump)}") { }
+                public int DisabledSfxID { get; set; } = -1;
 
-                internal LockedMountJump(BinaryReaderEx br) : base(br) { }
+                /// <summary>
+                /// Creates a DlcRideJump with default values.
+                /// </summary>
+                public DlcRideJump() : base($"{nameof(Region)}: {nameof(DlcRideJump)}") { }
+
+                internal DlcRideJump(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     JumpHeight = br.ReadSingle();
-                    UnkT04 = br.ReadInt32();
+                    SfxID = br.ReadInt32();
                     EnableEventFlagID = br.ReadInt32();
-                    br.AssertInt32(-1);
+                    DisabledSfxID = br.ReadInt32();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteSingle(JumpHeight);
-                    bw.WriteInt32(UnkT04);
+                    bw.WriteInt32(SfxID);
                     bw.WriteInt32(EnableEventFlagID);
-                    bw.WriteInt32(-1);
+                    bw.WriteInt32(DisabledSfxID);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// The exe's CSDlcRideJumpoffRegionIns (formerly LockedMountJumpFall): the landing/descent area of a
+            /// sealable DLC spiritspring. While it is active, riding into it gives the rider and Torrent the jump-off
+            /// SpEffects (GameSystemCommonParam rideJumpoff_SpEffectIdPc / rideJumpoff_SpEffectId), and an SFX can
+            /// mark it.
             /// </summary>
-            public class LockedMountJumpFall : Region
+            public class DlcRideJumpoff : Region
             {
-                private protected override RegionType Type => RegionType.LockedMountJumpFall;
+                private protected override RegionType Type => RegionType.DlcRideJumpoff;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Probably event flag to enable.
+                /// SFX shown at the region. Negative uses GameSystemCommonParam dlcRideJumpoff_SfxId (-1 in retail: none).
+                /// </summary>
+                public int SfxID { get; set; } = -1;
+
+                /// <summary>
+                /// Height of the SFX above the region's position. 0 or less uses GameSystemCommonParam
+                /// dlcRideJumpoff_SfxHeightOffset.
+                /// </summary>
+                public float SfxHeightOffset { get; set; } = 0;
+
+                /// <summary>
+                /// The region is active only while this event flag is ON. 0 or -1: always active.
                 /// </summary>
                 public int EnableEventFlagID { get; set; }
 
                 /// <summary>
-                /// Creates a LockedMountJumpFall with default values.
+                /// Creates a DlcRideJumpoff with default values.
                 /// </summary>
-                public LockedMountJumpFall() : base($"{nameof(Region)}: {nameof(LockedMountJumpFall)}") { }
+                public DlcRideJumpoff() : base($"{nameof(Region)}: {nameof(DlcRideJumpoff)}") { }
 
-                internal LockedMountJumpFall(BinaryReaderEx br) : base(br) { }
+                internal DlcRideJumpoff(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    br.AssertInt32(-1);
-                    br.AssertInt32(0);
+                    SfxID = br.ReadInt32();
+                    SfxHeightOffset = br.ReadSingle();
                     EnableEventFlagID = br.ReadInt32();
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(0);
+                    bw.WriteInt32(SfxID);
+                    bw.WriteSingle(SfxHeightOffset);
                     bw.WriteInt32(EnableEventFlagID);
                 }
 
             }
 
             /// <summary>
-            /// Unknown.
+            /// Inside this region, rolling objects (tumbleweeds and similar) spawn from RollingObjLotParamID
+            /// instead of the map tile's own lot. Formerly named DisableTumbleweed.
             /// </summary>
-            public class DisableTumbleweed : Region
+            public class RollingObjectOverride : Region
             {
-                private protected override RegionType Type => RegionType.DisableTumbleweed;
+                private protected override RegionType Type => RegionType.RollingObjectOverride;
                 private protected override bool HasTypeData => true;
 
                 /// <summary>
-                /// Creates a DisableTumbleweed with default values.
+                /// The RollingObjLotParam row used for spawns inside the region. -1 means nothing spawns.
                 /// </summary>
-                public DisableTumbleweed() : base($"{nameof(Region)}: {nameof(DisableTumbleweed)}") { }
+                [MSBParamReference(ParamName = "RollingObjLotParam")]
+                public int RollingObjLotParamID { get; set; }
 
-                internal DisableTumbleweed(BinaryReaderEx br) : base(br) { }
+                /// <summary>
+                /// Creates a RollingObjectOverride with default values.
+                /// </summary>
+                public RollingObjectOverride() : base($"{nameof(Region)}: {nameof(RollingObjectOverride)}")
+                {
+                    RollingObjLotParamID = -1;
+                }
+
+                internal RollingObjectOverride(BinaryReaderEx br) : base(br) { }
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    br.AssertInt32(-1);
+                    RollingObjLotParamID = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                 }
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(-1);
+                    bw.WriteInt32(RollingObjLotParamID);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                 }

@@ -1,0 +1,1037 @@
+{
+  "Name": "GameAreaParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Test"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Test 1"
+      ]
+    },
+    {
+      "ID": 10000800,
+      "Entries": [
+        "Stormveil The Grafted King"
+      ]
+    },
+    {
+      "ID": 10000850,
+      "Entries": [
+        "Stormveil Margit"
+      ]
+    },
+    {
+      "ID": 10010800,
+      "Entries": [
+        "Stormveil Outbuilding Grafted Spider"
+      ]
+    },
+    {
+      "ID": 11000800,
+      "Entries": [
+        "Leyndell Margit (True)"
+      ]
+    },
+    {
+      "ID": 11000850,
+      "Entries": [
+        "Leyndell Godfrey (Phantom)"
+      ]
+    },
+    {
+      "ID": 11050800,
+      "Entries": [
+        "Leyndell (Ash) Godfrey"
+      ]
+    },
+    {
+      "ID": 11050850,
+      "Entries": [
+        "Leyndell (Ash) Lord of a Hundred Wisdoms"
+      ]
+    },
+    {
+      "ID": 12010800,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Lower Level The Desolator (Shared HP)"
+      ]
+    },
+    {
+      "ID": 12010850,
+      "Entries": [
+        "Underground Labyrinth Poison Swamp Lower Level The Desolator_No HU"
+      ]
+    },
+    {
+      "ID": 12020800,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Leyndell Gargoyle Axe\u0026Twinblade Type Poison Breath Variant"
+      ]
+    },
+    {
+      "ID": 12020830,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level The Desolator"
+      ]
+    },
+    {
+      "ID": 12020850,
+      "Entries": [
+        "Underground Labyrinth Plains Upper Level Transforming Slime"
+      ]
+    },
+    {
+      "ID": 12030390,
+      "Entries": [
+        "Underground Labyrinth Leyndell Godfrey\u0027s Sixteen Knights"
+      ]
+    },
+    {
+      "ID": 12030800,
+      "Entries": [
+        "Underground Labyrinth Leyndell Bedfellows 1"
+      ]
+    },
+    {
+      "ID": 12030850,
+      "Entries": [
+        "Underground Labyrinth Leyndell Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 12040800,
+      "Entries": [
+        "Underground Labyrinth Ancestral Spirit Astel"
+      ]
+    },
+    {
+      "ID": 12050800,
+      "Entries": [
+        "Underground Labyrinth Plains Depths Greater Demon"
+      ]
+    },
+    {
+      "ID": 12080800,
+      "Entries": [
+        "Underground Labyrinth Plains Hidden Ancestral Spirit (Weak)"
+      ]
+    },
+    {
+      "ID": 12090800,
+      "Entries": [
+        "Underground Labyrinth Plains Hidden B Ancestral Spirit"
+      ]
+    },
+    {
+      "ID": 13000800,
+      "Entries": [
+        "Descending Ruins Maliketh the Black Blade (Post-HU)"
+      ]
+    },
+    {
+      "ID": 13000830,
+      "Entries": [
+        "Descending Ruins Ancient Dragon"
+      ]
+    },
+    {
+      "ID": 13000850,
+      "Entries": [
+        "Descending Ruins Godskin Priest (For HP)"
+      ]
+    },
+    {
+      "ID": 14000800,
+      "Entries": [
+        "Raya Lucaria Fertile Rennala (Post-HU)"
+      ]
+    },
+    {
+      "ID": 14000850,
+      "Entries": [
+        "Raya Lucaria Rune Wolf"
+      ]
+    },
+    {
+      "ID": 15000800,
+      "Entries": [
+        "Rotten Great Tree Arbiter Malenia"
+      ]
+    },
+    {
+      "ID": 15000850,
+      "Entries": [
+        "Rotten Great Tree Tree Sentinel"
+      ]
+    },
+    {
+      "ID": 16000800,
+      "Entries": [
+        "Volcano Prison King of Ghouls"
+      ]
+    },
+    {
+      "ID": 16000850,
+      "Entries": [
+        "Volcano Prison Godskin Priest (Another)"
+      ]
+    },
+    {
+      "ID": 16000860,
+      "Entries": [
+        "Volcano Prison Rykard\u0027s Abduction Weapon"
+      ]
+    },
+    {
+      "ID": 18000800,
+      "Entries": [
+        "Tutorial EX Serpent Spirit"
+      ]
+    },
+    {
+      "ID": 18000850,
+      "Entries": [
+        "Tutorial Wandering Royal Army_Greatsword"
+      ]
+    },
+    {
+      "ID": 19000800,
+      "Entries": [
+        "World Tree Final Boss"
+      ]
+    },
+    {
+      "ID": 35000800,
+      "Entries": [
+        "Leyndell Sewers Greater Demon Phantom"
+      ]
+    },
+    {
+      "ID": 35000850,
+      "Entries": [
+        "Leyndell Sewers Hostile NPC"
+      ]
+    },
+    {
+      "ID": 39200800,
+      "Entries": [
+        "Cliffside Tunnel King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 30000800,
+      "Entries": [
+        "Graveyard 1-1 Tomb Shadow"
+      ]
+    },
+    {
+      "ID": 30010800,
+      "Entries": [
+        "Graveyard 1-2 Watchdog Golem (Three-Headed)"
+      ]
+    },
+    {
+      "ID": 30020800,
+      "Entries": [
+        "Graveyard 1-3 Watchdog Golem"
+      ]
+    },
+    {
+      "ID": 30110800,
+      "Entries": [
+        "Graveyard 1-4 Black Knife Assassin"
+      ]
+    },
+    {
+      "ID": 30040800,
+      "Entries": [
+        "Graveyard 1-5 Gladiator_Twin Hammers"
+      ]
+    },
+    {
+      "ID": 30050800,
+      "Entries": [
+        "Graveyard 2-1 Tomb Shadow (\u002BSkeleton)"
+      ]
+    },
+    {
+      "ID": 30050850,
+      "Entries": [
+        "Graveyard 2-1 Black Knife Assassin"
+      ]
+    },
+    {
+      "ID": 30030800,
+      "Entries": [
+        "Graveyard 2-2 White Snake-Snail (Magic_Infinite Summon)"
+      ]
+    },
+    {
+      "ID": 30060800,
+      "Entries": [
+        "Graveyard 2-3 Watchdog Golem"
+      ]
+    },
+    {
+      "ID": 30080800,
+      "Entries": [
+        "Graveyard 3-1 Buddy Unique"
+      ]
+    },
+    {
+      "ID": 30090800,
+      "Entries": [
+        "Graveyard 3-2 Rune Wolf (Greatsword)"
+      ]
+    },
+    {
+      "ID": 30100800,
+      "Entries": [
+        "Graveyard 3-3 Godfrey\u0027s Sixteen Knights_Greatsword_Wing_Tail"
+      ]
+    },
+    {
+      "ID": 30100801,
+      "Entries": [
+        "Graveyard 3-3 Godfrey\u0027s Sixteen Knights_Halberd_Wing_Shoulder Horn"
+      ]
+    },
+    {
+      "ID": 30120800,
+      "Entries": [
+        "Graveyard 3-4 Children of Radagon_Lion"
+      ]
+    },
+    {
+      "ID": 30120801,
+      "Entries": [
+        "Graveyard 3-4 Perfumer Sorcerer (Corrupted)_Shield Type"
+      ]
+    },
+    {
+      "ID": 30070800,
+      "Entries": [
+        "Graveyard 3-5 Watchdog Golem (Lightning)"
+      ]
+    },
+    {
+      "ID": 30130800,
+      "Entries": [
+        "Graveyard 3-6 Gladiator Twin Hammers Cape"
+      ]
+    },
+    {
+      "ID": 30140800,
+      "Entries": [
+        "Graveyard 4-1 Watchdog Golem (Sword)"
+      ]
+    },
+    {
+      "ID": 30150800,
+      "Entries": [
+        "Graveyard 4-2 Tomb Shadow"
+      ]
+    },
+    {
+      "ID": 30160800,
+      "Entries": [
+        "Graveyard 4-3 Serpent Spirit (Red Rot)"
+      ]
+    },
+    {
+      "ID": 30170800,
+      "Entries": [
+        "Graveyard 5-1 Buddy Unique"
+      ]
+    },
+    {
+      "ID": 30180800,
+      "Entries": [
+        "Graveyard 5-2 Serpent Spirit"
+      ]
+    },
+    {
+      "ID": 30190800,
+      "Entries": [
+        "Graveyard 5-3 Gladiator (Deadly Poison)"
+      ]
+    },
+    {
+      "ID": 30200800,
+      "Entries": [
+        "Graveyard 5-4 Transforming Slime"
+      ]
+    },
+    {
+      "ID": 31000800,
+      "Entries": [
+        "Cave 1-3 NPC"
+      ]
+    },
+    {
+      "ID": 31010800,
+      "Entries": [
+        "Cave 1-2 Runebear"
+      ]
+    },
+    {
+      "ID": 31020800,
+      "Entries": [
+        "Cave 1-1 Rune-Eating Flower"
+      ]
+    },
+    {
+      "ID": 31030800,
+      "Entries": [
+        "Cave 1-4 Descendant of the Intelligent Beast"
+      ]
+    },
+    {
+      "ID": 31150800,
+      "Entries": [
+        "Cave 1-5 Gray Demi-Human Berserker"
+      ]
+    },
+    {
+      "ID": 31170800,
+      "Entries": [
+        "Cave 1-6 Highroad Guardian"
+      ]
+    },
+    {
+      "ID": 31040800,
+      "Entries": [
+        "Cave 2-1 Cleanrot Knights_Reaper"
+      ]
+    },
+    {
+      "ID": 31050800,
+      "Entries": [
+        "Cave 2-2 Hound of Bolas"
+      ]
+    },
+    {
+      "ID": 31060800,
+      "Entries": [
+        "Cave 2-3 Crystal Tribe: Staff"
+      ]
+    },
+    {
+      "ID": 31070800,
+      "Entries": [
+        "Cave 3-1 Kindred of Rot A"
+      ]
+    },
+    {
+      "ID": 31090800,
+      "Entries": [
+        "Cave 3-2 Demi-Human King"
+      ]
+    },
+    {
+      "ID": 31180800,
+      "Entries": [
+        "Cave 3-3 Rune-Eating Flower_Parent Plant_Dirty Yellow Flower"
+      ]
+    },
+    {
+      "ID": 31190800,
+      "Entries": [
+        "Cave 3-4 Black Knife Assassin"
+      ]
+    },
+    {
+      "ID": 31190850,
+      "Entries": [
+        "Cave 3-4 NPC Instant Death User"
+      ]
+    },
+    {
+      "ID": 31210800,
+      "Entries": [
+        "Cave 4-1 Gladiator"
+      ]
+    },
+    {
+      "ID": 31100800,
+      "Entries": [
+        "Cave 4-2 Descendant of the Intelligent Beast_Large Weapon"
+      ]
+    },
+    {
+      "ID": 31200800,
+      "Entries": [
+        "Cave 4-3 Cleanrot Knights_Spear"
+      ]
+    },
+    {
+      "ID": 31110800,
+      "Entries": [
+        "Cave 4-4 Crystal Tribe_Spear_Elite"
+      ]
+    },
+    {
+      "ID": 31120800,
+      "Entries": [
+        "Cave 5-1 Children of Radagon_Lion (World Tree Greatsword)"
+      ]
+    },
+    {
+      "ID": 31220800,
+      "Entries": [
+        "Cave 5-2 Snake-Snail"
+      ]
+    },
+    {
+      "ID": 32000800,
+      "Entries": [
+        "Tunnel 1-1 Radagon (Scales)"
+      ]
+    },
+    {
+      "ID": 32010800,
+      "Entries": [
+        "Tunnel 1-2 Troll (Tunnel)"
+      ]
+    },
+    {
+      "ID": 32020800,
+      "Entries": [
+        "Tunnel 2-1 Crystal Tribe (Chakram)"
+      ]
+    },
+    {
+      "ID": 32040800,
+      "Entries": [
+        "Tunnel 3-1 Troll (Tunnel)"
+      ]
+    },
+    {
+      "ID": 34120800,
+      "Entries": [
+        "Tunnel 3-2 Dark Walker"
+      ]
+    },
+    {
+      "ID": 32050800,
+      "Entries": [
+        "Tunnel 3-3 Crystal Tribe (Chakram)"
+      ]
+    },
+    {
+      "ID": 32050801,
+      "Entries": [
+        "Tunnel 3-3 Crystal Tribe (Spear)"
+      ]
+    },
+    {
+      "ID": 32070800,
+      "Entries": [
+        "Tunnel 4-1 King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 32080800,
+      "Entries": [
+        "Tunnel 4-2 Meteoric Iron Beast"
+      ]
+    },
+    {
+      "ID": 32110800,
+      "Entries": [
+        "Tunnel 5-1 Astel"
+      ]
+    },
+    {
+      "ID": 34130800,
+      "Entries": [
+        "Divine Tower 4-1 Godskin"
+      ]
+    },
+    {
+      "ID": 34140850,
+      "Entries": [
+        "Divine Tower 5-1 Omens"
+      ]
+    },
+    {
+      "ID": 1044360800,
+      "Entries": [
+        "Ruins 1-4 Pumpkin Head"
+      ]
+    },
+    {
+      "ID": 1043370340,
+      "Entries": [
+        "Open Green North Road Bridge Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1042380800,
+      "Entries": [
+        "Open Green North Stormhill Deathbird"
+      ]
+    },
+    {
+      "ID": 1042380850,
+      "Entries": [
+        "Open Green North Skill NPC Vulture Knight"
+      ]
+    },
+    {
+      "ID": 1042330800,
+      "Entries": [
+        "Circular Ring 1-1 Buddy Unique"
+      ]
+    },
+    {
+      "ID": 1044350800,
+      "Entries": [
+        "Circular Ring 1-2 Hound of Bolas"
+      ]
+    },
+    {
+      "ID": 1042370800,
+      "Entries": [
+        "Circular Ring 1-3 Godfrey\u0027s 16 Knights"
+      ]
+    },
+    {
+      "ID": 1043330800,
+      "Entries": [
+        "Small World Tree 1-1 World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1044320342,
+      "Entries": [
+        "Open Green South Collapsed Wall Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1044320340,
+      "Entries": [
+        "Open Green South Green Fort Side Path Deathbird"
+      ]
+    },
+    {
+      "ID": 1043300800,
+      "Entries": [
+        "Green Fort Children of Radagon (Lion)"
+      ]
+    },
+    {
+      "ID": 1042360800,
+      "Entries": [
+        "Open Green First Church Lead Tree Sentinel"
+      ]
+    },
+    {
+      "ID": 1043360800,
+      "Entries": [
+        "Open Green Agheel Lake Wyvern"
+      ]
+    },
+    {
+      "ID": 1045390800,
+      "Entries": [
+        "Ruins 1-8 Night King\u0027s Kindred"
+      ]
+    },
+    {
+      "ID": 1034480800,
+      "Entries": [
+        "Ruins 2-2 Nazgul"
+      ]
+    },
+    {
+      "ID": 1038410800,
+      "Entries": [
+        "Circular Ring 2-1 Circular Plaza 2-1NPC"
+      ]
+    },
+    {
+      "ID": 1033450800,
+      "Entries": [
+        "Circular Ring 2-2 Troll (Magic)"
+      ]
+    },
+    {
+      "ID": 1036500800,
+      "Entries": [
+        "Circular Ring 2-3 Dark Walker"
+      ]
+    },
+    {
+      "ID": 1033420800,
+      "Entries": [
+        "Circular Ring 2-4 Black Knife Assassin (Strongest Individual)"
+      ]
+    },
+    {
+      "ID": 1033430800,
+      "Entries": [
+        "Small World Tree 2-1 World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1038480800,
+      "Entries": [
+        "Small World Tree 2-2 World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1035500800,
+      "Entries": [
+        "Lake Fort Tree Sentinel"
+      ]
+    },
+    {
+      "ID": 1037460800,
+      "Entries": [
+        "Open Lake Atonement Association Vulture Knight"
+      ]
+    },
+    {
+      "ID": 1039430340,
+      "Entries": [
+        "Open Lake After Old Battlefield Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1036480340,
+      "Entries": [
+        "Open Lake Leyndell Highway Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1037420340,
+      "Entries": [
+        "Open Lake Descending Ruins OBJ Deathbird"
+      ]
+    },
+    {
+      "ID": 1036450340,
+      "Entries": [
+        "Open Lake Sunken City Deathbird (Post-HU)"
+      ]
+    },
+    {
+      "ID": 1034450800,
+      "Entries": [
+        "Open Lake Wyvern Nest Glintstone Wyvern Lesser"
+      ]
+    },
+    {
+      "ID": 1034500800,
+      "Entries": [
+        "Open Lake Before Ranni\u0027s Tower Greater Glintstone Wyvern"
+      ]
+    },
+    {
+      "ID": 1034420800,
+      "Entries": [
+        "Open Lake Before Great Church Greater Glintstone Wyvern"
+      ]
+    },
+    {
+      "ID": 1035420800,
+      "Entries": [
+        "Open Lake Cripple Village Wandering Butcher"
+      ]
+    },
+    {
+      "ID": 1039440800,
+      "Entries": [
+        "Open Lake Village of the Night King\u0027s Kin Night King\u0027s Kindred"
+      ]
+    },
+    {
+      "ID": 1037510800,
+      "Entries": [
+        "Open Altus Carriage Graveyard Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 1041520800,
+      "Entries": [
+        "Open Altus Summit Atop Cliff Guardian\u0027s Descendant"
+      ]
+    },
+    {
+      "ID": 1038510800,
+      "Entries": [
+        "Open Altus Ruins 3-3 Demi-Human King"
+      ]
+    },
+    {
+      "ID": 1041500800,
+      "Entries": [
+        "Open Altus Meteor Crater Site Meteoric Iron Beast"
+      ]
+    },
+    {
+      "ID": 1040530800,
+      "Entries": [
+        "Open Altus Ruins 3-2 Demon Blood Believer"
+      ]
+    },
+    {
+      "ID": 1041510800,
+      "Entries": [
+        "Open Altus Before Leyndell Castle Wall Tree Sentinel (Torch)"
+      ]
+    },
+    {
+      "ID": 1042550800,
+      "Entries": [
+        "Open Altus Windmill Village Godskin Priest"
+      ]
+    },
+    {
+      "ID": 1040520800,
+      "Entries": [
+        "Open Altus Before Hero\u0027s Grave_Black Knife Assassin"
+      ]
+    },
+    {
+      "ID": 1045520800,
+      "Entries": [
+        "Open Altus Before Leyndell Tree Sentinel (Deformed)"
+      ]
+    },
+    {
+      "ID": 1039500800,
+      "Entries": [
+        "Circular Ring 3-1 The Grafted King"
+      ]
+    },
+    {
+      "ID": 1041530800,
+      "Entries": [
+        "Small World Tree 3-1 Déraciné(Female)"
+      ]
+    },
+    {
+      "ID": 1039510800,
+      "Entries": [
+        "Open Altus Road Before Large EV Night Enemy Rune Hunter"
+      ]
+    },
+    {
+      "ID": 1044530800,
+      "Entries": [
+        "Open Altus Great Graveyard Night Enemy Deathbird"
+      ]
+    },
+    {
+      "ID": 1043530800,
+      "Entries": [
+        "Open Altus House 3-2 Night Enemy Vulture"
+      ]
+    },
+    {
+      "ID": 1037530800,
+      "Entries": [
+        "Open Altus Volcano Demi-Human Settlement Demi-Human King (Greater Magic)"
+      ]
+    },
+    {
+      "ID": 1035530800,
+      "Entries": [
+        "Open Altus Volcano Lava Flow Zone King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 1036540800,
+      "Entries": [
+        "Open Altus Volcano Observatory Plaza Meteoric Iron Beast (Nearly Becoming Astel)"
+      ]
+    },
+    {
+      "ID": 1039540800,
+      "Entries": [
+        "Fort Altus Bloodhound Vulture Knight"
+      ]
+    },
+    {
+      "ID": 1037540810,
+      "Entries": [
+        "Open Altus Volcano Great Tree 3-3 Serpent Spirit"
+      ]
+    },
+    {
+      "ID": 1038520340,
+      "Entries": [
+        "Open Altus Volcano Submerged Ruins Night King\u0027s Kindred"
+      ]
+    },
+    {
+      "ID": 1047400800,
+      "Entries": [
+        "Open Plains Small World Tree World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1048370800,
+      "Entries": [
+        "Open Plains Before Dragon Communion Church Rot Wyvern"
+      ]
+    },
+    {
+      "ID": 1048400800,
+      "Entries": [
+        "Open Plains Ruins 4-4 Basement Pumpkin Head Hammer"
+      ]
+    },
+    {
+      "ID": 1049370800,
+      "Entries": [
+        "Open Plains Caelid Highway Night Enemy Rune Hunter"
+      ]
+    },
+    {
+      "ID": 1049370850,
+      "Entries": [
+        "Open Plains Saria\u0027s Gate Night Enemy Deathbird"
+      ]
+    },
+    {
+      "ID": 1049380800,
+      "Entries": [
+        "Open Plains Center of Poison Swamp Old Veteran General"
+      ]
+    },
+    {
+      "ID": 1051360800,
+      "Entries": [
+        "Open Plains Fort Sixteen Knights"
+      ]
+    },
+    {
+      "ID": 1052380800,
+      "Entries": [
+        "Open Plains Radahn\u0027s Desert Radahn"
+      ]
+    },
+    {
+      "ID": 1049390800,
+      "Entries": [
+        "Open Plains Ruined Town Marika\u0027s Direct Lineage"
+      ]
+    },
+    {
+      "ID": 1048410800,
+      "Entries": [
+        "Open Plains House 4-2 Night Enemy Vulture"
+      ]
+    },
+    {
+      "ID": 1049390850,
+      "Entries": [
+        "Open Plains Circular Plaza Stray Sorcerer"
+      ]
+    },
+    {
+      "ID": 1051400800,
+      "Entries": [
+        "Open Plains Small World Tree World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1052410800,
+      "Entries": [
+        "Open Plains Bridge After Small World Tree Wyvern"
+      ]
+    },
+    {
+      "ID": 1052410850,
+      "Entries": [
+        "Open Plains Great Bridge (Small) Night Enemy Rune Hunter"
+      ]
+    },
+    {
+      "ID": 1051430800,
+      "Entries": [
+        "Open Plains Before Descending Ruins Derived Building Leyndell Gargoyle"
+      ]
+    },
+    {
+      "ID": 1048510800,
+      "Entries": [
+        "Open Snow Mountain Forbidden Lands Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1049520800,
+      "Entries": [
+        "Open Snow Mountain Before Great EV Leyndell Gargoyle_Maliketh Kin"
+      ]
+    },
+    {
+      "ID": 1054560800,
+      "Entries": [
+        "Open Snow Mountain Ice Lake Ice Wyvern"
+      ]
+    },
+    {
+      "ID": 1053560800,
+      "Entries": [
+        "Open Snow Mountain Circular Ring 5-1 Scarred Knight"
+      ]
+    },
+    {
+      "ID": 1052520800,
+      "Entries": [
+        "Open Snow Mountain Giant Graveyard Giant"
+      ]
+    },
+    {
+      "ID": 1052560800,
+      "Entries": [
+        "Open Snow Mountain Small World Tree 5-1 World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1050570800,
+      "Entries": [
+        "Open Snow Mountain Sub-Route Graveyard Zone Deathbird"
+      ]
+    },
+    {
+      "ID": 1050570850,
+      "Entries": [
+        "Open Snow Mountain Small World Tree 5-2 World Tree Demon"
+      ]
+    },
+    {
+      "ID": 1051570800,
+      "Entries": [
+        "Open Snow Mountain Fort Old Veteran General"
+      ]
+    },
+    {
+      "ID": 1050560800,
+      "Entries": [
+        "Open Snow Mountain Canyon End King\u0027s Mole"
+      ]
+    },
+    {
+      "ID": 1248550800,
+      "Entries": [
+        "Open Snow Mountain Snowfield Center Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 1048570800,
+      "Entries": [
+        "Open Snow Mountain Frozen River End Deathbird"
+      ]
+    }
+  ]
+}

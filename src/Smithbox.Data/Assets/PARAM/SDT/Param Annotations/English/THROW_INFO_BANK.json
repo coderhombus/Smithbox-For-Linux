@@ -6,128 +6,128 @@
   "Fields": [
     {
       "Field": "AtkChrId",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Character ID",
+      "Description": "Throwing side character ID"
     },
     {
       "Field": "DefChrId",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Character ID",
+      "Description": "Recipient character ID"
     },
     {
       "Field": "Dist",
-      "Name": "",
-      "Description": ""
+      "Name": "Max Throw Distance",
+      "Description": "Do not throw unless the distance is closer than this value [m]"
     },
     {
       "Field": "DiffAngMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Height Angle Difference - Min",
+      "Description": "If the angle difference (Y-axis) between the throwing side and the receiving side is not larger than this angle, it will not be thrown."
     },
     {
       "Field": "DiffAngMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Height Angle Difference - Max",
+      "Description": "If the angle difference (Y-axis) between the throwing side and the receiving side is smaller than this angle, it will not be thrown."
     },
     {
       "Field": "upperYRange",
-      "Name": "",
-      "Description": ""
+      "Name": "Upper Height Range",
+      "Description": "Do not throw unless the relative distance of the Y axis from the throwing side to the receiving side is smaller than this value"
     },
     {
       "Field": "lowerYRange",
-      "Name": "",
-      "Description": ""
+      "Name": "Lower Height Range",
+      "Description": "Do not throw unless the relative distance of the Y axis from the throwing side to the receiving side is smaller than this value"
     },
     {
       "Field": "diffAngMyToDef",
-      "Name": "",
-      "Description": ""
+      "Name": "Angle Difference - To Defender",
+      "Description": "The angle difference between the vector in front of you and the vector in the direction from you to the other party. If it is larger than this value, it will not be thrown"
     },
     {
       "Field": "throwTypeId",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Type ID",
+      "Description": "ID that identifies the type of throw (association with attack parameter)"
     },
     {
       "Field": "atkAnimId",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Animation ID",
+      "Description": "Set attack animation ID (linked to EzState)"
     },
     {
       "Field": "defAnimId",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Animation ID",
+      "Description": "Set damage animation ID (linked to EzState)"
     },
     {
       "Field": "escHp",
-      "Name": "",
-      "Description": ""
+      "Name": "Self Escape - HP",
+      "Description": "Value that can withstand throwing through"
     },
     {
       "Field": "selfEscCycleTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Self Escape - Cycle Time",
+      "Description": "Cycle time for self-throwing [ms]"
     },
     {
       "Field": "sphereCastRadiusRateTop",
-      "Name": "",
-      "Description": ""
+      "Name": "Sphere Cast - Radius Rate Top",
+      "Description": "Ratio of upper radius of sphere cast [80-> 0.8]"
     },
     {
       "Field": "sphereCastRadiusRateLow",
-      "Name": "",
-      "Description": ""
+      "Name": "Sphere Cast - Radius Rate Low",
+      "Description": "Spherecast lower radius ratio [80-> 0.8]"
     },
     {
       "Field": "PadType",
-      "Name": "",
-      "Description": ""
+      "Name": "Operation Type",
+      "Description": "The operation type for the throw."
     },
     {
       "Field": "AtkEnableState",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Enable State",
+      "Description": "Please set the state type that can be thrown on the throwing side"
     },
     {
       "Field": "atkSorbDmyId_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Attacker - Absorb Dummy ID: the dummy poly on the thrower that the receiver is attached to. Scheduled for removal."
     },
     {
       "Field": "defSorbDmyId_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Defender - Absorb Dummy ID: the dummy poly on the receiver that the thrower is attached to. Scheduled for removal."
     },
     {
       "Field": "throwType_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Type (Old)",
+      "Description": "Old throw type field, replaced by Throw Kind."
     },
     {
       "Field": "selfEscCycleCnt",
-      "Name": "",
-      "Description": ""
+      "Name": "Self Escape - Cycle Count",
+      "Description": "Number of self-throwing cycles"
     },
     {
       "Field": "dmyHasChrDirType",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Throw - Dummy Poly Direction Type",
+      "Description": "Which way the character holding the attach dummy poly faces when the throw starts."
     },
     {
       "Field": "isTurnAtker",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw can Side Turn",
+      "Description": "If ON, the thrower turns to face the receiver."
     },
     {
       "Field": "isSkipWepCate",
-      "Name": "",
-      "Description": ""
+      "Name": "Skip Attacker Weapon Category Check",
+      "Description": "If ON, the attacker's weapon category check is skipped."
     },
     {
       "Field": "isSkipSphereCast",
-      "Name": "",
-      "Description": ""
+      "Name": "Skip Sphere Cast",
+      "Description": "If ON, the sphere cast check is skipped."
     },
     {
       "Field": "pad0",
@@ -136,113 +136,113 @@
     },
     {
       "Field": "atkSorbDmyId",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Absorb Dummy ID",
+      "Description": "The dummy poly on the thrower that the receiver is attached to."
     },
     {
       "Field": "defSorbDmyId",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Absorb Dummy ID",
+      "Description": "The dummy poly on the receiver that the thrower is attached to."
     },
     {
       "Field": "Dist_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Max Throw Distance ",
+      "Description": "Only throw at a distance closer than this value [m] Used for throwing at the start of the Backstab"
     },
     {
       "Field": "DiffAngMin_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Height Angle Difference - Min",
+      "Description": "If the angle difference (Y-axis) between the throwing side and the receiving side is not larger than this angle, it will not be thrown. It is used for throwing at the start of the Backstab."
     },
     {
       "Field": "DiffAngMax_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Height Angle Difference - Max",
+      "Description": "The angle difference (Y-axis) between the throwing side and the receiving side must be smaller than this angle to throw. Used for throwing at the start of the Backstab."
     },
     {
       "Field": "upperYRange_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Upper Height Range",
+      "Description": "It will not be thrown unless the relative distance of the Y axis from the throwing side to the receiving side is smaller than this value. It is used for throwing at the start of the Backstab."
     },
     {
       "Field": "lowerYRange_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Lower Height Range",
+      "Description": "It will not be thrown unless the relative distance of the Y axis from the throwing side to the receiving side is smaller than this value. It is used for throwing at the start of the Backstab."
     },
     {
       "Field": "diffAngMyToDef_start",
-      "Name": "",
-      "Description": ""
+      "Name": "Backstab - Angle Difference - To Defender",
+      "Description": "The angle difference between the vector in front of you and the vector in the direction from you to the other party. If it is larger than this value, it will not be thrown. It will be used for throwing at the start of the Backstab."
     },
     {
       "Field": "judgeRangeBasePosDmyId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the thrower treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "judgeRangeBasePosDmyId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the receiver treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "throwKind",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Kind",
+      "Description": "The kind of this throw (its conditions, priority and behaviour once it succeeds). Links to ThrowKindParam."
     },
     {
       "Field": "normalFallOrbitCheck_range",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Range",
+      "Description": "The throw only happens if the receiver is within this distance of the thrower's fall path. Only for throw kinds that use the fall path check. In metres."
     },
     {
       "Field": "normalFallOrbitCheck_heightLimit",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Height Limit",
+      "Description": "The throw only happens if the receiver is below this height, measured from the thrower's height as 0 (positive is downward, negative upward). Only for throw kinds that use the fall path check. In metres."
     },
     {
       "Field": "additionalConditionSpecialEffect_forAtk",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Required SpEffect",
+      "Description": "The throw only happens if this SpEffect is active on the thrower. -1: no check."
     },
     {
       "Field": "additionalConditionSpecialEffect_forDef",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Required SpEffect",
+      "Description": "The throw only happens if this SpEffect is active on the receiver. -1: no check."
     },
     {
       "Field": "normalFallOrbitCheck_timeLimit",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Time Limit",
+      "Description": "The throw only happens if the predicted time for the thrower to fall to the receiver at its current speed is at most this value. Only for throw kinds that use the normal fall path check. In milliseconds."
     },
     {
       "Field": "atkAnimOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Animation Offset",
+      "Description": "Offset applied to the thrower's animation. Matches the \"ThrowCategory\" offset type in the behaviour CMSG."
     },
     {
       "Field": "defAnimOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Animation Offset",
+      "Description": "Offset applied to the receiver's damage animation. Matches the \"ThrowCategory\" offset type in the behaviour CMSG."
     },
     {
       "Field": "throwFollowingType",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Following Type",
+      "Description": "How the character follows the one holding the attach dummy poly during the throw. The follow period is controlled by a TAE action."
     },
     {
       "Field": "isEnableThrowFollowingFallAssist",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Throw Following Fall Assist",
+      "Description": "If ON, prevents falling off a ledge when the follow ends, by treating fall prevention walls the same way as the wall clipping check."
     },
     {
       "Field": "charaPhysicsHomingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Physics Homing ID Offset",
+      "Description": "During the throw, offsets the homing ID used when a character physics homing action targets the receiver."
     },
     {
       "Field": "isEnableThrowFollowingFeedback",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Throw Following Feedback",
+      "Description": "If ON, when the follow hits a wall or fall prevention wall, the character holding the attach dummy poly is pushed back with it, so neither appears stuck in the wall or about to fall off a ledge."
     },
     {
       "Field": "pad1",
@@ -251,8 +251,8 @@
     },
     {
       "Field": "adsrobModelPosInterpolationTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Attach Model Position Blend Time",
+      "Description": "After the capsule attaches to the dummy poly, the time over which the character model moves to the position set by the throw animation. 0: no blend; the animation plays in its set positions from the moment of attaching. In seconds."
     }
   ]
 }

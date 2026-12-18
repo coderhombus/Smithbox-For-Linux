@@ -40,6 +40,12 @@ public class MapEntityPropertyFieldMeta
     public bool IsUnknown { get; set; } = false;
     public bool IsObsolete { get; set; } = false;
 
+    /// <summary>
+    /// The field has no effect for this entry type, so the Properties window and Create at Point leave it out. Set in a
+    /// type's own meta to hide a base-class field (such as Region.EntityID) for that type only.
+    /// </summary>
+    public bool IsHidden { get; set; } = false;
+
     public bool ShowParticleList { get; set; } = false;
 
     public bool ShowSoundList { get; set; } = false;
@@ -47,6 +53,12 @@ public class MapEntityPropertyFieldMeta
     public bool ShowEventFlagList { get; set; } = false;
 
     public bool ShowTalkList { get; set; } = false;
+
+    /// <summary>
+    /// The ESD quick link the field gets (EsdReferenceHelper.TalkRef or MapGimmickRef), from the EsdRef attribute;
+    /// fields tagged TalkAlias are talk IDs unless EsdRef says otherwise. Empty for none.
+    /// </summary>
+    public string EsdRef { get; set; } = string.Empty;
 
     public bool ShowModelLinkButton { get; set; } = false;
 
@@ -137,6 +149,13 @@ public class MapEntityPropertyFieldMeta
             IsObsolete = true;
         }
 
+        // Hidden
+        XmlAttribute tIsHidden = entry.Attributes["Hidden"];
+        if (tIsHidden != null)
+        {
+            IsHidden = true;
+        }
+
         // Particle List
         XmlAttribute tShowParticleList = entry.Attributes["ParticleAlias"];
         if (tShowParticleList != null)
@@ -164,6 +183,9 @@ public class MapEntityPropertyFieldMeta
         {
             ShowTalkList = true;
         }
+
+        // ESD quick link
+        EsdRef = entry.Attributes["EsdRef"]?.InnerText ?? (ShowTalkList ? StudioCore.Editors.Common.EsdReferenceHelper.TalkRef : string.Empty);
 
         // Spawn State List
         XmlAttribute tSpawnStateList = entry.Attributes["SpawnStates"];

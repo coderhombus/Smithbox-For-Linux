@@ -2,12 +2,12 @@
   "Param": "SMALLBASE_AND_SPOT_DEFINE_ST",
   "Type": "SMALLBASE_AND_SPOT_DEFINE_ST",
   "Name": "SMALLBASE_AND_SPOT_DEFINE_ST",
-  "Description": "",
+  "Description": "Site types (Ruins, Field Boss, Night Horde, Evergaol...). Each row lists the SmallBaseMapVariationParam maps that belong to the type, its world map icons and its invader weight.\n\nRows 1xx/2xx are used on the normal maps, 11xx/12xx on the Great Hollow, 21xx/22xx on the second pattern set; attach points say which types may stand on them.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Parameters marked with  are excluded in the NT version package."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,217 +22,242 @@
     {
       "Field": "mapId1",
       "Name": "Map ID: 1",
-      "Description": ""
+      "Description": "SmallBaseMapVariationParam ID of a map that belongs to this site type. A placed site whose map is in Map ID 1-30 counts as this type. -1: empty slot."
     },
     {
       "Field": "mapId2",
       "Name": "Map ID: 2",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId3",
       "Name": "Map ID: 3",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId4",
       "Name": "Map ID: 4",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId5",
       "Name": "Map ID: 5",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId6",
       "Name": "Map ID: 6",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId7",
       "Name": "Map ID: 7",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId8",
       "Name": "Map ID: 8",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId9",
       "Name": "Map ID: 9",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId10",
       "Name": "Map ID: 10",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId11",
       "Name": "Map ID: 11",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId12",
       "Name": "Map ID: 12",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId13",
       "Name": "Map ID: 13",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId14",
       "Name": "Map ID: 14",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId15",
       "Name": "Map ID: 15",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId16",
       "Name": "Map ID: 16",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId17",
       "Name": "Map ID: 17",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId18",
       "Name": "Map ID: 18",
-      "Description": ""
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_10",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId19",
+      "Name": "Map ID: 19",
+      "Description": "As Map ID 1. -1: empty slot."
+    },
+    {
+      "Field": "mapId20",
+      "Name": "Map ID: 20",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "worldMapPointIconId1",
       "Name": "World Map Point Icon ID: 1",
-      "Description": ""
+      "Description": "Main icon of the site's world map pin. 0: none."
     },
     {
-      "Field": "unknown_11b",
-      "Name": "",
-      "Description": ""
+      "Field": "worldMapPointAltIconId",
+      "Name": "World Map Point Alternate Icon ID",
+      "Description": "Second icon of the site's world map pin (a WorldMapPointIconParam row), shown instead of the main icon in one map display state (which state is not established). Replaces the WorldMapPointParam row's second icon. 0: keep the row's."
     },
     {
       "Field": "detailIconId1",
       "Name": "Detail Icon ID: 1",
-      "Description": ""
+      "Description": "First detail icon on the world map pin of a site of this type (e.g. 40804, 40807). 0: none."
     },
     {
       "Field": "detailIconId2",
       "Name": "Detail Icon ID: 2",
-      "Description": ""
+      "Description": "Second detail icon on the site's pin, as Detail Icon ID 1. 0: none."
     },
     {
       "Field": "detailIconId3",
       "Name": "Detail Icon ID: 3",
-      "Description": ""
+      "Description": "Third detail icon on the site's pin, as Detail Icon ID 1. 0: none."
     },
     {
-      "Field": "unknown_13b",
-      "Name": "",
-      "Description": ""
+      "Field": "detailIconId4",
+      "Name": "Detail Icon ID: 4",
+      "Description": "Fourth of the eight detail icons copied to the placed site with Detail Icon ID 1-3. 0: none."
     },
     {
-      "Field": "unknown_14a",
-      "Name": "",
-      "Description": ""
+      "Field": "detailIconId5",
+      "Name": "Detail Icon ID: 5",
+      "Description": "Fifth detail icon, as Detail Icon ID 4."
     },
     {
-      "Field": "unknown_14b",
-      "Name": "",
-      "Description": ""
+      "Field": "detailIconId6",
+      "Name": "Detail Icon ID: 6",
+      "Description": "Sixth detail icon, as Detail Icon ID 4."
     },
     {
-      "Field": "unknown_15a",
-      "Name": "",
-      "Description": ""
+      "Field": "detailIconId7",
+      "Name": "Detail Icon ID: 7",
+      "Description": "Seventh detail icon, as Detail Icon ID 4."
     },
     {
-      "Field": "unknown_15b",
-      "Name": "",
-      "Description": ""
+      "Field": "detailIconId8",
+      "Name": "Detail Icon ID: 8",
+      "Description": "Eighth detail icon, as Detail Icon ID 4."
     },
     {
-      "Field": "unknown_16a",
-      "Name": "",
-      "Description": ""
+      "Field": "isUnlockMapPoint",
+      "Name": "Unlock Map Point",
+      "Description": "When on, the WorldMapPointParam rows linked to a site of this type are unlocked on the world map."
     },
     {
       "Field": "invasionIcon",
       "Name": "Invasion Icon ID",
-      "Description": ""
+      "Description": "Copied to the placed site with the detail icons. Its effect is not known."
     },
     {
       "Field": "invasionWeight",
       "Name": "Invasion Weight",
-      "Description": ""
+      "Description": "Weight of this site type in the draw for which placed site gets invaders (only types that have a placed site count). 0: never chosen."
     },
     {
-      "Field": "unknown_17b",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId21",
+      "Name": "Map ID: 21",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_18",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId22",
+      "Name": "Map ID: 22",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_19",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId23",
+      "Name": "Map ID: 23",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_20",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId24",
+      "Name": "Map ID: 24",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_21",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId25",
+      "Name": "Map ID: 25",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
-      "Field": "unknown_22a",
-      "Name": "",
-      "Description": ""
+      "Field": "mapId26",
+      "Name": "Map ID: 26",
+      "Description": "As Map ID 1. -1: empty slot."
+    },
+    {
+      "Field": "mapId27",
+      "Name": "Map ID: 27",
+      "Description": "As Map ID 1. -1: empty slot."
+    },
+    {
+      "Field": "mapId28",
+      "Name": "Map ID: 28",
+      "Description": "As Map ID 1. -1: empty slot."
+    },
+    {
+      "Field": "mapId29",
+      "Name": "Map ID: 29",
+      "Description": "As Map ID 1. -1: empty slot."
+    },
+    {
+      "Field": "mapId30",
+      "Name": "Map ID: 30",
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "worldMapPointIconId2",
       "Name": "World Map Point Icon ID: 2",
-      "Description": ""
+      "Description": "Replaces the linked WorldMapPointParam row's State Icon 1 on the site's pin. 0: keep the row's icon."
     },
     {
       "Field": "worldMapPointIconId3",
       "Name": "World Map Point Icon ID: 3",
-      "Description": ""
+      "Description": "Replaces the linked WorldMapPointParam row's State Icon 2 on the site's pin. 0: keep the row's icon."
     },
     {
-      "Field": "unknown_23b",
-      "Name": "",
-      "Description": ""
+      "Field": "worldMapPointIconFlag2",
+      "Name": "World Map Point Icon Flag: 2",
+      "Description": "When on, the pin is shown on the map once World Map Point Icon ID 2 (the pin's first state icon) becomes the pin's current state. Combined (OR) with the WorldMapPointParam row's State Icon 1 - Flag."
     },
     {
-      "Field": "unknown_23c",
-      "Name": "",
-      "Description": ""
+      "Field": "worldMapPointIconFlag3",
+      "Name": "World Map Point Icon Flag: 3",
+      "Description": "As World Map Point Icon Flag: 2, for World Map Point Icon ID 3 (combined with the row's State Icon 2 - Flag)."
     },
     {
-      "Field": "unk_00",
-      "Name": "",
-      "Description": ""
+      "Field": "missingIconId",
+      "Name": "Missing Icon ID",
+      "Description": "Icon the site's pin shows while its world map point is missing: a WorldMapPointIconParam row, replacing the WorldMapPointParam row's Missing Icon ID. Only the low 16 bits are read. 0: keep the row's."
     }
   ]
 }

@@ -1,15 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
-using StudioCore.Application;
+﻿#nullable enable
 using StudioCore.Editors.MetadataEditor;
-using StudioCore.Logger;
-using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.Common;
 
@@ -17,11 +8,40 @@ public class ProjectData : IDisposable
 {
     public ProjectEntry Project;
 
-    public AliasStore Aliases;
+    // Empty until SetupAliases has run, so callers never see null
+    public AliasStore Aliases = new();
+
+    private ErEventFlagAllocation? eventFlags;
+    private bool eventFlagsBuilt;
 
     public ProjectData(ProjectEntry project)
     {
         Project = project;
+    }
+
+    /// <summary>
+    /// The event flags the game stores (ER only; null for other games or when the data can't be read).
+    /// Built on first use from the project's eventflagalloclist files.
+    /// </summary>
+    public ErEventFlagAllocation? EventFlags
+    {
+        get
+        {
+            if (!eventFlagsBuilt && Project?.VFS != null)
+            {
+                eventFlagsBuilt = true;
+                if (Project.Descriptor.ProjectType == ProjectType.ER)
+                    eventFlags = ErEventFlagAllocation.TryBuild(Project);
+            }
+            return eventFlags;
+        }
+    }
+
+    /// <summary>Rebuilds the event flag allocation on next use (after the eventflagalloclist files change)</summary>
+    public void ResetEventFlags()
+    {
+        eventFlags = null;
+        eventFlagsBuilt = false;
     }
 
     public async Task<bool> Setup()
@@ -49,8 +69,18 @@ public class ProjectData : IDisposable
     public async void ReloadAliases()
     {
         // Aliases
-        Task<bool> aliasesTask = SetupAliases();
-        bool aliasesSetup = await aliasesTask;
+        bool aliasesSetup;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            aliasesSetup = await SetupAliases();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PROJECT_Data_Reload_Aliases_FAIL", Project.Descriptor.ProjectName), e);
+            return;
+        }
 
         if (aliasesSetup)
         {
@@ -76,14 +106,14 @@ public class ProjectData : IDisposable
 
         HashSet<string> sourceDirectories = new();
 
-        if(CFG.Current.Project_Alias_Editor_Use_Base_Source)
+        if(CFG.Current.Project.Project_Alias_Editor_Use_Base_Source)
         {
             var baseDir = Path.Join(AppContext.BaseDirectory, "Assets", "Aliases", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType));
 
             sourceDirectories.Add(baseDir);
         }
 
-        if (CFG.Current.Project_Alias_Editor_Use_Project_Source)
+        if (CFG.Current.Project.Project_Alias_Editor_Use_Project_Source)
         {
             var projectDir = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
 
@@ -100,7 +130,9 @@ public class ProjectData : IDisposable
                 string text = await File.ReadAllTextAsync(sourceFile);
                 try
                 {
-                    var entries = JsonSerializer.Deserialize(text, ProjectJsonSerializerContext.Default.ListAliasEntry);
+                    // A file holding "null" gave a null list, which made the sort below throw and stop every alias
+                    // from loading
+                    var entries = JsonSerializer.Deserialize(text, ProjectJsonSerializerContext.Default.ListAliasEntry) ?? new();
                     if (!Aliases.ContainsKey(type))
                     {
                         Aliases.TryAdd(type, entries);
@@ -112,6 +144,10 @@ public class ProjectData : IDisposable
                 {
                     Smithbox.LogError(this,
                         LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", sourceFile), e);
+
+                    // The next alias save would write the aliases that did load over this file, losing the user's
+                    // own: a copy is kept as .bak (or, if that fails, the file isn't saved over this session)
+                    StudioCore.Application.ConfigFiles.KeepUnreadable(sourceFile, typeof(ProjectData));
                 }
             }
             catch (Exception e)
@@ -132,7 +168,10 @@ public class ProjectData : IDisposable
     #region Dispose
     public void Dispose()
     {
-        Aliases = null;
+        // Swapped for an empty store rather than null: editors may still read it after the project closes
+        Aliases = new();
+        eventFlags = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }

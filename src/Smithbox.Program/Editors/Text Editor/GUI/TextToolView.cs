@@ -17,6 +17,13 @@ public class TextToolView
     public TextLanguageSyncTool LanguageSyncTool;
     public TextDataTransferTool DataTransferTool;
 
+    public FmgReloaderTool FmgReloader;
+
+    public TextCoverageReport CoverageReport;
+    public TextUndoHistory UndoHistory;
+
+    private ToolSections Sections = new();
+
     public TextToolView(TextEditorView view, ProjectEntry project)
     {
         View = view;
@@ -28,118 +35,89 @@ public class TextToolView
 
         LanguageSyncTool = new(view, project);
         DataTransferTool = new(view, project);
+
+        FmgReloader = new(view, project);
+
+        CoverageReport = new(view, project);
+        UndoHistory = new(view, project);
     }
 
     public void Display()
     {
         LanguageSyncTool.OnGui();
 
-        if (!CFG.Current.Interface_TextEditor_ToolWindow)
-            return;
+        Sections.Begin();
 
-        if (ImGui.BeginMenuBar())
+        // General
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
+
+        // Edit History
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Undo_History")}##undoHistorySection"))
         {
-            ViewMenu();
-
-            ImGui.EndMenuBar();
+            UndoHistory.Display();
         }
+
+        // Search & Edit
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        // Global Search
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Search")}##globalTextSearchSection"))
+        {
+            TextSearch.Display();
+        }
+
+        // Mass Edit (global text replacement)
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Replacement")}##globalTextReplacementSection"))
+        {
+            TextReplace.Display();
+        }
+
+        // Authoring
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
         // Entry Creator
-        if (CFG.Current.Interface_TextEditor_Tool_EntryCreator)
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Header_Text_Entry_Creator")}##textEntryCreatorSection"))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Header_Text_Entry_Creator")}##textEntryCreatorSection"))
-            {
-                View.TextEntryCreator.DisplayTool();
-            }
-        }
-
-        // Data Transfer
-        if (CFG.Current.Interface_TextEditor_Tool_DataTransfer)
-        {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Header_Data_Transfer")}##dataTransferSection"))
-            {
-                DataTransferTool.Display();
-            }
+            View.TextEntryCreator.DisplayTool();
         }
 
         // Language Sync
-        if (CFG.Current.Interface_TextEditor_Tool_LanguageSync)
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Language_Sync")}##languageSyncSection"))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Language_Sync")}##languageSyncSection"))
-            {
-                LanguageSyncTool.Display();
-            }
+            LanguageSyncTool.Display();
         }
 
-        // Global Text Search
-        if (CFG.Current.Interface_TextEditor_Tool_TextSearch)
+        // Data
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        // Data Transfer
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Header_Data_Transfer")}##dataTransferSection"))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Text_Search")}##globalTextSearchSection"))
-            {
-                TextSearch.Display();
-            }
+            DataTransferTool.Display();
         }
 
-        // Global Text Replacement
-        if (CFG.Current.Interface_TextEditor_Tool_TextReplacement)
+        // Merge
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Merge")}##textMergeSection"))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Text_Replacement")}##globalTextReplacementSection"))
-            {
-                TextReplace.Display();
-            }
+            TextMerge.Display();
         }
 
-        // Text Merge
-        if (CFG.Current.Interface_TextEditor_Tool_TextMerge)
+        // Validation
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+        // Translation Coverage
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Translation_Coverage")}##translationCoverageSection"))
         {
-            if (ImGui.CollapsingHeader($"{LOC.Get("TEXT_Tools_Text_Merge")}##textMergeSection"))
-            {
-                TextMerge.Display();
-            }
+            CoverageReport.Display();
         }
-    }
-    public void ViewMenu()
-    {
-        if (ImGui.BeginMenu($"{LOC.Get("TEXT_Tools_Menu_Header_View")}##viewMenuHeader"))
-        {
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Text_Entry_Creator")}##textEntryCreatorViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_EntryCreator = !CFG.Current.Interface_TextEditor_Tool_EntryCreator;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_EntryCreator);
 
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Data_Transfer")}##dataTransferViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_DataTransfer = !CFG.Current.Interface_TextEditor_Tool_DataTransfer;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_DataTransfer);
+        // Game Memory
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
 
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Language_Sync")}##languageSyncViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_LanguageSync = !CFG.Current.Interface_TextEditor_Tool_LanguageSync;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_LanguageSync);
+        // Reloader
+        FmgReloader.OnToolWindow();
 
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Text_Search")}##textSearchViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_TextSearch = !CFG.Current.Interface_TextEditor_Tool_TextSearch;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_TextSearch);
-
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Text_Replacement")}##textReplacementViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_TextReplacement = !CFG.Current.Interface_TextEditor_Tool_TextReplacement;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_TextReplacement);
-
-            if (ImGui.MenuItem($"{LOC.Get("TEXT_Tools_View_Text_Merge")}##textMergeViewToggle"))
-            {
-                CFG.Current.Interface_TextEditor_Tool_TextMerge = !CFG.Current.Interface_TextEditor_Tool_TextMerge;
-            }
-            GUI.ShowActiveStatus(CFG.Current.Interface_TextEditor_Tool_TextMerge);
-
-            ImGui.EndMenu();
-        }
+        Sections.End();
     }
 
     public void DisplayDropdown()

@@ -1,0 +1,155 @@
+{
+  "Name": "WeatherLotTexParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Crater Lake"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Open Green: North"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Open Green: North Storm"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Open Green: North Misty Forest"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Open Green: South"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "Open Lake: Entire Area"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Open Lake: Around Ranni\u0027s Tower"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Open Lake: Around the Entrance"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Open Lake: Hanging Terrain"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Open Altus: Leyndell"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "Open Altus: Déraciné Forest"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Open Altus: Windmill Village"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "Open Altus: Volcano"
+      ]
+    },
+    {
+      "ID": 38,
+      "Entries": [
+        "Open Altus: Joint"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Open Plains:"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Open Plains: Radahn Desert"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Open Plains: From Descending Ruins"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Open Plains: From Descending Ruins Dragon Nest"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Open Snow Mountain: Giant Default"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Open Snow Mountain: Giant After Ice Lake"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "Open Snow Mountain: Giant Around Fire Cauldron"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "Open Snow Mountain: Snowfield Default"
+      ]
+    },
+    {
+      "ID": 56,
+      "Entries": [
+        "Open Snow Mountain: Snowfield Snow Town"
+      ]
+    },
+    {
+      "ID": 57,
+      "Entries": [
+        "Open Snow Mountain: Snowfield Blizzard"
+      ]
+    },
+    {
+      "ID": 255,
+      "Entries": [
+        "Other"
+      ]
+    }
+  ]
+}

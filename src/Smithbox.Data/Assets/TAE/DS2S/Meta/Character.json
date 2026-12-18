@@ -1,0 +1,14 @@
+{
+  "Events": [
+    {
+      "ID": 2202,
+      "Event": "ShootBullet",
+      "Fields": [
+        {
+          "Field": "BulletID",
+          "ParamRef": "Bullet"
+        }
+      ]
+    }
+  ]
+}

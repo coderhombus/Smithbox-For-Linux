@@ -39,6 +39,18 @@ public enum InputCategory
     [Display(Name = "INPUT_CATEGORY_Texture_Viewer")]
     TextureViewer,
 
+    [Display(Name = "INPUT_CATEGORY_Havok_Editor")]
+    HavokEditor,
+
+    [Display(Name = "INPUT_CATEGORY_Projectile_Editor")]
+    ProjectileEditor,
+
+    [Display(Name = "INPUT_CATEGORY_Animation_Editor")]
+    AnimationEditor,
+
+    [Display(Name = "INPUT_CATEGORY_Cutscene_Editor")]
+    CutsceneEditor,
+
     [Display(Name = "INPUT_CATEGORY_Developer")]
     Developer
 }

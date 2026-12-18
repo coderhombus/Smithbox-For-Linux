@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 
 namespace StudioCore.Editors.Common;
@@ -11,6 +13,22 @@ public static class PropFinderUtil
     /// <param name="PropInfo">Property's Info.</param>
     /// <param name="Obj">Object that contains property.</param>
     private record PropData(PropertyInfo PropInfo, object Obj);
+
+    private record FieldData(FieldInfo PropInfo, object Obj);
+
+    /// <summary>
+    ///     If the given type is List&lt;T&gt; (or a type derived from it), returns T. Otherwise returns null.
+    /// </summary>
+    private static Type GetListElementType(Type type)
+    {
+        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>))
+            return type.GetGenericArguments()[0];
+
+        if (type.BaseType != null && type.BaseType.IsGenericType && type.BaseType.GetGenericTypeDefinition() == typeof(List<>))
+            return type.BaseType.GetGenericArguments()[0];
+
+        return null;
+    }
 
     /// <summary>
     ///     Search an object's properties and return a PropData containing the targeted property's information.
@@ -40,7 +58,48 @@ public static class PropFinderUtil
                     return new PropData(p, obj);
             }
 
-            if (p.PropertyType.IsNested)
+            Type listElemType = GetListElementType(p.PropertyType);
+            if (listElemType != null)
+            {
+                var list = p.GetValue(obj) as IList;
+                if (list == null) continue;
+
+                var containerResult = GetPropData(prop, list, arrayIndex, classIndex, onlyCheckPropName);
+                if (containerResult != null)
+                    return containerResult;
+
+                if (listElemType.IsNested)
+                {
+                    if (arrayIndex != -1)
+                    {
+                        if (arrayIndex < list.Count)
+                        {
+                            var retObj = GetPropData(prop, list[arrayIndex], arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                    else if (classIndex != -1)
+                    {
+                        if (classIndex < list.Count)
+                        {
+                            var retObj = GetPropData(prop, list[classIndex], arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                    else
+                    {
+                        foreach (var listObj in list)
+                        {
+                            var retObj = GetPropData(prop, listObj, arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                }
+            }
+            else if (p.PropertyType.IsNested)
             {
                 var check = p.GetValue(obj);
                 if (check == null) continue;
@@ -52,6 +111,110 @@ public static class PropFinderUtil
             else if (p.PropertyType.IsArray)
             {
                 Type pType = p.PropertyType.GetElementType();
+                if (pType.IsNested)
+                {
+                    var array = (Array)p.GetValue(obj);
+                    if (array == null) continue;
+
+                    if (arrayIndex != -1)
+                    {
+                        var retObj = GetPropData(prop, array.GetValue(arrayIndex), arrayIndex, classIndex);
+                        if (retObj != null)
+                            return retObj;
+
+                    }
+                    else if (classIndex != -1)
+                    {
+                        var retObj = GetPropData(prop, array.GetValue(classIndex), arrayIndex, classIndex);
+                        if (retObj != null)
+                            return retObj;
+                    }
+                    else
+                    {
+                        foreach (var arrayObj in array)
+                        {
+                            var retObj = GetPropData(prop, arrayObj, arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static FieldData GetPropData(FieldInfo prop, object obj, int arrayIndex = -1, int classIndex = -1, bool onlyCheckPropName = false)
+    {
+        if (obj == null) return null;
+
+        foreach (FieldInfo p in obj.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public))
+        {
+            if (onlyCheckPropName)
+            {
+                if (string.Equals(p.Name, prop.Name, StringComparison.OrdinalIgnoreCase))
+                    return new FieldData(p, obj);
+            }
+            else
+            {
+                if (p.MetadataToken == prop.MetadataToken)
+                    return new FieldData(p, obj);
+            }
+
+            Type listElemType = GetListElementType(p.FieldType);
+            if (listElemType != null)
+            {
+                var list = p.GetValue(obj) as IList;
+                if (list == null) continue;
+
+                var containerResult = GetPropData(prop, list, arrayIndex, classIndex, onlyCheckPropName);
+                if (containerResult != null)
+                    return containerResult;
+
+                if (listElemType.IsNested)
+                {
+                    if (arrayIndex != -1)
+                    {
+                        if (arrayIndex < list.Count)
+                        {
+                            var retObj = GetPropData(prop, list[arrayIndex], arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                    else if (classIndex != -1)
+                    {
+                        if (classIndex < list.Count)
+                        {
+                            var retObj = GetPropData(prop, list[classIndex], arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                    else
+                    {
+                        foreach (var listObj in list)
+                        {
+                            var retObj = GetPropData(prop, listObj, arrayIndex, classIndex);
+                            if (retObj != null)
+                                return retObj;
+                        }
+                    }
+                }
+            }
+            else if (p.FieldType.IsNested)
+            {
+                var check = p.GetValue(obj);
+                if (check == null) continue;
+
+                var retObj = GetPropData(prop, p.GetValue(obj), arrayIndex, classIndex);
+                if (retObj != null)
+                    return retObj;
+            }
+            else if (p.FieldType.IsArray)
+            {
+                Type pType = p.FieldType.GetElementType();
                 if (pType.IsNested)
                 {
                     var array = (Array)p.GetValue(obj);
@@ -104,7 +267,40 @@ public static class PropFinderUtil
             if (p.GetIndexParameters().Length > 0)
                 continue;
 
-            if (p.PropertyType.IsNested)
+            var listElemType = GetListElementType(p.PropertyType);
+            if (listElemType != null)
+            {
+                var list = p.GetValue(obj) as IList;
+                if (list == null) continue;
+
+                // Properties declared directly on the list container itself (e.g. MemberList.Unk00).
+                var containerPp = FindProperty(prop, list, classIndex);
+                if (containerPp != null)
+                    return containerPp;
+
+                if (listElemType.IsNested)
+                {
+                    if (classIndex != -1)
+                    {
+                        if (classIndex < list.Count)
+                        {
+                            var pp = FindProperty(prop, list[classIndex], classIndex);
+                            if (pp != null)
+                                return pp;
+                        }
+                    }
+                    else
+                    {
+                        foreach (var listObj in list)
+                        {
+                            var pp = FindProperty(prop, listObj, classIndex);
+                            if (pp != null)
+                                return pp;
+                        }
+                    }
+                }
+            }
+            else if (p.PropertyType.IsNested)
             {
                 var pp = FindProperty(prop, p.GetValue(obj), classIndex);
                 if (pp != null)
@@ -152,6 +348,16 @@ public static class PropFinderUtil
         return result.Obj;
     }
 
+    public static object FindFieldObject(FieldInfo prop, object obj, int arrayIndex = -1, int classIndex = -1, bool onlyCheckPropName = false)
+    {
+        var result = GetPropData(prop, obj, arrayIndex, classIndex, onlyCheckPropName);
+
+        if (result == null)
+            return null;
+
+        return result.Obj;
+    }
+
     /// <summary>
     ///     Searches an object to find a property, then obtains the value.
     /// </summary>
@@ -173,5 +379,21 @@ public static class PropFinderUtil
             return null;
         var val = FindPropertyValue(prop, obj, onlyCheckPropName);
         return val;
+    }
+
+    public static object CreateDefaultListElement(Type elementType)
+    {
+        if (elementType == typeof(string))
+            return string.Empty;
+
+        if (elementType.IsValueType)
+            return Activator.CreateInstance(elementType);
+
+        if (elementType.IsAbstract || elementType.IsInterface)
+            return null;
+
+        return elementType.GetConstructor(Type.EmptyTypes) != null
+            ? Activator.CreateInstance(elementType)
+            : null;
     }
 }

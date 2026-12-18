@@ -24,10 +24,17 @@ namespace SoulsFormats
 
             public EventGroupDataStruct GroupData;
 
+            /// <summary>
+            /// The 64-bit (SDT layout) group's data block as read, from its data offset up to its values; null when the
+            /// offset was 0. AC6 type 192 groups have 16 bytes here. Not decoded.
+            /// </summary>
+            public byte[] RawGroupData { get; set; }
+
             public EventGroup GetClone()
             {
                 var g = new EventGroup(GroupType);
                 g.GroupData = GroupData;
+                g.RawGroupData = RawGroupData?.ToArray();
                 return g;
             }
 
@@ -59,6 +66,13 @@ namespace SoulsFormats
             internal List<int> indices;
 
             /// <summary>
+            /// The group's events in the order the file listed them (not always ascending in AC6), as the events
+            /// themselves: kept while the group holds the same events, wherever they or others have moved. Never
+            /// replaced by a write, so writing again after an edit is undone gives the bytes read.
+            /// </summary>
+            internal List<Event> ReadOrder;
+
+            /// <summary>
             /// Creates a new empty EventGroup with the given type.
             /// </summary>
             public EventGroup(long eventType)
@@ -67,6 +81,12 @@ namespace SoulsFormats
                 indices = new List<int>();
             }
 
+            /// <summary>
+            /// Whether the group has its data struct. Read groups keep what the file had: DES cutscene entity groups
+            /// have none (data offset 0). New groups write it.
+            /// </summary>
+            private bool HasDataStruct = true;
+
             internal EventGroup(BinaryReaderEx br, List<long> eventHeaderOffsets, TAEFormat format)
             {
                 long entryCount = br.ReadVarint();
@@ -74,6 +94,10 @@ namespace SoulsFormats
                 long typeOffset = br.ReadVarint();
                 if (format != TAEFormat.DS1 && format != TAEFormat.DESR)
                     br.AssertVarint(0);
+
+                // DES group headers are 0x20 long: the four fields, then 16 zero bytes
+                if (format == TAEFormat.DES)
+                    br.AssertPattern(0x10, 0);
 
                 br.StepIn(typeOffset);
                 {
@@ -86,12 +110,26 @@ namespace SoulsFormats
                     }
                     else if (format == TAEFormat.DS3 || format == TAEFormat.SDT)
                     {
-                        br.AssertVarint(0);
+                        // A data offset, 0 for most groups. AC6 type 192 groups point it right after itself, at a
+                        // data block that runs up to the group values (16 bytes, 01 01 01 00 …), kept as read.
+                        long dataOffset = br.GetVarint(br.Position);
+
+                        if (format == TAEFormat.SDT && dataOffset != 0 && dataOffset == br.Position + br.VarintSize
+                            && valuesOffset > dataOffset)
+                        {
+                            br.ReadVarint();
+                            RawGroupData = br.GetBytes(dataOffset, (int)(valuesOffset - dataOffset));
+                        }
+                        else
+                        {
+                            br.AssertVarint(0);
+                        }
                     }
                     else
                     {
                         GroupData.DataType = (EventGroupDataType)GroupType;
                         long dataOffset = br.ReadVarint();
+                        HasDataStruct = dataOffset != 0;
                         if (dataOffset != 0)
                         {
                             br.StepIn(dataOffset);
@@ -132,6 +170,9 @@ namespace SoulsFormats
                 bw.ReserveVarint($"EventGroupTypeOffset{i}:{j}");
                 if (format != TAEFormat.DS1 && format != TAEFormat.DESR)
                     bw.WriteVarint(0);
+
+                if (format == TAEFormat.DES)
+                    bw.WritePattern(0x10, 0);
             }
 
             internal void WriteData(BinaryWriterEx bw, int i, int j, List<long> eventHeaderOffsets, TAEFormat format)
@@ -147,14 +188,22 @@ namespace SoulsFormats
                 }
                 else if (format == TAEFormat.DS3 || format == TAEFormat.SDT)
                 {
-                    bw.WriteVarint(0);
+                    if (format == TAEFormat.SDT && RawGroupData != null)
+                    {
+                        bw.WriteVarint(bw.Position + bw.VarintSize);
+                        bw.WriteBytes(RawGroupData);
+                    }
+                    else
+                    {
+                        bw.WriteVarint(0);
+                    }
                 }
                 else
                 {
                     bw.ReserveVarint("EventGroupDataOffset");
                     long dataStartPos = bw.Position;
                     
-                    if (GroupData.DataType == EventGroupDataType.ApplyToSpecificCutsceneEntity)
+                    if (GroupData.DataType == EventGroupDataType.ApplyToSpecificCutsceneEntity && HasDataStruct)
                     {
                         bw.WriteUInt16((ushort)(GroupData.CutsceneEntityType));
                         bw.WriteInt16(GroupData.CutsceneEntityIDPart1);
@@ -180,6 +229,10 @@ namespace SoulsFormats
                         throw new InvalidDataException("TAE event group data is not for the correct type.");
                     }
                 }
+
+                // DES pads the type struct to 0x10 before the values
+                if (format == TAEFormat.DES)
+                    bw.Pad(0x10);
 
                 bw.FillVarint($"EventGroupValuesOffset{i}:{j}", bw.Position);
                 for (int k = 0; k < indices.Count; k++)

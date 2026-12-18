@@ -1,0 +1,180 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_ParamWindow_Title",
+      "Text": "Param List"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Title_Version",
+      "Text": "Param List - Version {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Title_Version_Out_of_Date",
+      "Text": "Param List - Version {0} (out of date)"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Hint",
+      "Text": "Search..."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Hint_TT",
+      "Text": "Search <{0}>"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Match_Count",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ParamList",
+      "Text": "Param List"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ParamList_Name_Display",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Display_Table_View",
+      "Text": "Display Table Section"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Display_Table_View_TT",
+      "Text": "Toggles the display of the Tables section along side the Rows section."
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal_TT",
+      "Text": "Use the source param names."
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Community_TT",
+      "Text": "Use the community-provided param names."
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayParamCategories",
+      "Text": "Display Param Categories"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayParamCategories_TT",
+      "Text": "If enabled, params will be sorted into categories."
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayStayParams",
+      "Text": "Display Stay Params"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayStayParams_TT",
+      "Text": "If enabled, stayparams will be displayed."
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayFarParams",
+      "Text": "Display Far Model Params"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayFarParams_TT",
+      "Text": "If enabled, far model params will be displayed."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_StayParams",
+      "Text": "Stay Params"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_FarModelParams",
+      "Text": "Far Model Params"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_General",
+      "Text": "General"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Info_Header",
+      "Text": "Information"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_ParamType",
+      "Text": "Param Type: {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Copy_Name",
+      "Text": "Copy Name"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Copy_Type",
+      "Text": "Copy Param Type"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Pin_Header",
+      "Text": "Pinning"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Pin",
+      "Text": "Pin"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Pin_TT",
+      "Text": "Pin the selected params to the top of the param list."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Unpin",
+      "Text": "Unpin"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Unpin_TT",
+      "Text": "Unpin the selected params from the top of the param list."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Export_Header",
+      "Text": "Export"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Export_Loose_Param",
+      "Text": "Export Param as Loose File"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Export_Loose_Param_TT",
+      "Text": "Extract this param and save it as a loose .PARAM file."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Wiki_Header",
+      "Text": "Wiki"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Param_List",
+      "Text": "Export Param List"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Param_TT",
+      "Text": "Copy the param list table, formatted for the SoulsModding wiki, to the clipboard."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Field_List",
+      "Text": "Export Field List"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Field_TT",
+      "Text": "Copy this param's field list table, formatted for the SoulsModding wiki, to the clipboard."
+    },
+    {
+      "Key": "PARAM_ParamWindow_ExportParam_Error_Invalid_ParamData",
+      "Text": "Failed to find valid param data for {0}."
+    },
+    {
+      "Key": "PARAM_ParamWindow_ExportParam_Log",
+      "Text": "Exported param to {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "Adds the modified filter to the search bar, or clears it if already present."
+    }
+  ]
+}

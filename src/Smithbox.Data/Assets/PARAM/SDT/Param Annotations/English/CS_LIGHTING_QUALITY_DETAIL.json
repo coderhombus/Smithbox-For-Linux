@@ -1,0 +1,28 @@
+{
+  "Param": "CS_LIGHTING_QUALITY_DETAIL",
+  "Type": "CS_LIGHTING_QUALITY_DETAIL",
+  "Name": "CS_LIGHTING_QUALITY_DETAIL",
+  "Description": "Local light settings for each level of the Lighting Quality graphics option: light draw distance, local light shadows and forward pass lighting.",
+  "Fields": [
+    {
+      "Field": "localLightDistFactor",
+      "Name": "Local Light Distance Factor",
+      "Description": "Multiplier on the draw distance of local (point and spot) lights; smaller values make lights fade out closer to the camera."
+    },
+    {
+      "Field": "localLightShadowEnabled",
+      "Name": "Local Light Shadows Enabled",
+      "Description": "Lets local lights cast shadows."
+    },
+    {
+      "Field": "forwardPassLightingEnabled",
+      "Name": "Forward Pass Lighting Enabled",
+      "Description": "Enables lighting in the forward rendering pass."
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

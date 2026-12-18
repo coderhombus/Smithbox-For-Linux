@@ -1,0 +1,77 @@
+{
+  "Name": "MenuColorTableParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Do Not Delete"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Generic Color : Tattoo/Birthmark Color"
+      ]
+    },
+    {
+      "ID": 1101,
+      "Entries": [
+        "Skin Color : Used in Skin Color"
+      ]
+    },
+    {
+      "ID": 1201,
+      "Entries": [
+        "Hair Color : Hair"
+      ]
+    },
+    {
+      "ID": 1202,
+      "Entries": [
+        "※ Black Hair, Chestnut Hair, Red Hair, Blond Hair, Silver Hair, White Hair Etc"
+      ]
+    },
+    {
+      "ID": 1301,
+      "Entries": [
+        "Eyeball Color : Eye Color"
+      ]
+    },
+    {
+      "ID": 1401,
+      "Entries": [
+        "Makeup Color : Dark Circles"
+      ]
+    },
+    {
+      "ID": 1402,
+      "Entries": [
+        "⇒ Dark Circle Color"
+      ]
+    },
+    {
+      "ID": 1421,
+      "Entries": [
+        "⇒ Cheek Color"
+      ]
+    },
+    {
+      "ID": 1441,
+      "Entries": [
+        "⇒ Eyeliner Color"
+      ]
+    },
+    {
+      "ID": 1461,
+      "Entries": [
+        "⇒ Eyeshadow Color (Top/Bottom Common)"
+      ]
+    },
+    {
+      "ID": 1481,
+      "Entries": [
+        "⇒ Lipstick Color"
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Controls_TT",
-      "Text": "Toggle the display of the Control instructions in the top-left corner."
+      "Text": "Show or hide the control instructions in the top-left corner."
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Profiling",
@@ -38,7 +38,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Profiling_TT",
-      "Text": "Toggle the display of the Profiling information in the top-left corner."
+      "Text": "Show or hide the profiling information in the top-left corner."
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Translation_Increment",
@@ -46,7 +46,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Translation_Increment_TT",
-      "Text": "Toggle the display of the current Translation Increment in the top-left corner."
+      "Text": "Show or hide the current translation increment in the top-left corner."
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Rotation_Increment",
@@ -54,7 +54,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Rotation_Increment_TT",
-      "Text": "Toggle the display of the current Rotation Increment in the top-left corner."
+      "Text": "Show or hide the current rotation increment in the top-left corner."
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Viewport_Tooltip",
@@ -62,7 +62,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Viewport_Tooltip_TT",
-      "Text": "Toggle the display of the viewport tooltip on hover."
+      "Text": "Show or hide the viewport tooltip on hover."
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Placement_Orb",
@@ -70,7 +70,15 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Toggle_Placement_Orb_TT",
-      "Text": "Toggle the display of the placement orb within the viewport."
+      "Text": "Show or hide the placement orb in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Compass",
+      "Text": "Compass"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Compass_TT",
+      "Text": "Show or hide the compass in the viewport."
     },
     {
       "Key": "VIEWPORT_Menubar_Header_Camera",
@@ -83,6 +91,146 @@
     {
       "Key": "VIEWPORT_Menubar_View_Mode_TT",
       "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Camera_Tool",
+      "Text": "Open Camera Tool"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Camera_Tool_TT",
+      "Text": "Open the Tools window at the Camera section of its Rendering tools, which has the view mode, preset views, projection and movement settings."
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Hint",
+      "Text": "The view mode, preset views, projection and movement of the current viewport."
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Shortcut",
+      "Text": "{0}\n\nShortcut: {1}"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Oblique_Header_TT",
+      "Text": "How an oblique view draws depth across the screen, and presets for the standard oblique projections."
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Reset_Header",
+      "Text": "Reset"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Reset_Header_TT",
+      "Text": "Reset the camera settings to their defaults."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Scale_Bar",
+      "Text": "Scale Bar"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Scale_Bar_TT",
+      "Text": "Show a bar of a round length in the bottom-left corner. In an orthographic view, a metre is the same size everywhere, so the bar measures the whole view."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice",
+      "Text": "Slice"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_TT",
+      "Text": "Draw only a slab of depth around the focus, instead of using the near and far clips. Looking down, it shows one floor of a building as a plan."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Enabled",
+      "Text": "Slice View"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Enabled_TT",
+      "Text": "Only draw what is within the slice. Alt+mouse wheel changes its thickness; Shift+Alt+mouse wheel moves it nearer or further. Box selection only selects what is in the slice."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Thickness",
+      "Text": "Thickness"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Thickness_TT",
+      "Text": "The slice's depth in metres, centred on its distance."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Distance",
+      "Text": "Distance"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Distance_TT",
+      "Text": "How far ahead of the camera the middle of the slice is. Framing a selection puts the slice there."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cabinet",
+      "Text": "Cabinet"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cabinet_TT",
+      "Text": "45 degrees, with depth drawn at half scale. The usual oblique look, with little distortion."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cavalier",
+      "Text": "Cavalier"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cavalier_TT",
+      "Text": "45 degrees, with depth drawn at full scale, so you can measure lengths along every axis."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Plan",
+      "Text": "Plan"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Plan_TT",
+      "Text": "Looks down with depth at full scale: the ground plan is true to scale, and heights rise up the screen at 45 degrees."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Snap_To_Axis",
+      "Text": "Snap to Axis on Entering"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Snap_To_Axis_TT",
+      "Text": "When switching to Oblique, turn the camera to the nearest world axis, because a slanted view from a free rotation is hard to read."
+    },
+    {
+      "Key": "VIEWPORT_Overlay_Slice",
+      "Text": "Slice: {0} m thick, {1} m ahead"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Perspective_Only",
+      "Text": "Perspective only: an orthographic camera sits in the middle of what it draws."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_Views",
+      "Text": "Views"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_Views_TT",
+      "Text": "Look along a world axis. The camera turns about the last framed point, so it stays in view."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Snap_View_To_Axis",
+      "Text": "Snap to Nearest Axis"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Snap_View_To_Axis_TT",
+      "Text": "Turn the camera to the world axis nearest its view direction, with the nearest axis as up."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_View_Switch_To_Orthographic",
+      "Text": "Views Switch to Orthographic"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_View_Switch_To_Orthographic_TT",
+      "Text": "Choosing a view in Perspective switches to Orthographic, and rotating the camera afterwards switches back to Perspective."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Zoom_To_Cursor",
+      "Text": "Zoom to Cursor"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Zoom_To_Cursor_TT",
+      "Text": "Zoom the mouse wheel about the point under the cursor instead of the centre of the view."
     },
     {
       "Key": "VIEWPORT_Menubar_View_Parameters",
@@ -98,7 +246,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_View_Near_Clip_TT",
-      "Text": "Set the minimum distance at which entities will be rendered within the viewport."
+      "Text": "The minimum distance at which entities are rendered in the viewport."
     },
     {
       "Key": "VIEWPORT_Menubar_View_Far_Clip",
@@ -106,7 +254,31 @@
     },
     {
       "Key": "VIEWPORT_Menubar_View_Far_Clip_TT",
-      "Text": "Set the maximum distance at which entities will be rendered within the viewport."
+      "Text": "The maximum distance at which entities are rendered in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip",
+      "Text": "Camera Clip"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_TT",
+      "Text": "Hide the geometry within a radius around the camera, to see through nearby walls and ceilings."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Enabled",
+      "Text": "Clip Around Camera"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Enabled_TT",
+      "Text": "Don't draw models, collision and navmeshes within the camera's clip radius, and don't let clicks select them."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Radius",
+      "Text": "Clip Radius"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Radius_TT",
+      "Text": "The distance from the camera, in metres, within which geometry is clipped."
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_FOV",
@@ -114,7 +286,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_FOV_TT",
-      "Text": "Set the field of view used by the camera."
+      "Text": "The camera's field of view."
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Sensitivity",
@@ -122,7 +294,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Sensitivity_TT",
-      "Text": "Mouse sensitivty for turning the camera."
+      "Text": "The mouse sensitivity for turning the camera."
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Slow",
@@ -130,7 +302,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Slow_TT",
-      "Text": "Set the speed at which the camera will move when the Left or Right Shift key is pressed whilst moving."
+      "Text": "The camera speed while holding Shift."
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Normal",
@@ -138,7 +310,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Normal_TT",
-      "Text": "Set the speed at which the camera will move whilst moving normally."
+      "Text": "The normal camera speed."
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Fast",
@@ -146,7 +318,11 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_Speed_Fast_TT",
-      "Text": "Set the speed at which the camera will move when the Left or Right Control key is pressed whilst moving."
+      "Text": "The camera speed while holding Ctrl."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Speed_Factor",
+      "Text": "This viewport moves at x{0} of these speeds, to suit the scale of what it shows."
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Near_Clip",
@@ -154,7 +330,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Near_Clip_TT",
-      "Text": "Set the minimum distance at which entities will be rendered within the viewport."
+      "Text": "The nearest depth drawn, measured along the camera's view from its position. Negative values are behind the camera, which an orthographic view still draws."
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Far_Clip",
@@ -162,7 +338,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Far_Clip_TT",
-      "Text": "Set the maximum distance at which entities will be rendered within the viewport."
+      "Text": "The furthest depth drawn, measured along the camera's view from its position. Must be greater than the near clip."
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Pan_Sensitivity",
@@ -170,7 +346,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Pan_Sensitivity_TT",
-      "Text": "The sensitivity of the mouse panning."
+      "Text": "The speed of middle mouse panning. At 25, the scene follows the cursor exactly; lower is slower and higher is faster."
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Size",
@@ -178,7 +354,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Size_TT",
-      "Text": "Set the height of the view in world units."
+      "Text": "The height of the view in world units (metres). The mouse wheel changes it, and framing a selection sets it."
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Angle",
@@ -186,7 +362,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Angle_TT",
-      "Text": "Set the angle of the view."
+      "Text": "The screen direction, in degrees, towards which things nearer the camera are drawn: 0 is right and 90 is up. The framed selection stays in place as it changes."
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Scaling",
@@ -194,7 +370,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Scaling_TT",
-      "Text": "Set the scaling of the view."
+      "Text": "How far depth is drawn across the screen per unit of depth: 0.5 is cabinet, 1.0 is cavalier, and 0 is a plain orthographic view."
     },
     {
       "Key": "VIEWPORT_Menubar_Action_Reset_Camera_Settings",
@@ -205,8 +381,136 @@
       "Text": "Render"
     },
     {
+      "Key": "VIEWPORT_Menubar_Header_Materials",
+      "Text": "Materials"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Animation",
+      "Text": "Enable Material Animation"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Animation_TT",
+      "Text": "Play materials that animate over time in the viewport. When off, they hold their current frame."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Strength",
+      "Text": "Wind Strength"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Strength_TT",
+      "Text": "How strongly vegetation moves in the viewport. The game's own wind varies by place, so this is an approximation."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Direction",
+      "Text": "Wind Direction"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Direction_TT",
+      "Text": "The direction vegetation is blown in, in degrees."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Wind",
+      "Text": "Wind"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Wind_TT",
+      "Text": "Vegetation moves in the wind."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Vertex_Animation",
+      "Text": "Vertex Animation"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Vertex_Animation_TT",
+      "Text": "Flags, cloth and creatures with baked vertex animations play them."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Sway",
+      "Text": "Sway"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Sway_TT",
+      "Text": "Hanging objects and leaves sway back and forth."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Birds",
+      "Text": "Birds"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Birds_TT",
+      "Text": "Flocks of birds flap and fly around their paths."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Layer_Blending",
+      "Text": "Layer Blending"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Layer_Blending_TT",
+      "Text": "Materials blend their texture layers. When off, only the first layer is shown."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Overlays",
+      "Text": "Overlay Textures"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Overlays_TT",
+      "Text": "Materials apply their detail albedo and overlay normal textures."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Magma",
+      "Text": "Magma"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Magma_TT",
+      "Text": "Magma materials give off their flowing glow."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Emissive",
+      "Text": "Emissive Textures"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Emissive_TT",
+      "Text": "Materials give off light from their emissive textures."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_UV_Scroll",
+      "Text": "UV Scrolling"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_UV_Scroll_TT",
+      "Text": "Textures that scroll keep moving."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Unlit",
+      "Text": "Sky, Clouds and Flames"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Unlit_TT",
+      "Text": "Sky, clouds and flames are drawn unlit. This stands in for the game's shaders, which depend on its scene."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Water",
+      "Text": "Water"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Water_TT",
+      "Text": "Water gets moving ripples and a smooth surface. This stands in for the game's shaders, which depend on its scene."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Fur",
+      "Text": "Fur"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Fur_TT",
+      "Text": "Fur is cut out into strands instead of being drawn as solid cards."
+    },
+    {
       "Key": "VIEWPORT_Menubar_Header_Scene_Lighting",
       "Text": "Scene Lighting"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Parts",
+      "Text": "Parts"
     },
     {
       "Key": "VIEWPORT_Menubar_Header_Environment_Map",
@@ -217,8 +521,444 @@
       "Text": "Default"
     },
     {
+      "Key": "VIEWPORT_Menubar_Header_Global_Illumination",
+      "Text": "Global Illumination"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Enable",
+      "Text": "Light with Irradiance Volumes"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Enable_TT",
+      "Text": "Light models inside environment boxes with the map's baked irradiance volumes instead of the environment map. Outside every box, models keep the environment map's light."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure",
+      "Text": "Auto Exposure"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure_TT",
+      "Text": "The volumes' light is in the game's own units. Auto exposure scales it so the volumes' average matches the viewport's default ambient light. Current exposure: {0:F1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Intensity",
+      "Text": "Intensity"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Intensity_TT",
+      "Text": "Multiply the volumes' light. With Auto Exposure off, this is the exposure itself; about 25 matches typical maps."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake",
+      "Text": "Bake"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_TT",
+      "Text": "The irradiance volume bake to light the maps with: the NN of the map's envmap_NN files. Bakes are probably times of day; most Nightreign maps only have bake 0. A change applies the next time a map loads."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_Blend",
+      "Text": "Blend Bakes"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_Blend_TT",
+      "Text": "Blend the volumes' light towards a second bake, as the game does between times of day. The second bake's textures load with the map, so turning this on or changing the bake applies the next time a map loads."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Bake",
+      "Text": "Blend Towards Bake"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Bake_TT",
+      "Text": "The bake to blend towards. Volumes that don't have it keep the first bake's light."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Ratio",
+      "Text": "Blend Ratio"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Ratio_TT",
+      "Text": "How far to blend towards the second bake: 0 is the first bake and 1 the second. Applies immediately."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Normalize_Reflections",
+      "Text": "Normalize Reflections"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Normalize_Reflections_TT",
+      "Text": "Scale the environment map's reflections by how bright the volumes' light is at each point compared with the volume's average, as the game does, so reflections darken in shadow and brighten in lit areas."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Map_Lighting",
+      "Text": "Map Lighting"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Enable",
+      "Text": "Light with the Map's GPARAMs"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Enable_TT",
+      "Text": "Take the sun's direction, colour and intensity, the hemisphere ambient light and the exposure from the map's GPARAMs, as the game does. The irradiance volumes then use the same exposure instead of their auto exposure, and the hemisphere replaces the grey environment map for ambient light and reflections. With several maps loaded, the first (by name) with its own GPARAM lights them all."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Exposure_Scale",
+      "Text": "Exposure Scale"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Exposure_Scale_TT",
+      "Text": "Multiply the GPARAM's exposure. Most maps turn on the game's auto exposure, which adjusts the exposure to what is on screen. Smithbox uses the GPARAM's value unchanged, so some maps may look too bright or too dark."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hemi_Inside_Volumes",
+      "Text": "Add the Hemisphere Inside Volumes"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hemi_Inside_Volumes_TT",
+      "Text": "The GPARAM's hemisphere light (sky colour from above, ground colour from below) lights what the irradiance volumes don't cover, and the reflections. With this on, it also adds to the volumes' light, which matches the game."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps",
+      "Text": "Lightmaps"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps_TT",
+      "Text": "Light DS3's map pieces with their lightmaps (the DOL textures of gi_env) instead of the light probes, as the game does. Applies to maps loaded after the change."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps_DES_TT",
+      "Text": "Light Demon's Souls map pieces with their baked lightmaps (the g_Lightmap textures) instead of the ambient light. Layered materials have no room for the lightmap's UV set, so they go without. Applies to maps loaded after the change."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmap_Intensity",
+      "Text": "Intensity"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmap_Intensity_TT",
+      "Text": "The viewport's scale for the lightmaps' light. How the game scales them is unknown, so compare the map pieces with the game (or with the light-probe-lit objects next to them) and report the value."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_View",
+      "Text": "Lighting Debug View"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_View_TT",
+      "Text": "Draw one part of the map lighting instead of the lit image. Source: where each surface's ambient light comes from: green a lightmap, blue light probes or irradiance volumes, red the hemisphere, and yellow a lightmapped material whose part found no lightmap. Ambient: that light alone, without the surface's colour. Sun Mask: how much sun each surface lets through, from white (all) to black (none)."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Off",
+      "Text": "Off"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Source",
+      "Text": "Source"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Ambient",
+      "Text": "Ambient"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Sun_Mask",
+      "Text": "Sun Mask"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision",
+      "Text": "Use the Selected Collision's GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision_TT",
+      "Text": "Light with {0}, the GPARAM chosen by the selected collision's scene GPARAM (its sub ID N picks mAA_BB_0N00), as the game does while the player is on it."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision_None_TT",
+      "Text": "Select a collision whose scene GPARAM sub ID has a file in its area, to light with that GPARAM."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather",
+      "Text": "Weather"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_TT",
+      "Text": "Light with a weather, by its GparamId in WeatherParam: the area's own version of the GPARAM (mAA_BB_CCWW) where one exists, with the shared outdoor overlays m00_00_WWWW_weatheroutdoor and _weatherbase over it, which rain and snow change."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_Outdoor",
+      "Text": "Outdoor Weather"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_Outdoor_TT",
+      "Text": "Read the weather's shared overlays (m00_00_WWWW_weatheroutdoor, then _weatherbase) before the map's own GPARAM, as the game does outdoors. Their light, tone map, fog and Wet values replace the map's. Turn off for interiors."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_None",
+      "Text": "None"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Timezone_TT",
+      "Text": "Time {0}: the GPARAMs' key for this timezone. In Elden Ring it is also the time irradiance volume bake {1} was made at."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Follow_Bakes",
+      "Text": "Irradiance Volumes Follow the Time of Day"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Follow_Bakes_TT",
+      "Text": "Light with the irradiance volume bakes for the time of day, blending between the two timezones on either side, as the game does (bake N is timezone N). The bakes a time needs load when the time reaches them, unless every bake is loaded with the map (see below)."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Load_All_Bakes",
+      "Text": "Load Every Bake with the Map"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Load_All_Bakes_TT",
+      "Text": "Load the irradiance volumes for every time of day when a map loads, so you can change the time without waiting. Each bake uses hundreds of MB of GPU memory on a large map. When off, a map loads only the current time's bakes, and the others load when the time reaches them. Applies to maps loaded after the change."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bakes_Follow_Time",
+      "Text": "The bakes follow the time of day (Map Lighting): bake {0} towards {1} by {2:0.##}."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Model_Lights",
+      "Text": "Light Characters with the Model Set"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Model_Lights_TT",
+      "Text": "Light characters (c####) with the GPARAM LightSet's model set (ID {0}) instead of the scene's: its own sun, the fill lights (Light 1, which can turn with the camera, and the local lights) and its hemisphere. Not yet compared with the game, so it is off by default."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Background",
+      "Text": "Use the GPARAM's Background Colour"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Background_TT",
+      "Text": "Fill the viewport background with the BG colour of the map's GPARAM (Setting Info), at the GPARAM's exposure, instead of the background colour from the settings."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Active",
+      "Text": "Lit from {0}, exposure {1:0.###}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_None",
+      "Text": "No loaded map has its own GPARAM, so the viewport's own sun is used."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Sun_From_Map",
+      "Text": "The sun comes from the map's GPARAMs (the Map Lighting tab)."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tool_Header",
+      "Text": "Viewport Rendering"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tool_No_Viewport",
+      "Text": "No viewport is open."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_BTL_Lights",
+      "Text": "Placed Lights"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Near_Camera",
+      "Text": "Light with the Lights Near the Camera"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Near_Camera_TT",
+      "Text": "Light the viewports with the loaded maps' BTL lights near the camera, nearest first. When off, only selected lights shine. Selected lights always shine, wherever they are."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Radius",
+      "Text": "Light Radius"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Radius_TT",
+      "Text": "The maximum distance from the camera at which a light still shines."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Enable_Distance",
+      "Text": "Use Each Light's Enable Distance"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Enable_Distance_TT",
+      "Text": "Only light with lights within their own EnableDist of the camera, as the game turns them on. An EnableDist of 0 means no limit."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Max_Count",
+      "Text": "Most Lights"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Max_Count_TT",
+      "Text": "The maximum number of lights shaded at once, keeping the nearest. Every pixel checks each of them, so lower this if the viewport slows down."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Intensity_Map_TT",
+      "Text": "Not used while the map's GPARAMs light the viewport: the lights' power is in the game's units, so it uses the GPARAM's exposure ({0:0.###}), like the sun."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Status",
+      "Text": "Lighting with {0} of the {1} lights in range."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure_Map_TT",
+      "Text": "Not used while the map's GPARAMs light the viewport: the volumes use the GPARAM's exposure, like the sun."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File",
+      "Text": "GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_TT",
+      "Text": "The GPARAM where each value is looked up first. Values it doesn't have come from mapbase, then default.\nYou can choose any of the project's GPARAMs; one from another area lights every loaded map."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Filter",
+      "Text": "Filter..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Other_Areas",
+      "Text": "Other areas"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Own",
+      "Text": "Each map's own (mAA_BB_0000)"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hours",
+      "Text": "Time of Day"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hours_TT",
+      "Text": "The time on the GPARAMs' TimeOfDay scale. Elden Ring keys its lighting at 0, 4, 8, 12, 15, 21 and 22.5, where 0 is morning, 12 evening and 15 night."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Map",
+      "Text": "{0}: from {1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Value",
+      "Text": "Value"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Scene",
+      "Text": "Scene (LightSet {0})"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Models",
+      "Text": "Models (LightSet {0})"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Source",
+      "Text": "Scene value from"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Default",
+      "Text": "default value"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Off",
+      "Text": "off"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun",
+      "Text": "Sun"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun_Specular",
+      "Text": "Sun highlights"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun_Angle",
+      "Text": "Sun angle"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Light1",
+      "Text": "Light 1"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_LocalLight1",
+      "Text": "Local light 1"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_LocalLight2",
+      "Text": "Local light 2"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Hemi_Up",
+      "Text": "Hemisphere up"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Hemi_Down",
+      "Text": "Hemisphere down"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Exposure",
+      "Text": "Exposure"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Auto_Exposure",
+      "Text": "Auto exposure (middle gray)"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_EnvMap",
+      "Text": "Envmap saturate, scale"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Background",
+      "Text": "Background"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_GPU_Textures",
+      "Text": "Volume textures on the GPU: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Shaded_Volumes",
+      "Text": "Volumes in the shading table: {0} of {1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Shaded_Volumes_TT",
+      "Text": "The linked environment boxes whose four bake textures are on the GPU. Boxes the game skips are left out."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Map_Status",
+      "Text": "{0}: {1} volumes in bake {2}, {3} of {4} environment boxes linked"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_No_Maps",
+      "Text": "No maps are loaded."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Unlinked",
+      "Text": "Environment boxes without a volume: {0}. Skipped by the game: {1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Open_Tool",
+      "Text": "Volume Links..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Open_Tool_TT",
+      "Text": "Open the Irradiance Volumes tab of the Validation tools, which lists each environment box's volume and can fill in their volume ID property from their names."
+    },
+    {
       "Key": "VIEWPORT_Menubar_Header_Gizmos",
       "Text": "Gizmos"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering",
+      "Text": "Rendering"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_General",
+      "Text": "General"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_RenderMode",
+      "Text": "Render Mode"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_TextureMode",
+      "Text": "Texture Mode"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_WireframeMode",
+      "Text": "Wireframe Mode"
     },
     {
       "Key": "VIEWPORT_Menubar_Header_Settings",
@@ -237,16 +977,28 @@
       "Text": "Placement Orb"
     },
     {
+      "Key": "VIEWPORT_Menubar_Header_Compass",
+      "Text": "Compass"
+    },
+    {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Display",
       "Text": "Display"
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Display_TT",
-      "Text": "Toggle the display of gizmos."
+      "Text": "Show or hide gizmos."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Input_Size",
       "Text": "Size"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Input_Snap_Rotation_Step",
+      "Text": "Snap Rotation Step"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Input_Snap_Rotation_Step_TT",
+      "Text": "Hold Ctrl while dragging the gizmo to snap.\n\nRotation snaps to steps of this many degrees (0 to disable). Translation snaps to the squares of the grid shown in the Grid Configuration tool, while that grid is visible."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Header_Mode",
@@ -258,7 +1010,7 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Translate_TT",
-      "Text": "Set the gizmo to Translation mode."
+      "Text": "Set the gizmo to Translate mode."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Rotate",
@@ -266,7 +1018,7 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Rotate_TT",
-      "Text": "Set the gizmo to Rotation mode."
+      "Text": "Set the gizmo to Rotate mode."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Scale",
@@ -286,7 +1038,7 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Space_Local_TT",
-      "Text": "Place the gizmo origin based on the selection's local position."
+      "Text": "Place the gizmo origin using the selection's local position."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Space_World",
@@ -294,7 +1046,7 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Space_World_TT",
-      "Text": "Place the gizmo origin based on the selection's world position."
+      "Text": "Place the gizmo origin using the selection's world position."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Header_Origin",
@@ -306,7 +1058,7 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Origin_World_TT",
-      "Text": "Orient the gizmo origin based on the world position."
+      "Text": "Orient the gizmo origin using the world position."
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Origin_Bounding_Box",
@@ -314,7 +1066,15 @@
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Origin_Bounding_Box_TT",
-      "Text": "Orient the gizmo origin based on the bounding box."
+      "Text": "Orient the gizmo origin using the bounding box."
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Appearance",
+      "Text": "Appearance"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Snapping",
+      "Text": "Snapping"
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Rendering",
@@ -322,7 +1082,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Rendering_TT",
-      "Text": "Whether to render objects in the viewport."
+      "Text": "Render objects in the viewport."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Texturing",
@@ -330,7 +1090,83 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Texturing_TT",
-      "Text": "Whether to render textures in the viewport."
+      "Text": "Render textures in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Editor",
+      "Text": "Rendering Mode: Editor"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Editor_TT",
+      "Text": "Draw surfaces fullbright, with their textures unlit. Map lighting, global illumination, shadows, fog and post effects are off, whatever the Rendering tool says."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Game",
+      "Text": "Rendering Mode: Game"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Game_TT",
+      "Text": "Light the scene as the game does. Map lighting, global illumination, shadows, fog and post effects follow the Rendering tool's settings."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Diffuse",
+      "Text": "Texturing (Diffuse)"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Diffuse_TT",
+      "Text": "Show the textured image."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Normal",
+      "Text": "Texturing (Normal)"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Normal_TT",
+      "Text": "Show the surfaces' normals instead of the image (the Normals surface view)."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe",
+      "Text": "Wireframe"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_TT",
+      "Text": "Draw lines along the triangles of FLVER models, over their surfaces or by themselves. Selected models draw their lines in the selection colour instead of an outline."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Settings",
+      "Text": "Wireframe Settings"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Only",
+      "Text": "Lines Only"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Only_TT",
+      "Text": "Leave out the surfaces, so only the lines show and you can see what is behind between them. Faces turned away from the camera are still left out."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Color",
+      "Text": "Line Color"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Color_TT",
+      "Text": "The colour of the lines."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Opacity",
+      "Text": "Line Opacity"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Opacity_TT",
+      "Text": "How much the lines cover the surfaces under them. Lines Only draws them fully opaque."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Width",
+      "Text": "Line Width"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Width_TT",
+      "Text": "The width of the lines in pixels, the same at any distance."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Culling",
@@ -338,7 +1174,31 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Culling_TT",
-      "Text": "Whether to cull objects in the viewport outside of the camera frustum."
+      "Text": "Cull objects outside the camera frustum in the viewport."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Global_Illumination",
+      "Text": "Enable Global Illumination"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Global_Illumination_TT",
+      "Text": "Light models with the baked irradiance volumes. When off, they use the ambient light from outside the volumes. This is the same setting as the Global Illumination tab of the Rendering tool."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Lighting",
+      "Text": "Enable Lighting"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Lighting_TT",
+      "Text": "Light the viewports with the map's GPARAM lighting: its sun, hemisphere, exposure, tone map and background. When off, the Scene Lighting tab's own sun and settings are used. This is the same setting as the Map Lighting tab of the Rendering tool."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Shadows",
+      "Text": "Enable Shadows"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Shadows_TT",
+      "Text": "Make the sun cast shadows. When off, the shadow maps aren't drawn. This is the same setting as the Shadows tab of the Rendering tool."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Model_Masks",
@@ -346,7 +1206,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Model_Masks_TT",
-      "Text": "Whether to attempt to hide model masks based on entity NpcParam flags."
+      "Text": "Try to hide model masks using each entity's NpcParam flags."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Orb_Distance",
@@ -354,7 +1214,23 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Orb_Distance_TT",
-      "Text": "Determines the distance in front of the camera the placement orb is."
+      "Text": "How far in front of the camera the placement orb is."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_Size",
+      "Text": "Compass Size"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_Size_TT",
+      "Text": "The size of the compass."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_North_Offset",
+      "Text": "Compass North Offset"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_North_Offset_TT",
+      "Text": "The angle offset used to determine which direction is north."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Dummy_Size",
@@ -362,7 +1238,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Dummy_Size_TT",
-      "Text": "Determines the radius of the dummy polygon mesh."
+      "Text": "The radius of the dummy polygon mesh."
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Node_Size",
@@ -370,7 +1246,15 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Node_Size_TT",
-      "Text": "Determines the radius of the node mesh."
+      "Text": "The radius of the node mesh."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Label_Scale",
+      "Text": "Label Scale"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Label_Scale_TT",
+      "Text": "The size of the dummy polygon ID and bone name text in the viewport."
     },
     {
       "Key": "VIEWPORT_Menubar_Model_Load_Header",
@@ -378,7 +1262,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Model_Load_Header_TT",
-      "Text": "Toggle which models are loaded during a map load."
+      "Text": "Choose which models load with a map."
     },
     {
       "Key": "VIEWPORT_Menubar_ML_Map_Pieces",
@@ -391,6 +1275,10 @@
     {
       "Key": "VIEWPORT_Menubar_ML_Assets",
       "Text": "Assets"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_ML_Parts",
+      "Text": "Parts"
     },
     {
       "Key": "VIEWPORT_Menubar_ML_Characters",
@@ -410,7 +1298,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Texture_Load_Header_TT",
-      "Text": "Toggle which textures are loaded during a map load."
+      "Text": "Choose which textures load with a map."
     },
     {
       "Key": "VIEWPORT_Menubar_TL_Map_Pieces",
@@ -433,16 +1321,16 @@
       "Text": "Miscellaneous"
     },
     {
-      "Key": "VIEWPORT_Menubar_ML_Parts",
+      "Key": "VIEWPORT_Menubar_TL_Parts",
       "Text": "Parts"
     },
     {
       "Key": "VIEWPORT_Overlay_Perspective_Controls",
-      "Text": "Holding click on the viewport will enable camera controls.\nUse WASD to navigate.\nUse right click to rotate the camera.\nHold Shift to temporarily speed up and Ctrl to temporarily slow down.\nScroll the mouse wheel to adjust overall speed.\nHold Ctrl, Alt and left click to make a box selection."
+      "Text": "Hold a mouse button in the viewport to control the camera.\nUse WASD to move.\nRight-click and drag to rotate the camera.\nHold Shift to temporarily speed up, or Ctrl to slow down.\nScroll the mouse wheel to adjust the overall speed.\nNumpad 7, 1 and 3 give the top, front and right views; add Alt for the opposite view.\nHold Ctrl+Alt and left-click to make a box selection."
     },
     {
       "Key": "VIEWPORT_Overlay_OrthoOblique_Controls",
-      "Text": "Holding click on the viewport will enable camera controls.\nPan the screen with the middle mouse button.\nUse right click to rotate the camera.\nHold right click and scroll the mouse wheel to adjust the zoom.\nHold Ctrl, Alt and left click to make a box selection."
+      "Text": "Hold a mouse button in the viewport to control the camera.\nPan with the middle mouse button.\nRight-click and drag to rotate the camera.\nScroll the mouse wheel, or use W and S, to zoom.\nUse A, D, Q and E to move across the view.\nFraming a selection zooms to fit it.\nNumpad 7, 1 and 3 give the top, front and right views; add Alt for the opposite view.\nNumpad 9 snaps to the nearest axis, and Numpad 5 cycles the view mode.\nNumpad 0 toggles the slice; Alt+mouse wheel sets its thickness, and Shift+Alt+mouse wheel moves it.\nHold Ctrl+Alt and left-click to make a box selection."
     },
     {
       "Key": "VIEWPORT_Overlay_Cull_Time",
@@ -454,7 +1342,7 @@
     },
     {
       "Key": "VIEWPORT_Overlay_Scene_Render_CPU_Time",
-      "Text": "Scene Render CPU time: {0} ms"
+      "Text": "Scene render CPU time: {0} ms"
     },
     {
       "Key": "VIEWPORT_Overlay_Visible_Objects",
@@ -462,11 +1350,1023 @@
     },
     {
       "Key": "VIEWPORT_Overlay_Vertex_Buffers_Size",
-      "Text": "Vertex Buffers Size: {0} MB"
+      "Text": "Vertex buffers size: {0} MB"
     },
     {
       "Key": "VIEWPORT_Overlay_Index_Buffers_Size",
-      "Text": "Index Buffers Size: {0} MB"
+      "Text": "Index buffers size: {0} MB"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Tone_Map",
+      "Text": "Tone Map"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Shadows",
+      "Text": "Shadows"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map",
+      "Text": "Curve"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_TT",
+      "Text": "How the viewport's HDR scene is mapped to the screen. From GPARAM uses the map's Tone Map group under map lighting: ToneMapMode 8, which every Elden Ring GPARAM uses, is a Reinhard curve whose white point is the Reinhard Contrast times the Reinhard White Balance, and 7 is the filmic curve. This approximates the game's curves, and anything without map lighting is clipped. Clamp clips at white, as the viewport did before it had an HDR target."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Gparam",
+      "Text": "From GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Clamp",
+      "Text": "Clamp"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Reinhard",
+      "Text": "Reinhard"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Filmic",
+      "Text": "Filmic"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Exposure",
+      "Text": "Exposure"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Exposure_TT",
+      "Text": "Multiply the scene before the curve. The GPARAM's exposure is already applied to the map's lighting, so this is added on top."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_White_Point",
+      "Text": "White Point"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_White_Point_TT",
+      "Text": "The brightness that the Reinhard curve maps to white, when the curve is set to Reinhard. From GPARAM uses the map's own value."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Active",
+      "Text": "Drawing with: {0}, white point {1:0.##}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows",
+      "Text": "Sun Shadows"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_TT",
+      "Text": "Shadows cast by the sun, in up to four cascades. Under map lighting, the cascade splits, far fade and bias come from the map's GPARAM Shadows group; otherwise, from Elden Ring's mapbase. Only models drawn with the full material shader cast and receive shadows."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Resolution",
+      "Text": "Cascade Resolution"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Resolution_TT",
+      "Text": "The size of each cascade's shadow map. The four cascades share one map twice this size on each side, per viewport."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Strength",
+      "Text": "Strength"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Strength_TT",
+      "Text": "How much sunlight a shadow blocks: 1 blocks all of it."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Bias_Scale",
+      "Text": "Bias Scale"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Bias_Scale_TT",
+      "Text": "Multiply the GPARAM's Depth Bias and Slope Scaled Depth Bias. Raise it if surfaces shade themselves in stripes; lower it if shadows separate from what casts them."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_Msb_Flags",
+      "Text": "Use MSB Shadow Flags"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_Msb_Flags_TT",
+      "Text": "Make parts cast shadows as set by their IsShadowSrc or IsShadowOnly, and receive them as set by their IsShadowDest (ShadowSource and ShadowDest in DS3 and Bloodborne; in Elden Ring, the Is Sun Shadow Source, Is Shadow Only and Is Shadow Destination flags, each only when its override is on). Otherwise, every part does both. Applies to parts as they are loaded or edited, so reload the map to apply it to all of them."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Active",
+      "Text": "{0} cascades, ending at {1} m"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Inactive",
+      "Text": "No shadows are drawn."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map",
+      "Text": "Lighting Map"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map_TT",
+      "Text": "The map whose GPARAM lighting and irradiance bake light this editor's viewports, because it has no map of its own. Lit with: {0}. Shared by the Model and Time Act Editors."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map_Default",
+      "Text": "Default ({0})"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_No_Map",
+      "Text": "The project has no map to borrow lighting from."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume",
+      "Text": "Volume"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_TT",
+      "Text": "The irradiance volume of the map's bake to light with. Automatic picks the one whose average light is the map's median, among those with the most bakes."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Auto",
+      "Text": "Automatic ({0})"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Entry",
+      "Text": "{0:D4}: {1} bakes, light {2:0.###}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Size",
+      "Text": "Volume Size"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Size_TT",
+      "Text": "The size of the box the volume is stretched over, centred on the origin. The volume's own box isn't read, so this isn't the game's scale. A smaller box shows more of the volume's variation across the model."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_No_Volume",
+      "Text": "The map has no irradiance volumes."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Status",
+      "Text": "Lit by {0} volume {1}, bake {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Loading",
+      "Text": "Loading {0} volume {1}, bake {2}..."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Post_Effects",
+      "Text": "Post Effects"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Enable",
+      "Text": "Draw Screen Effects"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Enable_TT",
+      "Text": "Draw the screen effects of the map's GPARAMs between the scene and the tone map: bloom, fog, light shafts and others, each with its own switch once drawn. When off, the scene goes directly to the tone map."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Active",
+      "Text": "Drawing: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_None_Active",
+      "Text": "No screen effects are drawn. They need the map's lighting (Map Lighting tab), and FXAA needs its switch."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Enable",
+      "Text": "Auto Exposure"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Enable_TT",
+      "Text": "Where the GPARAM's Tone Map turns on auto exposure, adjust the exposure to what is on screen: by Middle Gray minus the scene's mean log2 light, within Adaption Min to Max, at the adapt speeds. When off, the GPARAM's Exposure is used unchanged."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Status",
+      "Text": "Auto exposure: scene mean {0} (log2), adjusted {1} EV towards {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Status_TT",
+      "Text": "The scene's mean is in the game's light units, before any exposure. If the image looks too dark or bright compared with the game, report these numbers with the map and time."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Enable",
+      "Text": "Bloom"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Enable_TT",
+      "Text": "Where the GPARAM's Bloom group is on, blur what is brighter than Glare Threshold over Glare Num Levels levels, and add it at Bloom Alpha."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fxaa_Enable",
+      "Text": "FXAA"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fxaa_Enable_TT",
+      "Text": "Smooth jagged edges after the tone map, with the GPARAM Anti-Alias group's FXAA values (Elden Ring's mapbase without map lighting). Used for every Anti-Alias Type except TAA (5), and for TAA too when TAA is off."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Taa_Enable",
+      "Text": "TAA"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Taa_Enable_TT",
+      "Text": "Where the GPARAM Anti-Alias group's type is TAA (5, Elden Ring's mapbase), draw the scene a sub-pixel off each frame over JitterCount frames, blend it into a history by Feedback Weight (less with depth), and sharpen it by Sharpen Intensity. Smooths edges, grass and SSAO/SSR noise while the camera is still. Replaces FXAA."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Enable",
+      "Text": "Volumetric Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Enable_TT",
+      "Text": "Where the GPARAM's VolumetricFog group is on, haze the scene with its height fog out to Far Depth (and to Fog End Depth with Enable Analytical Fog), lit by the Sky Light and Dir Light colours. Needs map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Transparents_Enable",
+      "Text": "Fog on Water and Glass"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Transparents_Enable_TT",
+      "Text": "Make transparent FLVERs (water, glass, foliage cards) fog themselves at their own depth with the same fog, because they are drawn over the fogged scene. Alpha-blended ones also get the fog's light; additive ones are only dimmed."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Shadows_Enable",
+      "Text": "Sun Shadows in Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Shadows_Enable_TT",
+      "Text": "Shade the fog's sunlight with the sun's shadow maps, which creates shafts of shadow through gaps. Needs Shadows on."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Enable",
+      "Text": "Wet Surfaces"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Enable_TT",
+      "Text": "In a weather whose WeatherParam makes things wet (Wet Time above 0), surfaces facing the sky darken towards the GPARAM Wet group's Override Albedo and become glossier towards Override Shininess, by Albedo Rate and Shininess Rate; walls change half as much. Needs a weather and Outdoor Weather."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Enable",
+      "Text": "Dry Under Cover"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Enable_TT",
+      "Text": "Keep surfaces under roofs, arches and tree canopies dry, using a top-down depth map of the scene covering 256 m around the camera. It is redrawn when the camera moves 32 m or the map's models change. Outside that square, everything facing the sky is wet."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Status",
+      "Text": "Rain mask: around x {0}, z {1}, drawn {2} times"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Status_TT",
+      "Text": "Where the map of what the rain reaches was last centred. The count should only increase when the camera moves 32 m or models load, not every frame."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shafts_Enable",
+      "Text": "Light Shafts"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shafts_Enable_TT",
+      "Text": "Where the GPARAM's LightShaft group is on, fan rays out from the sun where the sky shows around it, coloured by Sky Multiply Color and Sky Add Color, whose intensity (w) is 0 at many times of day. Needs map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View",
+      "Text": "Show"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_TT",
+      "Text": "Show what the screen space effects read instead of the image: the normals, roughness and specular of opaque FLVERs as they are, or the tone-mapped indirect diffuse light. Pixels that no FLVER drew are dark grey."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_None",
+      "Text": "Image"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Normals",
+      "Text": "Normals"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Roughness",
+      "Text": "Roughness"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Specular",
+      "Text": "Specular"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Indirect",
+      "Text": "Indirect Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Occlusion",
+      "Text": "Ambient Occlusion"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Reflection",
+      "Text": "Environment Reflection"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Screen_Reflections",
+      "Text": "Screen Reflections"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Glow",
+      "Text": "Glow"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Enable",
+      "Text": "Glow"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Enable_TT",
+      "Text": "Where the GPARAM's Glow Filter is on (Elden Ring's mapbase, so every map), blur what surfaces emit (emissive textures, magma) over Glow NumLevels levels and add it around them, however bright the scene is. Only opaque models glow. Needs map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Strength",
+      "Text": "Strength"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Strength_TT",
+      "Text": "The viewport's own scale for the glow, on top of the GPARAM's Blur RgbScale. 1 is the GPARAM's value as read."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Strength",
+      "Text": "Strength"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Strength_TT",
+      "Text": "The viewport's own scale for the bloom, on top of the GPARAM's GlareBloom Alpha and the game's own scale (Sekiro 0.5, matched against the game). 1 is the game as matched. The game sets part of its bloom strength in its code, which is unknown, so if a game's bloom looks too strong or weak, adjust this to match and report the value."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Density_Scale",
+      "Text": "Density Scale"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Density_Scale_TT",
+      "Text": "The viewport's own scale for the fog density, on top of the GPARAM's (already divided by its GameScale, which Sekiro sets to 1-12) and the game's own scale (Sekiro 0.1, matched against the game). 1 is the game as matched. If a game's fog looks too thick or thin, adjust this to match and report the value, with the time of day and the game scale shown in the Post Effects table."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Enable",
+      "Text": "SSR"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Enable_TT",
+      "Text": "Where the GPARAM's SSR group is on, make glossy surfaces reflect what is on screen instead of the environment, with its reject thresholds, ray steps and fades (all Elden Ring maps use mapbase's). Where a ray finds nothing, the environment reflection stays. Water and glass, which are transparent, aren't reflective yet. Works with or without map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Strength",
+      "Text": "Strength"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Strength_TT",
+      "Text": "How much of the environment reflection SSR replaces where its rays hit: 1 replaces all of it (as read from the GPARAM), and 0 none."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Enable",
+      "Text": "SSAO"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Enable_TT",
+      "Text": "Darken the ambient light in creases and where surfaces meet, with the GPARAM SSAO group's values (all Elden Ring maps use mapbase's). Only indirect light is reduced, so sunlit faces keep their sunlight. Works with or without map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Strength",
+      "Text": "Strength"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Strength_TT",
+      "Text": "The viewport's own scale for how much SSAO darkens, on top of the GPARAM's AO Scale and AO Offset. 1 is the GPARAM's value as read."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Local_Lights_Enable",
+      "Text": "Map Lights in Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Local_Lights_Enable_TT",
+      "Text": "Add the map's lights near the camera to the fog, by Local Light Scale, over their range times Local Light Dist Scale."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Column_Effect",
+      "Text": "Effect"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Auto_Exposure",
+      "Text": "Auto Exposure"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Value",
+      "Text": "middle gray {0}, adapting {1} to {2} EV at {3} / {4}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Bloom",
+      "Text": "Bloom"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Value",
+      "Text": "{0} levels, threshold {1}, luminance {2}, alpha {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Glow",
+      "Text": "Glow"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Value",
+      "Text": "{0} levels, final scale {1}, RGB scale {2}, alpha scale {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Light_Shaft",
+      "Text": "Light Shafts"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shaft_Value",
+      "Text": "from {0}, sky mask {1} rad, blur {2} x {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shaft_From_Light",
+      "Text": "light {0} #{1}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Volumetric_Fog",
+      "Text": "Volumetric Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Value",
+      "Text": "{0} cells across, {1} slices, {2} to {3} m"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Height_Fog",
+      "Text": "Height Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Height_Fog_Value",
+      "Text": "density {0} + {1} x exp(-{2} x (y - {3})), levelling off at 2 x {1} below {3}; over game scale {5}; scattering g {4}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Fog_Sky",
+      "Text": "Fog Sky Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Fog_Sun",
+      "Text": "Fog Sun Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Sun_Value",
+      "Text": "{0} towards, {1} away"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssao",
+      "Text": "SSAO"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Value",
+      "Text": "scale {0}, offset {1}, kernel {2} to {3} px, fading from {4} m"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssao_Weights",
+      "Text": "SSAO Light Weights"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssr",
+      "Text": "SSR"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Value",
+      "Text": "shininess over {0}, fresnel over {1}, fade to viewer {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Anti_Alias",
+      "Text": "Anti-Alias"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Anti_Alias_Value",
+      "Text": "type {0}, FXAA span {1}, {2} jitters, feedback {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Color_Grading",
+      "Text": "Color Grading"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Value",
+      "Text": "LUT {0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Blend",
+      "Text": "LUT {0} to {1}, {2} of the way"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Missing",
+      "Text": "{0} (not found)"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Enable",
+      "Text": "Color Grading"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Enable_TT",
+      "Text": "Where the GPARAM's ColorGrading group is on, pass the image through the LUT named by its LutSourceId, from the maps' mAA_cgrading textures, blending between the two LUTs on either side of the time of day. Needs map lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Wet",
+      "Text": "Wet"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Value",
+      "Text": "albedo {0} towards {1}, shininess {2} towards {3}, wetness {4}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Action_Reset_Camera_Settings_TT",
+      "Text": "Reset the clipping distances, field of view, sensitivity, move speeds, pan sensitivity, orthographic size and oblique settings to their defaults."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Movement",
+      "Text": "Movement"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Movement_TT",
+      "Text": "How fast the camera turns and moves."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Game_Mode_Only",
+      "Text": "Switch to Game render mode to change these:"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Map_Lights_Only",
+      "Text": "In Game mode, this game's maps are shown with their BTL lights only:"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Base_Light",
+      "Text": "Base Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Base_Light_TT",
+      "Text": "How much of the viewport's sun and environment map ambient lights the map under its BTL lights, because this game's maps are shown with their BTL lights only. 0 leaves only the BTL lights; 1 is Editor mode's full base light."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Rendering_Tool",
+      "Text": "Rendering Settings..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Rendering_Tool_TT",
+      "Text": "Open the Viewport Rendering section of the tool window, which has every lighting, shadow, post effect and material setting."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Light_Direction_TT",
+      "Text": "The direction the sun shines in."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Direct_Light_Mult_TT",
+      "Text": "Multiply the direct light: the sun and the other lights."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Indirect_Light_Mult_TT",
+      "Text": "Multiply the indirect light: the ambient and environment light."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Light_Brightness_TT",
+      "Text": "Multiply the brightness of the whole scene."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Color",
+      "Text": "Sun Color"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Color_TT",
+      "Text": "The sun's colour."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Intensity",
+      "Text": "Sun Intensity"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Intensity_TT",
+      "Text": "How bright the sun is."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light",
+      "Text": "Camera Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_TT",
+      "Text": "A point light that follows the camera, for seeing into dark interiors."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Color",
+      "Text": "Color"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Intensity",
+      "Text": "Intensity"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Range",
+      "Text": "Range"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Grass_Density",
+      "Text": "Grass Density"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Grass_Density_TT",
+      "Text": "How many grass blades are drawn. Changing it rebuilds the grass, so it applies when you release the slider."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Intensity_From_Map",
+      "Text": "Map lighting sets the intensity."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Map_Lighting_Disabled",
+      "Text": "Map lighting is off."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Materials_Game_Mode_Only",
+      "Text": "Editor render mode turns off everything except layer blending, the shader types, grass and collision opacity. Switch to Game mode to change the rest."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Settings",
+      "Text": "Settings"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Source",
+      "Text": "Source"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Status",
+      "Text": "Status"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Status_TT",
+      "Text": "What the viewport is currently drawing. Click the eye to show or hide this section in every tab."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Resolved_Values",
+      "Text": "Resolved Values"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Resolved_Values_TT",
+      "Text": "For each loaded map, the values its GPARAMs give and the file each comes from. Click the eye to show or hide this section in every tab."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Debug",
+      "Text": "Debug"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Debug_TT",
+      "Text": "Debug views. Click the eye to show or hide this section in every tab. It is always shown while a debug view is on."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Map_Lighting_Settings_TT",
+      "Text": "How the maps' GPARAM lighting is used."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Lighting_Source_TT",
+      "Text": "Which GPARAM file and weather the lighting is read from."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Source_TT",
+      "Text": "Which rows of the map area's DrawParam banks (param/drawparam/aAA_drawparam) the lighting is read from. Demon's Souls has no GPARAM: its map parts pick their rows by their LightID and ToneMapID."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_No_Map",
+      "Text": "No loaded map has DrawParam lighting."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_No_Bank",
+      "Text": "The project has no {0}."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_LightBank_Row",
+      "Text": "Light Bank Row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_LightBank_Row_TT",
+      "Text": "The LightBank row that lights the viewport: the sun (light 0), the fill lights (1 and 2), the specular colour and the hemisphere. By default, the row most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneMapBank_Row",
+      "Text": "Tone Map Bank Row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneMapBank_Row_TT",
+      "Text": "The ToneMapBank row for the exposure, its adaptation and the bloom. By default, the row most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used",
+      "Text": "Most used by map pieces ({0})"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part",
+      "Text": "Use Selected Part's Rows"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part_TT",
+      "Text": "Light with the rows {0} picks: LightBank {1}, ToneMapBank {2}, ShadowBank {3}, ToneCorrectBank {4}, FogBank {5}."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_FogBank_Row",
+      "Text": "Fog Bank Row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_FogBank_Row_TT",
+      "Text": "The FogBank row for the distance fog: where it begins and ends, how thick it gets, and its colour. By default, the row most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Distance_Fog",
+      "Text": "Distance Fog"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Distance_Fog_TT",
+      "Text": "Draw the FogBank row's distance fog over the opaque draws. Demon's Souls' fog is often close (tens of metres), so it can hide much of a map at a distance."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Fog_Values",
+      "Text": "Fog: from {0} m to {1} m, density {2}, colour {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part",
+      "Text": "Light Parts by Their Own LightID"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_TT",
+      "Text": "Light each map piece, object and character with the LightBank row its own LightID picks, as the game lights each part, instead of lighting them all with one row. The exposure, shadows, fog and tone correction stay the map's. Choosing a Light Bank row below lights everything with that row instead."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_Counts",
+      "Text": "{0} parts lit by {1} rows of their own; the rest by the map's row."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_Overridden",
+      "Text": "Off while a Light Bank row is chosen: that row lights everything."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Fog_Off",
+      "Text": "Fog: off for this row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Lighting",
+      "Text": "Light Map Materials by Env Cubemaps"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Lighting_TT",
+      "Text": "Light the map's materials like the game's HemEnv shaders (MTD g_LightingType 3): by the hemisphere and the LightBank row's env cubemaps from the area's mAA_9999.tpf, without the sun. Characters and equipment (g_LightingType 1) keep the row's three lights. When off, every material is lit by the sun."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Values",
+      "Text": "Env: diffuse {0} x {1}; specular {2} x {3}; {4} of 5 cubemaps loaded"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Point_Lights",
+      "Text": "Light Events as Point Lights"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Point_Lights_TT",
+      "Text": "Light the viewport with the map's Light events, as the game does: each at the region whose index is its PointLightID, with the colour, strength and reach of the PointLightBank row named by its Point Light Bank ID (-1 is no light). They share the BTL lights' camera radius and limit; a selected event or region lights wherever it is."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Off",
+      "Text": "Env: off"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part_None_TT",
+      "Text": "Select a map part to light with the rows it picks."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ShadowBank_Row",
+      "Text": "Shadow Bank Row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ShadowBank_Row_TT",
+      "Text": "The ShadowBank row for the shadows: their own light direction (not the sun's), how dark they are, and how far from the camera they reach. Demon's Souls' shadows are short, often ending 10 to 60 m away. By default, the row most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrectBank_Row",
+      "Text": "Tone Correct Bank Row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrectBank_Row_TT",
+      "Text": "The ToneCorrectBank row for the colour correction: brightness and contrast per channel, saturation and hue. By default, the row most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used_All",
+      "Text": "Use Most Used Rows"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used_All_TT",
+      "Text": "Return every bank to the rows most of the map's pieces use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Tone_Correction",
+      "Text": "Tone Correction"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Tone_Correction_TT",
+      "Text": "Apply the ToneCorrectBank row's colour correction to the final image."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Shadow_Values",
+      "Text": "Shadows: light {0}, density {1}, from {2} m, fading from {3} m to {4} m"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Shadow_Off",
+      "Text": "Shadows: off for this row"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrect_Values",
+      "Text": "Tone correction: brightness ({0}), contrast ({1}), saturation {2}, hue {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Volume_Source_TT",
+      "Text": "Which map and irradiance volume the lighting is borrowed from."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Time_Of_Day",
+      "Text": "Time of Day"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Time_Of_Day_TT",
+      "Text": "The hour the GPARAMs are read at."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Sun",
+      "Text": "Sun"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Sun_TT",
+      "Text": "The viewport's own sun, used when map lighting doesn't provide one."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Multipliers",
+      "Text": "Light Multipliers"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Multipliers_TT",
+      "Text": "Scales applied on top of the scene's light."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Camera_Light",
+      "Text": "Camera Light"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Camera_Light_TT",
+      "Text": "A light that follows the camera."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_GI_Settings_TT",
+      "Text": "How the irradiance volumes light the scene."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Bakes",
+      "Text": "Bakes"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Bakes_TT",
+      "Text": "Which of the volumes' bakes is used, and whether two are blended."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Linking",
+      "Text": "Linking"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Linking_TT",
+      "Text": "Whether the loaded maps' EnvMapEffectBoxes are linked to a volume."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Gathering",
+      "Text": "Gathering"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Gathering_TT",
+      "Text": "Which of the loaded maps' BTL lights are used."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Intensity",
+      "Text": "Intensity"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Intensity_TT",
+      "Text": "How bright the BTL lights are."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shadow_Map",
+      "Text": "Shadow Map"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shadow_Map_TT",
+      "Text": "The sun's cascaded shadow map."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Tone_Map_TT",
+      "Text": "How the HDR scene is mapped to the screen."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Post_Effects_TT",
+      "Text": "The screen effects the maps' GPARAMs request."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Image",
+      "Text": "Image"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Image_TT",
+      "Text": "Exposure, bloom, glow and colour grading."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Anti_Aliasing",
+      "Text": "Anti-Aliasing"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Anti_Aliasing_TT",
+      "Text": "How edges are smoothed."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Atmosphere",
+      "Text": "Atmosphere"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Atmosphere_TT",
+      "Text": "Volumetric fog and light shafts."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surfaces",
+      "Text": "Surfaces"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surfaces_TT",
+      "Text": "Wetness, ambient occlusion and screen space reflections."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Animation",
+      "Text": "Animation"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Animation_TT",
+      "Text": "The material and vertex animation the shaders play."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surface_Features",
+      "Text": "Surface Features"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surface_Features_TT",
+      "Text": "The material features drawn on surfaces."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shader_Types",
+      "Text": "Shader Types"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shader_Types_TT",
+      "Text": "The special shaders some materials use."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Wind",
+      "Text": "Wind"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Wind_TT",
+      "Text": "The wind the swaying materials follow."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Display",
+      "Text": "Display"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Display_TT",
+      "Text": "How grass and collisions are drawn."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Source_TT",
+      "Text": "The Graphics Param Editor lights its map with the GPARAM selected in its file list, including unsaved edits. Pick the map in the Gparam Editor's Preview tool. The weather and time of day are the Map Editor's, so both editors light a map the same way."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_File",
+      "Text": "GPARAM: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Map",
+      "Text": "Map: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_None",
+      "Text": "none"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Following_Value",
+      "Text": "Following the selected value's time of day: {0}."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_GI_Map",
+      "Text": "{0}: {1} volumes in bake {2}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Active_Map",
+      "Text": "Active Map"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Active_Map_TT",
+      "Text": "Show the active map (the map shown in the content tree, where new objects go) in the viewport overlay."
+    },
+    {
+      "Key": "VIEWPORT_Overlay_Active_Map",
+      "Text": "Active Map: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Viewport_Refresh",
+      "Text": "Viewport Refresh"
     }
   ]
 }

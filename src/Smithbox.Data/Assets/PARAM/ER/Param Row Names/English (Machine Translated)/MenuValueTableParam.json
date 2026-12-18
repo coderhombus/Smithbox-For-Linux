@@ -1,0 +1,65 @@
+{
+  "Name": "MenuValueTableParam",
+  "Entries": [
+    {
+      "ID": 50,
+      "Entries": [
+        "Weight Class"
+      ]
+    },
+    {
+      "ID": 90,
+      "Entries": [
+        "Consumption Type"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Value to E~Table to Convert to S Letter"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Covenant"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Weapon Type"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Weapon Param\u0027s [Weapon Type] (WEP_TYPE) Convert Value"
+      ]
+    },
+    {
+      "ID": 300,
+      "Entries": [
+        "Pot Type"
+      ]
+    },
+    {
+      "ID": 301,
+      "Entries": [
+        "Convert Pot Group ID to Text"
+      ]
+    },
+    {
+      "ID": 400,
+      "Entries": [
+        "Alteration Content"
+      ]
+    },
+    {
+      "ID": 401,
+      "Entries": [
+        "Magic Stone Param\u0027s [Weapon Affinity ID] (gemAttr) Convert to Text"
+      ]
+    }
+  ]
+}

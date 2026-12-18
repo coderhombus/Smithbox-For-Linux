@@ -1,11 +1,5 @@
-﻿using StudioCore.Application;
-using StudioCore.Editors.MapEditor;
+﻿using StudioCore.Editors.MapEditor;
 using StudioCore.Renderer;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.Common;
 
@@ -40,7 +34,12 @@ public class PlacementEntity : Entity
     /// </summary>
     public override void UpdateRenderModel()
     {
-        if (!CFG.Current.Viewport_Enable_Rendering)
+        if(!CFG.Current.Viewport.Viewport_Enable_Rendering)
+        {
+            return;
+        }
+
+        if(Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
         {
             return;
         }
@@ -52,7 +51,7 @@ public class PlacementEntity : Entity
 
             if (this.RenderSceneMesh != null)
             {
-                if (CFG.Current.DisplayPlacementOrb)
+                if (CFG.Current.MapEditor.DisplayPlacementOrb)
                 {
                     this.RenderSceneMesh.Visible = true;
                 }

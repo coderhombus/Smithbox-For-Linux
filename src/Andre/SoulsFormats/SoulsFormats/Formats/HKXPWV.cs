@@ -11,6 +11,8 @@ namespace SoulsFormats
     /// </summary>
     public class HKXPWV : SoulsFile<HKXPWV>
     {
+        private int Version;
+        
         /// <summary>
         /// The game this HKXPWV is for.
         /// </summary>
@@ -27,22 +29,37 @@ namespace SoulsFormats
             /// <summary>
             /// Dark Souls III
             /// </summary>
-            DS3
+            DS3,
+            /// <summary>
+            /// Demon's Souls: big endian, version 0, one table of 4-byte entries split into six groups
+            /// </summary>
+            DES
         }
+
+        /// <summary>
+        /// Demon's Souls only: the header value at 0x0A (1 in every vanilla file).
+        /// </summary>
+        private ushort DesUnk0A { get; set; }
+
+        /// <summary>
+        /// Demon's Souls only: how many of <see cref="BoneMapEntries"/> belong to each of the six groups, in order.
+        /// The groups always add up to the entry count.
+        /// </summary>
+        private ushort[] DesGroupCounts { get; set; } = new ushort[6];
         /// <summary>
         /// Whether the file is big endian.
         /// </summary>
-        public bool BigEndian { get; set; }
+        private bool BigEndian { get; set; }
 
         /// <summary>
         /// Which game this file is for.
         /// </summary>
-        public GameType Game { get; set; }
+        private GameType Game { get; set; }
 
         /// <summary>
         /// Unknown in header. Can be 0, 1, 2, or 5. Is 0 typically.
         /// </summary>
-        public uint UnkC { get; set; }
+        private uint UnkC { get; set; }
 
         /// <summary>
         /// List of items which affect bone map entries in the HKX.
@@ -77,8 +94,16 @@ namespace SoulsFormats
         protected override void Read(BinaryReaderEx br)
         {
             // Value should be 1 in either endianness
-            int versionCheck = br.AssertInt32([1, 0x1000000]);
-            if (versionCheck == 0x1000000)
+            Version = br.ReadInt32();
+
+            // Demon's Souls: version 0, and the header size (0x20) at 0x06 in big endian
+            if (Version == 0 && br.Length >= 0x20 && br.GetUInt16(6) == 0x2000)
+            {
+                ReadDes(br);
+                return;
+            }
+
+            if (Version == 0x1000000)
             {
                 BigEndian = true;
                 br.BigEndian = true;
@@ -122,12 +147,73 @@ namespace SoulsFormats
                 RagdollBoneEntries.Add(new RagdollBoneEntry(br, Game));
         }
 
+        /// <summary>
+        /// Demon's Souls layout (all 39 vanilla files): 0x00 int 0, 0x04 short 0, 0x06 short 0x20 (header size),
+        /// 0x08 entry count, 0x0A unknown (1), 0x0C-0x16 six group counts adding up to the entry count, 0x18 8 zero
+        /// bytes, then the entries as two shorts each.
+        /// </summary>
+        private void ReadDes(BinaryReaderEx br)
+        {
+            Game = GameType.DES;
+            BigEndian = true;
+            br.BigEndian = true;
+            br.Position = 4;
+
+            br.AssertInt16(0);
+            br.AssertInt16(0x20);
+            ushort entryCount = br.ReadUInt16();
+            DesUnk0A = br.ReadUInt16();
+
+            int sum = 0;
+            for (int i = 0; i < 6; i++)
+            {
+                DesGroupCounts[i] = br.ReadUInt16();
+                sum += DesGroupCounts[i];
+            }
+
+            br.AssertInt32(0);
+            br.AssertInt32(0);
+
+            if (sum != entryCount || br.Length != 0x20 + entryCount * 4)
+                throw new System.IO.InvalidDataException("Invalid struct sizes found in Demon's Souls HKXPWV file.");
+
+            for (int i = 0; i < entryCount; i++)
+                BoneMapEntries.Add(new BoneMapEntry(br, Game));
+        }
+
+        private void WriteDes(BinaryWriterEx bw)
+        {
+            int sum = DesGroupCounts.Sum(c => c);
+            if (sum != BoneMapEntries.Count)
+                throw new InvalidOperationException(
+                    $"The Demon's Souls HKXPWV groups hold {sum} entries, but there are {BoneMapEntries.Count}.");
+
+            bw.BigEndian = true;
+            bw.WriteInt32(0);
+            bw.WriteInt16(0);
+            bw.WriteInt16(0x20);
+            bw.WriteUInt16((ushort)BoneMapEntries.Count);
+            bw.WriteUInt16(DesUnk0A);
+            foreach (var count in DesGroupCounts)
+                bw.WriteUInt16(count);
+            bw.WriteInt32(0);
+            bw.WriteInt32(0);
+
+            foreach (var boneMapEntry in BoneMapEntries)
+                boneMapEntry.Write(bw, Game);
+        }
+
         protected override void Write(BinaryWriterEx bw)
         {
+            if (Game == GameType.DES)
+            {
+                WriteDes(bw);
+                return;
+            }
+
             bw.BigEndian = BigEndian;
 
-            //Version
-            bw.WriteInt32(1);
+            bw.WriteInt32(Version);
 
             bw.WriteInt16(0);
 
@@ -285,6 +371,11 @@ namespace SoulsFormats
             /// </summary>
             public sbyte UnknownBB { get; set; } = -1;
 
+            public int Unk0C { get; set; } = 0;
+            public int Unk10 { get; set; } = 0;
+
+            public byte UnkDB { get; set; } = 0;
+
             /// <summary>
             /// Creates a default RagdollBoneEntry
             /// </summary>
@@ -314,11 +405,12 @@ namespace SoulsFormats
                     NPCPartGroupIndex = br.ReadByte();
                     Unknown = br.ReadByte();
                     br.AssertByte(0);
-                    br.AssertByte(0);
+                    UnkDB = br.ReadByte(); // br.AssertByte(0);
 
                     if (game == GameType.DS3)
                     {
-                        br.AssertInt64(0);
+                        Unk0C = br.ReadInt32();
+                        Unk10 = br.ReadInt32();
                     }
                 }
                 
@@ -345,10 +437,13 @@ namespace SoulsFormats
                     bw.WriteByte(NPCPartGroupIndex);
                     bw.WriteByte(Unknown);
                     bw.WriteByte(0);
-                    bw.WriteByte(0);
+                    bw.WriteByte(UnkDB);
 
                     if (game == GameType.DS3)
-                        bw.WriteInt64(0);
+                    {
+                        bw.WriteInt32(Unk0C);
+                        bw.WriteInt32(Unk10);
+                    }
                 }
             }
         }

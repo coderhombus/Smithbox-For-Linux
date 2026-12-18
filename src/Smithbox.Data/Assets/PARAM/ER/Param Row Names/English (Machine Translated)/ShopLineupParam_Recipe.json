@@ -1,0 +1,803 @@
+{
+  "Name": "ShopLineupParam_Recipe",
+  "Entries": [
+    {
+      "ID": 1,
+      "Entries": [
+        "Do Not Delete"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "Host Conversion Cost"
+      ]
+    },
+    {
+      "ID": 30100,
+      "Entries": [
+        "Fire Pot"
+      ]
+    },
+    {
+      "ID": 30101,
+      "Entries": [
+        "Greater Fire Pot"
+      ]
+    },
+    {
+      "ID": 30102,
+      "Entries": [
+        "Greater Fire Pot 2"
+      ]
+    },
+    {
+      "ID": 30103,
+      "Entries": [
+        "Lightning Pot"
+      ]
+    },
+    {
+      "ID": 30104,
+      "Entries": [
+        "Greater Lightning Pot"
+      ]
+    },
+    {
+      "ID": 30105,
+      "Entries": [
+        "Dung Pot"
+      ]
+    },
+    {
+      "ID": 30106,
+      "Entries": [
+        "Bug Pot"
+      ]
+    },
+    {
+      "ID": 30107,
+      "Entries": [
+        "Holy Water Bottle"
+      ]
+    },
+    {
+      "ID": 30108,
+      "Entries": [
+        "Greater Holy Water Bottle"
+      ]
+    },
+    {
+      "ID": 30109,
+      "Entries": [
+        "Frost Pot"
+      ]
+    },
+    {
+      "ID": 30110,
+      "Entries": [
+        "Poison Pot"
+      ]
+    },
+    {
+      "ID": 30111,
+      "Entries": [
+        "Oil Pot"
+      ]
+    },
+    {
+      "ID": 30112,
+      "Entries": [
+        "Chaos Pot"
+      ]
+    },
+    {
+      "ID": 30113,
+      "Entries": [
+        "Luring Skull (Anti-Beast)"
+      ]
+    },
+    {
+      "ID": 30114,
+      "Entries": [
+        "Tethered Fire Pot"
+      ]
+    },
+    {
+      "ID": 30115,
+      "Entries": [
+        "Tethered Lightning Pot"
+      ]
+    },
+    {
+      "ID": 30116,
+      "Entries": [
+        "Tethered Dung Pot"
+      ]
+    },
+    {
+      "ID": 30117,
+      "Entries": [
+        "Tethered Poison Pot"
+      ]
+    },
+    {
+      "ID": 30118,
+      "Entries": [
+        "Tethered Oil Pot"
+      ]
+    },
+    {
+      "ID": 30119,
+      "Entries": [
+        "Tethered Magic Pot"
+      ]
+    },
+    {
+      "ID": 30120,
+      "Entries": [
+        "Tethered Bug Jar"
+      ]
+    },
+    {
+      "ID": 30122,
+      "Entries": [
+        "Tethered Volcanic Gas Pot"
+      ]
+    },
+    {
+      "ID": 30123,
+      "Entries": [
+        "Tethered Holy Water Bottle"
+      ]
+    },
+    {
+      "ID": 30124,
+      "Entries": [
+        "Volcanic Gas Pot"
+      ]
+    },
+    {
+      "ID": 30125,
+      "Entries": [
+        "Undead Hunter\u0027s Talisman"
+      ]
+    },
+    {
+      "ID": 30126,
+      "Entries": [
+        "Cursed-Blood Pot"
+      ]
+    },
+    {
+      "ID": 30127,
+      "Entries": [
+        "Sleep Pot (Old Sleep Cloud)"
+      ]
+    },
+    {
+      "ID": 30128,
+      "Entries": [
+        "Throw (The Pursuers)"
+      ]
+    },
+    {
+      "ID": 30129,
+      "Entries": [
+        "Magic Pot"
+      ]
+    },
+    {
+      "ID": 30130,
+      "Entries": [
+        "Throw (Greater Magic Pot)"
+      ]
+    },
+    {
+      "ID": 30131,
+      "Entries": [
+        "Plague Pot"
+      ]
+    },
+    {
+      "ID": 30200,
+      "Entries": [
+        "Horse Feed"
+      ]
+    },
+    {
+      "ID": 30201,
+      "Entries": [
+        "Horse Feed 2"
+      ]
+    },
+    {
+      "ID": 30202,
+      "Entries": [
+        "Horse Feed 3"
+      ]
+    },
+    {
+      "ID": 30300,
+      "Entries": [
+        "Neutralizing Boluses"
+      ]
+    },
+    {
+      "ID": 30301,
+      "Entries": [
+        "Stanching Boluses"
+      ]
+    },
+    {
+      "ID": 30302,
+      "Entries": [
+        "Frost Cure"
+      ]
+    },
+    {
+      "ID": 30303,
+      "Entries": [
+        "Sleep Cure"
+      ]
+    },
+    {
+      "ID": 30304,
+      "Entries": [
+        "Plague Cure"
+      ]
+    },
+    {
+      "ID": 30305,
+      "Entries": [
+        "Instant Death Cure"
+      ]
+    },
+    {
+      "ID": 30306,
+      "Entries": [
+        "Madness Recovery"
+      ]
+    },
+    {
+      "ID": 30400,
+      "Entries": [
+        "Turtle Jerky"
+      ]
+    },
+    {
+      "ID": 30401,
+      "Entries": [
+        "Herbivore Jerky (Poison/Plague Resistance UP)"
+      ]
+    },
+    {
+      "ID": 30402,
+      "Entries": [
+        "Herbivore Jerky (Bleed/Frost Resistance UP)"
+      ]
+    },
+    {
+      "ID": 30403,
+      "Entries": [
+        "Herbivore Jerky (Sleep/Madness Resistance UP)"
+      ]
+    },
+    {
+      "ID": 30404,
+      "Entries": [
+        "Herbivore Jerky (All Resistance UP)"
+      ]
+    },
+    {
+      "ID": 30405,
+      "Entries": [
+        "Herbivore Liver (Cut Rate UP_Magic)"
+      ]
+    },
+    {
+      "ID": 30406,
+      "Entries": [
+        "Herbivore Liver (Cut Rate UP_Flame)"
+      ]
+    },
+    {
+      "ID": 30407,
+      "Entries": [
+        "Herbivore Liver (Cut Rate UP_Lightning)"
+      ]
+    },
+    {
+      "ID": 30408,
+      "Entries": [
+        "Herbivore Liver (Cut Rate UP_Death)"
+      ]
+    },
+    {
+      "ID": 30409,
+      "Entries": [
+        "Bird Jerky (Item Drop Rate UP)"
+      ]
+    },
+    {
+      "ID": 30410,
+      "Entries": [
+        "Bird Jerky (Rune)"
+      ]
+    },
+    {
+      "ID": 30411,
+      "Entries": [
+        "Carnivore Jerky"
+      ]
+    },
+    {
+      "ID": 30413,
+      "Entries": [
+        "Bloodless Jerky (Poison/Plague Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 30414,
+      "Entries": [
+        "Bloodless Jerky (Bleed/Frost Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 30415,
+      "Entries": [
+        "Bloodless Jerky (Sleep/Madness Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 30416,
+      "Entries": [
+        "Bloodless Jerky (All Resistance UP)?"
+      ]
+    },
+    {
+      "ID": 30500,
+      "Entries": [
+        "Fire Grease"
+      ]
+    },
+    {
+      "ID": 30501,
+      "Entries": [
+        "Lightning Grease"
+      ]
+    },
+    {
+      "ID": 30502,
+      "Entries": [
+        "Magic Grease"
+      ]
+    },
+    {
+      "ID": 30503,
+      "Entries": [
+        "Gold Grease"
+      ]
+    },
+    {
+      "ID": 30504,
+      "Entries": [
+        "Bleed Resin"
+      ]
+    },
+    {
+      "ID": 30505,
+      "Entries": [
+        "Sleep Resin"
+      ]
+    },
+    {
+      "ID": 30506,
+      "Entries": [
+        "Poison Grease"
+      ]
+    },
+    {
+      "ID": 30507,
+      "Entries": [
+        "Frostbite Resin"
+      ]
+    },
+    {
+      "ID": 30508,
+      "Entries": [
+        "Dragonslayer Resin"
+      ]
+    },
+    {
+      "ID": 30509,
+      "Entries": [
+        "Plague Resin"
+      ]
+    },
+    {
+      "ID": 30510,
+      "Entries": [
+        "Quick Fire Grease"
+      ]
+    },
+    {
+      "ID": 30511,
+      "Entries": [
+        "Quick Lightning Grease"
+      ]
+    },
+    {
+      "ID": 30512,
+      "Entries": [
+        "Quick Magic Grease"
+      ]
+    },
+    {
+      "ID": 30513,
+      "Entries": [
+        "Quick Gold Grease"
+      ]
+    },
+    {
+      "ID": 30514,
+      "Entries": [
+        "Quick Bleed Resin"
+      ]
+    },
+    {
+      "ID": 30515,
+      "Entries": [
+        "Quick Sleep Resin"
+      ]
+    },
+    {
+      "ID": 30516,
+      "Entries": [
+        "Quick Rot Resin"
+      ]
+    },
+    {
+      "ID": 30518,
+      "Entries": [
+        "Quick Plague Resin"
+      ]
+    },
+    {
+      "ID": 30519,
+      "Entries": [
+        "Varnish"
+      ]
+    },
+    {
+      "ID": 30600,
+      "Entries": [
+        "Bone Knife"
+      ]
+    },
+    {
+      "ID": 30601,
+      "Entries": [
+        "Poison Throwing Knife"
+      ]
+    },
+    {
+      "ID": 30602,
+      "Entries": [
+        "Crystal Knife"
+      ]
+    },
+    {
+      "ID": 30700,
+      "Entries": [
+        "Rainbow Stone"
+      ]
+    },
+    {
+      "ID": 30701,
+      "Entries": [
+        "Glowstone"
+      ]
+    },
+    {
+      "ID": 30702,
+      "Entries": [
+        "Seven-Color Stone Showing Direction"
+      ]
+    },
+    {
+      "ID": 30703,
+      "Entries": [
+        "Woven Vine Shoes"
+      ]
+    },
+    {
+      "ID": 30704,
+      "Entries": [
+        "Soap"
+      ]
+    },
+    {
+      "ID": 30800,
+      "Entries": [
+        "Thrown Glintstone Bullet"
+      ]
+    },
+    {
+      "ID": 30801,
+      "Entries": [
+        "Warming Fire"
+      ]
+    },
+    {
+      "ID": 30802,
+      "Entries": [
+        "Warmth of Chaos Fire"
+      ]
+    },
+    {
+      "ID": 30803,
+      "Entries": [
+        "Seek Advice"
+      ]
+    },
+    {
+      "ID": 30804,
+      "Entries": [
+        "Charm"
+      ]
+    },
+    {
+      "ID": 30900,
+      "Entries": [
+        "Perfume Magic (Scattered Buff)"
+      ]
+    },
+    {
+      "ID": 30901,
+      "Entries": [
+        "Perfume Magic (Horizontal Swing Attack)"
+      ]
+    },
+    {
+      "ID": 30902,
+      "Entries": [
+        "Perfume Magic (Ironize)"
+      ]
+    },
+    {
+      "ID": 30903,
+      "Entries": [
+        "Perfume Magic (Corrupted/Drinkable Buff)"
+      ]
+    },
+    {
+      "ID": 30904,
+      "Entries": [
+        "(Worm-Eaten Race\u0027s) Poison Pollen"
+      ]
+    },
+    {
+      "ID": 30905,
+      "Entries": [
+        "Acid Spray"
+      ]
+    },
+    {
+      "ID": 32000,
+      "Entries": [
+        "Handmade Arrow (Fletched)"
+      ]
+    },
+    {
+      "ID": 32001,
+      "Entries": [
+        "Handmade Arrow (Unfletched)"
+      ]
+    },
+    {
+      "ID": 32002,
+      "Entries": [
+        "Fire Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32003,
+      "Entries": [
+        "Fire Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32004,
+      "Entries": [
+        "Poison Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32005,
+      "Entries": [
+        "Poison Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32006,
+      "Entries": [
+        "Sleep Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32007,
+      "Entries": [
+        "Sleep Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32008,
+      "Entries": [
+        "Storm Arrow"
+      ]
+    },
+    {
+      "ID": 32009,
+      "Entries": [
+        "Lightning Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32010,
+      "Entries": [
+        "Lightning Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32011,
+      "Entries": [
+        "Rainbow Stone Arrow (Unfletched)"
+      ]
+    },
+    {
+      "ID": 32012,
+      "Entries": [
+        "Sound Arrow (Unfletched)"
+      ]
+    },
+    {
+      "ID": 32013,
+      "Entries": [
+        "Magic Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32014,
+      "Entries": [
+        "Magic Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32015,
+      "Entries": [
+        "Holy Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32016,
+      "Entries": [
+        "Holy Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32017,
+      "Entries": [
+        "Bleed Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32018,
+      "Entries": [
+        "Bleed Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32019,
+      "Entries": [
+        "Frost Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32020,
+      "Entries": [
+        "Frost Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32021,
+      "Entries": [
+        "Plague Arrow (Handmade/Fletched)"
+      ]
+    },
+    {
+      "ID": 32022,
+      "Entries": [
+        "Plague Arrow (Handmade/Unfletched)"
+      ]
+    },
+    {
+      "ID": 32100,
+      "Entries": [
+        "Bone Great Arrow"
+      ]
+    },
+    {
+      "ID": 32101,
+      "Entries": [
+        "Bone Great Arrow_Unfletched"
+      ]
+    },
+    {
+      "ID": 32200,
+      "Entries": [
+        "Bone Bolt"
+      ]
+    },
+    {
+      "ID": 32201,
+      "Entries": [
+        "Fire Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32202,
+      "Entries": [
+        "Lightning Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32203,
+      "Entries": [
+        "Magic Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32204,
+      "Entries": [
+        "Holy Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32205,
+      "Entries": [
+        "Poison Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32206,
+      "Entries": [
+        "Bleed Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32207,
+      "Entries": [
+        "Frost Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32208,
+      "Entries": [
+        "Plague Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32209,
+      "Entries": [
+        "Sleep Bolt (Handmade)"
+      ]
+    },
+    {
+      "ID": 32300,
+      "Entries": [
+        "Bone Great Bolt"
+      ]
+    }
+  ]
+}

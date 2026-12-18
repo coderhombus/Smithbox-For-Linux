@@ -1,18 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using StudioCore.Application;
-using StudioCore.Editors.FileBrowser;
-using StudioCore.Editors.ParamEditor;
+﻿using StudioCore.Editors.ParamEditor;
+using StudioCore.Formats;
 using StudioCore.Logger;
-using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Formats.Tar;
-using System.IO;
-using System.Linq;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -32,7 +23,7 @@ public class MapData : IDisposable
     public MsbMeta Meta;
 
     // User meta data
-    public EntitySelectionGroupList MapObjectSelections;
+    public MapGroupsList MapGroupsList;
     public Dictionary<string, MapObjectNameMapEntry> MapObjectNameLists = new();
 
     // ER-specific
@@ -40,6 +31,39 @@ public class MapData : IDisposable
 
     // DS2-specific
     public SpawnStates SpawnStates;
+
+    public SpeedTreeList SpeedTreeList;
+    public GrassList GrassList;
+
+    // Map sidecar file banks, keyed by map or file name.
+    // Shared by all map editor views, as each map can only be loaded once.
+    public HavokCollisionBank HavokCollisionBank;
+    public GrassBank GrassBank;
+    public PrefabAssetBank PrefabAssetBank;
+    public EdgeBank EdgeBank;
+    public WallBank WallBank;
+    public HavokNavmeshBank HavokNavmeshBank;
+    public NavigationBank NavigationBank;
+    public NvmBank NvmBank;
+    public NgpBank NgpBank;
+    public AutoInvadeBank AutoInvadeBank;
+    public MultiPlayerWallBank MultiPlayerWallBank;
+    public FogVolumeBank FogVolumeBank;
+    public IrradianceVolumeBank IrradianceVolumeBank;
+    public GparamLightingBank GparamLightingBank;
+    public DrawParamLightingBank DrawParamLightingBank;
+    public MapLimitBank MapLimitBank;
+    public LightAtlasBank LightAtlasBank;
+    public LightProbeBank LightProbeBank;
+    public DolLightmapBank DolLightmapBank;
+    public AssetConfigurationBank AssetConfigurationBank;
+    public BreakDataGenerator BreakDataGenerator;
+
+    /// <summary>
+    /// The maps in focus, with every other loaded map ghosted. Empty if nothing is focused.
+    /// Replaced rather than changed, as maps being loaded on another thread read this.
+    /// </summary>
+    public HashSet<MapContainer> FocusedMaps = new();
 
     public MapData(ProjectEntry project)
     {
@@ -59,12 +83,36 @@ public class MapData : IDisposable
 
         if (!primaryBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the Primary Bank.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Primary_Bank_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the Primary Bank.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_Primary_Bank_PASS"));
         }
+
+        // Sidecar banks read through the primary bank's file system (some during construction),
+        // so they are created once it exists
+        HavokCollisionBank = new HavokCollisionBank(Project);
+        GrassBank = new GrassBank(Project);
+        PrefabAssetBank = new PrefabAssetBank(Project);
+        EdgeBank = new EdgeBank(Project);
+        WallBank = new WallBank(Project);
+        HavokNavmeshBank = new HavokNavmeshBank(Project);
+        NavigationBank = new NavigationBank(Project);
+        NvmBank = new NvmBank(Project);
+        NgpBank = new NgpBank(Project);
+        AutoInvadeBank = new AutoInvadeBank(Project);
+        MultiPlayerWallBank = new MultiPlayerWallBank(Project);
+        FogVolumeBank = new FogVolumeBank(Project);
+        IrradianceVolumeBank = new IrradianceVolumeBank(Project);
+        GparamLightingBank = new GparamLightingBank(Project);
+        DrawParamLightingBank = new DrawParamLightingBank(Project);
+        MapLimitBank = new MapLimitBank(Project);
+        LightAtlasBank = new LightAtlasBank(Project);
+        LightProbeBank = new LightProbeBank(Project);
+        DolLightmapBank = new DolLightmapBank(Project);
+        AssetConfigurationBank = new AssetConfigurationBank(Project);
+        BreakDataGenerator = new BreakDataGenerator(Project);
 
         // Vanilla Bank
         Task<bool> vanillaBankTask = VanillaBank.Setup();
@@ -72,11 +120,11 @@ public class MapData : IDisposable
 
         if (!vanillaBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the Vanilla Bank.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Vanilla_Bank_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the Vanilla Bank.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_Vanilla_Bank_PASS"));
         }
 
         // META
@@ -87,11 +135,11 @@ public class MapData : IDisposable
 
         if (!metaTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the MSB meta.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Meta_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the MSB meta.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Meta_PASS"));
         }
 
         // Map Object Names
@@ -100,24 +148,11 @@ public class MapData : IDisposable
 
         if (!mapObjNamesTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the Map Object Name lists.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Map_Object_Names_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the the Map Object Name lists.");
-        }
-
-        // Map Object Selections
-        Task<bool> mapObjSelectionTask = SetupMapObjectSelections();
-        bool mapObjSelectionTaskResult = await mapObjSelectionTask;
-
-        if (!mapObjSelectionTaskResult)
-        {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the Map Object Selection lists.");
-        }
-        else
-        {
-            Smithbox.Log(this, $"[Map Editor] Setup the the Map Object Selection lists.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Map_Object_Names_PASS"));
         }
 
         // Asset Masks
@@ -126,11 +161,11 @@ public class MapData : IDisposable
 
         if (!assetMaskTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup MSB asset masks.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Asset_Masks_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the MSB asset masks.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Asset_Masks_PASS"));
         }
 
         // Spawn States
@@ -139,11 +174,50 @@ public class MapData : IDisposable
 
         if (!spawnStatesTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup the Spawn States annotations.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Spawn_States_FAIL"));
         }
         else
         {
-            Smithbox.Log(this, $"[Map Editor] Setup the the Spawn States annotations.");
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Spawn_States_PASS"));
+        }
+
+        // Speed Tree List
+        Task<bool> speedTreeListTask = SetupSpeedTreeList();
+        bool speedTreeListTaskResult = await speedTreeListTask;
+
+        if (!speedTreeListTaskResult)
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Speed_Tree_List_FAIL"));
+        }
+        else
+        {
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Speed_Tree_List_PASS"));
+        }
+
+        // Grass List
+        Task<bool> grassListTask = SetupGrassList();
+        bool grassListTaskResult = await grassListTask;
+
+        if (!grassListTaskResult)
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Grass_List_FAIL"));
+        }
+        else
+        {
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Grass_List_PASS"));
+        }
+
+        // Map Object Selections
+        Task<bool> mapGroupsTask = SetupMapGroupsList();
+        bool mapGroupsTaskResult = await mapGroupsTask;
+
+        if (!mapGroupsTaskResult)
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_MSB_Map_Groups_FAIL"));
+        }
+        else
+        {
+            Smithbox.Log(this, LOC.Get("MAP_Data_Setup_MSB_Map_Groups_PASS"));
         }
 
         return primaryBankTaskResult && vanillaBankTaskResult;
@@ -151,7 +225,11 @@ public class MapData : IDisposable
 
     public async Task<bool> SetupAuxBank(ProjectEntry targetProject, bool reloadProject)
     {
-        await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.MapEditorOnly, reloadProject);
+        if (!await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.MapEditorOnly, reloadProject))
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Aux_Bank_FAIL", targetProject.Descriptor.ProjectName));
+            return false;
+        }
 
         var newAuxBank = new MapBank(targetProject.Descriptor.ProjectName, Project, targetProject.VFS.FS);
 
@@ -160,7 +238,7 @@ public class MapData : IDisposable
 
         if (!auxBankTaskResult)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to setup Aux MSB Bank for {targetProject.Descriptor.ProjectName}.");
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Aux_Bank_FAIL", targetProject.Descriptor.ProjectName));
             return false;
         }
 
@@ -173,7 +251,7 @@ public class MapData : IDisposable
             AuxBanks.Add(targetProject.Descriptor.ProjectName, newAuxBank);
         }
 
-        Smithbox.LogError(this, $"[Map Editor] Setup Aux MSB Bank for {targetProject.Descriptor.ProjectName}.");
+        Smithbox.Log(this, LOC.Get("MAP_Data_Setup_Aux_Bank_PASS", targetProject.Descriptor.ProjectName));
 
         return true;
     }
@@ -213,112 +291,12 @@ public class MapData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to load {file} for Map Object Name lists.", e);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Map_Object_Name_Lists_FAIL", file), e);
                 }
             }
         }
 
         return true;
-    }
-
-    public async Task<bool> SetupMapObjectSelections()
-    {
-        await Task.Yield();
-
-        MapObjectSelections = new();
-
-        // Information
-        var projectFolder = Path.Combine(
-            Project.Descriptor.ProjectPath,
-            ".smithbox",
-            "MSB",
-            "Entity Selections");
-
-        var projectFile = Path.Combine(
-            projectFolder,
-            "Selection Groups.json");
-
-        if (File.Exists(projectFile))
-        {
-            try
-            {
-                var filestring = await File.ReadAllTextAsync(projectFile);
-
-                try
-                {
-                    MapObjectSelections = JsonSerializer.Deserialize(filestring, MapEditorJsonSerializerContext.Default.EntitySelectionGroupList);
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to deserialize the Map Object Selections: {projectFile}", e);
-                }
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this, $"[Map Editor] Failed to read the Map Object Selections: {projectFile}", e);
-            }
-        }
-        else
-        {
-            if (!Directory.Exists(projectFolder))
-            {
-                Directory.CreateDirectory(projectFolder);
-            }
-
-            string template = "{ \"Resources\": [ ] }";
-            try
-            {
-                var fs = new FileStream(projectFile, FileMode.Create);
-                var data = Encoding.ASCII.GetBytes(template);
-                fs.Write(data, 0, data.Length);
-                fs.Flush();
-                fs.Dispose();
-            }
-            catch (Exception ex)
-            {
-                Smithbox.Log(this, $"Failed to write Map Entity Selection Groups: {projectFile}\n{ex}");
-            }
-        }
-
-        if (MapObjectSelections.Resources == null)
-        {
-            MapObjectSelections.Resources = new();
-        }
-
-        return true;
-    }
-
-    public void SaveMapObjectSelections()
-    {
-        var projectFolder = Path.Combine(
-            Project.Descriptor.ProjectPath,
-            ".smithbox",
-            "MSB",
-            "Entity Selections");
-
-        if (!Directory.Exists(projectFolder))
-        {
-            Directory.CreateDirectory(projectFolder);
-        }
-
-        var projectFile = Path.Combine(
-            projectFolder,
-            "Selection Groups.json");
-
-        string jsonString = JsonSerializer.Serialize(MapObjectSelections, MapEditorJsonSerializerContext.Default.EntitySelectionGroupList);
-
-        try
-        {
-            var fs = new FileStream(projectFile, FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
-        }
-        catch (Exception ex)
-        {
-            Smithbox.LogError(this, $"Failed to save map object selections: {projectFile}", ex);
-        }
     }
 
     public async Task<bool> SetupSpawnStates()
@@ -334,7 +312,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(projectFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpawnStateEntry);
@@ -346,7 +324,8 @@ public class MapData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to deserialize spawn state entry: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this, 
+                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Spawn_States", file), e);
                 }
             }
         }
@@ -357,7 +336,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpawnStateEntry);
@@ -369,7 +348,8 @@ public class MapData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to deserialize spawn state entry: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this,
+                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Spawn_States", file), e);
                 }
             }
         }
@@ -390,7 +370,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(projectFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
@@ -402,7 +382,8 @@ public class MapData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to deserialize asset mask entry: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this,
+                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Asset_Entry", file), e);
                 }
             }
         }
@@ -413,7 +394,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
@@ -425,7 +406,8 @@ public class MapData : IDisposable
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this, $"[Map Editor] Failed to deserialize asset mask entry: {file}", LogPriority.High, e);
+                    Smithbox.LogError(this,
+                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Asset_Entry", file), e);
                 }
             }
         }
@@ -455,17 +437,16 @@ public class MapData : IDisposable
 
     public void UpdateMapObjectName(string mapID, string mapObjectKey, string mapObjectName)
     {
-        var srcDir = Path.Combine(ParamDebugTools.ProjectFolder,
-            "src", "Smithbox.Data", "Assets", "MSB",
-            ProjectUtils.GetGameDirectory(Project), "Map Object Names");
-
         var projDir = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox", "Project", "Map Object Names");
 
         var targetDir = projDir;
 
-        if(CFG.Current.Developer_Enable_Tools)
+        // Developer tools write the bundled names in the Smithbox checkout instead (the project's when cancelled)
+        if (CFG.Current.Developer.Developer_Enable_Tools && ParamDebugTools.PickSmithboxRepo() is { } repo)
         {
-            targetDir = srcDir;
+            targetDir = Path.Combine(repo,
+                "src", "Smithbox.Data", "Assets", "MSB",
+                ProjectUtils.GetGameDirectory(Project), "Map Object Names");
         }
 
         if(!Directory.Exists(targetDir))
@@ -528,9 +509,123 @@ public class MapData : IDisposable
 
                 var jsonString = JsonSerializer.Serialize(mapEntry, typeof(MapObjectNameMapEntry), options);
 
-                File.WriteAllText(targetFile, jsonString);
+                StudioCore.Application.ConfigFiles.Write(targetFile, jsonString);
             }
         }
+    }
+
+    public async Task<bool> SetupSpeedTreeList()
+    {
+        await Task.Yield();
+
+        SpeedTreeList = new();
+
+        var sourcePath = Path.Join(AppContext.BaseDirectory, "Assets", "MSB", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "SpeedTreeAssets.json");
+
+        if (File.Exists(sourcePath))
+        {
+            var file = await File.ReadAllTextAsync(sourcePath);
+            try
+            {
+                var speedTreeList = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpeedTreeList);
+
+                SpeedTreeList = speedTreeList;
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("MAP_Data_Setup_Failed_Deserialize_Speed_Tree_List", file), e);
+            }
+        }
+
+        return true;
+    }
+
+    public async Task<bool> SetupGrassList()
+    {
+        await Task.Yield();
+
+        GrassList = new();
+
+        var sourcePath = Path.Join(AppContext.BaseDirectory, "Assets", "MSB", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "GrassAssets.json");
+
+        if (File.Exists(sourcePath))
+        {
+            var file = await File.ReadAllTextAsync(sourcePath);
+            try
+            {
+                var grassList = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.GrassList);
+
+                GrassList = grassList;
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("MAP_Data_Setup_Failed_Deserialize_Grass_Tree_List", file), e);
+            }
+        }
+
+        return true;
+    }
+
+    public async Task<bool> SetupMapGroupsList()
+    {
+        await Task.Yield();
+
+        MapGroupsList = new();
+
+        // Information
+        var projectFolder = Path.Combine(
+            Project.Descriptor.ProjectPath,
+            ".smithbox",
+            "MSB");
+
+        var projectFile = Path.Combine(
+            projectFolder,
+            "Map Groups.json");
+
+        if (File.Exists(projectFile))
+        {
+            try
+            {
+                var filestring = await File.ReadAllTextAsync(projectFile);
+
+                try
+                {
+                    MapGroupsList = JsonSerializer.Deserialize(filestring, MapEditorJsonSerializerContext.Default.MapGroupsList);
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Failed_Deserialize_Map_Groups", projectFile), e);
+                }
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Failed_Read_Map_Groups", projectFile), e);
+            }
+        }
+        else
+        {
+            if (!Directory.Exists(projectFolder))
+            {
+                Directory.CreateDirectory(projectFolder);
+            }
+
+            var MapGroupsList = new MapGroupsList();
+            string template = JsonSerializer.Serialize(MapGroupsList, MapEditorJsonSerializerContext.Default.MapGroupsList);
+
+            try
+            {
+                // Temp file + move; the stream is never left open if the write fails
+                StudioCore.Application.ConfigFiles.Write(projectFile, template);
+            }
+            catch (Exception ex)
+            {
+                Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Failed_Write_Map_Groups", projectFile), ex);
+            }
+        }
+
+        return true;
     }
 
     #region Dispose
@@ -552,11 +647,12 @@ public class MapData : IDisposable
 
         Meta = null;
 
-        MapObjectSelections = null;
+        MapGroupsList = null;
         MapObjectNameLists = null;
 
         AssetMasks = null;
         SpawnStates = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }

@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
@@ -29,30 +29,20 @@ public class TextFileList
     /// </summary>
     public void Display(float width, float height)
     {
-        GUI.SimpleHeader(
+        GUI.TitleHeader(
             LOC.Get("TEXT_FileList_Header_Files"),
             LOC.Get("TEXT_FileList_Header_Files_TT"));
 
-        var searchHeight = new Vector2(0, 36) * DPI.UIScale();
-        ImGui.BeginChild($"textEditor_FileList_Header", searchHeight, ImGuiChildFlags.Borders);
+        ImGui.BeginChild($"textEditor_FileList_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        EditorFilters.DisplayListFilter("textEditor_FmgList",
-            ref FmgListFilter, ref ExactFmgListFilter);
-
-        // Toggle Display Mode
+        CogMenu();
         ImGui.SameLine();
 
-        if (ImGui.Button($"{Icons.Bars}##toggleDisplayMode"))
-        {
-            CFG.Current.TextEditor_Text_File_List_Grouped_Display = !CFG.Current.TextEditor_Text_File_List_Grouped_Display;
-        }
+        EditorFilters.DisplaySearchbar("textEditor_FmgList",
+            ref FmgListFilter, ref ExactFmgListFilter);
 
-        var displayMode = LOC.Get("TEXT_FileList_Toggle_Grouped_Display");
-        if (!CFG.Current.TextEditor_Text_File_List_Grouped_Display)
-            displayMode = LOC.Get("TEXT_FileList_Toggle_Individual_Display");
-
-        GUI.Tooltip(
-            LOC.Get("TEXT_FileList_Toggle_Display_Type_TT", displayMode));
+        ImGui.SameLine();
+        QuickActionBar();
 
         ImGui.EndChild();
 
@@ -61,6 +51,39 @@ public class TextFileList
         DisplayFmgList();
 
         ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textFileCogMenu"))
+            return;
+
+        TextCogMenu.FilterModifiedItem(ref FmgListFilter);
+
+        ImGui.Separator();
+
+        TextCogMenu.NameDisplayMenu(ref CFG.Current.TextEditor.TextEditor_Text_File_List_Display_Community_Names);
+
+        // File List
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_File_List")}##fileListMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_File_List_Grouped_Display")}##groupedDisplayToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_File_List_Grouped_Display_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_File_List_Display_ID")}##displayIdToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_File_List_Display_ID);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_File_List_Display_ID_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        TextCogMenu.FilterModifiedButton("textFileList", ref FmgListFilter);
     }
 
     public void DisplayFmgList()
@@ -85,7 +108,7 @@ public class TextFileList
     public void DisplayFmgListEntries()
     {
         // If not in Simple mode, display all FMG files fully
-        if (!CFG.Current.TextEditor_Text_File_List_Grouped_Display)
+        if (!CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display)
         {
             var info = View.Selection.SelectedContainerWrapper;
 
@@ -249,8 +272,10 @@ public class TextFileList
 
                         if (TextUtils.IsSimpleFmg(displayGroup) && dlcGroup == "")
                         {
-                            HandleFmgView(fmgInfo);
-                            if (Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
+                            // Only attach the tooltip to a row that was drawn; a filtered-out
+                            // row would otherwise put it on the previous item
+                            var drawn = HandleFmgView(fmgInfo);
+                            if (drawn && Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
                             {
                                 GUI.Tooltip(LOC.Get("TEXT_FileList_Base_Priority_TT"));
                             }
@@ -273,8 +298,10 @@ public class TextFileList
 
                         if (TextUtils.IsSimpleFmg(displayGroup) && dlcGroup == "DLC 1")
                         {
-                            HandleFmgView(fmgInfo);
-                            if (Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
+                            // Only attach the tooltip to a row that was drawn; a filtered-out
+                            // row would otherwise put it on the previous item
+                            var drawn = HandleFmgView(fmgInfo);
+                            if (drawn && Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
                             {
                                 GUI.Tooltip(LOC.Get("TEXT_FileList_DLC1_Priority_TT"));
                             }
@@ -297,8 +324,10 @@ public class TextFileList
 
                         if (TextUtils.IsSimpleFmg(displayGroup) && dlcGroup == "DLC 2")
                         {
-                            HandleFmgView(fmgInfo);
-                            if (Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
+                            // Only attach the tooltip to a row that was drawn; a filtered-out
+                            // row would otherwise put it on the previous item
+                            var drawn = HandleFmgView(fmgInfo);
+                            if (drawn && Project.Descriptor.ProjectType is ProjectType.DS3 or ProjectType.ER)
                             {
                                 GUI.Tooltip(LOC.Get("TEXT_FileList_DLC2_Priority_TT"));
                             }
@@ -309,7 +338,8 @@ public class TextFileList
         }
     }
 
-    private void HandleFmgView(TextFmgWrapper info)
+    /// <returns>True if the row was drawn (it matched the filter).</returns>
+    private bool HandleFmgView(TextFmgWrapper info)
     {
         var id = info.ID;
         var fmgName = info.Name;
@@ -317,30 +347,50 @@ public class TextFileList
         var dlcGroupingName = TextUtils.GetFmgDlcGrouping(Project, View.Selection.SelectedContainerWrapper, id, fmgName);
 
         var isMatch = EditorFilters.IsMatch(
-            FmgListFilter, fmgName, ExactFmgListFilter, displayName, false, false, id.ToString());
+            FmgListFilter, fmgName, ExactFmgListFilter,
+            () => View.DifferenceManager.FmgStatus(View.Selection.SelectedContainerWrapper, info),
+            displayName, false, false, id.ToString());
 
         if (isMatch)
         {
             var selectableName = $"{displayName}";
 
-            if (!CFG.Current.TextEditor_Text_File_List_Display_Community_Names)
+            if (!CFG.Current.TextEditor.TextEditor_Text_File_List_Display_Community_Names)
             {
                 selectableName = $"{fmgName}";
             }
 
-            if (CFG.Current.TextEditor_Text_File_List_Display_ID)
+            if (CFG.Current.TextEditor.TextEditor_Text_File_List_Display_ID)
             {
                 selectableName = $"[{id}] {selectableName}";
             }
 
             // Only show DLC markers in non Simple mode
-            if(!CFG.Current.TextEditor_Text_File_List_Grouped_Display && dlcGroupingName != "")
+            if(!CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display && dlcGroupingName != "")
             {
                 selectableName = $"{selectableName} [{dlcGroupingName}]";
             }
 
+            // Mark files with unsaved changes
+            var labelName = selectableName;
+
+            if (info.IsDirty)
+            {
+                labelName = $"{labelName}*";
+            }
+
+            // Modified / added against the game's FMG of the same ID
+            var status = View.DifferenceManager.FmgStatus(View.Selection.SelectedContainerWrapper, info);
+            var coloured = VanillaMarkers.PushColour(status);
+
             // Script row
-            if (ImGui.Selectable($"{selectableName}##{id}{selectableName}", id == View.Selection.SelectedFmgKey))
+            var clicked = ImGui.Selectable($"{labelName}##{id}{selectableName}", View.Selection.SelectedFmgWrapper == info);
+
+            VanillaMarkers.PopColour(coloured);
+            if (coloured)
+                VanillaMarkers.Tooltip(status);
+
+            if (clicked)
             {
                 View.Selection.SelectFmg(info);
             }
@@ -361,20 +411,26 @@ public class TextFileList
             }
 
             // Only apply to selection
-            if (View.Selection.SelectedFmgKey != -1)
+            // Compare wrappers, not IDs: loose DS2 FMGs all have ID -1, the same value as
+            // 'nothing selected', so they never got a context menu.
+            if (View.Selection.SelectedFmgWrapper != null)
             {
-                if (View.Selection.SelectedFmgKey == id)
+                if (View.Selection.SelectedFmgWrapper == info)
                 {
                     ContextMenu(info);
                 }
 
-                if (View.Selection.FocusFmgSelection && View.Selection.SelectedFmgKey == id)
+                if (View.Selection.FocusFmgSelection && View.Selection.SelectedFmgWrapper == info)
                 {
                     View.Selection.FocusFmgSelection = false;
                     ImGui.SetScrollHereY();
                 }
             }
+
+            return true;
         }
+
+        return false;
     }
 
     public void ContextMenu(TextFmgWrapper fmgInfo)
@@ -396,7 +452,7 @@ public class TextFileList
                 ImGui.EndMenu();
             }
 
-            // TODO: with grouped FMGs, this will only sync the header FMG, not the associated sub-FMGs, should be fixed.
+            // Syncs this FMG and, with grouping on, its associated title/summary/description/effect FMGs
             View.ToolView.LanguageSyncTool.DisplaySyncOptions(View.Selection.SelectedFmgKey);
 
             View.FmgImporter.TextFileDropdownOptions();

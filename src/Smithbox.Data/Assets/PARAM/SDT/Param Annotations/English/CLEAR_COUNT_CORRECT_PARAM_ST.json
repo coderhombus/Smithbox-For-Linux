@@ -6,187 +6,187 @@
   "Fields": [
     {
       "Field": "MaxHpRate",
-      "Name": "",
+      "Name": "Max HP Multiplier",
       "Description": "Multiplier for maximum Hp"
     },
     {
       "Field": "MaxMpRate",
-      "Name": "",
+      "Name": "Max FP Multiplier",
       "Description": "Multiplier for maximum Mp/Fp"
     },
     {
       "Field": "MaxStaminaRate",
-      "Name": "",
+      "Name": "Max Stamina Multiplier",
       "Description": "Multiplier for maximum Posture"
     },
     {
       "Field": "PhysicsAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Physical",
       "Description": "Multiplier for Physical damage"
     },
     {
       "Field": "SlashAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Slash",
       "Description": "Multiplier for Slash damage"
     },
     {
       "Field": "LightHitAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Light Hit",
       "Description": "Multiplier for Light Hit damage"
     },
     {
       "Field": "ThrustAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Pierce",
       "Description": "Multiplier for Thrust damage"
     },
     {
       "Field": "NeturalAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Standard",
       "Description": "Multiplier for Neutral damage"
     },
     {
       "Field": "MagicAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Magic",
       "Description": "Multiplier for Magic damage"
     },
     {
       "Field": "FireAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Fire",
       "Description": "Multiplier for Fire damage"
     },
     {
       "Field": "ThunderAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Lightning",
       "Description": "Multiplier for Lightning damage"
     },
     {
       "Field": "DarkAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Dark",
       "Description": "Multiplier for Dark damage"
     },
     {
       "Field": "PhysicsDefenseRate",
-      "Name": "",
-      "Description": "Multiplier for Physical defense"
+      "Name": "Defence Multiplier: Physical",
+      "Description": "Multiplies the physical defence rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "MagicDefenseRate",
-      "Name": "",
-      "Description": "Multiplier for Magic defense"
+      "Name": "Defence Multiplier: Magic",
+      "Description": "Multiplies the magic defence rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "FireDefenseRate",
-      "Name": "",
-      "Description": "Multiplier for Fire defense"
+      "Name": "Defence Multiplier: Fire",
+      "Description": "Multiplies the fire defence rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "ThunderDefenseRate",
-      "Name": "",
-      "Description": "Multiplier for Lightning defense"
+      "Name": "Defence Multiplier: Lightning",
+      "Description": "Multiplies the lightning defence rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "DarkDefenseRate",
-      "Name": "",
-      "Description": "Multiplier for Dark defense"
+      "Name": "Defence Multiplier: Dark",
+      "Description": "Multiplies the dark defence rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "StaminaAttackRate",
-      "Name": "",
+      "Name": "Stamina Attack Multiplier",
       "Description": "Multiplier for Posture damage"
     },
     {
       "Field": "SoulRate",
-      "Name": "",
-      "Description": "Multiplier for Souls dropped when killed"
+      "Name": "Held Sen Multiplier",
+      "Description": "Multiplier for the Sen enemies hold (dropped when killed)."
     },
     {
       "Field": "PoisionResistRate",
-      "Name": "",
+      "Name": "Resistance Multiplier: Poison",
       "Description": "Multiplier for Posion resistance"
     },
     {
       "Field": "DeseaseResistRate",
-      "Name": "",
-      "Description": "Multiplier for Terror resistance"
+      "Name": "Resistance Multiplier: Terror",
+      "Description": "Multiplier for the change in Terror resistance."
     },
     {
       "Field": "BloodResistRate",
-      "Name": "",
+      "Name": "Resistance Multiplier: Blood Loss",
       "Description": "Multiplier for Burn resistance"
     },
     {
       "Field": "CurseResistRate",
-      "Name": "",
+      "Name": "Resistance Multiplier: Death Blight",
       "Description": "Multiplier for Enfeeble resistance"
     },
     {
       "Field": "FreezeResistRate",
-      "Name": "",
+      "Name": "Resistance Multiplier: Frostbite",
       "Description": "Multiplier for Shock resistance"
     },
     {
       "Field": "BloodDamageRate",
-      "Name": "",
+      "Name": "Ailment Damage Multiplier: Blood Loss",
       "Description": "Multiplier for Burn damage"
     },
     {
       "Field": "SuperArmorDamageRate",
-      "Name": "",
+      "Name": "Poise Damage Multiplier",
       "Description": "Multiplier for Super Armor damage taken"
     },
     {
       "Field": "FreezeDamageRate",
-      "Name": "",
+      "Name": "Ailment Damage Multiplier: Frostbite",
       "Description": "Multiplier for Shock damage"
     },
     {
       "Field": "NinsatsuAttackRate",
-      "Name": "",
-      "Description": "Multiplier for Ninsatsu damage"
+      "Name": "Attack Multiplier: Deathblow",
+      "Description": "Multiplier for Deathblow damage."
     },
     {
       "Field": "HeavyHitAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Heavy Hit",
       "Description": "Multiplier for Heavy Hit damage"
     },
     {
       "Field": "AntiGroundAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Anti-Ground",
       "Description": "Multiplier for Anti Ground damage"
     },
     {
       "Field": "AntiAirAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Anti-Air",
       "Description": "Multiplier for Anti Air damage"
     },
     {
       "Field": "LightShootAttackRate",
-      "Name": "",
-      "Description": "Multiplier for Light Shoot damage"
+      "Name": "Attack Multiplier: Light Shot",
+      "Description": "Multiplier for Light Shot damage."
     },
     {
       "Field": "AttriAAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Attribute A",
       "Description": "Multiplier for Attribute A damage"
     },
     {
       "Field": "AttriBAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Attribute B",
       "Description": "Multiplier for Attribute B damage"
     },
     {
       "Field": "AttriCAttackRate",
-      "Name": "",
+      "Name": "Attack Multiplier: Attribute C",
       "Description": "Multiplier for Attribute C damage"
     },
     {
       "Field": "SkillPointRate",
-      "Name": "",
-      "Description": "Multiplier for XP dropped when killed"
+      "Name": "Skill Experience Multiplier",
+      "Description": "Multiplier for the skill experience enemies hold (given when killed)."
     },
     {
       "Field": "StaminaRevoverSpeedRate",
-      "Name": "",
+      "Name": "Posture Recovery Speed Multiplier",
       "Description": "Multiplier for Posture recover speed"
     },
     {

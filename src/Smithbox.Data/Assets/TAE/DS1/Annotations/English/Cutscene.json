@@ -1,0 +1,917 @@
+{
+  "Events": [
+    {
+      "ID": 0,
+      "Event": "FadeScreenInFromColor",
+      "Fields": [
+        {
+          "Field": "Red",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Green",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Blue",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 1,
+      "Event": "FadeScreenOutToColor",
+      "Fields": [
+        {
+          "Field": "Red",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Green",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Blue",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 20,
+      "Event": "Remo20",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 24,
+      "Event": "Remo24",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 96,
+      "Event": "SpawnOneShotFFX",
+      "Fields": [
+        {
+          "Field": "FFXID",
+          "Name": "",
+          "Description": "The ID of the visual effect."
+        },
+        {
+          "Field": "DummyPolyID",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "SlotID",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 102,
+      "Event": "Remo102",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 128,
+      "Event": "PlaySound_Remo",
+      "Fields": [
+        {
+          "Field": "SoundType",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "SoundID",
+          "Name": "",
+          "Description": "The ID of the sound. Its SoundType decides which bank it comes from."
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 130,
+      "Event": "PlaySound_Remo_PlayerVoice",
+      "Fields": [
+        {
+          "Field": "SoundType",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "SoundID",
+          "Name": "",
+          "Description": "The ID of the sound. Its SoundType decides which bank it comes from."
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 160,
+      "Event": "RemoSetOpacityKeyframe",
+      "Fields": [
+        {
+          "Field": "OpacityByteAtEventStart",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "OpacityByteAtEventEnd",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 161,
+      "Event": "Remo161",
+      "Fields": []
+    },
+    {
+      "ID": 162,
+      "Event": "Remo162",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 176,
+      "Event": "Remo176",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk06",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0A",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk10",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk14",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk18",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk1C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 180,
+      "Event": "Remo180",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 183,
+      "Event": "Remo183",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 196,
+      "Event": "Remo196",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 197,
+      "Event": "Remo197",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 198,
+      "Event": "Remo198",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 199,
+      "Event": "Remo199",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 200,
+      "Event": "Remo200",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 208,
+      "Event": "Remo208",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk06",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0A",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0E",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk10",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk12",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk14",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk16",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk18",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk1C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 209,
+      "Event": "Remo209",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk10",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk14",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk18",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk1C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 210,
+      "Event": "Remo210",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk06",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0A",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk10",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk14",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk18",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk1C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 217,
+      "Event": "Remo217",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 219,
+      "Event": "Remo219",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 224,
+      "Event": "Remo224",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 225,
+      "Event": "Remo225",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 232,
+      "Event": "Remo232",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 233,
+      "Event": "Remo233",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    },
+    {
+      "ID": 234,
+      "Event": "Remo234",
+      "Fields": [
+        {
+          "Field": "Unk00",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk02",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk04",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk08",
+          "Name": "",
+          "Description": ""
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "",
+          "Description": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7757 @@
+{
+  "Name": "SpEffectVfxParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "For Testing"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Flame"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Poison_Activation"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "Leech"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "Corrosion"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "Plague_Activation"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "Bleed_Activation"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "Concealment"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "Gravity User"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "Status Ailment Recovery [Poison]"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "Status Ailment Recovery [Plague]"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "Status Ailment Recovery [Bleed]"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "Status Ailment Recovery [All-Purpose]"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "Soul Steal"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "Zoom"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "Warp"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "Demon\u0027s Souls"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "Black Ghost Banished"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "Strong Ghost"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "White Hope"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "Black Hope"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "Black Ghost Mode"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "Resuscitation"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "Magic Use Prohibited"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "Miracle Motion Extended"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "Whetstone"
+      ]
+    },
+    {
+      "ID": 27,
+      "Entries": [
+        "Suspended Animation Revival"
+      ]
+    },
+    {
+      "ID": 28,
+      "Entries": [
+        "Weapon Upgrade"
+      ]
+    },
+    {
+      "ID": 29,
+      "Entries": [
+        "Defense Shield"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "Thread-Covered"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "[System] Ghost Param Change"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "Paralysis"
+      ]
+    },
+    {
+      "ID": 33,
+      "Entries": [
+        "Fly-Swarmed"
+      ]
+    },
+    {
+      "ID": 34,
+      "Entries": [
+        "[GR Prototype] Slime Freeze"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "Flame Monster_Phase 2"
+      ]
+    },
+    {
+      "ID": 36,
+      "Entries": [
+        "Flame Monster_Phase 3"
+      ]
+    },
+    {
+      "ID": 37,
+      "Entries": [
+        "Flame Monster_Phase 4"
+      ]
+    },
+    {
+      "ID": 38,
+      "Entries": [
+        "Auditory Hallucination"
+      ]
+    },
+    {
+      "ID": 39,
+      "Entries": [
+        "Soul Coin"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "Strong Defense Shield"
+      ]
+    },
+    {
+      "ID": 41,
+      "Entries": [
+        "Fire Resistance Shield"
+      ]
+    },
+    {
+      "ID": 42,
+      "Entries": [
+        "HP Recovering State"
+      ]
+    },
+    {
+      "ID": 43,
+      "Entries": [
+        "Forced Ghostification Phase 1"
+      ]
+    },
+    {
+      "ID": 44,
+      "Entries": [
+        "Forced Ghostification Phase 2"
+      ]
+    },
+    {
+      "ID": 45,
+      "Entries": [
+        "Forced Ghostification Phase 3"
+      ]
+    },
+    {
+      "ID": 46,
+      "Entries": [
+        "Pheromone"
+      ]
+    },
+    {
+      "ID": 47,
+      "Entries": [
+        "Cat Landing"
+      ]
+    },
+    {
+      "ID": 48,
+      "Entries": [
+        "Pinch Attack Power Up"
+      ]
+    },
+    {
+      "ID": 49,
+      "Entries": [
+        "Pinch Defense Up"
+      ]
+    },
+    {
+      "ID": 50,
+      "Entries": [
+        "Regenerate"
+      ]
+    },
+    {
+      "ID": 51,
+      "Entries": [
+        "Torch"
+      ]
+    },
+    {
+      "ID": 52,
+      "Entries": [
+        "Weak Regenerate"
+      ]
+    },
+    {
+      "ID": 53,
+      "Entries": [
+        "Weak Ghost Camouflage"
+      ]
+    },
+    {
+      "ID": 54,
+      "Entries": [
+        "Weak Concealment"
+      ]
+    },
+    {
+      "ID": 55,
+      "Entries": [
+        "Hint Blood Message"
+      ]
+    },
+    {
+      "ID": 56,
+      "Entries": [
+        "Leech Legs"
+      ]
+    },
+    {
+      "ID": 57,
+      "Entries": [
+        "Yellow Robe"
+      ]
+    },
+    {
+      "ID": 58,
+      "Entries": [
+        "Point Light"
+      ]
+    },
+    {
+      "ID": 59,
+      "Entries": [
+        "Blood Message Rating"
+      ]
+    },
+    {
+      "ID": 60,
+      "Entries": [
+        "Weapon Upgrade [Medium]"
+      ]
+    },
+    {
+      "ID": 61,
+      "Entries": [
+        "Blessed Grease\u002BGold Tree Resin\u002BQuick Gold Grease_Weapon Holy Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 62,
+      "Entries": [
+        "Fire Grease\u002BQuick Fire Grease_Fire Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 63,
+      "Entries": [
+        "Fire Enhancement [Large]"
+      ]
+    },
+    {
+      "ID": 64,
+      "Entries": [
+        "Magic Grease\u002BQuick Magic Grease_Magic Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 65,
+      "Entries": [
+        "Chimera Enhancement"
+      ]
+    },
+    {
+      "ID": 66,
+      "Entries": [
+        "Item Drop Correction"
+      ]
+    },
+    {
+      "ID": 67,
+      "Entries": [
+        "FP Regenerate"
+      ]
+    },
+    {
+      "ID": 68,
+      "Entries": [
+        "Weak MP Regenerate"
+      ]
+    },
+    {
+      "ID": 69,
+      "Entries": [
+        "Revive on Death"
+      ]
+    },
+    {
+      "ID": 70,
+      "Entries": [
+        "Poison Resistance UP"
+      ]
+    },
+    {
+      "ID": 71,
+      "Entries": [
+        "Magic Power UP"
+      ]
+    },
+    {
+      "ID": 72,
+      "Entries": [
+        "Magic Defense UP"
+      ]
+    },
+    {
+      "ID": 73,
+      "Entries": [
+        "Bleed Resistance UP"
+      ]
+    },
+    {
+      "ID": 74,
+      "Entries": [
+        "Plague Resistance UP"
+      ]
+    },
+    {
+      "ID": 75,
+      "Entries": [
+        "Stamina Recovery UP"
+      ]
+    },
+    {
+      "ID": 76,
+      "Entries": [
+        "Soul Acquisition UP"
+      ]
+    },
+    {
+      "ID": 77,
+      "Entries": [
+        "Fire Resistance UP"
+      ]
+    },
+    {
+      "ID": 78,
+      "Entries": [
+        "King\u0027s Shield Stage 1 Left Foot"
+      ]
+    },
+    {
+      "ID": 79,
+      "Entries": [
+        "King\u0027s Shield Stage 2 Left Foot"
+      ]
+    },
+    {
+      "ID": 80,
+      "Entries": [
+        "King\u0027s Shield Stage 3 Left Foot"
+      ]
+    },
+    {
+      "ID": 91,
+      "Entries": [
+        "King\u0027s Shield Stage 1 Right Foot"
+      ]
+    },
+    {
+      "ID": 92,
+      "Entries": [
+        "King\u0027s Shield Stage 2 Right Foot"
+      ]
+    },
+    {
+      "ID": 93,
+      "Entries": [
+        "King\u0027s Shield Stage 3 Right Foot"
+      ]
+    },
+    {
+      "ID": 94,
+      "Entries": [
+        "Judicator Belly Bleed"
+      ]
+    },
+    {
+      "ID": 95,
+      "Entries": [
+        "Mimicry"
+      ]
+    },
+    {
+      "ID": 96,
+      "Entries": [
+        "[SP] Transformation"
+      ]
+    },
+    {
+      "ID": 97,
+      "Entries": [
+        "Gas Man"
+      ]
+    },
+    {
+      "ID": 98,
+      "Entries": [
+        "Detection"
+      ]
+    },
+    {
+      "ID": 99,
+      "Entries": [
+        "Waiting for Co-op"
+      ]
+    },
+    {
+      "ID": 100,
+      "Entries": [
+        "Cooperation"
+      ]
+    },
+    {
+      "ID": 101,
+      "Entries": [
+        "Cooperation Send"
+      ]
+    },
+    {
+      "ID": 102,
+      "Entries": [
+        "Gravity"
+      ]
+    },
+    {
+      "ID": 103,
+      "Entries": [
+        "Evil Eye"
+      ]
+    },
+    {
+      "ID": 104,
+      "Entries": [
+        "State Release [Waiting for Co-op]"
+      ]
+    },
+    {
+      "ID": 105,
+      "Entries": [
+        "Effect Lv1"
+      ]
+    },
+    {
+      "ID": 106,
+      "Entries": [
+        "Effect Lv2"
+      ]
+    },
+    {
+      "ID": 107,
+      "Entries": [
+        "Effect Lv3"
+      ]
+    },
+    {
+      "ID": 108,
+      "Entries": [
+        "Evil Eye Lv1"
+      ]
+    },
+    {
+      "ID": 109,
+      "Entries": [
+        "Evil Eye Lv2"
+      ]
+    },
+    {
+      "ID": 110,
+      "Entries": [
+        "Counter"
+      ]
+    },
+    {
+      "ID": 111,
+      "Entries": [
+        "Egg Planting Standby"
+      ]
+    },
+    {
+      "ID": 112,
+      "Entries": [
+        "Egg Planting"
+      ]
+    },
+    {
+      "ID": 113,
+      "Entries": [
+        "Egg Head Standby"
+      ]
+    },
+    {
+      "ID": 114,
+      "Entries": [
+        "Egg Head"
+      ]
+    },
+    {
+      "ID": 115,
+      "Entries": [
+        "Ultra-Light Movement"
+      ]
+    },
+    {
+      "ID": 116,
+      "Entries": [
+        "Curse"
+      ]
+    },
+    {
+      "ID": 117,
+      "Entries": [
+        "Petrified"
+      ]
+    },
+    {
+      "ID": 118,
+      "Entries": [
+        "Curse Removal"
+      ]
+    },
+    {
+      "ID": 119,
+      "Entries": [
+        "Humanity Damage"
+      ]
+    },
+    {
+      "ID": 120,
+      "Entries": [
+        "Damage Animation Change_SA Only"
+      ]
+    },
+    {
+      "ID": 121,
+      "Entries": [
+        "Damage Animation Change_Additional"
+      ]
+    },
+    {
+      "ID": 122,
+      "Entries": [
+        "Underwater Behavior"
+      ]
+    },
+    {
+      "ID": 123,
+      "Entries": [
+        "Weapon Head"
+      ]
+    },
+    {
+      "ID": 124,
+      "Entries": [
+        "Weapon Torso"
+      ]
+    },
+    {
+      "ID": 125,
+      "Entries": [
+        "Weapon Hand"
+      ]
+    },
+    {
+      "ID": 126,
+      "Entries": [
+        "Weapon Legs"
+      ]
+    },
+    {
+      "ID": 127,
+      "Entries": [
+        "Sleep"
+      ]
+    },
+    {
+      "ID": 128,
+      "Entries": [
+        "Mimic_Mimicry"
+      ]
+    },
+    {
+      "ID": 129,
+      "Entries": [
+        "Mimic_Mimic Sleep"
+      ]
+    },
+    {
+      "ID": 130,
+      "Entries": [
+        "Mimic_Normal"
+      ]
+    },
+    {
+      "ID": 131,
+      "Entries": [
+        "Mimic_Normal Sleep"
+      ]
+    },
+    {
+      "ID": 132,
+      "Entries": [
+        "Charm"
+      ]
+    },
+    {
+      "ID": 133,
+      "Entries": [
+        "Blood Message Acquisition"
+      ]
+    },
+    {
+      "ID": 134,
+      "Entries": [
+        "Repel Change"
+      ]
+    },
+    {
+      "ID": 135,
+      "Entries": [
+        "Mimic_Normal Sleep Start"
+      ]
+    },
+    {
+      "ID": 136,
+      "Entries": [
+        "Crystallization"
+      ]
+    },
+    {
+      "ID": 137,
+      "Entries": [
+        "Resonance Lv0"
+      ]
+    },
+    {
+      "ID": 138,
+      "Entries": [
+        "Resonance Lv1"
+      ]
+    },
+    {
+      "ID": 139,
+      "Entries": [
+        "Resonance Lv2"
+      ]
+    },
+    {
+      "ID": 140,
+      "Entries": [
+        "Resonance Lv3"
+      ]
+    },
+    {
+      "ID": 141,
+      "Entries": [
+        "Resonance Lv4"
+      ]
+    },
+    {
+      "ID": 142,
+      "Entries": [
+        "Action ID Specification"
+      ]
+    },
+    {
+      "ID": 143,
+      "Entries": [
+        "Enemy_Undying"
+      ]
+    },
+    {
+      "ID": 144,
+      "Entries": [
+        "Enemy_Suspended Animation"
+      ]
+    },
+    {
+      "ID": 145,
+      "Entries": [
+        "Holy Element"
+      ]
+    },
+    {
+      "ID": 146,
+      "Entries": [
+        "Full Body Whetstone"
+      ]
+    },
+    {
+      "ID": 147,
+      "Entries": [
+        "Light Magic"
+      ]
+    },
+    {
+      "ID": 148,
+      "Entries": [
+        "Rescue Request"
+      ]
+    },
+    {
+      "ID": 149,
+      "Entries": [
+        "White Rescue"
+      ]
+    },
+    {
+      "ID": 150,
+      "Entries": [
+        "Black Rescue"
+      ]
+    },
+    {
+      "ID": 151,
+      "Entries": [
+        "Lightning Grease\u002BQuick Lightning Grease_Lightning Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 152,
+      "Entries": [
+        "Poison Grease\u002BQuick Rot Resin_Poison Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 153,
+      "Entries": [
+        "Plague Enhancement"
+      ]
+    },
+    {
+      "ID": 154,
+      "Entries": [
+        "Flask Unusable"
+      ]
+    },
+    {
+      "ID": 155,
+      "Entries": [
+        "SA Enhancement"
+      ]
+    },
+    {
+      "ID": 156,
+      "Entries": [
+        "Durability Loss Disabled"
+      ]
+    },
+    {
+      "ID": 157,
+      "Entries": [
+        "Anti-Spirit Enhancement"
+      ]
+    },
+    {
+      "ID": 158,
+      "Entries": [
+        "Guard Enhancement"
+      ]
+    },
+    {
+      "ID": 159,
+      "Entries": [
+        "Ring Revival on Normal Death"
+      ]
+    },
+    {
+      "ID": 160,
+      "Entries": [
+        "Ring Revival on Death by Curse"
+      ]
+    },
+    {
+      "ID": 161,
+      "Entries": [
+        "Warp B"
+      ]
+    },
+    {
+      "ID": 162,
+      "Entries": [
+        "Warp C"
+      ]
+    },
+    {
+      "ID": 163,
+      "Entries": [
+        "Warp D"
+      ]
+    },
+    {
+      "ID": 164,
+      "Entries": [
+        "Warp E"
+      ]
+    },
+    {
+      "ID": 165,
+      "Entries": [
+        "Warp A"
+      ]
+    },
+    {
+      "ID": 166,
+      "Entries": [
+        "Covenant Abandonment"
+      ]
+    },
+    {
+      "ID": 167,
+      "Entries": [
+        "[SP] Full Body Transformation"
+      ]
+    },
+    {
+      "ID": 168,
+      "Entries": [
+        "Precise Enhancement"
+      ]
+    },
+    {
+      "ID": 169,
+      "Entries": [
+        "Resonance Enhancement"
+      ]
+    },
+    {
+      "ID": 170,
+      "Entries": [
+        "Retribution"
+      ]
+    },
+    {
+      "ID": 171,
+      "Entries": [
+        "Karmic Retribution Explosion"
+      ]
+    },
+    {
+      "ID": 172,
+      "Entries": [
+        "Sheath Invincibility 1"
+      ]
+    },
+    {
+      "ID": 173,
+      "Entries": [
+        "Sheath Invincibility 2"
+      ]
+    },
+    {
+      "ID": 174,
+      "Entries": [
+        "Sheath Invincibility 3"
+      ]
+    },
+    {
+      "ID": 175,
+      "Entries": [
+        "Humanity Revival"
+      ]
+    },
+    {
+      "ID": 176,
+      "Entries": [
+        "Soul Coin (Undead Type)"
+      ]
+    },
+    {
+      "ID": 177,
+      "Entries": [
+        "Soul Coin (Beast Type)"
+      ]
+    },
+    {
+      "ID": 178,
+      "Entries": [
+        "Ally Enhancement Magic"
+      ]
+    },
+    {
+      "ID": 179,
+      "Entries": [
+        "Curse Effect Lv1"
+      ]
+    },
+    {
+      "ID": 180,
+      "Entries": [
+        "Curse Effect Lv2"
+      ]
+    },
+    {
+      "ID": 181,
+      "Entries": [
+        "Curse Effect Lv3"
+      ]
+    },
+    {
+      "ID": 182,
+      "Entries": [
+        "Curse Effect Lv4"
+      ]
+    },
+    {
+      "ID": 183,
+      "Entries": [
+        "SOS Visible"
+      ]
+    },
+    {
+      "ID": 184,
+      "Entries": [
+        "Invisible Weapon"
+      ]
+    },
+    {
+      "ID": 185,
+      "Entries": [
+        "Nito Effect"
+      ]
+    },
+    {
+      "ID": 186,
+      "Entries": [
+        "Flame Kick"
+      ]
+    },
+    {
+      "ID": 187,
+      "Entries": [
+        "Reaper Transformation"
+      ]
+    },
+    {
+      "ID": 188,
+      "Entries": [
+        "Forest Bandit Summon Request"
+      ]
+    },
+    {
+      "ID": 189,
+      "Entries": [
+        "Inside Forest Bandit Territory"
+      ]
+    },
+    {
+      "ID": 190,
+      "Entries": [
+        "Queen Mother\u0027s Brother Summon Request"
+      ]
+    },
+    {
+      "ID": 191,
+      "Entries": [
+        "Inside Queen Mother\u0027s Brother\u0027s Territory"
+      ]
+    },
+    {
+      "ID": 192,
+      "Entries": [
+        "Egg Head_Second Stage"
+      ]
+    },
+    {
+      "ID": 193,
+      "Entries": [
+        "Lifespan Extension"
+      ]
+    },
+    {
+      "ID": 194,
+      "Entries": [
+        "Magic Use Count Up"
+      ]
+    },
+    {
+      "ID": 195,
+      "Entries": [
+        "Dragon Newt Sign"
+      ]
+    },
+    {
+      "ID": 196,
+      "Entries": [
+        "Bounty Sign"
+      ]
+    },
+    {
+      "ID": 197,
+      "Entries": [
+        "Counter Up"
+      ]
+    },
+    {
+      "ID": 198,
+      "Entries": [
+        "Egg Purge"
+      ]
+    },
+    {
+      "ID": 199,
+      "Entries": [
+        "HP Drain"
+      ]
+    },
+    {
+      "ID": 200,
+      "Entries": [
+        "Power of Madness"
+      ]
+    },
+    {
+      "ID": 201,
+      "Entries": [
+        "For Magic Prohibited Effect"
+      ]
+    },
+    {
+      "ID": 202,
+      "Entries": [
+        "Dragon Roar"
+      ]
+    },
+    {
+      "ID": 203,
+      "Entries": [
+        "Magic Use Count Down"
+      ]
+    },
+    {
+      "ID": 204,
+      "Entries": [
+        "Guard Enhancement [Large]"
+      ]
+    },
+    {
+      "ID": 205,
+      "Entries": [
+        "Holy Enhancement Right Hand"
+      ]
+    },
+    {
+      "ID": 206,
+      "Entries": [
+        "Colosseum 1 vs 1 [Small] Within Territory"
+      ]
+    },
+    {
+      "ID": 207,
+      "Entries": [
+        "Colosseum 2 vs 2 [Small] Within Territory"
+      ]
+    },
+    {
+      "ID": 208,
+      "Entries": [
+        "Colosseum Battle Royale [Small] Within Territory"
+      ]
+    },
+    {
+      "ID": 209,
+      "Entries": [
+        "Colosseum 1 vs 1 [Small] Summon Request A"
+      ]
+    },
+    {
+      "ID": 210,
+      "Entries": [
+        "Colosseum 1 vs 1 [Small] Summon Request B"
+      ]
+    },
+    {
+      "ID": 211,
+      "Entries": [
+        "Colosseum 2 vs 2 [Small] Summon Request A1"
+      ]
+    },
+    {
+      "ID": 212,
+      "Entries": [
+        "Colosseum 2 vs 2 [Small] Summon Request A2"
+      ]
+    },
+    {
+      "ID": 213,
+      "Entries": [
+        "Colosseum 2 vs 2 [Small] Summon Request B1"
+      ]
+    },
+    {
+      "ID": 214,
+      "Entries": [
+        "Colosseum 2 vs 2 [Small] Summon Request B2"
+      ]
+    },
+    {
+      "ID": 215,
+      "Entries": [
+        "Colosseum Battle Royale [Small] Summon Request A"
+      ]
+    },
+    {
+      "ID": 216,
+      "Entries": [
+        "Colosseum Battle Royale [Small] Summon Request B"
+      ]
+    },
+    {
+      "ID": 217,
+      "Entries": [
+        "Colosseum Battle Royale [Small] Summon Request C"
+      ]
+    },
+    {
+      "ID": 218,
+      "Entries": [
+        "Colosseum Battle Royale [Small] Summon Request D"
+      ]
+    },
+    {
+      "ID": 219,
+      "Entries": [
+        "Colosseum 1 vs 1 [Large] Within Territory"
+      ]
+    },
+    {
+      "ID": 220,
+      "Entries": [
+        "Colosseum 2 vs 2 [Large] Within Territory"
+      ]
+    },
+    {
+      "ID": 221,
+      "Entries": [
+        "Colosseum Battle Royale [Large] Within Territory"
+      ]
+    },
+    {
+      "ID": 222,
+      "Entries": [
+        "Colosseum 1 vs 1 [Large] Summon Request A"
+      ]
+    },
+    {
+      "ID": 223,
+      "Entries": [
+        "Colosseum 1 vs 1 [Large] Summon Request B"
+      ]
+    },
+    {
+      "ID": 224,
+      "Entries": [
+        "Colosseum 2 vs 2 [Large] Summon Request A1"
+      ]
+    },
+    {
+      "ID": 225,
+      "Entries": [
+        "Colosseum 2 vs 2 [Large] Summon Request A2"
+      ]
+    },
+    {
+      "ID": 226,
+      "Entries": [
+        "Colosseum 2 vs 2 [Large] Summon Request B1"
+      ]
+    },
+    {
+      "ID": 227,
+      "Entries": [
+        "Colosseum 2 vs 2 [Large] Summon Request B2"
+      ]
+    },
+    {
+      "ID": 228,
+      "Entries": [
+        "Colosseum Battle Royale [Large] Summon Request A"
+      ]
+    },
+    {
+      "ID": 229,
+      "Entries": [
+        "Colosseum Battle Royale [Large] Summon Request B"
+      ]
+    },
+    {
+      "ID": 230,
+      "Entries": [
+        "Colosseum Battle Royale [Large] Summon Request C"
+      ]
+    },
+    {
+      "ID": 231,
+      "Entries": [
+        "Colosseum Battle Royale [Large] Summon Request D"
+      ]
+    },
+    {
+      "ID": 232,
+      "Entries": [
+        "Colosseum Prohibited Items Use Prohibited"
+      ]
+    },
+    {
+      "ID": 233,
+      "Entries": [
+        "Colosseum Death"
+      ]
+    },
+    {
+      "ID": 234,
+      "Entries": [
+        "Colosseum Provisional 1st Place"
+      ]
+    },
+    {
+      "ID": 235,
+      "Entries": [
+        "Colosseum NoDead"
+      ]
+    },
+    {
+      "ID": 236,
+      "Entries": [
+        "Colosseum Tied 1st Place"
+      ]
+    },
+    {
+      "ID": 237,
+      "Entries": [
+        "Black Dragon Ring"
+      ]
+    },
+    {
+      "ID": 238,
+      "Entries": [
+        "Colosseum 10 Wins or More"
+      ]
+    },
+    {
+      "ID": 239,
+      "Entries": [
+        "Colosseum 30 Wins or More"
+      ]
+    },
+    {
+      "ID": 240,
+      "Entries": [
+        "Colosseum 50 Wins or More"
+      ]
+    },
+    {
+      "ID": 241,
+      "Entries": [
+        "Colosseum 100 Wins or More"
+      ]
+    },
+    {
+      "ID": 242,
+      "Entries": [
+        "Blood Material Overwrite"
+      ]
+    },
+    {
+      "ID": 243,
+      "Entries": [
+        "Blood Material_Blood"
+      ]
+    },
+    {
+      "ID": 244,
+      "Entries": [
+        "Blood Material_Flame"
+      ]
+    },
+    {
+      "ID": 245,
+      "Entries": [
+        "Blood Material_Little Blood"
+      ]
+    },
+    {
+      "ID": 246,
+      "Entries": [
+        "Stacking Magic A_LV1"
+      ]
+    },
+    {
+      "ID": 247,
+      "Entries": [
+        "Stacking Magic A_LV2"
+      ]
+    },
+    {
+      "ID": 248,
+      "Entries": [
+        "Stacking Magic A_LV3"
+      ]
+    },
+    {
+      "ID": 249,
+      "Entries": [
+        "Stacking Magic B_LV1"
+      ]
+    },
+    {
+      "ID": 250,
+      "Entries": [
+        "Stacking Magic B_LV2"
+      ]
+    },
+    {
+      "ID": 251,
+      "Entries": [
+        "Stacking Magic B_LV3"
+      ]
+    },
+    {
+      "ID": 252,
+      "Entries": [
+        "Oil-Covered"
+      ]
+    },
+    {
+      "ID": 253,
+      "Entries": [
+        "Engulfed in Flames"
+      ]
+    },
+    {
+      "ID": 254,
+      "Entries": [
+        "While Possessed"
+      ]
+    },
+    {
+      "ID": 255,
+      "Entries": [
+        "Darkness Magic"
+      ]
+    },
+    {
+      "ID": 256,
+      "Entries": [
+        "Burnt Corpse Burn Level 1"
+      ]
+    },
+    {
+      "ID": 257,
+      "Entries": [
+        "Burnt Corpse Burn Level 2"
+      ]
+    },
+    {
+      "ID": 258,
+      "Entries": [
+        "Sound Multiplier Change"
+      ]
+    },
+    {
+      "ID": 259,
+      "Entries": [
+        "While Target Is Down"
+      ]
+    },
+    {
+      "ID": 260,
+      "Entries": [
+        "Frost_Frost Spurt on Activation \u002B Frostbite Soaked"
+      ]
+    },
+    {
+      "ID": 261,
+      "Entries": [
+        "Maggot"
+      ]
+    },
+    {
+      "ID": 262,
+      "Entries": [
+        "Status Ailment Recovery [Maggot]"
+      ]
+    },
+    {
+      "ID": 263,
+      "Entries": [
+        "Bleed State"
+      ]
+    },
+    {
+      "ID": 264,
+      "Entries": [
+        "Ritual Possible"
+      ]
+    },
+    {
+      "ID": 265,
+      "Entries": [
+        "Quickmatch Request"
+      ]
+    },
+    {
+      "ID": 266,
+      "Entries": [
+        "Death While Falling Disabled"
+      ]
+    },
+    {
+      "ID": 267,
+      "Entries": [
+        "Sight Range Change"
+      ]
+    },
+    {
+      "ID": 268,
+      "Entries": [
+        "Eclipse Death"
+      ]
+    },
+    {
+      "ID": 269,
+      "Entries": [
+        "During Double Cast"
+      ]
+    },
+    {
+      "ID": 270,
+      "Entries": [
+        "Generic Avatar Buff 1"
+      ]
+    },
+    {
+      "ID": 271,
+      "Entries": [
+        "Generic Avatar Buff 2"
+      ]
+    },
+    {
+      "ID": 272,
+      "Entries": [
+        "Generic Avatar Buff 3"
+      ]
+    },
+    {
+      "ID": 273,
+      "Entries": [
+        "Generic Avatar Buff 4"
+      ]
+    },
+    {
+      "ID": 274,
+      "Entries": [
+        "Generic Avatar Buff 5"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "Rally Grace Effect (ID2)"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "Receiving the Flame"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "PC Horse_Fall Damage Disabled"
+      ]
+    },
+    {
+      "ID": 4500,
+      "Entries": [
+        "Green Flower Ring"
+      ]
+    },
+    {
+      "ID": 4505,
+      "Entries": [
+        "First Dragon\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 4510,
+      "Entries": [
+        "Red Tear Stone Ring"
+      ]
+    },
+    {
+      "ID": 4515,
+      "Entries": [
+        "Blue Tear Stone Ring"
+      ]
+    },
+    {
+      "ID": 4520,
+      "Entries": [
+        "Wolf Ring"
+      ]
+    },
+    {
+      "ID": 4525,
+      "Entries": [
+        "Dragoncrest Ring Quietly Sleeping"
+      ]
+    },
+    {
+      "ID": 4530,
+      "Entries": [
+        "Hornet Ring"
+      ]
+    },
+    {
+      "ID": 4535,
+      "Entries": [
+        "Ring of Restoration"
+      ]
+    },
+    {
+      "ID": 4540,
+      "Entries": [
+        "Red Eye Ring"
+      ]
+    },
+    {
+      "ID": 4545,
+      "Entries": [
+        "White Ring"
+      ]
+    },
+    {
+      "ID": 4550,
+      "Entries": [
+        "Fool\u0027s Ring (Vanish)"
+      ]
+    },
+    {
+      "ID": 4555,
+      "Entries": [
+        "Flynn\u0027s Ring"
+      ]
+    },
+    {
+      "ID": 4560,
+      "Entries": [
+        "Flynn\u0027s Ring (Effect Spawn)"
+      ]
+    },
+    {
+      "ID": 4565,
+      "Entries": [
+        "Ring of Life"
+      ]
+    },
+    {
+      "ID": 4570,
+      "Entries": [
+        "Mist Ring"
+      ]
+    },
+    {
+      "ID": 4575,
+      "Entries": [
+        "Evil Eye Ring (Drain Activation)"
+      ]
+    },
+    {
+      "ID": 4580,
+      "Entries": [
+        "HP Drain on Critical Attack (Activation)"
+      ]
+    },
+    {
+      "ID": 4585,
+      "Entries": [
+        "MP Drain on Critical Attack (Activation)"
+      ]
+    },
+    {
+      "ID": 4590,
+      "Entries": [
+        "Attack Up Ring at Max HP"
+      ]
+    },
+    {
+      "ID": 4595,
+      "Entries": [
+        "Defense Up Ring at Max HP"
+      ]
+    },
+    {
+      "ID": 4600,
+      "Entries": [
+        "Rolling Enhancement Ring"
+      ]
+    },
+    {
+      "ID": 4605,
+      "Entries": [
+        "Beast Ring (Attack)"
+      ]
+    },
+    {
+      "ID": 4610,
+      "Entries": [
+        "Beast Ring (HP Recovery)"
+      ]
+    },
+    {
+      "ID": 4615,
+      "Entries": [
+        "Goda\u0027s Guardian Ring"
+      ]
+    },
+    {
+      "ID": 4620,
+      "Entries": [
+        "Bleed Rapture"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Torch_Flame Effect"
+      ]
+    },
+    {
+      "ID": 5001,
+      "Entries": [
+        "Torch, Effect When Raised"
+      ]
+    },
+    {
+      "ID": 5010,
+      "Entries": [
+        "Holy Water Pot_For Working Effect Display"
+      ]
+    },
+    {
+      "ID": 5011,
+      "Entries": [
+        "Greater Holy Water Pot_For Working Effect Display"
+      ]
+    },
+    {
+      "ID": 5012,
+      "Entries": [
+        "Tethered Holy Water Pot_For Working Effect Display"
+      ]
+    },
+    {
+      "ID": 5020,
+      "Entries": [
+        "Cursed-Blood Pot (Buddy Aggression Item)_Enemy Marking"
+      ]
+    },
+    {
+      "ID": 5021,
+      "Entries": [
+        "Cursed-Blood Pot (Buddy Aggression Item)_Buddy Aggressive"
+      ]
+    },
+    {
+      "ID": 5022,
+      "Entries": [
+        "Cursed-Blood Pot (Buddy Aggression Item)_Buddy Aggressive_Red Eyes"
+      ]
+    },
+    {
+      "ID": 5030,
+      "Entries": [
+        "Horse Flask Recovery"
+      ]
+    },
+    {
+      "ID": 5031,
+      "Entries": [
+        "Horse Feed_Heal Effect"
+      ]
+    },
+    {
+      "ID": 5032,
+      "Entries": [
+        "Horse Feed B (Premium)_Heal Effect"
+      ]
+    },
+    {
+      "ID": 5033,
+      "Entries": [
+        "Horse Feed C_Heal Effect"
+      ]
+    },
+    {
+      "ID": 5035,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune Invasion Enhancement Item_Recovery Effect on Kill"
+      ]
+    },
+    {
+      "ID": 5036,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune Invasion Enhancement Item_Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 5037,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune Invasion Enhancement Item_Enhanced Enemy Identification Effect"
+      ]
+    },
+    {
+      "ID": 5043,
+      "Entries": [
+        "King of Ghouls\u0027 Great Rune_Recovery Effect on Kill"
+      ]
+    },
+    {
+      "ID": 5044,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune_Recovery Effect on Kill"
+      ]
+    },
+    {
+      "ID": 5045,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune_Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 5046,
+      "Entries": [
+        "Greater Demon\u0027s Great Rune_For Visuals"
+      ]
+    },
+    {
+      "ID": 5050,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_Great Rune Not Set"
+      ]
+    },
+    {
+      "ID": 5051,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_The Grafted King"
+      ]
+    },
+    {
+      "ID": 5052,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_Radahn"
+      ]
+    },
+    {
+      "ID": 5053,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_Margit"
+      ]
+    },
+    {
+      "ID": 5054,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_King of Ghouls"
+      ]
+    },
+    {
+      "ID": 5055,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_Greater Demon"
+      ]
+    },
+    {
+      "ID": 5056,
+      "Entries": [
+        "Great Rune Activation SFX_Activation Aura_Malenia"
+      ]
+    },
+    {
+      "ID": 5090,
+      "Entries": [
+        "Bleed Resin\u002BQuick Bleed Resin_Bleed Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 5091,
+      "Entries": [
+        "Sleep Grease\u002BQuick Sleep Resin_Sleep Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 5092,
+      "Entries": [
+        "Frostbite Grease\u002BQuick Frostbite Resin_Frost Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 5093,
+      "Entries": [
+        "Dragonslayer Resin_Dragonslayer Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 5094,
+      "Entries": [
+        "Plague Resin\u002BQuick Plague Resin_Plague Enhancement (Right Hand)"
+      ]
+    },
+    {
+      "ID": 5100,
+      "Entries": [
+        "Fire Grease\u002BQuick Fire Grease_Fire Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5105,
+      "Entries": [
+        "Lightning Grease\u002BQuick Lightning Grease_Lightning Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5110,
+      "Entries": [
+        "Poison Grease\u002BQuick Rot Resin_Poison Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5115,
+      "Entries": [
+        "Magic Grease\u002BQuick Magic Grease_Magic Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5120,
+      "Entries": [
+        "Holy Enhancement Left Hand"
+      ]
+    },
+    {
+      "ID": 5125,
+      "Entries": [
+        "Bleed Resin\u002BQuick Bleed Resin_Bleed Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5130,
+      "Entries": [
+        "Sleep Grease\u002BQuick Sleep Resin_Sleep Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5135,
+      "Entries": [
+        "Frostbite Grease\u002BQuick Frostbite Resin_Frost Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5140,
+      "Entries": [
+        "Blessed Grease\u002BGold Tree Resin\u002BQuick Gold Grease_Weapon Holy Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5145,
+      "Entries": [
+        "Dragonslayer Resin_Dragonslayer Enhancement (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5150,
+      "Entries": [
+        "Plague Resin\u002BQuick Plague Resin_Plague Enhancement Left Hand (Left Hand)"
+      ]
+    },
+    {
+      "ID": 5160,
+      "Entries": [
+        "Varnish_Right Hand"
+      ]
+    },
+    {
+      "ID": 5165,
+      "Entries": [
+        "Varnish_Left Hand"
+      ]
+    },
+    {
+      "ID": 5190,
+      "Entries": [
+        "Charm"
+      ]
+    },
+    {
+      "ID": 5200,
+      "Entries": [
+        "Liver_Magic Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 5210,
+      "Entries": [
+        "Liver_Fire Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 5220,
+      "Entries": [
+        "Liver_Lightning Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 5230,
+      "Entries": [
+        "Liver_Holy Cut Rate UP"
+      ]
+    },
+    {
+      "ID": 5270,
+      "Entries": [
+        "Perfume Magic (Ironize)_Active"
+      ]
+    },
+    {
+      "ID": 5271,
+      "Entries": [
+        "Perfume Magic (Ironize)_Activation Performance"
+      ]
+    },
+    {
+      "ID": 5280,
+      "Entries": [
+        "Perfume Magic (Corrupted/Drinkable Buff)_Active"
+      ]
+    },
+    {
+      "ID": 5281,
+      "Entries": [
+        "Perfume Magic (Corrupted/Drinkable Buff)_Activation Performance"
+      ]
+    },
+    {
+      "ID": 5302,
+      "Entries": [
+        "Perfume Magic (Ironize)"
+      ]
+    },
+    {
+      "ID": 5303,
+      "Entries": [
+        "Perfume Magic (Corrupted/Drinkable Buff)"
+      ]
+    },
+    {
+      "ID": 5304,
+      "Entries": [
+        "Warming Fire"
+      ]
+    },
+    {
+      "ID": 5306,
+      "Entries": [
+        "Perfume Magic (Scattered Buff)_One-Time Barrier"
+      ]
+    },
+    {
+      "ID": 5307,
+      "Entries": [
+        "Perfume Magic (Scattered Buff)_Attack UP"
+      ]
+    },
+    {
+      "ID": 5308,
+      "Entries": [
+        "Warmth of Chaos Fire_Heal"
+      ]
+    },
+    {
+      "ID": 5309,
+      "Entries": [
+        "Warmth of Chaos Fire_Madness Buildup"
+      ]
+    },
+    {
+      "ID": 5310,
+      "Entries": [
+        "Woven Vine Shoes_For PC"
+      ]
+    },
+    {
+      "ID": 5311,
+      "Entries": [
+        "Woven Vine Shoes_For PC Horse 1"
+      ]
+    },
+    {
+      "ID": 5312,
+      "Entries": [
+        "Woven Vine Shoes_For PC Horse 2"
+      ]
+    },
+    {
+      "ID": 5313,
+      "Entries": [
+        "Woven Vine Shoes_For PC Horse 3"
+      ]
+    },
+    {
+      "ID": 5314,
+      "Entries": [
+        "Woven Vine Shoes_For PC Horse 4"
+      ]
+    },
+    {
+      "ID": 5320,
+      "Entries": [
+        "Soap_Dirt Removal"
+      ]
+    },
+    {
+      "ID": 5321,
+      "Entries": [
+        "Soap_Detox"
+      ]
+    },
+    {
+      "ID": 5330,
+      "Entries": [
+        "Mimic Veil"
+      ]
+    },
+    {
+      "ID": 5331,
+      "Entries": [
+        "Mimic Veil_For Hiding Other Effects\u0027 VFX"
+      ]
+    },
+    {
+      "ID": 5350,
+      "Entries": [
+        "Carnivore Jerky_Attack Up"
+      ]
+    },
+    {
+      "ID": 5352,
+      "Entries": [
+        "Turtle Jerky_Stamina Recovery Speed Up"
+      ]
+    },
+    {
+      "ID": 5354,
+      "Entries": [
+        "Bloodless Jerky\u002BHerbivore Jerky_Poison/Deadly Poison Resistance UP"
+      ]
+    },
+    {
+      "ID": 5356,
+      "Entries": [
+        "Bloodless Jerky\u002BHerbivore Jerky_Bleed/Frost Resistance UP"
+      ]
+    },
+    {
+      "ID": 5358,
+      "Entries": [
+        "Bloodless Jerky\u002BHerbivore Jerky_Sleep/Madness Resistance UP"
+      ]
+    },
+    {
+      "ID": 5360,
+      "Entries": [
+        "Bloodless Jerky\u002BHerbivore Jerky_All Resistance UP"
+      ]
+    },
+    {
+      "ID": 5362,
+      "Entries": [
+        "Bird Jerky_Item Drop Rate UP"
+      ]
+    },
+    {
+      "ID": 5364,
+      "Entries": [
+        "Bird Jerky_Rune Drop Rate UP"
+      ]
+    },
+    {
+      "ID": 5366,
+      "Entries": [
+        "Herbivore Jerky_Instant Death Resistance UP"
+      ]
+    },
+    {
+      "ID": 5370,
+      "Entries": [
+        "Crab"
+      ]
+    },
+    {
+      "ID": 5372,
+      "Entries": [
+        "Shrimp"
+      ]
+    },
+    {
+      "ID": 5374,
+      "Entries": [
+        "Sleep Liquor_Normal"
+      ]
+    },
+    {
+      "ID": 5376,
+      "Entries": [
+        "Maliketh the Black Blade Parry Item_Activation SFX"
+      ]
+    },
+    {
+      "ID": 5380,
+      "Entries": [
+        "Bug Pot_While Going Berserk"
+      ]
+    },
+    {
+      "ID": 5385,
+      "Entries": [
+        "Crystal Knife_While Becoming Confused"
+      ]
+    },
+    {
+      "ID": 5386,
+      "Entries": [
+        "Crystal Knife_Confusion Telegraph"
+      ]
+    },
+    {
+      "ID": 5400,
+      "Entries": [
+        "Grave Robber\u0027s Lantern_Main Body"
+      ]
+    },
+    {
+      "ID": 5401,
+      "Entries": [
+        "Grave Robber\u0027s Lantern_Light Source"
+      ]
+    },
+    {
+      "ID": 5505,
+      "Entries": [
+        "Elixir Effect_Damage Level Reduction"
+      ]
+    },
+    {
+      "ID": 5507,
+      "Entries": [
+        "Elixir_One-Time Heal"
+      ]
+    },
+    {
+      "ID": 5520,
+      "Entries": [
+        "Elixir Effect_Temporary Death Penalty Reduction"
+      ]
+    },
+    {
+      "ID": 5530,
+      "Entries": [
+        "Elixir Effect_Fire Attack Power UP"
+      ]
+    },
+    {
+      "ID": 5600,
+      "Entries": [
+        "Sign of Dawn Light (Blessing of the Veil)"
+      ]
+    },
+    {
+      "ID": 5610,
+      "Entries": [
+        "Special Blessing of the Veil"
+      ]
+    },
+    {
+      "ID": 5700,
+      "Entries": [
+        "Acid Spray_Attack Power Down"
+      ]
+    },
+    {
+      "ID": 5800,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Red (Physics)"
+      ]
+    },
+    {
+      "ID": 5801,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Flame"
+      ]
+    },
+    {
+      "ID": 5802,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Blue"
+      ]
+    },
+    {
+      "ID": 5803,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Lightning"
+      ]
+    },
+    {
+      "ID": 5804,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Sacred"
+      ]
+    },
+    {
+      "ID": 5805,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Yellow (Poise)"
+      ]
+    },
+    {
+      "ID": 5806,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Red_Elixir"
+      ]
+    },
+    {
+      "ID": 5807,
+      "Entries": [
+        "Generic Active Effect SFX_Attack Type_Explosion Telegraph_Elixir"
+      ]
+    },
+    {
+      "ID": 5820,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Iron (Physics)"
+      ]
+    },
+    {
+      "ID": 5821,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Flame"
+      ]
+    },
+    {
+      "ID": 5822,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Magic"
+      ]
+    },
+    {
+      "ID": 5823,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Lightning"
+      ]
+    },
+    {
+      "ID": 5824,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Sacred"
+      ]
+    },
+    {
+      "ID": 5825,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Yellow (Poise)"
+      ]
+    },
+    {
+      "ID": 5826,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Pearl"
+      ]
+    },
+    {
+      "ID": 5827,
+      "Entries": [
+        "Generic Active Effect SFX_Defense Type_Red Gold (Greater Demon Exclusive)"
+      ]
+    },
+    {
+      "ID": 5842,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_Magic"
+      ]
+    },
+    {
+      "ID": 5846,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_White"
+      ]
+    },
+    {
+      "ID": 5847,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_Mottled (All Resistances)"
+      ]
+    },
+    {
+      "ID": 5848,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_Gold Red (Regen)"
+      ]
+    },
+    {
+      "ID": 5849,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_Orange (One-Time Heal)"
+      ]
+    },
+    {
+      "ID": 5850,
+      "Entries": [
+        "Generic Active Effect SFX_Status Type_Green (Stamina)"
+      ]
+    },
+    {
+      "ID": 5860,
+      "Entries": [
+        "Elixir_Temporary Zero FP Cost (One Time Only)"
+      ]
+    },
+    {
+      "ID": 5865,
+      "Entries": [
+        "Elixir_Temporary Consecutive Attack Up"
+      ]
+    },
+    {
+      "ID": 5866,
+      "Entries": [
+        "Elixir_One-Time Protection"
+      ]
+    },
+    {
+      "ID": 5890,
+      "Entries": [
+        "Generic Activation SFX_HP Recovery"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "Endure Hammer_Endure_Max Effect"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "Endure Hammer_Endure_Interrupt Effect"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "Lost Soldier\u0027s Long Torch"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "Glintstone Sorcerer_Make Gems Glow"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "Glintstone Sorcerer Variation A_Make Gems Glow"
+      ]
+    },
+    {
+      "ID": 7002,
+      "Entries": [
+        "Glintstone Sorcerer Variation B_Make Gems Glow"
+      ]
+    },
+    {
+      "ID": 7003,
+      "Entries": [
+        "Glintstone Sorcerer Variation C_Make Gems Glow"
+      ]
+    },
+    {
+      "ID": 7004,
+      "Entries": [
+        "Glintstone Sorcerer Stone Mask_Make Gems Glow"
+      ]
+    },
+    {
+      "ID": 7920,
+      "Entries": [
+        "[PC Magic] Black Flame Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 7930,
+      "Entries": [
+        "[PC Magic] Burning"
+      ]
+    },
+    {
+      "ID": 7940,
+      "Entries": [
+        "[PC Magic] Greater Lightning Protection"
+      ]
+    },
+    {
+      "ID": 7950,
+      "Entries": [
+        "[PC Magic] Lightning Buff A"
+      ]
+    },
+    {
+      "ID": 7960,
+      "Entries": [
+        "[PC Magic] Lightning Buff B"
+      ]
+    },
+    {
+      "ID": 7970,
+      "Entries": [
+        "[PC Magic] Lightning Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 7980,
+      "Entries": [
+        "[PC Magic] Immunity/Robustness Recovery"
+      ]
+    },
+    {
+      "ID": 7990,
+      "Entries": [
+        "[PC Magic] Instant Death Recovery"
+      ]
+    },
+    {
+      "ID": 8000,
+      "Entries": [
+        "[PC Magic] Fire Weapon Enhancement"
+      ]
+    },
+    {
+      "ID": 8010,
+      "Entries": [
+        "[PC Magic] Regen Double Cast"
+      ]
+    },
+    {
+      "ID": 8020,
+      "Entries": [
+        "[PC Magic] Recovery Double Cast"
+      ]
+    },
+    {
+      "ID": 8030,
+      "Entries": [
+        "[PC Magic] Sun Sword"
+      ]
+    },
+    {
+      "ID": 8040,
+      "Entries": [
+        "[PC Magic] Cold Weapon"
+      ]
+    },
+    {
+      "ID": 8050,
+      "Entries": [
+        "[PC Magic] Magic Weapon"
+      ]
+    },
+    {
+      "ID": 8060,
+      "Entries": [
+        "[PC Magic] Invisible Weapon"
+      ]
+    },
+    {
+      "ID": 8070,
+      "Entries": [
+        "[PC Magic] Magic Absorption"
+      ]
+    },
+    {
+      "ID": 8080,
+      "Entries": [
+        "[PC Magic] Magic Shield"
+      ]
+    },
+    {
+      "ID": 8090,
+      "Entries": [
+        "[PC Magic] Poison Enchant"
+      ]
+    },
+    {
+      "ID": 8100,
+      "Entries": [
+        "[PC Magic] Mind Recovery"
+      ]
+    },
+    {
+      "ID": 8110,
+      "Entries": [
+        "[PC Magic] Plague Cure"
+      ]
+    },
+    {
+      "ID": 8120,
+      "Entries": [
+        "[PC Magic] Greater Fire Protection"
+      ]
+    },
+    {
+      "ID": 8130,
+      "Entries": [
+        "[PC Magic] Inner Strength"
+      ]
+    },
+    {
+      "ID": 8140,
+      "Entries": [
+        "[PC Magic] Magic Protection"
+      ]
+    },
+    {
+      "ID": 8150,
+      "Entries": [
+        "[PC Magic] Firm Vow"
+      ]
+    },
+    {
+      "ID": 8160,
+      "Entries": [
+        "[PC Magic] Blessing of the Depths"
+      ]
+    },
+    {
+      "ID": 8170,
+      "Entries": [
+        "[PC Magic] All Element Protection"
+      ]
+    },
+    {
+      "ID": 8180,
+      "Entries": [
+        "[PC Magic] Caelid Beacon (Berserk)"
+      ]
+    },
+    {
+      "ID": 8190,
+      "Entries": [
+        "[PC Magic] Area Magic Buff"
+      ]
+    },
+    {
+      "ID": 8200,
+      "Entries": [
+        "[PC Magic] Stealth"
+      ]
+    },
+    {
+      "ID": 8210,
+      "Entries": [
+        "[PC Magic] Mimicry"
+      ]
+    },
+    {
+      "ID": 8220,
+      "Entries": [
+        "[PC Magic] Dragon Roar"
+      ]
+    },
+    {
+      "ID": 8230,
+      "Entries": [
+        "[PC Magic] Darkness"
+      ]
+    },
+    {
+      "ID": 8240,
+      "Entries": [
+        "[PC Magic] Physical Protection"
+      ]
+    },
+    {
+      "ID": 8250,
+      "Entries": [
+        "[PC Magic] Charm"
+      ]
+    },
+    {
+      "ID": 8260,
+      "Entries": [
+        "[PC Magic] Blood Enchant"
+      ]
+    },
+    {
+      "ID": 8270,
+      "Entries": [
+        "[PC Magic] Invisible Body"
+      ]
+    },
+    {
+      "ID": 8300,
+      "Entries": [
+        "[PC Magic] Healing Gift"
+      ]
+    },
+    {
+      "ID": 8310,
+      "Entries": [
+        "[PC Magic] Heal"
+      ]
+    },
+    {
+      "ID": 8320,
+      "Entries": [
+        "[PC Magic] Healing of Sunlight"
+      ]
+    },
+    {
+      "ID": 8330,
+      "Entries": [
+        "[PC Magic] Poison Cure"
+      ]
+    },
+    {
+      "ID": 8340,
+      "Entries": [
+        "[PC Magic] Medium Heal"
+      ]
+    },
+    {
+      "ID": 8350,
+      "Entries": [
+        "[PC Magic] Life Spring"
+      ]
+    },
+    {
+      "ID": 8360,
+      "Entries": [
+        "[PC Magic] Blessing of Light"
+      ]
+    },
+    {
+      "ID": 8370,
+      "Entries": [
+        "[PC Magic] Blessing of Sunlight"
+      ]
+    },
+    {
+      "ID": 8380,
+      "Entries": [
+        "[PC Magic] Great Heal"
+      ]
+    },
+    {
+      "ID": 8390,
+      "Entries": [
+        "[PC Magic] Poison/Bleed/Sleep Area Cure"
+      ]
+    },
+    {
+      "ID": 8400,
+      "Entries": [
+        "Sleep Grease\u002BQuick Sleep Resin_Sleep Applied Appearance Effect"
+      ]
+    },
+    {
+      "ID": 8410,
+      "Entries": [
+        "[PC Magic] Illuminating Light"
+      ]
+    },
+    {
+      "ID": 8420,
+      "Entries": [
+        "[PC Magic] Lesser Fire Protection"
+      ]
+    },
+    {
+      "ID": 8430,
+      "Entries": [
+        "[PC Magic] Lesser Magic Protection"
+      ]
+    },
+    {
+      "ID": 8440,
+      "Entries": [
+        "[PC Magic] Lesser Lightning Protection"
+      ]
+    },
+    {
+      "ID": 8450,
+      "Entries": [
+        "[PC Magic] Lesser Holy Protection"
+      ]
+    },
+    {
+      "ID": 8460,
+      "Entries": [
+        "[PC Magic] Greater Holy Protection"
+      ]
+    },
+    {
+      "ID": 8470,
+      "Entries": [
+        "[PC Magic] Cure All Status Ailments\u002BDispel Buffs/Debuffs"
+      ]
+    },
+    {
+      "ID": 8480,
+      "Entries": [
+        "[PC Magic] Order\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 8490,
+      "Entries": [
+        "[PC Magic] Holy Enchant"
+      ]
+    },
+    {
+      "ID": 8500,
+      "Entries": [
+        "Lava Placement_Fire Enchant"
+      ]
+    },
+    {
+      "ID": 8505,
+      "Entries": [
+        "Magic Absorption Parry_Absorption Success"
+      ]
+    },
+    {
+      "ID": 8510,
+      "Entries": [
+        "Mighty Deflect_Right-Hand Shield_Active Effect SFX"
+      ]
+    },
+    {
+      "ID": 8511,
+      "Entries": [
+        "Mighty Deflect_Left Hand Shield_Active Effect SFX"
+      ]
+    },
+    {
+      "ID": 8515,
+      "Entries": [
+        "Saint\u0027s Scythe_Flask Prohibited"
+      ]
+    },
+    {
+      "ID": 8520,
+      "Entries": [
+        "Blood Throw: Right Hand_Bleed Enchant_For Performance"
+      ]
+    },
+    {
+      "ID": 8521,
+      "Entries": [
+        "Blood Throw: Left Hand_Bleed Enchant_For Performance"
+      ]
+    },
+    {
+      "ID": 8525,
+      "Entries": [
+        "Self-Harm Curse: Mute"
+      ]
+    },
+    {
+      "ID": 8526,
+      "Entries": [
+        "Self-Harm Curse: Concealment"
+      ]
+    },
+    {
+      "ID": 8530,
+      "Entries": [
+        "Curse Enchant 2_Enchant"
+      ]
+    },
+    {
+      "ID": 8535,
+      "Entries": [
+        "Vengeful Spirit Slash_HP Drain Activation"
+      ]
+    },
+    {
+      "ID": 8540,
+      "Entries": [
+        "Defense Debuff_ON"
+      ]
+    },
+    {
+      "ID": 8545,
+      "Entries": [
+        "Greater Demon Spear_Right Hand_Blood Flame Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8546,
+      "Entries": [
+        "Greater Demon Spear_Left Hand_Blood Flame Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8550,
+      "Entries": [
+        "Self-Enchant Ablaze"
+      ]
+    },
+    {
+      "ID": 8555,
+      "Entries": [
+        "Leaping Enchant Slash: Right Hand_Blade Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8556,
+      "Entries": [
+        "Leaping Enchant Slash: Left Hand_Blade Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8560,
+      "Entries": [
+        "Life Drain_Heal"
+      ]
+    },
+    {
+      "ID": 8561,
+      "Entries": [
+        "Life Drain_Influence"
+      ]
+    },
+    {
+      "ID": 8565,
+      "Entries": [
+        "For Fire Tornado Performance_For Right Hand"
+      ]
+    },
+    {
+      "ID": 8566,
+      "Entries": [
+        "For Fire Tornado Performance_For Left Hand"
+      ]
+    },
+    {
+      "ID": 8570,
+      "Entries": [
+        "Endure"
+      ]
+    },
+    {
+      "ID": 8575,
+      "Entries": [
+        "Margit\u0027s Sword of Death_Right Hand_Blood Flame Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8576,
+      "Entries": [
+        "Margit\u0027s Sword of Death_Left Hand_Blood Flame Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8580,
+      "Entries": [
+        "Sanctuary_Active Effect"
+      ]
+    },
+    {
+      "ID": 8590,
+      "Entries": [
+        "Concentrate_Enchant_ Right Hand"
+      ]
+    },
+    {
+      "ID": 8591,
+      "Entries": [
+        "Concentrate_Attack Activation_Right Hand"
+      ]
+    },
+    {
+      "ID": 8595,
+      "Entries": [
+        "Concentrate_Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8596,
+      "Entries": [
+        "Concentrate_Attack Activation_Left Hand"
+      ]
+    },
+    {
+      "ID": 8600,
+      "Entries": [
+        "War Cry_Savage"
+      ]
+    },
+    {
+      "ID": 8610,
+      "Entries": [
+        "Moonlight Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8611,
+      "Entries": [
+        "Moonlight Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8620,
+      "Entries": [
+        "Oath of the Sun"
+      ]
+    },
+    {
+      "ID": 8621,
+      "Entries": [
+        "Oath of the Sun_Weapon Performance"
+      ]
+    },
+    {
+      "ID": 8630,
+      "Entries": [
+        "Great Heal Strike_Heal Effect"
+      ]
+    },
+    {
+      "ID": 8635,
+      "Entries": [
+        "Banner Skill_Attack Power Up ON"
+      ]
+    },
+    {
+      "ID": 8640,
+      "Entries": [
+        "Two-Hit Sure Poison: Additional HP Damage_Activation"
+      ]
+    },
+    {
+      "ID": 8641,
+      "Entries": [
+        "Two-Hit Sure Poison: Right Hand_Poison Enchant_Performance"
+      ]
+    },
+    {
+      "ID": 8642,
+      "Entries": [
+        "Two-Hit Sure Poison: Left Hand_Poison Enchant_Performance"
+      ]
+    },
+    {
+      "ID": 8645,
+      "Entries": [
+        "Solar Flare Shotel: Right Hand_Instant Death Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8646,
+      "Entries": [
+        "Solar Flare Shotel: Left Hand_Instant Death Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8650,
+      "Entries": [
+        "War Hawk Axe: Right Hand_Lightning Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8651,
+      "Entries": [
+        "War Hawk Axe: Left Hand_Lightning Enchant_ON"
+      ]
+    },
+    {
+      "ID": 8655,
+      "Entries": [
+        "Spire Sword_Cyan Flame Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8656,
+      "Entries": [
+        "Spire Sword_Cyan Flame Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8660,
+      "Entries": [
+        "War Cry_Warrior"
+      ]
+    },
+    {
+      "ID": 8670,
+      "Entries": [
+        "Rock Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8671,
+      "Entries": [
+        "Rock Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8680,
+      "Entries": [
+        "Multi-Hit Drain Thrust Recovery Effect"
+      ]
+    },
+    {
+      "ID": 8690,
+      "Entries": [
+        "Holy Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8691,
+      "Entries": [
+        "Holy Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8700,
+      "Entries": [
+        "Area Holy Enchant"
+      ]
+    },
+    {
+      "ID": 8710,
+      "Entries": [
+        "Gladiator War Cry"
+      ]
+    },
+    {
+      "ID": 8720,
+      "Entries": [
+        "Katana of Desolation_Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8721,
+      "Entries": [
+        "Katana of Desolation_Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8725,
+      "Entries": [
+        "Jellyfish_Right-Hand Shield_Glows Red"
+      ]
+    },
+    {
+      "ID": 8726,
+      "Entries": [
+        "Jellyfish_Left Hand Shield_Glows Red"
+      ]
+    },
+    {
+      "ID": 8727,
+      "Entries": [
+        "Jellyfish_Attack Power Up ON"
+      ]
+    },
+    {
+      "ID": 8728,
+      "Entries": [
+        "Jellyfish_Right-Hand Shield_Glows Blue"
+      ]
+    },
+    {
+      "ID": 8729,
+      "Entries": [
+        "Jellyfish_Left Hand Shield_Glows Blue"
+      ]
+    },
+    {
+      "ID": 8740,
+      "Entries": [
+        "Gravestone Sword_Holy Element Enchant"
+      ]
+    },
+    {
+      "ID": 8750,
+      "Entries": [
+        "Emanuel\u0027s Sword_Debuff"
+      ]
+    },
+    {
+      "ID": 8751,
+      "Entries": [
+        "Emanuel\u0027s Sword_Debuff_For NPC"
+      ]
+    },
+    {
+      "ID": 8760,
+      "Entries": [
+        "Grafted Spider Sword_Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 8761,
+      "Entries": [
+        "Grafted Spider Sword_Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 8770,
+      "Entries": [
+        "Sword-Grafted Greatsword_Buff"
+      ]
+    },
+    {
+      "ID": 8775,
+      "Entries": [
+        "Cold Winter Scimitar_Skill Telegraph (Right Hand)"
+      ]
+    },
+    {
+      "ID": 8776,
+      "Entries": [
+        "Cold Winter Scimitar_Skill Telegraph (Left Hand)"
+      ]
+    },
+    {
+      "ID": 9000,
+      "Entries": [
+        "During Fire Death Animation, For Fire Effect"
+      ]
+    },
+    {
+      "ID": 9010,
+      "Entries": [
+        "Black Flame_HP Slip Damage"
+      ]
+    },
+    {
+      "ID": 9011,
+      "Entries": [
+        "Sword of Death_HP Slip Damage"
+      ]
+    },
+    {
+      "ID": 9012,
+      "Entries": [
+        "Sword of Death (Strong)_HP Slip Damage"
+      ]
+    },
+    {
+      "ID": 9013,
+      "Entries": [
+        "Sword of Death_Max HP Reduction"
+      ]
+    },
+    {
+      "ID": 9014,
+      "Entries": [
+        "Sword of Death_Max HP Reduction_For Maliketh"
+      ]
+    },
+    {
+      "ID": 11100,
+      "Entries": [
+        "For Enemy Defeat SFX"
+      ]
+    },
+    {
+      "ID": 11110,
+      "Entries": [
+        "Respawn Shockwave Telegraph (Team A)"
+      ]
+    },
+    {
+      "ID": 11111,
+      "Entries": [
+        "Respawn Shockwave Telegraph (Team B)"
+      ]
+    },
+    {
+      "ID": 11140,
+      "Entries": [
+        "For Score Rank 1 SFX"
+      ]
+    },
+    {
+      "ID": 11150,
+      "Entries": [
+        "Score Rank 1 (When Multiple) For SFX"
+      ]
+    },
+    {
+      "ID": 11200,
+      "Entries": [
+        "For Becoming Rank 1 or Defeating Rank 1"
+      ]
+    },
+    {
+      "ID": 11300,
+      "Entries": [
+        "Colosseum Buddy Appearance_Enemy"
+      ]
+    },
+    {
+      "ID": 30000,
+      "Entries": [
+        "Golden Order Flail_Buff Active SFX_Small"
+      ]
+    },
+    {
+      "ID": 30001,
+      "Entries": [
+        "Golden Order Flail_Buff Active SFX_Medium"
+      ]
+    },
+    {
+      "ID": 30002,
+      "Entries": [
+        "Golden Order Flail_Buff Active SFX_Large"
+      ]
+    },
+    {
+      "ID": 40002,
+      "Entries": [
+        "Poison_Spare"
+      ]
+    },
+    {
+      "ID": 40260,
+      "Entries": [
+        "Frost_Frost Falling VFX During Effect"
+      ]
+    },
+    {
+      "ID": 50100,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Torch SFX_ON"
+      ]
+    },
+    {
+      "ID": 50101,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Weak Torch SFX_ON"
+      ]
+    },
+    {
+      "ID": 50102,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Staff Lantern SFX_ON"
+      ]
+    },
+    {
+      "ID": 50103,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Waist Lantern SFX_ON"
+      ]
+    },
+    {
+      "ID": 50104,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Snake Head Type_Poison Smoke"
+      ]
+    },
+    {
+      "ID": 50110,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Shield_ON"
+      ]
+    },
+    {
+      "ID": 50111,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Concealment_Short Distance_ON"
+      ]
+    },
+    {
+      "ID": 50112,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Concealment_Mid Range_ON"
+      ]
+    },
+    {
+      "ID": 50113,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Concealment_Long Distance_ON"
+      ]
+    },
+    {
+      "ID": 50114,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Concealment_ON"
+      ]
+    },
+    {
+      "ID": 50115,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Concealment_ON"
+      ]
+    },
+    {
+      "ID": 50116,
+      "Entries": [
+        "c4300_Grave-Robbing Noble: Spirit Candle_Wandering Phantom"
+      ]
+    },
+    {
+      "ID": 50120,
+      "Entries": [
+        "c4020_Nazgul (Grub) Resident SFX"
+      ]
+    },
+    {
+      "ID": 50121,
+      "Entries": [
+        "c4020_Nazgul (Grub) HU Resident SFX"
+      ]
+    },
+    {
+      "ID": 50122,
+      "Entries": [
+        "c4020_Nazgul (Grub) Combat SFX"
+      ]
+    },
+    {
+      "ID": 50123,
+      "Entries": [
+        "c4020_Nazgul (Grub) Face Light-Up SFX"
+      ]
+    },
+    {
+      "ID": 50124,
+      "Entries": [
+        "c4020_Nazgul (Grub) Transparent"
+      ]
+    },
+    {
+      "ID": 50125,
+      "Entries": [
+        "c4020_Nazgul (Grub) Transparent"
+      ]
+    },
+    {
+      "ID": 50130,
+      "Entries": [
+        "c3000_Lost Soldier Lookout Torch SFX"
+      ]
+    },
+    {
+      "ID": 50131,
+      "Entries": [
+        "c3000_Lost Soldier Lookout Berserk SFX Red Eyes"
+      ]
+    },
+    {
+      "ID": 50132,
+      "Entries": [
+        "c3000_Lost Soldier Lookout Berserk SFX Persistent Wind"
+      ]
+    },
+    {
+      "ID": 50133,
+      "Entries": [
+        "c3000_Lost Soldier Lookout Flamethrower Pilot Light"
+      ]
+    },
+    {
+      "ID": 50134,
+      "Entries": [
+        "c3000_Lost Soldier Sword and Shield_Ghost Shader"
+      ]
+    },
+    {
+      "ID": 50160,
+      "Entries": [
+        "c6040_Wild Animal_Owl: Night_Eye Glow ON"
+      ]
+    },
+    {
+      "ID": 50170,
+      "Entries": [
+        "c4600_Troll_Fire Enchant_Base"
+      ]
+    },
+    {
+      "ID": 50171,
+      "Entries": [
+        "c4600_Troll_Fire Enchant_Midway"
+      ]
+    },
+    {
+      "ID": 50172,
+      "Entries": [
+        "c4600_Troll_Fire Enchant_Tip"
+      ]
+    },
+    {
+      "ID": 50173,
+      "Entries": [
+        "c4600_Troll: War Cry VFX_ON"
+      ]
+    },
+    {
+      "ID": 50175,
+      "Entries": [
+        "c4600_Troll: Royal Knight_Headless_Phantomize"
+      ]
+    },
+    {
+      "ID": 50200,
+      "Entries": [
+        "c3560_Godskin Priest: Post-HU_Upper Body_Miasma Aura"
+      ]
+    },
+    {
+      "ID": 50201,
+      "Entries": [
+        "c3560_Godskin Priest: Post-HU_Lower Body_Miasma Aura"
+      ]
+    },
+    {
+      "ID": 50202,
+      "Entries": [
+        "c3560_Godskin Priest: Pontiff\u0027s Left Eye_Heal Activation VFX"
+      ]
+    },
+    {
+      "ID": 50203,
+      "Entries": [
+        "c3560_Godskin Priest: Summon_Appearance Performance"
+      ]
+    },
+    {
+      "ID": 50250,
+      "Entries": [
+        "c3570_Godskin Priest (Another): Post-HU_Miasma Aura"
+      ]
+    },
+    {
+      "ID": 50251,
+      "Entries": [
+        "c3570_Godskin Priest (Another): Pontiff\u0027s Left Eye_Heal Activation VFX"
+      ]
+    },
+    {
+      "ID": 50252,
+      "Entries": [
+        "c3570_Godskin Priest (Another): Summon_Appearance Performance"
+      ]
+    },
+    {
+      "ID": 50300,
+      "Entries": [
+        "c7000_Buddy (Generic) Composition Shader (On Appearance)"
+      ]
+    },
+    {
+      "ID": 50301,
+      "Entries": [
+        "c7000_Buddy (Generic) Composition Shader (Appearing→Materialize)"
+      ]
+    },
+    {
+      "ID": 50302,
+      "Entries": [
+        "c7000_Buddy (Generic) Composition Shader (Physical→Disappearing)"
+      ]
+    },
+    {
+      "ID": 50303,
+      "Entries": [
+        "c7000_Buddy (Generic) Composition Shader (On Disappearance)"
+      ]
+    },
+    {
+      "ID": 50310,
+      "Entries": [
+        "c7000_Buddy (Generic) Stealth Effect (ON)"
+      ]
+    },
+    {
+      "ID": 50311,
+      "Entries": [
+        "c7000_Buddy (Generic) Stealth Effect (OFF)"
+      ]
+    },
+    {
+      "ID": 50316,
+      "Entries": [
+        "c7000_Buddy (Generic) Torch SFX"
+      ]
+    },
+    {
+      "ID": 50320,
+      "Entries": [
+        "c7000_Buddy (Generic) \u0022Go\u0022Receive Performance"
+      ]
+    },
+    {
+      "ID": 50321,
+      "Entries": [
+        "c7000_Buddy (Generic) \u0022Come\u0022Receive Performance"
+      ]
+    },
+    {
+      "ID": 50350,
+      "Entries": [
+        "c4050_Northern Mercenary_War Cry"
+      ]
+    },
+    {
+      "ID": 50400,
+      "Entries": [
+        "c4500_Wyvern: Flame Rune Shader (Never Glowing)"
+      ]
+    },
+    {
+      "ID": 50401,
+      "Entries": [
+        "c4500_Wyvern: Flame Rune Shader (Glow)"
+      ]
+    },
+    {
+      "ID": 50402,
+      "Entries": [
+        "c4500_Wyvern: Flame Rune Shader (Vanish)"
+      ]
+    },
+    {
+      "ID": 50403,
+      "Entries": [
+        "c4500_Wyvern: Flame Rune Shader (Always Glowing)"
+      ]
+    },
+    {
+      "ID": 50404,
+      "Entries": [
+        "c4500_Wyvern: Throwable Symbol"
+      ]
+    },
+    {
+      "ID": 50405,
+      "Entries": [
+        "c4500_Wyvern: Strongest Individual\u0027s Red Eyes"
+      ]
+    },
+    {
+      "ID": 50406,
+      "Entries": [
+        "c4500_Wyvern: Giant Wyvern_Dragon Roar_Lesser Red Eyes"
+      ]
+    },
+    {
+      "ID": 50407,
+      "Entries": [
+        "c4500_Wyvern: Giant Wyvern_Dragon Roar_PC Debuff"
+      ]
+    },
+    {
+      "ID": 50505,
+      "Entries": [
+        "c4200_Bat Independent Addition_Pupils Glow"
+      ]
+    },
+    {
+      "ID": 50610,
+      "Entries": [
+        "c4800_Greater Demon Enchanted State (Weapon Wreathed in Blood)"
+      ]
+    },
+    {
+      "ID": 50650,
+      "Entries": [
+        "c4800_Greater Demon Countdown Charge_Time 1 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50651,
+      "Entries": [
+        "c4800_Greater Demon Countdown Charge_Time 2 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50652,
+      "Entries": [
+        "c4800_Greater Demon Countdown Charge_Time 3 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50653,
+      "Entries": [
+        "c4800_Greater Demon Countdown Charge_Deleted (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50655,
+      "Entries": [
+        "c4800_Greater Demon Countdown Activation (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50660,
+      "Entries": [
+        "c4800_Greater Demon Bleed Curse Repel Performance_Time 1 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50661,
+      "Entries": [
+        "c4800_Greater Demon Bleed Curse Repel Performance_Time 2 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50662,
+      "Entries": [
+        "c4800_Greater Demon Bleed Curse Repel Performance_Time 3 (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50665,
+      "Entries": [
+        "c4800_Greater Demon Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 50700,
+      "Entries": [
+        "c4000_Nazgul (Attendant)_Lantern"
+      ]
+    },
+    {
+      "ID": 50710,
+      "Entries": [
+        "c4000_Nazgul (Attendant)_Targetable State (PC-Side Effect)"
+      ]
+    },
+    {
+      "ID": 50715,
+      "Entries": [
+        "c4000_Nazgul (Attendant)_Fade Out Horse on Dismount"
+      ]
+    },
+    {
+      "ID": 50800,
+      "Entries": [
+        "c3200_Red-Eyed Gypsy Lloyd\u0027s Talisman Effect"
+      ]
+    },
+    {
+      "ID": 50810,
+      "Entries": [
+        "c3200_Red-Eyed Gypsy Item HP Recovery"
+      ]
+    },
+    {
+      "ID": 50815,
+      "Entries": [
+        "c3200_Red-Eyed Gypsy Horse Seal Effect"
+      ]
+    },
+    {
+      "ID": 50820,
+      "Entries": [
+        "c3200_Red-Eyed Gypsy Charged Debuff"
+      ]
+    },
+    {
+      "ID": 50850,
+      "Entries": [
+        "cXXXX_Red-Eyed Gypsy Buddy Make Visual Red Phantom"
+      ]
+    },
+    {
+      "ID": 50851,
+      "Entries": [
+        "cXXXX_Red-Eyed Gypsy Buddy Entrance Fade"
+      ]
+    },
+    {
+      "ID": 50852,
+      "Entries": [
+        "cXXXX_Red-Eyed Gypsy Buddy \u0022Go\u0022Receive Performance"
+      ]
+    },
+    {
+      "ID": 50853,
+      "Entries": [
+        "cXXXX_Red-Eyed Gypsy Buddy \u0022Come\u0022Receive Performance"
+      ]
+    },
+    {
+      "ID": 50854,
+      "Entries": [
+        "cXXXX_Red-Eyed Gypsy Buddy \u0022Special Action A\u0022Receive Performance"
+      ]
+    },
+    {
+      "ID": 50859,
+      "Entries": [
+        "cXXXX_Gravestone Musician Make Visual Translucent Ghost"
+      ]
+    },
+    {
+      "ID": 50900,
+      "Entries": [
+        "c4910_King\u0027s Mole Magma Enchant Present"
+      ]
+    },
+    {
+      "ID": 50901,
+      "Entries": [
+        "c4910_King\u0027s Mole Magma Enchant None"
+      ]
+    },
+    {
+      "ID": 50950,
+      "Entries": [
+        "c3050_Old Veteran General_Post-HU Resident SFX (Torso)"
+      ]
+    },
+    {
+      "ID": 50951,
+      "Entries": [
+        "c3050_Old Veteran General_Post-HU Resident SFX (Feet)"
+      ]
+    },
+    {
+      "ID": 50955,
+      "Entries": [
+        "c3050_Old Veteran General_Buddy Enhancement Buff Attack Up"
+      ]
+    },
+    {
+      "ID": 50956,
+      "Entries": [
+        "c3050_Old Veteran General_Buddy Enhancement Buff Defense Power Increase"
+      ]
+    },
+    {
+      "ID": 50958,
+      "Entries": [
+        "c3050_Old Veteran General_Summoned State_For Initial Effect"
+      ]
+    },
+    {
+      "ID": 50959,
+      "Entries": [
+        "c3050_Old Veteran General_Summoned State"
+      ]
+    },
+    {
+      "ID": 50960,
+      "Entries": [
+        "c3050_Old Veteran General_Summoned_Death Mist_Medium (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 50961,
+      "Entries": [
+        "c3050_Old Veteran General_Summoned_Turn Invisible on Death"
+      ]
+    },
+    {
+      "ID": 50962,
+      "Entries": [
+        "c3050_Old Veteran General_Summoned_Complete Vanish"
+      ]
+    },
+    {
+      "ID": 50970,
+      "Entries": [
+        "c3010_Lost Race_Knight_Parry SFX 1"
+      ]
+    },
+    {
+      "ID": 50971,
+      "Entries": [
+        "c3010_Lost Race_Knight_Parry SFX 2"
+      ]
+    },
+    {
+      "ID": 50972,
+      "Entries": [
+        "c3010_Lost Race_Knight_Berserk State SFX"
+      ]
+    },
+    {
+      "ID": 50973,
+      "Entries": [
+        "c3010_Lost Race_Knight_Surcoat Sword and Shield_Draw SFX"
+      ]
+    },
+    {
+      "ID": 50974,
+      "Entries": [
+        "c3010_Lost Race_Knight_Surcoat Dual Wield_Draw SFX 1"
+      ]
+    },
+    {
+      "ID": 50975,
+      "Entries": [
+        "c3010_Lost Race_Knight_Surcoat Dual Wield_Draw SFX 2"
+      ]
+    },
+    {
+      "ID": 50976,
+      "Entries": [
+        "c3010_Lost Race_Knight_Surcoat Halberd_Draw SFX"
+      ]
+    },
+    {
+      "ID": 50978,
+      "Entries": [
+        "c3010_Lost Race_Knight_Red Eyes"
+      ]
+    },
+    {
+      "ID": 51000,
+      "Entries": [
+        "c3300_Marika\u0027s Direct Line PC Slimification"
+      ]
+    },
+    {
+      "ID": 51001,
+      "Entries": [
+        "c3300_Invisible Body for Marika\u0027s Direct Lineage Boss"
+      ]
+    },
+    {
+      "ID": 51002,
+      "Entries": [
+        "c3300_Invisible Weapon for Marika\u0027s Direct Lineage Boss"
+      ]
+    },
+    {
+      "ID": 51010,
+      "Entries": [
+        "c4100_Gray Demi-Human_Basic: Frenzy_Red Eyes"
+      ]
+    },
+    {
+      "ID": 51011,
+      "Entries": [
+        "c4100_Gray Demi-Human_Basic: Hyper Frenzy_Purple Eyes"
+      ]
+    },
+    {
+      "ID": 51012,
+      "Entries": [
+        "c4100_Gray Demi-Human_Basic: Hyper Frenzy_Buff Aura"
+      ]
+    },
+    {
+      "ID": 51020,
+      "Entries": [
+        "c4110_Gray Demi-Human_Small: Frenzy_Red Eyes"
+      ]
+    },
+    {
+      "ID": 51021,
+      "Entries": [
+        "c4110_Gray Demi-Human_Small: Hyper Frenzy_Purple Eyes"
+      ]
+    },
+    {
+      "ID": 51022,
+      "Entries": [
+        "c4110_Gray Demi-Human_Small: Hyper Frenzy_Buff Aura"
+      ]
+    },
+    {
+      "ID": 51030,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Hyper Frenzy_Purple Eyes"
+      ]
+    },
+    {
+      "ID": 51031,
+      "Entries": [
+        "c4130_Gray Demi-Human King: Hyper Frenzy_Buff Aura"
+      ]
+    },
+    {
+      "ID": 51040,
+      "Entries": [
+        "c4120_Gray Demi-Human_Berserker: Frenzy_Red Eyes"
+      ]
+    },
+    {
+      "ID": 51041,
+      "Entries": [
+        "c4120_Gray Demi-Human_Berserker: Hyper Frenzy_Purple Eyes"
+      ]
+    },
+    {
+      "ID": 51042,
+      "Entries": [
+        "c4120_Gray Demi-Human_Berserker: Hyper Frenzy_Buff Aura"
+      ]
+    },
+    {
+      "ID": 51050,
+      "Entries": [
+        "c3550_Demon Blood Believer_Slow SFX"
+      ]
+    },
+    {
+      "ID": 51051,
+      "Entries": [
+        "c3550_Demon Blood Believer_Enchant SFX"
+      ]
+    },
+    {
+      "ID": 51055,
+      "Entries": [
+        "c3550_Demon Blood Believer_Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 51100,
+      "Entries": [
+        "c3350_Crystal Tribe_Cracked Appearance"
+      ]
+    },
+    {
+      "ID": 51101,
+      "Entries": [
+        "c3350_Crystal Tribe_Cracking Performance"
+      ]
+    },
+    {
+      "ID": 51110,
+      "Entries": [
+        "c3350_Crystal Tribe_Shatter Display"
+      ]
+    },
+    {
+      "ID": 51120,
+      "Entries": [
+        "c3350_Crystal Tribe_Blink Signal_Permanent"
+      ]
+    },
+    {
+      "ID": 51121,
+      "Entries": [
+        "c3350_Crystal Tribe_Blink Signal_Release"
+      ]
+    },
+    {
+      "ID": 51130,
+      "Entries": [
+        "c3350_Crystal Tribe_Make Appearance Elite"
+      ]
+    },
+    {
+      "ID": 51150,
+      "Entries": [
+        "c4220_Land Octopus_Self-Devouring Recovery SFX"
+      ]
+    },
+    {
+      "ID": 51151,
+      "Entries": [
+        "c4220_Land Octopus_Drool"
+      ]
+    },
+    {
+      "ID": 51152,
+      "Entries": [
+        "c4220_Land Octopus_Severed Tentacle (Right)"
+      ]
+    },
+    {
+      "ID": 51153,
+      "Entries": [
+        "c4220_Land Octopus_Severed Tentacle (Left)"
+      ]
+    },
+    {
+      "ID": 51200,
+      "Entries": [
+        "c4310_Wandering Royal Army Torch SFX"
+      ]
+    },
+    {
+      "ID": 51201,
+      "Entries": [
+        "For Enchant Test"
+      ]
+    },
+    {
+      "ID": 51202,
+      "Entries": [
+        "Wandering Series: Spiritize"
+      ]
+    },
+    {
+      "ID": 51203,
+      "Entries": [
+        "Wandering Series: Death Mist"
+      ]
+    },
+    {
+      "ID": 51204,
+      "Entries": [
+        "Wandering Series: Turn Invisible on Death"
+      ]
+    },
+    {
+      "ID": 51205,
+      "Entries": [
+        "c4310_Wandering Royal Army Fire Enchant Activation (For Straight Sword)"
+      ]
+    },
+    {
+      "ID": 51206,
+      "Entries": [
+        "c4310_Wandering Royal Army Fire Enchant Activation (For Warhammer)"
+      ]
+    },
+    {
+      "ID": 51207,
+      "Entries": [
+        "c4310_Wandering Royal Army Fire Enchant Activation (For Two-Handed Sword)"
+      ]
+    },
+    {
+      "ID": 51208,
+      "Entries": [
+        "c4310_Wandering Royal Army Fire Enchant Activation (For Spear and Shield)"
+      ]
+    },
+    {
+      "ID": 51209,
+      "Entries": [
+        "c4310_Wandering Royal Army For Extinguishing Fire Enchant"
+      ]
+    },
+    {
+      "ID": 51210,
+      "Entries": [
+        "Wandering Series: Phantom Params for Mausoleum Guard"
+      ]
+    },
+    {
+      "ID": 51211,
+      "Entries": [
+        "c4310_Wandering Royal Army Chaos Sickness_Resident Eye Glow Performance"
+      ]
+    },
+    {
+      "ID": 51212,
+      "Entries": [
+        "c4310_Wandering Royal Army Holy Enchant Activation (For Straight Sword)"
+      ]
+    },
+    {
+      "ID": 51213,
+      "Entries": [
+        "c4310_Wandering Royal Army Holy Enchant Activation (For Greatsword)"
+      ]
+    },
+    {
+      "ID": 51214,
+      "Entries": [
+        "c4311_Wandering Royal Army Concentrate Activation (For Straight Sword)"
+      ]
+    },
+    {
+      "ID": 51215,
+      "Entries": [
+        "c4312_Wandering Royal Army Concentrate Activation (For Greatsword)"
+      ]
+    },
+    {
+      "ID": 51216,
+      "Entries": [
+        "c4312_Wandering Royal Army Concentrate Activation_Activates on Attack"
+      ]
+    },
+    {
+      "ID": 51217,
+      "Entries": [
+        "c4310_Wandering Royal Army For Concealment Check"
+      ]
+    },
+    {
+      "ID": 51220,
+      "Entries": [
+        "c4140_Snake-Snail: Summoned: Spirit State"
+      ]
+    },
+    {
+      "ID": 51221,
+      "Entries": [
+        "c4140_Snake-Snail: Summoned: Appearance Effect"
+      ]
+    },
+    {
+      "ID": 51222,
+      "Entries": [
+        "c4140_Snake-Snail: Summoned: Transparent on Appearance"
+      ]
+    },
+    {
+      "ID": 51223,
+      "Entries": [
+        "c4140_Snake-Snail: White Snake-Snail When Concealed Faint Glow"
+      ]
+    },
+    {
+      "ID": 51230,
+      "Entries": [
+        "c4140_Snake-Snail: White Snake-Snail Transparent via Concealment"
+      ]
+    },
+    {
+      "ID": 51250,
+      "Entries": [
+        "c4240_Fingercreeper_Paralysis (PC-Side SFX)"
+      ]
+    },
+    {
+      "ID": 51300,
+      "Entries": [
+        "c3170_Wolf Rider_Enchanted State_Bow Center SFX"
+      ]
+    },
+    {
+      "ID": 51301,
+      "Entries": [
+        "c3170_Wolf Rider_Enchanted State_Bow Near-Center SFX"
+      ]
+    },
+    {
+      "ID": 51302,
+      "Entries": [
+        "c3170_Wolf Rider_Enchanted State_Bow Near-Tip SFX"
+      ]
+    },
+    {
+      "ID": 51303,
+      "Entries": [
+        "c3170_Wolf Rider_Enchanted State_Bow Tip SFX"
+      ]
+    },
+    {
+      "ID": 51350,
+      "Entries": [
+        "c4660_Highroad Guardian_Resident SFX (Heart)"
+      ]
+    },
+    {
+      "ID": 51351,
+      "Entries": [
+        "c4660_Highroad Guardian_Breath SFX"
+      ]
+    },
+    {
+      "ID": 51352,
+      "Entries": [
+        "c4660_Highroad Guardian_Fire Lights"
+      ]
+    },
+    {
+      "ID": 51353,
+      "Entries": [
+        "c4660_Highroad Guardian_Fire Is Out"
+      ]
+    },
+    {
+      "ID": 51354,
+      "Entries": [
+        "c4660_Highroad Guardian_Fire Fading Out"
+      ]
+    },
+    {
+      "ID": 51355,
+      "Entries": [
+        "c4660_Highroad Guardian_Pole Weapon Ancient Enchant"
+      ]
+    },
+    {
+      "ID": 51356,
+      "Entries": [
+        "c4660_Highroad Guardian_Bow Ancient Enchant"
+      ]
+    },
+    {
+      "ID": 51357,
+      "Entries": [
+        "c4660_Highroad Guardian_Half-Broken Variant_Various Lights Off"
+      ]
+    },
+    {
+      "ID": 51400,
+      "Entries": [
+        "c3600_Light/Dark Walker_Enhancement Display_Pattern"
+      ]
+    },
+    {
+      "ID": 51401,
+      "Entries": [
+        "c3600_Light/Dark Walker_Enhancement Display_Weapon Glow"
+      ]
+    },
+    {
+      "ID": 51402,
+      "Entries": [
+        "c3600_Light/Dark Walker_Enhancement Display_Pattern"
+      ]
+    },
+    {
+      "ID": 51403,
+      "Entries": [
+        "c3600_Light/Dark Walker_Enhancement Display_Weapon Glow"
+      ]
+    },
+    {
+      "ID": 51450,
+      "Entries": [
+        "c4710_King of Ghouls_Human Mode Weapon Persistent SFX"
+      ]
+    },
+    {
+      "ID": 51451,
+      "Entries": [
+        "c4710_King of Ghouls_Snake Mode Face Hidden"
+      ]
+    },
+    {
+      "ID": 51452,
+      "Entries": [
+        "c4710_King of Ghouls_Human Mode Face Display"
+      ]
+    },
+    {
+      "ID": 51500,
+      "Entries": [
+        "c3360_Ancestor Worshipper_Possession SFX_Hidden"
+      ]
+    },
+    {
+      "ID": 51501,
+      "Entries": [
+        "c3360_Ancestor Worshipper_Possession SFX_Luminous"
+      ]
+    },
+    {
+      "ID": 51502,
+      "Entries": [
+        "c3360_Ancestor Worshipper_Recovery SFX"
+      ]
+    },
+    {
+      "ID": 51503,
+      "Entries": [
+        "c3360_Ancestor Worshipper_SFX on Debuff"
+      ]
+    },
+    {
+      "ID": 51504,
+      "Entries": [
+        "c3360_Ancestor Worshipper_Drain State Persistent SFX"
+      ]
+    },
+    {
+      "ID": 51505,
+      "Entries": [
+        "c3360_Ancestor Worshipper_SFX on Drain"
+      ]
+    },
+    {
+      "ID": 51506,
+      "Entries": [
+        "c3360_Ancestor Worshipper (Male)_Drain SFX on Defeat"
+      ]
+    },
+    {
+      "ID": 51507,
+      "Entries": [
+        "c3370_Ancestor Worshipper (Female)_Drain SFX on Defeat"
+      ]
+    },
+    {
+      "ID": 51508,
+      "Entries": [
+        "c3360_Ancestor Worshipper (Male)_Phantomize"
+      ]
+    },
+    {
+      "ID": 51509,
+      "Entries": [
+        "c3360_Ancestor Worshipper (Male) Spirit_Vanish on Death"
+      ]
+    },
+    {
+      "ID": 51550,
+      "Entries": [
+        "c4260_Watchdog Golem Tail Light Off"
+      ]
+    },
+    {
+      "ID": 51551,
+      "Entries": [
+        "c4260_Watchdog Golem Tail Glow_Fire Ver"
+      ]
+    },
+    {
+      "ID": 51552,
+      "Entries": [
+        "c4260_Watchdog Golem Tail Glow_Lightning Ver"
+      ]
+    },
+    {
+      "ID": 51553,
+      "Entries": [
+        "c4260_Watchdog Golem Tail Glow_Ice Ver"
+      ]
+    },
+    {
+      "ID": 51600,
+      "Entries": [
+        "c3500_Buried Skeleton_Thread Performance During Revival"
+      ]
+    },
+    {
+      "ID": 51601,
+      "Entries": [
+        "c3500_Buried Skeleton_Core Performance During Supine Revival"
+      ]
+    },
+    {
+      "ID": 51602,
+      "Entries": [
+        "c3500_Buried Skeleton_Core Performance During Face-Down Revival"
+      ]
+    },
+    {
+      "ID": 51603,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Spear)"
+      ]
+    },
+    {
+      "ID": 51604,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Crossbow)"
+      ]
+    },
+    {
+      "ID": 51605,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Reaper)"
+      ]
+    },
+    {
+      "ID": 51606,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Sword)"
+      ]
+    },
+    {
+      "ID": 51607,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Right Twin Swords)"
+      ]
+    },
+    {
+      "ID": 51608,
+      "Entries": [
+        "c3500_Buried Skeleton_Night King\u0027s Kindred Buff (Left Twin Swords)"
+      ]
+    },
+    {
+      "ID": 51609,
+      "Entries": [
+        "c3500_Buried Skeleton_Visibility Improvement for Night King\u0027s Kin Summon"
+      ]
+    },
+    {
+      "ID": 51650,
+      "Entries": [
+        "c4310_Wandering Royal Army Torch SFX"
+      ]
+    },
+    {
+      "ID": 51700,
+      "Entries": [
+        "c3150_Rune Hunter Knight"
+      ]
+    },
+    {
+      "ID": 51710,
+      "Entries": [
+        "c3150_Rune Hunter Knight_Morning Concealment"
+      ]
+    },
+    {
+      "ID": 51720,
+      "Entries": [
+        "c3150_Rune Hunter Knight\u0027s Horse_VFX Playback Category\u0022Main Body\u002BEffect\u0022Priority\u00221\u0022"
+      ]
+    },
+    {
+      "ID": 51721,
+      "Entries": [
+        "c3150_Rune Hunter Knight\u0027s Horse_VFX Playback Category\u0022Main Body-Effect\u0022Priority\u00221\u0022"
+      ]
+    },
+    {
+      "ID": 51750,
+      "Entries": [
+        "c3251_Tree Sentinel (Leader): Torch SFX"
+      ]
+    },
+    {
+      "ID": 51751,
+      "Entries": [
+        "c3251_Tree Sentinel (Leader): Magic Shield SFX"
+      ]
+    },
+    {
+      "ID": 51752,
+      "Entries": [
+        "c3251_Tree Sentinel (Leader): Sanctuary_Self_Active Effect"
+      ]
+    },
+    {
+      "ID": 51753,
+      "Entries": [
+        "c3251_Tree Sentinel (Leader): Sanctuary_Ally_Active Effect"
+      ]
+    },
+    {
+      "ID": 51760,
+      "Entries": [
+        "c3250_Tree Sentinel (Deformed)_Lightning Charge SFX"
+      ]
+    },
+    {
+      "ID": 51761,
+      "Entries": [
+        "c3250_Tree Sentinel (Deformed)_Magic Shield SFX"
+      ]
+    },
+    {
+      "ID": 51770,
+      "Entries": [
+        "c3252_Tree Sentinel (Sorcerer): HU_Additional Chant SFX_ON"
+      ]
+    },
+    {
+      "ID": 51771,
+      "Entries": [
+        "c3252_Tree Sentinel (Sorcerer): Spirit Display_ON"
+      ]
+    },
+    {
+      "ID": 51772,
+      "Entries": [
+        "c3252_Tree Sentinel (Sorcerer): On Warp_Concealment_ON"
+      ]
+    },
+    {
+      "ID": 51800,
+      "Entries": [
+        "c3800_Cleanrot Knights_Magic Shield SFX"
+      ]
+    },
+    {
+      "ID": 51801,
+      "Entries": [
+        "c3800_Cleanrot Knights_Magic Shield_Activation Reserved State SFX"
+      ]
+    },
+    {
+      "ID": 51802,
+      "Entries": [
+        "c3800_Cleanrot Knights_Generic Defense UP SFX"
+      ]
+    },
+    {
+      "ID": 51850,
+      "Entries": [
+        "c4670_Ancestral Spirit_Horn Enhanced State Hidden"
+      ]
+    },
+    {
+      "ID": 51851,
+      "Entries": [
+        "c4670_Ancestral Spirit_Horn Enhanced State Display"
+      ]
+    },
+    {
+      "ID": 51852,
+      "Entries": [
+        "c4670_Ancestral Spirit_Life Absorption State"
+      ]
+    },
+    {
+      "ID": 51853,
+      "Entries": [
+        "c4670_Ancestral Spirit_Wild Animal Phantomization"
+      ]
+    },
+    {
+      "ID": 51900,
+      "Entries": [
+        "c4720_Beast-Clad Godfrey: Resonance Effect_ON"
+      ]
+    },
+    {
+      "ID": 51901,
+      "Entries": [
+        "c4720_Beast-Clad Godfrey: Spirit Display_ON"
+      ]
+    },
+    {
+      "ID": 51950,
+      "Entries": [
+        "c4370_Wandering Royal Army (Foot Soldier) Torch SFX"
+      ]
+    },
+    {
+      "ID": 51951,
+      "Entries": [
+        "c4376_Wandering Royal Army (Foot Soldier) Miquella Faction_Elixir Persistent Effect"
+      ]
+    },
+    {
+      "ID": 51952,
+      "Entries": [
+        "c4376_Wandering Royal Army (Foot Soldier) Chaos Sickness_Resident Eye Glow Performance"
+      ]
+    },
+    {
+      "ID": 51953,
+      "Entries": [
+        "c4375_Wandering Royal Army (Foot Soldier)_Mausoleum Guard Phantom Parameters"
+      ]
+    },
+    {
+      "ID": 51954,
+      "Entries": [
+        "c4370_Wandering Royal Army (Foot Soldier) Torch SFX_OFF"
+      ]
+    },
+    {
+      "ID": 52000,
+      "Entries": [
+        "c3910_Giant\u0027s Fire Fat Monk: Surcoat_Head Plate Flame"
+      ]
+    },
+    {
+      "ID": 52001,
+      "Entries": [
+        "c3910_Giant\u0027s Fire Fat Monk: Surcoat_Eruption State"
+      ]
+    },
+    {
+      "ID": 52050,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Pollen Spread"
+      ]
+    },
+    {
+      "ID": 52051,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Poison Spread"
+      ]
+    },
+    {
+      "ID": 52052,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Flower-Blooming Old Man_Buff"
+      ]
+    },
+    {
+      "ID": 52053,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Awakening_Flower"
+      ]
+    },
+    {
+      "ID": 52054,
+      "Entries": [
+        "c3650_Worm-Eaten Race_Awakening_Weapon ※Unused"
+      ]
+    },
+    {
+      "ID": 52100,
+      "Entries": [
+        "c4190_Scarab (Common): Growth Start_Telegraph"
+      ]
+    },
+    {
+      "ID": 52101,
+      "Entries": [
+        "c4190_Scarab (Common): Growth Complete_Luminous"
+      ]
+    },
+    {
+      "ID": 52102,
+      "Entries": [
+        "c4190_Scarab (Common): Growth Complete_Lingering"
+      ]
+    },
+    {
+      "ID": 52103,
+      "Entries": [
+        "c4190_Scarab (Common): Concealment ON"
+      ]
+    },
+    {
+      "ID": 52104,
+      "Entries": [
+        "c4190_Scarab (Common): Metal Individual_ON"
+      ]
+    },
+    {
+      "ID": 52105,
+      "Entries": [
+        "c4190_Scarab (Large): Explosion Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52106,
+      "Entries": [
+        "c4191_Scarab (Small): Explosion Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52107,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Explosion Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52113,
+      "Entries": [
+        "c4190_Scarab (Large): Flask Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52114,
+      "Entries": [
+        "c4191_Scarab (Small): Flask Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52115,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Flask Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52116,
+      "Entries": [
+        "c4190_Scarab (Large): Ore Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52117,
+      "Entries": [
+        "c4191_Scarab (Small): Ore Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52118,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Ore Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52119,
+      "Entries": [
+        "c4190_Scarab (Large): Sorcery Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52120,
+      "Entries": [
+        "c4191_Scarab (Small): Sorcery Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52121,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Sorcery Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52122,
+      "Entries": [
+        "c4190_Scarab (Large): Faith Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52123,
+      "Entries": [
+        "c4191_Scarab (Small): Faith Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52124,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Faith Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52125,
+      "Entries": [
+        "c4190_Scarab (Large): Skill Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52126,
+      "Entries": [
+        "c4191_Scarab (Small): Skill Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52127,
+      "Entries": [
+        "c4192_Scarab (Extra Large): Skill Type_Sphere SFX"
+      ]
+    },
+    {
+      "ID": 52150,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Red Glow"
+      ]
+    },
+    {
+      "ID": 52151,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Blue Glow"
+      ]
+    },
+    {
+      "ID": 52152,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Tentacle Discoloration"
+      ]
+    },
+    {
+      "ID": 52153,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Red Glow_Weak"
+      ]
+    },
+    {
+      "ID": 52154,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Tentacle Discoloration Release"
+      ]
+    },
+    {
+      "ID": 52155,
+      "Entries": [
+        "c4180_Spirit Jellyfish_Purple Glow"
+      ]
+    },
+    {
+      "ID": 52200,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Rock Funnel_A"
+      ]
+    },
+    {
+      "ID": 52201,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Rock Funnel_B"
+      ]
+    },
+    {
+      "ID": 52202,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Rock Funnel_C"
+      ]
+    },
+    {
+      "ID": 52203,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Rock Funnel_D"
+      ]
+    },
+    {
+      "ID": 52204,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Right Foot_Gravity"
+      ]
+    },
+    {
+      "ID": 52205,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Left Foot_Gravity"
+      ]
+    },
+    {
+      "ID": 52206,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: HU2_Torso Charged"
+      ]
+    },
+    {
+      "ID": 52207,
+      "Entries": [
+        "c4730_Radahn of the Scrawny Horse: Brief Concealment on NPC Death for Radahn Festival"
+      ]
+    },
+    {
+      "ID": 52230,
+      "Entries": [
+        "c3400_Gladiator_War Cry Buff"
+      ]
+    },
+    {
+      "ID": 52231,
+      "Entries": [
+        "c3400_Gladiator_Rot Enchant (Greataxe)"
+      ]
+    },
+    {
+      "ID": 52232,
+      "Entries": [
+        "c3400_Gladiator_Rot Enchant (Twin Hammers_Right)"
+      ]
+    },
+    {
+      "ID": 52233,
+      "Entries": [
+        "c3400_Gladiator_Rot Enchant (Twin Hammers_Left)"
+      ]
+    },
+    {
+      "ID": 52250,
+      "Entries": [
+        "c2100_Black Knife Assassin_Vanish"
+      ]
+    },
+    {
+      "ID": 52251,
+      "Entries": [
+        "c2100_Black Knife Assassin_Concealment Released"
+      ]
+    },
+    {
+      "ID": 52252,
+      "Entries": [
+        "c2100_Black Knife Assassin_Vanish_Distance Specification"
+      ]
+    },
+    {
+      "ID": 52300,
+      "Entries": [
+        "c4460_Large Weapon Ganmen_Oil-Covered State"
+      ]
+    },
+    {
+      "ID": 52301,
+      "Entries": [
+        "c4460_Large Weapon Ganmen_Oil-Covered State_Oil Spray Effect"
+      ]
+    },
+    {
+      "ID": 52302,
+      "Entries": [
+        "c4460_Large Weapon Ganmen_Suppress Pipe and Mouth Glow"
+      ]
+    },
+    {
+      "ID": 52303,
+      "Entries": [
+        "c4460_Large Weapon Ganmen_Head Exhaust SFX"
+      ]
+    },
+    {
+      "ID": 52304,
+      "Entries": [
+        "c4460_Large Weapon Ganmen_Ears, Mouth Heat SFX"
+      ]
+    },
+    {
+      "ID": 52350,
+      "Entries": [
+        "c2040_Rennala\u0027s Children_While Singing"
+      ]
+    },
+    {
+      "ID": 52351,
+      "Entries": [
+        "c2030_Fertile Rennala_Barrier State_Unscathed"
+      ]
+    },
+    {
+      "ID": 52352,
+      "Entries": [
+        "c2040_Rennala\u0027s Children_Candlestick Lighting"
+      ]
+    },
+    {
+      "ID": 52353,
+      "Entries": [
+        "c2040_Rennala\u0027s Children_Candlestick Lighting 2"
+      ]
+    },
+    {
+      "ID": 52354,
+      "Entries": [
+        "c2030_Fertile Rennala_Barrier State"
+      ]
+    },
+    {
+      "ID": 52355,
+      "Entries": [
+        "c2030_Fertile Rennala_Barrier State_Crack"
+      ]
+    },
+    {
+      "ID": 52356,
+      "Entries": [
+        "c2030_Fertile Rennala_Barrier State_About to Break"
+      ]
+    },
+    {
+      "ID": 52357,
+      "Entries": [
+        "c2030_Fertile Rennala_Summoned"
+      ]
+    },
+    {
+      "ID": 52358,
+      "Entries": [
+        "c2030_Fertile Rennala_Barrier State_Half-Collapsed"
+      ]
+    },
+    {
+      "ID": 52359,
+      "Entries": [
+        "c2030_Fertile Rennala_Generating Barrier"
+      ]
+    },
+    {
+      "ID": 52390,
+      "Entries": [
+        "c3850_Balloon Puppet Soldier_Magic Supply"
+      ]
+    },
+    {
+      "ID": 52391,
+      "Entries": [
+        "c3850_Balloon Puppet Soldier_Magic Overload"
+      ]
+    },
+    {
+      "ID": 52392,
+      "Entries": [
+        "c3850_Balloon Puppet Soldier_Fire Pot"
+      ]
+    },
+    {
+      "ID": 52393,
+      "Entries": [
+        "c3850_Balloon Puppet Soldier_Magic Pot"
+      ]
+    },
+    {
+      "ID": 52400,
+      "Entries": [
+        "c2010_Wolf-Headed Warrior_HU Red Eyes"
+      ]
+    },
+    {
+      "ID": 52401,
+      "Entries": [
+        "c2010_Wolf-Headed Warrior_Recovery Effect SFX"
+      ]
+    },
+    {
+      "ID": 52402,
+      "Entries": [
+        "c2010_Wolf-Headed Warrior_Shadow Phantom"
+      ]
+    },
+    {
+      "ID": 52403,
+      "Entries": [
+        "c2010_Wolf-Headed Warrior_Death Sword Enchant"
+      ]
+    },
+    {
+      "ID": 52420,
+      "Entries": [
+        "c3860_Flying Puppet Soldier_Fire Pot"
+      ]
+    },
+    {
+      "ID": 52421,
+      "Entries": [
+        "c3860_Flying Puppet Soldier_Lightning Pot"
+      ]
+    },
+    {
+      "ID": 52450,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Enhancement Powder Effect"
+      ]
+    },
+    {
+      "ID": 52451,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Enhancement Powder Effect_SE Part"
+      ]
+    },
+    {
+      "ID": 52452,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Doping"
+      ]
+    },
+    {
+      "ID": 52453,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Throw Explosion Performance"
+      ]
+    },
+    {
+      "ID": 52454,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Paralysis Powder for Buddy_Clinging"
+      ]
+    },
+    {
+      "ID": 52455,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Paralysis Powder for Buddy_Explosion"
+      ]
+    },
+    {
+      "ID": 52456,
+      "Entries": [
+        "c3700_Perfumer Sorcerer_Barrier Powder Effect"
+      ]
+    },
+    {
+      "ID": 52500,
+      "Entries": [
+        "c2500_Godfrey\u0027s Sixteen Knights_Tail Skill Use Check"
+      ]
+    },
+    {
+      "ID": 52501,
+      "Entries": [
+        "c2500_Godfrey\u0027s Sixteen Knights_Throat Sac Skill Use Check"
+      ]
+    },
+    {
+      "ID": 52502,
+      "Entries": [
+        "c2500_Godfrey\u0027s Sixteen Knights_Wing Skill Use Check"
+      ]
+    },
+    {
+      "ID": 52503,
+      "Entries": [
+        "c2500_Godfrey\u0027s Sixteen Knights_Arm Horn Skill Use Check"
+      ]
+    },
+    {
+      "ID": 52504,
+      "Entries": [
+        "c2500_Godfrey\u0027s Sixteen Knights_Shoulder Horn Skill Use Check"
+      ]
+    },
+    {
+      "ID": 52510,
+      "Entries": [
+        "c4090_Dog Rat (Large): Chaos Individual_Yellow Eyes"
+      ]
+    },
+    {
+      "ID": 52520,
+      "Entries": [
+        "c4080_Dog Rat: Chaos Individual_Yellow Eyes"
+      ]
+    },
+    {
+      "ID": 52530,
+      "Entries": [
+        "c0120_Catapult Dummy: Evil Eye Telegraph Performance"
+      ]
+    },
+    {
+      "ID": 52531,
+      "Entries": [
+        "c0120_Catapult Dummy: Evil Eye Damage Performance"
+      ]
+    },
+    {
+      "ID": 52550,
+      "Entries": [
+        "c3660_Rune Citizen_Torch SFX"
+      ]
+    },
+    {
+      "ID": 52551,
+      "Entries": [
+        "c3660_Rune Citizen_Necromancer Torch SFX"
+      ]
+    },
+    {
+      "ID": 52552,
+      "Entries": [
+        "c3660_Rune Citizen_Skeleton Enhancement Buff SFX"
+      ]
+    },
+    {
+      "ID": 52553,
+      "Entries": [
+        "c3660_Rune Citizen: Chaos Individual_Yellow Eyes"
+      ]
+    },
+    {
+      "ID": 52600,
+      "Entries": [
+        "c3252_Tree Sentinel (Sorcerer)_Magic Shield SFX"
+      ]
+    },
+    {
+      "ID": 52650,
+      "Entries": [
+        "c4480_Rune-Eating Flower (Parent Plant) Ignition"
+      ]
+    },
+    {
+      "ID": 52651,
+      "Entries": [
+        "c4480_Rune-Eating Flower (Offshoot) Ignition"
+      ]
+    },
+    {
+      "ID": 52670,
+      "Entries": [
+        "c4310_Wandering Lowly Soldier Holy Element Enchant Naginata"
+      ]
+    },
+    {
+      "ID": 52671,
+      "Entries": [
+        "c4310_Wandering Lowly Soldier Holy Element Enchant Shotel"
+      ]
+    },
+    {
+      "ID": 52672,
+      "Entries": [
+        "c4310_Wandering Lowly Soldier Holy Element Enchant Chain Sickle"
+      ]
+    },
+    {
+      "ID": 52700,
+      "Entries": [
+        "c4750: The Grafted King_Storm Persistent"
+      ]
+    },
+    {
+      "ID": 52701,
+      "Entries": [
+        "c4750: The Grafted King_Firestorm Persistent"
+      ]
+    },
+    {
+      "ID": 52702,
+      "Entries": [
+        "c4750: The Grafted King_Fire Enchant"
+      ]
+    },
+    {
+      "ID": 52703,
+      "Entries": [
+        "c4750: The Grafted King_Fire Enchant"
+      ]
+    },
+    {
+      "ID": 52750,
+      "Entries": [
+        "c4430_Living Stone: Eyeball_Luminous"
+      ]
+    },
+    {
+      "ID": 52800,
+      "Entries": [
+        "c2110_Maliketh the Black Blade_Moonlight Enchant"
+      ]
+    },
+    {
+      "ID": 52801,
+      "Entries": [
+        "c2110_Maliketh the Black Blade_Moonlight Enchant Release"
+      ]
+    },
+    {
+      "ID": 52810,
+      "Entries": [
+        "c3181_Rune Wolf_Wolf Buff"
+      ]
+    },
+    {
+      "ID": 52850,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Electrified SFX_Body 1"
+      ]
+    },
+    {
+      "ID": 52851,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Electrified SFX_Body 2"
+      ]
+    },
+    {
+      "ID": 52852,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Electrified SFX_Body 3"
+      ]
+    },
+    {
+      "ID": 52853,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Electrified SFX_Head"
+      ]
+    },
+    {
+      "ID": 52860,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Horn Glow"
+      ]
+    },
+    {
+      "ID": 52870,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Weak Point Check"
+      ]
+    },
+    {
+      "ID": 52880,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Super Electrified SFX_Lightning"
+      ]
+    },
+    {
+      "ID": 52881,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Super Electrified SFX_Wind Pressure"
+      ]
+    },
+    {
+      "ID": 52882,
+      "Entries": [
+        "c4510_Guardian\u0027s Descendant_Auto Nito Sword"
+      ]
+    },
+    {
+      "ID": 52900,
+      "Entries": [
+        "c4550_Wild Dog Tyranno_Red Eyes"
+      ]
+    },
+    {
+      "ID": 52901,
+      "Entries": [
+        "c4550_Wild Dog Tyranno Appearance Adjustment_Sluggish"
+      ]
+    },
+    {
+      "ID": 52950,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Right Hand Incantation Display_Back of Hand"
+      ]
+    },
+    {
+      "ID": 52951,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Right Hand Incantation Display_Finger"
+      ]
+    },
+    {
+      "ID": 52952,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Right Hand Incantation Display_Thumb"
+      ]
+    },
+    {
+      "ID": 52960,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Left Hand Incantation Display_Back of Hand"
+      ]
+    },
+    {
+      "ID": 52961,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Left Hand Incantation Display_Finger"
+      ]
+    },
+    {
+      "ID": 52962,
+      "Entries": [
+        "c4760_Giant_Incantations Unlocked_Left Hand Incantation Display_Thumb"
+      ]
+    },
+    {
+      "ID": 52970,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 1"
+      ]
+    },
+    {
+      "ID": 52971,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 2"
+      ]
+    },
+    {
+      "ID": 52972,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 3"
+      ]
+    },
+    {
+      "ID": 52973,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 4"
+      ]
+    },
+    {
+      "ID": 52974,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 5"
+      ]
+    },
+    {
+      "ID": 52975,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 6"
+      ]
+    },
+    {
+      "ID": 52976,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 7"
+      ]
+    },
+    {
+      "ID": 52977,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 8"
+      ]
+    },
+    {
+      "ID": 52978,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Inside_Phase 9"
+      ]
+    },
+    {
+      "ID": 52980,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 1"
+      ]
+    },
+    {
+      "ID": 52981,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 2"
+      ]
+    },
+    {
+      "ID": 52982,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 3"
+      ]
+    },
+    {
+      "ID": 52983,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 4"
+      ]
+    },
+    {
+      "ID": 52984,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 5"
+      ]
+    },
+    {
+      "ID": 52985,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 6"
+      ]
+    },
+    {
+      "ID": 52986,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 7"
+      ]
+    },
+    {
+      "ID": 52987,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 8"
+      ]
+    },
+    {
+      "ID": 52988,
+      "Entries": [
+        "c4760_Giant_Weak Point Display_Outside_Phase 9"
+      ]
+    },
+    {
+      "ID": 53000,
+      "Entries": [
+        "c8000_PC\u0027s Horse_Phantom Display"
+      ]
+    },
+    {
+      "ID": 53099,
+      "Entries": [
+        "Slot Reserve"
+      ]
+    },
+    {
+      "ID": 53100,
+      "Entries": [
+        "c4381_Destruction Believer (Fire Believer): Staff_Strong Fire"
+      ]
+    },
+    {
+      "ID": 53101,
+      "Entries": [
+        "c4381_Destruction Believer (Fire Believer): Red Eyes"
+      ]
+    },
+    {
+      "ID": 53102,
+      "Entries": [
+        "c4381_Destruction Believer (Fire Believer): Staff_Weak Fire"
+      ]
+    },
+    {
+      "ID": 53105,
+      "Entries": [
+        "c4385_Destruction Believer (Poison-Rot Believer): Poison Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 53150,
+      "Entries": [
+        "c4380_Destruction Believer (Meteor Callers): Rock Enchant_Rock Clinging"
+      ]
+    },
+    {
+      "ID": 53151,
+      "Entries": [
+        "c4380_Destruction Believer (Meteor Callers): Rock Enchant_Rock Shatter"
+      ]
+    },
+    {
+      "ID": 53200,
+      "Entries": [
+        "c3320_Marika Slime_Thorn Appearance During Throw Performance"
+      ]
+    },
+    {
+      "ID": 53201,
+      "Entries": [
+        "c3320_Marika Slime_Charged Appearance"
+      ]
+    },
+    {
+      "ID": 53202,
+      "Entries": [
+        "c3320_Marika Slime_Mercury Wet on Mohasu"
+      ]
+    },
+    {
+      "ID": 53210,
+      "Entries": [
+        "Dress-Up NPC_Shader for Dark Spirit"
+      ]
+    },
+    {
+      "ID": 53211,
+      "Entries": [
+        "Dress-Up NPC_Fake Light Source"
+      ]
+    },
+    {
+      "ID": 53212,
+      "Entries": [
+        "Dress-Up NPC_Shader for White Phantom"
+      ]
+    },
+    {
+      "ID": 53213,
+      "Entries": [
+        "Dialogue NPC_Spirit Shader for Talking Corpse"
+      ]
+    },
+    {
+      "ID": 53214,
+      "Entries": [
+        "Dialogue NPC_Mushroom Pile for Talking Corpse (Temp)"
+      ]
+    },
+    {
+      "ID": 53215,
+      "Entries": [
+        "Dialogue NPC_For Bloodmessage Phantom"
+      ]
+    },
+    {
+      "ID": 53216,
+      "Entries": [
+        "Dress-Up NPC_Shader for Generic Ghost Appearance"
+      ]
+    },
+    {
+      "ID": 53217,
+      "Entries": [
+        "Dress-Up NPC_Generic Concealment"
+      ]
+    },
+    {
+      "ID": 53218,
+      "Entries": [
+        "Dress-Up NPC_Fake Light Source for Volcano Manor Lady"
+      ]
+    },
+    {
+      "ID": 53219,
+      "Entries": [
+        "Dress-Up NPC_Shader for Ranni Faction Phantom"
+      ]
+    },
+    {
+      "ID": 53220,
+      "Entries": [
+        "Dress-Up NPC_Shader for Wandering Phantom"
+      ]
+    },
+    {
+      "ID": 53221,
+      "Entries": [
+        "Dress-Up NPC_Blood Pool Phantom Shader"
+      ]
+    },
+    {
+      "ID": 53222,
+      "Entries": [
+        "Dialogue NPC_Ranni Exclusive Fake Light Source"
+      ]
+    },
+    {
+      "ID": 53230,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 1"
+      ]
+    },
+    {
+      "ID": 53231,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 2"
+      ]
+    },
+    {
+      "ID": 53232,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 3"
+      ]
+    },
+    {
+      "ID": 53233,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 4"
+      ]
+    },
+    {
+      "ID": 53234,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 5"
+      ]
+    },
+    {
+      "ID": 53235,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 6"
+      ]
+    },
+    {
+      "ID": 53236,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 7"
+      ]
+    },
+    {
+      "ID": 53237,
+      "Entries": [
+        "c2190_Collapsed Marika_Funnel Visual 8"
+      ]
+    },
+    {
+      "ID": 53250,
+      "Entries": [
+        "c2200_Collapsed Marika (Post-HU)_Throw Performance Test 1"
+      ]
+    },
+    {
+      "ID": 53251,
+      "Entries": [
+        "c2200_Collapsed Marika (Post-HU)_Throw Performance Test 2"
+      ]
+    },
+    {
+      "ID": 53252,
+      "Entries": [
+        "c2200_Collapsed Marika (Post-HU)_Throw Performance Test 3"
+      ]
+    },
+    {
+      "ID": 53300,
+      "Entries": [
+        "c6072_Carrier Pigeon: Letter Glow SFX"
+      ]
+    },
+    {
+      "ID": 53301,
+      "Entries": [
+        "c6072_Carrier Pigeon_Graveyard Crow (Gypsy Carrier Pigeon): Letter Glow SFX"
+      ]
+    },
+    {
+      "ID": 53400,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53401,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53402,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53403,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53404,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53405,
+      "Entries": [
+        "c2120_Arbiter Malenia Heat-Up Feathers"
+      ]
+    },
+    {
+      "ID": 53410,
+      "Entries": [
+        "c2120_Arbiter Malenia Appearance for Phantom"
+      ]
+    },
+    {
+      "ID": 53420,
+      "Entries": [
+        "c2120_Arbiter Malenia Concealment"
+      ]
+    },
+    {
+      "ID": 53430,
+      "Entries": [
+        "c2120_Arbiter Malenia HP Drain on Attack (Small)"
+      ]
+    },
+    {
+      "ID": 53431,
+      "Entries": [
+        "c2120_Arbiter Malenia HP Drain on Attack (Medium)"
+      ]
+    },
+    {
+      "ID": 53432,
+      "Entries": [
+        "c2120_Arbiter Malenia HP Drain on Attack (Large)"
+      ]
+    },
+    {
+      "ID": 53433,
+      "Entries": [
+        "c2120_Arbiter Malenia HP Drain on Attack (Extra Large)"
+      ]
+    },
+    {
+      "ID": 53434,
+      "Entries": [
+        "c2120_Arbiter Malenia HP Drain on Attack (Massive)"
+      ]
+    },
+    {
+      "ID": 53450,
+      "Entries": [
+        "c7100_Buddy Unique: Frenzied State_Curved Sword Frost"
+      ]
+    },
+    {
+      "ID": 53451,
+      "Entries": [
+        "c7100_Buddy Unique: Frenzied State_Frost at Feet"
+      ]
+    },
+    {
+      "ID": 53500,
+      "Entries": [
+        "c4680_Meteoric Iron Beast_Eyeball SFX"
+      ]
+    },
+    {
+      "ID": 53501,
+      "Entries": [
+        "c4680_Meteoric Iron Beast_Gravity"
+      ]
+    },
+    {
+      "ID": 53502,
+      "Entries": [
+        "c4680_Meteoric Iron Beast_Part Destruction"
+      ]
+    },
+    {
+      "ID": 53503,
+      "Entries": [
+        "c4680_Meteoric Iron Beast_Post-HU Cosmic Aura"
+      ]
+    },
+    {
+      "ID": 53510,
+      "Entries": [
+        "c3661_Rotten Hollow Maggot SFX"
+      ]
+    },
+    {
+      "ID": 53511,
+      "Entries": [
+        "c3661_Rotten Hollow Burning SFX"
+      ]
+    },
+    {
+      "ID": 53512,
+      "Entries": [
+        "c3661_Rotten Hollow Magic SFX"
+      ]
+    },
+    {
+      "ID": 53520,
+      "Entries": [
+        "c3662_Rotten Hollow (Large) Maggot SFX"
+      ]
+    },
+    {
+      "ID": 53521,
+      "Entries": [
+        "c3662_Rotten Hollow (Large) Burning SFX"
+      ]
+    },
+    {
+      "ID": 53522,
+      "Entries": [
+        "c3662_Rotten Hollow (Large) Magic SFX"
+      ]
+    },
+    {
+      "ID": 53550,
+      "Entries": [
+        "c2140_Omens_Curse Enchant_Curved Greatsword"
+      ]
+    },
+    {
+      "ID": 53551,
+      "Entries": [
+        "c2140_Omens_Curse Enchant_One-Handed Axe"
+      ]
+    },
+    {
+      "ID": 53552,
+      "Entries": [
+        "c2140_Omens_Blood Enchant_One-Handed Axe Boss Variation: Greater Demon"
+      ]
+    },
+    {
+      "ID": 53600,
+      "Entries": [
+        "c4280_Jar Ant_Mounted Display"
+      ]
+    },
+    {
+      "ID": 53610,
+      "Entries": [
+        "c4420_Marsh Crayfish SFX Red Eyes"
+      ]
+    },
+    {
+      "ID": 53670,
+      "Entries": [
+        "c4520_Ancient Dragon Fade Out 1.5 Seconds"
+      ]
+    },
+    {
+      "ID": 53671,
+      "Entries": [
+        "c4520_Ancient Dragon Warp: For Fade Out"
+      ]
+    },
+    {
+      "ID": 53680,
+      "Entries": [
+        "c4520_Ancient Dragon Fade In 1.5 Seconds"
+      ]
+    },
+    {
+      "ID": 53681,
+      "Entries": [
+        "c4520_Ancient Dragon Warp: For Fade In"
+      ]
+    },
+    {
+      "ID": 53690,
+      "Entries": [
+        "c4520_Ancient Dragon Vanished"
+      ]
+    },
+    {
+      "ID": 53691,
+      "Entries": [
+        "c4520_Ancient Dragon Shrouded in Fog"
+      ]
+    },
+    {
+      "ID": 53692,
+      "Entries": [
+        "c4520_Ancient Dragon Warp Performance"
+      ]
+    },
+    {
+      "ID": 53695,
+      "Entries": [
+        "c4520_Ancient Dragon Warp Performance: Surrounding Fog"
+      ]
+    },
+    {
+      "ID": 53699,
+      "Entries": [
+        "Character Test SFX on Rune of Death Hit"
+      ]
+    },
+    {
+      "ID": 53700,
+      "Entries": [
+        "c4382_Hollow Miner (Ore Digger): Red-Hot Pickaxe Equipped"
+      ]
+    },
+    {
+      "ID": 53701,
+      "Entries": [
+        "c4382_Hollow Miner (Ore Digger): Left Hand_Flamethrower_Light Source"
+      ]
+    },
+    {
+      "ID": 53702,
+      "Entries": [
+        "c4382_Hollow Miner (Ore Digger): Waist_Lantern_Light Source"
+      ]
+    },
+    {
+      "ID": 53703,
+      "Entries": [
+        "c4382_Hollow Miner (Ore Digger): Explosive Stone Back Cargo Equipped"
+      ]
+    },
+    {
+      "ID": 53704,
+      "Entries": [
+        "c4382_Hollow Miner (Ore Digger): Poison Stone Backpack Equipped"
+      ]
+    },
+    {
+      "ID": 53750,
+      "Entries": [
+        "c3670_Cripple: Legs_Shadowize"
+      ]
+    },
+    {
+      "ID": 53800,
+      "Entries": [
+        "c4650_The Desolator: Right Arm_Frost Lightning_Display ON"
+      ]
+    },
+    {
+      "ID": 53801,
+      "Entries": [
+        "c4650_The Desolator: Left Arm_Frost Lightning_Display ON"
+      ]
+    },
+    {
+      "ID": 53802,
+      "Entries": [
+        "c4650_The Desolator: Right Hand_Frost Lightning_Display ON"
+      ]
+    },
+    {
+      "ID": 53803,
+      "Entries": [
+        "c4650_The Desolator: Left Hand_Frost Lightning_Display ON"
+      ]
+    },
+    {
+      "ID": 53804,
+      "Entries": [
+        "c4650_The Desolator: Summoned Body_VFX_ON"
+      ]
+    },
+    {
+      "ID": 53805,
+      "Entries": [
+        "c4650_The Desolator: Concealment_ON"
+      ]
+    },
+    {
+      "ID": 53850,
+      "Entries": [
+        "c4690_Grafted Spider_Holy Element Enchant_Rear Arm"
+      ]
+    },
+    {
+      "ID": 53851,
+      "Entries": [
+        "c4690_Grafted Spider_Holy Element Magic Enchant_Front Arm"
+      ]
+    },
+    {
+      "ID": 53900,
+      "Entries": [
+        "c4383_Hollow Miner (Gem Carver): Waist_SFX Light Source"
+      ]
+    },
+    {
+      "ID": 53901,
+      "Entries": [
+        "c4383_Hollow Miner (Gem Carver): Waist_Model Light Source OFF"
+      ]
+    },
+    {
+      "ID": 53920,
+      "Entries": [
+        "c4384_Hollow Miner (Gem Carver/Large): Waist_SFX Light Source"
+      ]
+    },
+    {
+      "ID": 53921,
+      "Entries": [
+        "c4384_Hollow Miner (Gem Carver/Large): Waist_Model Light Source OFF"
+      ]
+    },
+    {
+      "ID": 53922,
+      "Entries": [
+        "c4384_Hollow Miner (Gem Carver/Large): Both Eyes_Luminous"
+      ]
+    },
+    {
+      "ID": 53950,
+      "Entries": [
+        "c4620_Predator of Stopped Time (Astel): Enchant_Left Hand"
+      ]
+    },
+    {
+      "ID": 53951,
+      "Entries": [
+        "c4620_Predator of Stopped Time (Astel): Enchant_Right Hand"
+      ]
+    },
+    {
+      "ID": 53952,
+      "Entries": [
+        "c4620_Predator of Stopped Time (Astel): 1 Funnels"
+      ]
+    },
+    {
+      "ID": 53953,
+      "Entries": [
+        "c4620_Predator of Stopped Time (Astel): 2 Funnels"
+      ]
+    },
+    {
+      "ID": 53954,
+      "Entries": [
+        "c4620_Predator of Stopped Time (Astel): 3 Funnels"
+      ]
+    },
+    {
+      "ID": 54010,
+      "Entries": [
+        "c4810_World Tree Demon Enchant"
+      ]
+    },
+    {
+      "ID": 54015,
+      "Entries": [
+        "Lost Series Spiritization Effect (Make Look Like Ghost)"
+      ]
+    },
+    {
+      "ID": 54016,
+      "Entries": [
+        "Lost Series Spiritization Effect (Death Mist)"
+      ]
+    },
+    {
+      "ID": 54017,
+      "Entries": [
+        "Lost Series Spiritization Effect (Vanish on Death)"
+      ]
+    },
+    {
+      "ID": 54020,
+      "Entries": [
+        "c3070_Man-Eating Hag: Left Hand Lantern_Resident SFX"
+      ]
+    },
+    {
+      "ID": 54021,
+      "Entries": [
+        "c3070_Man-Eating Hag: Dancing Individual_Red Eyes_ON"
+      ]
+    },
+    {
+      "ID": 54030,
+      "Entries": [
+        "c4640_Serpent Spirit Post-HU Resident SFX Normal Variant"
+      ]
+    },
+    {
+      "ID": 54031,
+      "Entries": [
+        "c4640_Serpent Spirit Post-HU Resident SFX Rot Variant"
+      ]
+    },
+    {
+      "ID": 54040,
+      "Entries": [
+        "c3664_Tomb Shadow Persistent SFX"
+      ]
+    },
+    {
+      "ID": 54041,
+      "Entries": [
+        "c3664_Tomb Shadow_Bind (PC-Side SFX)"
+      ]
+    },
+    {
+      "ID": 54060,
+      "Entries": [
+        "c4960_Night King\u0027s Kindred (Giant Skeleton): Spiritize"
+      ]
+    },
+    {
+      "ID": 54061,
+      "Entries": [
+        "c4950_Night King\u0027s Kindred_Lantern"
+      ]
+    },
+    {
+      "ID": 54062,
+      "Entries": [
+        "c4950_Night King\u0027s Kindred_Water Surface"
+      ]
+    },
+    {
+      "ID": 54070,
+      "Entries": [
+        "c4491_Living Jar_Child Jar: Fire Pot_Kamikaze Type_Black Smoke\u002BSpark SFX"
+      ]
+    },
+    {
+      "ID": 54080,
+      "Entries": [
+        "c4490_Living Jar: Iron Body"
+      ]
+    },
+    {
+      "ID": 54100,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 54101,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Large_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 54102,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Throw_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 54103,
+      "Entries": [
+        "c3970_Descendants of the Intelligent Beast_Sacred Seal Glow"
+      ]
+    },
+    {
+      "ID": 54150,
+      "Entries": [
+        "c4980_Deathbird_Red Sword Flash"
+      ]
+    },
+    {
+      "ID": 54151,
+      "Entries": [
+        "c4980_Deathbird_Charged Flame (Small)"
+      ]
+    },
+    {
+      "ID": 54152,
+      "Entries": [
+        "c4980_Deathbird_Charged Flame (Large)"
+      ]
+    },
+    {
+      "ID": 54170,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Glintstone Enchant"
+      ]
+    },
+    {
+      "ID": 54171,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spear_Glintstone Enchant"
+      ]
+    },
+    {
+      "ID": 54172,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 54173,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spear_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 54174,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Concentrate VFX"
+      ]
+    },
+    {
+      "ID": 54175,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Fire Enchant"
+      ]
+    },
+    {
+      "ID": 54176,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spear_Fire Enchant"
+      ]
+    },
+    {
+      "ID": 54177,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Holy Enchant"
+      ]
+    },
+    {
+      "ID": 54178,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spear_Holy Enchant"
+      ]
+    },
+    {
+      "ID": 54181,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Greatsword_Instant Death Enchant"
+      ]
+    },
+    {
+      "ID": 54182,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spear_Instant Death Enchant"
+      ]
+    },
+    {
+      "ID": 54183,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Spirit Display_ON"
+      ]
+    },
+    {
+      "ID": 54184,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Goddess\u0027s Blessing_SFX"
+      ]
+    },
+    {
+      "ID": 54185,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Holy Enchant_Regen SFX"
+      ]
+    },
+    {
+      "ID": 54186,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Ghost Effect_ON"
+      ]
+    },
+    {
+      "ID": 54190,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman:[Faith B] Firm Vow_SFX"
+      ]
+    },
+    {
+      "ID": 54191,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Chaos Variant_Yellow Eyes_Glow SFX"
+      ]
+    },
+    {
+      "ID": 54192,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: War Cry VFX"
+      ]
+    },
+    {
+      "ID": 54193,
+      "Entries": [
+        "c4350_Wandering Royal Army_Elite Cavalryman: Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 54210,
+      "Entries": [
+        "c2271_Death-Stench Crab_Small: Glintstone Generation SFX (For Raya Lucaria Individual)"
+      ]
+    },
+    {
+      "ID": 54215,
+      "Entries": [
+        "c4040_Slug Mucus Slow Effect Display (PC-Side SFX)"
+      ]
+    },
+    {
+      "ID": 54220,
+      "Entries": [
+        "c2180_Marika Resident VFX Display_White Phantomize Apply White Phantom Shader"
+      ]
+    },
+    {
+      "ID": 54221,
+      "Entries": [
+        "c2180_Marika Resident VFX Display_Weapon Fire Enchant"
+      ]
+    },
+    {
+      "ID": 54225,
+      "Entries": [
+        "c2180_Marika Magic: Grace of the World Tree When HoT Applied, Add Effect"
+      ]
+    },
+    {
+      "ID": 54230,
+      "Entries": [
+        "c3510_New Skeleton_Thread Performance During Revival"
+      ]
+    },
+    {
+      "ID": 54231,
+      "Entries": [
+        "c3510_New Skeleton_Core Performance During Supine Revival"
+      ]
+    },
+    {
+      "ID": 54232,
+      "Entries": [
+        "c3510_New Skeleton_Core Performance During Face-Down Revival"
+      ]
+    },
+    {
+      "ID": 54240,
+      "Entries": [
+        "c4210_Storm Hawk_War Cry Buff"
+      ]
+    },
+    {
+      "ID": 54250,
+      "Entries": [
+        "Wild Animal_Ancestor Spirit Summoned Spirit_Vanish on Death"
+      ]
+    },
+    {
+      "ID": 54260,
+      "Entries": [
+        "Snow Mountain Wild Animals Spiritization Effect (Make Look Like Ghost)"
+      ]
+    },
+    {
+      "ID": 54261,
+      "Entries": [
+        "Snow Mountain Wild Animals Spiritization Effect (Death Mist)"
+      ]
+    },
+    {
+      "ID": 54262,
+      "Entries": [
+        "Snow Mountain Wild Animals Spiritization Effect (Vanish on Death)"
+      ]
+    },
+    {
+      "ID": 54270,
+      "Entries": [
+        "c3702_Glintstone Sorcerer: Concealment (Close Range)"
+      ]
+    },
+    {
+      "ID": 54271,
+      "Entries": [
+        "c3702_Glintstone Sorcerer: Concealment (Mid Range)"
+      ]
+    },
+    {
+      "ID": 54272,
+      "Entries": [
+        "c3702_Glintstone Sorcerer: Concealment (Long Range)"
+      ]
+    },
+    {
+      "ID": 54280,
+      "Entries": [
+        "cxxx Spirit Periodically Conceal While Walking"
+      ]
+    },
+    {
+      "ID": 54290,
+      "Entries": [
+        "c2150_Wisp Visual"
+      ]
+    },
+    {
+      "ID": 54300,
+      "Entries": [
+        "c4340_Pumpkin Head Fire Enchant_For Flail"
+      ]
+    },
+    {
+      "ID": 54301,
+      "Entries": [
+        "c4340_Pumpkin Head Fire Enchant_For Hammer"
+      ]
+    },
+    {
+      "ID": 54310,
+      "Entries": [
+        "cxxx_Sorcerer\u0027s Tower Enemy_Make Visual Phantom"
+      ]
+    },
+    {
+      "ID": 54315,
+      "Entries": [
+        "cxxx_Plains Town Enemy_Make Visual Phantom"
+      ]
+    },
+    {
+      "ID": 54320,
+      "Entries": [
+        "c6050_Wild Animal_Turtle_Invisible Body for Placement"
+      ]
+    },
+    {
+      "ID": 54330,
+      "Entries": [
+        "c8120_Chariot_For Erasing Foot SFX When Passing Over Abyss"
+      ]
+    },
+    {
+      "ID": 54340,
+      "Entries": [
+        "c2130_Margit the Fell Omen (Fight 2)_Curse Enchant"
+      ]
+    },
+    {
+      "ID": 54341,
+      "Entries": [
+        "c2130_Margit the Fell Omen (Fight 2)_Curse Enchant Release"
+      ]
+    },
+    {
+      "ID": 54342,
+      "Entries": [
+        "c2130_Margit the Fell Omen (Fight 2)_PC Curse Enhancement"
+      ]
+    },
+    {
+      "ID": 54343,
+      "Entries": [
+        "c2130_Margit the Fell Omen (Fight 2)_PC Curse Enhancement_Explosion Telegraph"
+      ]
+    },
+    {
+      "ID": 57000,
+      "Entries": [
+        "Buddy: Make Visual Buddy"
+      ]
+    },
+    {
+      "ID": 57010,
+      "Entries": [
+        "Buddy: Death Mist_Medium (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57011,
+      "Entries": [
+        "Buddy: Death Mist_Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57012,
+      "Entries": [
+        "Buddy: Death Mist_Extra Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57013,
+      "Entries": [
+        "Buddy: Death Mist_Extra Extra Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57020,
+      "Entries": [
+        "Buddy: Death Mist_Medium (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57021,
+      "Entries": [
+        "Buddy: Death Mist_Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57022,
+      "Entries": [
+        "Buddy: Death Mist_Extra Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57023,
+      "Entries": [
+        "Buddy: Death Mist_Extra Extra Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57030,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α90"
+      ]
+    },
+    {
+      "ID": 57031,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α80"
+      ]
+    },
+    {
+      "ID": 57032,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α70"
+      ]
+    },
+    {
+      "ID": 57033,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α60"
+      ]
+    },
+    {
+      "ID": 57034,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α50"
+      ]
+    },
+    {
+      "ID": 57035,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α40"
+      ]
+    },
+    {
+      "ID": 57036,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α30"
+      ]
+    },
+    {
+      "ID": 57037,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α20"
+      ]
+    },
+    {
+      "ID": 57038,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α10"
+      ]
+    },
+    {
+      "ID": 57039,
+      "Entries": [
+        "Buddy: Turn Invisible on Death_α0"
+      ]
+    },
+    {
+      "ID": 57050,
+      "Entries": [
+        "Buddy: Complete Vanish"
+      ]
+    },
+    {
+      "ID": 57100,
+      "Entries": [
+        "Puppet Buddy: Make Visual Puppet"
+      ]
+    },
+    {
+      "ID": 57101,
+      "Entries": [
+        "Puppet Buddy: Blue Eyes from Puppet_Medium"
+      ]
+    },
+    {
+      "ID": 57102,
+      "Entries": [
+        "Puppet Buddy: Blue Eyes from Puppet_Large"
+      ]
+    },
+    {
+      "ID": 57103,
+      "Entries": [
+        "Puppet Buddy: Blue Eyes from Puppet_Extra Large"
+      ]
+    },
+    {
+      "ID": 57104,
+      "Entries": [
+        "Puppet Buddy: Blue Eyes from Puppet_Extra Extra Large"
+      ]
+    },
+    {
+      "ID": 57110,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Medium (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57111,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57112,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Extra Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57113,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Extra Extra Large (For Whole Body)"
+      ]
+    },
+    {
+      "ID": 57120,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Medium (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57121,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57122,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Extra Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57123,
+      "Entries": [
+        "Puppet Buddy: Death Mist_Extra Extra Large (Only 1 Plays)"
+      ]
+    },
+    {
+      "ID": 57130,
+      "Entries": [
+        "Puppet Buddy: Torso Particles_Medium"
+      ]
+    },
+    {
+      "ID": 57131,
+      "Entries": [
+        "Puppet Buddy: Torso Particles_Large"
+      ]
+    },
+    {
+      "ID": 57132,
+      "Entries": [
+        "Puppet Buddy: Torso Particles_Extra Large"
+      ]
+    },
+    {
+      "ID": 57133,
+      "Entries": [
+        "Puppet Buddy: Torso Particles_Extra Extra Large"
+      ]
+    },
+    {
+      "ID": 57900,
+      "Entries": [
+        "Buddy: On-Death Effect_Rune Eater_Invisibility"
+      ]
+    },
+    {
+      "ID": 57999,
+      "Entries": [
+        "※Slot Reserved"
+      ]
+    },
+    {
+      "ID": 58000,
+      "Entries": [
+        "c7100_Buddy Unique Frenzy Frost"
+      ]
+    },
+    {
+      "ID": 58001,
+      "Entries": [
+        "c7100_Buddy Unique Frenzy Frost_Feet"
+      ]
+    },
+    {
+      "ID": 58100,
+      "Entries": [
+        "c7100_Buddy Unique Normal Frost"
+      ]
+    },
+    {
+      "ID": 58101,
+      "Entries": [
+        "c7100_Buddy Unique Normal Frost"
+      ]
+    },
+    {
+      "ID": 59000,
+      "Entries": [
+        "cXXXX_Night Ghost Test Make Visual Ghost"
+      ]
+    },
+    {
+      "ID": 59001,
+      "Entries": [
+        "cXXXX_Night Ghost Test_Fade Out Slightly"
+      ]
+    },
+    {
+      "ID": 59002,
+      "Entries": [
+        "cXXXX_Night Ghost Test_Ghost Hunt Appearance Temp Performance"
+      ]
+    },
+    {
+      "ID": 59003,
+      "Entries": [
+        "cXXXX_Night Ghost Test_Ghost Hunt Appearance Temp Performance"
+      ]
+    },
+    {
+      "ID": 60000,
+      "Entries": [
+        "[GR] Humanity Acquisition Provisional Effect"
+      ]
+    },
+    {
+      "ID": 60001,
+      "Entries": [
+        "World Fragment_Blindfold Performance Test"
+      ]
+    },
+    {
+      "ID": 60002,
+      "Entries": [
+        "World Fragment_Character Appearance Memory Test"
+      ]
+    },
+    {
+      "ID": 60010,
+      "Entries": [
+        "Rune Drop Rate Up_Eye Glow"
+      ]
+    },
+    {
+      "ID": 60011,
+      "Entries": [
+        "Rune Drop Rate Up_Head Glow"
+      ]
+    },
+    {
+      "ID": 61000,
+      "Entries": [
+        "[Test] Wetness Control: Water Soaked"
+      ]
+    },
+    {
+      "ID": 61010,
+      "Entries": [
+        "[Test] Wetness Control: Poison Soaked"
+      ]
+    },
+    {
+      "ID": 61020,
+      "Entries": [
+        "[Test] Wetness Control: Mud Soaked"
+      ]
+    },
+    {
+      "ID": 61030,
+      "Entries": [
+        "[Test] Wetness Control: Frostbite Soaked"
+      ]
+    },
+    {
+      "ID": 61040,
+      "Entries": [
+        "[Test] Wetness Control: Mercury Soaked"
+      ]
+    },
+    {
+      "ID": 99999,
+      "Entries": [
+        "Cursed Corpse"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "[GR] Water Soaked_Partial"
+      ]
+    },
+    {
+      "ID": 100001,
+      "Entries": [
+        "[GR] Water Soaked_Whole Body"
+      ]
+    },
+    {
+      "ID": 100010,
+      "Entries": [
+        "[GR] Poison Soaked_Partial"
+      ]
+    },
+    {
+      "ID": 100011,
+      "Entries": [
+        "[GR] Poison Soaked_Whole Body"
+      ]
+    },
+    {
+      "ID": 100020,
+      "Entries": [
+        "[GR] Mud Soaked_Partial"
+      ]
+    },
+    {
+      "ID": 100021,
+      "Entries": [
+        "[GR] Mud Soaked_Whole Body"
+      ]
+    },
+    {
+      "ID": 100030,
+      "Entries": [
+        "[GR] Plague Soaked_Partial"
+      ]
+    },
+    {
+      "ID": 100031,
+      "Entries": [
+        "[GR] Plague Soaked_Whole Body"
+      ]
+    },
+    {
+      "ID": 101000,
+      "Entries": [
+        "[GR] Hostile Guest Wet"
+      ]
+    },
+    {
+      "ID": 101900,
+      "Entries": [
+        "Blood Splatter Removal Special Effect"
+      ]
+    },
+    {
+      "ID": 104305,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Death Mist_Small Size"
+      ]
+    },
+    {
+      "ID": 104306,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Death Mist_Medium Size"
+      ]
+    },
+    {
+      "ID": 104307,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Death Mist_Large Size"
+      ]
+    },
+    {
+      "ID": 104308,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Death Mist_Extra Large Size"
+      ]
+    },
+    {
+      "ID": 104310,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Mist Explosion_Small Size"
+      ]
+    },
+    {
+      "ID": 104311,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Mist Explosion_Medium Size"
+      ]
+    },
+    {
+      "ID": 104312,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Mist Explosion_Large Size"
+      ]
+    },
+    {
+      "ID": 104313,
+      "Entries": [
+        "Enemy Character Generic_SFX/SE_Boss Vanish_Mist Explosion_Extra Large Size"
+      ]
+    },
+    {
+      "ID": 104320,
+      "Entries": [
+        "Enemy Character Generic_For Hero\u0027s Grave_Shadowize"
+      ]
+    },
+    {
+      "ID": 104321,
+      "Entries": [
+        "Enemy Character Generic_For Hero\u0027s Grave_Shadowize_Release"
+      ]
+    },
+    {
+      "ID": 104330,
+      "Entries": [
+        "Circular Circle Enemy_Visual Change"
+      ]
+    },
+    {
+      "ID": 104340,
+      "Entries": [
+        "Mimic Enemy_Visual Change"
+      ]
+    },
+    {
+      "ID": 104350,
+      "Entries": [
+        "Mimic Enemy_Presence Sound"
+      ]
+    },
+    {
+      "ID": 104380,
+      "Entries": [
+        "Enemy Character Generic_Concealment for Radahn Festival Co-op NPC Sign"
+      ]
+    },
+    {
+      "ID": 104610,
+      "Entries": [
+        "Enemy Character Generic Spirit Candle_Concealment"
+      ]
+    },
+    {
+      "ID": 104611,
+      "Entries": [
+        "Enemy Character Generic_Spirit Candle_Wandering Phantom"
+      ]
+    },
+    {
+      "ID": 104900,
+      "Entries": [
+        "Small Bonfire_Crimson Flask Recovery"
+      ]
+    },
+    {
+      "ID": 104901,
+      "Entries": [
+        "Small Bonfire_Cerulean Flask Recovery"
+      ]
+    },
+    {
+      "ID": 108970,
+      "Entries": [
+        "Straggler_Inactive"
+      ]
+    },
+    {
+      "ID": 108971,
+      "Entries": [
+        "Straggler_Active"
+      ]
+    },
+    {
+      "ID": 110000,
+      "Entries": [
+        "Buddy Summon Possible"
+      ]
+    },
+    {
+      "ID": 110010,
+      "Entries": [
+        "Buddy Fading Performance_Alpha Control: Fade Out"
+      ]
+    },
+    {
+      "ID": 110011,
+      "Entries": [
+        "Buddy Fading Performance_Alpha Control: Darken"
+      ]
+    },
+    {
+      "ID": 110015,
+      "Entries": [
+        "Buddy Fading Performance_For SE to PC"
+      ]
+    },
+    {
+      "ID": 120000,
+      "Entries": [
+        "SFX Effect When Sleep Item Obtainable"
+      ]
+    },
+    {
+      "ID": 130000,
+      "Entries": [
+        "PC Concealment for Generic Warp Trap"
+      ]
+    },
+    {
+      "ID": 200000,
+      "Entries": [
+        "Camera-Front SFX Grace of the World Tree"
+      ]
+    },
+    {
+      "ID": 200002,
+      "Entries": [
+        "Camera-Front SFX Grace of the World Tree_Small Amount"
+      ]
+    },
+    {
+      "ID": 200005,
+      "Entries": [
+        "Camera-Front SFX World Tree Curse"
+      ]
+    },
+    {
+      "ID": 200010,
+      "Entries": [
+        "Camera-Front SFX Firefly"
+      ]
+    },
+    {
+      "ID": 200011,
+      "Entries": [
+        "Camera-Front SFX Sandstorm"
+      ]
+    },
+    {
+      "ID": 200012,
+      "Entries": [
+        "Camera-Front SFX Red Rain"
+      ]
+    },
+    {
+      "ID": 200013,
+      "Entries": [
+        "Camera-Front SFX Blizzard"
+      ]
+    },
+    {
+      "ID": 312500,
+      "Entries": [
+        "[PC Ring] Prosthetic Arm Talisman_Attack UP"
+      ]
+    },
+    {
+      "ID": 320400,
+      "Entries": [
+        "[PC Ring] Stat Up at Low HP (Attack)"
+      ]
+    },
+    {
+      "ID": 320500,
+      "Entries": [
+        "[PC Ring] Stat Up at Full HP (Attack)"
+      ]
+    },
+    {
+      "ID": 320800,
+      "Entries": [
+        "[PC Ring] Pontiff\u0027s Right Eye_Attack UP"
+      ]
+    },
+    {
+      "ID": 320810,
+      "Entries": [
+        "[PC Ring] Pontiff\u0027s Right Eye\u002B1_Attack UP"
+      ]
+    },
+    {
+      "ID": 321600,
+      "Entries": [
+        "[PC Ring] Bleed Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 321700,
+      "Entries": [
+        "[PC Ring] Poison Rapture_Attack Up"
+      ]
+    },
+    {
+      "ID": 340800,
+      "Entries": [
+        "[PC Ring] Stat Up at Low HP (Defense)"
+      ]
+    },
+    {
+      "ID": 340900,
+      "Entries": [
+        "[PC Ring] Stat Up at Full HP (Defense)"
+      ]
+    },
+    {
+      "ID": 350300,
+      "Entries": [
+        "[PC Ring] Evil Eye Ring_Drain Activation"
+      ]
+    },
+    {
+      "ID": 350400,
+      "Entries": [
+        "[PC Ring] Pontiff\u0027s Left Eye_Heal Activation"
+      ]
+    },
+    {
+      "ID": 350500,
+      "Entries": [
+        "[PC Ring] Critical Hit Bonus Effect (HP Recovery)_HP Drain (Activation)"
+      ]
+    },
+    {
+      "ID": 350600,
+      "Entries": [
+        "[PC Ring] Critical Hit Bonus Effect (FP Recovery)_FP Drain (Activation)"
+      ]
+    },
+    {
+      "ID": 360000,
+      "Entries": [
+        "[PC Ring] Dragoncrest Ring Quietly Sleeping"
+      ]
+    },
+    {
+      "ID": 360100,
+      "Entries": [
+        "[PC Ring] Concealment"
+      ]
+    },
+    {
+      "ID": 360800,
+      "Entries": [
+        "[PC Ring] Disguise (Host)"
+      ]
+    },
+    {
+      "ID": 360900,
+      "Entries": [
+        "[PC Ring] Disguise (Guest)"
+      ]
+    },
+    {
+      "ID": 361100,
+      "Entries": [
+        "[PC Ring] Ancestral Spirit Talisman_FP Drain Activation"
+      ]
+    },
+    {
+      "ID": 730300,
+      "Entries": [
+        "Effect for Dark Spirit Invasion"
+      ]
+    },
+    {
+      "ID": 730301,
+      "Entries": [
+        "Effect for White Phantom Invasion"
+      ]
+    },
+    {
+      "ID": 1413000,
+      "Entries": [
+        "[PC Magic] Area Magic Buff"
+      ]
+    },
+    {
+      "ID": 1414000,
+      "Entries": [
+        "[PC Magic] Illuminating Light"
+      ]
+    },
+    {
+      "ID": 1436000,
+      "Entries": [
+        "[PC Magic] Crystal Moon_Magic Defense Debuff"
+      ]
+    },
+    {
+      "ID": 1436100,
+      "Entries": [
+        "[PC Magic] Frost Moon_Magic Defense Debuff"
+      ]
+    },
+    {
+      "ID": 1446000,
+      "Entries": [
+        "[PC Magic] Magic Weapon"
+      ]
+    },
+    {
+      "ID": 1447000,
+      "Entries": [
+        "[PC Magic] Magic Shield"
+      ]
+    },
+    {
+      "ID": 1448000,
+      "Entries": [
+        "[PC Magic] Mind Recovery"
+      ]
+    },
+    {
+      "ID": 1449000,
+      "Entries": [
+        "[PC Magic] Cold Weapon"
+      ]
+    },
+    {
+      "ID": 1464000,
+      "Entries": [
+        "[PC Magic] Magic Absorption"
+      ]
+    },
+    {
+      "ID": 1466000,
+      "Entries": [
+        "[PC Magic] Invisible Weapon"
+      ]
+    },
+    {
+      "ID": 1467000,
+      "Entries": [
+        "[PC Magic] Invisible Body"
+      ]
+    },
+    {
+      "ID": 1467001,
+      "Entries": [
+        "[PC Magic] Invisible Body_For Activation Visual"
+      ]
+    },
+    {
+      "ID": 1467002,
+      "Entries": [
+        "[PC Magic] Invisible Body_For Legs"
+      ]
+    },
+    {
+      "ID": 1467005,
+      "Entries": [
+        "[PC Magic] Invisible Body_For PC Horse"
+      ]
+    },
+    {
+      "ID": 1467006,
+      "Entries": [
+        "[PC Magic] Invisible Body_For PC Horse_For Activation Visual"
+      ]
+    },
+    {
+      "ID": 1604000,
+      "Entries": [
+        "[PC Magic] Plague Cure"
+      ]
+    },
+    {
+      "ID": 1604001,
+      "Entries": [
+        "[PC Magic] Plague Cure_Self-Harm Sparks"
+      ]
+    },
+    {
+      "ID": 1605000,
+      "Entries": [
+        "[PC Magic] Inner Strength"
+      ]
+    },
+    {
+      "ID": 1606000,
+      "Entries": [
+        "[PC Magic] Greater Fire Protection"
+      ]
+    },
+    {
+      "ID": 1626000,
+      "Entries": [
+        "[PC Magic] Black Flame Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 1626001,
+      "Entries": [
+        "[PC Magic] Black Flame Weapon Enchant_Slip Damage Performance"
+      ]
+    },
+    {
+      "ID": 1627000,
+      "Entries": [
+        "[PC Magic] Physical Protection"
+      ]
+    },
+    {
+      "ID": 1632000,
+      "Entries": [
+        "[PC Magic] Blood Enchant"
+      ]
+    },
+    {
+      "ID": 1633000,
+      "Entries": [
+        "[PC Magic] Magic Protection"
+      ]
+    },
+    {
+      "ID": 1634000,
+      "Entries": [
+        "[PC Magic] World Tree Protection"
+      ]
+    },
+    {
+      "ID": 1642000,
+      "Entries": [
+        "[PC Magic] Healing Gift"
+      ]
+    },
+    {
+      "ID": 1642100,
+      "Entries": [
+        "[PC Magic] Heal"
+      ]
+    },
+    {
+      "ID": 1642200,
+      "Entries": [
+        "[PC Magic] Medium Heal"
+      ]
+    },
+    {
+      "ID": 1642300,
+      "Entries": [
+        "[PC Magic] Great Heal"
+      ]
+    },
+    {
+      "ID": 1642400,
+      "Entries": [
+        "[PC Magic] Healing of Sunlight"
+      ]
+    },
+    {
+      "ID": 1643000,
+      "Entries": [
+        "[PC Magic] Blessing of Light"
+      ]
+    },
+    {
+      "ID": 1643100,
+      "Entries": [
+        "[PC Magic] Blessing of Sunlight"
+      ]
+    },
+    {
+      "ID": 1644000,
+      "Entries": [
+        "[PC Magic] Poison Cure"
+      ]
+    },
+    {
+      "ID": 1644100,
+      "Entries": [
+        "[PC Magic] Poison/Bleed/Sleep Area Cure"
+      ]
+    },
+    {
+      "ID": 1645000,
+      "Entries": [
+        "[PC Magic] Lesser Fire Protection"
+      ]
+    },
+    {
+      "ID": 1646000,
+      "Entries": [
+        "[PC Magic] Lesser Magic Protection"
+      ]
+    },
+    {
+      "ID": 1647000,
+      "Entries": [
+        "[PC Magic] Lesser Lightning Protection"
+      ]
+    },
+    {
+      "ID": 1648000,
+      "Entries": [
+        "[PC Magic] Lesser Holy Protection"
+      ]
+    },
+    {
+      "ID": 1649000,
+      "Entries": [
+        "[PC Magic] Greater Holy Protection"
+      ]
+    },
+    {
+      "ID": 1651000,
+      "Entries": [
+        "[PC Magic] Stealth"
+      ]
+    },
+    {
+      "ID": 1651001,
+      "Entries": [
+        "[PC Magic] Stealth_For PC Horse 1"
+      ]
+    },
+    {
+      "ID": 1651002,
+      "Entries": [
+        "[PC Magic] Stealth_For PC Horse 2"
+      ]
+    },
+    {
+      "ID": 1651003,
+      "Entries": [
+        "[PC Magic] Stealth_For PC Horse 3"
+      ]
+    },
+    {
+      "ID": 1651004,
+      "Entries": [
+        "[PC Magic] Stealth_For PC Horse 4"
+      ]
+    },
+    {
+      "ID": 1653000,
+      "Entries": [
+        "[PC Magic] Darkness"
+      ]
+    },
+    {
+      "ID": 1660000,
+      "Entries": [
+        "[PC Magic] Firm Vow"
+      ]
+    },
+    {
+      "ID": 1673000,
+      "Entries": [
+        "[PC Magic] Cure All Status Ailments\u002BDispel Buffs/Debuffs"
+      ]
+    },
+    {
+      "ID": 1674000,
+      "Entries": [
+        "[PC Magic] Order\u0027s Shield"
+      ]
+    },
+    {
+      "ID": 1676000,
+      "Entries": [
+        "[PC Magic] Retribution"
+      ]
+    },
+    {
+      "ID": 1676001,
+      "Entries": [
+        "[PC Magic] Retribution_Telegraph Count Effect"
+      ]
+    },
+    {
+      "ID": 1676002,
+      "Entries": [
+        "[PC Magic] Retribution_Pre-Explosion Telegraph Effect"
+      ]
+    },
+    {
+      "ID": 1677000,
+      "Entries": [
+        "[PC Magic] Holy Enchant"
+      ]
+    },
+    {
+      "ID": 1678000,
+      "Entries": [
+        "[PC Magic] Instant Death Recovery"
+      ]
+    },
+    {
+      "ID": 1685000,
+      "Entries": [
+        "[PC Magic] Life Spring"
+      ]
+    },
+    {
+      "ID": 1686000,
+      "Entries": [
+        "[PC Magic] Immunity/Robustness Recovery"
+      ]
+    },
+    {
+      "ID": 1696000,
+      "Entries": [
+        "[PC Magic] Lightning Weapon Enchant"
+      ]
+    },
+    {
+      "ID": 1697000,
+      "Entries": [
+        "[PC Magic] Lightning Buff A_Lightning Enchant"
+      ]
+    },
+    {
+      "ID": 1697001,
+      "Entries": [
+        "[PC Magic] Lightning Buff A_Equip Load Performance Up via Full-Body Electrification, Lightning Defense DOWN"
+      ]
+    },
+    {
+      "ID": 1697100,
+      "Entries": [
+        "[PC Magic] Lightning Buff B"
+      ]
+    },
+    {
+      "ID": 1709000,
+      "Entries": [
+        "[PC Magic] Dragon Roar"
+      ]
+    },
+    {
+      "ID": 1723000,
+      "Entries": [
+        "[PC Magic] Poison Enchant"
+      ]
+    },
+    {
+      "ID": 1733000,
+      "Entries": [
+        "[PC Magic] Madness War Cry_Hate UP, Attack UP, Defense DOWN"
+      ]
+    },
+    {
+      "ID": 1753000,
+      "Entries": [
+        "[PC Magic] Black Blade (Maliketh)_Slip Damage Performance"
+      ]
+    },
+    {
+      "ID": 1790000,
+      "Entries": [
+        "[PC Magic] Burning"
+      ]
+    },
+    {
+      "ID": 1790300,
+      "Entries": [
+        "[PC Magic] Greater Lightning Protection"
+      ]
+    },
+    {
+      "ID": 5031401,
+      "Entries": [
+        "[Weapon Trait] HP Drain Activation_Blasphemous Blade"
+      ]
+    },
+    {
+      "ID": 5031601,
+      "Entries": [
+        "[Weapon Trait] FP Drain Activation_Emanuel\u0027s Sword"
+      ]
+    },
+    {
+      "ID": 5071101,
+      "Entries": [
+        "[Weapon Trait] HP Drain Activation_Serpent-God\u0027s Curved Sword"
+      ]
+    },
+    {
+      "ID": 5120101,
+      "Entries": [
+        "[Weapon Trait] HP Drain Activation_Ancestor Worshipper\u0027s Hammer"
+      ]
+    },
+    {
+      "ID": 5141101,
+      "Entries": [
+        "[Weapon Trait] FP Drain Activation_Guillotine Axe"
+      ]
+    },
+    {
+      "ID": 6018010,
+      "Entries": [
+        "[Armor Trait] Black Knife Assassin_Body ★ Movement Noise Reduction"
+      ]
+    },
+    {
+      "ID": 6068001,
+      "Entries": [
+        "[Armor Trait] Army Medic Executioner_Head ★ Weak Bleed Rapture Effect_Attack Power UP"
+      ]
+    },
+    {
+      "ID": 6069000,
+      "Entries": [
+        "[Armor Trait] Corpse Armor_Head ★ Regen When Near Death (Up to Desperation Range)"
+      ]
+    },
+    {
+      "ID": 6201001,
+      "Entries": [
+        "[Armor Trait] Destruction Believer (Fire Believer) Poison Rot_Head (HD)★Poison/Rot Rejoicing_Activation Standby"
+      ]
+    },
+    {
+      "ID": 6202001,
+      "Entries": [
+        "[Armor Trait] Cripple (Prisoner)_Head (HD)★Attack UP When Self Goes Mad"
+      ]
+    },
+    {
+      "ID": 999999999,
+      "Entries": [
+        "■■■■■ Last Entry of Param ■■■■■"
+      ]
+    }
+  ]
+}

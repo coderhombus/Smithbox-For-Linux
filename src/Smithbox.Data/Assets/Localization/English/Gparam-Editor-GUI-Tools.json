@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Tools_Data_Transfer",
+      "Text": "Data Transfer"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Header",
+      "Text": "View"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Local_Search",
+      "Text": "Local Search"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Global_Search",
+      "Text": "Global Search"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Mass_Edit",
+      "Text": "Mass Edit"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Data_Transfer",
+      "Text": "Data Transfer"
+    }
+  ]
+}

@@ -48,6 +48,14 @@
       "Key": "PROJECT_Enum_ProjectType_NR",
       "Text": "Elden Ring: Nightreign"
     },
+    {
+      "Key": "PROJECT_Enum_ProjectType_DB_NT",
+      "Text": "The Duskbloods: Network Test"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectType_DB",
+      "Text": "The Duskbloods"
+    },
     
     {
       "Key": "PROJECT_Enum_ProjectAliasType_None",
@@ -104,6 +112,22 @@
     {
       "Key": "PROJECT_Enum_ProjectAliasType_Time_Acts",
       "Text": "Time Acts"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Animations",
+      "Text": "Animations"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Events",
+      "Text": "Events"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Esd_Files",
+      "Text": "ESD Files"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Esd_Machines",
+      "Text": "ESD Machines"
     }
   ]
 }

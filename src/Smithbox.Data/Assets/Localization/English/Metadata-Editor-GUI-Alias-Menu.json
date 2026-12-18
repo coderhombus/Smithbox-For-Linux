@@ -1,0 +1,216 @@
+{
+  "Entries": [
+    {
+      "Key": "META_AliasMenu_Menu_File",
+      "Text": "File"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Local_Aliases",
+      "Text": "Save Local Aliases"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Base_Aliases",
+      "Text": "Save Base Aliases"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Data_Source",
+      "Text": "Data Source"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Base_Source",
+      "Text": "Base Source"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Project_Source",
+      "Text": "Project Source"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Base_Source_TT",
+      "Text": "When enabled, the alias lists include Smithbox's source files."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Project_Source_TT",
+      "Text": "When enabled, the alias lists include the source files unique to this project."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Options",
+      "Text": "Options"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save",
+      "Text": "Save"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source",
+      "Text": "Save Shortcut Saves to Base Source"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source_TT",
+      "Text": "When enabled, the save shortcut saves to the base aliases instead of the local ones."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Add",
+      "Text": "Add"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Insert_New_At_Top",
+      "Text": "Insert New at Top"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Insert_New_At_Top_TT",
+      "Text": "When enabled, adding an alias with the icon button places it at the top of the list instead of the bottom."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_List_Copy",
+      "Text": "List Copy"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Export_Delimiter",
+      "Text": "Export Delimiter"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Export_Delimiter_TT",
+      "Text": "The delimiter to use when exporting the alias lists with Copy Entries as Text."
+    },
+    {
+      "Key": "META_AliasMenu_Checkbox_Ignore_Empty_On_Export",
+      "Text": "Ignore Empty on Export"
+    },
+    {
+      "Key": "META_AliasMenu_Checkbox_Ignore_Empty_On_Export_TT",
+      "Text": "When enabled, Copy Entries as Text skips empty entries."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Regenerate_Project_Source",
+      "Text": "Regenerate Project Source"
+    },
+    {
+      "Key": "META_AliasMenu_Dialog_Delete_Current_Alias",
+      "Text": "Delete the current alias source for this project?"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Regenerate_Project_Source_TT",
+      "Text": "Regenerate this project's alias source from the latest base source. Note: this removes all custom entries unique to the project."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Undo",
+      "Text": "Undo"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Undo_All",
+      "Text": "Undo All"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Redo",
+      "Text": "Redo"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Aliases",
+      "Text": "Aliases"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Aliases_TT",
+      "Text": ""
+    },
+    {
+      "Key": "META_AliasMenu_Action_Copy_Entries_As_Text",
+      "Text": "Copy Entries as Text"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Copy_Entries_As_Table",
+      "Text": "Copy Entries as Table"
+    },
+    {
+      "Key": "META_AliasMenu_Select_Alias_Type",
+      "Text": "Select an alias type."
+    },
+    {
+      "Key": "META_AliasMenu_Select_Alias_Type_Body",
+      "Text": "Aliases are readable names for IDs, such as character, map piece and event flag IDs. The editors show them next to the IDs. Pick a type on the left to view and edit its aliases."
+    },
+    {
+      "Key": "META_AliasMenu_Source_Base",
+      "Text": "Base"
+    },
+    {
+      "Key": "META_AliasMenu_Source_Project",
+      "Text": "Project"
+    },
+    {
+      "Key": "META_AliasMenu_Source_None",
+      "Text": "None"
+    },
+    {
+      "Key": "META_AliasMenu_Sources",
+      "Text": "Sources: {0}"
+    },
+    {
+      "Key": "META_AliasMenu_Sources_TT",
+      "Text": "Where the shown aliases come from: Base is the set that ships with Smithbox, and Project is this project's own. Change them in the Data Source menu."
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Local_Aliases_TT",
+      "Text": "Save the aliases to this project:\n{0}"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Add_Alias",
+      "Text": "Add Alias"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Add_Alias_TT",
+      "Text": ""
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Filter_Hint",
+      "Text": "Filter by ID, name, or tag..."
+    },
+    {
+      "Key": "META_AliasMenu_Button_Add_Alias_TT",
+      "Text": "Add an alias entry."
+    },
+    {
+      "Key": "META_AliasMenu_Button_Sort_Aliases_TT",
+      "Text": "Sort the alias list alphanumerically."
+    },
+    {
+      "Key": "META_AliasMenu_Button_Read_Only_Toggle_TT",
+      "Text": "Toggle whether the aliases can be edited.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Read_Only_Active",
+      "Text": "Read-only"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Read_Only_Inactive",
+      "Text": "Edit"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Count",
+      "Text": "Entries ({0})"
+    },
+    {
+      "Key": "META_AliasMenu_Drag_Action_TT",
+      "Text": "Move {0}"
+    },
+    {
+      "Key": "META_AliasMenu_Context_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "META_AliasMenu_Context_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "META_AliasMenu_Saved_Project_Aliases",
+      "Text": "Saved project aliases."
+    },
+    {
+      "Key": "META_AliasMenu_Saved_Base_Aliases",
+      "Text": "Saved base aliases."
+    }
+  ]
+}

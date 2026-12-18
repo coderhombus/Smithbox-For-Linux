@@ -33,43 +33,31 @@ public class RotateAction
         // Rotate (X-axis)
         if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_X_Axis))
         {
-            ArbitraryRotation_Selection(new Vector3(1, 0, 0), false);
+            ArbitraryRotation_Selection(new Vector3(1, 0, 0));
         }
 
         // Rotate (Y-axis)
         if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Y_Axis))
         {
-            ArbitraryRotation_Selection(new Vector3(0, 1, 0), false);
-        }
-
-        // Rotate Pivot (Y-axis)
-        if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Pivot_Y_Axis))
-        {
-            ArbitraryRotation_Selection(new Vector3(0, 1, 0), true);
+            ArbitraryRotation_Selection(new Vector3(0, 1, 0));
         }
 
         // Negative Rotate (X-axis)
         if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Minus_X_Axis))
         {
-            ArbitraryRotation_Selection(new Vector3(-1, 0, 0), false);
+            ArbitraryRotation_Selection(new Vector3(-1, 0, 0));
         }
 
         // Negative Rotate (Y-axis)
         if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Minus_Y_Axis))
         {
-            ArbitraryRotation_Selection(new Vector3(0, -1, 0), false);
-        }
-
-        // Negative Rotate Pivot (Y-axis)
-        if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Minus_Pivot_Y_Axis))
-        {
-            ArbitraryRotation_Selection(new Vector3(0, -1, 0), true);
+            ArbitraryRotation_Selection(new Vector3(0, -1, 0));
         }
 
         // Rotate (Fixed Increment)
         if (InputManager.IsPressed(KeybindID.MapEditor_Rotate_Fixed_Angle))
         {
-            SetSelectionToFixedRotation(CFG.Current.Toolbar_Rotate_FixedAngle);
+            SetSelectionToFixedRotation(CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle);
         }
 
         // Reset Rotation
@@ -100,43 +88,31 @@ public class RotateAction
             // Rotate (X-axis)
             if (ImGui.MenuItem("Rotate Selection (+ x-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_X_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(1, 0, 0), false);
+                ArbitraryRotation_Selection(new Vector3(1, 0, 0));
             }
 
             // Negative Rotate (X-axis)
-            if (ImGui.MenuItem("Rotate Selection (- x-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Y_Axis)))
+            if (ImGui.MenuItem("Rotate Selection (- x-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_X_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(-1, 0, 0), false);
+                ArbitraryRotation_Selection(new Vector3(-1, 0, 0));
             }
 
             // Rotate (Y-axis)
-            if (ImGui.MenuItem("Rotate Selection (+ y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Pivot_Y_Axis)))
+            if (ImGui.MenuItem("Pivot Selection (+ y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Y_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), false);
+                ArbitraryRotation_Selection(new Vector3(0, 1, 0));
             }
 
             // Negative Rotate (Y-axis)
-            if (ImGui.MenuItem("Rotate Selection (- y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_X_Axis)))
+            if (ImGui.MenuItem("Rotate Selection (- y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_Y_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(0, -1, 0), false);
-            }
-
-            // Rotate Pivot (Y-axis)
-            if (ImGui.MenuItem("Pivot Selection (+ y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_Y_Axis)))
-            {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), true);
-            }
-
-            // Negative Rotate Pivot (Y-axis)
-            if (ImGui.MenuItem("Pivot Selection (- y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_Pivot_Y_Axis)))
-            {
-                ArbitraryRotation_Selection(new Vector3(0, -1, 0), true);
+                ArbitraryRotation_Selection(new Vector3(0, -1, 0));
             }
 
             // Rotate Fixed Angle
-            if (ImGui.MenuItem("Rotate Selection (fixed angle)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Fixed_Angle)))
+            if (ImGui.MenuItem("Rotate Selection (set angle)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Fixed_Angle)))
             {
-                SetSelectionToFixedRotation(CFG.Current.Toolbar_Rotate_FixedAngle);
+                SetSelectionToFixedRotation(CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle);
             }
 
             // Reset Rotation
@@ -159,43 +135,31 @@ public class RotateAction
             // Rotate (X-axis)
             if (ImGui.MenuItem("Rotate Selection (+ x-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_X_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(1, 0, 0), false);
+                ArbitraryRotation_Selection(new Vector3(1, 0, 0));
             }
 
             // Negative Rotate (X-axis)
             if (ImGui.MenuItem("Rotate Selection (- x-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_X_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(-1, 0, 0), false);
+                ArbitraryRotation_Selection(new Vector3(-1, 0, 0));
             }
 
             // Rotate (Y-axis)
             if (ImGui.MenuItem("Rotate Selection (+ y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Y_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), false);
+                ArbitraryRotation_Selection(new Vector3(0, 1, 0));
             }
 
             // Negative Rotate (Y-axis)
             if (ImGui.MenuItem("Rotate Selection (- y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_Y_Axis)))
             {
-                ArbitraryRotation_Selection(new Vector3(0, -1, 0), false);
-            }
-
-            // Rotate Pivot (Y-axis)
-            if (ImGui.MenuItem("Pivot Selection (+ y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Pivot_Y_Axis)))
-            {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), true);
-            }
-
-            // Negative Rotate Pivot (Y-axis)
-            if (ImGui.MenuItem("Pivot Selection (- y-axis)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Minus_Pivot_Y_Axis)))
-            {
-                ArbitraryRotation_Selection(new Vector3(0, -1, 0), true);
+                ArbitraryRotation_Selection(new Vector3(0, -1, 0));
             }
 
             // Rotate Fixed Increment
-            if (ImGui.MenuItem("Rotate Selection (fixed angle)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Fixed_Angle)))
+            if (ImGui.MenuItem("Rotate Selection (set angle)", InputManager.GetHint(KeybindID.MapEditor_Rotate_Fixed_Angle)))
             {
-                SetSelectionToFixedRotation(CFG.Current.Toolbar_Rotate_FixedAngle);
+                SetSelectionToFixedRotation(CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle);
             }
 
             // Reset Rotation
@@ -222,22 +186,22 @@ public class RotateAction
 
         var currentIncrement = "";
 
-        switch (CFG.Current.Toolbar_Rotate_IncrementType)
+        switch (CFG.Current.MapEditor.Toolbar_Rotate_IncrementType)
         {
             case 0:
-                currentIncrement = $"Degree Increment 0: {CFG.Current.Toolbar_Rotate_Increment_0}°";
+                currentIncrement = $"Degree Increment 0: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_0}°";
                 break;
             case 1:
-                currentIncrement = $"Degree Increment 1: {CFG.Current.Toolbar_Rotate_Increment_1}°";
+                currentIncrement = $"Degree Increment 1: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_1}°";
                 break;
             case 2:
-                currentIncrement = $"Degree Increment 2: {CFG.Current.Toolbar_Rotate_Increment_2}°";
+                currentIncrement = $"Degree Increment 2: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_2}°";
                 break;
             case 3:
-                currentIncrement = $"Degree Increment 3: {CFG.Current.Toolbar_Rotate_Increment_3}°";
+                currentIncrement = $"Degree Increment 3: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_3}°";
                 break;
             case 4:
-                currentIncrement = $"Degree Increment 4: {CFG.Current.Toolbar_Rotate_Increment_4}°";
+                currentIncrement = $"Degree Increment 4: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_4}°";
                 break;
         }
 
@@ -253,7 +217,10 @@ public class RotateAction
         GUI.Spacer();
         GUI.SimpleHeader("Options", "");
 
-        ImGui.Checkbox("Display rotation increment in viewport", ref CFG.Current.Viewport_DisplayRotationIncrement);
+        ImGui.Checkbox("Rotate as Single Object", ref CFG.Current.MapEditor.Toolbar_Rotate_HandleAsSingleObject);
+        GUI.Tooltip("If enabled, a selection will multiple objects will rotate them as if they were a single object, rather than individually.");
+
+        ImGui.Checkbox("Display Rotation Increment in Viewport", ref CFG.Current.Viewport.Viewport_DisplayRotationIncrement);
         GUI.Tooltip("Display the current degree increment type you are using in the information panel.");
 
         GUI.Spacer();
@@ -273,28 +240,19 @@ public class RotateAction
                     switch(RotationAxis)
                     {
                         case RotationAxis.X:
-                            CFG.Current.Toolbar_Rotate_X = true;
-                            CFG.Current.Toolbar_Rotate_Y = false;
-                            CFG.Current.Toolbar_Rotate_Y_Pivot = false;
-                            CFG.Current.Toolbar_Fixed_Rotate = false;
+                            CFG.Current.MapEditor.Toolbar_Rotate_X = true;
+                            CFG.Current.MapEditor.Toolbar_Rotate_Y = false;
+                            CFG.Current.MapEditor.Toolbar_Set_Rotate = false;
                             break;
                         case RotationAxis.Y:
-                            CFG.Current.Toolbar_Rotate_X = false;
-                            CFG.Current.Toolbar_Rotate_Y = true;
-                            CFG.Current.Toolbar_Rotate_Y_Pivot = false;
-                            CFG.Current.Toolbar_Fixed_Rotate = false;
+                            CFG.Current.MapEditor.Toolbar_Rotate_X = false;
+                            CFG.Current.MapEditor.Toolbar_Rotate_Y = true;
+                            CFG.Current.MapEditor.Toolbar_Set_Rotate = false;
                             break;
-                        case RotationAxis.Y_Pivot:
-                            CFG.Current.Toolbar_Rotate_X = false;
-                            CFG.Current.Toolbar_Rotate_Y = false;
-                            CFG.Current.Toolbar_Rotate_Y_Pivot = true;
-                            CFG.Current.Toolbar_Fixed_Rotate = false;
-                            break;
-                        case RotationAxis.Fixed_Angle:
-                            CFG.Current.Toolbar_Rotate_X = false;
-                            CFG.Current.Toolbar_Rotate_Y = false;
-                            CFG.Current.Toolbar_Rotate_Y_Pivot = false;
-                            CFG.Current.Toolbar_Fixed_Rotate = true;
+                        case RotationAxis.Set_Angle:
+                            CFG.Current.MapEditor.Toolbar_Rotate_X = false;
+                            CFG.Current.MapEditor.Toolbar_Rotate_Y = false;
+                            CFG.Current.MapEditor.Toolbar_Set_Rotate = true;
                             break;
                     }
                 }
@@ -303,36 +261,36 @@ public class RotateAction
             ImGui.EndCombo();
         }
 
-        if (CFG.Current.Toolbar_Fixed_Rotate)
+        if (CFG.Current.MapEditor.Toolbar_Set_Rotate)
         {
-            var x = CFG.Current.Toolbar_Rotate_FixedAngle[0];
-            var y = CFG.Current.Toolbar_Rotate_FixedAngle[1];
-            var z = CFG.Current.Toolbar_Rotate_FixedAngle[2];
+            var x = CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle[0];
+            var y = CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle[1];
+            var z = CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle[2];
 
-            GUI.SimpleHeader("Fixed Axis", "Fixed Axis", "The axis of rotation to use for the fixed rotation action.", UI.Current.ImGui_Default_Text_Color);
+            GUI.SimpleHeader("Set Axis", "Set Axis", "The axis of rotation to use for the set rotation action.", UI.Current.ImGui_Default_Text_Color);
 
             DPI.ApplyInputWidth(100f);
             if (ImGui.InputFloat("X##fixedRotationX", ref x))
             {
                 x = Math.Clamp(x, -360f, 360f);
             }
-            GUI.Tooltip("Set the X component of the fixed rotation action.");
+            GUI.Tooltip("Set the X component of the set rotation action.");
 
             DPI.ApplyInputWidth(100f);
             if (ImGui.InputFloat("Y##fixedRotationX", ref y))
             {
                 y = Math.Clamp(y, -360f, 360f);
             }
-            GUI.Tooltip("Set the Y component of the fixed rotation action.");
+            GUI.Tooltip("Set the Y component of the set rotation action.");
 
             DPI.ApplyInputWidth(100f);
             if (ImGui.InputFloat("Z##fixedRotationZ", ref z))
             {
                 z = Math.Clamp(z, -360f, 360f);
             }
-            GUI.Tooltip("Set the Z component of the fixed rotation action.");
+            GUI.Tooltip("Set the Z component of the set rotation action.");
 
-            CFG.Current.Toolbar_Rotate_FixedAngle = new Vector3(x, y, z);
+            CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle = new Vector3(x, y, z);
         }
 
         GUI.Spacer();
@@ -340,10 +298,10 @@ public class RotateAction
 
         GUI.SetInputWidth();
 
-        var rot0 = CFG.Current.Toolbar_Rotate_Increment_0;
+        var rot0 = CFG.Current.MapEditor.Toolbar_Rotate_Increment_0;
         if (ImGui.SliderFloat("##degreeIncrement0", ref rot0, -360.0f, 360.0f))
         {
-            CFG.Current.Toolbar_Rotate_Increment_0 = Math.Clamp(rot0, -360.0f, 360.0f);
+            CFG.Current.MapEditor.Toolbar_Rotate_Increment_0 = Math.Clamp(rot0, -360.0f, 360.0f);
         }
         GUI.Tooltip("Press Ctrl+Left Click to input directly.\nSet the angle increment amount used by the rotation.");
 
@@ -352,10 +310,10 @@ public class RotateAction
 
         GUI.SetInputWidth();
 
-        var rot1 = CFG.Current.Toolbar_Rotate_Increment_1;
+        var rot1 = CFG.Current.MapEditor.Toolbar_Rotate_Increment_1;
         if (ImGui.SliderFloat("##degreeIncrement1", ref rot1, -360.0f, 360.0f))
         {
-            CFG.Current.Toolbar_Rotate_Increment_1 = Math.Clamp(rot1, -360.0f, 360.0f);
+            CFG.Current.MapEditor.Toolbar_Rotate_Increment_1 = Math.Clamp(rot1, -360.0f, 360.0f);
         }
         GUI.Tooltip("Press Ctrl+Left Click to input directly.\nSet the angle increment amount used by the rotation.");
 
@@ -364,10 +322,10 @@ public class RotateAction
 
         GUI.SetInputWidth();
 
-        var rot2 = CFG.Current.Toolbar_Rotate_Increment_2;
+        var rot2 = CFG.Current.MapEditor.Toolbar_Rotate_Increment_2;
         if (ImGui.SliderFloat("##degreeIncrement2", ref rot2, -360.0f, 360.0f))
         {
-            CFG.Current.Toolbar_Rotate_Increment_2 = Math.Clamp(rot2, -360.0f, 360.0f);
+            CFG.Current.MapEditor.Toolbar_Rotate_Increment_2 = Math.Clamp(rot2, -360.0f, 360.0f);
         }
         GUI.Tooltip("Press Ctrl+Left Click to input directly.\nSet the angle increment amount used by the rotation.");
 
@@ -376,10 +334,10 @@ public class RotateAction
 
         GUI.SetInputWidth();
 
-        var rot3 = CFG.Current.Toolbar_Rotate_Increment_3;
+        var rot3 = CFG.Current.MapEditor.Toolbar_Rotate_Increment_3;
         if (ImGui.SliderFloat("##degreeIncrement3", ref rot3, -360.0f, 360.0f))
         {
-            CFG.Current.Toolbar_Rotate_Increment_3 = Math.Clamp(rot3, -360.0f, 360.0f);
+            CFG.Current.MapEditor.Toolbar_Rotate_Increment_3 = Math.Clamp(rot3, -360.0f, 360.0f);
         }
         GUI.Tooltip("Press Ctrl+Left Click to input directly.\nSet the angle increment amount used by the rotation.");
 
@@ -388,10 +346,10 @@ public class RotateAction
 
         GUI.SetInputWidth();
 
-        var rot4 = CFG.Current.Toolbar_Rotate_Increment_4;
+        var rot4 = CFG.Current.MapEditor.Toolbar_Rotate_Increment_4;
         if (ImGui.SliderFloat("##degreeIncrement4", ref rot4, -360.0f, 360.0f))
         {
-            CFG.Current.Toolbar_Rotate_Increment_4 = Math.Clamp(rot4, -360.0f, 360.0f);
+            CFG.Current.MapEditor.Toolbar_Rotate_Increment_4 = Math.Clamp(rot4, -360.0f, 360.0f);
         }
         GUI.Tooltip("Press Ctrl+Left Click to input directly.\nSet the angle increment amount used by the rotation.");
 
@@ -409,21 +367,17 @@ public class RotateAction
     {
         if (View.ViewportSelection.IsSelection())
         {
-            if (CFG.Current.Toolbar_Rotate_X)
+            if (CFG.Current.MapEditor.Toolbar_Rotate_X)
             {
-                ArbitraryRotation_Selection(new Vector3(1, 0, 0), false);
+                ArbitraryRotation_Selection(new Vector3(1, 0, 0));
             }
-            if (CFG.Current.Toolbar_Rotate_Y)
+            if (CFG.Current.MapEditor.Toolbar_Rotate_Y)
             {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), false);
+                ArbitraryRotation_Selection(new Vector3(0, 1, 0));
             }
-            if (CFG.Current.Toolbar_Rotate_Y_Pivot)
+            if (CFG.Current.MapEditor.Toolbar_Set_Rotate)
             {
-                ArbitraryRotation_Selection(new Vector3(0, 1, 0), true);
-            }
-            if (CFG.Current.Toolbar_Fixed_Rotate)
-            {
-                SetSelectionToFixedRotation(CFG.Current.Toolbar_Rotate_FixedAngle);
+                SetSelectionToFixedRotation(CFG.Current.MapEditor.Toolbar_Rotate_FixedAngle);
             }
         }
         else
@@ -434,7 +388,7 @@ public class RotateAction
         View.DelayPicking();
     }
 
-    public void ArbitraryRotation_Selection(Vector3 axis, bool pivot)
+    public void ArbitraryRotation_Selection(Vector3 axis)
     {
         List<ViewportAction> actlist = new();
         HashSet<Entity> sels = View.ViewportSelection.GetFilteredSelection<Entity>(o => o.HasTransform);
@@ -475,7 +429,7 @@ public class RotateAction
                 rot_y = objT.EulerRotation.Y + radianRotateAmount;
             }
 
-            if (pivot)
+            if (CFG.Current.MapEditor.Toolbar_Rotate_HandleAsSingleObject)
             {
                 newPos = Utils.RotateVectorAboutPoint(objT.Position, centerT.Position, Vector3.Abs(axis), radianRotateAmount);
             }
@@ -502,12 +456,71 @@ public class RotateAction
         List<ViewportAction> actlist = new();
 
         HashSet<Entity> selected = View.ViewportSelection.GetFilteredSelection<Entity>(o => o.HasTransform);
+
+        if (selected.Count == 0)
+            return;
+
+        // Get the center position of the selections
+        Vector3 accumPos = Vector3.Zero;
+        foreach (Entity sel in selected)
+        {
+            accumPos += sel.GetLocalTransform().Position;
+        }
+
+        Vector3 center = accumPos / selected.Count;
+
+        // Use the first selected object's rotation as the group's current rotation.
+        Entity reference = selected.First();
+        Vector3 currentRotation = reference.GetLocalTransform().EulerRotation;
+
+        Vector3 rotationDelta = newRotation - currentRotation;
+
         foreach (Entity s in selected)
         {
-            Vector3 pos = s.GetLocalTransform().Position;
-            Transform newRot = new(pos, newRotation);
+            Transform objT = s.GetLocalTransform();
+            Transform newPos = Transform.Default;
 
-            actlist.Add(s.GetUpdateTransformAction(newRot));
+            if (CFG.Current.MapEditor.Toolbar_Rotate_HandleAsSingleObject)
+            {
+                Vector3 pos = objT.Position;
+
+                if (rotationDelta.X != 0)
+                {
+                    pos = Utils.RotateVectorAboutPoint(
+                        pos,
+                        center,
+                        Vector3.UnitX,
+                        rotationDelta.X);
+                }
+
+                if (rotationDelta.Y != 0)
+                {
+                    pos = Utils.RotateVectorAboutPoint(
+                        pos,
+                        center,
+                        Vector3.UnitY,
+                        rotationDelta.Y);
+                }
+
+                if (rotationDelta.Z != 0)
+                {
+                    pos = Utils.RotateVectorAboutPoint(
+                        pos,
+                        center,
+                        Vector3.UnitZ,
+                        rotationDelta.Z);
+                }
+
+                newPos.Position = pos;
+            }
+            else
+            {
+                newPos.Position = objT.Position;
+            }
+
+            newPos.EulerRotation = newRotation;
+
+            actlist.Add(s.GetUpdateTransformAction(newPos));
         }
 
         if (actlist.Any())
@@ -526,40 +539,40 @@ public class RotateAction
     {
         if (decrement)
         {
-            CFG.Current.Toolbar_Rotate_IncrementType -= 1;
-            if (CFG.Current.Toolbar_Rotate_IncrementType < 0)
+            CFG.Current.MapEditor.Toolbar_Rotate_IncrementType -= 1;
+            if (CFG.Current.MapEditor.Toolbar_Rotate_IncrementType < 0)
             {
-                CFG.Current.Toolbar_Rotate_IncrementType = 4;
+                CFG.Current.MapEditor.Toolbar_Rotate_IncrementType = 4;
             }
         }
         else
         {
-            CFG.Current.Toolbar_Rotate_IncrementType += 1;
-            if (CFG.Current.Toolbar_Rotate_IncrementType > 4)
+            CFG.Current.MapEditor.Toolbar_Rotate_IncrementType += 1;
+            if (CFG.Current.MapEditor.Toolbar_Rotate_IncrementType > 4)
             {
-                CFG.Current.Toolbar_Rotate_IncrementType = 0;
+                CFG.Current.MapEditor.Toolbar_Rotate_IncrementType = 0;
             }
         }
     }
 
     public void DisplayViewportHint()
     {
-        switch (CFG.Current.Toolbar_Rotate_IncrementType)
+        switch (CFG.Current.MapEditor.Toolbar_Rotate_IncrementType)
         {
             case 0:
-                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.Toolbar_Rotate_Increment_0}°");
+                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_0}°");
                 break;
             case 1:
-                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.Toolbar_Rotate_Increment_1}°");
+                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_1}°");
                 break;
             case 2:
-                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.Toolbar_Rotate_Increment_2}°");
+                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_2}°");
                 break;
             case 3:
-                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.Toolbar_Rotate_Increment_3}°");
+                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_3}°");
                 break;
             case 4:
-                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.Toolbar_Rotate_Increment_4}°");
+                GUI.WrappedTextColored(UI.Current.ImGui_AliasName_Text, $"Degree Increment: {CFG.Current.MapEditor.Toolbar_Rotate_Increment_4}°");
                 break;
         }
         GUI.Tooltip($"Press {InputManager.GetHint(KeybindID.MapEditor_Rotation_Increment_Cycle_Type)} to cycle the degree increment used by Rotate Selection on X/Y Axis.");
@@ -567,24 +580,24 @@ public class RotateAction
 
     public float GetRadianRotateAmount()
     {
-        var amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_0;
+        var amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_0;
 
-        switch (CFG.Current.Toolbar_Rotate_IncrementType)
+        switch (CFG.Current.MapEditor.Toolbar_Rotate_IncrementType)
         {
             case 0:
-                amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_0;
+                amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_0;
                 break;
             case 1:
-                amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_1;
+                amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_1;
                 break;
             case 2:
-                amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_2;
+                amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_2;
                 break;
             case 3:
-                amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_3;
+                amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_3;
                 break;
             case 4:
-                amount = (float)Math.PI / 180 * CFG.Current.Toolbar_Rotate_Increment_4;
+                amount = (float)Math.PI / 180 * CFG.Current.MapEditor.Toolbar_Rotate_Increment_4;
                 break;
         }
 
@@ -598,8 +611,6 @@ public enum RotationAxis
     X,
     [Display(Name = "Y")]
     Y,
-    [Display(Name = "Y Pivot")]
-    Y_Pivot,
-    [Display(Name = "Fixed Angle")]
-    Fixed_Angle
+    [Display(Name = "Set Angle")]
+    Set_Angle
 }

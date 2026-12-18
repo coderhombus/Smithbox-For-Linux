@@ -3,21 +3,8 @@ using Andre.IO.VFS;
 using DotNext.Collections.Generic;
 using Microsoft.Extensions.Logging;
 using SoulsFormats;
-using StudioCore.Application;
 using StudioCore.Editors.Common;
-using StudioCore.Editors.GparamEditor;
 using StudioCore.Formats;
-using StudioCore.Renderer;
-using StudioCore.Utilities;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.IO;
-using System.Linq;
-using System.Text.Encodings.Web;
-using System.Text.Json;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace StudioCore.Editors.ParamEditor;
 
@@ -32,18 +19,38 @@ public class ParamBank : IDisposable
 
     public string Name;
 
-    private readonly HashSet<int> EMPTYSET = new();
+    private readonly HashSet<Param.Row> EMPTYSET = new();
 
     public Dictionary<string, Param> _params;
 
     public ulong _paramVersion;
 
     public bool _pendingUpgrade;
-    private Dictionary<string, HashSet<int>> _primaryDiffCache; //If param != primaryparam
+    private Dictionary<string, HashSet<Param.Row>> _primaryDiffCache; //If param != primaryparam
 
-    private Dictionary<string, string> _usedTentativeParamTypes;
+    private Dictionary<string, string> _usedTentativeParamTypes = new();
 
-    private Dictionary<string, HashSet<int>> _vanillaDiffCache; //If param != vanillaparam
+    /// <summary>Set by <see cref="WriteParamFile"/> when a write in the current save failed</summary>
+    private bool _paramWriteFailed;
+
+    /// <summary>
+    /// Writes a param file through <see cref="ProjectUtils.WriteWithBackup"/> and records a failure, so
+    /// <see cref="Save"/> doesn't report success or clear the dirty state when a file wasn't written
+    /// </summary>
+    private bool WriteParamFile<T>(VirtualFileSystem vanillaFs, VirtualFileSystem toFs, string assetPath, T item,
+        ProjectType gameType = ProjectType.Undefined) where T : SoulsFile<T>, new()
+    {
+        var written = ProjectUtils.WriteWithBackup(Project, vanillaFs, toFs, assetPath, item, gameType);
+
+        if (!written)
+        {
+            _paramWriteFailed = true;
+        }
+
+        return written;
+    }
+
+    private Dictionary<string, HashSet<Param.Row>> _vanillaDiffCache; //If param != vanillaparam
 
     private Param EnemyParam;
 
@@ -51,6 +58,12 @@ public class ParamBank : IDisposable
     public List<Param.Row> ClipboardRows = new();
 
     public Dictionary<string, StructParam> StayParams = new();
+
+    /// <summary>
+    /// SDT far model params: param name -> path of the loose map file it was loaded from.
+    /// The params themselves live in _params so the normal row and field editors work on them.
+    /// </summary>
+    public Dictionary<string, string> FarModelParams = new();
 
     public IReadOnlyDictionary<string, Param> Params
     {
@@ -62,18 +75,7 @@ public class ParamBank : IDisposable
 
     public ulong ParamVersion => _paramVersion;
 
-    /// <summary>
-    /// Extracts the param file name from a BND binder file name.
-    /// BND file names may contain Windows-style paths (e.g. "N:\GR\data\...\ActionButtonParam.param")
-    /// which Path.GetFileNameWithoutExtension does not handle on Linux (backslash is not a separator).
-    /// This normalizes backslashes to forward slashes first.
-    /// </summary>
-    private static string GetParamName(string binderFileName)
-    {
-        return Path.GetFileNameWithoutExtension(binderFileName.Replace('\\', '/'));
-    }
-
-    public IReadOnlyDictionary<string, HashSet<int>> VanillaDiffCache
+    public IReadOnlyDictionary<string, HashSet<Param.Row>> VanillaDiffCache
     {
         get
         {
@@ -81,7 +83,7 @@ public class ParamBank : IDisposable
         }
     }
 
-    public IReadOnlyDictionary<string, HashSet<int>> PrimaryDiffCache
+    public IReadOnlyDictionary<string, HashSet<Param.Row>> PrimaryDiffCache
     {
         get
         {
@@ -122,6 +124,8 @@ public class ParamBank : IDisposable
             case ProjectType.ER: successfulLoad = LoadParameters_ER(); break;
             case ProjectType.AC6: successfulLoad = LoadParameters_AC6(); break;
             case ProjectType.NR: successfulLoad = LoadParameters_NR(); break;
+            case ProjectType.DB_NT: successfulLoad = LoadParameters_DB_NT(); break;
+            case ProjectType.DB: successfulLoad = LoadParameters_DB(); break;
         }
 
         ClearParamDiffCaches();
@@ -141,7 +145,28 @@ public class ParamBank : IDisposable
             return false;
         }
 
+        // Only save if the params have been modified
+        if (!CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save && !IsDirty())
+        {
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Skip_Save", Name));
+            return false;
+        }
+
+        // Snapshot the edit versions before writing, so edits made while the save runs stay dirty
+        var dirtySnapshot = TakeDirtySnapshot();
+
+        // The params with changes in this save, for the save log
+        var modifiedParams = _params.Where(e => ParamDirtyTracker.IsDirty(e.Value)).Select(e => e.Key)
+            .Concat(StayParams.Where(e => ParamDirtyTracker.IsDirty(e.Value)).Select(e => e.Key))
+            .OrderBy(e => e)
+            .ToList();
+
         var successfulSave = false;
+        _paramWriteFailed = false;
+
+        // Row names are stripped for the whole write and put back in the finally, so a failed write or an early
+        // return can't leave the rows nameless (the next save would then store the empty names as the backup)
+        using var rowNameStrip = ShouldStripRowNames() ? RowNameHelper.BeginRowNameStrip(Project, this) : null;
 
         switch (Project.Descriptor.ProjectType)
         {
@@ -167,11 +192,192 @@ public class ParamBank : IDisposable
                 successfulSave = SaveParameters_AC6(); break;
             case ProjectType.NR:
                 successfulSave = SaveParameters_NR(); break;
+            case ProjectType.DB_NT:
+                successfulSave = SaveParameters_DB_NT(); break;
+            case ProjectType.DB:
+                successfulSave = SaveParameters_DB(); break;
             default: break;
+        }
+
+        // A file write that failed (locked, read-only, disk full) keeps the params dirty, so the unsaved-changes
+        // prompt still offers them. WriteWithBackup has already logged the error.
+        if (_paramWriteFailed)
+        {
+            successfulSave = false;
+        }
+
+        if (successfulSave)
+        {
+            ClearDirtyState(dirtySnapshot);
+            LastSaveModifiedParams = modifiedParams;
         }
 
         return successfulSave;
     }
+
+    /// <summary>
+    /// Whether the "strip row names on save" option is on for this project's game
+    /// </summary>
+    private bool ShouldStripRowNames()
+    {
+        return Project.Descriptor.ProjectType switch
+        {
+            ProjectType.DES => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_DES,
+            ProjectType.DS1 or ProjectType.DS1R => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_DS1,
+            ProjectType.DS2 or ProjectType.DS2S => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_DS2,
+            ProjectType.DS3 => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_DS3,
+            ProjectType.BB => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_BB,
+            ProjectType.SDT => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_SDT,
+            ProjectType.ER => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_ER,
+            ProjectType.AC6 => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_AC6,
+            ProjectType.NR => CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_NR,
+            // DB_NT and DB never stripped (their strip calls are commented out). They used to restore names from
+            // disk on every save, which overwrote renames made since the last strip, so they now do neither.
+            _ => false
+        };
+    }
+
+    /// <summary>
+    /// The params that had changes when the last successful save started (sorted by name)
+    /// </summary>
+    public IReadOnlyList<string> LastSaveModifiedParams { get; private set; } = new List<string>();
+
+    /// <summary>
+    /// The current edit version of every param and stay param in the bank
+    /// </summary>
+    private List<(object Param, long Version)> TakeDirtySnapshot()
+    {
+        var snapshot = new List<(object, long)>();
+
+        foreach (var param in _params.Values)
+        {
+            snapshot.Add((param, ParamDirtyTracker.GetVersion(param)));
+        }
+
+        foreach (var stayParam in StayParams.Values)
+        {
+            snapshot.Add((stayParam, ParamDirtyTracker.GetVersion(stayParam)));
+        }
+
+        return snapshot;
+    }
+
+    /// <summary>
+    /// Clear the dirty state of the params in the snapshot that haven't been edited since it was taken
+    /// </summary>
+    private void ClearDirtyState(List<(object Param, long Version)> snapshot)
+    {
+        var editedDuringSave = 0;
+
+        foreach (var (param, version) in snapshot)
+        {
+            if (!ParamDirtyTracker.ClearDirtyIfUnchanged(param, version))
+            {
+                editedDuringSave++;
+            }
+        }
+
+        if (editedDuringSave > 0)
+        {
+            Smithbox.Log(this, LOC.Get("PARAM_Data_Edited_During_Save", editedDuringSave), LogLevel.Warning);
+        }
+    }
+
+    #region Dirty State
+    /// <summary>
+    /// Whether the param (or stay param) has been modified since it was last loaded or saved
+    /// </summary>
+    public bool IsParamDirty(string paramName)
+    {
+        if (_params != null && _params.TryGetValue(paramName, out var param))
+            return ParamDirtyTracker.IsDirty(param);
+
+        if (StayParams.TryGetValue(paramName, out var stayParam))
+            return ParamDirtyTracker.IsDirty(stayParam);
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether any of the params within this bank have been modified
+    /// </summary>
+    public bool IsDirty()
+    {
+        if (_params == null)
+            return false;
+
+        return _params.Values.Any(ParamDirtyTracker.IsDirty)
+            || StayParams.Values.Any(ParamDirtyTracker.IsDirty);
+    }
+
+    public void MarkAllParamsDirty()
+    {
+        if (_params == null)
+            return;
+
+        foreach (var param in _params.Values)
+        {
+            ParamDirtyTracker.MarkDirty(param);
+        }
+
+        foreach (var stayParam in StayParams.Values)
+        {
+            ParamDirtyTracker.MarkDirty(stayParam);
+        }
+    }
+
+    public void ClearDirtyState()
+    {
+        if (_params == null)
+            return;
+
+        foreach (var param in _params.Values)
+        {
+            ParamDirtyTracker.ClearDirty(param);
+        }
+
+        foreach (var stayParam in StayParams.Values)
+        {
+            ParamDirtyTracker.ClearDirty(stayParam);
+        }
+    }
+
+    /// <summary>
+    /// Whether the binder contains any modified params
+    /// </summary>
+    private bool IsBinderDirty(IBinder binder)
+    {
+        return binder.Files.Any(e => IsParamDirty(Path.GetFileNameWithoutExtension(e.Name)));
+    }
+
+    /// <summary>
+    /// Whether the binder should be written: it contains modified params, or unmodified saves are allowed
+    /// </summary>
+    private bool ShouldWriteBinder(IBinder binder)
+    {
+        return CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save || IsBinderDirty(binder);
+    }
+
+    /// <summary>
+    /// Whether the secondary binder (system, graphics or event params) should be written: it contains modified params,
+    /// or unmodified saves are allowed and the binder's params differ from vanilla
+    /// </summary>
+    private bool ShouldWriteSecondaryBinder(IBinder binder, Func<bool> isTouched)
+    {
+        if (IsBinderDirty(binder))
+            return true;
+
+        return CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save && isTouched();
+    }
+
+    /// <summary>
+    /// Whether the loose param file should be written: it is modified, or unmodified saves are allowed
+    /// </summary>
+    private bool ShouldWriteLooseParam(string paramName)
+    {
+        return CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save || IsParamDirty(paramName);
+    }
+    #endregion
 
     #region Param Load
     private void LoadParamFromBinder(IBinder parambnd, ref Dictionary<string, Param> paramBank, out ulong version, bool checkVersion = false, string parambndFileName = "")
@@ -204,8 +410,9 @@ public class ParamBank : IDisposable
             // AC6/SDT - Tentative ParamTypes
             if (Project.Descriptor.ProjectType is ProjectType.AC6 or ProjectType.SDT or ProjectType.DS3)
             {
-                _usedTentativeParamTypes = new Dictionary<string, string>();
-                curParam = Param.ReadIgnoreCompression(f.Bytes);
+                curParam = TryReadParam(f, paramName);
+                if (curParam == null)
+                    continue;
 
                 // Missing paramtype
                 if (!string.IsNullOrEmpty(curParam.ParamType))
@@ -214,7 +421,7 @@ public class ParamBank : IDisposable
                     {
                         if (Project.Handler.ParamData.ParamTypeInfo.Mapping.TryGetValue(paramName, out var newParamType))
                         {
-                            _usedTentativeParamTypes.Add(paramName, curParam.ParamType);
+                            _usedTentativeParamTypes[paramName] = curParam.ParamType;
                             curParam.ParamType = newParamType;
                         }
                         else
@@ -229,7 +436,7 @@ public class ParamBank : IDisposable
                 {
                     if (Project.Handler.ParamData.ParamTypeInfo.Mapping.TryGetValue(paramName, out var newParamType))
                     {
-                        _usedTentativeParamTypes.Add(paramName, curParam.ParamType);
+                        _usedTentativeParamTypes[paramName] = curParam.ParamType;
 
                         curParam.ParamType = newParamType;
                     }
@@ -244,7 +451,9 @@ public class ParamBank : IDisposable
             // Normal
             else
             {
-                curParam = Param.ReadIgnoreCompression(f.Bytes);
+                curParam = TryReadParam(f, paramName);
+                if (curParam == null)
+                    continue;
 
                 //Smithbox.Log(this, $"{paramName}: {curParam.ParamdefDataVersion} - {curParam.ParamdefFormatVersion}");
 
@@ -252,18 +461,18 @@ public class ParamBank : IDisposable
                 {
                     Smithbox.LogError(this, LOC.Get("PARAM_Data_Missing_ParamDef_ParamType", paramName, curParam.ParamType));
 
-                    //ParamDefHelper.GenerateBaseParamDefFile(paramName, $"{curParam.ParamType}");
+                    //ParamDefHelper.GenerateEmptyDefFile(paramName, curParam.ParamType);
 
                     continue;
                 }
             }
 
-            ApplyParamFixups(curParam);
-
             if (curParam.ParamType == null)
             {
-                Smithbox.LogError(this, 
+                Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_Regulation_Load"));
+
+                continue;
             }
 
             // Skip these for DS1 so the param load is not slowed down by the catching
@@ -277,10 +486,19 @@ public class ParamBank : IDisposable
                 }
             }
 
-            PARAMDEF def = Project.Handler.ParamData.ParamDefs[curParam.ParamType];
+            // A tentative ParamType can name a type with no paramdef
+            if (!Project.Handler.ParamData.ParamDefs.TryGetValue(curParam.ParamType, out PARAMDEF def))
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Missing_ParamDef_ParamType", paramName, curParam.ParamType));
 
+                continue;
+            }
+
+            // One param that fails here is skipped; the rest still load. Params that didn't load keep their
+            // original bytes on save, since only loaded params are written back into the binder.
             try
             {
+                ApplyParamFixups(curParam);
                 curParam.ApplyParamdef(def, version, paramName);
                 paramBank.Add(paramName, curParam);
             }
@@ -290,6 +508,21 @@ public class ParamBank : IDisposable
                 Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_to_Apply_ParamDef_Bank", name, Name), e);
             }
+        }
+    }
+
+    /// <summary>Reads a param from its binder entry, or logs the param's name and returns null if it can't be read</summary>
+    private Param TryReadParam(BinderFile f, string paramName)
+    {
+        try
+        {
+            return Param.ReadIgnoreCompression(f.Bytes);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", paramName, Name), e);
+
+            return null;
         }
     }
 
@@ -308,8 +541,8 @@ public class ParamBank : IDisposable
             }
         }
 
-        // Add in the new data for these two params added in 1.12.1
-        if (Project.Descriptor.ProjectType is ProjectType.ER && ParamVersion >= 11210015)
+        // Add in the new data for these params, which 1.11 expanded (the paramdefs named the new fields from 1.12.1)
+        if (Project.Descriptor.ProjectType is ProjectType.ER && ParamVersion >= 11101000)
         {
             if (p.ParamType == "GAME_SYSTEM_COMMON_PARAM_ST")
             {
@@ -414,41 +647,40 @@ public class ParamBank : IDisposable
 
         using var paramBnd = BND3.Read(fs.GetFile(paramPath).GetData());
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DES)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
-        // Replace params with edited ones
-        foreach (BinderFile p in paramBnd.Files)
+        if (ShouldWriteBinder(paramBnd))
         {
-            if (Params.ContainsKey(GetParamName(p.Name)))
+            // Replace params with edited ones
+            foreach (BinderFile p in paramBnd.Files)
             {
-                p.Bytes = Params[GetParamName(p.Name)].Write();
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
+                }
             }
+
+            // Write all gameparam variations since we don't know which one the the game will use.
+            // Compressed
+            paramBnd.Compression = DCX.Type.DCX_EDGE;
+            var naParamPath = Path.Join("param", "gameparam", "gameparamna.parambnd.dcx");
+
+            if (fs.FileExists(naParamPath))
+            {
+                WriteParamFile(fs, toFs, naParamPath, paramBnd);
+            }
+
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
+
+            // Decompressed
+            paramBnd.Compression = DCX.Type.None;
+            naParamPath = Path.Join("param", "gameparam", "gameparamna.parambnd");
+            if (fs.FileExists(naParamPath))
+            {
+                WriteParamFile(fs, toFs, naParamPath, paramBnd);
+            }
+
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd"), paramBnd);
         }
-
-        // Write all gameparam variations since we don't know which one the the game will use.
-        // Compressed
-        paramBnd.Compression = DCX.Type.DCX_EDGE;
-        var naParamPath = Path.Join("param", "gameparam", "gameparamna.parambnd.dcx");
-
-        if (fs.FileExists(naParamPath))
-        {
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, naParamPath, paramBnd);
-        }
-
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
-
-        // Decompressed
-        paramBnd.Compression = DCX.Type.None;
-        naParamPath = Path.Join("param", "gameparam", "gameparamna.parambnd");
-        if (fs.FileExists(naParamPath))
-        {
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, naParamPath, paramBnd);
-        }
-
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd"), paramBnd);
 
         // Drawparam
         List<string> drawParambndPaths = new();
@@ -463,22 +695,21 @@ public class ParamBank : IDisposable
             {
                 using var drawParamBnd = BND3.Read(fs.GetFile(bnd).GetData());
 
+                if (!ShouldWriteBinder(drawParamBnd))
+                    continue;
+
                 foreach (BinderFile p in drawParamBnd.Files)
                 {
-                    if (Params.ContainsKey(GetParamName(p.Name)))
+                    if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
                     {
-                        p.Bytes = Params[GetParamName(p.Name)].Write();
+                        p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "drawparam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "drawparam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DES)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
 
         return successfulSave;
     }
@@ -597,42 +828,41 @@ public class ParamBank : IDisposable
 
         using var paramBnd = BND3.Read(fs.GetFile(param).GetData());
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS1)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
-        foreach (BinderFile p in paramBnd.Files)
+        if (ShouldWriteBinder(paramBnd))
         {
-            if (Params.ContainsKey(GetParamName(p.Name)))
+            foreach (BinderFile p in paramBnd.Files)
             {
-                p.Bytes = Params[GetParamName(p.Name)].Write();
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
+                }
             }
-        }
 
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd"), paramBnd);
+        }
 
         if (fs.DirectoryExists(Path.Join("param", "DrawParam")))
         {
             foreach (var bnd in fs.GetFileNamesWithExtensions(Path.Join("param", "DrawParam"), ".parambnd"))
             {
                 using var drawParamBnd = BND3.Read(fs.GetFile(bnd).GetData());
+
+                if (!ShouldWriteBinder(drawParamBnd))
+                    continue;
+
                 foreach (BinderFile p in drawParamBnd.Files)
                 {
-                    if (Params.ContainsKey(GetParamName(p.Name)))
+                    if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
                     {
-                        p.Bytes = Params[GetParamName(p.Name)].Write();
+                        p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS1)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
 
         return successfulSave;
     }
@@ -729,20 +959,19 @@ public class ParamBank : IDisposable
 
         using var paramBnd = BND3.Read(fs.GetFile(param).GetData());
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS1)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
-        // Replace params with edited ones
-        foreach (BinderFile p in paramBnd.Files)
+        if (ShouldWriteBinder(paramBnd))
         {
-            if (Params.ContainsKey(GetParamName(p.Name)))
+            // Replace params with edited ones
+            foreach (BinderFile p in paramBnd.Files)
             {
-                p.Bytes = Params[GetParamName(p.Name)].Write();
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
+                }
             }
+            WriteParamFile(fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd.dcx"), paramBnd);
         }
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd.dcx"), paramBnd);
 
         //DrawParam
         if (fs.DirectoryExists(Path.Join("param", "DrawParam")))
@@ -750,22 +979,22 @@ public class ParamBank : IDisposable
             foreach (var bnd in fs.GetFileNamesWithExtensions(Path.Join("param", "DrawParam"), ".parambnd.dcx"))
             {
                 using var drawParamBnd = BND3.Read(fs.GetFile(bnd).GetData());
+
+                if (!ShouldWriteBinder(drawParamBnd))
+                    continue;
+
                 foreach (BinderFile p in drawParamBnd.Files)
                 {
-                    if (Params.ContainsKey(GetParamName(p.Name)))
+                    if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
                     {
-                        p.Bytes = Params[GetParamName(p.Name)].Write();
+                        p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS1)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
 
         return successfulSave;
     }
@@ -845,7 +1074,7 @@ public class ParamBank : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, 
+                Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_to_Apply_ParamDef_Bank", EnemyParam.ParamType, Name), e);
 
                 successfulLoad = false;
@@ -857,8 +1086,19 @@ public class ParamBank : IDisposable
         foreach (var p in looseParams)
         {
             var name = Path.GetFileNameWithoutExtension(p);
-            var paramData = TargetFS.GetFile(p).GetData();
-            var lp = Param.Read(paramData);
+            Param lp;
+
+            // One unreadable loose param is skipped (and left unchanged on save); the rest still load
+            try
+            {
+                lp = Param.Read(TargetFS.GetFile(p).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", name, Name), e);
+                continue;
+            }
+
             var fname = lp.ParamType;
 
             if (fname is "GENERATOR_DBG_LOCATION_PARAM")
@@ -866,7 +1106,7 @@ public class ParamBank : IDisposable
 
             try
             {
-                if (CFG.Current.ParamEditor_Loose_Param_Mode_DS2)
+                if (CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS2)
                 {
                     // Loose params: override params already loaded via regulation
                     PARAMDEF def = Project.Handler.ParamData.ParamDefs[lp.ParamType];
@@ -886,7 +1126,7 @@ public class ParamBank : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, 
+                Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_to_Apply_ParamDef_Bank", fname, Name), e);
 
                 successfulLoad = false;
@@ -993,8 +1233,19 @@ public class ParamBank : IDisposable
         foreach (var p in looseParams)
         {
             var name = Path.GetFileNameWithoutExtension(p);
-            var paramData = TargetFS.GetFile(p).GetData();
-            var lp = Param.Read(paramData);
+            Param lp;
+
+            // One unreadable loose param is skipped (and left unchanged on save); the rest still load
+            try
+            {
+                lp = Param.Read(TargetFS.GetFile(p).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", name, Name), e);
+                continue;
+            }
+
             var fname = lp.ParamType;
 
             if (fname is "GENERATOR_DBG_LOCATION_PARAM")
@@ -1002,7 +1253,7 @@ public class ParamBank : IDisposable
 
             try
             {
-                if (CFG.Current.ParamEditor_Loose_Param_Mode_DS2)
+                if (CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS2)
                 {
                     // Loose params: override params already loaded via regulation
                     PARAMDEF def = Project.Handler.ParamData.ParamDefs[lp.ParamType];
@@ -1060,7 +1311,7 @@ public class ParamBank : IDisposable
             // Since the file is encrypted, check for a backup. If it has none, then make one and write a decrypted one.
             if (!toFs.FileExists($"{paramPath}.bak"))
             {
-                if (CFG.Current.Project_Enable_Backup_Saves)
+                if (CFG.Current.Project.Project_Enable_Backup_Saves)
                 {
                     toFs.WriteFile($"{paramPath}.bak", data);
                 }
@@ -1072,12 +1323,14 @@ public class ParamBank : IDisposable
             paramBnd = BND4.Read(data);
         }
 
-        if (!CFG.Current.ParamEditor_Loose_Param_Mode_DS2)
+        var writeRegulation = true;
+
+        if (!CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS2)
         {
             // Save params non-loosely: Replace params regulation and write remaining params loosely.
             if (paramBnd.Files.Find(e => e.Name.EndsWith(".param")) == null)
             {
-                if (CFG.Current.ParamEditor_Repack_Loose_Params_DS2)
+                if (CFG.Current.ParamEditor.ParamEditor_Repack_Loose_Params_DS2)
                 {
                     paramBnd.Dispose();
                     paramPath = $@"enc_regulation.bnd.dcx";
@@ -1091,7 +1344,7 @@ public class ParamBank : IDisposable
                         // Since the file is encrypted, check for a backup. If it has none, then make one and write a decrypted one.
                         if (!toFs.FileExists($@"{paramPath}.bak"))
                         {
-                            if (CFG.Current.Project_Enable_Backup_Saves)
+                            if (CFG.Current.Project.Project_Enable_Backup_Saves)
                             {
                                 toFs.WriteFile($"{paramPath}.bak", data);
                             }
@@ -1106,45 +1359,32 @@ public class ParamBank : IDisposable
                 }
             }
 
-            try
+            // Row names are stripped for the whole save by Save() (too many row names can cause DS2 to crash)
+            writeRegulation = ShouldWriteBinder(paramBnd);
+
+            foreach (KeyValuePair<string, Param> p in Params)
             {
-                // Strip and store row names before saving, as too many row names can cause DS2 to crash.
-                if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
-                {
-                    RowNameHelper.RowNameStrip(Project);
-                }
+                BinderFile bnd = paramBnd.Files.Find(e => Path.GetFileNameWithoutExtension(e.Name) == p.Key);
 
-                foreach (KeyValuePair<string, Param> p in Params)
+                if (bnd != null)
                 {
-                    BinderFile bnd = paramBnd.Files.Find(e => GetParamName(e.Name) == p.Key);
-
-                    if (bnd != null)
+                    // Regulation contains this param, overwrite it.
+                    if (writeRegulation)
                     {
-                        // Regulation contains this param, overwrite it.
                         bnd.Bytes = p.Value.Write();
                     }
-                    else
+                }
+                else
+                {
+                    // Regulation does not contain this param, write param loosely.
+                    if (ShouldWriteLooseParam(p.Key))
                     {
-                        // Regulation does not contain this param, write param loosely.
-                        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
+                        WriteParamFile(fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
                     }
                 }
             }
-            catch
-            {
-                if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
-                {
-                    RowNameHelper.RowNameRestore(Project);
-                }
-                throw;
-            }
-
-            if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
-            {
-                RowNameHelper.RowNameRestore(Project);
-            }
         }
-        else if (CFG.Current.ParamEditor_Loose_Param_Mode_DS2)
+        else if (CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS2)
         {
             // Save params loosely: Strip params from regulation and write all params loosely.
 
@@ -1160,37 +1400,22 @@ public class ParamBank : IDisposable
 
             paramBnd.Files = newFiles;
 
-            try
+            // Write params to loose files. Row names are stripped for the whole save by Save().
+            foreach (KeyValuePair<string, Param> p in Params)
             {
-                // Strip and store row names before saving, as too many row names can cause DS2 to crash.
-                if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
+                if (ShouldWriteLooseParam(p.Key))
                 {
-                    RowNameHelper.RowNameStrip(Project);
+                    WriteParamFile(fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
                 }
-
-                // Write params to loose files.
-                foreach (KeyValuePair<string, Param> p in Params)
-                {
-                    ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
-                }
-            }
-            catch
-            {
-                if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
-                {
-                    RowNameHelper.RowNameRestore(Project);
-                }
-
-                throw;
-            }
-
-            if (CFG.Current.ParamEditor_Row_Name_Strip_DS2)
-            {
-                RowNameHelper.RowNameRestore(Project);
             }
         }
 
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, @"enc_regulation.bnd.dcx", paramBnd);
+        // In loose mode the regulation has its params stripped, which only needs writing once something has changed
+        if (writeRegulation)
+        {
+            WriteParamFile(fs, toFs, @"enc_regulation.bnd.dcx", paramBnd);
+        }
+
         paramBnd.Dispose();
 
         return successfulSave;
@@ -1217,7 +1442,7 @@ public class ParamBank : IDisposable
         }
         else
         {
-            if (CFG.Current.ParamEditor_Loose_Param_Mode_DS3 && TargetFS.FileExists(looseFilePath))
+            if (CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS3 && TargetFS.FileExists(looseFilePath))
             {
                 try
                 {
@@ -1253,48 +1478,153 @@ public class ParamBank : IDisposable
 
         // Stay Params
         StayParams = new();
-        var stayParamPath = "param/stayparam/stayparam.parambnd.dcx";
-
-        try
+        // Vanilla DS3 ships no stayparam container; the 5 stay params live inside Data0.bdt
+        if (TargetFS.FileExists(packedFilePath))
         {
-            var binderData = TargetFS.ReadFileOrThrow(stayParamPath);
-            using var bnd = BND4.Read(binderData);
-
-            // Load every param in the regulation
-            foreach (BinderFile f in bnd.Files)
+            try
             {
-                var paramName = Path.GetFileNameWithoutExtension(f.Name.Replace('\\', Path.DirectorySeparatorChar));
+                var data = TargetFS.GetFile(packedFilePath).GetData().ToArray();
+                using var bnd = SFUtil.DecryptDS3Regulation(data);
 
-                if (StayParams.ContainsKey(paramName))
+                // Load DS3 stay params
+                foreach (BinderFile f in bnd.Files)
+                {
+                    if (!f.Name.EndsWith(".stayparam", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    var paramName = Path.GetFileNameWithoutExtension(f.Name.Replace('\\', Path.DirectorySeparatorChar));
+
+                    if (StayParams.ContainsKey(paramName))
+                    {
+                        continue;
+                    }
+
+                    var paramType = Project.Handler.ParamData.ParamTypeInfo.Mapping.FirstOrDefault(e => e.Key == paramName);
+
+                    PARAMDEF def = Project.Handler.ParamData.ParamDefs[paramType.Value];
+
+                    try
+                    {
+                        var structParam = StructParam.Read(f.Bytes, def);
+
+                        StayParams.Add(paramName, structParam);
+                    }
+                    catch
+                    {
+                        Smithbox.LogError(this,
+                            LOC.Get("PARAM_Data_Failed_to_Load_StayParam", paramName));
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GameParam", packedFilePath, Name), e);
+            }
+        }
+
+        LoadDrawParams_DS3();
+
+        return successfulLoad;
+    }
+
+    /// <summary>
+    /// Draw params: param/drawparam/aXX_drawparam.parambnd.dcx (and default_drawparam), BND4 binders of light, fog,
+    /// shadow, LOD and other bank params (mXX_LightBank...). Optional: a missing or unreadable binder doesn't fail the
+    /// load. The folder also holds gparam binders (.gparambnd.dcx), which are not params.
+    /// </summary>
+    private void LoadDrawParams_DS3()
+    {
+        foreach (var f in TargetFS.FsRoot.GetDirectory("param")?.GetDirectory("drawparam")?.EnumerateFileNames() ?? [])
+        {
+            if (!f.EndsWith(".parambnd.dcx", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var paramPath = $"param/drawparam/{f}";
+
+            try
+            {
+                var data = TargetFS.GetFile(paramPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_DrawParam", paramPath, Name), e);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Writes each draw param binder that holds a modified param (or, with unmodified saves allowed, a param that
+    /// differs from vanilla). A param loaded under a tentative ParamType (default_LodBank, see Param Type Info) is
+    /// written with its original ParamType.
+    /// </summary>
+    private void SaveDrawParams_DS3(VirtualFileSystem fs, VirtualFileSystem toFs)
+    {
+        var drawParamDir = Path.Join("param", "drawparam");
+
+        if (!fs.DirectoryExists(drawParamDir))
+        {
+            return;
+        }
+
+        static string ParamNameOf(BinderFile f) => Path.GetFileNameWithoutExtension(f.Name.Replace('\\', Path.DirectorySeparatorChar));
+
+        foreach (var bndPath in fs.GetFileNamesWithExtensions(drawParamDir, ".parambnd.dcx"))
+        {
+            BND4 drawParamBnd;
+
+            try
+            {
+                drawParamBnd = BND4.Read(fs.GetFile(bndPath).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_DrawParam", bndPath, Name), e);
+                continue;
+            }
+
+            using (drawParamBnd)
+            {
+                var names = drawParamBnd.Files.Select(ParamNameOf).ToList();
+                var isDirty = names.Any(IsParamDirty);
+                var isTouched = CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save &&
+                    names.Any(n => VanillaDiffCache?.GetValueOrDefault(n, null) is { } diff && diff.Any());
+
+                if (!isDirty && !isTouched)
                 {
                     continue;
                 }
 
-                var paramType = Project.Handler.ParamData.ParamTypeInfo.Mapping.FirstOrDefault(e => e.Key == paramName);
-
-                PARAMDEF def = Project.Handler.ParamData.ParamDefs[paramType.Value];
-
-                try
+                foreach (BinderFile p in drawParamBnd.Files)
                 {
-                    var structParam = StructParam.Read(f.Bytes, def);
+                    if (!Params.TryGetValue(ParamNameOf(p), out Param paramFile))
+                    {
+                        continue;
+                    }
 
-                    StayParams.Add(paramName, structParam);
-                }
-                catch
-                {
+                    if (_usedTentativeParamTypes.TryGetValue(ParamNameOf(p), out var oldParamType))
+                    {
+                        var prevParamType = paramFile.ParamType;
+                        paramFile.ParamType = oldParamType ?? "";
+                        p.Bytes = paramFile.Write();
+                        paramFile.ParamType = prevParamType;
+                        continue;
+                    }
 
-                    Smithbox.LogError(this,
-                        LOC.Get("PARAM_Data_Failed_to_Load_StayParam", paramName));
+                    p.Bytes = paramFile.Write();
                 }
+
+                WriteParamFile(fs, toFs, Path.Join(drawParamDir, Path.GetFileName(bndPath)), drawParamBnd);
             }
         }
-        catch
-        {
-            Smithbox.LogError(this,
-                LOC.Get("PARAM_Data_Failed_to_Find_StayParamContainer", stayParamPath, Name));
-        }
-
-        return successfulLoad;
     }
 
     private bool SaveParameters_DS3()
@@ -1307,7 +1637,7 @@ public class ParamBank : IDisposable
 
         if (!fs.FileExists(param))
         {
-            Smithbox.LogError(this, 
+            Smithbox.LogError(this,
                 LOC.Get("PARAM_Data_Failed_to_Locate_Param_Path", Name));
 
             return false;
@@ -1317,24 +1647,28 @@ public class ParamBank : IDisposable
 
         BND4 paramBnd = SFUtil.DecryptDS3Regulation(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS3)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
         // Replace params with edited ones
         foreach (BinderFile p in paramBnd.Files)
         {
-            if (Params.ContainsKey(GetParamName(p.Name)))
+            if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
             {
-                p.Bytes = Params[GetParamName(p.Name)].Write();
+                p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
+            }
+            // Stay params sit next to the params inside Data0.bdt
+            else if (StayParams.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+            {
+                p.Bytes = StayParams[Path.GetFileNameWithoutExtension(p.Name)].Write();
             }
         }
 
         // If not loose write out the new regulation
-        if (!CFG.Current.ParamEditor_Loose_Param_Mode_DS3)
+        if (!CFG.Current.ParamEditor.ParamEditor_Loose_Param_Mode_DS3)
         {
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
+            if (ShouldWriteBinder(paramBnd))
+            {
+                WriteParamFile(fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
+            }
         }
         else
         {
@@ -1352,45 +1686,21 @@ public class ParamBank : IDisposable
                 Files = paramBnd.Files.Where(f => f.Name.EndsWith(".param")).ToList()
             };
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam_dlc2.parambnd.dcx"), paramBND);
-        }
-
-        if (CFG.Current.ParamEditor_Row_Name_Strip_DS3)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
-
-        // Stay Params
-        var stayParamPath = "param/stayparam/stayparam.parambnd.dcx";
-        if(StayParams.Count > 0)
-        {
-            try
+            if (ShouldWriteBinder(paramBND))
             {
-                var binderData = fs.ReadFileOrThrow(stayParamPath);
-                using var bnd = BND4.Read(binderData);
-
-                // Load every param in the regulation
-                foreach (BinderFile f in bnd.Files)
-                {
-                    var paramName = Path.GetFileNameWithoutExtension(f.Name.Replace('\\', Path.DirectorySeparatorChar));
-
-                    if (StayParams.ContainsKey(paramName))
-                    {
-                        var newData = StayParams[paramName].Write();
-                        f.Bytes = newData;
-                    }
-                }
-
-                var newBinderData = bnd.Write();
-
-                toFs.WriteFile(stayParamPath, newBinderData);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_dlc2.parambnd.dcx"), paramBND);
             }
-            catch
+
+            // Flush stay params to Data0.bdt
+            var isStayParamsDirty = CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save || StayParams.Keys.Any(IsParamDirty);
+
+            if (StayParams.Count > 0 && isStayParamsDirty)
             {
-                Smithbox.LogError(this,
-                    LOC.Get("PARAM_Data_Failed_to_Write_StayParam", stayParamPath));
+                WriteParamFile(fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
             }
         }
+
+        SaveDrawParams_DS3(fs, toFs);
 
         return successfulSave;
     }
@@ -1405,7 +1715,7 @@ public class ParamBank : IDisposable
 
         if (!TargetFS.FileExists(paramPath))
         {
-            Smithbox.LogError(this, 
+            Smithbox.LogError(this,
                 LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", paramPath, Name));
 
             successfulLoad = false;
@@ -1450,26 +1760,21 @@ public class ParamBank : IDisposable
 
         var paramBnd = BND4.Read(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_BB)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
-        // Replace params with edited ones
-        foreach (BinderFile p in paramBnd.Files)
+        if (ShouldWriteBinder(paramBnd))
         {
-            if (Params.ContainsKey(GetParamName(p.Name)))
+            // Replace params with edited ones
+            foreach (BinderFile p in paramBnd.Files)
             {
-                p.Bytes = Params[GetParamName(p.Name)].Write();
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
+                }
             }
+
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
         }
 
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
-
-        if (CFG.Current.ParamEditor_Row_Name_Strip_BB)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
 
         return successfulSave;
     }
@@ -1506,7 +1811,68 @@ public class ParamBank : IDisposable
             }
         }
 
+        // Graphics Config Param: the Gconfig_* quality tables and GraphicsConfig presets.
+        // Optional: a missing or unreadable file doesn't fail the load, as the game params are what matters.
+        var graphicsParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (TargetFS.FileExists(graphicsParamPath))
+        {
+            try
+            {
+                var data = TargetFS.GetFile(graphicsParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GraphicsParam", graphicsParamPath, Name), e);
+            }
+        }
+
+        LoadFarModelParams_SDT();
+
         return successfulLoad;
+    }
+
+    /// <summary>
+    /// Far model params are loose per-map files: map/mXX_XX_XX_XX/mXX_XX_XX_XX_farmodel.param.dcx
+    /// </summary>
+    private void LoadFarModelParams_SDT()
+    {
+        FarModelParams = new();
+
+        foreach (var mapId in TargetFS.FsRoot.GetDirectory("map")?.EnumerateDirectoryNames() ?? [])
+        {
+            var paramName = $"{mapId}_farmodel";
+            var paramPath = $"map/{mapId}/{paramName}.param.dcx";
+
+            if (!TargetFS.FileExists(paramPath) || _params.ContainsKey(paramName))
+            {
+                continue;
+            }
+
+            try
+            {
+                var curParam = Param.Read(TargetFS.GetFile(paramPath).GetData());
+
+                if (!Project.Handler.ParamData.ParamDefs.TryGetValue(curParam.ParamType ?? "", out var def))
+                {
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Missing_ParamDef_ParamType", paramName, curParam.ParamType));
+                    continue;
+                }
+
+                curParam.ApplyParamdef(def, _paramVersion, paramName);
+
+                _params.Add(paramName, curParam);
+                FarModelParams.Add(paramName, paramPath);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_FarModelParam", paramPath, Name), e);
+            }
+        }
     }
 
     private bool SaveParameters_SDT()
@@ -1529,43 +1895,66 @@ public class ParamBank : IDisposable
 
         var paramBnd = BND4.Read(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_SDT)
+        void OverwriteParamsSDT(BND4 bnd)
         {
-            RowNameHelper.RowNameStrip(Project);
-        }
-
-        // Replace params with edited ones
-        foreach (BinderFile p in paramBnd.Files)
-        {
-            var paramName = GetParamName(p.Name);
-            if (Params.TryGetValue(paramName, out Param paramFile))
+            // Replace params with edited ones
+            foreach (BinderFile p in bnd.Files)
             {
-                IReadOnlyList<Param.Row> backup = paramFile.Rows;
-
-                if (_usedTentativeParamTypes.TryGetValue(paramName, out var oldParamType))
+                var paramName = Path.GetFileNameWithoutExtension(p.Name);
+                if (Params.TryGetValue(paramName, out Param paramFile))
                 {
-                    // This param was given a tentative ParamType, return original ParamType if possible.
-                    oldParamType ??= "";
-                    var prevParamType = paramFile.ParamType;
-                    paramFile.ParamType = oldParamType;
+                    IReadOnlyList<Param.Row> backup = paramFile.Rows;
+
+                    if (_usedTentativeParamTypes.TryGetValue(paramName, out var oldParamType))
+                    {
+                        // This param was given a tentative ParamType, return original ParamType if possible.
+                        oldParamType ??= "";
+                        var prevParamType = paramFile.ParamType;
+                        paramFile.ParamType = oldParamType;
+
+                        p.Bytes = paramFile.Write();
+                        paramFile.ParamType = prevParamType;
+                        paramFile.Rows = backup;
+                        continue;
+                    }
 
                     p.Bytes = paramFile.Write();
-                    paramFile.ParamType = prevParamType;
                     paramFile.Rows = backup;
-                    continue;
                 }
-
-                p.Bytes = paramFile.Write();
-                paramFile.Rows = backup;
             }
         }
 
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
-
-        if (CFG.Current.ParamEditor_Row_Name_Strip_SDT)
+        if (ShouldWriteBinder(paramBnd))
         {
-            RowNameHelper.RowNameRestore(Project);
+            OverwriteParamsSDT(paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
         }
+
+        // Graphics Config Param (optional, as in LoadParameters_SDT)
+        var graphicsParam = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (fs.TryGetFile(graphicsParam, out var graphicsParamF))
+        {
+            using var graphicsParams = BND4.Read(graphicsParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
+            {
+                OverwriteParamsSDT(graphicsParams);
+                WriteParamFile(fs, toFs, graphicsParam, graphicsParams);
+            }
+        }
+
+        // Far model params are written back to their loose map files
+        foreach (var (paramName, paramPath) in FarModelParams)
+        {
+            if (!ShouldWriteLooseParam(paramName) || !Params.TryGetValue(paramName, out Param farModelParam))
+            {
+                continue;
+            }
+
+            WriteParamFile(fs, toFs, paramPath, farModelParam);
+        }
+
 
         return successfulSave;
     }
@@ -1596,7 +1985,7 @@ public class ParamBank : IDisposable
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, 
+                Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_to_Load_GameParam", gameParamPath, Name), e);
 
                 successfulLoad = false;
@@ -1639,10 +2028,9 @@ public class ParamBank : IDisposable
             // Replace params with edited ones
             foreach (BinderFile p in paramBnd.Files)
             {
-                var paramFileName = GetParamName(p.Name);
-                if (Params.ContainsKey(paramFileName))
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
                 {
-                    Param paramFile = Params[paramFileName];
+                    Param paramFile = Params[Path.GetFileNameWithoutExtension(p.Name)];
                     IReadOnlyList<Param.Row> backup = paramFile.Rows;
 
                     p.Bytes = paramFile.Write();
@@ -1675,38 +2063,33 @@ public class ParamBank : IDisposable
 
         BND4 regParams = SFUtil.DecryptERRegulation(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_ER)
+
+        if (ShouldWriteBinder(regParams))
         {
-            RowNameHelper.RowNameStrip(Project);
+            OverwriteParamsER(regParams);
+
+            WriteParamFile(sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.ER);
         }
-
-        OverwriteParamsER(regParams);
-
-        ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.ER);
 
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
 
         if (!sourceFs.FileExists(sysParam))
         {
-            Smithbox.LogError(this, 
+            Smithbox.LogError(this,
                 LOC.Get("PARAM_Data_Failed_to_Locate_System_Param_Path", Name));
 
             return false;
         }
 
-        if (ParamUtils.IsSystemParamTouched(Project, this))
+        if (sourceFs.TryGetFile(sysParam, out var sysParamF))
         {
-            if (sourceFs.TryGetFile(sysParam, out var sysParamF))
-            {
-                using var sysParams = BND4.Read(sysParamF.GetData());
-                OverwriteParamsER(sysParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
-            }
-        }
-        if (CFG.Current.ParamEditor_Row_Name_Strip_ER)
-        {
+            using var sysParams = BND4.Read(sysParamF.GetData());
 
-            RowNameHelper.RowNameRestore(Project);
+            if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
+            {
+                OverwriteParamsER(sysParams);
+                WriteParamFile(sourceFs, writeFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+            }
         }
 
         return successfulSave;
@@ -1837,7 +2220,7 @@ public class ParamBank : IDisposable
             // Replace params with edited ones
             foreach (BinderFile p in paramBnd.Files)
             {
-                var paramName = GetParamName(p.Name);
+                var paramName = Path.GetFileNameWithoutExtension(p.Name);
                 if (Params.TryGetValue(paramName, out Param paramFile))
                 {
                     IReadOnlyList<Param.Row> backup = paramFile.Rows;
@@ -1884,31 +2267,31 @@ public class ParamBank : IDisposable
 
         BND4 regParams = SFUtil.DecryptAC6Regulation(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_AC6)
-        {
-            RowNameHelper.RowNameStrip(Project);
-        }
 
-        OverwriteParamsAC6(regParams);
-        ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.AC6);
+        if (ShouldWriteBinder(regParams))
+        {
+            OverwriteParamsAC6(regParams);
+            WriteParamFile(sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.AC6);
+        }
 
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
 
         if (!sourceFs.FileExists(sysParam))
         {
-            Smithbox.LogError(this, 
+            Smithbox.LogError(this,
                 LOC.Get("PARAM_Data_Failed_to_Locate_System_Param_Path", Name));
 
             return false;
         }
 
-        if (ParamUtils.IsSystemParamTouched(Project, this))
+        if (sourceFs.TryGetFile(sysParam, out var sysParamF))
         {
-            if (sourceFs.TryGetFile(sysParam, out var sysParamF))
+            using var sysParams = BND4.Read(sysParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
-                using var sysParams = BND4.Read(sysParamF.GetData());
                 OverwriteParamsAC6(sysParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, sysParam, sysParams);
+                WriteParamFile(sourceFs, writeFs, sysParam, sysParams);
             }
         }
 
@@ -1922,13 +2305,14 @@ public class ParamBank : IDisposable
             return false;
         }
 
-        if (ParamUtils.IsGraphicsParamTouched(Project, this))
+        if (sourceFs.TryGetFile(graphicsParam, out var graphicsParamF))
         {
-            if (sourceFs.TryGetFile(graphicsParam, out var graphicsParamF))
+            using var graphicsParams = BND4.Read(graphicsParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
             {
-                using var graphicsParams = BND4.Read(graphicsParamF.GetData());
                 OverwriteParamsAC6(graphicsParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, graphicsParam, graphicsParams);
+                WriteParamFile(sourceFs, writeFs, graphicsParam, graphicsParams);
             }
         }
 
@@ -1942,20 +2326,17 @@ public class ParamBank : IDisposable
             return false;
         }
 
-        if (ParamUtils.IsEventParamTouched(Project, this))
+        if (sourceFs.TryGetFile(eventParam, out var eventParamF))
         {
-            if (sourceFs.TryGetFile(eventParam, out var eventParamF))
+            using var eventParams = BND4.Read(eventParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(eventParams, () => ParamUtils.IsEventParamTouched(Project, this)))
             {
-                using var eventParams = BND4.Read(eventParamF.GetData());
                 OverwriteParamsAC6(eventParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, eventParam, eventParams);
+                WriteParamFile(sourceFs, writeFs, eventParam, eventParams);
             }
         }
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_AC6)
-        {
-            RowNameHelper.RowNameRestore(Project);
-        }
 
         return successfulSave;
     }
@@ -2054,9 +2435,9 @@ public class ParamBank : IDisposable
             // Replace params with edited ones
             foreach (BinderFile p in paramBnd.Files)
             {
-                if (Params.ContainsKey(GetParamName(p.Name)))
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
                 {
-                    Param paramFile = Params[GetParamName(p.Name)];
+                    Param paramFile = Params[Path.GetFileNameWithoutExtension(p.Name)];
                     IReadOnlyList<Param.Row> backup = paramFile.Rows;
 
                     p.Bytes = paramFile.Write();
@@ -2089,14 +2470,13 @@ public class ParamBank : IDisposable
 
         BND4 regParams = SFUtil.DecryptNightreignRegulation(data);
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_NR)
+
+        if (ShouldWriteBinder(regParams))
         {
-            RowNameHelper.RowNameStrip(Project);
+            OverwriteParamsNR(regParams);
+
+            WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
         }
-
-        OverwriteParamsNR(regParams);
-
-        ProjectUtils.WriteWithBackup(Project, fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
 
         // System Param
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
@@ -2109,13 +2489,14 @@ public class ParamBank : IDisposable
             return false;
         }
 
-        if (ParamUtils.IsSystemParamTouched(Project, this))
+        if (fs.TryGetFile(sysParam, out var sysParamF))
         {
-            if (fs.TryGetFile(sysParam, out var sysParamF))
+            using var sysParams = BND4.Read(sysParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
-                using var sysParams = BND4.Read(sysParamF.GetData());
                 OverwriteParamsNR(sysParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
             }
         }
 
@@ -2128,20 +2509,450 @@ public class ParamBank : IDisposable
             //return false;
         }
 
-        if (ParamUtils.IsEventParamTouched(Project, this))
+        if (fs.TryGetFile(eventParam, out var eventParamF))
         {
-            if (fs.TryGetFile(eventParam, out var eventParamF))
+            using var eventParams = BND4.Read(eventParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(eventParams, () => ParamUtils.IsEventParamTouched(Project, this)))
             {
-                using var eventParams = BND4.Read(eventParamF.GetData());
                 OverwriteParamsNR(eventParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, eventParam, eventParams);
+                WriteParamFile(fs, toFs, eventParam, eventParams);
             }
         }
 
-        if (CFG.Current.ParamEditor_Row_Name_Strip_NR)
+
+        return successfulSave;
+    }
+
+    #endregion
+
+    #region The Duskbloods: Network Test
+    private bool LoadParameters_DB_NT()
+    {
+        var successfulLoad = true;
+
+        // Not supported yet as decryption key isn't known
+        //var regPath = $@"regulation.bin";
+
+        var gameParamPath = Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx");
+        var systemParamPath = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
+        var graphicsConfigParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        // Game Param
+        if (!TargetFS.FileExists(gameParamPath))
         {
-            RowNameHelper.RowNameRestore(Project);
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", gameParamPath, Name));
+
+            successfulLoad = false;
         }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(gameParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _paramVersion);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GameParam", gameParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        // System Param
+        if (!TargetFS.FileExists(systemParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", systemParamPath, Name));
+
+            successfulLoad = false;
+        }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(systemParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_SystemParam", systemParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        // Graphics Config Param
+        if (!TargetFS.FileExists(graphicsConfigParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", graphicsConfigParamPath, Name));
+
+            successfulLoad = false;
+        }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(graphicsConfigParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GraphicsParam", graphicsConfigParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        return successfulLoad;
+    }
+
+    private bool SaveParameters_DB_NT()
+    {
+        var successfulSave = true;
+
+        void OverwriteParamsDB_NT(BND4 paramBnd)
+        {
+            // Replace params with edited ones
+            foreach (BinderFile p in paramBnd.Files)
+            {
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    Param paramFile = Params[Path.GetFileNameWithoutExtension(p.Name)];
+                    IReadOnlyList<Param.Row> backup = paramFile.Rows;
+
+                    p.Bytes = paramFile.Write();
+                    paramFile.Rows = backup;
+                }
+            }
+        }
+
+        var fs = Project.VFS.FS;
+        var toFs = ProjectUtils.GetFilesystemForWrite(Project);
+
+        // Regulation
+        //string param = @"regulation.bin";
+
+        //if (!fs.FileExists(param))
+        //{
+        //    Smithbox.LogError(this,
+        //        LOC.Get("PARAM_Data_Failed_to_Locate_Param_Path", Name));
+
+        //    return false;
+        //}
+        //var sourceFs = Project.VFS.FS;
+        //var gameFs = Project.VFS.VanillaRealFS;
+        //var data = fs.GetFile(param).GetData().ToArray();
+
+        //// Use the game root version in this case
+        //if (!sourceFs.FileExists(param) || _pendingUpgrade)
+        //{
+        //    data = gameFs.GetFile(param).GetData().ToArray();
+        //}
+
+        //BND4 regParams = SFUtil.DecryptNightreignRegulation(data);
+
+        //if (CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_NR)
+        //{
+        //    RowNameHelper.RowNameStrip(Project);
+        //}
+
+        //OverwriteParamsNR(regParams);
+
+        //WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
+
+        // Game Param
+        var gameParamPath = Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx");
+
+        if (!fs.FileExists(gameParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_Game_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(gameParamPath, out var gameParamF))
+        {
+            using var gameParams = BND4.Read(gameParamF.GetData());
+
+            if (ShouldWriteBinder(gameParams))
+            {
+                OverwriteParamsDB_NT(gameParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
+            }
+        }
+
+        // System Param
+        var systemParamPath = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
+
+        if (!fs.FileExists(systemParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_System_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(systemParamPath, out var sysParamF))
+        {
+            using var sysParams = BND4.Read(sysParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
+            {
+                OverwriteParamsDB_NT(sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+            }
+        }
+
+        // Graphics Param
+        var graphicsConfigParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (!fs.FileExists(graphicsConfigParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_Graphics_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(graphicsConfigParamPath, out var graphicsParamF))
+        {
+            using var graphicsParams = BND4.Read(graphicsParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
+            {
+                OverwriteParamsDB_NT(graphicsParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
+            }
+        }
+
+
+        return successfulSave;
+    }
+
+    #endregion
+
+
+    #region The Duskbloods
+    private bool LoadParameters_DB()
+    {
+        var successfulLoad = true;
+
+        // Not supported yet as decryption key isn't known
+        //var regPath = $@"regulation.bin";
+
+        var gameParamPath = Path.Join("param", "gameparam", "gameparam.parambnd.dcx");
+        var systemParamPath = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
+        var graphicsConfigParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        // Game Param
+        if (!TargetFS.FileExists(gameParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", gameParamPath, Name));
+
+            successfulLoad = false;
+        }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(gameParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _paramVersion);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GameParam", gameParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        // System Param
+        if (!TargetFS.FileExists(systemParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", systemParamPath, Name));
+
+            successfulLoad = false;
+        }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(systemParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_SystemParam", systemParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        // Graphics Config Param
+        if (!TargetFS.FileExists(graphicsConfigParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", graphicsConfigParamPath, Name));
+
+            successfulLoad = false;
+        }
+        else
+        {
+            try
+            {
+                var data = TargetFS.GetFile(graphicsConfigParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GraphicsParam", graphicsConfigParamPath, Name), e);
+
+                successfulLoad = false;
+            }
+        }
+
+        return successfulLoad;
+    }
+
+    private bool SaveParameters_DB()
+    {
+        var successfulSave = true;
+
+        void OverwriteParamsDB(BND4 paramBnd)
+        {
+            // Replace params with edited ones
+            foreach (BinderFile p in paramBnd.Files)
+            {
+                if (Params.ContainsKey(Path.GetFileNameWithoutExtension(p.Name)))
+                {
+                    Param paramFile = Params[Path.GetFileNameWithoutExtension(p.Name)];
+                    IReadOnlyList<Param.Row> backup = paramFile.Rows;
+
+                    p.Bytes = paramFile.Write();
+                    paramFile.Rows = backup;
+                }
+            }
+        }
+
+        var fs = Project.VFS.FS;
+        var toFs = ProjectUtils.GetFilesystemForWrite(Project);
+
+        // Regulation
+        //string param = @"regulation.bin";
+
+        //if (!fs.FileExists(param))
+        //{
+        //    Smithbox.LogError(this,
+        //        LOC.Get("PARAM_Data_Failed_to_Locate_Param_Path", Name));
+
+        //    return false;
+        //}
+        //var sourceFs = Project.VFS.FS;
+        //var gameFs = Project.VFS.VanillaRealFS;
+        //var data = fs.GetFile(param).GetData().ToArray();
+
+        //// Use the game root version in this case
+        //if (!sourceFs.FileExists(param) || _pendingUpgrade)
+        //{
+        //    data = gameFs.GetFile(param).GetData().ToArray();
+        //}
+
+        //BND4 regParams = SFUtil.DecryptNightreignRegulation(data);
+
+        //if (CFG.Current.ParamEditor.ParamEditor_Row_Name_Strip_NR)
+        //{
+        //    RowNameHelper.RowNameStrip(Project);
+        //}
+
+        //OverwriteParamsNR(regParams);
+
+        //WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
+
+        // Game Param
+        var gameParamPath = Path.Join("param", "gameparam", "gameparam.parambnd.dcx");
+
+        if (!fs.FileExists(gameParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_Game_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(gameParamPath, out var gameParamF))
+        {
+            using var gameParams = BND4.Read(gameParamF.GetData());
+
+            if (ShouldWriteBinder(gameParams))
+            {
+                OverwriteParamsDB(gameParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
+            }
+        }
+
+        // System Param
+        var systemParamPath = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
+
+        if (!fs.FileExists(systemParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_System_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(systemParamPath, out var sysParamF))
+        {
+            using var sysParams = BND4.Read(sysParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
+            {
+                OverwriteParamsDB(sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+            }
+        }
+
+        // Graphics Param
+        var graphicsConfigParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (!fs.FileExists(graphicsConfigParamPath))
+        {
+            Smithbox.LogError(this,
+                LOC.Get("PARAM_Data_Failed_to_Locate_Graphics_Param_Path", Name));
+
+            return false;
+        }
+
+        if (fs.TryGetFile(graphicsConfigParamPath, out var graphicsParamF))
+        {
+            using var graphicsParams = BND4.Read(graphicsParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
+            {
+                OverwriteParamsDB(graphicsParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
+            }
+        }
+
 
         return successfulSave;
     }
@@ -2151,77 +2962,69 @@ public class ParamBank : IDisposable
     #region Param Difference Cache
     public void ClearParamDiffCaches()
     {
-        _vanillaDiffCache = new Dictionary<string, HashSet<int>>();
-        _primaryDiffCache = new Dictionary<string, HashSet<int>>();
+        _vanillaDiffCache = new Dictionary<string, HashSet<Param.Row>>();
+        _primaryDiffCache = new Dictionary<string, HashSet<Param.Row>>();
 
         foreach (var param in _params.Keys)
         {
-            _vanillaDiffCache.Add(param, new HashSet<int>());
-            _primaryDiffCache.Add(param, new HashSet<int>());
+            _vanillaDiffCache.Add(param, new HashSet<Param.Row>());
+            _primaryDiffCache.Add(param, new HashSet<Param.Row>());
         }
     }
 
-    public void RefreshPrimaryDiffCaches(bool checkVanillaDiff)
+    /// <summary>
+    /// Replaces diff cache entries with freshly computed ones. The caches are read by the UI every frame while the
+    /// diff runs on a worker, so each cache is copied, updated, and swapped in by reference rather than changed in
+    /// place. <paramref name="replaceAll"/> starts from an empty cache (a full refresh) instead of a copy.
+    /// A null update leaves that cache as it is.
+    /// </summary>
+    internal void PublishDiffCaches(Dictionary<string, HashSet<Param.Row>> vanillaUpdates,
+        Dictionary<string, HashSet<Param.Row>> primaryUpdates, bool replaceAll)
     {
-        if (checkVanillaDiff)
+        if (vanillaUpdates != null)
         {
-            _vanillaDiffCache = GetParamDiff(Project.Handler.ParamData.VanillaBank);
+            Volatile.Write(ref _vanillaDiffCache, MergeDiffCache(Volatile.Read(ref _vanillaDiffCache), vanillaUpdates, replaceAll));
         }
 
-        CacheBank.ClearCaches();
+        if (primaryUpdates != null)
+        {
+            Volatile.Write(ref _primaryDiffCache, MergeDiffCache(Volatile.Read(ref _primaryDiffCache), primaryUpdates, replaceAll));
+        }
     }
 
-    public void RefreshVanillaDiffCaches()
+    private static Dictionary<string, HashSet<Param.Row>> MergeDiffCache(Dictionary<string, HashSet<Param.Row>> existing,
+        Dictionary<string, HashSet<Param.Row>> updates, bool replaceAll)
     {
-        if (Project.Handler.ParamData.PrimaryBank._vanillaDiffCache != null)
+        var result = replaceAll || existing == null
+            ? new Dictionary<string, HashSet<Param.Row>>()
+            : new Dictionary<string, HashSet<Param.Row>>(existing);
+
+        foreach (var (key, rows) in updates)
         {
-            _primaryDiffCache = Project.Handler.ParamData.PrimaryBank._vanillaDiffCache;
+            result[key] = rows;
         }
 
-        _primaryDiffCache = GetParamDiff(Project.Handler.ParamData.PrimaryBank);
-
-        CacheBank.ClearCaches();
+        return result;
     }
 
-    public void RefreshAuxDiffCaches(bool checkVanillaDiff)
+    /// <summary>
+    /// The rows of <paramref name="rowArray"/> that have no identical row with the same ID in
+    /// <paramref name="otherRowArray"/>. Both are snapshots taken on the UI thread, so the worker never enumerates
+    /// a live row list. A null <paramref name="otherRowArray"/> means the other bank doesn't have the param, which
+    /// gives an empty set (as before).
+    /// </summary>
+    internal static HashSet<Param.Row> ComputeParamDiff(Param.Row[] rowArray, Param.Row[] otherRowArray)
     {
-        if (checkVanillaDiff)
+        HashSet<Param.Row> cache = new();
+
+        if (rowArray == null || otherRowArray == null)
         {
-            _vanillaDiffCache = GetParamDiff(Project.Handler.ParamData.VanillaBank);
+            return cache;
         }
 
-        _primaryDiffCache = GetParamDiff(Project.Handler.ParamData.PrimaryBank);
-
-        CacheBank.ClearCaches();
-    }
-
-    private Dictionary<string, HashSet<int>> GetParamDiff(ParamBank otherBank)
-    {
-        if (otherBank == null)
         {
-            return null;
-        }
-
-        if (_params == null)
-        {
-            return null;
-        }
-
-        Dictionary<string, HashSet<int>> newCache = new();
-        foreach (var param in _params.Keys)
-        {
-            HashSet<int> cache = new();
-            newCache.Add(param, cache);
-            Param p = _params[param];
-
-            if (!otherBank._params.ContainsKey(param))
-            {
-                Smithbox.Log(this, LOC.Get("PARAM_Data_GetParamDiff_Missing_Vanilla_Param", param), LogLevel.Debug);
-                continue;
-            }
-
-            Param.Row[] rows = _params[param].Rows.OrderBy(r => r.ID).ToArray();
-            Param.Row[] vrows = otherBank._params[param].Rows.OrderBy(r => r.ID).ToArray();
+            Param.Row[] rows = rowArray.OrderBy(r => r.ID).ToArray();
+            Param.Row[] vrows = otherRowArray.OrderBy(r => r.ID).ToArray();
 
             var vanillaIndex = 0;
             var lastID = -1;
@@ -2262,19 +3065,23 @@ public class ParamBank : IDisposable
             }
         }
 
-        return newCache;
+        return cache;
     }
 
-    private void RefreshParamRowDiffCache(Param.Row row, ReadOnlySpan<Param.Row> otherBankRows,
-        HashSet<int> cache)
+    private static void RefreshParamRowDiffCache(Param.Row row, ReadOnlySpan<Param.Row> otherBankRows,
+        HashSet<Param.Row> cache)
     {
+        // Keyed by the row instance rather than row.ID: rows can legitimately share an ID
+        // (e.g. the newer row-index-based param usage pattern), and keying by ID alone
+        // caused later rows in a shared-ID group to overwrite/clear the diff status that
+        // an earlier row in the same group had just recorded.
         if (IsChanged(row, otherBankRows))
         {
-            cache.Add(row.ID);
+            cache.Add(row);
         }
         else
         {
-            cache.Remove(row.ID);
+            cache.Remove(row);
         }
     }
 
@@ -2298,8 +3105,17 @@ public class ParamBank : IDisposable
                 continue; // Don't try for now
             }
 
-            Param.Row[] otherBankRows = aux.Params[param].Rows.Where(cell => cell.ID == row.ID).ToArray();
-            RefreshParamRowDiffCache(row, otherBankRows, aux.PrimaryDiffCache[param]);
+            // aux.PrimaryDiffCache stores rows belonging to the aux bank itself (see
+            // GetParamDiff), so each matching aux row needs its own cache entry refreshed
+            // against the primary bank's row(s) for this ID - inserting the primary `row`
+            // here directly would put a foreign-bank row instance into the aux bank's cache.
+            Param.Row[] auxRows = aux.Params[param].Rows.Where(cell => cell.ID == row.ID).ToArray();
+            Param.Row[] primaryRows = Params[param].Rows.Where(cell => cell.ID == row.ID).ToArray();
+
+            foreach (Param.Row auxRow in auxRows)
+            {
+                RefreshParamRowDiffCache(auxRow, primaryRows, aux.PrimaryDiffCache[param]);
+            }
         }
     }
 
@@ -2384,9 +3200,9 @@ public class ParamBank : IDisposable
         return null;
     }
 
-    public HashSet<int> GetVanillaDiffRows(string param)
+    public HashSet<Param.Row> GetVanillaDiffRows(string param)
     {
-        IReadOnlyDictionary<string, HashSet<int>> allDiffs = VanillaDiffCache;
+        IReadOnlyDictionary<string, HashSet<Param.Row>> allDiffs = VanillaDiffCache;
 
         if (allDiffs == null || !allDiffs.ContainsKey(param))
         {
@@ -2396,9 +3212,9 @@ public class ParamBank : IDisposable
         return allDiffs[param];
     }
 
-    public HashSet<int> GetPrimaryDiffRows(string param)
+    public HashSet<Param.Row> GetPrimaryDiffRows(string param)
     {
-        IReadOnlyDictionary<string, HashSet<int>> allDiffs = PrimaryDiffCache;
+        IReadOnlyDictionary<string, HashSet<Param.Row>> allDiffs = PrimaryDiffCache;
 
         if (allDiffs == null || !allDiffs.ContainsKey(param))
         {
@@ -2419,6 +3235,7 @@ public class ParamBank : IDisposable
 
         ClipboardRows.Clear();
         ClipboardRows = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }

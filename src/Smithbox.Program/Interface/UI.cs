@@ -95,8 +95,22 @@ public class UI
     public Vector4 ImGui_AuxConflict_Text = new Vector4(1, 0.7f, 0.7f, 1);
     public Vector4 ImGui_AuxAdded_Text = new Vector4(0.7f, 0.7f, 1, 1);
     public Vector4 ImGui_PrimaryChanged_Text = new Vector4(0.7f, 1, 0.7f, 1);
+    public Vector4 ImGui_ModifiedFilter_Text = new Vector4(1.0f, 0.8f, 0.35f, 1.0f); // AMBER
+
+    // Vanilla comparison, shared by every editor (VanillaMarkers): an item that differs from the game's copy, and
+    // one the game doesn't have. Themes saved before these existed take them from the older per-editor colours
+    // (MigrateVanillaColours).
+    public Vector4 ImGui_Vanilla_Modified_Text = new Vector4(0.7f, 1, 0.7f, 1);
+    public Vector4 ImGui_Vanilla_Added_Text = new Vector4(0.7f, 0.7f, 1, 1);
+
+    // Map Editor vanilla compare: objects that differ from, or aren't in, the vanilla map (as PrimaryChanged / AuxAdded)
+    // Superseded by ImGui_Vanilla_Modified_Text / ImGui_Vanilla_Added_Text; kept so saved themes still load.
+    public Vector4 ImGui_MapEditor_VanillaModified_Text = new Vector4(0.7f, 1, 0.7f, 1);
+    public Vector4 ImGui_MapEditor_VanillaAdded_Text = new Vector4(0.7f, 0.7f, 1, 1);
     public Vector4 ImGui_ParamRow_Text = new Vector4(0.8f, 0.8f, 0.8f, 1.0f);
     public Vector4 ImGui_AliasName_Text = new Vector4(1.0f, 1.0f, 0.0f, 1.0f);
+    // Unused since the shared vanilla colours (previewable is now a tooltip note); kept so saved themes still load.
+    public Vector4 ImGui_GparamPreviewable_Text = new Vector4(0.45f, 0.85f, 1.0f, 1.0f);
 
     // Logger
     public Vector4 ImGui_Logger_Information_Color = new Vector4(0.0f, 1.0f, 0.0f, 1.0f);
@@ -141,11 +155,30 @@ public class UI
     /// <summary>
     /// Coloring for a modified text entry in the Text Editor.
     /// </summary>
+    // Unused since the shared vanilla colours (VanillaMarkers); kept so saved themes still load.
     public Vector4 ImGui_TextEditor_ModifiedTextEntry_Text = new Vector4(1.0f, 1.0f, 0.0f, 1.0f);
+
+    /// <summary>
+    /// Coloring for a Texture Editor container or TPF that the project holds (game data files keep the default color).
+    /// </summary>
+    // Unused since the shared vanilla colours (VanillaMarkers); kept so saved themes still load.
+    public Vector4 ImGui_TextureEditor_ProjectFile_Text = new Vector4(0.55f, 0.8f, 1.0f, 1.0f);
+
+    /// <summary>
+    /// Coloring for a Texture Editor container or TPF with unsaved changes.
+    /// </summary>
+    public Vector4 ImGui_TextureEditor_ModifiedFile_Text = new Vector4(1.0f, 1.0f, 0.0f, 1.0f);
+
+    /// <summary>Texture Editor layout overlay: cell outlines, the hovered cell, selected cells, half-resolution cells.</summary>
+    public Vector4 ImGui_TextureEditor_Cell = new Vector4(0.35f, 0.8f, 1.0f, 0.7f);
+    public Vector4 ImGui_TextureEditor_Cell_Hovered = new Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+    public Vector4 ImGui_TextureEditor_Cell_Selected = new Vector4(1.0f, 0.75f, 0.1f, 1.0f);
+    public Vector4 ImGui_TextureEditor_Cell_Half = new Vector4(0.8f, 0.45f, 1.0f, 0.8f);
 
     /// <summary>
     /// Coloring for an unique text entry in the Text Editor.
     /// </summary>
+    // Unused since the shared vanilla colours (VanillaMarkers); kept so saved themes still load.
     public Vector4 ImGui_TextEditor_UniqueTextEntry_Text = new Vector4(0.409f, 0.967f, 0.693f, 1.0f);
 
     public Vector4 ImGui_TimeAct_InfoText_1_Color = new Vector4(1.0f, 1.0f, 0.0f, 1.0f); // Green
@@ -158,6 +191,10 @@ public class UI
     public Vector4 ParamCompareDiffBackgroundColor = new Vector4(0.2f, 0.2f, 0.35f, 1.0f); // DARK BLUE
 
     public Vector4 ParamRowDiffBackgroundColor = new Vector4(0.255f, 0.412f, 0.125f, 1.0f); // DARK GREEN
+    public Vector4 ParamRowModifiedFilterBackgroundColor = new Vector4(0.45f, 0.33f, 0.08f, 1.0f); // DARK AMBER
+
+    public Vector4 ImGui_Viewport_Filter_OFF_Text_Color = new Vector4(1.0f, 0f, 0f, 1.0f);
+    public Vector4 ImGui_Viewport_Filter_ON_Text_Color = new Vector4(0.0f, 1.0f, 0.0f, 1.0f);
 
     //****************************
     // UI
@@ -172,9 +209,9 @@ public class UI
 
     public static void Load()
     {
-        if(CFG.Current.Interface_Selected_Theme != "")
+        if(CFG.Current.Interface.Interface_Selected_Theme != "")
         {
-            LoadTheme(CFG.Current.Interface_Selected_Theme);
+            LoadTheme(CFG.Current.Interface.Interface_Selected_Theme);
         }
         else
         {
@@ -190,7 +227,7 @@ public class UI
         if (!File.Exists(file))
         {
             Current = new UI();
-            Save();
+            TrySave();
         }
         else
         {
@@ -204,13 +241,22 @@ public class UI
                 {
                     throw new Exception(LOC.Get("INTERFACE_UI_Failed_Deseralize"));
                 }
+
+                MigrateVanillaColours(Current, filestring);
+
+                // What's on disk: SaveIfChanged writes the file again only if loading or the user changed it
+                _lastSavedJson = filestring;
             }
             catch (Exception e)
             {
                 Smithbox.LogError<UI>(LOC.Get("INTERFACE_UI_Failed_Read", file), e);
 
+                // The read can fail on a file that is only locked for a moment, so it's copied before the defaults
+                // are saved over it
+                ConfigFiles.KeepUnreadable(file, typeof(UI));
+
                 Current = new UI();
-                Save();
+                TrySave();
             }
         }
     }
@@ -222,8 +268,8 @@ public class UI
 
         if (!File.Exists(file))
         {
-            Current = new UI();
-            Save();
+            // Saving defaults here would overwrite the user's Interface.json, so the saved interface is used instead
+            LoadDefault();
         }
         else
         {
@@ -237,13 +283,14 @@ public class UI
                 {
                     throw new Exception(LOC.Get("INTERFACE_Theme_Failed_Deseralize"));
                 }
+
+                MigrateVanillaColours(Current, filestring);
             }
             catch (Exception e)
             {
                 Smithbox.LogError<UI>(LOC.Get("INTERFACE_Theme_Failed_Read", file), e);
 
-                Current = new UI();
-                Save();
+                LoadDefault();
             }
         }
     }
@@ -264,14 +311,14 @@ public class UI
             {
                 var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
-                File.WriteAllText(file, json);
+                StudioCore.Application.ConfigFiles.Write(file, json);
             }
         }
         else if (name != "" && FilePathUtils.IsValidFileName(name))
         {
             var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
-            File.WriteAllText(file, json);
+            StudioCore.Application.ConfigFiles.Write(file, json);
         }
         else
         {
@@ -289,7 +336,61 @@ public class UI
 
         var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
-        File.WriteAllText(file, json);
+        ConfigFiles.Write(file, json);
+        _lastSavedJson = json;
+    }
+
+    /// <summary>
+    /// <see cref="Save"/>, logging a warning instead of throwing when the file can't be written.
+    /// </summary>
+    public static bool TrySave()
+    {
+        var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Interface.json");
+        var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
+
+        // Recorded even when the write fails, so SaveIfChanged doesn't retry (and warn) every check
+        _lastSavedJson = json;
+
+        return ConfigFiles.TryWrite(file, json, typeof(UI));
+    }
+
+    // Interface.json's content as last read or written (see ConfigFiles.SaveChanged)
+    private static string _lastSavedJson;
+
+    /// <summary>Saves Interface.json if a colour or other interface value has changed since it was last saved</summary>
+    public static void SaveIfChanged()
+    {
+        if (Current == null)
+            return;
+
+        var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Interface.json");
+        ConfigFiles.WriteIfChanged(file,
+            () => JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI),
+            ref _lastSavedJson, typeof(UI));
+    }
+
+    /// <summary>
+    /// A theme or Interface.json written before the shared vanilla colours existed keeps the colours it had: the
+    /// Map Editor's vanilla pair when it has them (they meant exactly this), otherwise PrimaryChanged / AuxAdded,
+    /// which every other vanilla-comparing editor used. A file that has the new keys is left as it is.
+    /// </summary>
+    private static void MigrateVanillaColours(UI ui, string json)
+    {
+        static bool Has(string json, string key) => json.Contains($"\"{key}\"", StringComparison.Ordinal);
+
+        if (!Has(json, nameof(ImGui_Vanilla_Modified_Text)))
+        {
+            ui.ImGui_Vanilla_Modified_Text = Has(json, nameof(ImGui_MapEditor_VanillaModified_Text))
+                ? ui.ImGui_MapEditor_VanillaModified_Text
+                : ui.ImGui_PrimaryChanged_Text;
+        }
+
+        if (!Has(json, nameof(ImGui_Vanilla_Added_Text)))
+        {
+            ui.ImGui_Vanilla_Added_Text = Has(json, nameof(ImGui_MapEditor_VanillaAdded_Text))
+                ? ui.ImGui_MapEditor_VanillaAdded_Text
+                : ui.ImGui_AuxAdded_Text;
+        }
     }
 
     public static void ResetToDefault()

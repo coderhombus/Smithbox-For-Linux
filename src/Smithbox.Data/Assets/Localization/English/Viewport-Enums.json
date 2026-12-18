@@ -14,7 +14,7 @@
     },
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_Collision",
-      "Text": "Collision"
+      "Text": "Map Collision"
     },
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_Character",
@@ -27,6 +27,10 @@
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_Navmesh",
       "Text": "Navmesh"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_NavVolume",
+      "Text": "Nav Volume"
     },
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_Region",
@@ -65,6 +69,42 @@
       "Text": "Connect Collision"
     },
     {
+      "Key": "VIEWPORT_ENUM_RenderFilter_ObjectCollision",
+      "Text": "Object Collision"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_Grass",
+      "Text": "Grass"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_EdgePoint",
+      "Text": "Edge Point"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_Wall",
+      "Text": "Wall"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_MultiPlayerWall",
+      "Text": "Multiplayer Wall"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_MapLimit",
+      "Text": "Mission Area Limit"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_FogVolume",
+      "Text": "Fog Volume"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_DummyEnemy",
+      "Text": "Dummy Enemy"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_DummyAsset",
+      "Text": "Dummy Asset"
+    },
+    {
       "Key": "VIEWPORT_ENUM_RenderFilter_All",
       "Text": "All"
     },
@@ -79,6 +119,30 @@
     {
       "Key": "VIEWPORT_ENUM_ViewMode_Oblique",
       "Text": "Oblique"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Top",
+      "Text": "Top (looking down)"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Bottom",
+      "Text": "Bottom (looking up)"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Front",
+      "Text": "Front (looking along +Z)"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Back",
+      "Text": "Back (looking along -Z)"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Right",
+      "Text": "Right (looking along -X)"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Left",
+      "Text": "Left (looking along +X)"
     }
   ]
 }

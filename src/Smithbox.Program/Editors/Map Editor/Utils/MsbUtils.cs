@@ -4,6 +4,7 @@ using StudioCore.Editors.Common;
 using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -13,7 +14,8 @@ namespace StudioCore.Editors.MapEditor;
 public static class MsbUtils
 {
     public static void EntitySelectionHandler(MapEditorView view, ViewportSelection selection, Entity entity,
-        bool itemSelected, bool isItemFocused, List<WeakReference<Entity>> filteredEntityList = null)
+        bool itemSelected, bool isItemFocused, IReadOnlyList<Entity> rangeList = null,
+        Func<Entity, bool> isListed = null)
     {
         // Up/Down arrow mass selection
         var arrowKeySelect = false;
@@ -53,37 +55,27 @@ public static class MsbUtils
             else if (selection.GetSelection().Count > 0
                      && InputManager.HasShiftDown())
             {
-                // Select Range
-                List<Entity> entList;
-                if (filteredEntityList != null)
-                {
-                    entList = new();
-                    foreach (WeakReference<Entity> ent in filteredEntityList)
-                    {
-                        if (ent.TryGetTarget(out Entity e))
-                        {
-                            entList.Add(e);
-                        }
-                    }
-                }
-                else
-                {
-                    entList = entity.Container.Objects;
-                }
+                // Select Range: within the list the entry is shown in (its section of the tree), so a range never
+                // runs into another section; the map's object list has new entries appended at its end
+                IReadOnlyList<Entity> entList = rangeList ?? entity.Container.Objects;
 
+                var i2 = IndexIn(entList, entity);
+
+                // The anchor is the earliest selected entry in the same list
                 var i1 = -1;
 
-                if (entity.GetType() == typeof(MsbEntity))
+                if (i2 != -1)
                 {
-                    i1 = entList.IndexOf(selection.GetFilteredSelection<MsbEntity>()
-                        .FirstOrDefault(fe => fe.Container == entity.Container && fe != entity.Container.RootObject));
-                }
+                    foreach (var selected in selection.GetFilteredSelection<Entity>())
+                    {
+                        if (selected == entity)
+                            continue;
 
-                var i2 = -1;
+                        i1 = IndexIn(entList, selected);
 
-                if (entity.GetType() == typeof(MsbEntity))
-                {
-                    i2 = entList.IndexOf((MsbEntity)entity);
+                        if (i1 != -1)
+                            break;
+                    }
                 }
 
                 if (i1 != -1 && i2 != -1)
@@ -96,9 +88,13 @@ public static class MsbUtils
                         iEnd = i1;
                     }
 
+                    // Only the entries the list shows: those the user's filter hides stay unselected
                     for (var i = iStart; i <= iEnd; i++)
                     {
-                        selection.AddSelection(entList[i]);
+                        if (isListed == null || isListed(entList[i]))
+                        {
+                            selection.AddSelection(entList[i]);
+                        }
                     }
                 }
                 else
@@ -115,12 +111,39 @@ public static class MsbUtils
         }
     }
 
+    private static int IndexIn(IReadOnlyList<Entity> list, Entity entity)
+    {
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (list[i] == entity)
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    /// Whether a reference holding <paramref name="name" /> of <paramref name="refType" /> points at the entry. The
+    /// attribute's list counts (parts, regions or events), not its exact subtype, as SoulsFormats resolves it
+    /// (see MsbNaming.CanReferTo): a DS1 object's CollisionName may name a map piece.
+    /// </summary>
     public static bool Matches(string name, Type refType, IMsbEntry entry)
     {
         if (entry == null)
             return false;
 
-        return entry.Name == name && refType.IsAssignableFrom(entry.GetType());
+        return entry.Name == name && MsbNaming.CanReferTo(refType, entry);
+    }
+
+    // Reading attributes is slow, and a type's references never change
+    private static readonly ConcurrentDictionary<Type, (PropertyInfo, MSBReference)[]> MsbReferenceProperties = new();
+
+    private static (PropertyInfo, MSBReference)[] FindMsbReferenceProperties(Type type)
+    {
+        return type.GetProperties()
+            .Select(property => (property, property.GetCustomAttribute<MSBReference>()))
+            .Where(e => e.Item2 != null)
+            .ToArray();
     }
 
     /// <summary>
@@ -133,11 +156,8 @@ public static class MsbUtils
         if(entry == null) 
             yield break;
 
-        foreach (var property in entry.GetType().GetProperties())
+        foreach (var (property, msbReference) in MsbReferenceProperties.GetOrAdd(entry.GetType(), FindMsbReferenceProperties))
         {
-            if (property.GetCustomAttribute<MSBReference>() is not MSBReference msbReference) 
-                continue;
-
             var value = property.GetValue(entry);
             if (value is string[] array)
             {
@@ -168,6 +188,31 @@ public static class MsbUtils
             }
         }
         target.Name = newName;
+    }
+
+    /// <summary>
+    /// Prepends 'prefix' to the name of every entry, and to every reference between them.
+    /// Equivalent to calling RenameWithRefs on each entry, without searching all of them for each rename.
+    /// </summary>
+    public static void PrefixNamesWithRefs(IReadOnlyCollection<IMsbEntry> entries, string prefix)
+    {
+        var entriesByName = entries.ToLookup(e => e.Name);
+
+        foreach (var entry in entries)
+        {
+            foreach (var (current, type, set) in GetMsbReferences(entry))
+            {
+                if (entriesByName[current].Any(target => Matches(current, type, target)))
+                {
+                    set(prefix + current);
+                }
+            }
+        }
+
+        foreach (var entry in entries)
+        {
+            entry.Name = prefix + entry.Name;
+        }
     }
 
     /// <summary>

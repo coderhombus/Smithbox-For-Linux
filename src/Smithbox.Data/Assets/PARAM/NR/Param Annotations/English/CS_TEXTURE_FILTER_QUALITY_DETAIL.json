@@ -2,12 +2,12 @@
   "Param": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
   "Type": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
   "Name": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Texture filtering settings for each level of the Texture Quality option. Loaded from the system params, not regulation.bin. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "filter",
       "Name": "Texture Filter",
-      "Description": "filter"
+      "Description": "Filtering mode of the main texture samplers, 0–3; higher is better."
     },
     {
       "Field": "dmy",
@@ -16,8 +16,8 @@
     },
     {
       "Field": "maxAnisoLevel",
-      "Name": "Anisotropic Level",
-      "Description": "Aniso level"
+      "Name": "Maximum Anisotropy",
+      "Description": "Maximum anisotropic filtering level of the main texture samplers."
     }
   ]
 }

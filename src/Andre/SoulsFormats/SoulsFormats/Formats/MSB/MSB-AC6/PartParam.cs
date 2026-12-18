@@ -178,8 +178,6 @@ namespace SoulsFormats
         /// </summary>
         public abstract class Part : Entry, IMsbPart
         {
-            private int version;
-
             // MAIN
             private protected abstract PartType Type { get; }
             private protected abstract bool HasUnkOffsetT50 { get; }
@@ -219,9 +217,10 @@ namespace SoulsFormats
             public Vector3 Scale { get; set; }
 
             /// <summary>
-            /// Unknown integer.
+            /// Index into the MSB's layers (LayerParam); -1 for none. The game reads the layer's Unk08 (Unk14 for parts
+            /// param version 0x24 and later) through it (armoredcore6.exe 141545450).
             /// </summary>
-            public int UnkT44 { get; set; }
+            public int LayerIndex { get; set; } = -1;
 
             // COMMON
 
@@ -231,124 +230,91 @@ namespace SoulsFormats
             public uint EntityID { get; set; }
 
             /// <summary>
-            /// Unknown.
-            /// 0 or 1. Boolean.
+            /// Enables PartsDrawParamID; when off, the draw flags below fall back to no draw param row.
             /// </summary>
             public byte UsePartsDrawParamID { get; set; }
 
-            /// <summary>
-            /// Unknown. 
-            /// Always 0.
-            /// </summary>
-            public byte UnkE05 { get; set; }
+            // +05..+07: never read by armoredcore6.exe; 0 in every retail MSB.
+            private byte UnkE05 { get; set; }
+            private byte UnkE06 { get; set; }
+            private byte UnkE07 { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// The PartsDrawParam row used when UsePartsDrawParamID is set (negative counts as 0). The draw flags below
+            /// fall back to it when their override is off.
             /// </summary>
-            public byte UnkE06 { get; set; }
+            public int PartsDrawParamID { get; set; }
+
+            // The draw flags come in pairs, as in MSBE: when the override byte is set the part uses the value byte, otherwise
+            // the PartsDrawParam row's field (CSMsbParts getters at 141544B20..141545450 in armoredcore6.exe).
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// If set, IsPointLightShadowSrc is used instead of the draw param's isPointLightShadowSrc.
             /// </summary>
-            public byte UnkE07 { get; set; }
+            public byte OverridePointLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Parts Draw parameter.
+            /// Whether the part casts point light shadows, when OverridePointLightShadowSrc is set.
             /// </summary>
-            public ushort PartsDrawParamID { get; set; }
+            public byte IsPointLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// If set, IsDirLightShadowSrc is used instead of the draw param's isDirLightShadowSrc (default on).
             /// </summary>
-            public sbyte IsPointLightShadowSrc { get; set; }
+            public byte OverrideDirLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// Whether the part casts the sun's shadow, when OverrideDirLightShadowSrc is set.
             /// </summary>
-            public byte UnkE0B { get; set; }
+            public byte IsDirLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// If set, IsShadowDest is used instead of the draw param's isShadowDst (default on).
             /// </summary>
-            public bool IsShadowSrc { get; set; }
+            public byte OverrideShadowDest { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean?
+            /// Whether shadows fall on the part, when OverrideShadowDest is set.
             /// </summary>
-            public byte IsStaticShadowSrc { get; set; }
+            public byte IsShadowDest { get; set; } = 1;
+
+            // +12/+13: never read (MSBE's UnkE12/UnkE13); 0 in every retail MSB.
+            private byte UnkE12 { get; set; }
+            private byte UnkE13 { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean?
+            /// If set, IsShadowOnly is used instead of the draw param's isShadowOnly.
             /// </summary>
-            public byte IsCascade3ShadowSrc { get; set; }
+            public byte OverrideShadowOnly { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean?
+            /// Whether the part is drawn only into shadows, when OverrideShadowOnly is set.
             /// </summary>
-            public byte UnkE0F { get; set; }
+            public byte IsShadowOnly { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean?
+            /// If set, DrawByReflectCam is used instead of the draw param's drawByReflectCam.
             /// </summary>
-            public byte UnkE10 { get; set; }
+            public byte OverrideDrawByReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// Whether the part is drawn by the reflection camera, when OverrideDrawByReflectCam is set.
             /// </summary>
-            public bool IsShadowDest { get; set; }
+            public byte DrawByReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// If set, DrawOnlyReflectCam is used instead of the draw param's drawOnlyReflectCam.
             /// </summary>
-            public bool IsShadowOnly { get; set; }
+            public byte OverrideDrawOnlyReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Always 0.
+            /// Whether the part is drawn only by the reflection camera, when OverrideDrawOnlyReflectCam is set.
             /// </summary>
-            public bool DrawByReflectCam { get; set; }
+            public byte DrawOnlyReflectCam { get; set; }
 
-            /// <summary>
-            /// Unknown. 
-            /// Always 0.
-            /// </summary>
-            public bool DrawOnlyReflectCam { get; set; }
-
-            /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean?
-            /// </summary>
-            public byte EnableOnAboveShadow { get; set; }
-
-            /// <summary>
-            /// Unknown. 
-            /// Always 0.
-            /// </summary>
-            public bool DisablePointLightEffect { get; set; }
-
-            /// <summary>
-            /// Unknown. 
-            /// 0 or 1.
-            /// </summary>
-            public byte UnkE17 { get; set; }
-
-            /// <summary>
-            /// Unknown. 
-            /// 0 or 1. Boolean? 
-            /// Only 1 within the Garage on dummy asset.
-            /// </summary>
-            public int UnkE18 { get; set; }
+            // +1A/+1B: never read (MSBE's UnkE1A/UnkE1B); 0 in every retail MSB.
+            private byte UnkE1A { get; set; }
+            private byte UnkE1B { get; set; }
 
             /// <summary>
             /// Allows multiple parts to be identified by the same entity ID.
@@ -356,13 +322,17 @@ namespace SoulsFormats
             public uint[] EntityGroupIDs { get; set; }
 
             /// <summary>
-            /// Unknown. 
-            /// Integer values.
+            /// Unknown; -1 when unused. Read for parts param version 0x27 and later (141544CE0). Set on assets only.
             /// </summary>
             public short UnkE3C { get; set; }
 
             /// <summary>
-            /// Disables Ray Traced Ambient Occlusion on this part. 
+            /// Unknown flag; read as a bool (141545340), as MSBE's UnkE3E (a render flag there). 0 in every retail MSB.
+            /// </summary>
+            public byte UnkE3E { get; set; }
+
+            /// <summary>
+            /// Disables Ray Traced Ambient Occlusion on this part.
             /// </summary>
             public bool DisableRTAO { get; set; }
 
@@ -372,7 +342,6 @@ namespace SoulsFormats
                 LayoutPath = "";
                 Scale = Vector3.One;
 
-                IsShadowDest = true;
                 EntityGroupIDs = new uint[8];
                 UnkE3C = (short)-1;
             }
@@ -405,7 +374,7 @@ namespace SoulsFormats
                 Position = br.ReadVector3();
                 Rotation = br.ReadVector3();
                 Scale = br.ReadVector3();
-                UnkT44 = br.ReadInt32();
+                LayerIndex = br.ReadInt32();
                 br.AssertInt32(-1);
                 br.AssertInt32(1);
                 long unkOffsetT50 = br.ReadInt64();
@@ -494,25 +463,26 @@ namespace SoulsFormats
                 UnkE05 = br.ReadByte();
                 UnkE06 = br.ReadByte();
                 UnkE07 = br.ReadByte();
-                PartsDrawParamID = br.ReadUInt16();
-                IsPointLightShadowSrc = br.ReadSByte();
-                UnkE0B = br.ReadByte();
-                IsShadowSrc = br.ReadBoolean();
-                IsStaticShadowSrc = br.ReadByte();
-                IsCascade3ShadowSrc = br.ReadByte();
-                UnkE0F = br.ReadByte();
-                UnkE10 = br.ReadByte();
-                IsShadowDest = br.ReadBoolean();
-                IsShadowOnly = br.ReadBoolean();
-                DrawByReflectCam = br.ReadBoolean();
-                DrawOnlyReflectCam = br.ReadBoolean();
-                EnableOnAboveShadow = br.ReadByte();
-                DisablePointLightEffect = br.ReadBoolean();
-                UnkE17 = br.ReadByte();
-                UnkE18 = br.ReadInt32();
+                PartsDrawParamID = br.ReadInt32();
+                OverridePointLightShadowSrc = br.ReadByte();
+                IsPointLightShadowSrc = br.ReadByte();
+                OverrideDirLightShadowSrc = br.ReadByte();
+                IsDirLightShadowSrc = br.ReadByte();
+                OverrideShadowDest = br.ReadByte();
+                IsShadowDest = br.ReadByte();
+                UnkE12 = br.ReadByte();
+                UnkE13 = br.ReadByte();
+                OverrideShadowOnly = br.ReadByte();
+                IsShadowOnly = br.ReadByte();
+                OverrideDrawByReflectCam = br.ReadByte();
+                DrawByReflectCam = br.ReadByte();
+                OverrideDrawOnlyReflectCam = br.ReadByte();
+                DrawOnlyReflectCam = br.ReadByte();
+                UnkE1A = br.ReadByte();
+                UnkE1B = br.ReadByte();
                 EntityGroupIDs = br.ReadUInt32s(8);
                 UnkE3C = br.ReadInt16();
-                br.AssertByte(new byte[1]);
+                UnkE3E = br.ReadByte();
                 DisableRTAO = br.ReadBoolean();
             }
 
@@ -559,7 +529,7 @@ namespace SoulsFormats
                 bw.WriteVector3(Position);
                 bw.WriteVector3(Rotation);
                 bw.WriteVector3(Scale);
-                bw.WriteInt32(UnkT44);
+                bw.WriteInt32(LayerIndex);
                 bw.WriteInt32(-1);
                 bw.WriteInt32(1);
                 bw.ReserveInt64("UnkOffsetT50");
@@ -698,25 +668,26 @@ namespace SoulsFormats
                 bw.WriteByte(UnkE05);
                 bw.WriteByte(UnkE06);
                 bw.WriteByte(UnkE07);
-                bw.WriteUInt16(PartsDrawParamID);
-                bw.WriteSByte(IsPointLightShadowSrc);
-                bw.WriteByte(UnkE0B);
-                bw.WriteBoolean(IsShadowSrc);
-                bw.WriteByte(IsStaticShadowSrc);
-                bw.WriteByte(IsCascade3ShadowSrc);
-                bw.WriteByte(UnkE0F);
-                bw.WriteByte(UnkE10);
-                bw.WriteBoolean(IsShadowDest);
-                bw.WriteBoolean(IsShadowOnly);
-                bw.WriteBoolean(DrawByReflectCam);
-                bw.WriteBoolean(DrawOnlyReflectCam);
-                bw.WriteByte(EnableOnAboveShadow);
-                bw.WriteBoolean(DisablePointLightEffect);
-                bw.WriteByte(UnkE17);
-                bw.WriteInt32(UnkE18);
+                bw.WriteInt32(PartsDrawParamID);
+                bw.WriteByte(OverridePointLightShadowSrc);
+                bw.WriteByte(IsPointLightShadowSrc);
+                bw.WriteByte(OverrideDirLightShadowSrc);
+                bw.WriteByte(IsDirLightShadowSrc);
+                bw.WriteByte(OverrideShadowDest);
+                bw.WriteByte(IsShadowDest);
+                bw.WriteByte(UnkE12);
+                bw.WriteByte(UnkE13);
+                bw.WriteByte(OverrideShadowOnly);
+                bw.WriteByte(IsShadowOnly);
+                bw.WriteByte(OverrideDrawByReflectCam);
+                bw.WriteByte(DrawByReflectCam);
+                bw.WriteByte(OverrideDrawOnlyReflectCam);
+                bw.WriteByte(DrawOnlyReflectCam);
+                bw.WriteByte(UnkE1A);
+                bw.WriteByte(UnkE1B);
                 bw.WriteUInt32s(EntityGroupIDs);
                 bw.WriteInt16(UnkE3C);
-                bw.WriteByte((byte)0);
+                bw.WriteByte(UnkE3E);
                 bw.WriteBoolean(DisableRTAO);
             }
 
@@ -768,39 +739,70 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The part's display and draw groups. Same six-array layout as MSBE.Part.DisplayDataStruct, but armoredcore6.exe
+            /// only reads DisplayGroups (+00) and DrawGroups (+60): collisions show DisplayGroups | DrawGroups
+            /// (141549CE0). The alternate arrays are never read and stay hidden.
             /// </summary>
             public class DisplayDataStruct
             {
                 /// <summary>
-                /// Unknown.
+                /// The groups shown while the player stands on this part (collisions), or the groups it belongs to for display.
                 /// </summary>
                 public uint[] DisplayGroups { get; private set; }
 
+                // MSBE's alternate display groups and their merge mask; not read by AC6 (+40 is set on some retail parts).
+                private uint[] AltDisplayGroups { get; set; }
+                private uint[] AltDisplayGroupsMask { get; set; }
+
                 /// <summary>
-                /// Unknown.
+                /// Draw groups the part belongs to: it is drawn while any of them is shown.
                 /// </summary>
                 public uint[] DrawGroups { get; private set; }
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public uint[] CollisionMask { get; private set; }
+                // MSBE's alternate draw groups and their merge mask; not read by AC6.
+                private uint[] AltDrawGroups { get; set; }
+                private uint[] AltDrawGroupsMask { get; set; }
 
                 /// <summary>
-                /// Unknown. 
-                /// 0 or 1. Boolean?
+                /// Unknown flag (141545FD0 returns it as a bool; true when the part has no display data).
                 /// </summary>
                 public byte Struct50_UnkC0 { get; set; }
 
                 /// <summary>
-                /// Creates an UnkStruct1 with default values.
+                /// When 0, an asset whose DisplayGroupSourcePartNames is set takes that part's display groups at map load
+                /// (MsbResCap loader 141559D25); when set, the asset keeps its own. 0 in every retail MSB.
+                /// </summary>
+                public byte Struct50_UnkC1 { get; set; }
+
+                /// <summary>
+                /// Unknown; read as a byte (1415448D0). 0 in every retail MSB.
+                /// </summary>
+                public byte Struct50_UnkC2 { get; set; }
+
+                /// <summary>
+                /// Unknown; read as a byte (1415448F0). 0 in every retail MSB.
+                /// </summary>
+                public byte Struct50_UnkC3 { get; set; }
+
+                /// <summary>
+                /// Unknown; read as a short (141544910). -1 in every retail MSB.
+                /// </summary>
+                public short Struct50_UnkC4 { get; set; }
+
+                private short UnkC6 { get; set; }
+
+                /// <summary>
+                /// Creates a DisplayDataStruct with default values.
                 /// </summary>
                 public DisplayDataStruct()
                 {
                     DisplayGroups = new uint[8];
+                    AltDisplayGroups = new uint[8];
+                    AltDisplayGroupsMask = new uint[8];
                     DrawGroups = new uint[8];
-                    CollisionMask = new uint[32];
+                    AltDrawGroups = new uint[8];
+                    AltDrawGroupsMask = new uint[8];
+                    Struct50_UnkC4 = -1;
                 }
 
                 /// <summary>
@@ -808,24 +810,30 @@ namespace SoulsFormats
                 /// </summary>
                 public DisplayDataStruct DeepCopy()
                 {
-                    var unk1 = (DisplayDataStruct)MemberwiseClone();
-                    unk1.DisplayGroups = (uint[])DisplayGroups.Clone();
-                    unk1.DrawGroups = (uint[])DrawGroups.Clone();
-                    unk1.CollisionMask = (uint[])CollisionMask.Clone();
-                    return unk1;
+                    var copy = (DisplayDataStruct)MemberwiseClone();
+                    copy.DisplayGroups = (uint[])DisplayGroups.Clone();
+                    copy.AltDisplayGroups = (uint[])AltDisplayGroups.Clone();
+                    copy.AltDisplayGroupsMask = (uint[])AltDisplayGroupsMask.Clone();
+                    copy.DrawGroups = (uint[])DrawGroups.Clone();
+                    copy.AltDrawGroups = (uint[])AltDrawGroups.Clone();
+                    copy.AltDrawGroupsMask = (uint[])AltDrawGroupsMask.Clone();
+                    return copy;
                 }
 
                 internal DisplayDataStruct(BinaryReaderEx br)
                 {
                     DisplayGroups = br.ReadUInt32s(8);
+                    AltDisplayGroups = br.ReadUInt32s(8);
+                    AltDisplayGroupsMask = br.ReadUInt32s(8);
                     DrawGroups = br.ReadUInt32s(8);
-                    CollisionMask = br.ReadUInt32s(32);
+                    AltDrawGroups = br.ReadUInt32s(8);
+                    AltDrawGroupsMask = br.ReadUInt32s(8);
                     Struct50_UnkC0 = br.ReadByte();
-                    br.AssertByte(new byte[1]);
-                    br.AssertByte(new byte[1]);
-                    br.AssertByte(new byte[1]);
-                    br.AssertInt16((short)-1);
-                    br.AssertInt16(new short[1]);
+                    Struct50_UnkC1 = br.ReadByte();
+                    Struct50_UnkC2 = br.ReadByte();
+                    Struct50_UnkC3 = br.ReadByte();
+                    Struct50_UnkC4 = br.ReadInt16();
+                    UnkC6 = br.ReadInt16();
 
                     for (int index = 0; index < 48; ++index)
                         br.AssertInt32(new int[1]);
@@ -834,43 +842,45 @@ namespace SoulsFormats
                 internal void Write(BinaryWriterEx bw)
                 {
                     bw.WriteUInt32s(DisplayGroups);
+                    bw.WriteUInt32s(AltDisplayGroups);
+                    bw.WriteUInt32s(AltDisplayGroupsMask);
                     bw.WriteUInt32s(DrawGroups);
-                    bw.WriteUInt32s(CollisionMask);
+                    bw.WriteUInt32s(AltDrawGroups);
+                    bw.WriteUInt32s(AltDrawGroupsMask);
                     bw.WriteByte(Struct50_UnkC0);
-                    bw.WriteByte((byte)0);
-                    bw.WriteByte((byte)0);
-                    bw.WriteByte((byte)0);
-                    bw.WriteInt16((short)-1);
-                    bw.WriteInt16((short)0);
+                    bw.WriteByte(Struct50_UnkC1);
+                    bw.WriteByte(Struct50_UnkC2);
+                    bw.WriteByte(Struct50_UnkC3);
+                    bw.WriteInt16(Struct50_UnkC4);
+                    bw.WriteInt16(UnkC6);
                     for (int index = 0; index < 48; ++index)
                         bw.WriteInt32(0);
                 }
             }
 
             /// <summary>
-            /// Unknown.
+            /// Groups the part (collisions, connect collisions) shows, as MSBE.Part.DisplayGroupStruct: bit Condition (if not
+            /// negative) ORed into DispGroups (141549DE0).
             /// </summary>
             public class DisplayStruct
             {
                 /// <summary>
-                /// Unknown.
-                /// 10, 11, 12, 13, 15, 20, 21, 22, 23, 30, 31, 32, 33, 40
-                /// Only used on collision within m10_20_00_00 (Grid 012)
+                /// A display group bit added to DispGroups; -1 for none. Set on collisions in m10_20_00_00 only (10-40).
                 /// </summary>
-                public int Struct58_Unk00 { get; set; }
+                public int Condition { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The display groups this struct adds.
                 /// </summary>
-                public uint[] Struct58_DispGroups { get; private set; }
+                public uint[] DispGroups { get; private set; }
 
                 /// <summary>
                 /// Creates an UnkStruct2 with default values.
                 /// </summary>
                 public DisplayStruct()
                 {
-                    Struct58_Unk00 = -1;
-                    Struct58_DispGroups = new uint[8];
+                    Condition = -1;
+                    DispGroups = new uint[8];
                 }
 
                 /// <summary>
@@ -879,14 +889,14 @@ namespace SoulsFormats
                 public DisplayStruct DeepCopy()
                 {
                     var unk2 = (DisplayStruct)MemberwiseClone();
-                    unk2.Struct58_DispGroups = (uint[])Struct58_DispGroups.Clone();
+                    unk2.DispGroups = (uint[])DispGroups.Clone();
                     return unk2;
                 }
 
                 internal DisplayStruct(BinaryReaderEx br)
                 {
-                    Struct58_Unk00 = br.ReadInt32();
-                    Struct58_DispGroups = br.ReadUInt32s(8);
+                    Condition = br.ReadInt32();
+                    DispGroups = br.ReadUInt32s(8);
                     br.AssertInt16(new short[1]);
                     br.AssertInt16((short)-1);
                     br.AssertInt32(new int[1]);
@@ -901,8 +911,8 @@ namespace SoulsFormats
 
                 internal void Write(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(Struct58_Unk00);
-                    bw.WriteUInt32s(Struct58_DispGroups);
+                    bw.WriteInt32(Condition);
+                    bw.WriteUInt32s(DispGroups);
                     bw.WriteInt16((short)0);
                     bw.WriteInt16((short)-1);
                     bw.WriteInt32(0);
@@ -922,15 +932,12 @@ namespace SoulsFormats
             public class GparamConfigStruct
             {
                 /// <summary>
-                /// Corresponds to GPARAM LightSet.
-                /// Corresponds to the ID used in the GPARAM Value Rows.
+                /// The GPARAM light set ID of the part; -1 for none. Read by the part getters (141544960, 141544E10).
                 /// </summary>
                 public int LightId { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public int FogId { get; set; }
+                // Not read by armoredcore6.exe (only LightId, +0, is); -1 on nearly every retail part.
+                private int FogId { get; set; }
 
                 /// <summary>
                 /// Creates a UnkStruct70 with default values.
@@ -978,7 +985,7 @@ namespace SoulsFormats
                 /// </summary>
                 public override string ToString()
                 {
-                    return $"{LightId}, {FogId}";
+                    return $"{LightId}";
                 }
             }
 
@@ -988,24 +995,19 @@ namespace SoulsFormats
             public class SceneGparamConfigStruct
             {
                 /// <summary>
-                /// Unknown.
+                /// GPARAM transition time in seconds; -1 for the default. Read for collisions (1415492C0).
                 /// </summary>
                 public float TransitionTime { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// GPARAM sub ID; not found read by armoredcore6.exe, kept public for Smithbox's lighting preview.
                 /// </summary>
                 public sbyte GparamSubID_Base { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public sbyte GparamSubID_Override1 { get; set; }
+                // +19/+1A: not read by armoredcore6.exe (of this struct only TransitionTime, +10, is).
+                private sbyte GparamSubID_Override1 { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// </summary>
-                public sbyte GparamSubID_Override2 { get; set; }
+                private sbyte GparamSubID_Override2 { get; set; }
 
                 /// <summary>
                 /// Creates a UnkStruct78 with default values.
@@ -1340,37 +1342,37 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GrassConfigStruct GrassConfigStruct { get; set; }
+                public new GrassConfigStruct GrassConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct90 UnkStruct90 { get; set; }
+                public new UnkStruct90 UnkStruct90 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStructA0 UnkStructA0 { get; set; }
+                public new UnkStructA0 UnkStructA0 { get; set; }
 
                 /// <summary>
                 /// Creates a MapPiece with default values.
@@ -1447,22 +1449,22 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -1520,11 +1522,8 @@ namespace SoulsFormats
                 /// </summary>
                 public int BackupEventAnimID { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// Always 0.
-                /// </summary>
-                public int Enemy_Unk3C { get; set; }
+                // +3C: not read by armoredcore6.exe; -1 (0 on 14 enemies).
+                private int Enemy_Unk3C { get; set; }
 
                 /// <summary>
                 /// Unknown. Appears to be a secondary Entity ID?
@@ -1544,18 +1543,11 @@ namespace SoulsFormats
                 /// </summary>
                 public int Enemy_Unk48 { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// Integer.
-                /// </summary>
-                public int Enemy_Unk50 { get; set; }
+                // +50: not read by armoredcore6.exe (no enemy getter or character-side read).
+                private int Enemy_Unk50 { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// 0 or 1. Boolean?
-                /// Only used in Arenas for the Dummy entity.
-                /// </summary>
-                public byte Enemy_Unk54 { get; set; }
+                // +54: not read by armoredcore6.exe; 1 on 24 arena enemies.
+                private byte Enemy_Unk54 { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -1908,7 +1900,11 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// A spawn point for the player, or something.
+            /// A place the player starts at. Warps and the mission checkpoint find one by Entity ID (armoredcore6.exe
+            /// 141549A10, mode 7); with no ID (mode 6) the game takes a Player with Entity ID 0, preferring one whose
+            /// DefaultStartType is 6, else the first Player of the map. Only the Entity ID, Position, Rotation and
+            /// DefaultStartType are read (callers 140B2B2EB, 1411E1A7A, 1411F549A); the wrapper class (vtable
+            /// 143AEA988) adds no getters.
             /// </summary>
             public class Player : Part
             {
@@ -1926,16 +1922,22 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
+
+                /// <summary>
+                /// Type data +00 (sbyte, armoredcore6.exe 141549B6F): compared with the lookup mode, so a value of 6 makes
+                /// this the preferred default start among the Player parts with Entity ID 0. 0 on every retail Player.
+                /// </summary>
+                public sbyte DefaultStartType { get; set; }
 
                 /// <summary>
                 /// Creates a Player with default values.
@@ -1959,7 +1961,9 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    br.AssertInt32(new int[1]);
+                    DefaultStartType = br.ReadSByte();
+                    br.AssertByte(new byte[1]);
+                    br.AssertInt16(new short[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
@@ -1970,7 +1974,9 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(0);
+                    bw.WriteSByte(DefaultStartType);
+                    bw.WriteByte(0);
+                    bw.WriteInt16(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1982,7 +1988,8 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Invisible but physical geometry.
+            /// Invisible physical geometry (a CS::HitIns). Besides blocking movement, it gives the character standing on
+            /// it the floor's sound space, indoor state, reflect plane height and display groups, and can be a trigger.
             /// </summary>
             public class Collision : Part
             {
@@ -2000,12 +2007,12 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayStruct DisplayStruct { get; set; }
+                public new DisplayStruct DisplayStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2020,57 +2027,69 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStructA0 UnkStructA0 { get; set; }
+                public new UnkStructA0 UnkStructA0 { get; set; }
 
                 /// <summary>
-                /// Sets collision behavior. Fall collision, death collision, enemy-only collision, etc.
+                /// Collision behaviour. CS::HitIns maps it to a physics layer (switch on ID - 9, 140C15670); 8 and any
+                /// value outside 9-31 is normal solid collision. Trigger IDs (13, 14, 15, 17, 20, 21, 23) run an action on
+                /// the character that touches them (1408C3550). 24 always starts disabled.
                 /// </summary>
                 public byte HitFilterID { get; set; } = 8;
 
                 /// <summary>
-                /// Unknown.
-                /// -1, 1, 2, 3, 4, 5, 7
+                /// Reverb (sound space) for a character standing on this collision; -1 for the default. The game's debug
+                /// line prints it as "SoundSpace" (14074CA72). The rows of WwiseValueToStrParam_ReverbAuxBusType name the values.
                 /// </summary>
-                public sbyte Collision_Unk01 { get; set; }
+                public sbyte SoundSpaceType { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
-                /// -1, 0, 1, 2
+                /// Wwise OutdoorIndoor state while a character stands on this collision: 0 Outdoor, 1 IndoorHalf, 2 IndoorAll;
+                /// -1 keeps the default (141643650). 1 and 2 also count as indoor for 14164A0BD.
                 /// </summary>
-                public sbyte Collision_Unk02 { get; set; }
+                public sbyte OutdoorIndoorType { get; set; } = -1;
+
+                // +03: not read by armoredcore6.exe (MSBE's EasyOcclusionID offset); -1 (-68 once).
+                private sbyte Collision_Unk03 { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown. Always -1.
+                /// Height of the reflective (water) surface, relative to the collision's position: the character's
+                /// surface height is the hit's world Y plus this (140C15E80). Foot effects of HitMtrlParam rows with
+                /// footEffectHeightType 1 spawn at that height.
                 /// </summary>
-                public sbyte Collision_Unk03 { get; set; }
+                public float ReflectPlaneHeight { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// 3, 3000, 20000
+                /// If set (1), the collision starts disabled (140C15890), and so do assets that use it as their collision
+                /// unless they override it.
                 /// </summary>
-                public float Collision_Unk04 { get; set; }
+                public byte StartDisabled { get; set; }
 
                 /// <summary>
-                /// Unknown. 
-                /// 0 or 1. Boolean?
+                /// Read as a flag (byte == 1, 140C15D00). 0 on every retail collision.
                 /// </summary>
-                public short Collision_Unk26 { get; set; }
+                public byte Collision_Unk27 { get; set; }
 
                 /// <summary>
-                /// Unknown. 
-                /// 0 or 1. Boolean?
+                /// If set, a map-wide pass over the map's hits (140C259A0, beside the handler of HitFilterID 29 areas)
+                /// switches this collision off. On for 10 HitFilterID 29 collisions in m20_30_00_00 and one in m41_00_00_00.
                 /// </summary>
-                public short Collision_Unk36 { get; set; }
+                public byte Collision_Unk36 { get; set; }
+
+                /// <summary>
+                /// Copied to the character standing on this collision (ChrIns +40DFh, 140C15AA0); 1 and 2 add a value there
+                /// (140C3A5E9). 0 on every retail collision.
+                /// </summary>
+                public sbyte Collision_Unk37 { get; set; }
 
                 /// <summary>
                 /// Creates a Collision with default values.
@@ -2103,10 +2122,10 @@ namespace SoulsFormats
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
                     HitFilterID = br.ReadByte();
-                    Collision_Unk01 = br.ReadSByte();
-                    Collision_Unk02 = br.ReadSByte();
+                    SoundSpaceType = br.ReadSByte();
+                    OutdoorIndoorType = br.ReadSByte();
                     Collision_Unk03 = br.ReadSByte();
-                    Collision_Unk04 = br.ReadSingle();
+                    ReflectPlaneHeight = br.ReadSingle();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
@@ -2115,13 +2134,15 @@ namespace SoulsFormats
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     int num1 = (int)br.AssertInt16((short)-1);
-                    this.Collision_Unk26 = br.ReadInt16();
+                    StartDisabled = br.ReadByte();
+                    Collision_Unk27 = br.ReadByte();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(-1);
                     br.AssertInt32(new int[1]);
                     int num2 = (int)br.AssertSByte((sbyte)-1);
                     int num3 = (int)br.AssertByte(new byte[1]);
-                    this.Collision_Unk36 = br.ReadInt16();
+                    Collision_Unk36 = br.ReadByte();
+                    Collision_Unk37 = br.ReadSByte();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(-1);
                     br.AssertInt32(new int[1]);
@@ -2143,10 +2164,10 @@ namespace SoulsFormats
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
                     bw.WriteByte((byte)HitFilterID);
-                    bw.WriteSByte(Collision_Unk01);
-                    bw.WriteSByte(Collision_Unk02);
+                    bw.WriteSByte(SoundSpaceType);
+                    bw.WriteSByte(OutdoorIndoorType);
                     bw.WriteSByte(Collision_Unk03);
-                    bw.WriteSingle(Collision_Unk04);
+                    bw.WriteSingle(ReflectPlaneHeight);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -2155,13 +2176,15 @@ namespace SoulsFormats
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt16((short)-1);
-                    bw.WriteInt16(this.Collision_Unk26);
+                    bw.WriteByte(StartDisabled);
+                    bw.WriteByte(Collision_Unk27);
                     bw.WriteInt32(0);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(0);
                     bw.WriteSByte((sbyte)-1);
                     bw.WriteByte((byte)0);
-                    bw.WriteInt16(this.Collision_Unk36);
+                    bw.WriteByte(Collision_Unk36);
+                    bw.WriteSByte(Collision_Unk37);
                     bw.WriteInt32(0);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(0);
@@ -2199,22 +2222,22 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Creates a DummyAsset with default values.
@@ -2306,27 +2329,27 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayStruct DisplayStruct { get; set; }
+                public new DisplayStruct DisplayStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStructA0 UnkStructA0 { get; set; }
+                public new UnkStructA0 UnkStructA0 { get; set; }
 
                 /// <summary>
                 /// The collision part to attach to.
@@ -2428,60 +2451,61 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayStruct DisplayStruct { get; set; }
+                public new DisplayStruct DisplayStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GrassConfigStruct GrassConfigStruct { get; set; }
+                public new GrassConfigStruct GrassConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct88 UnkStruct88 { get; set; }
+                public new UnkStruct88 UnkStruct88 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct90 UnkStruct90 { get; set; }
+                public new UnkStruct90 UnkStruct90 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct98 UnkStruct98 { get; set; }
+                public new UnkStruct98 UnkStruct98 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStructA0 UnkStructA0 { get; set; }
+                public new UnkStructA0 UnkStructA0 { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Boolean.
+                /// Puts the asset's physics node in the second of its container's two groups (getter 141548F40 via thunk
+                /// 140BDDFC0 → 140BEA4F5 → 1410F4D20 → 1412C3A30(node, [inst+330h], flag): container [+8] instead of [+0]).
+                /// Also set by instance +278h, and by 140BEF740 in the world-slide mission (0x820) for params with
+                /// isImportantGridForWorldSlide / isHugeGridForWorldSlide or bounds over 20,000. Dump of m50_40_00_00: the
+                /// second group holds all 72 bodied assets with this flag plus 2 with +278h, the first the other 2,340.
+                /// On for 291 retail assets.
                 /// </summary>
                 public bool Asset_Unk00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// 0 or 25.
+                /// Overrides the AssetGeometryParam collisionType (140BDDCC0): 0 uses the param's, 8 / 25 / 26 give types
+                /// 1 / 2 / 3, 50-56 that type; any other value gives none. Retail: 0, or 25 on about 2,000 assets.
                 /// </summary>
-                public byte Asset_Unk01 { get; set; }
+                public byte CollisionTypeOverride { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// -1 or 1.
-                /// </summary>
-                public sbyte Asset_Unk03 { get; set; }
+                // +03: read only for parts param version 0x35 and later (141548FE9); AC6 files are 0x34.
+                private sbyte Asset_Unk03 { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2490,69 +2514,59 @@ namespace SoulsFormats
                 public int Asset_Unk04 { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// 0, 3
+                /// Unknown; a 0-4 mode for a check made when the asset is set up (140BD0060): 0 always passes, 1 passes when
+                /// the caller's flag is set, 2 when it is not, 3 never, 4 when a linked object's state is 1.
+                /// Retail: 0, or 3 on 8 assets.
                 /// </summary>
                 public byte Asset_Unk10 { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Boolean.
+                /// When the asset breaks, assets touching it break too (ER's name; same offset). Getter 141548FA0 (body
+                /// out of line at 14171F0AA) → 140BD3329 runs 140BDAB10: a Havok overlap query with the asset's shape
+                /// (hknpAllHitsCollector), then a break request (140BD0D10) to each other asset found whose param
+                /// behaviorType is not 1. On for 999 retail assets.
                 /// </summary>
-                public bool Asset_Unk11 { get; set; }
+                public bool ApplyDestructionToAdjacentAssets { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Boolean.
+                /// Unknown; when set, the asset reports the state of its Treasure event to code that watches it for
+                /// changes (140BCF9A0, callers 1408EA236.., message 1Bh type 2). The state comes from [inst+738h] byte +9,
+                /// or else from the Treasure (event type 4) the loader links into type data +08 (141548390, via 140BDEA20)
+                /// and the [144E11FF8] list keyed by the instance handle. All 41 retail assets with it have a Treasure.
                 /// </summary>
                 public bool Asset_Unk12 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown; picks the collision filter of the adjacent-destruction query: 31 when set, 86 otherwise
+                /// (140BDDAE0, used at 140BDAFEE). On for 93 retail assets, 60 of them with ApplyDestructionToAdjacentAssets.
                 /// </summary>
                 public bool Asset_Unk13 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Animation IDs (+14, four shorts, read by index, 141548D20; the layout and values match DS3's AnimIDs).
+                /// The first is applied when the asset is set up (140BD862F). Only the first is set in retail (0, 1, 10,
+                /// 13, 100, 1110 ...); the rest are -1.
                 /// </summary>
-                public short AssetSfxParamRelativeID { get; set; }
+                public short[] AnimIDs { get; private set; }
 
                 /// <summary>
-                /// Unknown.
-                /// -1, 1, 2
+                /// Values added to the model ID x 1000 to pick AssetModelSfxParam rows (+1C, four shorts, read by index
+                /// 141548330 with a count of 4, 141548360). -1 for none. Retail: 0-3 in the first on about 2,700 assets,
+                /// and 87% of those name an existing row.
                 /// </summary>
-                public short Asset_Unk1C { get; set; }
+                public short[] AssetSfxParamRelativeIDs { get; private set; }
+
+                // +24: a slot the MsbResCap loader fills from DisplayGroupSourcePartNames at map load (141558CE0); the file
+                // value is never read.
+                private int Asset_Unk24 { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// -1 or 1.
-                /// Only 1 in m03_40_00_00.
+                /// The part whose display groups this asset takes at map load ([1] if set, else [0]), unless the asset's
+                /// DisplayDataStruct.Struct50_UnkC1 is set (MsbResCap loader 141559CFE). Set on 19 retail assets.
                 /// </summary>
-                public short Asset_Unk1E { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// Always -1.
-                /// </summary>
-                public int Asset_Unk20 { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// -1, 25
-                /// </summary>
-                public int Asset_Unk24 { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// -1, 1
-                /// </summary>
-                public int Asset_Unk28 { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// -1, 7, 8, 11, 15, 20, 21
-                /// </summary>
-                public int Asset_Unk2C { get; set; }
+                [MSBReference(ReferenceType = typeof(Part))]
+                public string[] DisplayGroupSourcePartNames { get; private set; }
+                private int[] DisplayGroupSourcePartIndices { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2562,52 +2576,47 @@ namespace SoulsFormats
                 private int[] PartIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// -1, 999
+                /// The asset's HP when above 0; otherwise the AssetGeometryParam hp (getter 141548420, used by 140BDEB40).
+                /// -1 on every retail asset (was an asserted constant).
                 /// </summary>
-                public int Asset_Unk44 { get; set; }
+                public int HPOverride { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// 0, 560, 561, 562, 564
+                /// The asset's defense when above 0; otherwise the AssetGeometryParam defense (getter 141548400, used by
+                /// 140BDEAF0). Retail: -1, or 999 on 25 assets.
                 /// </summary>
-                public int Asset_TalkID { get; set; }
+                public int DefenseOverride { get; set; }
+
+                // +48: not read by armoredcore6.exe (no getter, no read in the Geom unit or the asset instance code).
+                // Retail 0, or 560-564 on 15 assets.
+                private int Asset_TalkID { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// 0 or 1. Boolean?
+                /// Unknown; a flag passed to each asset broken by ApplyDestructionToAdjacentAssets (getter 141548FC0 via
+                /// 140BDF050, at 140BDB3B0 → 140BD0D10), stored in byte +2D of its break request (the character-contact
+                /// path sets that byte to 1). 0 or 1; on for 151 retail assets, all with ApplyDestructionToAdjacentAssets.
                 /// </summary>
                 public byte Asset_Unk4C { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// 0 or 1. Boolean?
-                /// </summary>
-                public byte Asset_Unk4D { get; set; }
+                // +4D: not read by armoredcore6.exe.
+                private byte Asset_Unk4D { get; set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Always -1.
+                /// Fixed break animation choices (+4E, three shorts read by index, 141547C80, parts version 0x33+). For
+                /// AssetGeometryParam rows with isAnimBreak, the break animation is base x 100 + this value; -1 picks a
+                /// random value up to the param's animBreakIdMax (140BDF9A7). Retail: -1, or 0 on 29 / 9 / 9 assets.
                 /// </summary>
-                public short Asset_Unk4E { get; set; }
+                public short[] BreakAnimIDs { get; private set; }
 
                 /// <summary>
-                /// Unknown.
-                /// Always -1.
-                /// </summary>
-                public int Asset_Unk50 { get; set; }
-
-                /// <summary>
-                /// Unknown.
-                /// Power of 2 values?
+                /// Unknown; a 32-bit group mask: the low word of a 128-bit mask handed to the asset's physics object at
+                /// setup (141548510, 140BE689E). Retail: 0, or a single bit (1, 4, 8 ... 32768) on 23 assets.
                 /// </summary>
                 public int Asset_Unk54 { get; set; }
 
-                /// <summary>
-                /// Unknown.
-                /// Integer.
-                /// </summary>
-                public int Asset_Unk5C { get; set; }
+                // +5C: a slot the MsbResCap loader fills with the asset's collision (PartNames[3], else [2]) at map load
+                // (141558CF5); the file value is never read.
+                private int Asset_Unk5C { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2641,10 +2650,11 @@ namespace SoulsFormats
                     public short AssetStruct60_Unk00 { get; set; }
 
                     /// <summary>
-                    /// Unknown.
-                    /// 0 or 1. Boolean?
+                    /// The asset's own copy of the collision's +26 flag (getter 141547EA0, read as a byte). When on, the asset
+                    /// and its hit are switched off at setup (140BDDB20 → 140BE4930 / 140C06A10), the same switch the
+                    /// AssetGeometryParam isDisableForHugeMiningMission flag applies in mission 0x820.
                     /// </summary>
-                    public int AssetStruct60_Unk04 { get; set; }
+                    public bool StartDisabled { get; set; }
 
                     /// <summary>
                     /// Creates an AssetUnkStruct60 with default values.
@@ -2663,7 +2673,9 @@ namespace SoulsFormats
                     {
                         AssetStruct60_Unk00 = br.ReadInt16();
                         br.AssertInt16((short)-1);
-                        AssetStruct60_Unk04 = br.ReadInt32();
+                        StartDisabled = br.ReadBoolean();
+                        br.AssertByte(0);
+                        br.AssertInt16(0);
                         br.AssertInt32(new int[1]);
                         br.AssertInt32(new int[1]);
                         br.AssertInt32(new int[1]);
@@ -2684,7 +2696,9 @@ namespace SoulsFormats
                     {
                         bw.WriteInt16(AssetStruct60_Unk00);
                         bw.WriteInt16((short)-1);
-                        bw.WriteInt32(AssetStruct60_Unk04);
+                        bw.WriteBoolean(StartDisabled);
+                        bw.WriteByte(0);
+                        bw.WriteInt16(0);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
@@ -2707,17 +2721,11 @@ namespace SoulsFormats
                 /// </summary>
                 public class AssetUnkStruct68
                 {
-                    /// <summary>
-                    /// Unknown.
-                    /// 0 or 1.
-                    /// </summary>
-                    public float AssetStruct68_Unk14 { get; set; }
+                    // +14, +1C: not read by armoredcore6.exe (of this struct the game reads +0 and +4: the asset's own light set,
+                    // used instead of its collision's Gparam LightId when +0 is set, 141548830).
+                    private float AssetStruct68_Unk14 { get; set; }
 
-                    /// <summary>
-                    /// Unknown.
-                    /// Always 0.
-                    /// </summary>
-                    public int AssetStruct68_Unk1C { get; set; }
+                    private int AssetStruct68_Unk1C { get; set; }
 
                     /// <summary>
                     /// Creates an AssetUnkStruct2 with default values.
@@ -2974,18 +2982,16 @@ namespace SoulsFormats
                     UnkStructA0 = new UnkStructA0();
 
                     Asset_Unk04 = -1;
-                    AssetSfxParamRelativeID = (short)-1;
-                    Asset_Unk1C = (short)-1;
-                    Asset_Unk1E = (short)-1;
-                    Asset_Unk20 = -1;
+                    AnimIDs = new short[] { -1, -1, -1, -1 };
+                    AssetSfxParamRelativeIDs = new short[] { -1, -1, -1, -1 };
                     Asset_Unk24 = -1;
-                    Asset_Unk28 = -1;
-                    Asset_Unk2C = -1;
+                    DisplayGroupSourcePartIndices = new int[] { -1, -1 };
                     PartIndices = new int[4];
                     Array.Fill<int>(PartIndices, -1);
-                    Asset_Unk44 = -1;
+                    HPOverride = -1;
+                    DefenseOverride = -1;
                     Asset_Unk4D = (byte)1;
-                    Asset_Unk4E = (short)-1;
+                    BreakAnimIDs = new short[] { -1, -1, -1 };
                     Asset_Unk5C = -1;
 
                     UnkAssetStruct60 = new AssetUnkStruct60();
@@ -2994,6 +3000,7 @@ namespace SoulsFormats
                     UnkAssetStruct78 = new AssetUnkStruct78();
 
                     PartNames = new string[4];
+                    DisplayGroupSourcePartNames = new string[2];
                 }
 
                 private protected override void DeepCopyTo(Part part)
@@ -3013,7 +3020,12 @@ namespace SoulsFormats
                     asset.UnkAssetStruct70 = UnkAssetStruct70.DeepCopy();
                     asset.UnkAssetStruct78 = UnkAssetStruct78.DeepCopy();
 
-                    PartNames = (string[])PartNames.Clone();
+                    asset.PartNames = (string[])PartNames.Clone();
+                    asset.DisplayGroupSourcePartNames = (string[])DisplayGroupSourcePartNames.Clone();
+                    asset.DisplayGroupSourcePartIndices = (int[])DisplayGroupSourcePartIndices.Clone();
+                    asset.AnimIDs = (short[])AnimIDs.Clone();
+                    asset.AssetSfxParamRelativeIDs = (short[])AssetSfxParamRelativeIDs.Clone();
+                    asset.BreakAnimIDs = (short[])BreakAnimIDs.Clone();
                 }
 
                 internal Asset(BinaryReaderEx br, int _version) : base(br)
@@ -3026,33 +3038,27 @@ namespace SoulsFormats
                     long start = br.Position;
 
                     Asset_Unk00 = br.ReadBoolean();
-                    Asset_Unk01 = br.ReadByte();
+                    CollisionTypeOverride = br.ReadByte();
                     br.AssertByte(new byte[1]);
                     Asset_Unk03 = br.ReadSByte();
                     Asset_Unk04 = br.ReadInt32();
                     br.AssertInt32(new int[1]);
                     br.AssertInt32(new int[1]);
                     Asset_Unk10 = br.ReadByte();
-                    Asset_Unk11 = br.ReadBoolean();
+                    ApplyDestructionToAdjacentAssets = br.ReadBoolean();
                     Asset_Unk12 = br.ReadBoolean();
                     Asset_Unk13 = br.ReadBoolean();
-                    AssetSfxParamRelativeID = br.ReadInt16();
-                    br.AssertInt16((short)-1);
-                    br.AssertInt32(-1);
-                    Asset_Unk1C = br.ReadInt16();
-                    Asset_Unk1E = br.ReadInt16();
-                    Asset_Unk20 = br.ReadInt32();
+                    AnimIDs = br.ReadInt16s(4);
+                    AssetSfxParamRelativeIDs = br.ReadInt16s(4);
                     Asset_Unk24 = br.ReadInt32();
-                    Asset_Unk28 = br.ReadInt32();
-                    Asset_Unk2C = br.ReadInt32();
+                    DisplayGroupSourcePartIndices = br.ReadInt32s(2);
                     PartIndices = br.ReadInt32s(4);
-                    br.AssertInt32(-1);
-                    Asset_Unk44 = br.ReadInt32();
+                    HPOverride = br.ReadInt32();
+                    DefenseOverride = br.ReadInt32();
                     Asset_TalkID = br.ReadInt32();
                     Asset_Unk4C = br.ReadByte();
                     Asset_Unk4D = br.ReadByte();
-                    Asset_Unk4E = br.ReadInt16();
-                    Asset_Unk50 = br.ReadInt32();
+                    BreakAnimIDs = br.ReadInt16s(3);
                     Asset_Unk54 = br.ReadInt32();
                     br.AssertInt32(-1);
                     Asset_Unk5C = br.ReadInt32();
@@ -3108,33 +3114,27 @@ namespace SoulsFormats
                     long start = bw.Position;
 
                     bw.WriteBoolean(Asset_Unk00);
-                    bw.WriteByte(Asset_Unk01);
+                    bw.WriteByte(CollisionTypeOverride);
                     bw.WriteByte((byte)0);
                     bw.WriteSByte(Asset_Unk03);
                     bw.WriteInt32(Asset_Unk04);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteByte(Asset_Unk10);
-                    bw.WriteBoolean(Asset_Unk11);
+                    bw.WriteBoolean(ApplyDestructionToAdjacentAssets);
                     bw.WriteBoolean(Asset_Unk12);
                     bw.WriteBoolean(Asset_Unk13);
-                    bw.WriteInt16(AssetSfxParamRelativeID);
-                    bw.WriteInt16((short)-1);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt16(Asset_Unk1C);
-                    bw.WriteInt16(Asset_Unk1E);
-                    bw.WriteInt32(Asset_Unk20);
+                    bw.WriteInt16s(AnimIDs);
+                    bw.WriteInt16s(AssetSfxParamRelativeIDs);
                     bw.WriteInt32(Asset_Unk24);
-                    bw.WriteInt32(Asset_Unk28);
-                    bw.WriteInt32(Asset_Unk2C);
+                    bw.WriteInt32s(DisplayGroupSourcePartIndices);
                     bw.WriteInt32s(PartIndices);
-                    bw.WriteInt32(-1);
-                    bw.WriteInt32(Asset_Unk44);
+                    bw.WriteInt32(HPOverride);
+                    bw.WriteInt32(DefenseOverride);
                     bw.WriteInt32(Asset_TalkID);
                     bw.WriteByte(Asset_Unk4C);
                     bw.WriteByte(Asset_Unk4D);
-                    bw.WriteInt16(Asset_Unk4E);
-                    bw.WriteInt32(Asset_Unk50);
+                    bw.WriteInt16s(BreakAnimIDs);
                     bw.WriteInt32(Asset_Unk54);
                     bw.WriteInt32(-1);
                     bw.WriteInt32(Asset_Unk5C);
@@ -3188,12 +3188,14 @@ namespace SoulsFormats
                 {
                     base.GetNames(msb, entries);
                     PartNames = MSB.FindNames(entries.Parts, PartIndices);
+                    DisplayGroupSourcePartNames = MSB.FindNames(entries.Parts, DisplayGroupSourcePartIndices);
                 }
 
                 internal override void GetIndices(MSB_AC6 msb, Entries entries)
                 {
                     base.GetIndices(msb, entries);
                     PartIndices = MSB.FindIndices(this, entries.Parts, PartNames);
+                    DisplayGroupSourcePartIndices = MSB.FindIndices(this, entries.Parts, DisplayGroupSourcePartNames);
                 }
             }
         }

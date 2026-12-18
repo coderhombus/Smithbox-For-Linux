@@ -1,6 +1,8 @@
 ﻿using StudioCore.Application;
+using Microsoft.Extensions.Logging;
 using System.Numerics;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using Veldrid;
 using Veldrid.Sdl2;
 using static StudioCore.Keybinds.InputManager;
@@ -79,6 +81,27 @@ public static class InputManager
     public static IReadOnlyDictionary<KeybindID, List<KeyBinding>> Bindings => _bindings.Entries;
     public static IReadOnlyDictionary<MousebindID, List<MouseBinding>> MouseBindings => _mouseBindings.Entries;
 
+    // Init runs before the logger exists, so what it has to say waits here until FlushPendingLogs
+    private static readonly List<(LogLevel Level, string Message, Exception Exception)> PendingLogs = new();
+
+    private static void LogLater(LogLevel level, string message, Exception exception = null)
+    {
+        PendingLogs.Add((level, message, exception));
+    }
+
+    /// <summary>
+    /// Logs what <see cref="Init"/> found while loading the bindings. Called once the logger has been set up.
+    /// </summary>
+    public static void FlushPendingLogs()
+    {
+        foreach (var (level, message, exception) in PendingLogs)
+        {
+            Smithbox.Log<Smithbox>(message, level, exception);
+        }
+
+        PendingLogs.Clear();
+    }
+
     public static void Init()
     {
         var folder = ProjectUtils.GetConfigurationFolder();
@@ -86,15 +109,18 @@ public static class InputManager
 
         DefaultKeyBindings.CreateDefaultBindings();
 
+        // A file that can't be read is copied (or, failing that, protected from being saved over for the session)
+        // before the defaults replace it, so the bindings in it aren't lost
         if (File.Exists(KeybindPath))
         {
             try
             {
                 LoadKeybinds(KeybindPath);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                Smithbox.LogError<Smithbox>(LOC.Get("INPUT_Keybinds_Failed_Load"), ex);
+                LogLater(LogLevel.Error, LOC.Get("INPUT_Keybinds_Failed_Load"), ex);
+                ConfigFiles.KeepUnreadable(KeybindPath, typeof(InputManager));
             }
         }
 
@@ -110,7 +136,8 @@ public static class InputManager
             }
             catch (Exception ex)
             {
-                Smithbox.LogError<Smithbox>(LOC.Get("INPUT_Mousebinds_Failed_Load"), ex);
+                LogLater(LogLevel.Error, LOC.Get("INPUT_Mousebinds_Failed_Load"), ex);
+                ConfigFiles.KeepUnreadable(MousebindPath, typeof(InputManager));
             }
         }
 
@@ -173,8 +200,28 @@ public static class InputManager
 
     // ---------------- Actions ----------------
 
+    /// <summary>
+    /// While set, only these actions are reported as down, pressed or released; every other keybind reads as up.
+    /// Used by the Map Editor's first person mode, so walking with W/A/S/D and Space doesn't trigger the editors'
+    /// shortcuts. The owner clears it on every way out of the mode.
+    /// </summary>
+    public static IReadOnlySet<KeybindID> ExclusiveActions { get; set; }
+
+    /// <summary>
+    /// While set, these actions read as up. Used by the first person mode while paused, so its release key (Escape)
+    /// doesn't also run the shortcuts bound to the same key (Deselect All). The owner clears it when done.
+    /// </summary>
+    public static IReadOnlySet<KeybindID> BlockedActions { get; set; }
+
+    private static bool IsBlocked(KeybindID action)
+        => (ExclusiveActions != null && !ExclusiveActions.Contains(action))
+        || (BlockedActions != null && BlockedActions.Contains(action));
+
     public static bool IsDown(KeybindID action)
     {
+        if (IsBlocked(action))
+            return false;
+
         if (_bindings.Entries.ContainsKey(action))
         {
             return _bindings.Entries[action].Any(IsBindingDown);
@@ -185,6 +232,9 @@ public static class InputManager
 
     public static bool IsPressed(KeybindID action)
     {
+        if (IsBlocked(action))
+            return false;
+
         if (_bindings.Entries.ContainsKey(action))
         {
             return _bindings.Entries[action].Any(b =>
@@ -200,6 +250,9 @@ public static class InputManager
     float initialDelay = 0.35f,
     float repeatRate = 0.075f)
     {
+        if (IsBlocked(action))
+            return false;
+
         if (!_bindings.Entries.TryGetValue(action, out var bindings))
             return false;
 
@@ -228,6 +281,9 @@ public static class InputManager
 
     public static bool IsReleased(KeybindID action)
     {
+        if (IsBlocked(action))
+            return false;
+
         if (_bindings.Entries.ContainsKey(action))
         {
             return _bindings.Entries[action].Any(b =>
@@ -353,64 +409,108 @@ public static class InputManager
 
     // ---------------- Serialization ----------------
 
-    public static void SaveKeybinds()
+    /// <summary>
+    /// Saves the keybinds. A failure is logged as a warning rather than thrown, as this runs on startup and exit.
+    /// </summary>
+    public static bool SaveKeybinds()
     {
-        var filestring = JsonSerializer.Serialize(_bindings, ProjectJsonSerializerContext.Default.KeybindStore);
+        var filestring = SerializeKeybinds();
 
-        var dir = Path.GetDirectoryName(KeybindPath);
+        // Recorded even when the write fails, so SaveBindingsIfChanged doesn't retry (and warn) every check
+        _lastSavedKeybinds = filestring;
 
-        if (!Directory.Exists(dir))
-        {
-            Directory.CreateDirectory(dir);
-        }
-
-        File.WriteAllText(KeybindPath, filestring);
+        return ConfigFiles.TryWrite(KeybindPath, filestring, typeof(InputManager));
     }
-    public static void SaveMousebinds()
+
+    /// <summary>
+    /// Saves the mousebinds. A failure is logged as a warning rather than thrown, as this runs on startup and exit.
+    /// </summary>
+    public static bool SaveMousebinds()
     {
-        var filestring = JsonSerializer.Serialize(_mouseBindings, ProjectJsonSerializerContext.Default.MousebindStore);
+        var filestring = SerializeMousebinds();
 
-        var dir = Path.GetDirectoryName(MousebindPath);
+        _lastSavedMousebinds = filestring;
 
-        if (!Directory.Exists(dir))
-        {
-            Directory.CreateDirectory(dir);
-        }
+        return ConfigFiles.TryWrite(MousebindPath, filestring, typeof(InputManager));
+    }
 
-        File.WriteAllText(MousebindPath, filestring);
+    // Keybinds.json's and Mousebinds.json's content as last written (see ConfigFiles.SaveChanged)
+    private static string _lastSavedKeybinds;
+    private static string _lastSavedMousebinds;
+
+    private static string SerializeKeybinds()
+        => JsonSerializer.Serialize(_bindings, ProjectJsonSerializerContext.Default.KeybindStore);
+
+    private static string SerializeMousebinds()
+        => JsonSerializer.Serialize(_mouseBindings, ProjectJsonSerializerContext.Default.MousebindStore);
+
+    /// <summary>Saves the keybinds and mousebinds that have changed since they were last saved</summary>
+    public static void SaveBindingsIfChanged()
+    {
+        // Before Init the paths aren't known yet
+        if (KeybindPath != "")
+            ConfigFiles.WriteIfChanged(KeybindPath, SerializeKeybinds, ref _lastSavedKeybinds, typeof(InputManager));
+
+        if (MousebindPath != "")
+            ConfigFiles.WriteIfChanged(MousebindPath, SerializeMousebinds, ref _lastSavedMousebinds, typeof(InputManager));
     }
 
     public static void LoadKeybinds(string path)
     {
-        if (!File.Exists(path))
-            return;
-
-        var json = File.ReadAllText(path);
-        var data = JsonSerializer.Deserialize(json, ProjectJsonSerializerContext.Default.KeybindStore);
-
-        if (data != null)
-        {
-            foreach (var kv in data.Entries)
-            {
-                _bindings.Entries[kv.Key] = kv.Value;
-            }
-        }
+        LoadBindings(path, _bindings.Entries, ProjectJsonSerializerContext.Default.ListKeyBinding);
     }
 
     public static void LoadMousebinds(string path)
     {
+        LoadBindings(path, _mouseBindings.Entries, ProjectJsonSerializerContext.Default.ListMouseBinding);
+    }
+
+    /// <summary>
+    /// Reads the saved bindings over the defaults, one entry at a time. The entries are keyed by the name of their
+    /// binding, so a file saved before a binding was removed or renamed still names it. Such an entry, or one that
+    /// can't be read, is skipped and logged, rather than failing the whole file: the file is saved again straight
+    /// after loading, so a failed load would replace every binding the user had set with the defaults.
+    /// </summary>
+    private static void LoadBindings<TId, TBinding>(string path, Dictionary<TId, List<TBinding>> target,
+        JsonTypeInfo<List<TBinding>> typeInfo) where TId : struct, Enum
+    {
         if (!File.Exists(path))
             return;
 
-        var json = File.ReadAllText(path);
-        var data = JsonSerializer.Deserialize(json, ProjectJsonSerializerContext.Default.MousebindStore);
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
 
-        if (data != null)
+        if (!document.RootElement.TryGetProperty("Entries", out var entries) || entries.ValueKind != JsonValueKind.Object)
+            return;
+
+        var skipped = new List<string>();
+
+        foreach (var entry in entries.EnumerateObject())
         {
-            foreach (var kv in data.Entries)
+            // Only a name the enum still has: TryParse also takes numbers, which could stand for any binding
+            if (!Enum.TryParse<TId>(entry.Name, out var id) || id.ToString() != entry.Name || !target.ContainsKey(id))
             {
-                _mouseBindings.Entries[kv.Key] = kv.Value;
+                skipped.Add(entry.Name);
+                continue;
             }
+
+            try
+            {
+                var bindings = entry.Value.Deserialize(typeInfo);
+
+                if (bindings != null)
+                {
+                    target[id] = bindings;
+                }
+            }
+            catch (JsonException)
+            {
+                skipped.Add(entry.Name);
+            }
+        }
+
+        if (skipped.Count > 0)
+        {
+            LogLater(LogLevel.Information, LOC.Get("INPUT_Bindings_Skipped", Path.GetFileName(path), string.Join(", ", skipped)));
         }
     }
 

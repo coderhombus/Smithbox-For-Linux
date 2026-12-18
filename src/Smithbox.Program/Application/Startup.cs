@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿#nullable enable
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,7 +11,8 @@ namespace StudioCore.Application;
 // CFG but before anything has occured.
 public class Startup
 {
-    public static Startup Current { get; set; }
+    // Set by Load before anything reads it
+    public static Startup Current { get; set; } = null!;
     public static Startup Default { get; } = new();
 
     #region Parameters
@@ -18,10 +20,6 @@ public class Startup
     public bool SetProgramLanguage = false;
 
     public string Program_Language = "English";
-
-    public RenderingBackend System_RenderingBackend = RenderingBackend.Vulkan;
-
-    public bool System_Check_Program_Update = true;
 
     public bool System_Enable_Soapstone_Server = true;
 
@@ -36,35 +34,62 @@ public class Startup
 
     public static void Load()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var startupDir = Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        var startupDir = ProjectUtils.GetConfigurationFolder();
         var startupFile = Path.Combine(startupDir, "Startup.json");
 
         if (!File.Exists(startupFile))
         {
             Current = new Startup();
-            Save();
+            TrySave();
         }
         else
         {
             try
             {
                 var filestring = File.ReadAllText(startupFile);
-                Current = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.Startup);
+                // A file holding just "null" deserializes without an error
+                Current = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.Startup)
+                    ?? throw new JsonException("Startup.json deserialized to null.");
             }
             catch (Exception)
             {
                 //Smithbox.LogError<Startup>("Startup configuration failed to load, default configuration has been restored.", e);
 
+                // There is no logger yet, so it can't say so, but the unreadable file is kept as .bak before the
+                // defaults are saved over it (as CFG does with ConfigFiles.KeepUnreadable)
+                try
+                {
+                    File.Copy(startupFile, startupFile + ".bak", true);
+                }
+                catch
+                {
+                    // The defaults are still used; only the copy is missing
+                }
+
                 Current = new Startup();
-                Save();
+                TrySave();
             }
+        }
+    }
+
+    /// <summary>
+    /// Saves without throwing. This runs before there is a logger or window, and the defaults are already in
+    /// memory, so a folder that can't be written to shouldn't stop Smithbox from starting.
+    /// </summary>
+    public static void TrySave()
+    {
+        try
+        {
+            Save();
+        }
+        catch (Exception)
+        {
+            // Runs before there is a logger or window; the defaults are already in memory, so Smithbox still starts
         }
     }
     public static void Save()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var startupDir = Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        var startupDir = ProjectUtils.GetConfigurationFolder();
         var startupFile = Path.Combine(startupDir, "Startup.json");
 
         if (!Directory.Exists(startupDir))
@@ -74,7 +99,7 @@ public class Startup
 
         var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.Startup);
 
-        File.WriteAllText(startupFile, json);
+        StudioCore.Application.ConfigFiles.Write(startupFile, json);
     }
 
     #endregion

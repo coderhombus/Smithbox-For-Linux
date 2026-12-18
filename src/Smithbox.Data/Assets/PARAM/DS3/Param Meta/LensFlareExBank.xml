@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <lightDegRotX />
+    <lightDegRotY />
+    <colR />
+    <colG />
+    <colB />
+    <colA />
+    <lightDist />
+  </Field>
+</PARAMMETA>

@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Tools_Header_Tools",
+      "Text": "Tools"
+    },
+    {
+      "Key": "PROJECT_Tools_View_Project_Merge",
+      "Text": "Project Merge"
+    },
+    {
+      "Key": "PROJECT_Tools_Project_Merge",
+      "Text": "Merge Project"
+    },
+    {
+      "Key": "PROJECT_Tools_No_Selected_Project",
+      "Text": "No project is selected."
+    },
+    {
+      "Key": "PROJECT_Tools_No_Tools_Enabled",
+      "Text": "No tools are enabled. Enable them in the Tools menu."
+    },
+    {
+      "Key": "PROJECT_Tools_Project_Merge_Requires_Param_Editor",
+      "Text": "Merge Project needs the Param Editor, which isn't enabled for this project."
+    }
+  ]
+}

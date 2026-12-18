@@ -1,0 +1,141 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Properties_Header_Properties",
+      "Text": "Properties"
+    },
+    {
+      "Key": "MAT_Properties_Header_Properties_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Hint",
+      "Text": "Toggle field names between internal and community names.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "MAT_Properties_Object_Type",
+      "Text": "Object Type"
+    },
+    {
+      "Key": "MAT_Properties_Action_Duplicate_TT",
+      "Text": "Duplicate this entry."
+    },
+    {
+      "Key": "MAT_Properties_Action_Delete_TT",
+      "Text": "Delete this entry."
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Array_Type",
+      "Text": "Array Type: {0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Array_Length",
+      "Text": " (Length: {0})"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Value_Type",
+      "Text": "Value Type: {0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Value_Min_Max",
+      "Text": " (Min {0}, Max {1})"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_String_Type",
+      "Text": "String Type: {0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_String_Length",
+      "Text": " (Length: {0})"
+    },
+    {
+      "Key": "MAT_Properties_Derived_Key_TT",
+      "Text": "The Adler-32 hash of {0} (UTF-16), as in every vanilla MATBIN.\nIt updates when {0} is edited."
+    },
+    {
+      "Key": "MAT_Properties_Stale_Key_TT",
+      "Text": "This key doesn't match {0}, which gives {1}."
+    },
+    {
+      "Key": "MAT_Properties_Fix_Key",
+      "Text": "Fix"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Name",
+      "Text": "Copy Property Name"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Name_TT",
+      "Text": "Copy the name of the property to the clipboard."
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Type",
+      "Text": "Copy Property Type"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Type_TT",
+      "Text": "Copy the type of the property to the clipboard."
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Name",
+      "Text": "Copy Field Name"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Name_TT",
+      "Text": "Copy the name of this field to the clipboard."
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Description",
+      "Text": "Copy Field Description"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Description_TT",
+      "Text": "Copy the description of this field to the clipboard."
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Type",
+      "Text": "Copy Field Type"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Type_TT",
+      "Text": "Copy the type of this field to the clipboard."
+    },
+    
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_Hide",
+      "Text": "Hide Column"
+    },
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_Show",
+      "Text": "Show Column"
+    },
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_TT",
+      "Text": "Toggle the field type column.\n\nCurrent Mode:\n{0}"
+    },
+    {
+      "Key": "MAT_Properties_Header_Parameters",
+      "Text": "Parameters"
+    },
+    {
+      "Key": "MAT_Properties_Header_Parameters_TT",
+      "Text": "The material's fields and params. Its samplers (MATBIN) or textures (MTD) are in the Textures window."
+    },
+    {
+      "Key": "MAT_Properties_Header_Textures",
+      "Text": "Textures"
+    },
+    {
+      "Key": "MAT_Properties_Header_Textures_TT",
+      "Text": "The material's samplers (MATBIN) or textures (MTD), with a preview of each texture: the one loaded in a viewport, or else read from the project once the textures are scanned."
+    }
+  ]
+}

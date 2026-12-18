@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PARAMMETA XmlVersion="0">
+  <Self />
+  <Field>
+    <degRotX_0 />
+    <degRotY_0 />
+    <colR_0 />
+    <colG_0 />
+    <colB_0 />
+    <colA_0 />
+    <degRotX_1 />
+    <degRotY_1 />
+    <colR_1 />
+    <colG_1 />
+    <colB_1 />
+    <colA_1 />
+    <degRotX_2 />
+    <degRotY_2 />
+    <colR_2 />
+    <colG_2 />
+    <colB_2 />
+    <colA_2 />
+    <colR_u />
+    <colG_u />
+    <colB_u />
+    <colA_u />
+    <colR_d />
+    <colG_d />
+    <colB_d />
+    <colA_d />
+    <degRotX_s />
+    <degRotY_s />
+    <colR_s />
+    <colG_s />
+    <colB_s />
+    <colA_s />
+    <envDif_colR />
+    <envDif_colG />
+    <envDif_colB />
+    <envDif_colA />
+    <envSpc_colR />
+    <envSpc_colG />
+    <envSpc_colB />
+    <envSpc_colA />
+    <envDif />
+    <envSpc_0 />
+    <envSpc_1 />
+    <envSpc_2 />
+    <envSpc_3 />
+    <pad />
+  </Field>
+</PARAMMETA>

@@ -448,6 +448,13 @@ namespace SoulsFormats
             {
                 foreach (LayoutMember member in layout)
                 {
+                    // Speedtree: as Read, these members hold no data (BufferLayout.Size counts them as 0 bytes), so
+                    // nothing was read into the vertex for them and nothing is written
+                    if (member.SpecialModifier == -32768)
+                    {
+                        continue;
+                    }
+
                     if (member.Semantic == LayoutSemantic.Position)
                     {
                         if (member.Type == LayoutType.Float3)
@@ -588,7 +595,12 @@ namespace SoulsFormats
                     }
                     else if (member.Semantic == LayoutSemantic.UV)
                     {
-                        Vector3 uv = uvQueue.Dequeue() * uvFactor;
+                        // Float UVs are read unscaled, so they are written unscaled; only the integer types use the UV factor
+                        Vector3 uv = uvQueue.Dequeue();
+                        bool isFloat = member.Type == LayoutType.Float2 || member.Type == LayoutType.Float3 || member.Type == LayoutType.Float4;
+                        if (!isFloat)
+                            uv *= uvFactor;
+
                         if (member.Type == LayoutType.Float2)
                         {
                             bw.WriteSingle(uv.X);
@@ -603,7 +615,7 @@ namespace SoulsFormats
                             bw.WriteSingle(uv.X);
                             bw.WriteSingle(uv.Y);
 
-                            uv = uvQueue.Dequeue() * uvFactor;
+                            uv = uvQueue.Dequeue();
                             bw.WriteSingle(uv.X);
                             bw.WriteSingle(uv.Y);
                         }

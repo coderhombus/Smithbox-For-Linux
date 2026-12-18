@@ -1,0 +1,269 @@
+{
+  "Name": "HPEstusFlaskRecoveryParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "Host"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "Co-op Route Client"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "Invasion Route Client"
+      ]
+    },
+    {
+      "ID": 900,
+      "Entries": [
+        "Enemy Test"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "Flask of Crimson Tears\u002B1"
+      ]
+    },
+    {
+      "ID": 1002,
+      "Entries": [
+        "Flask of Crimson Tears\u002B2"
+      ]
+    },
+    {
+      "ID": 1003,
+      "Entries": [
+        "Flask of Crimson Tears\u002B3"
+      ]
+    },
+    {
+      "ID": 1004,
+      "Entries": [
+        "Flask of Crimson Tears\u002B4"
+      ]
+    },
+    {
+      "ID": 1005,
+      "Entries": [
+        "Flask of Crimson Tears\u002B5"
+      ]
+    },
+    {
+      "ID": 1006,
+      "Entries": [
+        "Flask of Crimson Tears\u002B6"
+      ]
+    },
+    {
+      "ID": 1007,
+      "Entries": [
+        "Flask of Crimson Tears\u002B7"
+      ]
+    },
+    {
+      "ID": 1008,
+      "Entries": [
+        "Flask of Crimson Tears\u002B8"
+      ]
+    },
+    {
+      "ID": 1009,
+      "Entries": [
+        "Flask of Crimson Tears\u002B9"
+      ]
+    },
+    {
+      "ID": 1010,
+      "Entries": [
+        "Flask of Crimson Tears\u002B10"
+      ]
+    },
+    {
+      "ID": 1011,
+      "Entries": [
+        "Flask of Crimson Tears\u002B11"
+      ]
+    },
+    {
+      "ID": 1012,
+      "Entries": [
+        "Flask of Crimson Tears\u002B12"
+      ]
+    },
+    {
+      "ID": 1013,
+      "Entries": [
+        "Flask of Crimson Tears\u002B13"
+      ]
+    },
+    {
+      "ID": 1014,
+      "Entries": [
+        "Flask of Crimson Tears\u002B14"
+      ]
+    },
+    {
+      "ID": 1015,
+      "Entries": [
+        "Flask of Crimson Tears\u002B15"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B1"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B2"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B3"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B4"
+      ]
+    },
+    {
+      "ID": 2005,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B5"
+      ]
+    },
+    {
+      "ID": 2006,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B6"
+      ]
+    },
+    {
+      "ID": 2007,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B7"
+      ]
+    },
+    {
+      "ID": 2008,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B8"
+      ]
+    },
+    {
+      "ID": 2009,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B9"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B10"
+      ]
+    },
+    {
+      "ID": 2011,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B11"
+      ]
+    },
+    {
+      "ID": 2012,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B12"
+      ]
+    },
+    {
+      "ID": 2013,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B13"
+      ]
+    },
+    {
+      "ID": 2014,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B14"
+      ]
+    },
+    {
+      "ID": 2015,
+      "Entries": [
+        "Host Only_Flask of Crimson Tears\u002B15"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "Fake Mad Dark Phantom Reward_Flask of Crimson Tears\u002B3"
+      ]
+    },
+    {
+      "ID": 10000,
+      "Entries": [
+        "Group Defeat Reward Lv0_Flask of Crimson Tears\u002B1"
+      ]
+    },
+    {
+      "ID": 10050,
+      "Entries": [
+        "Group Defeat Reward Lv0_Flask of Crimson Tears\u002B0"
+      ]
+    },
+    {
+      "ID": 10100,
+      "Entries": [
+        "Group Defeat Reward Lv1_Flask of Crimson Tears\u002B1"
+      ]
+    },
+    {
+      "ID": 10200,
+      "Entries": [
+        "Group Defeat Reward Lv2_Flask of Crimson Tears\u002B2"
+      ]
+    },
+    {
+      "ID": 10300,
+      "Entries": [
+        "Group Defeat Reward Lv3_Flask of Crimson Tears\u002B3"
+      ]
+    },
+    {
+      "ID": 10400,
+      "Entries": [
+        "Group Defeat Reward Lv4_Flask of Crimson Tears\u002B4"
+      ]
+    },
+    {
+      "ID": 10500,
+      "Entries": [
+        "Group Defeat Reward Lv5_Flask of Crimson Tears\u002B5"
+      ]
+    },
+    {
+      "ID": 10600,
+      "Entries": [
+        "Group Defeat Reward Lv6_Flask of Crimson Tears\u002B6"
+      ]
+    },
+    {
+      "ID": 100000,
+      "Entries": [
+        "Test ID"
+      ]
+    }
+  ]
+}

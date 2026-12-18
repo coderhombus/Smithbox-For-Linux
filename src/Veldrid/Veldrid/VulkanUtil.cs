@@ -10,12 +10,30 @@ namespace Veldrid
         private static Lazy<bool> s_isVulkanLoaded = new Lazy<bool>(TryLoadVulkan);
         private static readonly Lazy<string[]> s_instanceExtensions = new Lazy<string[]>(EnumerateInstanceExtensions);
 
+        /// <summary>
+        /// Builds the description of a lost device, set when the device is created.
+        /// </summary>
+        internal static Func<string> DeviceLostReport;
+
         [Conditional("DEBUG")]
         public static void CheckResult(VkResult result)
         {
+            CheckDeviceLost(result);
+
             if (result != VkResult.Success)
             {
                 throw new VeldridException("Unsuccessful VkResult: " + result);
+            }
+        }
+
+        /// <summary>
+        /// Unlike <see cref="CheckResult"/> this is in every build, as nothing can continue after a device is lost.
+        /// </summary>
+        public static void CheckDeviceLost(VkResult result)
+        {
+            if (result == VkResult.ErrorDeviceLost)
+            {
+                throw new VeldridException(DeviceLostReport?.Invoke() ?? "Unsuccessful VkResult: " + result);
             }
         }
 
@@ -135,7 +153,24 @@ namespace Veldrid
             barrier.subresourceRange.baseArrayLayer = baseArrayLayer;
             barrier.subresourceRange.layerCount = layerCount;
             
-            if ((oldLayout == VkImageLayout.Undefined || oldLayout == VkImageLayout.Preinitialized) && newLayout == VkImageLayout.TransferDstOptimal)
+            if (oldLayout == VkImageLayout.DepthStencilAttachmentOptimal
+                && newLayout is VkImageLayout.TransferSrcOptimal or VkImageLayout.TransferDstOptimal)
+            {
+                barrier.srcAccessMask = VkAccessFlags2.DepthStencilAttachmentWrite;
+                barrier.dstAccessMask = newLayout == VkImageLayout.TransferSrcOptimal
+                    ? VkAccessFlags2.TransferRead
+                    : VkAccessFlags2.TransferWrite;
+                barrier.srcStageMask = VkPipelineStageFlags2.EarlyFragmentTests | VkPipelineStageFlags2.LateFragmentTests;
+                barrier.dstStageMask = VkPipelineStageFlags2.Transfer;
+            }
+            else if (oldLayout == VkImageLayout.TransferSrcOptimal && newLayout == VkImageLayout.DepthStencilAttachmentOptimal)
+            {
+                barrier.srcAccessMask = VkAccessFlags2.TransferRead;
+                barrier.dstAccessMask = VkAccessFlags2.DepthStencilAttachmentRead | VkAccessFlags2.DepthStencilAttachmentWrite;
+                barrier.srcStageMask = VkPipelineStageFlags2.Transfer;
+                barrier.dstStageMask = VkPipelineStageFlags2.EarlyFragmentTests | VkPipelineStageFlags2.LateFragmentTests;
+            }
+            else if ((oldLayout == VkImageLayout.Undefined || oldLayout == VkImageLayout.Preinitialized) && newLayout == VkImageLayout.TransferDstOptimal)
             {
                 barrier.srcAccessMask = VkAccessFlags2.None;
                 barrier.dstAccessMask = VkAccessFlags2.TransferWrite;
@@ -281,7 +316,7 @@ namespace Veldrid
                 pImageMemoryBarriers = &barrier
             };
             
-            vkCmdPipelineBarrier2(cb, &dependencyInfo);
+            if (GraphicsDevice.UseKhr13) vkCmdPipelineBarrier2KHR(cb, &dependencyInfo); else vkCmdPipelineBarrier2(cb, &dependencyInfo);
         }
     }
 

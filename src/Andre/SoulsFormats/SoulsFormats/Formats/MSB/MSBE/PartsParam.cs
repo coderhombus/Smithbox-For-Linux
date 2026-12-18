@@ -204,7 +204,7 @@ namespace SoulsFormats
             /// <summary>
             /// Very speculative
             /// </summary>
-            public uint MapStudioLayer { get; set; }
+            public uint MapStudioLayer { get; set; } = 0xFFFFFFFF;
 
             /// <summary>
             /// Identifies the part in event scripts.
@@ -217,84 +217,93 @@ namespace SoulsFormats
             public byte isUsePartsDrawParamID { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// The PartsDrawParam row used when isUsePartsDrawParamID is set; -1 for none. The draw flags below fall back to it
+            /// when their override is off.
             /// </summary>
-            public ushort PartsDrawParamID { get; set; }
+            public int PartsDrawParamID { get; set; } = -1;
+
+            // The draw flags come in pairs: when the override byte is set the part uses the value byte, otherwise the
+            // PartsDrawParam row's field (CSMsbParts getters at 0x140CF0210..0x140CF08A0 in eldenring.exe).
 
             /// <summary>
-            /// Unknown.
+            /// If set, IsPointLightShadowSrc is used instead of the draw param's isPointLightShadowSrc.
             /// </summary>
-            public sbyte IsPointLightShadowSrc { get; set; }
+            public byte OverridePointLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether the part casts point light shadows, when OverridePointLightShadowSrc is set.
             /// </summary>
-            public byte UnkE0B { get; set; }
+            public byte IsPointLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// If set, IsDirLightShadowSrc is used instead of the draw param's isDirLightShadowSrc (default on).
             /// </summary>
-            public bool IsShadowSrc { get; set; }
+            public byte OverrideDirLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether the part casts the sun's shadow, when OverrideDirLightShadowSrc is set.
             /// </summary>
-            public byte IsStaticShadowSrc { get; set; }
+            public byte IsDirLightShadowSrc { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// If set, IsShadowDest is used instead of the draw param's isShadowDst (default on).
             /// </summary>
-            public byte IsCascade3ShadowSrc { get; set; }
+            public byte OverrideShadowDest { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether shadows fall on the part, when OverrideShadowDest is set.
             /// </summary>
-            public byte UnkE0F { get; set; }
+            public byte IsShadowDest { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown; not read by the game.
             /// </summary>
-            public byte UnkE10 { get; set; }
+            public byte UnkE12 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown; not read by the game.
             /// </summary>
-            public bool IsShadowDest { get; set; }
+            public byte UnkE13 { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// If set, IsShadowOnly is used instead of the draw param's isShadowOnly.
             /// </summary>
-            public bool IsShadowOnly { get; set; }
+            public byte OverrideShadowOnly { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether the part is drawn only into shadows, when OverrideShadowOnly is set.
             /// </summary>
-            public bool DrawByReflectCam { get; set; }
+            public byte IsShadowOnly { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// If set, DrawByReflectCam is used instead of the draw param's drawByReflectCam.
             /// </summary>
-            public bool DrawOnlyReflectCam { get; set; }
+            public byte OverrideDrawByReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether the part is drawn by the reflection camera, when OverrideDrawByReflectCam is set.
             /// </summary>
-            public byte EnableOnAboveShadow { get; set; }
+            public byte DrawByReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// If set, DrawOnlyReflectCam is used instead of the draw param's drawOnlyReflectCam.
             /// </summary>
-            public bool DisablePointLightEffect { get; set; }
+            public byte OverrideDrawOnlyReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Whether the part is drawn only by the reflection camera, when OverrideDrawOnlyReflectCam is set.
             /// </summary>
-            public byte UnkE17 { get; set; }
+            public byte DrawOnlyReflectCam { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown; not read by the game.
             /// </summary>
-            public int UnkE18 { get; set; }
+            public byte UnkE1A { get; set; }
+
+            /// <summary>
+            /// Unknown; not read by the game.
+            /// </summary>
+            public byte UnkE1B { get; set; }
 
             /// <summary>
             /// Allows multiple parts to be identified by the same entity ID.
@@ -302,12 +311,13 @@ namespace SoulsFormats
             public uint[] EntityGroupIDs { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. -1 when unused. For an asset it is copied into its geometry instance info (CSWorldGeomInfo +148h,
+            /// under a condition) and into the grass setup (+7Ch); no further reader was found statically.
             /// </summary>
             public short UnkE3C { get; set; }
 
             /// <summary>
-            /// Unknown.
+            /// Unknown. Becomes a render flag of the part (byte 2 bit 0 of its draw flags).
             /// </summary>
             public byte UnkE3E { get; set; }
 
@@ -473,22 +483,23 @@ namespace SoulsFormats
                 br.AssertByte(0);
                 br.AssertByte(0);
                 br.AssertByte(0); // Former lantern ID
-                PartsDrawParamID = br.ReadUInt16();
-                IsPointLightShadowSrc = br.ReadSByte(); // Seems to be 0 or -1
-                UnkE0B = br.ReadByte();
-                IsShadowSrc = br.ReadBoolean();
-                IsStaticShadowSrc = br.ReadByte();
-                IsCascade3ShadowSrc = br.ReadByte();
-                UnkE0F = br.ReadByte();
-                UnkE10 = br.ReadByte();
-                IsShadowDest = br.ReadBoolean();
-                IsShadowOnly = br.ReadBoolean(); // Seems to always be 0
-                DrawByReflectCam = br.ReadBoolean();
-                DrawOnlyReflectCam = br.ReadBoolean();
-                EnableOnAboveShadow = br.ReadByte();
-                DisablePointLightEffect = br.ReadBoolean();
-                UnkE17 = br.ReadByte();
-                UnkE18 = br.ReadInt32();
+                PartsDrawParamID = br.ReadInt32();
+                OverridePointLightShadowSrc = br.ReadByte();
+                IsPointLightShadowSrc = br.ReadByte();
+                OverrideDirLightShadowSrc = br.ReadByte();
+                IsDirLightShadowSrc = br.ReadByte();
+                OverrideShadowDest = br.ReadByte();
+                IsShadowDest = br.ReadByte();
+                UnkE12 = br.ReadByte();
+                UnkE13 = br.ReadByte();
+                OverrideShadowOnly = br.ReadByte();
+                IsShadowOnly = br.ReadByte();
+                OverrideDrawByReflectCam = br.ReadByte();
+                DrawByReflectCam = br.ReadByte();
+                OverrideDrawOnlyReflectCam = br.ReadByte();
+                DrawOnlyReflectCam = br.ReadByte();
+                UnkE1A = br.ReadByte();
+                UnkE1B = br.ReadByte();
                 EntityGroupIDs = br.ReadUInt32s(8);
                 UnkE3C = br.ReadInt16();
                 UnkE3E = br.ReadByte();
@@ -666,22 +677,23 @@ namespace SoulsFormats
                 bw.WriteByte(0);
                 bw.WriteByte(0);
                 bw.WriteByte(0);
-                bw.WriteUInt16(PartsDrawParamID);
-                bw.WriteSByte(IsPointLightShadowSrc);
-                bw.WriteByte(UnkE0B);
-                bw.WriteBoolean(IsShadowSrc);
-                bw.WriteByte(IsStaticShadowSrc);
-                bw.WriteByte(IsCascade3ShadowSrc);
-                bw.WriteByte(UnkE0F);
-                bw.WriteByte(UnkE10);
-                bw.WriteBoolean(IsShadowDest);
-                bw.WriteBoolean(IsShadowOnly);
-                bw.WriteBoolean(DrawByReflectCam);
-                bw.WriteBoolean(DrawOnlyReflectCam);
-                bw.WriteByte(EnableOnAboveShadow);
-                bw.WriteBoolean(DisablePointLightEffect);
-                bw.WriteByte(UnkE17);
-                bw.WriteInt32(UnkE18);
+                bw.WriteInt32(PartsDrawParamID);
+                bw.WriteByte(OverridePointLightShadowSrc);
+                bw.WriteByte(IsPointLightShadowSrc);
+                bw.WriteByte(OverrideDirLightShadowSrc);
+                bw.WriteByte(IsDirLightShadowSrc);
+                bw.WriteByte(OverrideShadowDest);
+                bw.WriteByte(IsShadowDest);
+                bw.WriteByte(UnkE12);
+                bw.WriteByte(UnkE13);
+                bw.WriteByte(OverrideShadowOnly);
+                bw.WriteByte(IsShadowOnly);
+                bw.WriteByte(OverrideDrawByReflectCam);
+                bw.WriteByte(DrawByReflectCam);
+                bw.WriteByte(OverrideDrawOnlyReflectCam);
+                bw.WriteByte(DrawOnlyReflectCam);
+                bw.WriteByte(UnkE1A);
+                bw.WriteByte(UnkE1B);
                 bw.WriteUInt32s(EntityGroupIDs);
                 bw.WriteInt16(UnkE3C);
                 bw.WriteByte(UnkE3E);
@@ -738,34 +750,54 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Unknown.
+            /// The part's display and draw groups, with an alternate set of each the loader can swap or merge in.
+            /// Layout from MsbResCap loading in eldenring.exe (0x140CF9B62): for MapPiece, Enemy, Collision and Asset parts.
             /// </summary>
             public class DisplayDataStruct
             {
                 /// <summary>
-                /// Unknown.
+                /// Groups this part shows when it is the collision the player stands on (collisions), or the groups it
+                /// belongs to for display.
                 /// </summary>
                 public uint[] DisplayGroups { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Display groups that replace or are merged into DisplayGroups when UseAltGroups is set.
+                /// </summary>
+                public uint[] AltDisplayGroups { get; set; }
+
+                /// <summary>
+                /// When merging, the DisplayGroups bits set here are kept; the rest come from AltDisplayGroups.
+                /// </summary>
+                public uint[] AltDisplayGroupsMask { get; set; }
+
+                /// <summary>
+                /// Draw groups the part belongs to: it is drawn while any of them is shown. A collision is always also
+                /// in its own display groups.
                 /// </summary>
                 public uint[] DrawGroups { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Draw groups merged into DrawGroups when UseAltGroups is set.
                 /// </summary>
-                public uint[] CollisionMask { get; set; }
+                public uint[] AltDrawGroups { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// When merging, the DrawGroups bits set here are kept; the rest come from AltDrawGroups.
                 /// </summary>
-                public byte Condition1 { get; set; }
+                public uint[] AltDrawGroupsMask { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// If set, the alternate groups are never merged in, only swapped in whole (see UseAltGroups).
                 /// </summary>
-                public byte Condition2 { get; set; }
+                public byte NoAltGroupMerge { get; set; }
+
+                /// <summary>
+                /// Enables the alternate groups. On load, when a GameMan state byte (+B71h) is 1 the display groups are
+                /// replaced by AltDisplayGroups; otherwise, unless that byte is -1 or NoAltGroupMerge is set, both sets
+                /// are merged in through their masks.
+                /// </summary>
+                public byte UseAltGroups { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -788,19 +820,16 @@ namespace SoulsFormats
                 public short UnkC6 { get; set; }
 
                 /// <summary>
-                /// Creates an UnkStruct1 with default values.
+                /// Creates a DisplayDataStruct with default values.
                 /// </summary>
                 public DisplayDataStruct()
                 {
                     DisplayGroups = new uint[8];
+                    AltDisplayGroups = new uint[8];
+                    AltDisplayGroupsMask = new uint[8];
                     DrawGroups = new uint[8];
-                    CollisionMask = new uint[32];
-                    Condition1 = 0;
-                    Condition2 = 0;
-                    UnkC2 = 0;
-                    UnkC3 = 0;
-                    UnkC4 = 0;
-                    UnkC6 = 0;
+                    AltDrawGroups = new uint[8];
+                    AltDrawGroupsMask = new uint[8];
                 }
 
                 /// <summary>
@@ -808,20 +837,26 @@ namespace SoulsFormats
                 /// </summary>
                 public DisplayDataStruct DeepCopy()
                 {
-                    var unk1 = (DisplayDataStruct)MemberwiseClone();
-                    unk1.DisplayGroups = (uint[])DisplayGroups.Clone();
-                    unk1.DrawGroups = (uint[])DrawGroups.Clone();
-                    unk1.CollisionMask = (uint[])CollisionMask.Clone();
-                    return unk1;
+                    var copy = (DisplayDataStruct)MemberwiseClone();
+                    copy.DisplayGroups = (uint[])DisplayGroups.Clone();
+                    copy.AltDisplayGroups = (uint[])AltDisplayGroups.Clone();
+                    copy.AltDisplayGroupsMask = (uint[])AltDisplayGroupsMask.Clone();
+                    copy.DrawGroups = (uint[])DrawGroups.Clone();
+                    copy.AltDrawGroups = (uint[])AltDrawGroups.Clone();
+                    copy.AltDrawGroupsMask = (uint[])AltDrawGroupsMask.Clone();
+                    return copy;
                 }
 
                 internal DisplayDataStruct(BinaryReaderEx br)
                 {
                     DisplayGroups = br.ReadUInt32s(8);
+                    AltDisplayGroups = br.ReadUInt32s(8);
+                    AltDisplayGroupsMask = br.ReadUInt32s(8);
                     DrawGroups = br.ReadUInt32s(8);
-                    CollisionMask = br.ReadUInt32s(32);
-                    Condition1 = br.ReadByte();
-                    Condition2 = br.ReadByte();
+                    AltDrawGroups = br.ReadUInt32s(8);
+                    AltDrawGroupsMask = br.ReadUInt32s(8);
+                    NoAltGroupMerge = br.ReadByte();
+                    UseAltGroups = br.ReadByte();
                     UnkC2 = br.ReadByte();
                     UnkC3 = br.ReadByte();
                     UnkC4 = br.ReadInt16(); // Always -1 in retail
@@ -832,10 +867,13 @@ namespace SoulsFormats
                 internal void Write(BinaryWriterEx bw)
                 {
                     bw.WriteUInt32s(DisplayGroups);
+                    bw.WriteUInt32s(AltDisplayGroups);
+                    bw.WriteUInt32s(AltDisplayGroupsMask);
                     bw.WriteUInt32s(DrawGroups);
-                    bw.WriteUInt32s(CollisionMask);
-                    bw.WriteByte(Condition1);
-                    bw.WriteByte(Condition2);
+                    bw.WriteUInt32s(AltDrawGroups);
+                    bw.WriteUInt32s(AltDrawGroupsMask);
+                    bw.WriteByte(NoAltGroupMerge);
+                    bw.WriteByte(UseAltGroups);
                     bw.WriteByte(UnkC2);
                     bw.WriteByte(UnkC3);
                     bw.WriteInt16(UnkC4);
@@ -850,7 +888,8 @@ namespace SoulsFormats
             public class DisplayGroupStruct
             {
                 /// <summary>
-                /// Unknown.
+                /// A group bit added to DispGroups when the game reads the struct as a mask; negative for none. On a collision,
+                /// its own group. The game also reads it as separate bytes 0, 1 and 2 elsewhere.
                 /// </summary>
                 public int Condition { get; set; }
 
@@ -874,6 +913,8 @@ namespace SoulsFormats
                 /// </summary>
                 public DisplayGroupStruct()
                 {
+                    // No group: the game reads Condition as a group bit only when it isn't negative, so 0 would be group 0
+                    Condition = -1;
                     DispGroups = new uint[8];
                 }
 
@@ -1123,12 +1164,12 @@ namespace SoulsFormats
                 public int GrassParamId5 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Returned (signed) by virtual #1 of CSGrassMapPart_Geom / _Map. -1 in retail, 0 on two map pieces.
                 /// </summary>
                 public short GrassConfigStruct_Unk18 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Returned (signed) by virtual #2 of CSGrassMapPart_Geom / _Map. -1 in retail, 0 on two map pieces.
                 /// </summary>
                 public short GrassConfigStruct_Unk1a { get; set; }
 
@@ -1178,9 +1219,10 @@ namespace SoulsFormats
             public class UnkStruct8
             {
                 /// <summary>
-                /// Unknown.
+                /// Unknown. 0 or 1; the game reads it as a byte. For an asset, non-zero skips the setup that uses the
+                /// asset geometry param's autoBreakAnimDistance (break animation when the player comes close).
                 /// </summary>
-                public int UnkStruct8_Unk00 { get; set; }
+                public byte UnkStruct8_Unk00 { get; set; }
 
                 /// <summary>
                 /// Creates an UnkStruct7 with default values.
@@ -1197,7 +1239,10 @@ namespace SoulsFormats
 
                 internal UnkStruct8(BinaryReaderEx br)
                 {
-                    UnkStruct8_Unk00 = br.AssertInt32([0, 1]);
+                    UnkStruct8_Unk00 = br.ReadByte();
+                    br.AssertByte(0);
+                    br.AssertByte(0);
+                    br.AssertByte(0);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1209,7 +1254,10 @@ namespace SoulsFormats
 
                 internal void Write(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkStruct8_Unk00);
+                    bw.WriteByte(UnkStruct8_Unk00);
+                    bw.WriteByte(0);
+                    bw.WriteByte(0);
+                    bw.WriteByte(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1226,9 +1274,31 @@ namespace SoulsFormats
             public class UnkStruct9
             {
                 /// <summary>
-                /// Unknown.
+                /// Unknown. The game reads it as a byte and compares it to 1, 2 and 3. In the draw setup, 1 or 2 sets bit 6
+                /// and 2 also bit 7 of byte 1 of the part's render flags (copied into CS::CSGeomModelIns +150h and on into
+                /// the renderer). 0 on most parts; 1, 2 (and 3 on five map pieces) in retail.
                 /// </summary>
-                public int UnkStruct9_Unk00 { get; set; }
+                public byte UnkStruct9_Unk00 { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte UnkStruct9_Unk01 { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte UnkStruct9_Unk02 { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte UnkStruct9_Unk03 { get; set; }
+
+                /// <summary>
+                /// Unknown. Read by the MSB loader.
+                /// </summary>
+                public int UnkStruct9_Unk04 { get; set; }
 
                 /// <summary>
                 /// Creates an UnkStruct7 with default values.
@@ -1245,8 +1315,11 @@ namespace SoulsFormats
 
                 internal UnkStruct9(BinaryReaderEx br)
                 {
-                    UnkStruct9_Unk00 = br.ReadInt32();
-                    br.AssertInt32(0);
+                    UnkStruct9_Unk00 = br.ReadByte();
+                    UnkStruct9_Unk01 = br.ReadByte();
+                    UnkStruct9_Unk02 = br.ReadByte();
+                    UnkStruct9_Unk03 = br.ReadByte();
+                    UnkStruct9_Unk04 = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                     br.AssertInt32(0);
@@ -1257,8 +1330,11 @@ namespace SoulsFormats
 
                 internal void Write(BinaryWriterEx bw)
                 {
-                    bw.WriteInt32(UnkStruct9_Unk00);
-                    bw.WriteInt32(0);
+                    bw.WriteByte(UnkStruct9_Unk00);
+                    bw.WriteByte(UnkStruct9_Unk01);
+                    bw.WriteByte(UnkStruct9_Unk02);
+                    bw.WriteByte(UnkStruct9_Unk03);
+                    bw.WriteInt32(UnkStruct9_Unk04);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
@@ -1274,22 +1350,41 @@ namespace SoulsFormats
             public class TileLoadConfig
             {
                 /// <summary>
-                /// Unknown.
+                /// The map the part comes from (on LOD tiles, the detailed tile it was copied from), as four bytes
+                /// (block, ..., area); the game uses it to find that map's data.
                 /// </summary>
                 public byte[] MapID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Number of characters at the start of the part's name that the game skips to get its plain name: 13 for
+                /// parts named "mAA_BB_CC_DD-" + name (open-world tiles), else 0.
                 /// </summary>
-                public int TileLoadConfig_Unk04 { get; set; }
+                public byte NamePrefixLength { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte TileLoadConfig_Unk05 { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte TileLoadConfig_Unk06 { get; set; }
+
+                /// <summary>
+                /// Unknown; not read by the game.
+                /// </summary>
+                public byte TileLoadConfig_Unk07 { get; set; }
+
+                /// <summary>
+                /// Unknown. Used as an index into the collision instances (CS::HitIns) of the map in MapID; -1 for none,
+                /// which sets a flag on the part's geometry. -1 or 0 to 9 in retail, always less than the source tile's
+                /// collision count where that tile has an MSB.
                 /// </summary>
                 public int TileLoadConfig_Unk0C { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. 0 in retail except three parts (1).
                 /// </summary>
                 public int TileLoadConfig_Unk10 { get; set; }
 
@@ -1319,7 +1414,10 @@ namespace SoulsFormats
                 internal TileLoadConfig(BinaryReaderEx br)
                 {
                     MapID = br.ReadBytes(4);
-                    TileLoadConfig_Unk04 = br.ReadInt32();
+                    NamePrefixLength = br.ReadByte();
+                    TileLoadConfig_Unk05 = br.ReadByte();
+                    TileLoadConfig_Unk06 = br.ReadByte();
+                    TileLoadConfig_Unk07 = br.ReadByte();
                     br.AssertInt32(0);
                     TileLoadConfig_Unk0C = br.ReadInt32();
                     TileLoadConfig_Unk10 = br.AssertInt32([0, 1]);
@@ -1331,7 +1429,10 @@ namespace SoulsFormats
                 internal void Write(BinaryWriterEx bw)
                 {
                     bw.WriteBytes(MapID);
-                    bw.WriteInt32(TileLoadConfig_Unk04);
+                    bw.WriteByte(NamePrefixLength);
+                    bw.WriteByte(TileLoadConfig_Unk05);
+                    bw.WriteByte(TileLoadConfig_Unk06);
+                    bw.WriteByte(TileLoadConfig_Unk07);
                     bw.WriteInt32(0);
                     bw.WriteInt32(TileLoadConfig_Unk0C);
                     bw.WriteInt32(TileLoadConfig_Unk10);
@@ -1352,7 +1453,8 @@ namespace SoulsFormats
                 public int UnkStruct11_Unk00 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. For an asset, non-zero adds its instance to a list of the geometry manager (+428h); the value
+                /// is also copied into the geometry instance info (+74h).
                 /// </summary>
                 public int UnkStruct11_Unk04 { get; set; }
 
@@ -1413,37 +1515,37 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GrassConfigStruct GrassConfigStruct { get; set; }
+                public new GrassConfigStruct GrassConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct9 UnkStruct9 { get; set; }
+                public new UnkStruct9 UnkStruct9 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct11 UnkStruct11 { get; set; }
+                public new UnkStruct11 UnkStruct11 { get; set; }
 
                 /// <summary>
                 /// Creates a MapPiece with default values.
@@ -1520,22 +1622,22 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// An ID in NPCThinkParam that determines the enemy's AI characteristics.
@@ -1551,6 +1653,11 @@ namespace SoulsFormats
                 /// Talk ID
                 /// </summary>
                 public int TalkID { get; set; }
+
+                /// <summary>
+                /// Unknown. Always 0 in retail; read by the game (getter 0x140CF17C0).
+                /// </summary>
+                public byte UnkT14 { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -1587,9 +1694,25 @@ namespace SoulsFormats
                 public int UnkT24 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Hour of the in-game clock the enemy starts appearing at. When the four ActivateTime values are all 0, the
+                /// times of its ChrActivateConditionParam row are used instead (e.g. 20:00-05:00 for night-only enemies).
                 /// </summary>
-                public int UnkT28 { get; set; }
+                public byte ActivateTimeStartHour { get; set; }
+
+                /// <summary>
+                /// Minute of the in-game clock the enemy starts appearing at.
+                /// </summary>
+                public byte ActivateTimeStartMinute { get; set; }
+
+                /// <summary>
+                /// Hour of the in-game clock the enemy stops appearing at.
+                /// </summary>
+                public byte ActivateTimeEndHour { get; set; }
+
+                /// <summary>
+                /// Minute of the in-game clock the enemy stops appearing at.
+                /// </summary>
+                public byte ActivateTimeEndMinute { get; set; }
 
                 /// <summary>
                 /// ID in ChrActivateConditionParam that affects enemy appearance conditions.
@@ -1657,7 +1780,7 @@ namespace SoulsFormats
                     ThinkParamID = br.ReadInt32();
                     NPCParamID = br.ReadInt32();
                     TalkID = br.ReadInt32();
-                    br.AssertByte(0);
+                    UnkT14 = br.ReadByte();
                     UnkT15 = br.ReadBoolean();
                     PlatoonID = br.ReadInt16();
                     CharaInitID = br.ReadInt32();
@@ -1665,7 +1788,10 @@ namespace SoulsFormats
                     WalkRouteIndex = br.ReadInt16();
                     br.AssertInt16(0);
                     UnkT24 = br.ReadInt32();
-                    UnkT28 = br.ReadInt32();
+                    ActivateTimeStartHour = br.ReadByte();
+                    ActivateTimeStartMinute = br.ReadByte();
+                    ActivateTimeEndHour = br.ReadByte();
+                    ActivateTimeEndMinute = br.ReadByte();
                     ChrActivateCondParamID = br.ReadInt32();
                     br.AssertInt32(0);
                     UnkT34 = br.ReadInt32();
@@ -1700,7 +1826,7 @@ namespace SoulsFormats
                     bw.WriteInt32(ThinkParamID);
                     bw.WriteInt32(NPCParamID);
                     bw.WriteInt32(TalkID);
-                    bw.WriteByte(0);
+                    bw.WriteByte(UnkT14);
                     bw.WriteBoolean(UnkT15);
                     bw.WriteInt16(PlatoonID);
                     bw.WriteInt32(CharaInitID);
@@ -1708,7 +1834,10 @@ namespace SoulsFormats
                     bw.WriteInt16(WalkRouteIndex);
                     bw.WriteInt16(0);
                     bw.WriteInt32(UnkT24);
-                    bw.WriteInt32(UnkT28);
+                    bw.WriteByte(ActivateTimeStartHour);
+                    bw.WriteByte(ActivateTimeStartMinute);
+                    bw.WriteByte(ActivateTimeEndHour);
+                    bw.WriteByte(ActivateTimeEndMinute);
                     bw.WriteInt32(ChrActivateCondParamID);
                     bw.WriteInt32(0);
                     bw.WriteInt32(UnkT34);
@@ -1785,17 +1914,17 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -1866,37 +1995,37 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayGroupStruct DisplayGroupStruct { get; set; }
+                public new DisplayGroupStruct DisplayGroupStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public SceneGparamConfigStruct SceneGparamConfigStruct { get; set; }
+                public new SceneGparamConfigStruct SceneGparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct11 UnkStruct11 { get; set; }
+                public new UnkStruct11 UnkStruct11 { get; set; }
 
                 /// <summary>
                 /// Sets collision behavior. Fall collision, death collision, enemy-only collision, etc.
@@ -1909,14 +2038,16 @@ namespace SoulsFormats
                 public byte UnkT01 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Sound space of a character standing on this collision: 0 outdoor, 1 half indoor, 2 fully indoor
+                /// (Wwise states Outdoor, IndoorHalf, IndoorAll of OutdoorIndoor, OutdoorIndoorForEnv and
+                /// OutdoorIndoorForRain). 255 keeps the default.
                 /// </summary>
-                public byte UnkT02 { get; set; }
+                public byte OutdoorIndoorType { get; set; } = 255;
 
                 /// <summary>
-                /// Unknown.
+                /// Wwise state of EasyOcclusionID ("_N") while a character stands on this collision. 0 or 1 in retail.
                 /// </summary>
-                public bool UnkT03 { get; set; }
+                public byte EasyOcclusionID { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -1924,14 +2055,16 @@ namespace SoulsFormats
                 public float UnkT04 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// MapGridCreateHeightDetailLimitInfo row used while a character stands on this collision; 0 or less
+                /// uses the map's own row.
                 /// </summary>
-                public int UnkT06 { get; set; }
+                public int MapGridCreateHeightDetailLimitInfoID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Overrides MapDefaultInfoParam PlayerLigntScale (the player light intensity) while a character stands
+                /// on this collision; negative keeps the map's value. -1 in retail, 0 on 12 collisions.
                 /// </summary>
-                public float UnkT14 { get; set; }
+                public float PlayerLightScale { get; set; } = -1;
 
                 /// <summary>
                 /// ID of location text to display when stepping onto this collision.
@@ -1939,12 +2072,15 @@ namespace SoulsFormats
                 public int LocationTextID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. A second place-name text ID read with LocationTextID when a character steps onto this
+                /// collision; -1 falls back to the absolute value of LocationTextID. In retail it is -1, LocationTextID,
+                /// or its absolute value.
                 /// </summary>
                 public int UnkT1C { get; set; }
 
                 /// <summary>
-                /// Used to determine invasion eligibility.
+                /// Used to determine invasion eligibility. Read for parts param version 0x33 and later; older versions
+                /// read LegacyPlayRegionID instead.
                 /// </summary>
                 public int PlayRegionID { get; set; }
 
@@ -1969,14 +2105,27 @@ namespace SoulsFormats
                 public byte UnkT34 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Overrides the gparam set by the collision with this sub-ID
+                /// mXX_XX_AABB
+                /// This value replaces BB in the gparam file lookup
                 /// </summary>
-                public byte UnkT35 { get; set; }
+                public byte GparamOverride { get; set; }    
 
                 /// <summary>
                 /// Disable being able to summon/ride Torrent.
                 /// </summary>
                 public bool DisableTorrent { get; set; }
+
+                /// <summary>
+                /// Unknown. Always 0 in retail; read by the game (an asset's AssetStruct1_Unk0C falls back to it).
+                /// </summary>
+                public byte UnkT37 { get; set; }
+
+                /// <summary>
+                /// The play region ID for parts param versions below 0x33; newer versions read PlayRegionID. Always -1
+                /// in retail (every retail MSB is version 0x33 or later). An asset's AssetStruct1_Unk10 falls back to it.
+                /// </summary>
+                public int LegacyPlayRegionID { get; set; } = -1;
 
                 /// <summary>
                 /// Unknown.
@@ -1999,14 +2148,24 @@ namespace SoulsFormats
                 public uint EnableFastTravelEventFlagID { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. 0, 1 or 2 in retail (only in m21, m25 and m39). Copied to the character standing on the
+                /// collision; 1 adds and 2 subtracts an offset in a per-frame comparison of a float against a threshold
+                /// (1406D7E90).
                 /// </summary>
-                public short UnkT4C { get; set; }
+                public byte UnkT4C { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Overrides MapDefaultInfoParam IsEnableTimezonnePlayerLigntScale while a character stands on this
+                /// collision: 1 enables, 2 disables the time-of-day change of the player light; 0 keeps the map's value.
+                /// Always 0 in retail.
                 /// </summary>
-                public short UnkT4E { get; set; }
+                public byte TimezonePlayerLightScaleOverride { get; set; }
+
+                /// <summary>
+                /// Overrides MapDefaultInfoParam OpenChrActivateThreshold while a character stands on this collision;
+                /// negative keeps the map's value. -1 in retail, 0 on 12 collisions.
+                /// </summary>
+                public short OpenChrActivateThreshold { get; set; } = -1;
 
                 /// <summary>
                 /// Creates a Collision with default values.
@@ -2040,13 +2199,13 @@ namespace SoulsFormats
                 {
                     HitFilterID = br.ReadByte();
                     UnkT01 = br.ReadByte();
-                    UnkT02 = br.ReadByte();
-                    UnkT03 = br.ReadBoolean();
+                    OutdoorIndoorType = br.ReadByte();
+                    EasyOcclusionID = br.ReadByte();
                     UnkT04 = br.ReadSingle();
-                    UnkT06 = br.ReadInt32();
+                    MapGridCreateHeightDetailLimitInfoID = br.ReadInt32();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
-                    UnkT14 = br.ReadSingle();
+                    PlayerLightScale = br.ReadSingle();
                     LocationTextID = br.ReadInt32();
                     UnkT1C = br.ReadInt32();
                     PlayRegionID = br.ReadInt32();
@@ -2056,17 +2215,18 @@ namespace SoulsFormats
                     br.AssertInt32(-1);
                     UnkT30 = br.ReadInt32();
                     UnkT34 = br.ReadByte();
-                    UnkT35 = br.ReadByte();
+                    GparamOverride = br.ReadByte();
                     DisableTorrent = br.ReadBoolean();
-                    br.AssertByte(0);
-                    br.AssertInt32(-1);
+                    UnkT37 = br.ReadByte();
+                    LegacyPlayRegionID = br.ReadInt32();
                     UnkT3C = br.ReadInt16();
                     UnkT3E = br.ReadInt16();
                     UnkT40 = br.ReadSingle();
                     br.AssertInt32(0);
                     EnableFastTravelEventFlagID = br.ReadUInt32();
-                    UnkT4C = br.AssertInt16([0, 1, 2]);
-                    UnkT4E = br.ReadInt16();
+                    UnkT4C = br.ReadByte();
+                    TimezonePlayerLightScaleOverride = br.ReadByte();
+                    OpenChrActivateThreshold = br.ReadInt16();
                 }
 
                 private protected override void ReadUnk1(BinaryReaderEx br) => DisplayDataStruct = new DisplayDataStruct(br);
@@ -2081,13 +2241,13 @@ namespace SoulsFormats
                 {
                     bw.WriteByte((byte)HitFilterID);
                     bw.WriteByte(UnkT01);
-                    bw.WriteByte(UnkT02);
-                    bw.WriteBoolean(UnkT03);
+                    bw.WriteByte(OutdoorIndoorType);
+                    bw.WriteByte(EasyOcclusionID);
                     bw.WriteSingle(UnkT04);
-                    bw.WriteInt32(UnkT06);
+                    bw.WriteInt32(MapGridCreateHeightDetailLimitInfoID);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
-                    bw.WriteSingle(UnkT14);
+                    bw.WriteSingle(PlayerLightScale);
                     bw.WriteInt32(LocationTextID);
                     bw.WriteInt32(UnkT1C);
                     bw.WriteInt32(PlayRegionID);
@@ -2097,17 +2257,18 @@ namespace SoulsFormats
                     bw.WriteInt32(-1);
                     bw.WriteInt32(UnkT30);
                     bw.WriteByte(UnkT34);
-                    bw.WriteByte(UnkT35);
+                    bw.WriteByte(GparamOverride);
                     bw.WriteBoolean(DisableTorrent);
-                    bw.WriteByte(0);
-                    bw.WriteInt32(-1);
+                    bw.WriteByte(UnkT37);
+                    bw.WriteInt32(LegacyPlayRegionID);
                     bw.WriteInt16(UnkT3C);
                     bw.WriteInt16(UnkT3E);
                     bw.WriteSingle(UnkT40);
                     bw.WriteInt32(0);
                     bw.WriteUInt32(EnableFastTravelEventFlagID);
-                    bw.WriteInt16(UnkT4C);
-                    bw.WriteInt16(UnkT4E);
+                    bw.WriteByte(UnkT4C);
+                    bw.WriteByte(TimezonePlayerLightScaleOverride);
+                    bw.WriteInt16(OpenChrActivateThreshold);
                 }
 
                 private protected override void WriteUnk1(BinaryWriterEx bw) => DisplayDataStruct.Write(bw);
@@ -2138,22 +2299,22 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2251,27 +2412,27 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayGroupStruct DisplayGroupStruct { get; set; }
+                public new DisplayGroupStruct DisplayGroupStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct11 UnkStruct11 { get; set; }
+                public new UnkStruct11 UnkStruct11 { get; set; }
 
                 /// <summary>
                 /// The collision part to attach to.
@@ -2398,54 +2559,69 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayDataStruct DisplayDataStruct { get; set; }
+                public new DisplayDataStruct DisplayDataStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public DisplayGroupStruct DisplayGroupStruct { get; set; }
+                public new DisplayGroupStruct DisplayGroupStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GparamConfigStruct GparamConfigStruct { get; set; }
+                public new GparamConfigStruct GparamConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public GrassConfigStruct GrassConfigStruct { get; set; }
+                public new GrassConfigStruct GrassConfigStruct { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct8 UnkStruct8 { get; set; }
+                public new UnkStruct8 UnkStruct8 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct9 UnkStruct9 { get; set; }
+                public new UnkStruct9 UnkStruct9 { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public TileLoadConfig TileLoadConfig { get; set; }
+                public new TileLoadConfig TileLoadConfig { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public UnkStruct11 UnkStruct11 { get; set; }
+                public new UnkStruct11 UnkStruct11 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown; not read by the game.
                 /// </summary>
-                public short UnkT00 { get; set; }
+                public byte UnkT00 { get; set; }
+
                 /// <summary>
-                /// Unknown.
+                /// Overrides the asset geometry param's collisionType: 11 to 16 use that type, 0 uses the param's,
+                /// anything else gives 0 (default). 12 on one retail asset, 0 elsewhere.
+                /// </summary>
+                public byte CollisionTypeOverride { get; set; }
+
+                /// <summary>
+                /// Unknown. The game reads the low byte as a flag: when set, the asset's instance gets a small helper
+                /// struct (+4F0h) and joins a list of the geometry manager (+580h). 1 on one retail asset.
                 /// </summary>
                 public short UnkT02 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. Always 0 in retail. The game treats it as a pointer to a linked list of entries (type at +0Ch,
+                /// next at +20h) and looks for type 4.
+                /// </summary>
+                public long UnkT08 { get; set; }
+
+                /// <summary>
+                /// Unknown. A condition on a flag the caller passes (from a virtual of the owning object): 0 always,
+                /// 1 only when it is set, 2 only when it is not, 3 never. 0, 1, 2 or 3 in retail.
                 /// </summary>
                 public byte UnkT10 { get; set; }
 
@@ -2460,6 +2636,12 @@ namespace SoulsFormats
                 public byte UnkT12 { get; set; }
 
                 /// <summary>
+                /// Overrides the asset geometry param's excludeActivateRatio_PS4 (Grid or Legacy) when not 0. Only read when
+                /// running as the PS4 build; 0 in retail.
+                /// </summary>
+                public byte ExcludeActivateRatioOverride_PS4 { get; set; }
+
+                /// <summary>
                 /// Value added onto model ID determining AssetModelSfxParam to use.
                 /// </summary>
                 public short AssetSfxParamRelativeID { get; set; }
@@ -2472,25 +2654,44 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public int UnkT24 { get; set; }
+                public byte UnkT24 { get; set; }
 
                 /// <summary>
                 /// Unknown.
+                /// </summary>
+                public byte UnkT25 { get; set; }
+
+                /// <summary>
+                /// Unknown. Read by the game.
+                /// </summary>
+                public byte UnkT26 { get; set; }
+
+                /// <summary>
+                /// Unknown.
+                /// </summary>
+                public byte UnkT27 { get; set; }
+
+                /// <summary>
+                /// Unknown. The game reads it as four shorts; each non-zero one is registered with the sound manager
+                /// (CSSoundImp) for the asset's map, reference-counted per map. 0 in retail except three assets (10).
                 /// </summary>
                 public int UnkT28 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Overrides the asset geometry param's pickUpItemLotParamId (ItemLotParam_map) when greater than 0.
+                /// -1 in retail.
                 /// </summary>
-                public int UnkT30 { get; set; }
+                public int PickUpItemLotParamID { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Overrides the asset geometry param's breakItemLotParamId (ItemLotParam_map) when greater than 0.
+                /// -1 in retail (one asset has 3, three have 0).
                 /// </summary>
-                public int UnkT34 { get; set; }
+                public int BreakItemLotParamID { get; set; } = -1;
 
                 /// <summary>
-                /// Unknown.
+                /// Parts referenced by the asset. [4] and [5] are its Collision: the game uses [5] if set, else [4], and
+                /// reads that collision's type data (e.g. DisableTorrent). On open-world tiles the loader clears both.
                 /// </summary>
                 [MSBReference(ReferenceType = typeof(Part))]
                 public string[] PartNames { get; set; }
@@ -2498,14 +2699,22 @@ namespace SoulsFormats
                 private int[] PartIndices { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown. When not set, an asset whose collision type is 0, 11 or 12 is added to group bit 0 of its
+                /// geometry instance's group mask (CSWorldGeomInfo +78h). True on 8,097 retail assets.
                 /// </summary>
                 public bool UnkT50 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// Unknown category, 0, 1 or 2 (0 for nearly all retail assets). 1 and 2 put the asset in two separate instance
+                /// lists of the geometry manager, checked next to DisableRTAO.
                 /// </summary>
                 public byte UnkT51 { get; set; }
+
+                /// <summary>
+                /// Overrides the asset geometry param's excludeActivateRatio_Xboxone (Grid or Legacy) when not 0. Only read when
+                /// running as the Xbox One build, for MSB version 0x45 and later; 0 in retail.
+                /// </summary>
+                public byte ExcludeActivateRatioOverride_XboxOne { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2541,81 +2750,107 @@ namespace SoulsFormats
                 public int UnkT64 { get; set; }
 
                 /// <summary>
-                /// Unknown.
+                /// The asset's own collision settings. When OverrideCollisionSettings is set the game uses these, otherwise
+                /// the same fields of the Collision part in PartNames[5] (or [4]); each field below names its Collision
+                /// counterpart (getters 0x140CF2800..0x140CF47E0 in eldenring.exe).
                 /// </summary>
-                public class AssetUnkStruct1
+                public class AssetCollisionSettings
                 {
                     /// <summary>
-                    /// Unknown.
+                    /// If set, the fields of this struct are used instead of those of the asset's collision.
                     /// </summary>
-                    public short AssetStruct1_Unk00 { get; set; }
+                    public byte OverrideCollisionSettings { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetStruct1_Unk01 { get; set; }
+
+                    /// <summary>
+                    /// Unknown. The asset's own value of Collision UnkT26.
                     /// </summary>
                     public bool AssetStruct1_Unk04 { get; set; }
 
                     /// <summary>
-                    /// Disable being able to summon/ride Torrent, but only when asset isn't referencing collision DisableTorrent.
+                    /// Disable being able to summon/ride Torrent; the asset's own value of Collision DisableTorrent.
                     /// </summary>
                     public bool DisableTorrentAssetOnly { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// The asset's own Collision.OpenChrActivateThreshold. Always -1 in retail.
+                    /// </summary>
+                    public short OpenChrActivateThreshold { get; set; } = -1;
+
+                    /// <summary>
+                    /// Unknown. The asset's own value of Collision UnkT37. Always 0 in retail.
+                    /// </summary>
+                    public byte AssetStruct1_Unk0C { get; set; }
+
+                    /// <summary>
+                    /// The asset's own value of Collision LegacyPlayRegionID (play region ID for parts param versions below 0x33). Always -1 in retail.
+                    /// </summary>
+                    public int AssetStruct1_Unk10 { get; set; } = -1;
+
+                    /// <summary>
+                    /// Unknown. The asset's own value of Collision UnkT30.
                     /// </summary>
                     public int AssetStruct1_Unk1C { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Disables fast travel unless this event flag is set; the asset's own value of Collision
+                    /// EnableFastTravelEventFlagID.
                     /// </summary>
-                    public short AssetStruct1_Unk24 { get; set; }
+                    public uint EnableFastTravelEventFlagID { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Place name text shown when stepping onto the asset; the asset's own value of Collision LocationTextID.
                     /// </summary>
-                    public short AssetStruct1_Unk26 { get; set; }
+                    public int LocationTextID { get; set; } = -1;
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown. The asset's own value of Collision UnkT1C.
                     /// </summary>
                     public int AssetStruct1_Unk28 { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Used to determine invasion eligibility; the asset's own value of Collision PlayRegionID.
                     /// </summary>
-                    public int AssetStruct1_Unk2C { get; set; }
+                    public int PlayRegionID { get; set; } = -1;
 
                     /// <summary>
                     /// Creates an AssetUnkStruct1 with default values.
                     /// </summary>
-                    public AssetUnkStruct1() { }
+                    public AssetCollisionSettings() { }
 
                     /// <summary>
                     /// Creates a deep copy of the struct.
                     /// </summary>
-                    public AssetUnkStruct1 DeepCopy()
+                    public AssetCollisionSettings DeepCopy()
                     {
-                        return (AssetUnkStruct1)MemberwiseClone();
+                        return (AssetCollisionSettings)MemberwiseClone();
                     }
 
-                    internal AssetUnkStruct1(BinaryReaderEx br)
+                    internal AssetCollisionSettings(BinaryReaderEx br)
                     {
-                        AssetStruct1_Unk00 = br.ReadInt16();
+                        OverrideCollisionSettings = br.ReadByte();
+                        AssetStruct1_Unk01 = br.ReadByte();
                         br.AssertInt16(-1);
                         AssetStruct1_Unk04 = br.ReadBoolean();
                         DisableTorrentAssetOnly = br.ReadBoolean();
-                        br.AssertInt16(-1);
+                        OpenChrActivateThreshold = br.ReadInt16();
                         br.AssertInt32(0);
-                        br.AssertInt32(0);
-                        br.AssertInt32(-1);
+                        AssetStruct1_Unk0C = br.ReadByte();
+                        br.AssertByte(0);
+                        br.AssertByte(0);
+                        br.AssertByte(0);
+                        AssetStruct1_Unk10 = br.ReadInt32();
                         br.AssertInt32(-1);
                         br.AssertInt32(-1);
                         AssetStruct1_Unk1C = br.ReadInt32();
-                        br.AssertInt32(0);
-                        AssetStruct1_Unk24 = br.ReadInt16();
-                        AssetStruct1_Unk26 = br.ReadInt16();
+                        EnableFastTravelEventFlagID = br.ReadUInt32();
+                        LocationTextID = br.ReadInt32();
                         AssetStruct1_Unk28 = br.ReadInt32();
-                        AssetStruct1_Unk2C = br.ReadInt32();
+                        PlayRegionID = br.ReadInt32();
                         br.AssertInt32(0);
                         br.AssertInt32(0);
                         br.AssertInt32(0);
@@ -2624,22 +2859,25 @@ namespace SoulsFormats
 
                     internal void Write(BinaryWriterEx bw)
                     {
-                        bw.WriteInt16(AssetStruct1_Unk00);
+                        bw.WriteByte(OverrideCollisionSettings);
+                        bw.WriteByte(AssetStruct1_Unk01);
                         bw.WriteInt16(-1);
                         bw.WriteBoolean(AssetStruct1_Unk04);
                         bw.WriteBoolean(DisableTorrentAssetOnly);
-                        bw.WriteInt16(-1);
+                        bw.WriteInt16(OpenChrActivateThreshold);
                         bw.WriteInt32(0);
-                        bw.WriteInt32(0);
-                        bw.WriteInt32(-1);
+                        bw.WriteByte(AssetStruct1_Unk0C);
+                        bw.WriteByte(0);
+                        bw.WriteByte(0);
+                        bw.WriteByte(0);
+                        bw.WriteInt32(AssetStruct1_Unk10);
                         bw.WriteInt32(-1);
                         bw.WriteInt32(-1);
                         bw.WriteInt32(AssetStruct1_Unk1C);
-                        bw.WriteInt32(0);
-                        bw.WriteInt16(AssetStruct1_Unk24);
-                        bw.WriteInt16(AssetStruct1_Unk26);
+                        bw.WriteUInt32(EnableFastTravelEventFlagID);
+                        bw.WriteInt32(LocationTextID);
                         bw.WriteInt32(AssetStruct1_Unk28);
-                        bw.WriteInt32(AssetStruct1_Unk2C);
+                        bw.WriteInt32(PlayRegionID);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
@@ -2653,14 +2891,34 @@ namespace SoulsFormats
                 public class AssetUnkStruct2
                 {
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown. Read by the game as a byte.
                     /// </summary>
-                    public int AssetUnkStruct2_Unk00 { get; set; }
+                    public byte AssetUnkStruct2_Unk00 { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct2_Unk01 { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct2_Unk02 { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct2_Unk03 { get; set; }
 
                     /// <summary>
                     /// Unknown.
                     /// </summary>
                     public int AssetUnkStruct2_Unk04 { get; set; }
+
+                    /// <summary>
+                    /// Unknown. Always -1 in retail; read by the game (sign tested).
+                    /// </summary>
+                    public int AssetUnkStruct2_Unk08 { get; set; } = -1;
 
                     /// <summary>
                     /// Unknown.
@@ -2702,9 +2960,12 @@ namespace SoulsFormats
 
                     internal AssetUnkStruct2(BinaryReaderEx br)
                     {
-                        AssetUnkStruct2_Unk00 = br.ReadInt32();
+                        AssetUnkStruct2_Unk00 = br.ReadByte();
+                        AssetUnkStruct2_Unk01 = br.ReadByte();
+                        AssetUnkStruct2_Unk02 = br.ReadByte();
+                        AssetUnkStruct2_Unk03 = br.ReadByte();
                         AssetUnkStruct2_Unk04 = br.ReadInt32();
-                        br.AssertInt32(-1);
+                        AssetUnkStruct2_Unk08 = br.ReadInt32();
                         br.AssertInt32(0);
                         br.AssertInt32(0);
                         AssetUnkStruct2_Unk14 = br.ReadSingle();
@@ -2725,9 +2986,12 @@ namespace SoulsFormats
 
                     internal void Write(BinaryWriterEx bw)
                     {
-                        bw.WriteInt32(AssetUnkStruct2_Unk00);
+                        bw.WriteByte(AssetUnkStruct2_Unk00);
+                        bw.WriteByte(AssetUnkStruct2_Unk01);
+                        bw.WriteByte(AssetUnkStruct2_Unk02);
+                        bw.WriteByte(AssetUnkStruct2_Unk03);
                         bw.WriteInt32(AssetUnkStruct2_Unk04);
-                        bw.WriteInt32(-1);
+                        bw.WriteInt32(AssetUnkStruct2_Unk08);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
                         bw.WriteSingle(AssetUnkStruct2_Unk14);
@@ -2750,12 +3014,27 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public class AssetUnkStruct3
+                public class AssetGparamSettings
                 {
                     /// <summary>
-                    /// Unknown.
+                    /// If set, the gparam and other fields of this struct are used instead of those of the asset's collision.
                     /// </summary>
-                    public int AssetUnkStruct3_Unk00 { get; set; }
+                    public byte OverrideCollisionGparamSettings { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct3_Unk01 { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct3_Unk02 { get; set; }
+
+                    /// <summary>
+                    /// Unknown; not read by the game.
+                    /// </summary>
+                    public byte AssetUnkStruct3_Unk03 { get; set; }
 
                     /// <summary>
                     /// Unknown.
@@ -2763,34 +3042,44 @@ namespace SoulsFormats
                     public float AssetUnkStruct3_Unk04 { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown gparam sub-ID; the asset's own value of Collision SceneGparam Unk1C. Only read for MSB versions before 0x31 (then Unk0C).
                     /// </summary>
-                    public byte AssetUnkStruct3_Unk09 { get; set; }
+                    public sbyte AssetUnkStruct3_Unk08 { get; set; } = -1;
 
                     /// <summary>
-                    /// Unknown.
+                    /// Overrides the gparam sub-ID (mXX_XX_AABB, replacing BB) like Collision GparamOverride; 255 for none.
+                    /// </summary>
+                    public byte GparamOverride { get; set; }
+
+                    /// <summary>
+                    /// Unknown. The asset's own value of Collision UnkT34.
                     /// </summary>
                     public byte AssetUnkStruct3_Unk0A { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown. The asset's own value of Collision SceneGparam Unk1D.
                     /// </summary>
                     public byte AssetUnkStruct3_Unk0B { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown gparam sub-ID; the asset's own value of Collision SceneGparam Unk20 (MSB version 0x31 and later). Usually equal to GparamOverride.
                     /// </summary>
                     public short AssetUnkStruct3_Unk0C { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// Unknown. The asset's own value of Collision UnkT4C.
                     /// </summary>
-                    public short AssetUnkStruct3_Unk0E { get; set; }
+                    public byte AssetUnkStruct3_Unk0E { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// The asset's own Collision.TimezonePlayerLightScaleOverride (1 on, 2 off, 0 map default).
                     /// </summary>
-                    public float AssetUnkStruct3_Unk10 { get; set; }
+                    public byte TimezonePlayerLightScaleOverride { get; set; }
+
+                    /// <summary>
+                    /// The asset's own Collision.PlayerLightScale; negative keeps the map's value.
+                    /// </summary>
+                    public float PlayerLightScale { get; set; }
 
                     /// <summary>
                     /// Disables the asset when the specified map is loaded.
@@ -2823,14 +3112,14 @@ namespace SoulsFormats
                     public bool AssetUnkStruct3_Unk25 { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// The asset's own Collision.MapGridCreateHeightDetailLimitInfoID; 0 or less uses the map's row.
                     /// </summary>
-                    public int AssetUnkStruct3_Unk28 { get; set; }
+                    public int MapGridCreateHeightDetailLimitInfoID { get; set; }
 
                     /// <summary>
                     /// Creates an AssetUnkStruct3 with default values.
                     /// </summary>
-                    public AssetUnkStruct3()
+                    public AssetGparamSettings()
                     {
                         DisableWhenMapLoadedMapID = new sbyte[4];
                     }
@@ -2838,24 +3127,28 @@ namespace SoulsFormats
                     /// <summary>
                     /// Creates a deep copy of the struct.
                     /// </summary>
-                    public AssetUnkStruct3 DeepCopy()
+                    public AssetGparamSettings DeepCopy()
                     {
-                        var unks3 = (AssetUnkStruct3)MemberwiseClone();
+                        var unks3 = (AssetGparamSettings)MemberwiseClone();
                         unks3.DisableWhenMapLoadedMapID = (sbyte[])DisableWhenMapLoadedMapID.Clone();
                         return unks3;
                     }
 
-                    internal AssetUnkStruct3(BinaryReaderEx br)
+                    internal AssetGparamSettings(BinaryReaderEx br)
                     {
-                        AssetUnkStruct3_Unk00 = br.ReadInt32();
+                        OverrideCollisionGparamSettings = br.ReadByte();
+                        AssetUnkStruct3_Unk01 = br.ReadByte();
+                        AssetUnkStruct3_Unk02 = br.ReadByte();
+                        AssetUnkStruct3_Unk03 = br.ReadByte();
                         AssetUnkStruct3_Unk04 = br.ReadSingle();
-                        br.AssertSByte(-1);
-                        AssetUnkStruct3_Unk09 = br.ReadByte();
+                        AssetUnkStruct3_Unk08 = br.ReadSByte();
+                        GparamOverride = br.ReadByte();
                         AssetUnkStruct3_Unk0A = br.ReadByte();
                         AssetUnkStruct3_Unk0B = br.ReadByte();
                         AssetUnkStruct3_Unk0C = br.ReadInt16();
-                        AssetUnkStruct3_Unk0E = br.ReadInt16();
-                        AssetUnkStruct3_Unk10 = br.ReadSingle();
+                        AssetUnkStruct3_Unk0E = br.ReadByte();
+                        TimezonePlayerLightScaleOverride = br.ReadByte();
+                        PlayerLightScale = br.ReadSingle();
                         DisableWhenMapLoadedMapID = br.ReadSBytes(4);
                         AssetUnkStruct3_Unk18 = br.ReadInt32();
                         AssetUnkStruct3_Unk1C = br.ReadInt32();
@@ -2864,7 +3157,7 @@ namespace SoulsFormats
                         AssetUnkStruct3_Unk25 = br.ReadBoolean();
                         br.AssertByte(0);
                         br.AssertByte(0);
-                        AssetUnkStruct3_Unk28 = br.ReadInt32();
+                        MapGridCreateHeightDetailLimitInfoID = br.ReadInt32();
                         br.AssertInt32(0);
                         br.AssertInt32(0);
                         br.AssertInt32(0);
@@ -2874,15 +3167,19 @@ namespace SoulsFormats
 
                     internal void Write(BinaryWriterEx bw)
                     {
-                        bw.WriteInt32(AssetUnkStruct3_Unk00);
+                        bw.WriteByte(OverrideCollisionGparamSettings);
+                        bw.WriteByte(AssetUnkStruct3_Unk01);
+                        bw.WriteByte(AssetUnkStruct3_Unk02);
+                        bw.WriteByte(AssetUnkStruct3_Unk03);
                         bw.WriteSingle(AssetUnkStruct3_Unk04);
-                        bw.WriteSByte(-1);
-                        bw.WriteByte(AssetUnkStruct3_Unk09);
+                        bw.WriteSByte(AssetUnkStruct3_Unk08);
+                        bw.WriteByte(GparamOverride);
                         bw.WriteByte(AssetUnkStruct3_Unk0A);
                         bw.WriteByte(AssetUnkStruct3_Unk0B);
                         bw.WriteInt16(AssetUnkStruct3_Unk0C);
-                        bw.WriteInt16(AssetUnkStruct3_Unk0E);
-                        bw.WriteSingle(AssetUnkStruct3_Unk10);
+                        bw.WriteByte(AssetUnkStruct3_Unk0E);
+                        bw.WriteByte(TimezonePlayerLightScaleOverride);
+                        bw.WriteSingle(PlayerLightScale);
                         bw.WriteSBytes(DisableWhenMapLoadedMapID);
                         bw.WriteInt32(AssetUnkStruct3_Unk18);
                         bw.WriteInt32(AssetUnkStruct3_Unk1C);
@@ -2891,7 +3188,7 @@ namespace SoulsFormats
                         bw.WriteBoolean(AssetUnkStruct3_Unk25);
                         bw.WriteByte(0);
                         bw.WriteByte(0);
-                        bw.WriteInt32(AssetUnkStruct3_Unk28);
+                        bw.WriteInt32(MapGridCreateHeightDetailLimitInfoID);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
@@ -2901,14 +3198,16 @@ namespace SoulsFormats
                 }
 
                 /// <summary>
-                /// Unknown.
+                /// Sound settings of the asset for a character standing on it; the same values as the start of a
+                /// collision's type data.
                 /// </summary>
-                public class AssetUnkStruct4
+                public class AssetSoundSettings
                 {
                     /// <summary>
-                    /// Unknown.
+                    /// If set, a character standing on the asset uses OutdoorIndoorType and EasyOcclusionID from here;
+                    /// otherwise from the collision the asset refers to.
                     /// </summary>
-                    public bool AssetUnkStruct4_Unk00 { get; set; }
+                    public bool OverrideCollisionSoundSettings { get; set; }
 
                     /// <summary>
                     /// Unknown.
@@ -2916,34 +3215,34 @@ namespace SoulsFormats
                     public byte AssetUnkStruct4_Unk01 { get; set; }
 
                     /// <summary>
-                    /// Unknown.
+                    /// The asset's own Collision.OutdoorIndoorType. Read for parts param version 0x32 and later.
                     /// </summary>
-                    public byte AssetUnkStruct4_Unk02 { get; set; }
+                    public byte OutdoorIndoorType { get; set; } = 255;
 
                     /// <summary>
-                    /// Unknown.
+                    /// The asset's own Collision.EasyOcclusionID. Read for parts param version 0x36 and later.
                     /// </summary>
-                    public bool AssetUnkStruct4_Unk03 { get; set; }
+                    public byte EasyOcclusionID { get; set; }
 
                     /// <summary>
                     /// Creates an AssetUnkStruct4 with default values.
                     /// </summary>
-                    public AssetUnkStruct4() { }
+                    public AssetSoundSettings() { }
 
                     /// <summary>
                     /// Creates a deep copy of the struct.
                     /// </summary>
-                    public AssetUnkStruct4 DeepCopy()
+                    public AssetSoundSettings DeepCopy()
                     {
-                        return (AssetUnkStruct4)MemberwiseClone();
+                        return (AssetSoundSettings)MemberwiseClone();
                     }
 
-                    internal AssetUnkStruct4(BinaryReaderEx br)
+                    internal AssetSoundSettings(BinaryReaderEx br)
                     {
-                        AssetUnkStruct4_Unk00 = br.ReadBoolean();
+                        OverrideCollisionSoundSettings = br.ReadBoolean();
                         AssetUnkStruct4_Unk01 = br.ReadByte();
-                        AssetUnkStruct4_Unk02 = br.ReadByte();
-                        AssetUnkStruct4_Unk03 = br.ReadBoolean();
+                        OutdoorIndoorType = br.ReadByte();
+                        EasyOcclusionID = br.ReadByte();
                         br.AssertInt32(0);
                         br.AssertInt32(0);
                         br.AssertInt32(0);
@@ -2963,10 +3262,10 @@ namespace SoulsFormats
 
                     internal void Write(BinaryWriterEx bw)
                     {
-                        bw.WriteBoolean(AssetUnkStruct4_Unk00);
+                        bw.WriteBoolean(OverrideCollisionSoundSettings);
                         bw.WriteByte(AssetUnkStruct4_Unk01);
-                        bw.WriteByte(AssetUnkStruct4_Unk02);
-                        bw.WriteBoolean(AssetUnkStruct4_Unk03);
+                        bw.WriteByte(OutdoorIndoorType);
+                        bw.WriteByte(EasyOcclusionID);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
                         bw.WriteInt32(0);
@@ -2988,7 +3287,7 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public AssetUnkStruct1 AssetUnk1 { get; set; }
+                public AssetCollisionSettings AssetCollisionSetting { get; set; }
 
                 /// <summary>
                 /// Unknown.
@@ -2998,12 +3297,12 @@ namespace SoulsFormats
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public AssetUnkStruct3 AssetUnk3 { get; set; }
+                public AssetGparamSettings AssetGparamSetting { get; set; }
 
                 /// <summary>
                 /// Unknown.
                 /// </summary>
-                public AssetUnkStruct4 AssetUnk4 { get; set; }
+                public AssetSoundSettings AssetSoundSetting { get; set; }
 
                 /// <summary>
                 /// Creates an Asset with default values.
@@ -3019,10 +3318,10 @@ namespace SoulsFormats
                     TileLoadConfig = new TileLoadConfig();
                     UnkStruct11 = new UnkStruct11();
 
-                    AssetUnk1 = new AssetUnkStruct1();
+                    AssetCollisionSetting = new AssetCollisionSettings();
                     AssetUnk2 = new AssetUnkStruct2();
-                    AssetUnk3 = new AssetUnkStruct3();
-                    AssetUnk4 = new AssetUnkStruct4();
+                    AssetGparamSetting = new AssetGparamSettings();
+                    AssetSoundSetting = new AssetSoundSettings();
 
                     PartNames = new string[6];
                 }
@@ -3039,10 +3338,10 @@ namespace SoulsFormats
                     asset.TileLoadConfig = TileLoadConfig.DeepCopy();
                     asset.UnkStruct11 = UnkStruct11.DeepCopy();
 
-                    asset.AssetUnk1 = AssetUnk1.DeepCopy();
+                    asset.AssetCollisionSetting = AssetCollisionSetting.DeepCopy();
                     asset.AssetUnk2 = AssetUnk2.DeepCopy();
-                    asset.AssetUnk3 = AssetUnk3.DeepCopy();
-                    asset.AssetUnk4 = AssetUnk4.DeepCopy();
+                    asset.AssetGparamSetting = AssetGparamSetting.DeepCopy();
+                    asset.AssetSoundSetting = AssetSoundSetting.DeepCopy();
 
                     PartNames = (string[])PartNames.Clone();
                 }
@@ -3051,29 +3350,32 @@ namespace SoulsFormats
 
                 private protected override void ReadTypeData(BinaryReaderEx br)
                 {
-                    UnkT00 = br.ReadInt16();
+                    UnkT00 = br.ReadByte();
+                    CollisionTypeOverride = br.ReadByte();
                     UnkT02 = br.AssertInt16([0, 1]);
                     br.AssertInt32(0);
-                    br.AssertInt32(0);
-                    br.AssertInt32(0);
+                    UnkT08 = br.ReadInt64();
                     UnkT10 = br.ReadByte();
                     ApplyDestructionToAdjacentAssets = br.ReadBoolean();
                     UnkT12 = br.ReadByte();
-                    br.AssertByte(0);
+                    ExcludeActivateRatioOverride_PS4 = br.ReadByte();
                     br.AssertInt32(0);
                     br.AssertInt32(0);
                     AssetSfxParamRelativeID = br.ReadInt16();
                     UnkT1E = br.ReadInt16();
                     br.AssertInt32(-1);
-                    UnkT24 = br.ReadInt32();
+                    UnkT24 = br.ReadByte();
+                    UnkT25 = br.ReadByte();
+                    UnkT26 = br.ReadByte();
+                    UnkT27 = br.ReadByte();
                     UnkT28 = br.ReadInt32();
                     br.AssertInt32(0);
-                    UnkT30 = br.ReadInt32();
-                    UnkT34 = br.ReadInt32();
+                    PickUpItemLotParamID = br.ReadInt32();
+                    BreakItemLotParamID = br.ReadInt32();
                     PartIndices = br.ReadInt32s(6);
                     UnkT50 = br.ReadBoolean();
                     UnkT51 = br.ReadByte();
-                    br.AssertByte(0);
+                    ExcludeActivateRatioOverride_XboxOne = br.ReadByte();
                     UnkT53 = br.ReadByte();
                     UnkT54PartIndex = br.ReadInt32();
                     UnkModelMaskAndAnimID = br.ReadInt32();
@@ -3087,10 +3389,10 @@ namespace SoulsFormats
                     br.AssertInt64(0x108);
                     br.AssertInt64(0x148);
 
-                    AssetUnk1 = new AssetUnkStruct1(br);
+                    AssetCollisionSetting = new AssetCollisionSettings(br);
                     AssetUnk2 = new AssetUnkStruct2(br);
-                    AssetUnk3 = new AssetUnkStruct3(br);
-                    AssetUnk4 = new AssetUnkStruct4(br);
+                    AssetGparamSetting = new AssetGparamSettings(br);
+                    AssetSoundSetting = new AssetSoundSettings(br);
                 }
 
                 private protected override void ReadUnk1(BinaryReaderEx br) => DisplayDataStruct = new DisplayDataStruct(br);
@@ -3104,29 +3406,32 @@ namespace SoulsFormats
 
                 private protected override void WriteTypeData(BinaryWriterEx bw)
                 {
-                    bw.WriteInt16(UnkT00);
+                    bw.WriteByte(UnkT00);
+                    bw.WriteByte(CollisionTypeOverride);
                     bw.WriteInt16(UnkT02);
                     bw.WriteInt32(0);
-                    bw.WriteInt32(0);
-                    bw.WriteInt32(0);
+                    bw.WriteInt64(UnkT08);
                     bw.WriteByte(UnkT10);
                     bw.WriteBoolean(ApplyDestructionToAdjacentAssets);
                     bw.WriteByte(UnkT12);
-                    bw.WriteByte(0);
+                    bw.WriteByte(ExcludeActivateRatioOverride_PS4);
                     bw.WriteInt32(0);
                     bw.WriteInt32(0);
                     bw.WriteInt16(AssetSfxParamRelativeID);
                     bw.WriteInt16(UnkT1E);
                     bw.WriteInt32(-1);
-                    bw.WriteInt32(UnkT24);
+                    bw.WriteByte(UnkT24);
+                    bw.WriteByte(UnkT25);
+                    bw.WriteByte(UnkT26);
+                    bw.WriteByte(UnkT27);
                     bw.WriteInt32(UnkT28);
                     bw.WriteInt32(0);
-                    bw.WriteInt32(UnkT30);
-                    bw.WriteInt32(UnkT34);
+                    bw.WriteInt32(PickUpItemLotParamID);
+                    bw.WriteInt32(BreakItemLotParamID);
                     bw.WriteInt32s(PartIndices);
                     bw.WriteBoolean(UnkT50);
                     bw.WriteByte(UnkT51);
-                    bw.WriteByte(0);
+                    bw.WriteByte(ExcludeActivateRatioOverride_XboxOne);
                     bw.WriteByte(UnkT53);
                     bw.WriteInt32(UnkT54PartIndex);
                     bw.WriteInt32(UnkModelMaskAndAnimID);
@@ -3139,10 +3444,10 @@ namespace SoulsFormats
                     bw.WriteInt64(0x108);
                     bw.WriteInt64(0x148);
 
-                    AssetUnk1.Write(bw);
+                    AssetCollisionSetting.Write(bw);
                     AssetUnk2.Write(bw);
-                    AssetUnk3.Write(bw);
-                    AssetUnk4.Write(bw);
+                    AssetGparamSetting.Write(bw);
+                    AssetSoundSetting.Write(bw);
                 }
 
                 private protected override void WriteUnk1(BinaryWriterEx bw) => DisplayDataStruct.Write(bw);

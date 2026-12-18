@@ -1,0 +1,2135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<HavokTypeRegistry Version="Havok-5.5.0-r1" Optionals="Serialized" Game="DES">
+  <!-- Converted by Tools/HavokClassDumpConvert from the hkClass reflection in DeS's own packfiles, with gaps filled from other SDKs (src/Havok/ClassDumps, the survey's dumpclasses and filldumps modes). Class hashes are the packfile class signatures. -->
+  <Types>
+    <HavokType Id="1" Name="CustomMeshParameter" Parent="2" Optionals="45" Format="7" SubType="0" Size="36" Alignment="4" Flags="0" Version="1" Hash="1015991529">
+      <Members>
+        <Member Name="version" Offset="8" Type="6" Flags="32" />
+        <Member Name="vertexDataBuffer" Offset="12" Type="8" Flags="32" />
+        <Member Name="vertexDataStride" Offset="20" Type="9" Flags="32" />
+        <Member Name="primitiveDataBuffer" Offset="24" Type="8" Flags="32" />
+        <Member Name="materialNameData" Offset="32" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="2" Name="hkReferencedObject" Parent="3" Optionals="45" Format="7" SubType="0" Size="8" Alignment="2" Flags="0" Version="0" Hash="991695123">
+      <Members>
+        <Member Name="memSizeAndFlags" Offset="4" Type="4" Flags="33" />
+        <Member Name="referenceCount" Offset="6" Type="5" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="3" Name="hkBaseObject" Parent="0" Optionals="45" Format="7" SubType="0" Size="4" Alignment="1" Flags="0" Version="0" Hash="3765471744" />
+    <HavokType Id="4" Name="hkUint16" Parent="0" Optionals="9" Format="16388" SubType="0" Size="2" Alignment="2" Flags="0" Version="0" />
+    <HavokType Id="5" Name="hkInt16" Parent="0" Optionals="9" Format="16900" SubType="0" Size="2" Alignment="2" Flags="0" Version="0" />
+    <HavokType Id="6" Name="hkUint32" Parent="0" Optionals="9" Format="32772" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="7" Name="hkUint8" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="8" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="7" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="9" Name="hkInt32" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="10" Name="CustomParamStorageExtendedMeshShape" Parent="11" Optionals="45" Format="7" SubType="0" Size="240" Alignment="16" Flags="0" Version="1" Hash="1940328781">
+      <Members>
+        <Member Name="materialArray" Offset="216" Type="50" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="11" Name="hkpStorageExtendedMeshShape" Parent="12" Optionals="45" Format="7" SubType="0" Size="224" Alignment="16" Flags="0" Version="0" Hash="3257706654">
+      <Members>
+        <Member Name="meshstorage" Offset="192" Type="45" Flags="32" />
+        <Member Name="shapestorage" Offset="204" Type="48" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="12" Name="hkpExtendedMeshShape" Parent="13" Optionals="45" Format="7" SubType="0" Size="192" Alignment="16" Flags="0" Version="3" Hash="638335240">
+      <Members>
+        <Member Name="numBitsForSubpartIndex" Offset="24" Type="9" Flags="32" />
+        <Member Name="materialClass" Offset="28" Type="17" Flags="33" />
+        <Member Name="scaling" Offset="32" Type="18" Flags="32" />
+        <Member Name="aabbHalfExtents" Offset="48" Type="18" Flags="32" />
+        <Member Name="aabbCenter" Offset="64" Type="18" Flags="32" />
+        <Member Name="trianglesSubparts" Offset="80" Type="29" Flags="32" />
+        <Member Name="shapesSubparts" Offset="88" Type="36" Flags="32" />
+        <Member Name="weldingInfo" Offset="96" Type="37" Flags="32" />
+        <Member Name="weldingType" Offset="108" Type="7" Flags="32" />
+        <Member Name="embeddedTrianglesSubpart" Offset="112" Type="20" Flags="32" />
+        <Member Name="defaultCollisionFilterInfo" Offset="176" Type="6" Flags="32" />
+        <Member Name="cachedNumChildShapes" Offset="180" Type="9" Flags="32" />
+        <Member Name="triangleRadius" Offset="184" Type="19" Flags="32" />
+        <Member Name="padding" Offset="188" Type="9" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="13" Name="hkpShapeCollection" Parent="14" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="2602185317">
+      <Members>
+        <Member Name="disableWelding" Offset="20" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="14" Name="hkpShape" Parent="2" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="1717866657">
+      <Members>
+        <Member Name="userData" Offset="8" Type="15" Flags="32" />
+        <Member Name="type" Offset="12" Type="6" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="15" Name="hkUlong" Parent="0" Optionals="9" Format="32772" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="16" Name="hkBool" Parent="0" Optionals="9" Format="8194" SubType="0" Size="1" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="17" Name="void*" Parent="0" Optionals="9" Format="6" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="18" Name="hkVector4" Parent="0" Optionals="11" Format="1064" SubType="19" Size="16" Alignment="16" Flags="0" Version="0" />
+    <HavokType Id="19" Name="hkReal" Parent="0" Optionals="9" Format="1525253" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="20" Name="hkpExtendedMeshShapeTrianglesSubpart" Parent="21" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="3" Hash="863318172">
+      <Members>
+        <Member Name="numTriangleShapes" Offset="16" Type="9" Flags="32" />
+        <Member Name="vertexBase" Offset="20" Type="17" Flags="33" />
+        <Member Name="vertexStriding" Offset="24" Type="9" Flags="32" />
+        <Member Name="numVertices" Offset="28" Type="9" Flags="32" />
+        <Member Name="extrusion" Offset="32" Type="18" Flags="32" />
+        <Member Name="indexBase" Offset="48" Type="17" Flags="33" />
+        <Member Name="indexStriding" Offset="52" Type="9" Flags="32" />
+        <Member Name="stridingType" Offset="56" Type="28" Flags="32" />
+        <Member Name="flipAlternateTriangles" Offset="57" Type="22" Flags="32" />
+        <Member Name="triangleOffset" Offset="60" Type="9" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="21" Name="hkpExtendedMeshShapeSubpart" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="2" Hash="2090087879">
+      <Members>
+        <Member Name="type" Offset="0" Type="24" Flags="32" />
+        <Member Name="materialIndexStridingType" Offset="1" Type="26" Flags="32" />
+        <Member Name="materialStriding" Offset="2" Type="5" Flags="33" />
+        <Member Name="materialIndexBase" Offset="4" Type="17" Flags="33" />
+        <Member Name="materialIndexStriding" Offset="8" Type="4" Flags="32" />
+        <Member Name="numMaterials" Offset="10" Type="4" Flags="32" />
+        <Member Name="materialBase" Offset="12" Type="17" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="22" Name="hkInt8" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="23" Name="hkpExtendedMeshShape::SubpartType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="SUBPART_TRIANGLES" Value="0" />
+        <Preset Name="SUBPART_SHAPE" Value="1" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="24" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="23" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="25" Name="hkpExtendedMeshShape::MaterialIndexStridingType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="MATERIAL_INDICES_INVALID" Value="0" />
+        <Preset Name="MATERIAL_INDICES_INT8" Value="1" />
+        <Preset Name="MATERIAL_INDICES_INT16" Value="2" />
+        <Preset Name="MATERIAL_INDICES_MAX_ID" Value="3" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="26" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="25" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="27" Name="hkpExtendedMeshShape::IndexStridingType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="INDICES_INVALID" Value="0" />
+        <Preset Name="INDICES_INT16" Value="1" />
+        <Preset Name="INDICES_INT32" Value="2" />
+        <Preset Name="INDICES_MAX_ID" Value="3" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="28" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="27" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="29" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="20" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="20" />
+      </Template>
+    </HavokType>
+    <HavokType Id="30" Name="hkpExtendedMeshShapeShapesSubpart" Parent="21" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="1" Hash="4242544291">
+      <Members>
+        <Member Name="childShapes" Offset="16" Type="34" Flags="32" />
+        <Member Name="rotation" Offset="32" Type="35" Flags="32" />
+        <Member Name="translation" Offset="48" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="31" Name="hkpConvexShape" Parent="32" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="4176957317">
+      <Members>
+        <Member Name="radius" Offset="16" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="32" Name="hkpSphereRepShape" Parent="14" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="3891046379" />
+    <HavokType Id="33" Name="T*" Parent="0" Optionals="11" Format="6" SubType="31" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="31" />
+      </Template>
+    </HavokType>
+    <HavokType Id="34" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="33" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="33" />
+      </Template>
+    </HavokType>
+    <HavokType Id="35" Name="hkQuaternion" Parent="0" Optionals="11" Format="1064" SubType="19" Size="16" Alignment="16" Flags="0" Version="0" />
+    <HavokType Id="36" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="30" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="30" />
+      </Template>
+    </HavokType>
+    <HavokType Id="37" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="4" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="4" />
+      </Template>
+    </HavokType>
+    <HavokType Id="38" Name="hkpStorageExtendedMeshShapeMeshSubpartStorage" Parent="2" Optionals="45" Format="7" SubType="0" Size="80" Alignment="4" Flags="0" Version="3" Hash="992938833">
+      <Members>
+        <Member Name="vertices" Offset="8" Type="39" Flags="32" />
+        <Member Name="indices16" Offset="20" Type="37" Flags="32" />
+        <Member Name="indices32" Offset="32" Type="40" Flags="32" />
+        <Member Name="materialIndices" Offset="44" Type="41" Flags="32" />
+        <Member Name="materials" Offset="56" Type="43" Flags="32" />
+        <Member Name="materialIndices16" Offset="68" Type="37" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="39" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="18" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="18" />
+      </Template>
+    </HavokType>
+    <HavokType Id="40" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="6" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="6" />
+      </Template>
+    </HavokType>
+    <HavokType Id="41" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="7" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="42" Name="hkpMeshMaterial" Parent="0" Optionals="45" Format="7" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" Hash="0">
+      <Members>
+        <Member Name="filterInfo" Offset="0" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="43" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="42" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="42" />
+      </Template>
+    </HavokType>
+    <HavokType Id="44" Name="T*" Parent="0" Optionals="11" Format="6" SubType="38" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="38" />
+      </Template>
+    </HavokType>
+    <HavokType Id="45" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="44" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="44" />
+      </Template>
+    </HavokType>
+    <HavokType Id="46" Name="hkpStorageExtendedMeshShapeShapeSubpartStorage" Parent="2" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="2" Hash="1344879085">
+      <Members>
+        <Member Name="materialIndices" Offset="8" Type="41" Flags="32" />
+        <Member Name="materials" Offset="20" Type="43" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="47" Name="T*" Parent="0" Optionals="11" Format="6" SubType="46" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="46" />
+      </Template>
+    </HavokType>
+    <HavokType Id="48" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="47" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="47" />
+      </Template>
+    </HavokType>
+    <HavokType Id="49" Name="T*" Parent="0" Optionals="11" Format="6" SubType="1" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="1" />
+      </Template>
+    </HavokType>
+    <HavokType Id="50" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="49" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="49" />
+      </Template>
+    </HavokType>
+    <HavokType Id="51" Name="hkAabb" Parent="0" Optionals="45" Format="7" SubType="0" Size="32" Alignment="16" Flags="0" Version="0" Hash="1251248918">
+      <Members>
+        <Member Name="min" Offset="0" Type="18" Flags="32" />
+        <Member Name="max" Offset="16" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="52" Name="hkAabbUint32" Parent="0" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="0" Hash="2886223657">
+      <Members>
+        <Member Name="min" Offset="0" Type="53" Flags="32" />
+        <Member Name="expansionMin" Offset="12" Type="55" Flags="32" />
+        <Member Name="expansionShift" Offset="15" Type="54" Flags="32" />
+        <Member Name="max" Offset="16" Type="53" Flags="32" />
+        <Member Name="expansionMax" Offset="28" Type="55" Flags="32" />
+        <Member Name="sortIndex" Offset="31" Type="54" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="53" Name="T[N]" Parent="0" Optionals="11" Format="776" SubType="6" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="6" />
+        <Parameter Name="N" Kind="Value" Value="3" />
+      </Template>
+    </HavokType>
+    <HavokType Id="54" Name="char" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="55" Name="T[N]" Parent="0" Optionals="11" Format="776" SubType="54" Size="3" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="54" />
+        <Parameter Name="N" Kind="Value" Value="3" />
+      </Template>
+    </HavokType>
+    <HavokType Id="56" Name="hkMoppBvTreeShapeBase" Parent="57" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="1092081166">
+      <Members>
+        <Member Name="code" Offset="16" Type="60" Flags="32" />
+        <Member Name="moppData" Offset="20" Type="17" Flags="33" />
+        <Member Name="moppDataSize" Offset="24" Type="6" Flags="33" />
+        <Member Name="codeInfoCopy" Offset="32" Type="18" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="57" Name="hkpBvTreeShape" Parent="14" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="3891046379" />
+    <HavokType Id="58" Name="hkpMoppCode" Parent="2" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="1928223224">
+      <Members>
+        <Member Name="info" Offset="16" Type="59" Flags="32" />
+        <Member Name="data" Offset="32" Type="41" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="59" Name="hkpMoppCodeCodeInfo" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="16" Flags="0" Version="0" Hash="3640507144">
+      <Members>
+        <Member Name="offset" Offset="0" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="60" Name="T*" Parent="0" Optionals="11" Format="6" SubType="58" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="58" />
+      </Template>
+    </HavokType>
+    <HavokType Id="61" Name="hkMotionState" Parent="0" Optionals="45" Format="7" SubType="0" Size="176" Alignment="16" Flags="0" Version="0" Hash="105807076">
+      <Members>
+        <Member Name="transform" Offset="0" Type="62" Flags="32" />
+        <Member Name="sweptTransform" Offset="64" Type="63" Flags="32" />
+        <Member Name="deltaAngle" Offset="144" Type="18" Flags="32" />
+        <Member Name="objectRadius" Offset="160" Type="19" Flags="32" />
+        <Member Name="linearDamping" Offset="164" Type="19" Flags="32" />
+        <Member Name="angularDamping" Offset="168" Type="19" Flags="32" />
+        <Member Name="maxLinearVelocity" Offset="172" Type="7" Flags="32" />
+        <Member Name="maxAngularVelocity" Offset="173" Type="7" Flags="32" />
+        <Member Name="deactivationClass" Offset="174" Type="7" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="62" Name="hkTransform" Parent="0" Optionals="11" Format="4136" SubType="19" Size="64" Alignment="16" Flags="0" Version="0" />
+    <HavokType Id="63" Name="hkSweptTransform" Parent="0" Optionals="45" Format="7" SubType="0" Size="80" Alignment="16" Flags="0" Version="0" Hash="189683568">
+      <Members>
+        <Member Name="centerOfMass0" Offset="0" Type="18" Flags="32" />
+        <Member Name="centerOfMass1" Offset="16" Type="18" Flags="32" />
+        <Member Name="rotation0" Offset="32" Type="35" Flags="32" />
+        <Member Name="rotation1" Offset="48" Type="35" Flags="32" />
+        <Member Name="centerOfMassLocal" Offset="64" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="64" Name="hkMultiThreadCheck" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="473729056">
+      <Members>
+        <Member Name="threadId" Offset="0" Type="6" Flags="33" />
+        <Member Name="markCount" Offset="4" Type="5" Flags="33" />
+        <Member Name="markBitStack" Offset="6" Type="4" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="65" Name="hkRootLevelContainer" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="4120421198">
+      <Members>
+        <Member Name="namedVariants" Offset="0" Type="71" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="66" Name="hkRootLevelContainer::NamedVariant" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="2235206044">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="className" Offset="4" Type="67" Flags="32" />
+        <Member Name="variant" Offset="8" Type="68" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="67" Name="char*" Parent="0" Optionals="9" Format="3" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="68" Name="hkVariant" Parent="0" Optionals="41" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0">
+      <Members>
+        <Member Name="object" Offset="0" Type="17" Flags="32" />
+        <Member Name="class" Offset="4" Type="70" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="69" Name="hkClass" Parent="0" Optionals="9" Format="7" SubType="0" Size="0" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="70" Name="T*" Parent="0" Optionals="11" Format="6" SubType="69" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="69" />
+      </Template>
+    </HavokType>
+    <HavokType Id="71" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="66" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="66" />
+      </Template>
+    </HavokType>
+    <HavokType Id="72" Name="hkWorldMemoryAvailableWatchDog" Parent="2" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="219412148">
+      <Members>
+        <Member Name="minMemoryAvailable" Offset="8" Type="9" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="73" Name="hkaAnimatedReferenceFrame" Parent="2" Optionals="45" Format="7" SubType="0" Size="8" Alignment="2" Flags="0" Version="0" Hash="3666640253" />
+    <HavokType Id="74" Name="hkaAnimationBinding" Parent="0" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="4215890036">
+      <Members>
+        <Member Name="animation" Offset="0" Type="84" Flags="32" />
+        <Member Name="transformTrackToBoneIndices" Offset="4" Type="85" Flags="32" />
+        <Member Name="floatTrackToFloatSlotIndices" Offset="12" Type="85" Flags="32" />
+        <Member Name="blendHint" Offset="20" Type="87" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="75" Name="hkaSkeletalAnimation" Parent="2" Optionals="45" Format="7" SubType="0" Size="36" Alignment="4" Flags="0" Version="0" Hash="2566467901">
+      <Members>
+        <Member Name="type" Offset="8" Type="77" Flags="32" />
+        <Member Name="duration" Offset="12" Type="19" Flags="32" />
+        <Member Name="numberOfTransformTracks" Offset="16" Type="9" Flags="32" />
+        <Member Name="numberOfFloatTracks" Offset="20" Type="9" Flags="32" />
+        <Member Name="extractedMotion" Offset="24" Type="78" Flags="32" />
+        <Member Name="annotationTracks" Offset="28" Type="83" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="76" Name="hkaSkeletalAnimation::AnimationType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="HK_UNKNOWN_ANIMATION" Value="0" />
+        <Preset Name="HK_INTERLEAVED_ANIMATION" Value="1" />
+        <Preset Name="HK_DELTA_COMPRESSED_ANIMATION" Value="2" />
+        <Preset Name="HK_WAVELET_COMPRESSED_ANIMATION" Value="3" />
+        <Preset Name="HK_MIRRORED_ANIMATION" Value="4" />
+        <Preset Name="HK_SPLINE_COMPRESSED_ANIMATION" Value="5" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="77" Name="hkEnum" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="76" />
+        <Parameter Name="STORAGE" Kind="Type" Value="9" />
+      </Template>
+    </HavokType>
+    <HavokType Id="78" Name="T*" Parent="0" Optionals="11" Format="6" SubType="73" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="73" />
+      </Template>
+    </HavokType>
+    <HavokType Id="79" Name="hkaAnnotationTrack" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="2221917840">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="annotations" Offset="4" Type="81" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="80" Name="hkaAnnotationTrack::Annotation" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="1930987722">
+      <Members>
+        <Member Name="time" Offset="0" Type="19" Flags="32" />
+        <Member Name="text" Offset="4" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="81" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="80" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="80" />
+      </Template>
+    </HavokType>
+    <HavokType Id="82" Name="T*" Parent="0" Optionals="11" Format="6" SubType="79" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="79" />
+      </Template>
+    </HavokType>
+    <HavokType Id="83" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="82" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="82" />
+      </Template>
+    </HavokType>
+    <HavokType Id="84" Name="T*" Parent="0" Optionals="11" Format="6" SubType="75" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="75" />
+      </Template>
+    </HavokType>
+    <HavokType Id="85" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="5" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="5" />
+      </Template>
+    </HavokType>
+    <HavokType Id="86" Name="hkaAnimationBinding::BlendHint" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="NORMAL" Value="0" />
+        <Preset Name="ADDITIVE" Value="1" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="87" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="86" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="88" Name="hkaAnimationContainer" Parent="0" Optionals="45" Format="7" SubType="0" Size="40" Alignment="4" Flags="0" Version="0" Hash="4099301997">
+      <Members>
+        <Member Name="skeletons" Offset="0" Type="97" Flags="32" />
+        <Member Name="animations" Offset="8" Type="98" Flags="32" />
+        <Member Name="bindings" Offset="16" Type="100" Flags="32" />
+        <Member Name="attachments" Offset="24" Type="104" Flags="32" />
+        <Member Name="skins" Offset="32" Type="140" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="89" Name="hkaSkeleton" Parent="0" Optionals="45" Format="7" SubType="0" Size="36" Alignment="4" Flags="0" Version="0" Hash="860733036">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="parentIndices" Offset="4" Type="85" Flags="32" />
+        <Member Name="bones" Offset="12" Type="92" Flags="32" />
+        <Member Name="referencePose" Offset="20" Type="94" Flags="32" />
+        <Member Name="floatSlots" Offset="28" Type="95" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="90" Name="hkaBone" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="2805993968">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="lockTranslation" Offset="4" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="91" Name="T*" Parent="0" Optionals="11" Format="6" SubType="90" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="90" />
+      </Template>
+    </HavokType>
+    <HavokType Id="92" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="91" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="91" />
+      </Template>
+    </HavokType>
+    <HavokType Id="93" Name="hkQsTransform" Parent="0" Optionals="41" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0">
+      <Members>
+        <Member Name="translation" Offset="0" Type="18" Flags="32" />
+        <Member Name="rotation" Offset="16" Type="35" Flags="32" />
+        <Member Name="scale" Offset="32" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="94" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="93" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="93" />
+      </Template>
+    </HavokType>
+    <HavokType Id="95" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="67" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="67" />
+      </Template>
+    </HavokType>
+    <HavokType Id="96" Name="T*" Parent="0" Optionals="11" Format="6" SubType="89" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="89" />
+      </Template>
+    </HavokType>
+    <HavokType Id="97" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="96" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="96" />
+      </Template>
+    </HavokType>
+    <HavokType Id="98" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="84" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="84" />
+      </Template>
+    </HavokType>
+    <HavokType Id="99" Name="T*" Parent="0" Optionals="11" Format="6" SubType="74" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="74" />
+      </Template>
+    </HavokType>
+    <HavokType Id="100" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="99" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="99" />
+      </Template>
+    </HavokType>
+    <HavokType Id="101" Name="hkaBoneAttachment" Parent="0" Optionals="45" Format="7" SubType="0" Size="80" Alignment="16" Flags="0" Version="0" Hash="2346532506">
+      <Members>
+        <Member Name="boneFromAttachment" Offset="0" Type="102" Flags="32" />
+        <Member Name="attachment" Offset="64" Type="68" Flags="32" />
+        <Member Name="name" Offset="72" Type="67" Flags="32" />
+        <Member Name="boneIndex" Offset="76" Type="5" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="102" Name="hkMatrix4" Parent="0" Optionals="11" Format="4136" SubType="19" Size="64" Alignment="16" Flags="0" Version="0" />
+    <HavokType Id="103" Name="T*" Parent="0" Optionals="11" Format="6" SubType="101" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="101" />
+      </Template>
+    </HavokType>
+    <HavokType Id="104" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="103" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="103" />
+      </Template>
+    </HavokType>
+    <HavokType Id="105" Name="hkaMeshBinding" Parent="0" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="3451067916">
+      <Members>
+        <Member Name="mesh" Offset="0" Type="135" Flags="32" />
+        <Member Name="skeleton" Offset="4" Type="96" Flags="32" />
+        <Member Name="mappings" Offset="8" Type="137" Flags="32" />
+        <Member Name="boneFromSkinMeshTransforms" Offset="16" Type="138" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="106" Name="hkxMesh" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="1927866441">
+      <Members>
+        <Member Name="sections" Offset="0" Type="132" Flags="32" />
+        <Member Name="userChannelInfos" Offset="8" Type="134" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="107" Name="hkxMeshSection" Parent="0" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="2435614819">
+      <Members>
+        <Member Name="vertexBuffer" Offset="0" Type="112" Flags="32" />
+        <Member Name="indexBuffers" Offset="4" Type="119" Flags="32" />
+        <Member Name="material" Offset="12" Type="128" Flags="32" />
+        <Member Name="userChannels" Offset="16" Type="130" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="108" Name="hkxVertexBuffer" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="1460016212">
+      <Members>
+        <Member Name="vertexData" Offset="0" Type="109" Flags="33" />
+        <Member Name="format" Offset="12" Type="111" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="109" Name="hkHomogeneousArray" Parent="0" Optionals="9" Format="7" SubType="0" Size="12" Alignment="1" Flags="0" Version="0" />
+    <HavokType Id="110" Name="hkxVertexFormat" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="1" Flags="0" Version="0" Hash="933220756">
+      <Members>
+        <Member Name="stride" Offset="0" Type="7" Flags="32" />
+        <Member Name="positionOffset" Offset="1" Type="7" Flags="32" />
+        <Member Name="normalOffset" Offset="2" Type="7" Flags="32" />
+        <Member Name="tangentOffset" Offset="3" Type="7" Flags="32" />
+        <Member Name="binormalOffset" Offset="4" Type="7" Flags="32" />
+        <Member Name="numBonesPerVertex" Offset="5" Type="7" Flags="32" />
+        <Member Name="boneIndexOffset" Offset="6" Type="7" Flags="32" />
+        <Member Name="boneWeightOffset" Offset="7" Type="7" Flags="32" />
+        <Member Name="numTextureChannels" Offset="8" Type="7" Flags="32" />
+        <Member Name="tFloatCoordOffset" Offset="9" Type="7" Flags="32" />
+        <Member Name="tQuantizedCoordOffset" Offset="10" Type="7" Flags="32" />
+        <Member Name="colorOffset" Offset="11" Type="7" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="111" Name="T*" Parent="0" Optionals="11" Format="6" SubType="110" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="110" />
+      </Template>
+    </HavokType>
+    <HavokType Id="112" Name="T*" Parent="0" Optionals="11" Format="6" SubType="108" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="108" />
+      </Template>
+    </HavokType>
+    <HavokType Id="113" Name="hkxIndexBuffer" Parent="0" Optionals="45" Format="7" SubType="0" Size="28" Alignment="4" Flags="0" Version="0" Hash="478841911">
+      <Members>
+        <Member Name="indexType" Offset="0" Type="115" Flags="32" />
+        <Member Name="indices16" Offset="4" Type="116" Flags="32" />
+        <Member Name="indices32" Offset="12" Type="117" Flags="32" />
+        <Member Name="vertexBaseOffset" Offset="20" Type="6" Flags="32" />
+        <Member Name="length" Offset="24" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="114" Name="hkxIndexBuffer::IndexType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="INDEX_TYPE_INVALID" Value="0" />
+        <Preset Name="INDEX_TYPE_TRI_LIST" Value="1" />
+        <Preset Name="INDEX_TYPE_TRI_STRIP" Value="2" />
+        <Preset Name="INDEX_TYPE_TRI_FAN" Value="3" />
+        <Preset Name="INDEX_TYPE_MAX_ID" Value="4" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="115" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="114" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="116" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="4" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="4" />
+      </Template>
+    </HavokType>
+    <HavokType Id="117" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="6" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="6" />
+      </Template>
+    </HavokType>
+    <HavokType Id="118" Name="T*" Parent="0" Optionals="11" Format="6" SubType="113" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="113" />
+      </Template>
+    </HavokType>
+    <HavokType Id="119" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="118" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="118" />
+      </Template>
+    </HavokType>
+    <HavokType Id="120" Name="hkxMaterial" Parent="121" Optionals="45" Format="7" SubType="0" Size="112" Alignment="16" Flags="0" Version="0" Hash="4075555996">
+      <Members>
+        <Member Name="name" Offset="8" Type="67" Flags="32" />
+        <Member Name="stages" Offset="12" Type="127" Flags="32" />
+        <Member Name="diffuseColor" Offset="32" Type="18" Flags="32" />
+        <Member Name="ambientColor" Offset="48" Type="18" Flags="32" />
+        <Member Name="specularColor" Offset="64" Type="18" Flags="32" />
+        <Member Name="emissiveColor" Offset="80" Type="18" Flags="32" />
+        <Member Name="subMaterials" Offset="96" Type="129" Flags="32" />
+        <Member Name="extraData" Offset="104" Type="68" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="121" Name="hkxAttributeHolder" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="1146766394">
+      <Members>
+        <Member Name="attributeGroups" Offset="0" Type="125" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="122" Name="hkxAttributeGroup" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="375898140">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="attributes" Offset="4" Type="124" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="123" Name="hkxAttribute" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="2437785281">
+      <Members>
+        <Member Name="name" Offset="0" Type="67" Flags="32" />
+        <Member Name="value" Offset="4" Type="68" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="124" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="123" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="123" />
+      </Template>
+    </HavokType>
+    <HavokType Id="125" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="122" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="122" />
+      </Template>
+    </HavokType>
+    <HavokType Id="126" Name="hkxMaterial::TextureStage" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="3766860447">
+      <Members>
+        <Member Name="texture" Offset="0" Type="68" Flags="32" />
+        <Member Name="usageHint" Offset="8" Type="9" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="127" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="126" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="126" />
+      </Template>
+    </HavokType>
+    <HavokType Id="128" Name="T*" Parent="0" Optionals="11" Format="6" SubType="120" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="120" />
+      </Template>
+    </HavokType>
+    <HavokType Id="129" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="128" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="128" />
+      </Template>
+    </HavokType>
+    <HavokType Id="130" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="68" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="68" />
+      </Template>
+    </HavokType>
+    <HavokType Id="131" Name="T*" Parent="0" Optionals="11" Format="6" SubType="107" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="107" />
+      </Template>
+    </HavokType>
+    <HavokType Id="132" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="131" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="131" />
+      </Template>
+    </HavokType>
+    <HavokType Id="133" Name="hkxMesh::UserChannelInfo" Parent="121" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="1693032508">
+      <Members>
+        <Member Name="name" Offset="8" Type="67" Flags="32" />
+        <Member Name="className" Offset="12" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="134" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="133" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="133" />
+      </Template>
+    </HavokType>
+    <HavokType Id="135" Name="T*" Parent="0" Optionals="11" Format="6" SubType="106" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="106" />
+      </Template>
+    </HavokType>
+    <HavokType Id="136" Name="hkaMeshBinding::Mapping" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="1302767348">
+      <Members>
+        <Member Name="mapping" Offset="0" Type="85" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="137" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="136" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="136" />
+      </Template>
+    </HavokType>
+    <HavokType Id="138" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="62" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="62" />
+      </Template>
+    </HavokType>
+    <HavokType Id="139" Name="T*" Parent="0" Optionals="11" Format="6" SubType="105" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="105" />
+      </Template>
+    </HavokType>
+    <HavokType Id="140" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="139" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="139" />
+      </Template>
+    </HavokType>
+    <HavokType Id="141" Name="hkaDefaultAnimatedReferenceFrame" Parent="73" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="305090667">
+      <Members>
+        <Member Name="up" Offset="16" Type="18" Flags="32" />
+        <Member Name="forward" Offset="32" Type="18" Flags="32" />
+        <Member Name="duration" Offset="48" Type="19" Flags="32" />
+        <Member Name="referenceFrameSamples" Offset="52" Type="142" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="142" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="18" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="18" />
+      </Template>
+    </HavokType>
+    <HavokType Id="143" Name="hkaDeltaCompressedSkeletalAnimation" Parent="75" Optionals="45" Format="7" SubType="0" Size="104" Alignment="4" Flags="0" Version="0" Hash="2210822476">
+      <Members>
+        <Member Name="numberOfPoses" Offset="36" Type="9" Flags="32" />
+        <Member Name="blockSize" Offset="40" Type="9" Flags="32" />
+        <Member Name="qFormat" Offset="44" Type="144" Flags="32" />
+        <Member Name="quantizedDataIdx" Offset="64" Type="6" Flags="32" />
+        <Member Name="quantizedDataSize" Offset="68" Type="6" Flags="32" />
+        <Member Name="staticMaskIdx" Offset="72" Type="6" Flags="32" />
+        <Member Name="staticMaskSize" Offset="76" Type="6" Flags="32" />
+        <Member Name="staticDOFsIdx" Offset="80" Type="6" Flags="32" />
+        <Member Name="staticDOFsSize" Offset="84" Type="6" Flags="32" />
+        <Member Name="totalBlockSize" Offset="88" Type="6" Flags="32" />
+        <Member Name="lastBlockSize" Offset="92" Type="6" Flags="32" />
+        <Member Name="dataBuffer" Offset="96" Type="8" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="144" Name="hkaDeltaCompressedSkeletalAnimationQuantizationFormat" Parent="0" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="1917482337">
+      <Members>
+        <Member Name="maxBitWidth" Offset="0" Type="7" Flags="32" />
+        <Member Name="preserved" Offset="1" Type="7" Flags="32" />
+        <Member Name="numD" Offset="4" Type="6" Flags="32" />
+        <Member Name="offsetIdx" Offset="8" Type="6" Flags="32" />
+        <Member Name="scaleIdx" Offset="12" Type="6" Flags="32" />
+        <Member Name="bitWidthIdx" Offset="16" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="145" Name="hkaInterleavedSkeletalAnimation" Parent="75" Optionals="45" Format="7" SubType="0" Size="52" Alignment="4" Flags="0" Version="0" Hash="1655713403">
+      <Members>
+        <Member Name="transforms" Offset="36" Type="94" Flags="32" />
+        <Member Name="floats" Offset="44" Type="146" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="146" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="19" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="19" />
+      </Template>
+    </HavokType>
+    <HavokType Id="147" Name="hkaRagdollInstance" Parent="2" Optionals="45" Format="7" SubType="0" Size="48" Alignment="4" Flags="0" Version="0" Hash="357124328">
+      <Members>
+        <Member Name="rigidBodies" Offset="8" Type="181" Flags="32" />
+        <Member Name="constraints" Offset="20" Type="196" Flags="32" />
+        <Member Name="boneToRigidBodyMap" Offset="32" Type="197" Flags="32" />
+        <Member Name="skeleton" Offset="44" Type="96" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="148" Name="hkpRigidBody" Parent="149" Optionals="45" Format="7" SubType="0" Size="512" Alignment="16" Flags="0" Version="0" Hash="841277046" />
+    <HavokType Id="149" Name="hkpEntity" Parent="150" Optionals="45" Format="7" SubType="0" Size="512" Alignment="16" Flags="0" Version="0" Hash="4202267959">
+      <Members>
+        <Member Name="material" Offset="128" Type="166" Flags="32" />
+        <Member Name="breakOffPartsUtil" Offset="140" Type="17" Flags="33" />
+        <Member Name="solverData" Offset="144" Type="6" Flags="33" />
+        <Member Name="storageIndex" Offset="148" Type="4" Flags="32" />
+        <Member Name="processContactCallbackDelay" Offset="150" Type="4" Flags="32" />
+        <Member Name="constraintsMaster" Offset="152" Type="169" Flags="33" />
+        <Member Name="constraintsSlave" Offset="160" Type="161" Flags="33" />
+        <Member Name="constraintRuntime" Offset="172" Type="161" Flags="33" />
+        <Member Name="simulationIsland" Offset="184" Type="17" Flags="33" />
+        <Member Name="autoRemoveLevel" Offset="188" Type="22" Flags="32" />
+        <Member Name="numUserDatasInContactPointProperties" Offset="189" Type="7" Flags="32" />
+        <Member Name="uid" Offset="192" Type="6" Flags="32" />
+        <Member Name="spuCollisionCallback" Offset="196" Type="170" Flags="32" />
+        <Member Name="extendedListeners" Offset="204" Type="17" Flags="33" />
+        <Member Name="motion" Offset="208" Type="171" Flags="32" />
+        <Member Name="collisionListeners" Offset="496" Type="169" Flags="33" />
+        <Member Name="actions" Offset="504" Type="169" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="150" Name="hkpWorldObject" Parent="2" Optionals="45" Format="7" SubType="0" Size="128" Alignment="4" Flags="0" Version="0" Hash="1358360223">
+      <Members>
+        <Member Name="world" Offset="8" Type="17" Flags="33" />
+        <Member Name="userData" Offset="12" Type="15" Flags="32" />
+        <Member Name="collidable" Offset="16" Type="151" Flags="32" />
+        <Member Name="multiThreadCheck" Offset="104" Type="64" Flags="32" />
+        <Member Name="name" Offset="112" Type="67" Flags="32" />
+        <Member Name="properties" Offset="116" Type="165" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="151" Name="hkpLinkedCollidable" Parent="152" Optionals="45" Format="7" SubType="0" Size="88" Alignment="4" Flags="0" Version="0" Hash="1317658864">
+      <Members>
+        <Member Name="collisionEntries" Offset="76" Type="161" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="152" Name="hkpCollidable" Parent="153" Optionals="45" Format="7" SubType="0" Size="76" Alignment="4" Flags="0" Version="0" Hash="1484366531">
+      <Members>
+        <Member Name="ownerOffset" Offset="16" Type="22" Flags="33" />
+        <Member Name="forceCollideOntoPpu" Offset="17" Type="7" Flags="32" />
+        <Member Name="shapeSizeOnSpu" Offset="18" Type="4" Flags="33" />
+        <Member Name="broadPhaseHandle" Offset="20" Type="156" Flags="32" />
+        <Member Name="boundingVolumeData" Offset="32" Type="158" Flags="32" />
+        <Member Name="allowedPenetrationDepth" Offset="72" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="153" Name="hkpCdBody" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="3914147464">
+      <Members>
+        <Member Name="shape" Offset="0" Type="154" Flags="32" />
+        <Member Name="shapeKey" Offset="4" Type="6" Flags="32" />
+        <Member Name="motion" Offset="8" Type="17" Flags="33" />
+        <Member Name="parent" Offset="12" Type="155" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="154" Name="T*" Parent="0" Optionals="11" Format="6" SubType="14" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="14" />
+      </Template>
+    </HavokType>
+    <HavokType Id="155" Name="T*" Parent="0" Optionals="11" Format="6" SubType="153" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="153" />
+      </Template>
+    </HavokType>
+    <HavokType Id="156" Name="hkpTypedBroadPhaseHandle" Parent="157" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="2772011035">
+      <Members>
+        <Member Name="type" Offset="4" Type="22" Flags="32" />
+        <Member Name="ownerOffset" Offset="5" Type="22" Flags="33" />
+        <Member Name="objectQualityType" Offset="6" Type="4" Flags="32" />
+        <Member Name="collisionFilterInfo" Offset="8" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="157" Name="hkpBroadPhaseHandle" Parent="0" Optionals="45" Format="7" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" Hash="2483382748">
+      <Members>
+        <Member Name="id" Offset="0" Type="6" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="158" Name="hkpCollidableBoundingVolumeData" Parent="0" Optionals="45" Format="7" SubType="0" Size="40" Alignment="4" Flags="0" Version="0" Hash="2545177895">
+      <Members>
+        <Member Name="min" Offset="0" Type="53" Flags="32" />
+        <Member Name="expansionMin" Offset="12" Type="159" Flags="32" />
+        <Member Name="expansionShift" Offset="15" Type="7" Flags="32" />
+        <Member Name="max" Offset="16" Type="53" Flags="32" />
+        <Member Name="expansionMax" Offset="28" Type="159" Flags="32" />
+        <Member Name="padding" Offset="31" Type="7" Flags="32" />
+        <Member Name="numChildShapeAabbs" Offset="32" Type="4" Flags="32" />
+        <Member Name="childShapeAabbs" Offset="36" Type="160" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="159" Name="T[N]" Parent="0" Optionals="11" Format="776" SubType="7" Size="3" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="7" />
+        <Parameter Name="N" Kind="Value" Value="3" />
+      </Template>
+    </HavokType>
+    <HavokType Id="160" Name="T*" Parent="0" Optionals="11" Format="6" SubType="52" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="52" />
+      </Template>
+    </HavokType>
+    <HavokType Id="161" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="17" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="17" />
+      </Template>
+    </HavokType>
+    <HavokType Id="162" Name="hkpProperty" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="8" Flags="0" Version="0" Hash="2632124649">
+      <Members>
+        <Member Name="key" Offset="0" Type="6" Flags="32" />
+        <Member Name="alignmentPadding" Offset="4" Type="6" Flags="32" />
+        <Member Name="value" Offset="8" Type="163" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="163" Name="hkpPropertyValue" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="8" Flags="0" Version="0" Hash="3344508330">
+      <Members>
+        <Member Name="data" Offset="0" Type="164" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="164" Name="hkUint64" Parent="0" Optionals="9" Format="65540" SubType="0" Size="8" Alignment="8" Flags="0" Version="0" />
+    <HavokType Id="165" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="162" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="162" />
+      </Template>
+    </HavokType>
+    <HavokType Id="166" Name="hkpMaterial" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="75866724">
+      <Members>
+        <Member Name="responseType" Offset="0" Type="168" Flags="32" />
+        <Member Name="friction" Offset="4" Type="19" Flags="32" />
+        <Member Name="restitution" Offset="8" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="167" Name="hkpMaterial::ResponseType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="RESPONSE_INVALID" Value="0" />
+        <Preset Name="RESPONSE_SIMPLE_CONTACT" Value="1" />
+        <Preset Name="RESPONSE_REPORTING" Value="2" />
+        <Preset Name="RESPONSE_NONE" Value="3" />
+        <Preset Name="RESPONSE_MAX_ID" Value="4" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="168" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="167" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="169" Name="hkpEntitySmallArraySerializeOverrideType" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="3944965313">
+      <Members>
+        <Member Name="data" Offset="0" Type="17" Flags="32" />
+        <Member Name="size" Offset="4" Type="4" Flags="32" />
+        <Member Name="capacityAndFlags" Offset="6" Type="4" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="170" Name="hkpEntitySpuCollisionCallback" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="2165604101">
+      <Members>
+        <Member Name="util" Offset="0" Type="17" Flags="33" />
+        <Member Name="capacity" Offset="4" Type="4" Flags="33" />
+        <Member Name="eventFilter" Offset="6" Type="7" Flags="32" />
+        <Member Name="userFilter" Offset="7" Type="7" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="171" Name="hkpMaxSizeMotion" Parent="172" Optionals="45" Format="7" SubType="0" Size="288" Alignment="16" Flags="0" Version="0" Hash="2884171000" />
+    <HavokType Id="172" Name="hkpKeyframedRigidMotion" Parent="173" Optionals="45" Format="7" SubType="0" Size="288" Alignment="16" Flags="0" Version="0" Hash="2332700095" />
+    <HavokType Id="173" Name="hkpMotion" Parent="2" Optionals="45" Format="7" SubType="0" Size="288" Alignment="16" Flags="0" Version="0" Hash="337296841">
+      <Members>
+        <Member Name="type" Offset="8" Type="175" Flags="32" />
+        <Member Name="deactivationIntegrateCounter" Offset="9" Type="7" Flags="32" />
+        <Member Name="deactivationNumInactiveFrames" Offset="10" Type="176" Flags="32" />
+        <Member Name="motionState" Offset="16" Type="61" Flags="32" />
+        <Member Name="inertiaAndMassInv" Offset="192" Type="18" Flags="32" />
+        <Member Name="linearVelocity" Offset="208" Type="18" Flags="32" />
+        <Member Name="angularVelocity" Offset="224" Type="18" Flags="32" />
+        <Member Name="deactivationRefPosition" Offset="240" Type="177" Flags="32" />
+        <Member Name="deactivationRefOrientation" Offset="272" Type="178" Flags="32" />
+        <Member Name="savedMotion" Offset="280" Type="179" Flags="32" />
+        <Member Name="savedQualityTypeIndex" Offset="284" Type="4" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="174" Name="hkpMotion::MotionType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="MOTION_INVALID" Value="0" />
+        <Preset Name="MOTION_DYNAMIC" Value="1" />
+        <Preset Name="MOTION_SPHERE_INERTIA" Value="2" />
+        <Preset Name="MOTION_STABILIZED_SPHERE_INERTIA" Value="3" />
+        <Preset Name="MOTION_BOX_INERTIA" Value="4" />
+        <Preset Name="MOTION_STABILIZED_BOX_INERTIA" Value="5" />
+        <Preset Name="MOTION_KEYFRAMED" Value="6" />
+        <Preset Name="MOTION_FIXED" Value="7" />
+        <Preset Name="MOTION_THIN_BOX_INERTIA" Value="8" />
+        <Preset Name="MOTION_CHARACTER" Value="9" />
+        <Preset Name="MOTION_MAX_ID" Value="10" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="175" Name="hkEnum" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="174" />
+        <Parameter Name="STORAGE" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="176" Name="T[N]" Parent="0" Optionals="11" Format="520" SubType="4" Size="4" Alignment="2" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="4" />
+        <Parameter Name="N" Kind="Value" Value="2" />
+      </Template>
+    </HavokType>
+    <HavokType Id="177" Name="T[N]" Parent="0" Optionals="11" Format="520" SubType="18" Size="32" Alignment="16" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="18" />
+        <Parameter Name="N" Kind="Value" Value="2" />
+      </Template>
+    </HavokType>
+    <HavokType Id="178" Name="T[N]" Parent="0" Optionals="11" Format="520" SubType="6" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="6" />
+        <Parameter Name="N" Kind="Value" Value="2" />
+      </Template>
+    </HavokType>
+    <HavokType Id="179" Name="T*" Parent="0" Optionals="11" Format="6" SubType="171" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="171" />
+      </Template>
+    </HavokType>
+    <HavokType Id="180" Name="T*" Parent="0" Optionals="11" Format="6" SubType="148" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="148" />
+      </Template>
+    </HavokType>
+    <HavokType Id="181" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="180" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="180" />
+      </Template>
+    </HavokType>
+    <HavokType Id="182" Name="hkpConstraintInstance" Parent="2" Optionals="45" Format="7" SubType="0" Size="44" Alignment="4" Flags="0" Version="0" Hash="540259685">
+      <Members>
+        <Member Name="owner" Offset="8" Type="17" Flags="33" />
+        <Member Name="data" Offset="12" Type="184" Flags="32" />
+        <Member Name="constraintModifiers" Offset="16" Type="190" Flags="32" />
+        <Member Name="entities" Offset="20" Type="192" Flags="32" />
+        <Member Name="priority" Offset="28" Type="194" Flags="32" />
+        <Member Name="wantRuntime" Offset="29" Type="16" Flags="32" />
+        <Member Name="name" Offset="32" Type="67" Flags="32" />
+        <Member Name="userData" Offset="36" Type="15" Flags="32" />
+        <Member Name="internal" Offset="40" Type="17" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="183" Name="hkpConstraintData" Parent="2" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="3247377799">
+      <Members>
+        <Member Name="userData" Offset="8" Type="15" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="184" Name="T*" Parent="0" Optionals="11" Format="6" SubType="183" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="183" />
+      </Template>
+    </HavokType>
+    <HavokType Id="185" Name="hkpModifierConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="0" Hash="3145348235">
+      <Members>
+        <Member Name="modifierAtomSize" Offset="16" Type="4" Flags="32" />
+        <Member Name="childSize" Offset="18" Type="4" Flags="32" />
+        <Member Name="child" Offset="20" Type="189" Flags="32" />
+        <Member Name="pad" Offset="24" Type="178" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="186" Name="hkpConstraintAtom" Parent="0" Optionals="45" Format="7" SubType="0" Size="2" Alignment="2" Flags="0" Version="0" Hash="3986173188">
+      <Members>
+        <Member Name="type" Offset="0" Type="188" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="187" Name="hkpConstraintAtom::AtomType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="TYPE_INVALID" Value="0" />
+        <Preset Name="TYPE_BRIDGE" Value="1" />
+        <Preset Name="TYPE_SET_LOCAL_TRANSFORMS" Value="2" />
+        <Preset Name="TYPE_SET_LOCAL_TRANSLATIONS" Value="3" />
+        <Preset Name="TYPE_SET_LOCAL_ROTATIONS" Value="4" />
+        <Preset Name="TYPE_BALL_SOCKET" Value="5" />
+        <Preset Name="TYPE_STIFF_SPRING" Value="6" />
+        <Preset Name="TYPE_LIN" Value="7" />
+        <Preset Name="TYPE_LIN_SOFT" Value="8" />
+        <Preset Name="TYPE_LIN_LIMIT" Value="9" />
+        <Preset Name="TYPE_LIN_FRICTION" Value="10" />
+        <Preset Name="TYPE_LIN_MOTOR" Value="11" />
+        <Preset Name="TYPE_2D_ANG" Value="12" />
+        <Preset Name="TYPE_ANG" Value="13" />
+        <Preset Name="TYPE_ANG_LIMIT" Value="14" />
+        <Preset Name="TYPE_TWIST_LIMIT" Value="15" />
+        <Preset Name="TYPE_CONE_LIMIT" Value="16" />
+        <Preset Name="TYPE_ANG_FRICTION" Value="17" />
+        <Preset Name="TYPE_ANG_MOTOR" Value="18" />
+        <Preset Name="TYPE_RAGDOLL_MOTOR" Value="19" />
+        <Preset Name="TYPE_PULLEY" Value="20" />
+        <Preset Name="TYPE_OVERWRITE_PIVOT" Value="21" />
+        <Preset Name="TYPE_CONTACT" Value="22" />
+        <Preset Name="TYPE_MODIFIER_SOFT_CONTACT" Value="23" />
+        <Preset Name="TYPE_MODIFIER_MASS_CHANGER" Value="24" />
+        <Preset Name="TYPE_MODIFIER_VISCOUS_SURFACE" Value="25" />
+        <Preset Name="TYPE_MODIFIER_MOVING_SURFACE" Value="26" />
+        <Preset Name="TYPE_MODIFIER_IGNORE_CONSTRAINT" Value="27" />
+        <Preset Name="TYPE_MAX" Value="28" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="188" Name="hkEnum" Parent="0" Optionals="9" Format="16388" SubType="0" Size="2" Alignment="2" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="187" />
+        <Parameter Name="STORAGE" Kind="Type" Value="4" />
+      </Template>
+    </HavokType>
+    <HavokType Id="189" Name="T*" Parent="0" Optionals="11" Format="6" SubType="186" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="186" />
+      </Template>
+    </HavokType>
+    <HavokType Id="190" Name="T*" Parent="0" Optionals="11" Format="6" SubType="185" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="185" />
+      </Template>
+    </HavokType>
+    <HavokType Id="191" Name="T*" Parent="0" Optionals="11" Format="6" SubType="149" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="149" />
+      </Template>
+    </HavokType>
+    <HavokType Id="192" Name="T[N]" Parent="0" Optionals="11" Format="520" SubType="191" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="191" />
+        <Parameter Name="N" Kind="Value" Value="2" />
+      </Template>
+    </HavokType>
+    <HavokType Id="193" Name="hkpConstraintInstance::ConstraintPriority" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="PRIORITY_INVALID" Value="0" />
+        <Preset Name="PRIORITY_PSI" Value="1" />
+        <Preset Name="PRIORITY_TOI" Value="2" />
+        <Preset Name="PRIORITY_TOI_HIGHER" Value="3" />
+        <Preset Name="PRIORITY_TOI_FORCED" Value="4" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="194" Name="hkEnum" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="193" />
+        <Parameter Name="STORAGE" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="195" Name="T*" Parent="0" Optionals="11" Format="6" SubType="182" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="182" />
+      </Template>
+    </HavokType>
+    <HavokType Id="196" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="195" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="195" />
+      </Template>
+    </HavokType>
+    <HavokType Id="197" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="9" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="9" />
+      </Template>
+    </HavokType>
+    <HavokType Id="198" Name="hkaSkeletonMapper" Parent="2" Optionals="45" Format="7" SubType="0" Size="56" Alignment="4" Flags="0" Version="0" Hash="3990539314">
+      <Members>
+        <Member Name="mapping" Offset="8" Type="199" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="199" Name="hkaSkeletonMapperData" Parent="0" Optionals="45" Format="7" SubType="0" Size="48" Alignment="4" Flags="0" Version="0" Hash="315404029">
+      <Members>
+        <Member Name="skeletonA" Offset="0" Type="96" Flags="32" />
+        <Member Name="skeletonB" Offset="4" Type="96" Flags="32" />
+        <Member Name="simpleMappings" Offset="8" Type="201" Flags="32" />
+        <Member Name="chainMappings" Offset="20" Type="203" Flags="32" />
+        <Member Name="unmappedBones" Offset="32" Type="204" Flags="32" />
+        <Member Name="keepUnmappedLocal" Offset="44" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="200" Name="hkaSkeletonMapperData::SimpleMapping" Parent="0" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="872799946">
+      <Members>
+        <Member Name="boneA" Offset="0" Type="5" Flags="32" />
+        <Member Name="boneB" Offset="2" Type="5" Flags="32" />
+        <Member Name="aFromBTransform" Offset="16" Type="93" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="201" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="200" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="200" />
+      </Template>
+    </HavokType>
+    <HavokType Id="202" Name="hkaSkeletonMapperData::ChainMapping" Parent="0" Optionals="45" Format="7" SubType="0" Size="112" Alignment="16" Flags="0" Version="0" Hash="2770925519">
+      <Members>
+        <Member Name="startBoneA" Offset="0" Type="5" Flags="32" />
+        <Member Name="endBoneA" Offset="2" Type="5" Flags="32" />
+        <Member Name="startBoneB" Offset="4" Type="5" Flags="32" />
+        <Member Name="endBoneB" Offset="6" Type="5" Flags="32" />
+        <Member Name="startAFromBTransform" Offset="16" Type="93" Flags="32" />
+        <Member Name="endAFromBTransform" Offset="64" Type="93" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="203" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="202" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="202" />
+      </Template>
+    </HavokType>
+    <HavokType Id="204" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="5" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="5" />
+      </Template>
+    </HavokType>
+    <HavokType Id="205" Name="hkaWaveletSkeletalAnimation" Parent="75" Optionals="45" Format="7" SubType="0" Size="96" Alignment="4" Flags="0" Version="0" Hash="1500839912">
+      <Members>
+        <Member Name="numberOfPoses" Offset="36" Type="9" Flags="32" />
+        <Member Name="blockSize" Offset="40" Type="9" Flags="32" />
+        <Member Name="qFormat" Offset="44" Type="206" Flags="32" />
+        <Member Name="staticMaskIdx" Offset="64" Type="6" Flags="32" />
+        <Member Name="staticDOFsIdx" Offset="68" Type="6" Flags="32" />
+        <Member Name="blockIndexIdx" Offset="72" Type="6" Flags="32" />
+        <Member Name="blockIndexSize" Offset="76" Type="6" Flags="32" />
+        <Member Name="quantizedDataIdx" Offset="80" Type="6" Flags="32" />
+        <Member Name="quantizedDataSize" Offset="84" Type="6" Flags="32" />
+        <Member Name="dataBuffer" Offset="88" Type="8" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="206" Name="hkaWaveletSkeletalAnimationQuantizationFormat" Parent="0" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="1917482337">
+      <Members>
+        <Member Name="maxBitWidth" Offset="0" Type="7" Flags="32" />
+        <Member Name="preserved" Offset="1" Type="7" Flags="32" />
+        <Member Name="numD" Offset="4" Type="6" Flags="32" />
+        <Member Name="offsetIdx" Offset="8" Type="6" Flags="32" />
+        <Member Name="scaleIdx" Offset="12" Type="6" Flags="32" />
+        <Member Name="bitWidthIdx" Offset="16" Type="6" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="207" Name="hkp2dAngConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="4" Alignment="2" Flags="0" Version="0" Hash="2701990248">
+      <Members>
+        <Member Name="freeRotationAxis" Offset="2" Type="7" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="208" Name="hkpAction" Parent="2" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="3063311961">
+      <Members>
+        <Member Name="world" Offset="8" Type="17" Flags="33" />
+        <Member Name="island" Offset="12" Type="17" Flags="33" />
+        <Member Name="userData" Offset="16" Type="15" Flags="32" />
+        <Member Name="name" Offset="20" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="209" Name="hkpAngFrictionConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="2368267420">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="7" Flags="32" />
+        <Member Name="firstFrictionAxis" Offset="3" Type="7" Flags="32" />
+        <Member Name="numFrictionAxes" Offset="4" Type="7" Flags="32" />
+        <Member Name="maxFrictionTorque" Offset="8" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="210" Name="hkpAngLimitConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="0" Hash="3400945976">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="7" Flags="32" />
+        <Member Name="limitAxis" Offset="3" Type="7" Flags="32" />
+        <Member Name="minAngle" Offset="4" Type="19" Flags="32" />
+        <Member Name="maxAngle" Offset="8" Type="19" Flags="32" />
+        <Member Name="angularLimitsTauFactor" Offset="12" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="211" Name="hkpAngMotorConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="3181289841">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="16" Flags="32" />
+        <Member Name="motorAxis" Offset="3" Type="7" Flags="32" />
+        <Member Name="initializedOffset" Offset="4" Type="5" Flags="32" />
+        <Member Name="previousTargetAngleOffset" Offset="6" Type="5" Flags="32" />
+        <Member Name="correspondingAngLimitSolverResultOffset" Offset="8" Type="5" Flags="32" />
+        <Member Name="targetAngle" Offset="12" Type="19" Flags="32" />
+        <Member Name="motor" Offset="16" Type="215" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="212" Name="hkpConstraintMotor" Parent="2" Optionals="45" Format="7" SubType="0" Size="12" Alignment="2" Flags="0" Version="0" Hash="1782891287">
+      <Members>
+        <Member Name="type" Offset="8" Type="214" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="213" Name="hkpConstraintMotor::MotorType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="TYPE_INVALID" Value="0" />
+        <Preset Name="TYPE_POSITION" Value="1" />
+        <Preset Name="TYPE_VELOCITY" Value="2" />
+        <Preset Name="TYPE_SPRING_DAMPER" Value="3" />
+        <Preset Name="TYPE_CALLBACK" Value="4" />
+        <Preset Name="TYPE_MAX" Value="5" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="214" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="213" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="215" Name="T*" Parent="0" Optionals="11" Format="6" SubType="212" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="212" />
+      </Template>
+    </HavokType>
+    <HavokType Id="216" Name="hkpBallAndSocketConstraintData" Parent="183" Optionals="45" Format="7" SubType="0" Size="80" Alignment="16" Flags="0" Version="0" Hash="2007677935">
+      <Members>
+        <Member Name="atoms" Offset="16" Type="217" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="217" Name="hkpBallAndSocketConstraintData::Atoms" Parent="0" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="871842101">
+      <Members>
+        <Member Name="pivots" Offset="0" Type="218" Flags="32" />
+        <Member Name="ballSocket" Offset="48" Type="219" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="218" Name="hkpSetLocalTranslationsConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="4125286035">
+      <Members>
+        <Member Name="translationA" Offset="16" Type="18" Flags="32" />
+        <Member Name="translationB" Offset="32" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="219" Name="hkpBallSocketConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="2" Alignment="2" Flags="0" Version="0" Hash="493355078" />
+    <HavokType Id="220" Name="hkpBallSocketChainData" Parent="221" Optionals="45" Format="7" SubType="0" Size="52" Alignment="4" Flags="0" Version="0" Hash="3928151289">
+      <Members>
+        <Member Name="atoms" Offset="12" Type="222" Flags="32" />
+        <Member Name="infos" Offset="24" Type="225" Flags="32" />
+        <Member Name="tau" Offset="36" Type="19" Flags="32" />
+        <Member Name="damping" Offset="40" Type="19" Flags="32" />
+        <Member Name="cfm" Offset="44" Type="19" Flags="32" />
+        <Member Name="maxErrorDistance" Offset="48" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="221" Name="hkpConstraintChainData" Parent="183" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="200357075" />
+    <HavokType Id="222" Name="hkpBridgeAtoms" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="1900166185">
+      <Members>
+        <Member Name="bridgeAtom" Offset="0" Type="223" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="223" Name="hkpBridgeConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="831380100">
+      <Members>
+        <Member Name="buildJacobianFunc" Offset="4" Type="17" Flags="33" />
+        <Member Name="constraintData" Offset="8" Type="184" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="224" Name="hkpBallSocketChainDataConstraintInfo" Parent="0" Optionals="45" Format="7" SubType="0" Size="32" Alignment="16" Flags="0" Version="0" Hash="3385585138">
+      <Members>
+        <Member Name="pivotInA" Offset="0" Type="18" Flags="32" />
+        <Member Name="pivotInB" Offset="16" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="225" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="224" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="224" />
+      </Template>
+    </HavokType>
+    <HavokType Id="226" Name="hkpBoxShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="876925653">
+      <Members>
+        <Member Name="halfExtents" Offset="32" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="227" Name="hkpCapsuleShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="3708493779">
+      <Members>
+        <Member Name="vertexA" Offset="32" Type="18" Flags="32" />
+        <Member Name="vertexB" Offset="48" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="228" Name="hkpCollisionFilter" Parent="2" Optionals="45" Format="7" SubType="0" Size="48" Alignment="4" Flags="0" Version="0" Hash="1620443958">
+      <Members>
+        <Member Name="prepad" Offset="24" Type="178" Flags="32" />
+        <Member Name="type" Offset="32" Type="230" Flags="32" />
+        <Member Name="postpad" Offset="36" Type="53" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="229" Name="hkpCollisionFilter::hkpFilterType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="HK_FILTER_UNKNOWN" Value="0" />
+        <Preset Name="HK_FILTER_NULL" Value="1" />
+        <Preset Name="HK_FILTER_GROUP" Value="2" />
+        <Preset Name="HK_FILTER_LIST" Value="3" />
+        <Preset Name="HK_FILTER_CUSTOM" Value="4" />
+        <Preset Name="HK_FILTER_PAIR" Value="5" />
+        <Preset Name="HK_FILTER_CONSTRAINT" Value="6" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="230" Name="hkEnum" Parent="0" Optionals="9" Format="32772" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="229" />
+        <Parameter Name="STORAGE" Kind="Type" Value="6" />
+      </Template>
+    </HavokType>
+    <HavokType Id="231" Name="hkpConeLimitConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="4191801178">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="7" Flags="32" />
+        <Member Name="twistAxisInA" Offset="3" Type="7" Flags="32" />
+        <Member Name="refAxisInB" Offset="4" Type="7" Flags="32" />
+        <Member Name="angleMeasurementMode" Offset="5" Type="233" Flags="32" />
+        <Member Name="memOffsetToAngleOffset" Offset="6" Type="7" Flags="32" />
+        <Member Name="minAngle" Offset="8" Type="19" Flags="32" />
+        <Member Name="maxAngle" Offset="12" Type="19" Flags="32" />
+        <Member Name="angularLimitsTauFactor" Offset="16" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="232" Name="hkpConeLimitConstraintAtom::MeasurementMode" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="ZERO_WHEN_VECTORS_ALIGNED" Value="0" />
+        <Preset Name="ZERO_WHEN_VECTORS_PERPENDICULAR" Value="1" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="233" Name="hkEnum" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="232" />
+        <Parameter Name="STORAGE" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="234" Name="hkpConstraintChainInstance" Parent="182" Optionals="45" Format="7" SubType="0" Size="60" Alignment="4" Flags="0" Version="0" Hash="1202058507">
+      <Members>
+        <Member Name="chainedEntities" Offset="44" Type="235" Flags="32" />
+        <Member Name="action" Offset="56" Type="238" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="235" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="191" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="191" />
+      </Template>
+    </HavokType>
+    <HavokType Id="236" Name="hkpConstraintChainInstanceAction" Parent="208" Optionals="45" Format="7" SubType="0" Size="28" Alignment="4" Flags="0" Version="0" Hash="3980531496">
+      <Members>
+        <Member Name="constraintInstance" Offset="24" Type="237" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="237" Name="T*" Parent="0" Optionals="11" Format="6" SubType="234" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="234" />
+      </Template>
+    </HavokType>
+    <HavokType Id="238" Name="T*" Parent="0" Optionals="11" Format="6" SubType="236" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="236" />
+      </Template>
+    </HavokType>
+    <HavokType Id="239" Name="hkpConvexListFilter" Parent="2" Optionals="45" Format="7" SubType="0" Size="8" Alignment="2" Flags="0" Version="0" Hash="2177922212" />
+    <HavokType Id="240" Name="hkpConvexTransformShape" Parent="241" Optionals="45" Format="7" SubType="0" Size="96" Alignment="16" Flags="0" Version="1" Hash="2581205579">
+      <Members>
+        <Member Name="transform" Offset="32" Type="93" Flags="32" />
+        <Member Name="extraScale" Offset="80" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="241" Name="hkpConvexTransformShapeBase" Parent="31" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="0" Hash="0">
+      <Members>
+        <Member Name="childShape" Offset="20" Type="242" Flags="32" />
+        <Member Name="childShapeSize" Offset="28" Type="9" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="242" Name="hkpSingleShapeContainer" Parent="243" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="1940528440">
+      <Members>
+        <Member Name="childShape" Offset="4" Type="154" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="243" Name="hkpShapeContainer" Parent="0" Optionals="45" Format="7" SubType="0" Size="4" Alignment="1" Flags="0" Version="0" Hash="3765471744" />
+    <HavokType Id="244" Name="hkpConvexTranslateShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="1535885876">
+      <Members>
+        <Member Name="childShape" Offset="20" Type="242" Flags="32" />
+        <Member Name="childShapeSize" Offset="28" Type="9" Flags="33" />
+        <Member Name="translation" Offset="32" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="245" Name="hkpConvexVerticesConnectivity" Parent="2" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="0" Hash="1674808988">
+      <Members>
+        <Member Name="vertexIndices" Offset="8" Type="37" Flags="32" />
+        <Member Name="numVerticesPerFace" Offset="20" Type="41" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="246" Name="hkpConvexVerticesShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="96" Alignment="16" Flags="0" Version="0" Hash="1157570770">
+      <Members>
+        <Member Name="aabbHalfExtents" Offset="32" Type="18" Flags="32" />
+        <Member Name="aabbCenter" Offset="48" Type="18" Flags="32" />
+        <Member Name="rotatedVertices" Offset="64" Type="248" Flags="32" />
+        <Member Name="numVertices" Offset="76" Type="9" Flags="32" />
+        <Member Name="planeEquations" Offset="80" Type="39" Flags="32" />
+        <Member Name="connectivity" Offset="92" Type="249" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="247" Name="hkpConvexVerticesShapeFourVectors" Parent="0" Optionals="45" Format="7" SubType="0" Size="48" Alignment="16" Flags="0" Version="0" Hash="1031849407">
+      <Members>
+        <Member Name="x" Offset="0" Type="18" Flags="32" />
+        <Member Name="y" Offset="16" Type="18" Flags="32" />
+        <Member Name="z" Offset="32" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="248" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="247" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="247" />
+      </Template>
+    </HavokType>
+    <HavokType Id="249" Name="T*" Parent="0" Optionals="11" Format="6" SubType="245" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="245" />
+      </Template>
+    </HavokType>
+    <HavokType Id="250" Name="hkpCylinderShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="96" Alignment="16" Flags="0" Version="0" Hash="1044790330">
+      <Members>
+        <Member Name="cylRadius" Offset="20" Type="19" Flags="32" />
+        <Member Name="cylBaseRadiusFactorForHeightFieldCollisions" Offset="24" Type="19" Flags="32" />
+        <Member Name="vertexA" Offset="32" Type="18" Flags="32" />
+        <Member Name="vertexB" Offset="48" Type="18" Flags="32" />
+        <Member Name="perpendicular1" Offset="64" Type="18" Flags="32" />
+        <Member Name="perpendicular2" Offset="80" Type="18" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="251" Name="hkpLimitedForceConstraintMotor" Parent="212" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="863482032">
+      <Members>
+        <Member Name="minForce" Offset="12" Type="19" Flags="32" />
+        <Member Name="maxForce" Offset="16" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="252" Name="hkpLimitedHingeConstraintData" Parent="183" Optionals="45" Format="7" SubType="0" Size="224" Alignment="16" Flags="0" Version="0" Hash="3898845729">
+      <Members>
+        <Member Name="atoms" Offset="16" Type="253" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="253" Name="hkpLimitedHingeConstraintData::Atoms" Parent="0" Optionals="45" Format="7" SubType="0" Size="208" Alignment="16" Flags="0" Version="0" Hash="3952199065">
+      <Members>
+        <Member Name="transforms" Offset="0" Type="254" Flags="32" />
+        <Member Name="angMotor" Offset="144" Type="211" Flags="32" />
+        <Member Name="angFriction" Offset="164" Type="209" Flags="32" />
+        <Member Name="angLimit" Offset="176" Type="210" Flags="32" />
+        <Member Name="2dAng" Offset="192" Type="207" Flags="32" />
+        <Member Name="ballSocket" Offset="196" Type="219" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="254" Name="hkpSetLocalTransformsConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="144" Alignment="16" Flags="0" Version="0" Hash="1670194354">
+      <Members>
+        <Member Name="transformA" Offset="16" Type="62" Flags="32" />
+        <Member Name="transformB" Offset="80" Type="62" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="255" Name="hkpMeshShape" Parent="13" Optionals="45" Format="7" SubType="0" Size="96" Alignment="16" Flags="0" Version="0" Hash="757673932">
+      <Members>
+        <Member Name="scaling" Offset="32" Type="18" Flags="32" />
+        <Member Name="numBitsForSubpartIndex" Offset="48" Type="9" Flags="32" />
+        <Member Name="subparts" Offset="52" Type="259" Flags="32" />
+        <Member Name="weldingInfo" Offset="64" Type="37" Flags="32" />
+        <Member Name="weldingType" Offset="76" Type="7" Flags="32" />
+        <Member Name="radius" Offset="80" Type="19" Flags="32" />
+        <Member Name="pad" Offset="84" Type="260" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="256" Name="hkpMeshShapeSubpart" Parent="0" Optionals="45" Format="7" SubType="0" Size="56" Alignment="4" Flags="0" Version="0" Hash="3533100091">
+      <Members>
+        <Member Name="vertexBase" Offset="0" Type="17" Flags="33" />
+        <Member Name="vertexStriding" Offset="4" Type="9" Flags="32" />
+        <Member Name="numVertices" Offset="8" Type="9" Flags="32" />
+        <Member Name="indexBase" Offset="12" Type="17" Flags="33" />
+        <Member Name="stridingType" Offset="16" Type="258" Flags="32" />
+        <Member Name="materialIndexStridingType" Offset="17" Type="258" Flags="32" />
+        <Member Name="indexStriding" Offset="20" Type="9" Flags="32" />
+        <Member Name="flipAlternateTriangles" Offset="24" Type="9" Flags="32" />
+        <Member Name="numTriangles" Offset="28" Type="9" Flags="32" />
+        <Member Name="materialIndexBase" Offset="32" Type="17" Flags="33" />
+        <Member Name="materialIndexStriding" Offset="36" Type="9" Flags="32" />
+        <Member Name="materialBase" Offset="40" Type="17" Flags="33" />
+        <Member Name="materialStriding" Offset="44" Type="9" Flags="32" />
+        <Member Name="numMaterials" Offset="48" Type="9" Flags="32" />
+        <Member Name="triangleOffset" Offset="52" Type="9" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="257" Name="hkpMeshShape::IndexStridingType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="INDICES_INVALID" Value="0" />
+        <Preset Name="INDICES_INT16" Value="1" />
+        <Preset Name="INDICES_INT32" Value="2" />
+        <Preset Name="INDICES_MAX_ID" Value="3" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="258" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="257" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="259" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="256" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="256" />
+      </Template>
+    </HavokType>
+    <HavokType Id="260" Name="T[N]" Parent="0" Optionals="11" Format="776" SubType="9" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="9" />
+        <Parameter Name="N" Kind="Value" Value="3" />
+      </Template>
+    </HavokType>
+    <HavokType Id="261" Name="hkpMoppBvTreeShape" Parent="56" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="3686415401">
+      <Members>
+        <Member Name="child" Offset="48" Type="242" Flags="32" />
+        <Member Name="childSize" Offset="56" Type="9" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="262" Name="hkpPhantom" Parent="150" Optionals="45" Format="7" SubType="0" Size="152" Alignment="4" Flags="0" Version="0" Hash="2852838938">
+      <Members>
+        <Member Name="overlapListeners" Offset="128" Type="161" Flags="33" />
+        <Member Name="phantomListeners" Offset="140" Type="161" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="263" Name="hkpPhysicsData" Parent="2" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="0" Hash="3265552868">
+      <Members>
+        <Member Name="worldCinfo" Offset="8" Type="274" Flags="32" />
+        <Member Name="systems" Offset="12" Type="281" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="264" Name="hkpWorldCinfo" Parent="2" Optionals="45" Format="7" SubType="0" Size="208" Alignment="16" Flags="0" Version="0" Hash="1070428821">
+      <Members>
+        <Member Name="gravity" Offset="16" Type="18" Flags="32" />
+        <Member Name="broadPhaseQuerySize" Offset="32" Type="9" Flags="32" />
+        <Member Name="contactRestingVelocity" Offset="36" Type="19" Flags="32" />
+        <Member Name="broadPhaseBorderBehaviour" Offset="40" Type="266" Flags="32" />
+        <Member Name="broadPhaseWorldAabb" Offset="48" Type="51" Flags="32" />
+        <Member Name="collisionTolerance" Offset="80" Type="19" Flags="32" />
+        <Member Name="collisionFilter" Offset="84" Type="267" Flags="32" />
+        <Member Name="convexListFilter" Offset="88" Type="268" Flags="32" />
+        <Member Name="expectedMaxLinearVelocity" Offset="92" Type="19" Flags="32" />
+        <Member Name="sizeOfToiEventQueue" Offset="96" Type="9" Flags="32" />
+        <Member Name="expectedMinPsiDeltaTime" Offset="100" Type="19" Flags="32" />
+        <Member Name="memoryWatchDog" Offset="104" Type="269" Flags="32" />
+        <Member Name="broadPhaseNumMarkers" Offset="108" Type="9" Flags="32" />
+        <Member Name="contactPointGeneration" Offset="112" Type="271" Flags="32" />
+        <Member Name="solverTau" Offset="116" Type="19" Flags="32" />
+        <Member Name="solverDamp" Offset="120" Type="19" Flags="32" />
+        <Member Name="solverIterations" Offset="124" Type="9" Flags="32" />
+        <Member Name="solverMicrosteps" Offset="128" Type="9" Flags="32" />
+        <Member Name="forceCoherentConstraintOrderingInSolver" Offset="132" Type="16" Flags="32" />
+        <Member Name="snapCollisionToConvexEdgeThreshold" Offset="136" Type="19" Flags="32" />
+        <Member Name="snapCollisionToConcaveEdgeThreshold" Offset="140" Type="19" Flags="32" />
+        <Member Name="enableToiWeldRejection" Offset="144" Type="16" Flags="32" />
+        <Member Name="enableDeprecatedWelding" Offset="145" Type="16" Flags="32" />
+        <Member Name="iterativeLinearCastEarlyOutDistance" Offset="148" Type="19" Flags="32" />
+        <Member Name="iterativeLinearCastMaxIterations" Offset="152" Type="9" Flags="32" />
+        <Member Name="highFrequencyDeactivationPeriod" Offset="156" Type="19" Flags="32" />
+        <Member Name="lowFrequencyDeactivationPeriod" Offset="160" Type="19" Flags="32" />
+        <Member Name="deactivationNumInactiveFramesSelectFlag0" Offset="164" Type="7" Flags="32" />
+        <Member Name="deactivationNumInactiveFramesSelectFlag1" Offset="165" Type="7" Flags="32" />
+        <Member Name="deactivationIntegrateCounter" Offset="166" Type="7" Flags="32" />
+        <Member Name="shouldActivateOnRigidBodyTransformChange" Offset="167" Type="16" Flags="32" />
+        <Member Name="deactivationReferenceDistance" Offset="168" Type="19" Flags="32" />
+        <Member Name="toiCollisionResponseRotateNormal" Offset="172" Type="19" Flags="32" />
+        <Member Name="maxSectorsPerCollideTask" Offset="176" Type="9" Flags="32" />
+        <Member Name="processToisMultithreaded" Offset="180" Type="16" Flags="32" />
+        <Member Name="maxEntriesPerToiCollideTask" Offset="184" Type="9" Flags="32" />
+        <Member Name="enableDeactivation" Offset="188" Type="16" Flags="32" />
+        <Member Name="simulationType" Offset="189" Type="273" Flags="32" />
+        <Member Name="enableSimulationIslands" Offset="190" Type="16" Flags="32" />
+        <Member Name="minDesiredIslandSize" Offset="192" Type="6" Flags="32" />
+        <Member Name="processActionsInSingleThread" Offset="196" Type="16" Flags="32" />
+        <Member Name="frameMarkerPsiSnap" Offset="200" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="265" Name="hkpWorldCinfo::BroadPhaseBorderBehaviour" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="BROADPHASE_BORDER_ASSERT" Value="0" />
+        <Preset Name="BROADPHASE_BORDER_FIX_ENTITY" Value="1" />
+        <Preset Name="BROADPHASE_BORDER_REMOVE_ENTITY" Value="2" />
+        <Preset Name="BROADPHASE_BORDER_DO_NOTHING" Value="3" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="266" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="265" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="267" Name="T*" Parent="0" Optionals="11" Format="6" SubType="228" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="228" />
+      </Template>
+    </HavokType>
+    <HavokType Id="268" Name="T*" Parent="0" Optionals="11" Format="6" SubType="239" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="239" />
+      </Template>
+    </HavokType>
+    <HavokType Id="269" Name="T*" Parent="0" Optionals="11" Format="6" SubType="72" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="72" />
+      </Template>
+    </HavokType>
+    <HavokType Id="270" Name="hkpWorldCinfo::ContactPointGeneration" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="CONTACT_POINT_ACCEPT_ALWAYS" Value="0" />
+        <Preset Name="CONTACT_POINT_REJECT_DUBIOUS" Value="1" />
+        <Preset Name="CONTACT_POINT_REJECT_MANY" Value="2" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="271" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="270" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="272" Name="hkpWorldCinfo::SimulationType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="SIMULATION_TYPE_INVALID" Value="0" />
+        <Preset Name="SIMULATION_TYPE_DISCRETE" Value="1" />
+        <Preset Name="SIMULATION_TYPE_CONTINUOUS" Value="2" />
+        <Preset Name="SIMULATION_TYPE_MULTITHREADED" Value="3" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="273" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="272" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="274" Name="T*" Parent="0" Optionals="11" Format="6" SubType="264" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="264" />
+      </Template>
+    </HavokType>
+    <HavokType Id="275" Name="hkpPhysicsSystem" Parent="2" Optionals="45" Format="7" SubType="0" Size="68" Alignment="4" Flags="0" Version="0" Hash="458813679">
+      <Members>
+        <Member Name="rigidBodies" Offset="8" Type="181" Flags="32" />
+        <Member Name="constraints" Offset="20" Type="196" Flags="32" />
+        <Member Name="actions" Offset="32" Type="277" Flags="32" />
+        <Member Name="phantoms" Offset="44" Type="279" Flags="32" />
+        <Member Name="name" Offset="56" Type="67" Flags="32" />
+        <Member Name="userData" Offset="60" Type="15" Flags="32" />
+        <Member Name="active" Offset="64" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="276" Name="T*" Parent="0" Optionals="11" Format="6" SubType="208" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="208" />
+      </Template>
+    </HavokType>
+    <HavokType Id="277" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="276" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="276" />
+      </Template>
+    </HavokType>
+    <HavokType Id="278" Name="T*" Parent="0" Optionals="11" Format="6" SubType="262" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="262" />
+      </Template>
+    </HavokType>
+    <HavokType Id="279" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="278" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="278" />
+      </Template>
+    </HavokType>
+    <HavokType Id="280" Name="T*" Parent="0" Optionals="11" Format="6" SubType="275" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="275" />
+      </Template>
+    </HavokType>
+    <HavokType Id="281" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="280" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="280" />
+      </Template>
+    </HavokType>
+    <HavokType Id="282" Name="hkpPositionConstraintMotor" Parent="251" Optionals="45" Format="7" SubType="0" Size="36" Alignment="4" Flags="0" Version="0" Hash="1955574531">
+      <Members>
+        <Member Name="tau" Offset="20" Type="19" Flags="32" />
+        <Member Name="damping" Offset="24" Type="19" Flags="32" />
+        <Member Name="proportionalRecoveryVelocity" Offset="28" Type="19" Flags="32" />
+        <Member Name="constantRecoveryVelocity" Offset="32" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="283" Name="hkpRagdollConstraintData" Parent="183" Optionals="45" Format="7" SubType="0" Size="320" Alignment="16" Flags="0" Version="0" Hash="3943485523">
+      <Members>
+        <Member Name="atoms" Offset="16" Type="284" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="284" Name="hkpRagdollConstraintData::Atoms" Parent="0" Optionals="45" Format="7" SubType="0" Size="304" Alignment="16" Flags="0" Version="0" Hash="3167355824">
+      <Members>
+        <Member Name="transforms" Offset="0" Type="254" Flags="32" />
+        <Member Name="ragdollMotors" Offset="144" Type="285" Flags="32" />
+        <Member Name="angFriction" Offset="224" Type="209" Flags="32" />
+        <Member Name="twistLimit" Offset="236" Type="288" Flags="32" />
+        <Member Name="coneLimit" Offset="256" Type="231" Flags="32" />
+        <Member Name="planesLimit" Offset="276" Type="231" Flags="32" />
+        <Member Name="ballSocket" Offset="296" Type="219" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="285" Name="hkpRagdollMotorConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="80" Alignment="16" Flags="0" Version="0" Hash="2764814406">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="16" Flags="32" />
+        <Member Name="initializedOffset" Offset="4" Type="5" Flags="32" />
+        <Member Name="previousTargetAnglesOffset" Offset="6" Type="5" Flags="32" />
+        <Member Name="targetFrameAinB" Offset="16" Type="286" Flags="32" />
+        <Member Name="motors" Offset="64" Type="287" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="286" Name="hkMatrix3" Parent="0" Optionals="11" Format="3112" SubType="19" Size="48" Alignment="16" Flags="0" Version="0" />
+    <HavokType Id="287" Name="T[N]" Parent="0" Optionals="11" Format="776" SubType="215" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="215" />
+        <Parameter Name="N" Kind="Value" Value="3" />
+      </Template>
+    </HavokType>
+    <HavokType Id="288" Name="hkpTwistLimitConstraintAtom" Parent="186" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="229551701">
+      <Members>
+        <Member Name="isEnabled" Offset="2" Type="7" Flags="32" />
+        <Member Name="twistAxis" Offset="3" Type="7" Flags="32" />
+        <Member Name="refAxis" Offset="4" Type="7" Flags="32" />
+        <Member Name="minAngle" Offset="8" Type="19" Flags="32" />
+        <Member Name="maxAngle" Offset="12" Type="19" Flags="32" />
+        <Member Name="angularLimitsTauFactor" Offset="16" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="289" Name="hkpSimpleMeshShape" Parent="13" Optionals="45" Format="7" SubType="0" Size="68" Alignment="4" Flags="0" Version="1" Hash="2420168634">
+      <Members>
+        <Member Name="vertices" Offset="24" Type="39" Flags="32" />
+        <Member Name="triangles" Offset="36" Type="291" Flags="32" />
+        <Member Name="materialIndices" Offset="48" Type="41" Flags="32" />
+        <Member Name="radius" Offset="60" Type="19" Flags="32" />
+        <Member Name="weldingType" Offset="64" Type="7" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="290" Name="hkpSimpleMeshShapeTriangle" Parent="0" Optionals="45" Format="7" SubType="0" Size="16" Alignment="4" Flags="0" Version="1" Hash="3548854465">
+      <Members>
+        <Member Name="a" Offset="0" Type="9" Flags="32" />
+        <Member Name="b" Offset="4" Type="9" Flags="32" />
+        <Member Name="c" Offset="8" Type="9" Flags="32" />
+        <Member Name="weldingInfo" Offset="12" Type="4" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="291" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="290" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="290" />
+      </Template>
+    </HavokType>
+    <HavokType Id="292" Name="hkpSphereShape" Parent="31" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="0" Hash="127261178">
+      <Members>
+        <Member Name="pad16" Offset="20" Type="53" Flags="33" />
+      </Members>
+    </HavokType>
+    <HavokType Id="293" Name="hkpStorageMeshShape" Parent="255" Optionals="45" Format="7" SubType="0" Size="112" Alignment="16" Flags="0" Version="0" Hash="1513289436">
+      <Members>
+        <Member Name="storage" Offset="96" Type="297" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="294" Name="hkpStorageMeshShapeSubpartStorage" Parent="2" Optionals="45" Format="7" SubType="0" Size="80" Alignment="4" Flags="0" Version="0" Hash="200438840">
+      <Members>
+        <Member Name="vertices" Offset="8" Type="295" Flags="32" />
+        <Member Name="indices16" Offset="20" Type="37" Flags="32" />
+        <Member Name="indices32" Offset="32" Type="40" Flags="32" />
+        <Member Name="materialIndices" Offset="44" Type="41" Flags="32" />
+        <Member Name="materials" Offset="56" Type="40" Flags="32" />
+        <Member Name="materialIndices16" Offset="68" Type="37" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="295" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="19" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="19" />
+      </Template>
+    </HavokType>
+    <HavokType Id="296" Name="T*" Parent="0" Optionals="11" Format="6" SubType="294" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="294" />
+      </Template>
+    </HavokType>
+    <HavokType Id="297" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="296" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="296" />
+      </Template>
+    </HavokType>
+    <HavokType Id="298" Name="hkxAnimatedFloat" Parent="2" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="1" Hash="2612091636">
+      <Members>
+        <Member Name="floats" Offset="8" Type="295" Flags="32" />
+        <Member Name="hint" Offset="20" Type="300" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="299" Name="hkxAttribute::Hint" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="HINT_NONE" Value="0" />
+        <Preset Name="HINT_IGNORE" Value="1" />
+        <Preset Name="HINT_TRANSFORM" Value="2" />
+        <Preset Name="HINT_SCALE" Value="4" />
+        <Preset Name="HINT_TRANSFORM_AND_SCALE" Value="6" />
+        <Preset Name="HINT_FLIP" Value="8" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="300" Name="hkEnum" Parent="0" Optionals="9" Format="8196" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="299" />
+        <Parameter Name="STORAGE" Kind="Type" Value="7" />
+      </Template>
+    </HavokType>
+    <HavokType Id="301" Name="hkxAnimatedQuaternion" Parent="2" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="1" Hash="2612454282">
+      <Members>
+        <Member Name="quaternions" Offset="8" Type="295" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="302" Name="hkxAnimatedVector" Parent="2" Optionals="45" Format="7" SubType="0" Size="24" Alignment="4" Flags="0" Version="1" Hash="4271426237">
+      <Members>
+        <Member Name="vectors" Offset="8" Type="295" Flags="32" />
+        <Member Name="hint" Offset="20" Type="300" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="303" Name="hkxCamera" Parent="0" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="3586547630">
+      <Members>
+        <Member Name="from" Offset="0" Type="18" Flags="32" />
+        <Member Name="focus" Offset="16" Type="18" Flags="32" />
+        <Member Name="up" Offset="32" Type="18" Flags="32" />
+        <Member Name="fov" Offset="48" Type="19" Flags="32" />
+        <Member Name="far" Offset="52" Type="19" Flags="32" />
+        <Member Name="near" Offset="56" Type="19" Flags="32" />
+        <Member Name="leftHanded" Offset="60" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="304" Name="hkxLight" Parent="0" Optionals="45" Format="7" SubType="0" Size="64" Alignment="16" Flags="0" Version="0" Hash="2391976339">
+      <Members>
+        <Member Name="type" Offset="0" Type="306" Flags="32" />
+        <Member Name="position" Offset="16" Type="18" Flags="32" />
+        <Member Name="direction" Offset="32" Type="18" Flags="32" />
+        <Member Name="color" Offset="48" Type="6" Flags="32" />
+        <Member Name="angle" Offset="52" Type="19" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="305" Name="hkxLight::LightType" Parent="0" Optionals="9" Format="33284" SubType="0" Size="4" Alignment="4" Flags="0" Version="0">
+      <Presets>
+        <Preset Name="POINT_LIGHT" Value="0" />
+        <Preset Name="DIRECTIONAL_LIGHT" Value="1" />
+        <Preset Name="SPOT_LIGHT" Value="2" />
+      </Presets>
+    </HavokType>
+    <HavokType Id="306" Name="hkEnum" Parent="0" Optionals="9" Format="8708" SubType="0" Size="1" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="ENUM" Kind="Type" Value="305" />
+        <Parameter Name="STORAGE" Kind="Type" Value="22" />
+      </Template>
+    </HavokType>
+    <HavokType Id="307" Name="hkxNode" Parent="121" Optionals="45" Format="7" SubType="0" Size="52" Alignment="4" Flags="0" Version="0" Hash="112139098">
+      <Members>
+        <Member Name="name" Offset="8" Type="67" Flags="32" />
+        <Member Name="object" Offset="12" Type="68" Flags="32" />
+        <Member Name="keyFrames" Offset="20" Type="308" Flags="32" />
+        <Member Name="children" Offset="28" Type="310" Flags="32" />
+        <Member Name="annotations" Offset="36" Type="312" Flags="32" />
+        <Member Name="userProperties" Offset="44" Type="67" Flags="32" />
+        <Member Name="selected" Offset="48" Type="16" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="308" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="102" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="102" />
+      </Template>
+    </HavokType>
+    <HavokType Id="309" Name="T*" Parent="0" Optionals="11" Format="6" SubType="307" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="307" />
+      </Template>
+    </HavokType>
+    <HavokType Id="310" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="309" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="309" />
+      </Template>
+    </HavokType>
+    <HavokType Id="311" Name="hkxNode::AnnotationData" Parent="0" Optionals="45" Format="7" SubType="0" Size="8" Alignment="4" Flags="0" Version="0" Hash="1377735959">
+      <Members>
+        <Member Name="time" Offset="0" Type="19" Flags="32" />
+        <Member Name="description" Offset="4" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="312" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="311" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="311" />
+      </Template>
+    </HavokType>
+    <HavokType Id="313" Name="hkxNodeSelectionSet" Parent="121" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="0" Hash="361491079">
+      <Members>
+        <Member Name="selectedNodes" Offset="8" Type="310" Flags="32" />
+        <Member Name="name" Offset="16" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="314" Name="hkxScene" Parent="0" Optionals="45" Format="7" SubType="0" Size="128" Alignment="16" Flags="0" Version="0" Hash="531768161">
+      <Members>
+        <Member Name="modeller" Offset="0" Type="67" Flags="32" />
+        <Member Name="asset" Offset="4" Type="67" Flags="32" />
+        <Member Name="sceneLength" Offset="8" Type="19" Flags="32" />
+        <Member Name="rootNode" Offset="12" Type="309" Flags="32" />
+        <Member Name="selectionSets" Offset="16" Type="316" Flags="32" />
+        <Member Name="cameras" Offset="24" Type="318" Flags="32" />
+        <Member Name="lights" Offset="32" Type="320" Flags="32" />
+        <Member Name="meshes" Offset="40" Type="321" Flags="32" />
+        <Member Name="materials" Offset="48" Type="129" Flags="32" />
+        <Member Name="inplaceTextures" Offset="56" Type="325" Flags="32" />
+        <Member Name="externalTextures" Offset="64" Type="328" Flags="32" />
+        <Member Name="skinBindings" Offset="72" Type="331" Flags="32" />
+        <Member Name="appliedTransform" Offset="80" Type="286" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="315" Name="T*" Parent="0" Optionals="11" Format="6" SubType="313" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="313" />
+      </Template>
+    </HavokType>
+    <HavokType Id="316" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="315" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="315" />
+      </Template>
+    </HavokType>
+    <HavokType Id="317" Name="T*" Parent="0" Optionals="11" Format="6" SubType="303" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="303" />
+      </Template>
+    </HavokType>
+    <HavokType Id="318" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="317" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="317" />
+      </Template>
+    </HavokType>
+    <HavokType Id="319" Name="T*" Parent="0" Optionals="11" Format="6" SubType="304" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="304" />
+      </Template>
+    </HavokType>
+    <HavokType Id="320" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="319" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="319" />
+      </Template>
+    </HavokType>
+    <HavokType Id="321" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="135" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="135" />
+      </Template>
+    </HavokType>
+    <HavokType Id="322" Name="hkxTextureInplace" Parent="0" Optionals="45" Format="7" SubType="0" Size="12" Alignment="4" Flags="0" Version="0" Hash="4132115276">
+      <Members>
+        <Member Name="fileType" Offset="0" Type="323" Flags="32" />
+        <Member Name="data" Offset="4" Type="8" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="323" Name="T[N]" Parent="0" Optionals="11" Format="1032" SubType="54" Size="4" Alignment="1" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="54" />
+        <Parameter Name="N" Kind="Value" Value="4" />
+      </Template>
+    </HavokType>
+    <HavokType Id="324" Name="T*" Parent="0" Optionals="11" Format="6" SubType="322" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="322" />
+      </Template>
+    </HavokType>
+    <HavokType Id="325" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="324" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="324" />
+      </Template>
+    </HavokType>
+    <HavokType Id="326" Name="hkxTextureFile" Parent="0" Optionals="45" Format="7" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" Hash="35123063">
+      <Members>
+        <Member Name="filename" Offset="0" Type="67" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="327" Name="T*" Parent="0" Optionals="11" Format="6" SubType="326" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="326" />
+      </Template>
+    </HavokType>
+    <HavokType Id="328" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="327" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="327" />
+      </Template>
+    </HavokType>
+    <HavokType Id="329" Name="hkxSkinBinding" Parent="0" Optionals="45" Format="7" SubType="0" Size="96" Alignment="16" Flags="0" Version="0" Hash="3308439312">
+      <Members>
+        <Member Name="mesh" Offset="0" Type="135" Flags="32" />
+        <Member Name="mapping" Offset="4" Type="310" Flags="32" />
+        <Member Name="bindPose" Offset="12" Type="308" Flags="32" />
+        <Member Name="initSkinTransform" Offset="32" Type="102" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="330" Name="T*" Parent="0" Optionals="11" Format="6" SubType="329" Size="4" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="329" />
+      </Template>
+    </HavokType>
+    <HavokType Id="331" Name="hkSimpleArray" Parent="0" Optionals="11" Format="8" SubType="330" Size="8" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="330" />
+      </Template>
+    </HavokType>
+    <HavokType Id="332" Name="hkxSparselyAnimatedBool" Parent="2" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="1" Hash="2417361377">
+      <Members>
+        <Member Name="bools" Offset="8" Type="333" Flags="32" />
+        <Member Name="times" Offset="20" Type="295" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="333" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="16" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="16" />
+      </Template>
+    </HavokType>
+    <HavokType Id="334" Name="hkxSparselyAnimatedInt" Parent="2" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="1" Hash="1276022602">
+      <Members>
+        <Member Name="ints" Offset="8" Type="197" Flags="32" />
+        <Member Name="times" Offset="20" Type="295" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="335" Name="hkxSparselyAnimatedString" Parent="2" Optionals="45" Format="7" SubType="0" Size="32" Alignment="4" Flags="0" Version="1" Hash="3641167864">
+      <Members>
+        <Member Name="strings" Offset="8" Type="337" Flags="32" />
+        <Member Name="times" Offset="20" Type="295" Flags="32" />
+      </Members>
+    </HavokType>
+    <HavokType Id="336" Name="hkStringPtr" Parent="0" Optionals="9" Format="131" SubType="0" Size="4" Alignment="4" Flags="0" Version="0" />
+    <HavokType Id="337" Name="hkArray" Parent="0" Optionals="11" Format="8" SubType="336" Size="12" Alignment="4" Flags="0" Version="0">
+      <Template>
+        <Parameter Name="T" Kind="Type" Value="336" />
+      </Template>
+    </HavokType>
+    <HavokType Id="338" Name="hkxVertexSelectionChannel" Parent="2" Optionals="45" Format="7" SubType="0" Size="20" Alignment="4" Flags="0" Version="1" Hash="2097637572">
+      <Members>
+        <Member Name="selectedVertices" Offset="8" Type="197" Flags="32" />
+      </Members>
+    </HavokType>
+  </Types>
+</HavokTypeRegistry>

@@ -69,6 +69,7 @@ public class MapBank : IDisposable
         }
 
         Maps = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }
@@ -103,137 +104,39 @@ public class MapWrapper : IDisposable
     {
         await Task.Yield();
 
-        var successfulLoad = false;
+        var adapter = MsbGameAdapter.For(Project.Descriptor.ProjectType);
 
-        var editor = Project.Handler.MapEditor;
+        // No adapter means this game's maps cannot be read yet
+        if (adapter == null)
+            return false;
 
         try
         {
-            var mapData = TargetFS.ReadFileOrThrow(Path);
-
-            switch (Project.Descriptor.ProjectType)
+            if (!TargetFS.FileExists(Path))
             {
-                case ProjectType.DES:
-                    try
-                    {
-                        MSB = MSBD.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.DS1:
-                case ProjectType.DS1R:
-                    try
-                    {
-                        MSB = MSB1.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.DS2:
-                case ProjectType.DS2S:
-                    try
-                    {
-                        MSB = MSB2.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.DS3:
-                    try
-                    {
-                        MSB = MSB3.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.BB:
-                    try
-                    {
-                        MSB = MSBB.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.SDT:
-                    try
-                    {
-                        MSB = MSBS.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.ER:
-                    try
-                    {
-                        MSB = MSBE.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.AC6:
-                    try
-                    {
-                        MSB = MSB_AC6.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
-                        return false;
-                    }
-                    break;
-                case ProjectType.NR:
-                    try
-                    {
-                        MSB = MSB_NR.Read(mapData);
-                        successfulLoad = true;
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} as MSB", e);
+                Smithbox.LogError(this, LOC.Get("MAP_Data_Failed_Find_VPS", Path));
+                return false;
+            }
 
-                        return false;
-                    }
-                    break;
-                default: break;
+            var mapData = TargetFS.ReadFile(Path);
+
+            try
+            {
+                MSB = adapter.Read(mapData.Value);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MAP_Data_Failed_Read_MSB", Path), e);
+                return false;
             }
         }
         catch (Exception e)
         {
-            Smithbox.LogError(this, $"[Map Editor] Failed to read {Path} from VFS", e);
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Failed_Read_VPS", Path), e);
             return false;
         }
 
-        return successfulLoad;
+        return true;
     }
 
     #region Dispose
@@ -241,6 +144,7 @@ public class MapWrapper : IDisposable
     {
         MSB = null;
         MapContainer = null;
+        GC.SuppressFinalize(this);
     }
     #endregion
 }

@@ -98,7 +98,7 @@ public class MapModelInsightView
 
         GUI.Spacer();
         GUI.SimpleHeader("Export Directory", "The directory to export the model/texture data to.");
-        GUI.SinglelineTextInput("extractDir", ref CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder);
+        GUI.SinglelineTextInput("extractDir", ref CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder);
 
         GUI.MultiButtonInput("extractDirActions",
             "setDirectory", "Set Export Directory", "", SetExportDirectory,
@@ -108,7 +108,7 @@ public class MapModelInsightView
         GUI.SimpleHeader("Extraction Type", "");
 
         GUI.SetInputWidth();
-        if (ImGui.BeginCombo("##extractTypeSelect", CFG.Current.MapEditor_ModelDataExtraction_Type.GetDisplayName()))
+        if (ImGui.BeginCombo("##extractTypeSelect", CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type.GetDisplayName()))
         {
             foreach (var typ in Enum.GetValues(typeof(ResourceExtractionType)))
             {
@@ -116,17 +116,17 @@ public class MapModelInsightView
 
                 if (ImGui.Selectable(curEntry.GetDisplayName()))
                 {
-                    CFG.Current.MapEditor_ModelDataExtraction_Type = (ResourceExtractionType)typ;
+                    CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type = (ResourceExtractionType)typ;
                 }
             }
 
             ImGui.EndCombo();
         }
-        if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
+        if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
         {
             GUI.Tooltip("Files when extracted will be extracted loose and outside of the container files they normally reside in.");
         }
-        if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
+        if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
         {
             GUI.Tooltip("Files when extracted will be contained with the container files they belong to.");
         }
@@ -134,7 +134,7 @@ public class MapModelInsightView
         GUI.Spacer();
         GUI.SimpleHeader("Options", "");
 
-        ImGui.Checkbox("Include Folder", ref CFG.Current.MapEditor_ModelDataExtraction_IncludeFolder);
+        ImGui.Checkbox("Include Folder", ref CFG.Current.MapEditor.MapEditor_ModelDataExtraction_IncludeFolder);
         GUI.Tooltip("If enabled, a folder will be created to contain the files, titled with the name of the FLVER model.");
 
         GUI.Spacer();
@@ -156,13 +156,11 @@ public class MapModelInsightView
         GUI.SimpleHeader("flverHeader", "Model", "", UI.Current.ImGui_AliasName_Text);
 
         ImGui.Text($"Name: {entry.Name}");
-        ImGui.Text($"Virtual Path: {entry.VirtualPath}");
+        ImGui.Text($"Container: {entry.ContainerPath}");
 
-        if (ResourceManager.ResourceDatabase.ContainsKey(entry.VirtualPath))
+        if (ResourceManager.DefaultPool.TryFind<FlverResource>(entry.Name, out var listener))
         {
-            var listener = ResourceManager.ResourceDatabase[entry.VirtualPath];
-
-            if (listener.IsLoaded())
+            if (listener.IsLoaded)
             {
                 GUI.WrappedTextColored(UI.Current.ImGui_Benefit_Text_Color, "LOADED");
             }
@@ -178,13 +176,13 @@ public class MapModelInsightView
         foreach (var tex in entry.Entries)
         {
             ImGui.Text($"Name: {tex.Name}");
-            ImGui.Text($"Virtual Path: {tex.VirtualPath}");
+            var found = ResourceManager.DefaultPool.TryFind<TextureResource>(tex.Name, out var texHandle);
 
-            if (ResourceManager.ResourceDatabase.ContainsKey(tex.VirtualPath))
+            ImGui.Text($"Container: {texHandle?.Source?.ContainerPath}");
+
+            if (found)
             {
-                var listener = ResourceManager.ResourceDatabase[tex.VirtualPath];
-
-                if (listener.IsLoaded())
+                if (texHandle.IsLoaded)
                 {
                     GUI.WrappedTextColored(UI.Current.ImGui_Benefit_Text_Color, "LOADED");
                 }
@@ -201,7 +199,7 @@ public class MapModelInsightView
     public void ExtractFlverAction()
     {
         var entry = View.ModelInsightTool.SelectedFlverEntry;
-        var outputFolder = CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder;
+        var outputFolder = CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder;
 
         if(outputFolder == "")
         {
@@ -221,7 +219,7 @@ public class MapModelInsightView
     public void ExtractTextureAction()
     {
         var entry = View.ModelInsightTool.SelectedFlverEntry;
-        var outputFolder = CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder;
+        var outputFolder = CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder;
 
         if (outputFolder == "")
         {
@@ -241,7 +239,7 @@ public class MapModelInsightView
     public void ExtractMaterialAction()
     {
         var entry = View.ModelInsightTool.SelectedFlverEntry;
-        var outputFolder = CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder;
+        var outputFolder = CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder;
 
         if (outputFolder == "")
         {
@@ -264,20 +262,20 @@ public class MapModelInsightView
         var result = PlatformUtils.Instance.OpenFolderDialog("Select Export Destination", out path);
         if (result)
         {
-            CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder = path;
+            CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder = path;
         }
     }
 
     public void OpenExportDirectory()
     {
-        Process.Start("explorer.exe", CFG.Current.MapEditor_ModelDataExtraction_DefaultOutputFolder);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder);
     }
 
     public void ExtractFLVER(ProjectEntry project, MapFlverInsightEntry entry, string outputDirectory)
     {
         var successful = false;
 
-        var relativePath = PathBuilder.GetRelativePath(project, entry.VirtualPath);
+        var relativePath = entry.ContainerPath;
 
         var fileName = Path.GetFileName(relativePath);
 
@@ -292,7 +290,7 @@ public class MapModelInsightView
 
         var writeDir = outputDirectory;
 
-        if (CFG.Current.MapEditor_ModelDataExtraction_IncludeFolder)
+        if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_IncludeFolder)
         {
             writeDir = Path.Combine(outputDirectory, entry.Name);
 
@@ -302,15 +300,15 @@ public class MapModelInsightView
             }
         }
 
-        if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
+        if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
         {
             var writePath = Path.Combine(writeDir, fileName);
             File.WriteAllBytes(writePath, virtFile.GetData().ToArray());
         }
 
-        if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
+        if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
         {
-            var containerType = ModelEditorUtils.GetContainerTypeFromVirtualPath(project, entry.VirtualPath);
+            var containerType = ModelEditorUtils.GetContainerTypeFromPath(relativePath);
 
             if (containerType is ResourceContainerType.None)
             {
@@ -382,7 +380,7 @@ public class MapModelInsightView
 
             var writeDir = outputDirectory;
 
-            if (CFG.Current.MapEditor_ModelDataExtraction_IncludeFolder)
+            if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_IncludeFolder)
             {
                 writeDir = Path.Combine(outputDirectory, entry.Name);
 
@@ -392,7 +390,11 @@ public class MapModelInsightView
                 }
             }
 
-            if (project.Descriptor.ProjectType is ProjectType.ER or ProjectType.AC6 or ProjectType.NR)
+            if (project.Descriptor.ProjectType is ProjectType.ER 
+                or ProjectType.AC6 
+                or ProjectType.NR
+                or ProjectType.DB_NT
+                or ProjectType.DB)
             {
                 if (matbin != null)
                 {
@@ -435,7 +437,13 @@ public class MapModelInsightView
 
         foreach (var tex in entry.Entries)
         {
-            var relativePath = PathBuilder.GetRelativePath(project, tex.VirtualPath);
+            // The texture knows which file it was loaded from
+            ResourceManager.DefaultPool.TryFind<TextureResource>(tex.Name, out var texHandle);
+
+            var relativePath = texHandle?.Source?.ContainerPath;
+
+            if (string.IsNullOrEmpty(relativePath))
+                continue;
 
             var fileName = Path.GetFileName(relativePath);
             var fileData = project.VFS.FS.ReadFile(relativePath);
@@ -445,7 +453,7 @@ public class MapModelInsightView
 
             var writeDir = outputDirectory;
 
-            if (CFG.Current.MapEditor_ModelDataExtraction_IncludeFolder)
+            if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_IncludeFolder)
             {
                 writeDir = Path.Combine(outputDirectory, entry.Name);
 
@@ -455,7 +463,7 @@ public class MapModelInsightView
                 }
             }
 
-            if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
+            if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Contained)
             {
                 if (!writtenFiles.Contains(fileName))
                 {
@@ -467,9 +475,9 @@ public class MapModelInsightView
                 }
             }
 
-            if (CFG.Current.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
+            if (CFG.Current.MapEditor.MapEditor_ModelDataExtraction_Type is ResourceExtractionType.Loose)
             {
-                var containerType = ModelEditorUtils.GetContainerTypeFromVirtualPath(project, tex.VirtualPath);
+                var containerType = ModelEditorUtils.GetContainerTypeFromPath(relativePath);
 
                 // TPF
                 if (containerType is ResourceContainerType.None)

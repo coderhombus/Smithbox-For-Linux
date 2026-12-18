@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
@@ -21,7 +22,10 @@ public class ModelEditorScreen : EditorScreen
     public ModelCommandQueue CommandQueue;
     public ModelShortcuts Shortcuts;
 
-    public ResourceLoadWindow LoadingModal;
+    /// <summary>
+    /// The problems that stopped the last save, for the user to fix or save past
+    /// </summary>
+    public ModelSaveCheckWindow SaveCheckWindow;
 
     public ModelEditorScreen(ProjectEntry project)
     {
@@ -32,7 +36,7 @@ public class ModelEditorScreen : EditorScreen
         CommandQueue = new ModelCommandQueue(this, project);
         Shortcuts = new ModelShortcuts(this, project);
 
-        LoadingModal = new();
+        SaveCheckWindow = new ModelSaveCheckWindow(this, project);
     }
 
     public string EditorName => "Model Editor";
@@ -62,104 +66,197 @@ public class ModelEditorScreen : EditorScreen
                 activeView.ToolView.DisplayDropdown();
             }
 
-            OptionsMenu();
+            if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
+            {
+                ImGui.Separator();
+
+                ImGui.Text(LOC.Get("SYS_OpenGL_Viewport_Blocked"));
+            }
 
             ImGui.EndMenuBar();
         }
 
         var dsid = ImGui.GetID("DockSpace_ModelEdit");
+        GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.Views.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_ModelEditor);
 
         ViewHandler.HandleViews(dsid);
 
-        if (activeView != null)
-        {
-            LoadingModal.DisplayWindow(activeView.ViewportWindow.Viewport.Width, activeView.ViewportWindow.Viewport.Height);
-        }
+        SaveCheckWindow.Display();
     }
 
     public void FileMenu()
     {
-        if (ImGui.BeginMenu("File"))
+        // File
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_File")}##fileMenuHeader"))
         {
-            if (ImGui.MenuItem($"Save", $"{InputManager.GetHint(KeybindID.Save)}"))
+            // Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Save")}##saveAction", $"{InputManager.GetHint(KeybindID.Save)}"))
             {
                 Save();
             }
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Action_Save_TT"));
+
+            // Save All: also covers the models that were edited and then unloaded, so show how many there are
+            var unsavedCount = Project.Handler.ModelData?.PrimaryBank?.Models.Values
+                .Sum(e => e.Models.Count(m => m.IsDirty)) ?? 0;
+
+            var saveAllLabel = unsavedCount > 0
+                ? $"{LOC.Get("EDITOR_Menubar_Action_SaveAll")} {LOC.Get("MODEL_Editor_Unsaved_Count", unsavedCount)}"
+                : LOC.Get("EDITOR_Menubar_Action_SaveAll");
+
+            if (ImGui.MenuItem($"{saveAllLabel}##saveAllAction"))
+            {
+                SaveAll();
+            }
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Action_SaveAll_TT"));
 
             ImGui.Separator();
 
-            if (ImGui.BeginMenu("Output on Manual Save"))
+            // Allow Unmodified Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save")}##allowUnmodifiedSave"))
             {
-                if (ImGui.MenuItem($"FLVER"))
-                {
-                    CFG.Current.ModelEditor_ManualSave_IncludeFLVER = !CFG.Current.ModelEditor_ManualSave_IncludeFLVER;
-                }
-                GUI.Tooltip("If enabled, the model container files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor_ManualSave_IncludeFLVER);
-
-
-                ImGui.EndMenu();
+                CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save = !CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save;
             }
-            GUI.Tooltip("Determines which files are outputted during the manual saving process.");
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save);
 
-            if (ImGui.BeginMenu("Output on Automatic Save"))
+            // Allow Automatic Save
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Automatic_Save")}##allowAutomaticSave"))
             {
-                if (ImGui.MenuItem($"FLVER"))
-                {
-                    CFG.Current.ModelEditor_AutomaticSave_IncludeFLVER = !CFG.Current.ModelEditor_AutomaticSave_IncludeFLVER;
-                }
-                GUI.Tooltip("If enabled, the model container files are outputted on save.");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor_AutomaticSave_IncludeFLVER);
-
-                ImGui.EndMenu();
+                CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save = !CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save;
             }
-            GUI.Tooltip("Determines which files are outputted during the automatic saving process.");
+            GUI.Tooltip(LOC.Get("EDITOR_Menubar_Allow_Automatic_Save_TT"));
+            GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save);
 
+            ImGui.Separator();
+
+            // Check Models Before Saving
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_SaveCheck_Menu_Enabled")}##saveCheckEnabled"))
+            {
+                CFG.Current.ModelEditor.ModelEditor_SaveCheck_Enabled = !CFG.Current.ModelEditor.ModelEditor_SaveCheck_Enabled;
+            }
+            GUI.Tooltip(LOC.Get("MODEL_SaveCheck_Menu_Enabled_TT"));
+            GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_SaveCheck_Enabled);
+
+            // Stop on Warnings
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_SaveCheck_Menu_Stop_On_Warnings")}##saveCheckWarnings", "", false,
+                CFG.Current.ModelEditor.ModelEditor_SaveCheck_Enabled))
+            {
+                CFG.Current.ModelEditor.ModelEditor_SaveCheck_Stop_On_Warnings = !CFG.Current.ModelEditor.ModelEditor_SaveCheck_Stop_On_Warnings;
+            }
+            GUI.Tooltip(LOC.Get("MODEL_SaveCheck_Menu_Stop_On_Warnings_TT"));
+            GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_SaveCheck_Stop_On_Warnings);
+
+            // Check the loaded model now, without saving
+            var loaded = ViewHandler.ActiveView?.Selection.SelectedModelWrapper;
+
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_SaveCheck_Menu_Check_Now")}##saveCheckNow", "", false, loaded?.FLVER != null))
+            {
+                var models = new List<ModelWrapper> { loaded };
+
+                SaveCheckWindow.Open(ModelCheck.Run(Project, models), models, null);
+            }
+            GUI.Tooltip(LOC.Get("MODEL_SaveCheck_Menu_Check_Now_TT"));
 
             ImGui.EndMenu();
         }
+    }
+
+    /// <summary>
+    /// Runs the save check over the models a save is about to write. Returns false, and opens the Save Check window,
+    /// if the save should stop. Autosaves and disabled checks always pass.
+    /// </summary>
+    private bool PassesSaveCheck(List<ModelWrapper> models, bool autoSave, bool skipCheck, Action saveWithoutCheck)
+    {
+        if (autoSave || skipCheck || !CFG.Current.ModelEditor.ModelEditor_SaveCheck_Enabled || models.Count == 0)
+            return true;
+
+        var issues = ModelCheck.Run(Project, models);
+
+        if (ModelCheck.StopsSave(issues, CFG.Current.ModelEditor.ModelEditor_SaveCheck_Stop_On_Warnings))
+        {
+            SaveCheckWindow.Open(issues, models, saveWithoutCheck);
+
+            Smithbox.Log(this, LOC.Get("MODEL_SaveCheck_Log_Stopped",
+                issues.Count(i => i.Severity is ModelCheckSeverity.Error),
+                issues.Count(i => i.Severity is ModelCheckSeverity.Warning)), LogLevel.Warning);
+
+            return false;
+        }
+
+        // Nothing stops this save, so an open report is out of date
+        SaveCheckWindow.Close();
+
+        return true;
+    }
+
+    /// <summary>The models Save All writes: every modified one, loaded or not</summary>
+    private List<ModelWrapper> GetUnsavedModels()
+    {
+        return Project.Handler.ModelData?.PrimaryBank?.Models.Values
+            .SelectMany(c => c.Models)
+            .Where(m => m.IsDirty)
+            .ToList() ?? new();
     }
 
     public void EditMenu()
     {
         var activeView = ViewHandler.ActiveView;
 
-        if (ImGui.BeginMenu("Edit"))
+        // Edit
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Edit")}##editMenuHeader"))
         {
             if (activeView != null)
             {
                 // Undo
-                if (ImGui.MenuItem($"Undo", $"{InputManager.GetHint(KeybindID.Undo)}  /  {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo")}##undoAction", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
                 {
                     if (activeView.ViewportActionManager.CanUndo())
                     {
                         activeView.ViewportActionManager.UndoAction();
                     }
                 }
+                if (activeView.ViewportActionManager.PeekUndoAction() is { } undoNext)
+                {
+                    GUI.Tooltip(LOC.Get("MODEL_History_Tool_Undo_TT", ModelHistory.Describe(undoNext)));
+                }
 
                 // Undo All
-                if (ImGui.MenuItem($"Undo All"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo_All")}##undoAllAction"))
                 {
                     if (activeView.ViewportActionManager.CanUndo())
                     {
                         activeView.ViewportActionManager.UndoAllAction();
                     }
                 }
-
+                
                 // Redo
-                if (ImGui.MenuItem($"Redo", $"{InputManager.GetHint(KeybindID.Redo)}  /  {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Redo")}##redoAction", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
                 {
                     if (activeView.ViewportActionManager.CanRedo())
                     {
                         activeView.ViewportActionManager.RedoAction();
                     }
                 }
+                if (activeView.ViewportActionManager.PeekRedoAction() is { } redoNext)
+                {
+                    GUI.Tooltip(LOC.Get("MODEL_History_Tool_Redo_TT", ModelHistory.Describe(redoNext)));
+                }
+
+                // History: opens the History tool
+                if (ImGui.MenuItem($"{LOC.Get("MODEL_History_Menu")}##historyAction"))
+                {
+                    CFG.Current.Interface.Interface_ModelEditor_ToolWindow = true;
+                    activeView.HistoryTool.FocusOnNextDraw = true;
+                }
+                GUI.Tooltip(LOC.Get("MODEL_History_Menu_TT"));
 
                 ImGui.Separator();
 
                 // Actions
-                activeView.CreateAction.OnMenu();
+                activeView.AddAction.OnMenu();
                 activeView.DuplicateAction.OnMenu();
                 activeView.DeleteAction.OnMenu();
 
@@ -180,21 +277,33 @@ public class ModelEditorScreen : EditorScreen
 
     public void ViewMenu()
     {
-        if (ImGui.BeginMenu("View"))
+        // View
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
-            if (ImGui.MenuItem("Tools"))
+            // Individual Windows
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Options_EditorDisplay_Action_Windows")}##windows"))
             {
-                CFG.Current.Interface_ModelEditor_ToolWindow = !CFG.Current.Interface_ModelEditor_ToolWindow;
+                CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType = EditorDisplayType.Windows;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_ToolWindow);
+            GUI.Tooltip(LOC.Get("EDITOR_Options_EditorDisplay_Action_Windows_TT"));
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType == EditorDisplayType.Windows);
 
-            // Hides the non-Viewport windows
-            if (ImGui.MenuItem("Screenshot Mode"))
+            // Tabbed Panels
+            if (ImGui.MenuItem($"{LOC.Get("EDITOR_Options_EditorDisplay_Action_TabbedPanels")}##tabbedPanels"))
             {
-                CFG.Current.Interface_ModelEditor_ScreenshotMode = !CFG.Current.Interface_ModelEditor_ScreenshotMode;
+                CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType = EditorDisplayType.TabbedPanels;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_ModelEditor_ScreenshotMode);
+            GUI.Tooltip(LOC.Get("EDITOR_Options_EditorDisplay_Action_TabbedPanels_TT"));
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType == EditorDisplayType.TabbedPanels);
 
+            ImGui.Separator();
+
+            // Tools
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_View_Tools")}##toolsToggle"))
+            {
+                CFG.Current.Interface.Interface_ModelEditor_ToolWindow = !CFG.Current.Interface.Interface_ModelEditor_ToolWindow;
+            }
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_ModelEditor_ToolWindow);
 
             ImGui.Separator();
 
@@ -204,50 +313,15 @@ public class ModelEditorScreen : EditorScreen
         }
     }
 
-    public void OptionsMenu()
+    public void FilterButtonBar()
     {
-        if (ImGui.BeginMenu("Options"))
-        {
-            if (ImGui.BeginMenu("Containers"))
-            {
-                if (ImGui.MenuItem("Include Alias in Search"))
-                {
-                    CFG.Current.ModelEditor_Containers_IncludeAliasInSearch = !CFG.Current.ModelEditor_Containers_IncludeAliasInSearch;
-                }
-                GUI.Tooltip($"If enabled, when filtering the source list, alias will be included. Can be slower than normal.");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor_Containers_IncludeAliasInSearch);
+        var activeView = ViewHandler.ActiveView;
 
-                ImGui.EndMenu();
-            }
+        if (activeView == null)
+            return;
 
-            if (ImGui.BeginMenu("Files"))
-            {
-                if (ImGui.MenuItem("Auto-Select First Entries"))
-                {
-                    CFG.Current.ModelEditor_Files_AutoLoadFirstEntry = !CFG.Current.ModelEditor_Files_AutoLoadFirstEntry;
-                }
-                GUI.Tooltip($"If enabled, the first entry in the list will be loaded automatically.");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor_Files_AutoLoadFirstEntry);
-
-                ImGui.EndMenu();
-            }
-
-            if (ImGui.BeginMenu("Contents"))
-            {
-                if (ImGui.MenuItem("Display Node Name in Mesh Entry"))
-                {
-                    CFG.Current.ModelEditor_Contents_NodeNameInMeshEntry = !CFG.Current.ModelEditor_Contents_NodeNameInMeshEntry;
-                }
-                GUI.Tooltip($"If enabled, the linked node name is displayed in the mesh entry name.");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor_Contents_NodeNameInMeshEntry);
-
-                ImGui.EndMenu();
-            }
-
-            ImGui.EndMenu();
-        }
+        activeView?.ViewportFilters.QuickActionBar();
     }
-
     public void Draw(GraphicsDevice device, CommandList cl)
     {
         if (ViewHandler.ViewToClose == null)
@@ -276,6 +350,21 @@ public class ModelEditorScreen : EditorScreen
         }
     }
 
+    /// <summary>
+    /// Builds the models whose files have been read for a load in each view. Called every frame on the UI thread by
+    /// the project, whichever editor is shown, as the Map Editor's load queues are.
+    /// </summary>
+    public void ProcessLoadQueues()
+    {
+        if (ViewHandler?.Views == null)
+            return;
+
+        foreach (var view in ViewHandler.Views)
+        {
+            view?.ProcessPendingLoad();
+        }
+    }
+
     public void Update(float dt)
     {
         var activeView = ViewHandler.ActiveView;
@@ -284,6 +373,11 @@ public class ModelEditorScreen : EditorScreen
             return;
 
         activeView.ViewportWindow.Update(dt);
+
+        // The map lighting and irradiance volume the viewports borrow, loaded once a model is, as reading the map's
+        // volumes and GPARAM on the editor's first frame froze it
+        if (activeView.Universe.HasLoadedModel)
+            Project.Handler.ViewportEnvironment.Update();
     }
 
     public void EditorResized(Sdl2Window window, GraphicsDevice device)
@@ -306,26 +400,99 @@ public class ModelEditorScreen : EditorScreen
         return activeView.ViewportWindow.InputCaptured();
     }
 
-    public void Save(bool autoSave = false)
+    public void Save(bool autoSave = false, bool skipCheck = false)
     {
         var activeView = ViewHandler.ActiveView;
-
-        if (Project.Descriptor.ProjectType == ProjectType.DES)
-        {
-            Smithbox.Log(this, "Model Editor is not supported for DES.", LogLevel.Warning);
-            return;
-        }
 
         if (activeView == null)
             return;
 
-        if (!autoSave && CFG.Current.ModelEditor_ManualSave_IncludeFLVER ||
-        autoSave && CFG.Current.ModelEditor_AutomaticSave_IncludeFLVER)
+        if (autoSave && CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save || !autoSave)
         {
-            if (activeView.Selection.SelectedModelWrapper != null)
+            var wrapper = activeView.Selection.SelectedModelWrapper;
+
+            if (wrapper != null)
             {
-                activeView.Selection.SelectedModelWrapper.Save();
+                SaveModel(wrapper, autoSave, skipCheck);
+                return;
             }
+        }
+
+        // Save the configuration JSONs
+        Smithbox.Instance.SaveConfiguration();
+    }
+
+    /// <summary>
+    /// Saves one model, through the save check, as File › Save does for the loaded model. Also used by the model
+    /// root's context menu in Contents.
+    /// </summary>
+    public void SaveModel(ModelWrapper wrapper, bool autoSave = false, bool skipCheck = false)
+    {
+        // Its files are still being read for a load: the save check would read them as they change
+        if (wrapper.IsReading)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Data_Save_While_Loading", wrapper.Name));
+            return;
+        }
+
+        // Only a model the save will write is checked
+        var willWrite = wrapper.IsDirty || CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save;
+
+        if (willWrite && !PassesSaveCheck(new List<ModelWrapper> { wrapper }, autoSave, skipCheck,
+            () => SaveModelWithoutCheck(wrapper)))
+        {
+            return;
+        }
+
+        wrapper.Save();
+
+        Smithbox.Instance.SaveConfiguration();
+    }
+
+    public List<string> GetUnsavedFiles()
+    {
+        var bank = Project.Handler.ModelData?.PrimaryBank;
+
+        if (bank?.Models == null)
+            return new();
+
+        return bank.Models.Values
+            .SelectMany(c => c.Models)
+            .Where(m => m.IsDirty)
+            .Select(m => m.Name)
+            .Distinct()
+            .ToList();
+    }
+
+    /// <summary>
+    /// Saves the model the Save Check window stopped, whether or not it is still the loaded one
+    /// </summary>
+    private void SaveModelWithoutCheck(ModelWrapper wrapper)
+    {
+        wrapper.Save();
+
+        Smithbox.Instance.SaveConfiguration();
+    }
+
+    /// <summary>
+    /// Called when closing with unsaved changes, so it isn't stopped by the check, as the Map Editor's isn't
+    /// </summary>
+    public void SaveUnsaved()
+    {
+        SaveAll(skipCheck: true);
+    }
+
+    /// <summary>
+    /// Save all modified models, including those that are not currently loaded
+    /// </summary>
+    public void SaveAll(bool autoSave = false, bool skipCheck = false)
+    {
+        if (autoSave && CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save || !autoSave)
+        {
+            if (!PassesSaveCheck(GetUnsavedModels(), autoSave, skipCheck, () => SaveAll(skipCheck: true)))
+                return;
+
+            Project.Handler.ModelData.PrimaryBank.SaveAllModels();
         }
 
         // Save the configuration JSONs

@@ -19,7 +19,14 @@ public class FileBrowserScreen : EditorScreen
     public FileCommandQueue CommandQueue;
     public FileShortcuts Shortcuts;
 
-    public string EditorName => "File Browser##fileBrowserEditor";
+    // Shared by every view: one folder tree, one unpacker (and its running job), one folder-export flag
+    public FileTree Tree;
+    public FileActions Actions;
+    public FileBookmarks Bookmarks;
+    public FileUnpackerTool UnpackTool;
+    public volatile bool IsFolderExporting = false;
+
+    public string EditorName => "";
     public string CommandEndpoint => "file";
     public string SaveType => "File";
     public string WindowName => "";
@@ -32,6 +39,11 @@ public class FileBrowserScreen : EditorScreen
         Shortcuts = new(this, project);
         CommandQueue = new(this, project);
 
+        Tree = new(project);
+        Actions = new(this, project);
+        Bookmarks = new(project);
+        UnpackTool = new(this, project);
+
         ViewHandler = new(this, project);
     }
 
@@ -43,16 +55,20 @@ public class FileBrowserScreen : EditorScreen
 
         CommandQueue.Parse(commands);
 
+        Tree.Update();
+
         if (ImGui.BeginMenuBar())
         {
             FileMenu();
-            EditMenu();
+            // No Edit menu: nothing in the File Browser records undoable actions (EditMenu kept for when it does)
             ViewMenu();
 
             ImGui.EndMenuBar();
         }
 
         var dsid = ImGui.GetID("DockSpace_FileBrowser");
+        GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.FileViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_FileBrowser);
 
         ViewHandler.HandleViews(dsid);
@@ -61,32 +77,62 @@ public class FileBrowserScreen : EditorScreen
 
     public void FileMenu()
     {
-        if (ImGui.BeginMenu("File"))
+        // File
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_File")}##fileMenuHeader"))
         {
-            if (ImGui.MenuItem($"View Game Directory"))
+            // View Game Directory
+            if (ImGui.MenuItem($"{LOC.Get("FILE_FileBrowser_View_Game_Directory")}##viewGameDir"))
             {
-                Process.Start("explorer.exe", Project.Descriptor.DataPath);
+                OpenInExplorer(Project.Descriptor.DataPath);
             }
+            GUI.Tooltip(LOC.Get("FILE_FileBrowser_View_Game_Directory_TT"));
 
-            if (ImGui.MenuItem($"View Project Directory"))
+            // View Project Directory
+            if (ImGui.MenuItem($"{LOC.Get("FILE_FileBrowser_View_Project_Directory")}##viewProjectDir"))
             {
-                Process.Start("explorer.exe", Project.Descriptor.ProjectPath);
+                OpenInExplorer(Project.Descriptor.ProjectPath);
             }
+            GUI.Tooltip(LOC.Get("FILE_FileBrowser_View_Project_Directory_TT"));
+
+            ImGui.Separator();
+
+            // Refresh File List
+            if (ImGui.MenuItem($"{LOC.Get("FILE_FileBrowser_Refresh_File_List")}##refreshFileList", "", false, !Tree.IsBuilding))
+            {
+                Tree.Refresh();
+            }
+            GUI.Tooltip(LOC.Get("FILE_FileBrowser_Refresh_File_List_TT"));
 
             ImGui.EndMenu();
         }
+    }
+
+    /// <summary>
+    /// Opens a folder in Explorer. The path is quoted (a comma or space would otherwise split it) and must exist;
+    /// otherwise Explorer silently opens Documents instead.
+    /// </summary>
+    public static void OpenInExplorer(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder) || !System.IO.Directory.Exists(folder))
+        {
+            Smithbox.Log<FileBrowserScreen>(LOC.Get("FILE_FileBrowser_Folder_Missing", folder ?? ""));
+            return;
+        }
+
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(folder);
     }
 
     public void EditMenu()
     {
         var activeView = ViewHandler.ActiveView;
 
-        if (ImGui.BeginMenu("Edit"))
+        // Edit
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Edit")}##editMenuHeader"))
         {
             if (activeView != null)
             {
                 // Undo
-                if (ImGui.MenuItem($"Undo", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo")}##undoAction", $"{InputManager.GetHint(KeybindID.Undo)} / {InputManager.GetHint(KeybindID.Undo_Repeat)}"))
                 {
                     if (activeView.ActionManager.CanUndo())
                     {
@@ -95,7 +141,7 @@ public class FileBrowserScreen : EditorScreen
                 }
 
                 // Undo All
-                if (ImGui.MenuItem($"Undo All"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo_All")}##undoAllAction"))
                 {
                     if (activeView.ActionManager.CanUndo())
                     {
@@ -104,7 +150,7 @@ public class FileBrowserScreen : EditorScreen
                 }
 
                 // Redo
-                if (ImGui.MenuItem($"Redo", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
+                if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Redo")}##redoAction", $"{InputManager.GetHint(KeybindID.Redo)} / {InputManager.GetHint(KeybindID.Redo_Repeat)}"))
                 {
                     if (activeView.ActionManager.CanRedo())
                     {
@@ -119,13 +165,14 @@ public class FileBrowserScreen : EditorScreen
 
     public void ViewMenu()
     {
-        if (ImGui.BeginMenu("View"))
+        // View
+        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
-            if (ImGui.MenuItem("Tools"))
+            if (ImGui.MenuItem($"{LOC.Get("FILE_FileBrowser_ViewToggle_Tools")}##toolsToggle"))
             {
-                CFG.Current.Interface_FileBrowser_ToolView = !CFG.Current.Interface_FileBrowser_ToolView;
+                CFG.Current.Interface.Interface_FileBrowser_ToolView = !CFG.Current.Interface.Interface_FileBrowser_ToolView;
             }
-            GUI.ShowActiveStatus(CFG.Current.Interface_FileBrowser_ToolView);
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_FileBrowser_ToolView);
 
             ImGui.Separator();
 

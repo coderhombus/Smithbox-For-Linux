@@ -1,0 +1,23 @@
+{
+  "Param": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Type": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Name": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Description": "Texture filtering settings (filter type and maximum anisotropy) for each level of the texture quality graphics option.",
+  "Fields": [
+    {
+      "Field": "filter",
+      "Name": "Texture Filter",
+      "Description": "Filtering mode of the main texture samplers, 0–3; higher is better."
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "maxAnisoLevel",
+      "Name": "Maximum Anisotropy",
+      "Description": "Maximum anisotropic filtering level of the main texture samplers."
+    }
+  ]
+}

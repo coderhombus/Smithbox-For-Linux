@@ -51,6 +51,33 @@ public enum KeybindID
     [Display(Name = "KEY_Cycle_Render_Outline_Mode", Description = "KEY_Cycle_Render_Outline_Mode_TT")]
     Cycle_Render_Outline_Mode,
 
+    [Display(Name = "KEY_Viewport_View_Top", Description = "KEY_Viewport_View_Top_TT")]
+    Viewport_View_Top,
+
+    [Display(Name = "KEY_Viewport_View_Bottom", Description = "KEY_Viewport_View_Bottom_TT")]
+    Viewport_View_Bottom,
+
+    [Display(Name = "KEY_Viewport_View_Front", Description = "KEY_Viewport_View_Front_TT")]
+    Viewport_View_Front,
+
+    [Display(Name = "KEY_Viewport_View_Back", Description = "KEY_Viewport_View_Back_TT")]
+    Viewport_View_Back,
+
+    [Display(Name = "KEY_Viewport_View_Right", Description = "KEY_Viewport_View_Right_TT")]
+    Viewport_View_Right,
+
+    [Display(Name = "KEY_Viewport_View_Left", Description = "KEY_Viewport_View_Left_TT")]
+    Viewport_View_Left,
+
+    [Display(Name = "KEY_Viewport_Snap_View_To_Axis", Description = "KEY_Viewport_Snap_View_To_Axis_TT")]
+    Viewport_Snap_View_To_Axis,
+
+    [Display(Name = "KEY_Viewport_Cycle_View_Mode", Description = "KEY_Viewport_Cycle_View_Mode_TT")]
+    Viewport_Cycle_View_Mode,
+
+    [Display(Name = "KEY_Viewport_Toggle_Slice", Description = "KEY_Viewport_Toggle_Slice_TT")]
+    Viewport_Toggle_Slice,
+
     // Common Actions
     [Display(Name = "KEY_Save", Description = "KEY_Save_TT")]
     Save,
@@ -100,6 +127,9 @@ public enum KeybindID
 
     [Display(Name = "KEY_Jump", Description = "KEY_Jump_TT")]
     Jump,
+
+    [Display(Name = "KEY_Find", Description = "KEY_Find_TT")]
+    Find,
 
     [Display(Name = "KEY_Reorder_Up", Description = "KEY_Reorder_Up_TT")]
     Reorder_Up,
@@ -162,7 +192,7 @@ public enum KeybindID
     [Display(Name = "KEY_MapEditor_Replicate", Description = "KEY_MapEditor_Replicate_TT")]
     MapEditor_Replicate,
 
-    [Display(Name = "KEY_MapEditor_Cycle_Render_Type", Description = "KEY_MapEditor_Cycle_Render_Type_TT")]
+    // Retired, but saved keybind files can still name it. An unknown name would fail the whole load.
     MapEditor_Cycle_Render_Type,
 
     [Display(Name = "KEY_MapEditor_Make_Dummy_Object", Description = "KEY_MapEditor_Make_Dummy_Object_TT")]
@@ -170,6 +200,63 @@ public enum KeybindID
 
     [Display(Name = "KEY_MapEditor_Make_Normal_Object", Description = "KEY_MapEditor_Make_Normal_Object_TT")]
     MapEditor_Make_Normal_Object,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Raise", Description = "KEY_MapEditor_CollisionEditor_Raise_TT")]
+    MapEditor_CollisionEditor_Raise,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Lower", Description = "KEY_MapEditor_CollisionEditor_Lower_TT")]
+    MapEditor_CollisionEditor_Lower,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Drag", Description = "KEY_MapEditor_CollisionEditor_Drag_TT")]
+    MapEditor_CollisionEditor_Drag,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Smooth", Description = "KEY_MapEditor_CollisionEditor_Smooth_TT")]
+    MapEditor_CollisionEditor_Smooth,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Paint_Material", Description = "KEY_MapEditor_CollisionEditor_Paint_Material_TT")]
+    MapEditor_CollisionEditor_Paint_Material,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Pick_Material", Description = "KEY_MapEditor_CollisionEditor_Pick_Material_TT")]
+    MapEditor_CollisionEditor_Pick_Material,
+
+    [Display(Name = "KEY_MapEditor_CollisionEditor_Select_Material", Description = "KEY_MapEditor_CollisionEditor_Select_Material_TT")]
+    MapEditor_CollisionEditor_Select_Material,
+
+    [Display(Name = "KEY_MapEditor_NavigationEditor_Raise", Description = "KEY_MapEditor_NavigationEditor_Raise_TT")]
+    MapEditor_NavigationEditor_Raise,
+
+    [Display(Name = "KEY_MapEditor_NavigationEditor_Lower", Description = "KEY_MapEditor_NavigationEditor_Lower_TT")]
+    MapEditor_NavigationEditor_Lower,
+
+    [Display(Name = "KEY_MapEditor_NavigationEditor_Drag", Description = "KEY_MapEditor_NavigationEditor_Drag_TT")]
+    MapEditor_NavigationEditor_Drag,
+
+    [Display(Name = "KEY_MapEditor_NavigationEditor_Smooth", Description = "KEY_MapEditor_NavigationEditor_Smooth_TT")]
+    MapEditor_NavigationEditor_Smooth,
+
+    [Display(Name = "KEY_MapEditor_FirstPerson_Jump", Description = "KEY_MapEditor_FirstPerson_Jump_TT")]
+    MapEditor_FirstPerson_Jump,
+
+    [Display(Name = "KEY_MapEditor_FirstPerson_Run", Description = "KEY_MapEditor_FirstPerson_Run_TT")]
+    MapEditor_FirstPerson_Run,
+
+    [Display(Name = "KEY_MapEditor_FirstPerson_Release", Description = "KEY_MapEditor_FirstPerson_Release_TT")]
+    MapEditor_FirstPerson_Release,
+
+    [Display(Name = "KEY_MapEditor_Camera_Record_Toggle", Description = "KEY_MapEditor_Camera_Record_Toggle_TT")]
+    MapEditor_Camera_Record_Toggle,
+
+    [Display(Name = "KEY_MapEditor_FirstPerson_Noclip", Description = "KEY_MapEditor_FirstPerson_Noclip_TT")]
+    MapEditor_FirstPerson_Noclip,
+
+    [Display(Name = "KEY_MapEditor_FirstPerson_Teleport", Description = "KEY_MapEditor_FirstPerson_Teleport_TT")]
+    MapEditor_FirstPerson_Teleport,
+
+    [Display(Name = "KEY_LuaEditor_FirstPerson_Roll", Description = "KEY_LuaEditor_FirstPerson_Roll_TT")]
+    LuaEditor_FirstPerson_Roll,
+
+    [Display(Name = "KEY_LuaEditor_FirstPerson_Estus", Description = "KEY_LuaEditor_FirstPerson_Estus_TT")]
+    LuaEditor_FirstPerson_Estus,
 
     [Display(Name = "KEY_MapEditor_Enable_Game_Presence_Object", Description = "KEY_MapEditor_Enable_Game_Presence_TT")]
     MapEditor_Enable_Game_Presence,
@@ -324,6 +411,9 @@ public enum KeybindID
     [Display(Name = "KEY_MapEditor_Deselect_All", Description = "KEY_MapEditor_Deselect_All_TT")]
     MapEditor_Deselect_All,
 
+    [Display(Name = "KEY_MapEditor_Create_Map_Group_Entry", Description = "KEY_MapEditor_Create_Map_Group_Entry_TT")]
+    MapEditor_Create_Map_Group_Entry,
+
     // Model Editor
     [Display(Name = "KEY_ModelEditor_Select_Primitives_Only", Description = "KEY_ModelEditor_Select_Primitives_Only_TT")]
     ModelEditor_Select_Primitives_Only,
@@ -384,21 +474,15 @@ public enum KeybindID
     [Display(Name = "KEY_TextEditor_Configurable_Duplicate", Description = "KEY_TextEditor_Configurable_Duplicate_TT")]
     TextEditor_Configurable_Duplicate,
 
+    [Display(Name = "KEY_TextEditor_Paste_As_New_Entries", Description = "KEY_TextEditor_Paste_As_New_Entries_TT")]
+    TextEditor_Paste_As_New_Entries,
+
     // Gparam Editor
     [Display(Name = "KEY_GparamEditor_Add_Missing_Groups", Description = "KEY_GparamEditor_Add_Missing_Groups_TT")]
     GparamEditor_Add_Missing_Groups,
 
     [Display(Name = "KEY_GparamEditor_Add_Missing_Fields", Description = "KEY_GparamEditor_Add_Missing_Fields_TT")]
     GparamEditor_Add_Missing_Fields,
-
-    [Display(Name = "KEY_GparamEditor_Execute_Quick_Edit", Description = "KEY_GparamEditor_Execute_Quick_Edit_TT")]
-    GparamEditor_Execute_Quick_Edit,
-
-    [Display(Name = "KEY_GparamEditor_Generate_Quick_Edit", Description = "KEY_GparamEditor_Generate_Quick_Edit_TT")]
-    GparamEditor_Generate_Quick_Edit,
-
-    [Display(Name = "KEY_GparamEditor_Clear_Quick_Edit", Description = "KEY_GparamEditor_Clear_Quick_Edit_TT")]
-    GparamEditor_Clear_Quick_Edit,
 
     // Material Editor
 
@@ -408,6 +492,46 @@ public enum KeybindID
 
     [Display(Name = "KEY_TextureViewer_Reset_Zoom_Level", Description = "KEY_TextureViewer_Reset_Zoom_Level_TT")]
     TextureViewer_Reset_Zoom_Level,
+
+    // Havok Editor
+    [Display(Name = "KEY_HavokEditor_Navigate_Back", Description = "KEY_HavokEditor_Navigate_Back_TT")]
+    HavokEditor_Navigate_Back,
+
+    [Display(Name = "KEY_HavokEditor_Navigate_Forward", Description = "KEY_HavokEditor_Navigate_Forward_TT")]
+    HavokEditor_Navigate_Forward,
+
+    // Projectile Editor
+    [Display(Name = "KEY_ProjectileEditor_Toggle_Playback", Description = "KEY_ProjectileEditor_Toggle_Playback_TT")]
+    ProjectileEditor_Toggle_Playback,
+
+    // Animation Editor
+    [Display(Name = "KEY_AnimationEditor_Zero_Key_First_Frame", Description = "KEY_AnimationEditor_Zero_Key_First_Frame_TT")]
+    AnimationEditor_Zero_Key_First_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Zero_Key_Current_Frame", Description = "KEY_AnimationEditor_Zero_Key_Current_Frame_TT")]
+    AnimationEditor_Zero_Key_Current_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Zero_Key_Last_Frame", Description = "KEY_AnimationEditor_Zero_Key_Last_Frame_TT")]
+    AnimationEditor_Zero_Key_Last_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Apply_Key_First_Frame", Description = "KEY_AnimationEditor_Apply_Key_First_Frame_TT")]
+    AnimationEditor_Apply_Key_First_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Apply_Key_Current_Frame", Description = "KEY_AnimationEditor_Apply_Key_Current_Frame_TT")]
+    AnimationEditor_Apply_Key_Current_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Apply_Key_Last_Frame", Description = "KEY_AnimationEditor_Apply_Key_Last_Frame_TT")]
+    AnimationEditor_Apply_Key_Last_Frame,
+
+    [Display(Name = "KEY_AnimationEditor_Copy_Pose", Description = "KEY_AnimationEditor_Copy_Pose_TT")]
+    AnimationEditor_Copy_Pose,
+
+    [Display(Name = "KEY_AnimationEditor_Paste_Offsets", Description = "KEY_AnimationEditor_Paste_Offsets_TT")]
+    AnimationEditor_Paste_Offsets,
+
+    // Cutscene Editor
+    [Display(Name = "KEY_CutsceneEditor_Deselect", Description = "KEY_CutsceneEditor_Deselect_TT")]
+    CutsceneEditor_Deselect,
 
     // Developer
     [Display(Name = "KEY_CaptureThumbnailImage", Description = "KEY_CaptureThumbnailImage_TT")]
@@ -438,6 +562,17 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.Cycle_Gizmo_Space_Mode, new() { Key = Key.Unknown });
         InputManager.Bind(KeybindID.Cycle_Render_Outline_Mode, new() { Key = Key.Number1, Alt = true });
 
+        // Numpad views as in most 3D tools; the opposite views take Alt, since Ctrl+Numpad 1 opens the tools menu
+        InputManager.Bind(KeybindID.Viewport_View_Top, new() { Key = Key.Keypad7 });
+        InputManager.Bind(KeybindID.Viewport_View_Bottom, new() { Key = Key.Keypad7, Alt = true });
+        InputManager.Bind(KeybindID.Viewport_View_Front, new() { Key = Key.Keypad1 });
+        InputManager.Bind(KeybindID.Viewport_View_Back, new() { Key = Key.Keypad1, Alt = true });
+        InputManager.Bind(KeybindID.Viewport_View_Right, new() { Key = Key.Keypad3 });
+        InputManager.Bind(KeybindID.Viewport_View_Left, new() { Key = Key.Keypad3, Alt = true });
+        InputManager.Bind(KeybindID.Viewport_Snap_View_To_Axis, new() { Key = Key.Keypad9 });
+        InputManager.Bind(KeybindID.Viewport_Cycle_View_Mode, new() { Key = Key.Keypad5 });
+        InputManager.Bind(KeybindID.Viewport_Toggle_Slice, new() { Key = Key.Keypad0 });
+
         // Common
         InputManager.Bind(KeybindID.Save, new() { Key = Key.S, Ctrl = true });
         InputManager.Bind(KeybindID.Undo, new() { Key = Key.Z, Ctrl = true });
@@ -457,6 +592,7 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.Duplicate, new() { Key = Key.D, Ctrl = true });
         InputManager.Bind(KeybindID.Delete, new() { Key = Key.Delete });
         InputManager.Bind(KeybindID.Jump, new() { Key = Key.Q, Ctrl = true });
+        InputManager.Bind(KeybindID.Find, new() { Key = Key.G, Ctrl = true });
 
         InputManager.Bind(KeybindID.Reorder_Up, new() { Key = Key.Up, Alt = true });
         InputManager.Bind(KeybindID.Reorder_Down, new() { Key = Key.Down, Alt = true });
@@ -484,10 +620,28 @@ public static class DefaultKeyBindings
 
         InputManager.Bind(KeybindID.MapEditor_Scramble, new() { Key = Key.Unknown });
         InputManager.Bind(KeybindID.MapEditor_Replicate, new() { Key = Key.Unknown });
-        InputManager.Bind(KeybindID.MapEditor_Cycle_Render_Type, new() { Key = Key.O });
 
         InputManager.Bind(KeybindID.MapEditor_Make_Dummy_Object, new() { Key = Key.Unknown });
         InputManager.Bind(KeybindID.MapEditor_Make_Normal_Object, new() { Key = Key.Unknown });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Raise, new() { Key = Key.Q });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Lower, new() { Key = Key.E });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Drag, new() { Key = Key.G });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Smooth, new() { Key = Key.T });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Paint_Material, new() { Key = Key.B });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Pick_Material, new() { Key = Key.I });
+        InputManager.Bind(KeybindID.MapEditor_CollisionEditor_Select_Material, new() { Key = Key.V });
+        InputManager.Bind(KeybindID.MapEditor_NavigationEditor_Raise, new() { Key = Key.Q });
+        InputManager.Bind(KeybindID.MapEditor_NavigationEditor_Lower, new() { Key = Key.E });
+        InputManager.Bind(KeybindID.MapEditor_NavigationEditor_Drag, new() { Key = Key.G });
+        InputManager.Bind(KeybindID.MapEditor_NavigationEditor_Smooth, new() { Key = Key.T });
+        InputManager.Bind(KeybindID.MapEditor_FirstPerson_Jump, new() { Key = Key.Space });
+        InputManager.Bind(KeybindID.MapEditor_FirstPerson_Run, new() { Key = Key.ShiftLeft });
+        InputManager.Bind(KeybindID.MapEditor_FirstPerson_Release, new() { Key = Key.Escape });
+        InputManager.Bind(KeybindID.MapEditor_Camera_Record_Toggle, new() { Key = Key.Number1 });
+        InputManager.Bind(KeybindID.MapEditor_FirstPerson_Noclip, new() { Key = Key.N });
+        InputManager.Bind(KeybindID.MapEditor_FirstPerson_Teleport, new() { Key = Key.T });
+        InputManager.Bind(KeybindID.LuaEditor_FirstPerson_Roll, new() { Key = Key.F });
+        InputManager.Bind(KeybindID.LuaEditor_FirstPerson_Estus, new() { Key = Key.G });
         InputManager.Bind(KeybindID.MapEditor_Enable_Game_Presence, new() { Key = Key.Unknown });
         InputManager.Bind(KeybindID.MapEditor_Disable_Game_Presence, new() { Key = Key.Unknown });
 
@@ -548,8 +702,10 @@ public static class DefaultKeyBindings
 
         InputManager.Bind(KeybindID.MapEditor_Deselect_All, new() { Key = Key.Escape });
 
+        InputManager.Bind(KeybindID.MapEditor_Create_Map_Group_Entry, new() { Key = Key.Plus });
+
         // Model Editor
-        InputManager.Bind(KeybindID.ModelEditor_Select_Primitives_Only, new() { Key = Key.Z });
+        InputManager.Bind(KeybindID.ModelEditor_Select_Primitives_Only, new() { Key = Key.Z, Ctrl = true });
 
         // Param Editor
         InputManager.Bind(KeybindID.ParamEditor_Focus_Searchbar, new() { Key = Key.F, Ctrl = true });
@@ -576,11 +732,9 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.TextEditor_Focus_Searchbar, new() { Key = Key.F, Ctrl = true });
         InputManager.Bind(KeybindID.TextEditor_Configurable_Duplicate, new() { Key = Key.D, Alt = true });
         InputManager.Bind(KeybindID.TextEditor_Create_New_Entry, new() { Key = Key.Insert });
+        InputManager.Bind(KeybindID.TextEditor_Paste_As_New_Entries, new() { Key = Key.V, Ctrl = true, Shift = true });
 
         // Gparam Editor
-        InputManager.Bind(KeybindID.GparamEditor_Execute_Quick_Edit, new() { Key = Key.Unknown });
-        InputManager.Bind(KeybindID.GparamEditor_Generate_Quick_Edit, new() { Key = Key.Unknown });
-        InputManager.Bind(KeybindID.GparamEditor_Clear_Quick_Edit, new() { Key = Key.Unknown });
 
         // Material Editor
 
@@ -589,6 +743,23 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.TextureViewer_Reset_Zoom_Level, new() { Key = Key.R, Ctrl = true });
 
         // Developer
+        InputManager.Bind(KeybindID.HavokEditor_Navigate_Back, new() { Key = Key.Left, Alt = true });
+        InputManager.Bind(KeybindID.HavokEditor_Navigate_Forward, new() { Key = Key.Right, Alt = true });
+
+        // Projectile Editor
+        InputManager.Bind(KeybindID.ProjectileEditor_Toggle_Playback, new() { Key = Key.Space });
+
+        // Animation Editor
+        InputManager.Bind(KeybindID.AnimationEditor_Zero_Key_First_Frame, new() { Key = Key.J, Shift = true });
+        InputManager.Bind(KeybindID.AnimationEditor_Zero_Key_Current_Frame, new() { Key = Key.K, Shift = true });
+        InputManager.Bind(KeybindID.AnimationEditor_Zero_Key_Last_Frame, new() { Key = Key.L, Shift = true });
+        InputManager.Bind(KeybindID.AnimationEditor_Apply_Key_First_Frame, new() { Key = Key.J });
+        InputManager.Bind(KeybindID.AnimationEditor_Apply_Key_Current_Frame, new() { Key = Key.K });
+        InputManager.Bind(KeybindID.AnimationEditor_Apply_Key_Last_Frame, new() { Key = Key.L });
+        InputManager.Bind(KeybindID.AnimationEditor_Copy_Pose, new() { Key = Key.C, Ctrl = true, Shift = true });
+        InputManager.Bind(KeybindID.AnimationEditor_Paste_Offsets, new() { Key = Key.V, Ctrl = true, Shift = true });
+        InputManager.Bind(KeybindID.CutsceneEditor_Deselect, new() { Key = Key.Escape });
+
         InputManager.Bind(KeybindID.CaptureThumbnailImage, new() { Key = Key.F8 });
     }
 }
@@ -614,6 +785,15 @@ public static class KeybindMetadata
         { KeybindID.Cycle_Gizmo_Origin_Mode, InputCategory.Viewport },
         { KeybindID.Cycle_Gizmo_Space_Mode, InputCategory.Viewport },
         { KeybindID.Cycle_Render_Outline_Mode, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Top, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Bottom, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Front, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Back, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Right, InputCategory.Viewport },
+        { KeybindID.Viewport_View_Left, InputCategory.Viewport },
+        { KeybindID.Viewport_Snap_View_To_Axis, InputCategory.Viewport },
+        { KeybindID.Viewport_Cycle_View_Mode, InputCategory.Viewport },
+        { KeybindID.Viewport_Toggle_Slice, InputCategory.Viewport },
 
         // Common
         { KeybindID.Save, InputCategory.Common },
@@ -634,6 +814,7 @@ public static class KeybindMetadata
         { KeybindID.Duplicate, InputCategory.Contextual },
         { KeybindID.Delete, InputCategory.Contextual },
         { KeybindID.Jump, InputCategory.Contextual },
+        { KeybindID.Find, InputCategory.Contextual },
         { KeybindID.Reorder_Up, InputCategory.Contextual },
         { KeybindID.Reorder_Down, InputCategory.Contextual },
         { KeybindID.Reorder_Top, InputCategory.Contextual },
@@ -656,9 +837,27 @@ public static class KeybindMetadata
         { KeybindID.MapEditor_Reset_Rotation, InputCategory.MapEditor },
         { KeybindID.MapEditor_Scramble, InputCategory.MapEditor },
         { KeybindID.MapEditor_Replicate, InputCategory.MapEditor },
-        { KeybindID.MapEditor_Cycle_Render_Type, InputCategory.MapEditor },
         { KeybindID.MapEditor_Make_Dummy_Object, InputCategory.MapEditor },
         { KeybindID.MapEditor_Make_Normal_Object, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Raise, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Lower, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Drag, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Smooth, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Paint_Material, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Pick_Material, InputCategory.MapEditor },
+        { KeybindID.MapEditor_CollisionEditor_Select_Material, InputCategory.MapEditor },
+        { KeybindID.MapEditor_NavigationEditor_Raise, InputCategory.MapEditor },
+        { KeybindID.MapEditor_NavigationEditor_Lower, InputCategory.MapEditor },
+        { KeybindID.MapEditor_NavigationEditor_Drag, InputCategory.MapEditor },
+        { KeybindID.MapEditor_NavigationEditor_Smooth, InputCategory.MapEditor },
+        { KeybindID.MapEditor_FirstPerson_Jump, InputCategory.MapEditor },
+        { KeybindID.MapEditor_FirstPerson_Run, InputCategory.MapEditor },
+        { KeybindID.MapEditor_FirstPerson_Release, InputCategory.MapEditor },
+        { KeybindID.MapEditor_Camera_Record_Toggle, InputCategory.MapEditor },
+        { KeybindID.MapEditor_FirstPerson_Noclip, InputCategory.MapEditor },
+        { KeybindID.MapEditor_FirstPerson_Teleport, InputCategory.MapEditor },
+        { KeybindID.LuaEditor_FirstPerson_Roll, InputCategory.Viewport },
+        { KeybindID.LuaEditor_FirstPerson_Estus, InputCategory.Viewport },
         { KeybindID.MapEditor_Enable_Game_Presence, InputCategory.MapEditor },
         { KeybindID.MapEditor_Disable_Game_Presence, InputCategory.MapEditor },
         { KeybindID.MapEditor_Visibility_Flip, InputCategory.MapEditor },
@@ -709,6 +908,7 @@ public static class KeybindMetadata
         { KeybindID.MapEditor_Select_Collision_References, InputCategory.MapEditor },
         { KeybindID.MapEditor_Select_Referenced_Collision, InputCategory.MapEditor },
         { KeybindID.MapEditor_Deselect_All, InputCategory.MapEditor },
+        { KeybindID.MapEditor_Create_Map_Group_Entry, InputCategory.MapEditor },
 
         // Model Editor
         { KeybindID.ModelEditor_Select_Primitives_Only, InputCategory.ModelEditor },
@@ -734,11 +934,9 @@ public static class KeybindMetadata
         { KeybindID.TextEditor_Focus_Searchbar, InputCategory.TextEditor },
         { KeybindID.TextEditor_Configurable_Duplicate, InputCategory.TextEditor },
         { KeybindID.TextEditor_Create_New_Entry, InputCategory.TextEditor },
+        { KeybindID.TextEditor_Paste_As_New_Entries, InputCategory.TextEditor },
 
         // Gparam Editor
-        { KeybindID.GparamEditor_Execute_Quick_Edit, InputCategory.GparamEditor },
-        { KeybindID.GparamEditor_Generate_Quick_Edit, InputCategory.GparamEditor },
-        { KeybindID.GparamEditor_Clear_Quick_Edit, InputCategory.GparamEditor },
 
         // Material Editor
 
@@ -747,6 +945,32 @@ public static class KeybindMetadata
         { KeybindID.TextureViewer_Reset_Zoom_Level, InputCategory.TextureViewer },
 
         // Developer
+        { KeybindID.HavokEditor_Navigate_Back, InputCategory.HavokEditor },
+        { KeybindID.HavokEditor_Navigate_Forward, InputCategory.HavokEditor },
+
+        // Projectile Editor
+        { KeybindID.ProjectileEditor_Toggle_Playback, InputCategory.ProjectileEditor },
+
+        // Animation Editor
+        { KeybindID.AnimationEditor_Zero_Key_First_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Zero_Key_Current_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Zero_Key_Last_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Apply_Key_First_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Apply_Key_Current_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Apply_Key_Last_Frame, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Copy_Pose, InputCategory.AnimationEditor },
+        { KeybindID.AnimationEditor_Paste_Offsets, InputCategory.AnimationEditor },
+        { KeybindID.CutsceneEditor_Deselect, InputCategory.CutsceneEditor },
+
         { KeybindID.CaptureThumbnailImage, InputCategory.Developer },
+    };
+}
+
+public static class ObsoleteKeybinds
+{
+    // List unused keybinds here so we can hide them in the shortcuts menu
+    public static readonly List<KeybindID> Keybinds = new()
+    {
+        KeybindID.ParamEditor_RowList_Jump_to_Row_ID
     };
 }

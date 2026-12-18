@@ -10,13 +10,59 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class MassParamEdit
 {
-    public static Dictionary<string, object> massEditVars = new();
+    public static readonly Dictionary<string, object> massEditVars = new();
+
+    // "\;" and "\:" in a script stand for a literal ; or : (which otherwise separate commands and stages). They are
+    // swapped for these private-use characters before the script is split, and swapped back where a value is used
+    // (selectors and operation arguments). In a regex, \; and \: already meant a literal ; and :, so the meaning
+    // there is unchanged.
+    private const char EscapedSemicolon = '';
+    private const char EscapedColon = '';
+
+    /// <summary>
+    /// Hides escaped separators from the script splitter. Call on the whole script before splitting it.
+    /// </summary>
+    public static string EscapeScript(string script)
+    {
+        return script?.Replace("\\;", EscapedSemicolon.ToString()).Replace("\\:", EscapedColon.ToString());
+    }
+
+    /// <summary>
+    /// Turns hidden separators back into ; and : (for a selector or argument about to be used)
+    /// </summary>
+    public static string Unescape(string text)
+    {
+        return text?.Replace(EscapedSemicolon, ';').Replace(EscapedColon, ':');
+    }
+
+    /// <summary>
+    /// Shows hidden separators as the user typed them (\; and \:), for messages
+    /// </summary>
+    public static string Reescape(string text)
+    {
+        return text?.Replace(EscapedSemicolon.ToString(), "\\;").Replace(EscapedColon.ToString(), "\\:");
+    }
 
     internal static object WithDynamicOf(object instance, Func<dynamic, object> dynamicFunc)
     {
         try
         {
-            return Convert.ChangeType(dynamicFunc(instance), instance.GetType());
+            object result = dynamicFunc(instance);
+
+            // Integer fields round fractional results half away from zero (2.5 -> 3, -2.5 -> -3).
+            // Convert.ChangeType alone used banker's rounding, so 7 / 2 gave 4 but 5 / 2 gave 2.
+            if (IsIntegerType(instance.GetType()))
+            {
+                result = result switch
+                {
+                    double d => Math.Round(d, MidpointRounding.AwayFromZero),
+                    float f => Math.Round((double)f, MidpointRounding.AwayFromZero),
+                    decimal m => Math.Round(m, MidpointRounding.AwayFromZero),
+                    _ => result
+                };
+            }
+
+            return Convert.ChangeType(result, instance.GetType());
         }
         catch
         {
@@ -29,6 +75,14 @@ public static class MassParamEdit
 
             return Convert.ChangeType(ret, instance.GetType());
         }
+    }
+
+    private static bool IsIntegerType(Type type)
+    {
+        return type == typeof(byte) || type == typeof(sbyte)
+            || type == typeof(short) || type == typeof(ushort)
+            || type == typeof(int) || type == typeof(uint)
+            || type == typeof(long) || type == typeof(ulong);
     }
 
     public static void AppendParamEditAction(this List<EditorAction> actions, Param.Row row,

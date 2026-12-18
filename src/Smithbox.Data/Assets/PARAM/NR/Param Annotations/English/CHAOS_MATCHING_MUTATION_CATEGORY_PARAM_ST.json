@@ -2,52 +2,52 @@
   "Param": "CHAOS_MATCHING_MUTATION_CATEGORY_PARAM_ST",
   "Type": "CHAOS_MATCHING_MUTATION_CATEGORY_PARAM_ST",
   "Name": "CHAOS_MATCHING_MUTATION_CATEGORY_PARAM_ST",
-  "Description": "",
+  "Description": "Deep of Night enemy mutation categories. A row is used only while its required modifiers are active in the session.",
   "Fields": [
     {
       "Field": "depth1Count",
       "Name": "Depth 1 Count",
-      "Description": "Number of mutations in this category for depth 1."
+      "Description": "Number of mutations of this category at depth 1. Its effect is not known."
     },
     {
       "Field": "depth2Count",
       "Name": "Depth 2 Count",
-      "Description": "Number of mutations in this category for depth 2."
+      "Description": "Number of mutations of this category at depth 2. Its effect is not known."
     },
     {
       "Field": "depth3Count",
       "Name": "Depth 3 Count",
-      "Description": "Number of mutations in this category for depth 3."
+      "Description": "Number of mutations of this category at depth 3. Its effect is not known."
     },
     {
       "Field": "depth4Count",
       "Name": "Depth 4 Count",
-      "Description": "Number of mutations in this category for depth 4."
+      "Description": "Number of mutations of this category at depth 4. Its effect is not known."
     },
     {
       "Field": "depth5Count",
       "Name": "Depth 5 Count",
-      "Description": "Number of mutations in this category for depth 5."
+      "Description": "Number of mutations of this category at depth 5. Its effect is not known."
     },
     {
       "Field": "unk_02c",
       "Name": "",
-      "Description": ""
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "categoryId",
       "Name": "Category ID",
-      "Description": "Used with ChaosMatchingMutationEnemyTableParam, for determining which mutation category to use."
+      "Description": "Mutation category of this row, matching the Category ID of ChaosMatchingMutationEnemyTableParam rows. Its effect is not known."
     },
     {
       "Field": "modifierMapId",
-      "Name": "Modifier ID",
-      "Description": "Modifier to apply to."
+      "Name": "Required Modifier",
+      "Description": "Map-pattern modifier that must be active in the session for this category to be used (with Required Modifier 2, both must be active). 0: no condition."
     },
     {
-      "Field": "endPadding",
-      "Name": "",
-      "Description": ""
+      "Field": "requiredModifier2",
+      "Name": "Required Modifier 2",
+      "Description": "Map-pattern modifier that must also be active for this category to be used, together with Required Modifier. 0: no condition."
     }
   ]
 }

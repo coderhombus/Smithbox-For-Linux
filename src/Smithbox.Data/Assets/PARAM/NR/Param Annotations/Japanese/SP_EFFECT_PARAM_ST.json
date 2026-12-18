@@ -155,32 +155,32 @@
       "Description": ""
     },
     {
-      "Field": "physicsDiffence",
+      "Field": "subSaBonusRate_WeakA",
       "Name": "physicsDiffence",
       "Description": ""
     },
     {
-      "Field": "magicDiffence",
+      "Field": "subSaBonusRate_WeakB",
       "Name": "magicDiffence",
       "Description": ""
     },
     {
-      "Field": "fireDiffence",
+      "Field": "subSaBonusRate_WeakC",
       "Name": "fireDiffence",
       "Description": ""
     },
     {
-      "Field": "thunderDiffence",
+      "Field": "subSaBonusRate_WeakD",
       "Name": "thunderDiffence",
       "Description": ""
     },
     {
-      "Field": "NoGuardDamageRate",
+      "Field": "subSaBonusRate_WeakE",
       "Name": "NoGuardDamageRate",
       "Description": ""
     },
     {
-      "Field": "vitalSpotChangeRate",
+      "Field": "subSaBonusRate_WeakF",
       "Name": "vitalSpotChangeRate",
       "Description": ""
     },
@@ -1745,17 +1745,17 @@
       "Description": ""
     },
     {
-      "Field": "unknown_239a",
+      "Field": "isStartingWeaponLevelEffect",
       "Name": "unknown_239a",
       "Description": ""
     },
     {
-      "Field": "unknown_239b",
+      "Field": "isOnlyOutsideSafeZone",
       "Name": "unknown_239b",
       "Description": ""
     },
     {
-      "Field": "unknown_239c",
+      "Field": "eraseOnNearDeath",
       "Name": "unknown_239c",
       "Description": ""
     },
@@ -1770,17 +1770,17 @@
       "Description": ""
     },
     {
-      "Field": "unknown_239f",
+      "Field": "stopAccumuAutoGain",
       "Name": "unknown_239f",
       "Description": ""
     },
     {
-      "Field": "unknown_239g",
+      "Field": "requireBuffableWeapon",
       "Name": "unknown_239g",
       "Description": ""
     },
     {
-      "Field": "unknown_239h",
+      "Field": "isIgnoreSpecialNoDamage",
       "Name": "unknown_239h",
       "Description": ""
     },
@@ -1950,7 +1950,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_240",
+      "Field": "categoryPriorityGroup",
       "Name": "unknown_240",
       "Description": ""
     },
@@ -1970,7 +1970,7 @@
       "Description": ""
     },
     {
-      "Field": "unknown_241a",
+      "Field": "triggerDamageType",
       "Name": "unknown_241a",
       "Description": ""
     },
@@ -1987,11 +1987,6 @@
     {
       "Field": "dedupeAccumuTrigger",
       "Name": "dedupeAccumuTrigger",
-      "Description": ""
-    },
-    {
-      "Field": "unknown_241b_4",
-      "Name": "unknown_241b_4",
       "Description": ""
     },
     {
@@ -2050,7 +2045,7 @@
       "Description": ""
     },
     {
-      "Field": "unk_04",
+      "Field": "conditionStaminaMin",
       "Name": "unk_04",
       "Description": ""
     },

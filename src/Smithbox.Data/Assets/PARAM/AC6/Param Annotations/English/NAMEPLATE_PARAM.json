@@ -7,17 +7,17 @@
     {
       "Field": "catalogTextID",
       "Name": "Display Text ID",
-      "Description": "The text ID to use for the display of this nameplate within the shop."
+      "Description": "Menu text ID of the plate's name. 0: a default name is shown."
     },
     {
       "Field": "price",
       "Name": "Price",
-      "Description": "The cost of this nameplate."
+      "Description": "Shop price of this nameplate. 0: not listed in the shop."
     },
     {
       "Field": "unk08",
-      "Name": "Unknown 0x08",
-      "Description": ""
+      "Name": "Name plate group",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad",

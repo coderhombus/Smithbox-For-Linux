@@ -8,23 +8,24 @@ using System.Threading.Tasks.Dataflow;
 namespace StudioCore.Renderer;
 
 public readonly record struct LoadByteResourceRequest(
-    string VirtualPath,
+    ResourceLoadContext Context,
     Memory<byte> Data,
     AccessLevel AccessLevel);
 
 public readonly record struct LoadFileResourceRequest(
-    string VirtualPath,
+    ResourceLoadContext Context,
     string File,
     AccessLevel AccessLevel);
 
 public readonly record struct LoadTPFTextureResourceRequest(
-    string VirtualPath,
+    ResourceLoadContext Context,
     TPF Tpf,
     int Index,
-    AccessLevel AccessLevel);
+    AccessLevel AccessLevel,
+    long BudgetBytes = 0);
 
 public readonly record struct ResourceLoadedReply(
-    string VirtualPath,
+    ResourceLoadContext Context,
     AccessLevel AccessLevel,
     IResource Resource);
 
@@ -55,20 +56,25 @@ public class ResourceLoadPipeline<T> : IResourceLoadPipeline where T : class, IR
             {
                 var res = new T();
 
-                var success = res._Load(r.Data, r.AccessLevel, r.VirtualPath);
+                var success = res._Load(r.Data, r.AccessLevel, r.Context);
 
                 if (success)
                 {
-                    var request = new ResourceLoadedReply(r.VirtualPath, r.AccessLevel, res);
+                    var request = new ResourceLoadedReply(r.Context, r.AccessLevel, res);
 
                     _loadedResources.Post(request);
                 }
             }
             catch(Exception ex)
             {
-                Smithbox.LogError(this, 
+                Smithbox.LogError(this,
                     LOC.Get("REND_Resource_Pipeline_Load_Error_File_Path",
-                    r.Data, r.VirtualPath, r.AccessLevel), ex);
+                    r.Data, r.Context.QualifiedName, r.AccessLevel), ex);
+            }
+            finally
+            {
+                // The entry's data is done with once it is parsed
+                LoadMemoryBudget.Release(r.Data.Length);
             }
 
         }, options);
@@ -80,11 +86,11 @@ public class ResourceLoadPipeline<T> : IResourceLoadPipeline where T : class, IR
             {
                 var res = new T();
 
-                var success = res._Load(r.File, r.AccessLevel, r.VirtualPath);
+                var success = res._Load(r.File, r.AccessLevel, r.Context);
 
                 if (success)
                 {
-                    var request = new ResourceLoadedReply(r.VirtualPath, r.AccessLevel, res);
+                    var request = new ResourceLoadedReply(r.Context, r.AccessLevel, res);
 
                     _loadedResources.Post(request);
                 }
@@ -93,20 +99,28 @@ public class ResourceLoadPipeline<T> : IResourceLoadPipeline where T : class, IR
             {
                 Smithbox.LogError(this, 
                     LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data", 
-                    r.VirtualPath, r.AccessLevel), e1);
+                    r.Context.QualifiedName, r.AccessLevel), e1);
             }
             catch (DirectoryNotFoundException e2)
             {
                 Smithbox.LogError(this,
                     LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data",
-                    r.VirtualPath, r.AccessLevel), e2);
+                    r.Context.QualifiedName, r.AccessLevel), e2);
             }
             // Some DSR FLVERS can't be read due to mismatching layout and vertex sizes
             catch (InvalidDataException e3)
             {
                 Smithbox.LogError(this,
                     LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data",
-                    r.VirtualPath, r.AccessLevel), e3);
+                    r.Context.QualifiedName, r.AccessLevel), e3);
+            }
+            // Anything else is logged too: an exception leaving the block faults it, and every later request of the
+            // job is dropped
+            catch (Exception e4)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data",
+                    r.Context.QualifiedName, r.AccessLevel), e4);
             }
         }, options);
 
@@ -116,7 +130,7 @@ public class ResourceLoadPipeline<T> : IResourceLoadPipeline where T : class, IR
     public ITargetBlock<LoadFileResourceRequest> LoadFileResourceRequest => _loadFileResourcesTransform;
 
     public ITargetBlock<LoadTPFTextureResourceRequest> LoadTPFTextureResourceRequest =>
-        throw new NotImplementedException();
+        throw new NotSupportedException();
 }
 
 public class TextureLoadPipeline : IResourceLoadPipeline
@@ -133,18 +147,45 @@ public class TextureLoadPipeline : IResourceLoadPipeline
 
         _loadTPFResourcesTransform = new ActionBlock<LoadTPFTextureResourceRequest>(r =>
         {
-            var res = new TextureResource(r.Tpf, r.Index);
-            var success = res._LoadTexture(r.AccessLevel);
-            if (success)
+            TextureResource res = null;
+
+            try
             {
-                _loadedResources.Post(
-                    new ResourceLoadedReply(r.VirtualPath, r.AccessLevel, res));
+                // Pooled textures are read again from their container when their data is wanted (TextureSourceReader).
+                // The texture gives back its share of the load memory budget once it is uploaded.
+                res = new TextureResource(r.Tpf, r.Index) { KeepSourceData = false, BudgetBytes = r.BudgetBytes };
+                var success = res._LoadTexture(r.AccessLevel);
+                if (success)
+                {
+                    _loadedResources.Post(
+                        new ResourceLoadedReply(r.Context, r.AccessLevel, res));
+                }
+                else
+                {
+                    res.ReleaseBudget();
+                }
+            }
+            catch (Exception ex)
+            {
+                if (res != null)
+                {
+                    res.ReleaseBudget();
+                }
+                else
+                {
+                    LoadMemoryBudget.Release(r.BudgetBytes);
+                }
+
+                // Logged, not rethrown: a rethrow faults the block, which drops every later texture of the job
+                // and leaves the job's load progress stuck
+                Smithbox.LogError(this,
+                    LOC.Get("REND_Resource_Pipeline_Load_Error_Texture", r.Context.QualifiedName, r.AccessLevel), ex);
             }
         }, options);
     }
 
-    public ITargetBlock<LoadByteResourceRequest> LoadByteResourceBlock => throw new NotImplementedException();
-    public ITargetBlock<LoadFileResourceRequest> LoadFileResourceRequest => throw new NotImplementedException();
+    public ITargetBlock<LoadByteResourceRequest> LoadByteResourceBlock => throw new NotSupportedException();
+    public ITargetBlock<LoadFileResourceRequest> LoadFileResourceRequest => throw new NotSupportedException();
 
     public ITargetBlock<LoadTPFTextureResourceRequest> LoadTPFTextureResourceRequest =>
         _loadTPFResourcesTransform;

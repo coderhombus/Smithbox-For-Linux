@@ -1,5 +1,6 @@
-﻿using SoulsFormats;
-using Andre.Core;
+﻿using Andre.Core;
+using SoulsFormats;
+using System.Text;
 
 namespace Andre.Formats;
 
@@ -119,6 +120,16 @@ public class Param : SoulsFile<Param>
 
     private StridedByteArray _paramData = new(0, 1);
 
+    /// <summary>
+    ///     The read file had the Demon's Souls name layout (every DeS param does): names start right after the row
+    ///     data, in row order, one copy per row and none for an unnamed row (name offset 0), with no empty string at the
+    ///     end. The header's strings offset is <see cref="_legacyStringsPadding" /> bytes past the row data, and the
+    ///     file ends with that many zero bytes. Such a param is written back the same way.
+    /// </summary>
+    private bool _legacyNameLayout;
+
+    private int _legacyStringsPadding;
+
     private List<Row> _rows = new();
 
     /// <summary>
@@ -228,7 +239,8 @@ public class Param : SoulsFile<Param>
             if (value == null)
                 throw new ArgumentNullException();
 
-            if (Rows.Any(r => r.Parent != this))
+            // Check the new rows (this used to check the old ones, so the guard never caught anything)
+            if (value.Any(r => r.Parent != this))
             {
                 throw new ArgumentException("Attempting to add rows created from another Param");
             }
@@ -488,7 +500,7 @@ public class Param : SoulsFile<Param>
         // If a row size is already read it must match our computed row size
         else if (byteOffset != RowSize)
         {
-            //GenerateFilledParamDefFile(def, RowSize, fileName);
+            //GenerateBaseParamDefFile(def, RowSize, fileName, outputFolder);
 
             throw new Exception($@"Row size paramdef mismatch for {ParamType} - byteOffset:{byteOffset} - rowSize:{RowSize}");
         }
@@ -496,46 +508,76 @@ public class Param : SoulsFile<Param>
         Columns = columns;
     }
 
-    // Stuff for generating the param def layouts for new games
-    private List<string> WrittenParamTypes = new();
+    private static List<string> WrittenParamTypes = new();
 
-    public void GenerateFilledParamDefFile(PARAMDEF def, int rowSize, string fileName)
+    /// <summary>
+    /// Writes a placeholder paramdef XML (unkXX fields sized to the row) for a param whose def doesn't match.
+    /// Debugging aid; the caller chooses the output folder.
+    /// </summary>
+    public static void GenerateBaseParamDefFile(PARAMDEF def, int rowSize, string fileName, string outputFolder)
     {
-        if (fileName != "")
+        var paramType = $"{def.ParamType}";
+
+        if (WrittenParamTypes.Contains(paramType))
+            return;
+
+        StringBuilder fileText = new();
+
+        fileText.AppendLine("<PARAMDEF XmlVersion=\"2\">");
+        fileText.AppendLine($"  <ParamType>{paramType}</ParamType>");
+        fileText.AppendLine($"  <DataVersion>0</DataVersion>");
+        fileText.AppendLine($"  <BigEndian>False</BigEndian>");
+        fileText.AppendLine($"  <Unicode>True</Unicode>");
+        fileText.AppendLine($"  <FormatVersion>0</FormatVersion>");
+        fileText.AppendLine($"  <Fields>");
+
+        // Fields
+        var offset = 0;
+        var fieldIndex = 0;
+        var dataLength = rowSize;
+
+        while (offset + 4 <= dataLength)
         {
-            var paramType = $"{def.ParamType}";
-            if (!WrittenParamTypes.Contains(paramType))
-            {
-                var fields = GetFieldLayout(RowSize);
-
-                var xmlTemplate = $"<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<PARAMDEF XmlVersion=\"1\">\r\n  <ParamType>{paramType}</ParamType>\r\n  <DataVersion>1</DataVersion>\r\n  <BigEndian>False</BigEndian>\r\n  <Unicode>True</Unicode>\r\n  <FormatVersion>203</FormatVersion>\r\n  <Fields>\r\n    {fields}\r\n  </Fields>\r\n</PARAMDEF>";
-
-                var writePath = $@"C:\Users\benja\Programming\C#\Smithbox\src\Smithbox.Data\Assets\PARAM\NR\Defs\{fileName}.xml";
-
-                File.WriteAllText(writePath, xmlTemplate);
-
-                WrittenParamTypes.Add(paramType);
-            }
+            WriteField_Int(fileText, $"unk{fieldIndex:X2}");
+            offset += 4;
+            fieldIndex++;
         }
+
+        if (offset + 2 <= dataLength)
+        {
+            WriteField_Short(fileText, $"unk{fieldIndex:X2}");
+            offset += 2;
+            fieldIndex++;
+        }
+
+        if (offset < dataLength)
+        {
+            WriteField_Byte(fileText, $"unk{fieldIndex:X2}");
+        }
+
+        fileText.AppendLine($"  </Fields>");
+        fileText.AppendLine($"</PARAMDEF>");
+
+        var outputPath = Path.Combine(outputFolder, $"{fileName}.xml");
+        File.WriteAllText(outputPath, fileText.ToString());
+
+        WrittenParamTypes.Add(paramType);
     }
-    private string GetFieldLayout(int rowSize)
+
+    private static void WriteField_Int(StringBuilder fileText, string fieldName)
     {
-        var layout = "";
-
-        int fullFields = rowSize / 4;
-        int remainingBytes = rowSize % 4;
-
-        for (int i = 0; i < fullFields; i++)
-        {
-            layout += $"\n    <Field Def=\"s32 tempName_{i}\"/>";
-        }
-
-        for (int i = 0; i < remainingBytes; i++)
-        {
-            layout += $"\n    <Field Def=\"u8 tempByte_{i}\"/>";
-        }
-
-        return layout;
+        var type = "s32";
+        fileText.AppendLine($"    <Field Def=\"{type} {fieldName}\" />");
+    }
+    private static void WriteField_Short(StringBuilder fileText, string fieldName)
+    {
+        var type = "u16";
+        fileText.AppendLine($"    <Field Def=\"{type} {fieldName}\" />");
+    }
+    private static void WriteField_Byte(StringBuilder fileText, string fieldName)
+    {
+        var type = "u8";
+        fileText.AppendLine($"    <Field Def=\"{type} {fieldName}\" />");
     }
 
     /// <summary>
@@ -632,6 +674,7 @@ public class Param : SoulsFile<Param>
         }
 
         Rows = new List<Row>(rowCount);
+        var nameOffsets = new List<long>(rowCount);
         for (var i = 0; i < rowCount; i++)
         {
             long nameOffset;
@@ -664,6 +707,7 @@ public class Param : SoulsFile<Param>
             }
 
             _rows.Add(new Row(id, name, this, dataIndex));
+            nameOffsets.Add(nameOffset);
         }
 
         if (Rows.Count > 1)
@@ -698,10 +742,57 @@ public class Param : SoulsFile<Param>
             }
         }
 
+        DetectLegacyNameLayout(br, stringsOffset, dataStart, nameOffsets);
+
         if (ParamType == "SOUND_CUTSCENE_PARAM_ST" && ParamdefDataVersion == 6 && RowSize == 32)
         {
             FixupERSoundCutsceneParam();
         }
+    }
+
+    /// <summary>
+    ///     Checks whether the file has the Demon's Souls name layout (see <see cref="_legacyNameLayout" />). Only
+    ///     big-endian params with 32-bit offsets and Shift-JIS names are considered; anything else, or any departure from
+    ///     the layout, keeps the usual writer.
+    /// </summary>
+    private void DetectLegacyNameLayout(BinaryReaderEx br, long stringsOffset, uint dataStart, List<long> nameOffsets)
+    {
+        _legacyNameLayout = false;
+        _legacyStringsPadding = 0;
+
+        if (!BigEndian || Format2D.HasFlag(FormatFlags1.OffsetParamType) ||
+            Format2D.HasFlag(FormatFlags1.LongDataOffset) || Format2E.HasFlag(FormatFlags2.UnicodeRowNames))
+            return;
+
+        long dataEnd = Rows.Count > 0 ? dataStart + (long)Rows.Count * RowSize : stringsOffset;
+        long padding = stringsOffset - dataEnd;
+        if (padding < 0 || padding >= 0x10)
+            return;
+
+        // Names in row order from the end of the row data, each right after the one before, none shared
+        long position = dataEnd;
+        foreach (var offset in nameOffsets)
+        {
+            if (offset == 0)
+                continue;
+            if (offset != position)
+                return;
+            while (position < br.Length && br.GetByte(position) != 0)
+                position++;
+            position++; // terminator
+        }
+
+        // Then exactly the padding, all zero, to the end of the file
+        if (br.Length - position != padding)
+            return;
+        for (long i = position; i < br.Length; i++)
+        {
+            if (br.GetByte(i) != 0)
+                return;
+        }
+
+        _legacyNameLayout = true;
+        _legacyStringsPadding = (int)padding;
     }
 
     protected override void Write(BinaryWriterEx bw)
@@ -800,6 +891,12 @@ public class Param : SoulsFile<Param>
             bw.WriteBytes(data);
         }
 
+        if (_legacyNameLayout)
+        {
+            WriteLegacyNames(bw);
+            return;
+        }
+
         bw.FillUInt32("StringsOffset", (uint)bw.Position);
 
         if (Format2D.HasFlag(FormatFlags1.OffsetParamType))
@@ -837,6 +934,28 @@ public class Param : SoulsFile<Param>
     }
 
     /// <summary>
+    ///     Writes the names in the Demon's Souls layout, from the end of the row data (see <see cref="_legacyNameLayout" />)
+    /// </summary>
+    private void WriteLegacyNames(BinaryWriterEx bw)
+    {
+        bw.FillUInt32("StringsOffset", (uint)(bw.Position + _legacyStringsPadding));
+
+        for (var i = 0; i < Rows.Count; i++)
+        {
+            long nameOffset = 0;
+            if (Rows[i].Name != null)
+            {
+                nameOffset = bw.Position;
+                bw.WriteShiftJIS(Rows[i].Name, true);
+            }
+
+            bw.FillUInt32($"NameOffset{i}", (uint)nameOffset);
+        }
+
+        bw.WritePattern(_legacyStringsPadding, 0x00);
+    }
+
+    /// <summary>
     ///     A param row, which represents a single collection of values for fields specified in a paramdef. Each
     ///     row has an ID, which is usually unique but not always, and may optionally have a name. Unlike a
     ///     Soulsformats PARAM row, this row is tied to a specific instance of the Param class as the parent,
@@ -852,6 +971,14 @@ public class Param : SoulsFile<Param>
         public uint GetDataOffset()
         {
             return DataIndex;
+        }
+
+        /// <summary>
+        ///     The Param that this row is associated with.
+        /// </summary>
+        public Param GetParentParam()
+        {
+            return Parent;
         }
 
         internal Row(int id, string? name, Param parent, uint dataIndex)
@@ -996,6 +1123,25 @@ public class Param : SoulsFile<Param>
             return Parent._paramData.DataEquals(other.Parent._paramData, other.DataIndex, DataIndex);
         }
 
+        /// <summary>
+        ///     A copy of the raw field data of this row (RowSize bytes, in the param's endianness).
+        /// </summary>
+        public byte[] GetRawData()
+        {
+            return Parent._paramData.DataForElement(DataIndex).ToArray();
+        }
+
+        /// <summary>
+        ///     Overwrites the raw field data of this row. The data must be exactly RowSize bytes.
+        /// </summary>
+        public void SetRawData(ReadOnlySpan<byte> data)
+        {
+            Span<byte> target = Parent._paramData.DataForElement(DataIndex);
+            if (data.Length != target.Length)
+                throw new ArgumentException($"Row data is {data.Length} bytes, the param's rows are {target.Length} bytes.");
+            data.CopyTo(target);
+        }
+
         ~Row()
         {
             Parent._paramData.RemoveAt(DataIndex);
@@ -1033,6 +1179,14 @@ public class Param : SoulsFile<Param>
         {
             _row = row;
             _column = column;
+        }
+
+        /// <summary>
+        ///     The row that this cell belongs to.
+        /// </summary>
+        public Row GetRow()
+        {
+            return _row;
         }
 
         /// <summary>
@@ -1104,6 +1258,16 @@ public class Param : SoulsFile<Param>
         ///     The paramdef field definition associated with this column
         /// </summary>
         public PARAMDEF.Field Def { get; }
+
+        /// <summary>
+        ///     Where the field starts in a row's data, in bytes (for a bit field, the byte holding its first bit)
+        /// </summary>
+        public uint ByteOffset => _byteOffset;
+
+        /// <summary>
+        ///     Whether the field is a bit field (it shares its bytes with other fields)
+        /// </summary>
+        public bool IsBitField => _bitSize != -1;
 
         /// <summary>
         ///     The C# datatype that is used to represent the data in this column

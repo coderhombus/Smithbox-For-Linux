@@ -1,0 +1,200 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_FieldDecorator_Label_Map_FMGs",
+      "Text": "MAP FMGS"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Particles",
+      "Text": "PARTICLES"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Sounds",
+      "Text": "Sounds"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Flags",
+      "Text": "FLAGS"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Cutscenes",
+      "Text": "CUTSCENES"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Movies",
+      "Text": "MOVIES"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Characters",
+      "Text": "CHARACTERS"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FieldTooltip_Description",
+      "Text": "{0}\nMinimum: {1}\nMaximum: {2}\nIncrement: {3}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_EnumHelper_Not_Enumerated",
+      "Text": "Not Enumerated"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_EnumHelper_None",
+      "Text": "None"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Go_To_Action",
+      "Text": "Go to {0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Go_To_New_View_Action",
+      "Text": "Go to {0} in new view"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Inherit_Ref_Row_Name_Action",
+      "Text": "Inherit referenced row's name ({0})"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Proliferate_Name_to_Ref_Action",
+      "Text": "Copy name to referenced row ({0})"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Hint",
+      "Text": "Search to find row..."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_TT",
+      "Text": "Find a row in the referenced param by searching for a term in its name or ID. Click a result to set the field's value to that row's ID."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Invalid_Convert",
+      "Text": "Can't convert the value to the param field's type."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Selectable_TT",
+      "Text": "From {0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_VirtParamRef_Search_Action",
+      "Text": "Search in {0} ({1})"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ExtRef_Go_To_File_Action",
+      "Text": "Go to {0} file..."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ExtRef_Go_To_File_Error",
+      "Text": "Couldn't find '{0}'. It may be specific to a map or character."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Null",
+      "Text": "%null%"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Go_to_Entry_Action",
+      "Text": "Go to Text Entry"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Go_to_Entry_Action_TT",
+      "Text": "Switch to the Text Editor and select the referenced text entry."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Row_Name_Fmg_Entry_Text",
+      "Text": "Replace Row Name with Text Entry Contents"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Row_Name_Fmg_Entry_Text_TT",
+      "Text": "Replace the name of this field's row with the contents of the text entry."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Fmg_Entry_Text_Row_Name",
+      "Text": "Replace Text Entry Contents with Row Name"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Fmg_Entry_Text_Row_Name_TT",
+      "Text": "Replace the contents of the referenced text entry with the name of this field's row."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Label",
+      "Text": "   [Icon]"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Source_TT",
+      "Text": "Sheet: {0}\nTPF: {1}\nLayout: {2}\nCell: {3} at {4}, {5} ({6} x {7})"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Shadowed_TT",
+      "Text": "Other cells with this ID (unused, because the first one wins):\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Reload",
+      "Text": "Reload Icon Sheets"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Reload_TT",
+      "Text": "Reread the menu textures and icon layouts: the game's layout binders and the project's Icon Layouts folder. Use this after changing those files outside Smithbox. A newly added file still needs a project reload."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_1",
+      "Text": "   <PARAM>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_2",
+      "Text": "   <FIELD>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_3",
+      "Text": "   <NAME>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Title",
+      "Text": "Graph"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Invalid_Axis_Limits",
+      "Text": "The axis limits aren't valid."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Mismatched_Data",
+      "Text": "The graph data doesn't match."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Invalid_Values",
+      "Text": "The graph contains invalid values."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Action_Export_To_CSV",
+      "Text": "Export to CSV"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Action_Export_To_CSV_TT",
+      "Text": "Export the data of each point on the graph generated by this row."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Data_PASS",
+      "Text": "Exported graph data for row {0}."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Data_FAIL",
+      "Text": "Failed to export graph data for row {0}."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Select_Folder",
+      "Text": "Select Folder"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Unable_to_Draw",
+      "Text": "Unable to draw graph"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TileRef_Label",
+      "Text": "   <Tile>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Description",
+      "Text": "Description"
+    }
+  ]
+}
