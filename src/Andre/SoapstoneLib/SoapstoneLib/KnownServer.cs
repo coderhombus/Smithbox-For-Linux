@@ -243,9 +243,26 @@ namespace SoapstoneLib
                 if (!ulong.TryParse(parts[9], out ulong inode))
                     continue;
                 int pid = inodeToPid.TryGetValue(inode, out var p) ? p : 0;
-                rows.Add(new TcpRow(localPort, pid, (TcpState)stateInt));
+                rows.Add(new TcpRow(localPort, pid, FromLinuxState(stateInt)));
             }
         }
+
+        // Linux numbers its TCP states differently from Windows (include/net/tcp_states.h): LISTEN is 0x0A, not 2
+        private static TcpState FromLinuxState(int state) => state switch
+        {
+            0x01 => TcpState.Established,
+            0x02 => TcpState.SynSent,
+            0x03 => TcpState.SynRcvd,
+            0x04 => TcpState.FinWait1,
+            0x05 => TcpState.FinWait2,
+            0x06 => TcpState.TimeWait,
+            0x07 => TcpState.Closed,
+            0x08 => TcpState.CloseWait,
+            0x09 => TcpState.LastAck,
+            0x0A => TcpState.Listen,
+            0x0B => TcpState.Closing,
+            _ => TcpState.Closed,
+        };
 
         // ---- Windows: iphlpapi.dll ----
         // https://docs.microsoft.com/en-us/windows/win32/api/iphlpapi/nf-iphlpapi-getextendedtcptable
