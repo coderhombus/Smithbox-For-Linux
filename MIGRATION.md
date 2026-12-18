@@ -1,0 +1,121 @@
+# Migration to Smithbox 3.x: checklist
+
+This fork was moved from Smithbox 2.2.4 (upstream `1538fed4c`) to the current upstream `main`:
+**`eba929576`** (2026-12-17), which comes after the 3.0.0 tag (`9a20a59f5`). That is 1286 upstream commits.
+
+## How it was done
+
+Since 2.2.4, upstream has rewritten most of the program and added a small platform layer, so that a Linux build can
+compile (`Platforms/IPlatform.cs`, `UnixPlatform`, `PlatformServices`, `Smithbox.Data/Native/linux-x64`, and the
+`Release-linux` configuration). Porting the 1286 commits one by one onto the 2.2.4 fork wasn't practical, so the fork was
+rebuilt the other way around:
+
+1. Import the upstream tree at `eba929576` (commit `e6c13375`). This gives every upstream feature and fix unchanged.
+   The fork's own files (`Makefile`, `scripts/`, `README.md`) were kept. Upstream's Windows-only release workflows and
+   `CLAUDE.md` were left out.
+2. Re-apply on top only what Linux still needs: the old fork's fixes that upstream doesn't have, plus new ones found by
+   building and running 3.x on Linux.
+
+The result differs from upstream `eba929576` only in the files listed under
+[Difference from upstream](#difference-from-upstream).
+
+Status values: **Not started**, **In progress**, **Implemented** (it builds, but nothing ran it), and **Tested** (it was
+run, and the column says how). "Synthetic" means test data made for the test. No real game files were available, so
+none were used.
+
+## Upstream features (2.2.4 → 3.0.0+)
+
+| Item | Status | Notes |
+|------|--------|-------|
+| All upstream code at `eba929576` | Tested | Builds with `Release-linux`. 199 unit tests pass, 0 fail, 2 skipped (upstream's own skips). |
+| New editors: Behavior, Cutscene, EMEVD, ESD, FX, FaceGen, Havok, Lua, Projectile, Sound, Time Act, Settings | Implemented | Included with the import. None was opened on real game files. |
+| Param Editor | Tested | Synthetic DS1R project under Xvfb: load, edit, save, reload, unsaved-changes prompt on close. |
+| Map, Model, Texture and other 3D views | Implemented | The Vulkan app starts on Mesa llvmpipe. No game assets were available to draw. |
+| Project editor, Steam game detection | Tested | Project created and loaded; the home screen and project list work. Steam detection is upstream code. |
+| ME3 profile creation | Implemented | Upstream looks for `me3` on `PATH` outside Windows. |
+| Soapstone server | Tested | A second process found the running Smithbox and called `GetServerInfo`. |
+| MCP server (`Smithbox.Mcp`) | Implemented | Built and bundled; not run. |
+| In-app updater | Tested (in part) | Unpacking and installing the real Linux tarball was tested; the download needs a fork release to exist. |
+| Preferences and project files | Tested | Written to `~/.local/share/Smithbox/v3` during the GUI tests. |
+
+## Linux layer
+
+| Item | Status | Notes |
+|------|--------|-------|
+| Windows-style entry names in game archives (`Path` shim) | Tested | Unit tests; a param saved on Linux keeps its `N:\...` entry names (checked with a separate reader). |
+| Case-insensitive file lookup in the VFS | Tested | Unit tests. |
+| FMG descriptor registry file-name case | Tested | Upstream test updated; it passes. |
+| Writable data folder; `imgui.ini` and camera clips moved off a read-only install | Tested | Installed `.deb` run as a non-root user: nothing written to `/opt`. |
+| Oodle bridge for `oo2core_6`/`oo2core_8` (linoodle, no Wine) | Tested (synthetic) | Built. Tested with a stand-in Windows DLL made for the test, not Oodle. It isn't tested with the real game DLLs, because none was available. |
+| Oodle 2.9 Linux library (`liboo2corelinux64.so.9`) | Tested (synthetic) | Kept from the old fork. A 300 KB synthetic buffer round-trips through Kraken compression. |
+| Copying the game's Oodle DLL, and the search folders | Tested (synthetic) | DLL beside the bridge, in the user folder, copied later, or missing (falls back cleanly). |
+| `scripts/linoodle-setup.sh` | Tested (synthetic) | `-d` with a folder, and a fake Steam library containing empty placeholder files. |
+| Soapstone discovery on Linux (`/proc/net/tcp`) | Tested | Includes the fix that maps Linux TCP state numbers. |
+| SIGTERM, SIGINT and SIGHUP close the app gracefully | Tested | No project open: exits in about 2 s. Unsaved edit: the save prompt appears, and "Save All" writes the file. |
+| `LinuxPlatform`: show in folder (D-Bus `FileManager1`, `xdg-open` fallback) | Implemented | No file manager in the test container. |
+| Native file dialogs (GTK, through nfd) | Tested | The OpenGL build opened the GTK folder dialog. |
+| Native message boxes (SDL) | Tested | The "Import row names?" box appeared and could be answered. |
+| `libveldrid-spirv.so` (shader compiling) | Tested | Unit test compiles GLSL to SPIR-V. The Vulkan app compiles its shaders at start. |
+| `libNavGen.so` | Tested (synthetic) | Built with CMake; builds a navmesh for a synthetic quad. Upstream code currently doesn't call it. |
+| `vgmstream-cli` (Sound Editor) | Implemented | Downloaded from the r2168 release, with its hash pinned, and bundled. It wasn't run: running the downloaded binary was not allowed in the test environment. |
+| Tracy profiler | Implemented | Loads `libTracyClient.so` if you add it; not bundled. |
+| Native BHD decryption | Not started | Upstream's Rust library; upstream's managed fallback is used, as upstream intends for Linux. |
+| Game memory tools (reloaders, Game Link, gib) | Not started | Windows process APIs. Upstream reports them as unavailable on Linux, and they stay that way. Supporting games under Proton would be a separate project. |
+| GPU texture encoding | Not started | Direct3D 11. Upstream uses the CPU encoder on Linux. |
+
+## Build and packaging
+
+| Item | Status | Notes |
+|------|--------|-------|
+| `make build`, `make run`, `make run-opengl`, `make test` | Tested | |
+| `make native` / `native-offline` | Tested | |
+| `make publish` (self-contained `linux-x64`, flat layout) | Tested | Contains every native library listed above. |
+| `smithbox` launcher (`--opengl`, `SMITHBOX_RENDERER`) | Tested | Both builds started through it. |
+| `make tarball` | Tested | 178 MB; the updater's unpacker reproduces the tree exactly. |
+| `.deb` | Tested | Installed with `apt`, and run as a non-root user under Xvfb. |
+| `.rpm` | Tested (in part) | Built; dependencies and file list checked. Not installed (no RPM-based system). |
+| AppImage | Tested | Built and run as a non-root user. |
+| pacman package | Implemented | `makepkg` isn't available here. |
+| Flatpak | Implemented | `flatpak-builder` isn't available here. |
+| GitHub Actions workflow (`linux.yml`) | Implemented | Runs on pushes to `main`, tags and pull requests, so it hasn't run on this branch yet. |
+| Version from `src/Version.props` (3.0.0) | Tested | Package and tarball names use it; the running app reports 3.0.0.0 over Soapstone. |
+
+## Difference from upstream
+
+Files that differ from upstream `eba929576`:
+
+* **Build and release:** `.gitignore`, `Makefile`, `scripts/` (all), `.github/workflows/linux.yml` (upstream's
+  `dotnet-desktop.yml` and `release.yml` removed), `Smithbox.Release/Smithbox.Release.csproj`,
+  `src/Smithbox.Data/Smithbox.Data.csproj`, `src/Smithbox.Tests/Smithbox.Tests.csproj`.
+* **Native code:** `src/native/OodleBridge/` (new), `src/native/NavGen/` (CMake build and `_WIN32` guards),
+  `src/Smithbox.Data/Native/linux-x64/` (README and `liboo2corelinux64.so.9`).
+* **Program:** `Platforms/{LinuxPlatform,Path,ProgramFolder}.cs` (new), `Platforms/PlatformServices.cs`, `Smithbox.cs`,
+  `Updater/ProgramUpdater.cs`, `Utilities/{AppDataFolder,OodleSetup}.cs`, the two ImGui renderers, `CameraClip.cs`,
+  `VgmstreamCli.cs`, `TextData.cs`.
+* **Libraries:** `Andre.IO/VFS/{CaseInsensitivePath,RealVirtualFileSystem}.cs`, `SoapstoneLib/{KnownServer,SoapstoneServer}.cs`,
+  `SoulsFormats/Util/Oodle.cs`, the two Havok navmesh builders (library name), `Tracy/Tracy.cs`.
+* **Tests:** `src/Smithbox.Tests/Linux/` (new), `FmgDescriptorRegistryTests.cs`.
+* **Documentation:** `README.md`, `MIGRATION.md`, `docs/smithbox.png`, `Licenses/THIRD-PARTY-NOTICES.txt`.
+  `LINOODLE_CHANGES.md` (old fork) was removed; `src/native/OodleBridge/README.md` replaces it.
+
+Most program changes are small and limited to Linux, so updating to a newer upstream should mostly mean importing it
+again and resolving the files above.
+
+## Licensing to check before a release
+
+* `liboo2corelinux64.so.9` is proprietary Oodle 2.9 from Epic Games Tools. The old fork already shipped it. Upstream
+  ships no Oodle at all. Decide whether you have the right to redistribute it; if not, remove it and let ER and Sekiro
+  use the bridge with the game's DLL. Nightreign would then need the user to supply the library.
+* The vgmstream Linux build is statically linked with LGPL libraries (FFmpeg, mpg123). The notices file says so and
+  points to their sources.
+
+## Testing still needed
+
+These need things that weren't available here:
+
+* Real game installs: opening and saving each game's files, Oodle with the real `oo2core_6`/`oo2core_8` DLLs (ER, Sekiro,
+  AC6) and with the bundled 2.9 library (Nightreign), and the 3D views with real maps and models on a real GPU.
+* Sound playback and export through `vgmstream-cli`.
+* Show in folder on a desktop with a file manager.
+* The updater's download, once a release exists. Push a tag such as `v3.0.0-linux.1` to make one.
+* The pacman and Flatpak packages, and installing the `.rpm`.
