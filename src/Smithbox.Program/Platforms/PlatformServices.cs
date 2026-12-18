@@ -19,7 +19,8 @@ public static class PlatformServices
         if (OperatingSystem.IsMacOS())
             return new UnixPlatform(isMac: true);
 
-        return new UnixPlatform(isMac: false);
+        // Linux port: Linux desktop integration on top of the Unix defaults
+        return new LinuxPlatform();
     }
 
     private static int _gameMemoryWarned;

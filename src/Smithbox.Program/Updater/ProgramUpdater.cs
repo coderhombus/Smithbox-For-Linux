@@ -14,8 +14,10 @@ namespace StudioCore.Application;
 
 public class ProgramUpdater
 {
-    private const string Owner = "vawser";
-    private const string Repo = "Smithbox";
+    // Linux port: Linux builds are published by the Smithbox-For-Linux fork, as a "-linux-x64.tar.gz" release asset
+    private static readonly string Owner = OperatingSystem.IsWindows() ? "vawser" : "coderhombus";
+    private static readonly string Repo = OperatingSystem.IsWindows() ? "Smithbox" : "Smithbox-For-Linux";
+    private const string LinuxAssetSuffix = "-linux-x64.tar.gz";
 
     private readonly HttpClient _httpClient;
 
@@ -91,9 +93,11 @@ public class ProgramUpdater
     {
         var baseDir = AppContext.BaseDirectory;
 
-        var vulkanExecutable = Path.Join(baseDir, "Smithbox.Vulkan.exe");
-        var openGLExecutable = Path.Join(baseDir, "Smithbox.OpenGL.exe");
-        var updaterExecutable = Path.Join(baseDir, "Smithbox.Updater.exe");
+        // Linux port: the apphosts are ELF files with no version resource, so read the version from the assemblies
+        var executableExtension = OperatingSystem.IsWindows() ? ".exe" : ".dll";
+        var vulkanExecutable = Path.Join(baseDir, "Smithbox.Vulkan" + executableExtension);
+        var openGLExecutable = Path.Join(baseDir, "Smithbox.OpenGL" + executableExtension);
+        var updaterExecutable = Path.Join(baseDir, "Smithbox.Updater" + executableExtension);
 
         ImGui.BeginChild("UpdaterSection", ImGuiChildFlags.Borders);
 
@@ -221,7 +225,11 @@ public class ProgramUpdater
             foreach (var asset in assets.EnumerateArray())
             {
                 var name = asset.GetProperty("name").GetString();
-                if (name != null && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                var wanted = OperatingSystem.IsWindows()
+                    ? name != null && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)
+                    : name != null && name.EndsWith(LinuxAssetSuffix, StringComparison.OrdinalIgnoreCase);
+
+                if (wanted)
                 {
                     zipAsset = asset;
                     break;
@@ -327,6 +335,17 @@ public class ProgramUpdater
             if (!Directory.Exists(destinationFolder))
                 Directory.CreateDirectory(destinationFolder);
 
+            if (assetName.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase))
+            {
+                await ExtractTarGzAsync(tempZipPath, destinationFolder, (fileName, fraction) =>
+                    ReportProgress(new UpdaterProgress
+                    {
+                        PhaseLabel = LOC.Get("UPDATER_Phase_Extracting"),
+                        StepLabel = LOC.Get("UPDATER_Step_Extracting_File", fileName),
+                        Percent = extractStart + fraction * (extractEnd - extractStart)
+                    }));
+            }
+            else
             await using (var archive = await ZipFile.OpenReadAsync(tempZipPath))
             {
                 var totalEntries = archive.Entries.Count;
@@ -396,6 +415,66 @@ public class ProgramUpdater
             DisplayModal = false;
         }
     }
+    /// <summary>
+    /// Linux port: extracts a release tarball, keeping file permissions (the executables) and symbolic links inside
+    /// the folder. The tarball holds one top-level folder (Smithbox/), which is dropped so the files land directly in
+    /// the chosen folder, as with the Windows zip.
+    /// </summary>
+    public static async Task ExtractTarGzAsync(string archivePath, string destinationFolder, Action<string, float> onEntry = null)
+    {
+        var root = Path.GetFullPath(destinationFolder);
+        var rootWithSeparator = Path.EndsInDirectorySeparator(root) ? root : root + Path.DirectorySeparatorChar;
+
+        await using var file = File.OpenRead(archivePath);
+        await using var gzip = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionMode.Decompress);
+        await using var reader = new System.Formats.Tar.TarReader(gzip);
+
+        System.Formats.Tar.TarEntry entry;
+        while ((entry = await reader.GetNextEntryAsync()) != null)
+        {
+            var name = entry.Name.Replace('\\', '/').TrimStart('/');
+            if (name.StartsWith("./"))
+                name = name.Substring(2);
+
+            // Drop the top-level folder
+            var slash = name.IndexOf('/');
+            name = slash >= 0 ? name.Substring(slash + 1) : "";
+            if (string.IsNullOrEmpty(name))
+                continue;
+
+            var destPath = Path.GetFullPath(Path.Join(root, name));
+            if (!destPath.StartsWith(rootWithSeparator, StringComparison.Ordinal))
+                throw new Exception(LOC.Get("UPDATER_Log_Entry_Outside_of_Dest_Folder", entry.Name));
+
+            switch (entry.EntryType)
+            {
+                case System.Formats.Tar.TarEntryType.Directory:
+                    Directory.CreateDirectory(destPath);
+                    break;
+                case System.Formats.Tar.TarEntryType.RegularFile:
+                case System.Formats.Tar.TarEntryType.V7RegularFile:
+                    Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
+                    if (File.Exists(destPath))
+                        File.Delete(destPath); // replace, rather than write into, a file a running copy has open
+                    await entry.ExtractToFileAsync(destPath, overwrite: true);
+                    break;
+                case System.Formats.Tar.TarEntryType.SymbolicLink:
+                    var target = Path.GetFullPath(Path.Join(Path.GetDirectoryName(destPath)!, entry.LinkName));
+                    if (!target.StartsWith(rootWithSeparator, StringComparison.Ordinal))
+                        throw new Exception(LOC.Get("UPDATER_Log_Entry_Outside_of_Dest_Folder", entry.Name));
+                    Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
+                    if (File.Exists(destPath) || Directory.Exists(destPath))
+                        File.Delete(destPath);
+                    File.CreateSymbolicLink(destPath, entry.LinkName);
+                    break;
+                default:
+                    continue;
+            }
+
+            onEntry?.Invoke(Path.GetFileName(destPath), file.Length > 0 ? (float)file.Position / file.Length : 1f);
+        }
+    }
+
     private string FormatBytes(long bytes)
     {
         string[] sizes = { "B", "KB", "MB", "GB" };
@@ -528,6 +607,11 @@ public class ProgramUpdater
 
         if (string.IsNullOrEmpty(normalized))
             return false;
+
+        // Linux port: fork release tags carry a suffix (v3.0.0-linux.1); compare the Smithbox version part
+        var suffix = normalized.IndexOfAny(new[] { '-', '+' });
+        if (suffix > 0)
+            normalized = normalized.Substring(0, suffix);
 
         // System.Version requires at least a Major.Minor format;
         // pad single-number versions like "3" to "3.0"
