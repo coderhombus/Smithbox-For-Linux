@@ -10,6 +10,8 @@ appear once at the end of this file, or in the Licenses subfolder named.
 Oodle (oo2core) is NOT distributed with Smithbox. It is copied at runtime
 from the user's own game installation.
 
+Linux builds (Smithbox-For-Linux) differ: see "Linux build" below.
+
 
 Components with their own folder in Licenses/
 ---------------------------------------------
@@ -117,6 +119,28 @@ bhd5_decrypt_rust (Smithbox component) uses these Rust crates:
   rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers
   pkcs1, pkcs8, der, spki, const-oid, base64ct, pem-rfc7468, zeroize
                                                  Apache-2.0 OR MIT  The RustCrypto Project Developers
+
+
+Linux build (Smithbox-For-Linux)
+--------------------------------
+Oodle 2.9 for Linux (liboo2corelinux64.so.9)
+                        Proprietary  Copyright (C) 1994-2023 Epic Games Tools LLC. Shipped in the Linux build
+                        as in earlier Smithbox-For-Linux releases; it is not covered by Smithbox's license.
+Smithbox Oodle bridge (liboo2corelinux64.so.6, .so.8; src/native/OodleBridge)
+                        GPL-3.0-or-later (Smithbox). Contains no Oodle code: it loads the Oodle DLL from the
+                        user's own game installation at runtime. Built with:
+  linoodle              MIT    Copyright (c) 2020 Will Donohoe. https://github.com/McSimp/linoodle
+  pe-parse              MIT    Copyright (c) 2013 Andrew Ruef. https://github.com/trailofbits/pe-parse
+libNavGen.so            Built from src/native/NavGen (Recast: Zlib, Copyright (c) 2009 Mikko Mononen;
+                        bvh: MIT, Copyright (c) Arsène Pérard-Gayot)
+libveldrid-spirv.so     MIT    From the Veldrid.SPIRV 1.0.15 NuGet package; bundles the same components as the
+                        Windows libveldrid-spirv listed above.
+vgmstream-cli (vgmstream/, unmodified official r2168 Linux release)
+                        ISC    Copyright (c) 2008-2025 Adam Gashlin, Fastelbja, Ronny Elfert, bnnm, et al.
+                        Full text: Licenses/vgmstream/COPYING.txt. It is a statically linked program that
+                        includes the decoders listed for the Windows release (FFmpeg and mpg123 under
+                        LGPL-2.1-or-later; their sources are available from https://ffmpeg.org and
+                        https://mpg123.de, and vgmstream's build scripts from https://github.com/vgmstream/vgmstream).
 
 
 NuGet packages

@@ -1,201 +1,264 @@
 <p align="center">
-  <img src="src/Smithbox/smithbox.png" width="512" height="512" alt="Smithbox Logo" />
+  <img src="docs/smithbox.png" width="256" height="256" alt="Smithbox Logo" />
 </p>
 
 <h1 align="center">Smithbox for Linux</h1>
 
 <p align="center">
-  A Linux-only build of <a href="https://github.com/vawser/Smithbox">Smithbox</a>, a modding tool for<br>
-  Elden Ring, Dark Souls III, Armored Core VI, Nightreign and other FromSoftware games.
+  A native Linux build of <a href="https://github.com/vawser/Smithbox">Smithbox</a> 3.x, a modding tool for<br>
+  Elden Ring, Nightreign, Armored Core VI, Sekiro, Dark Souls 3, Dark Souls 2, Dark Souls 1, Bloodborne and Demon's Souls.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SrDeTs/Smithbox-For-Linux/releases"><b>⬇ Download</b></a>
+  <a href="https://github.com/coderhombus/Smithbox-For-Linux/releases"><b>Download</b></a>
   &nbsp;&bull;&nbsp;
-  <a href="#building-from-source"><b>🔨 Build</b></a>
+  <a href="#building-from-source"><b>Build</b></a>
   &nbsp;&bull;&nbsp;
-  <a href="#platform-notes"><b>📋 Platform Notes</b></a>
+  <a href="#oodle-elden-ring-nightreign-sekiro-armored-core-vi"><b>Oodle</b></a>
   &nbsp;&bull;&nbsp;
-  <a href="https://github.com/vawser/Smithbox"><b> upstream Project</b></a>
+  <a href="#platform-notes"><b>Platform notes</b></a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://github.com/vawser/Smithbox"><b>Upstream</b></a>
 </p>
 
 ---
 
-All Windows- and macOS-specific code paths, native binaries and build configurations have been removed. Only **Linux (`linux-x64`)** is supported.
+This fork tracks upstream Smithbox `main` and adds what a Linux release needs: native libraries, Linux path handling,
+packages and an updater that reads this repository's releases. It runs natively, not under Wine.
 
-## Supported Games
+* **Based on:** Smithbox 3.0.0, upstream commit [`eba92957`](https://github.com/vawser/Smithbox/commit/eba929576) (2026-12-17).
+* **Version:** see `src/Version.props`. Linux packages add a release number, for example `3.0.0-1`.
+* What changed relative to upstream, and what has and hasn't been tested, is listed in [MIGRATION.md](MIGRATION.md).
 
-| Game | Project Type | Oodle Library |
-|------|-------------|---------------|
-| Elden Ring | `ER` | `liboo2corelinux64.so.9` |
-| Dark Souls III | `DS3` | `liboo2corelinux64.so.6` |
-| Armored Core VI | `AC6` | `liboo2corelinux64.so.8` |
-| Nightreign | `NR` | `liboo2corelinux64.so.9` |
-| Sekiro | `SDT` | `liboo2corelinux64.so.6` |
-| Dark Souls II / SOTFS | `DS2` / `DS2S` | — |
-| Dark Souls / PTDE / Remastered | `DS1` / `DS1R` | — |
-| Bloodborne | `BB` | `liboo2corelinux64.so.6` |
-| Demon's Souls | `DES` | — |
+## Features
+Smithbox reads the game's files directly, so you don't need to unpack the game first. Some editors only work with some games.
 
-## Requirements
+- **Map Editor**: move, add and remove enemies, objects, items and lights in a 3D view of the map.
+- **Cutscene Editor**: view and adjust cutscenes.
+- **Param Editor**: the tables behind most of the game, such as weapon stats, enemy health, item effects and drop rates.
+- **Graphics Param Editor**: lighting, fog and colour settings for each area.
+- **Text Editor**: in-game text, such as item names, descriptions and dialogue.
+- **Model Editor**: view and edit 3D models of characters, weapons and objects.
+- **Animation Editor**: adjust existing animations.
+- **Time Act Editor**: what happens during an animation, such as when an attack hits or a sound plays. Includes playback.
+- **Behavior Editor**: how characters move from one animation to the next.
+- **Havok Editor**: the animation and physics files the games use.
+- **FX Editor**: visual effects such as fire, magic and sparks.
+- **EMEVD Editor**: the event scripts that control what happens in the world, such as boss fights, doors and item pickups.
+- **ESD Editor**: how NPCs talk, and how shops and menus behave.
+- **Material Editor**: how surfaces look, such as metal, cloth or skin.
+- **Texture Editor**: view and export the game's images, or edit GFX files.
+- **Sound Editor**: listen to and export the game's sounds.
+- **Projectile Editor**: projectiles such as arrows and spells.
+- **FaceGen Editor**: character faces.
+- **Lua Editor**: the scripts that decide how enemies fight.
+- **File Browser**: browse the game's files and your project's files, and export them.
 
-- **.NET 10 SDK** — `dotnet --version` should print `10.x`
-- **Vulkan-capable GPU + drivers** (an OpenGL fallback is also available)
-- **SDL2 runtime** (usually pre-installed on most distros)
-- For packaging: `dpkg-deb`, `rpmbuild`, `makepkg`, and/or `appimagetool`
-  depending on which package formats you want to build.
+New to Smithbox? The [Guides](Guides/README.md) explain how each editor works, starting with
+[Getting Started](Guides/Getting%20Started.md). A few things work differently on Linux: see [Platform notes](#platform-notes).
+
+## Installing
+
+Download one of these from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases):
+
+| File | For |
+|------|-----|
+| `Smithbox-<version>-linux-x64.tar.gz` | Any distribution. Unpack it anywhere and run `./smithbox`. The in-app updater uses this file. |
+| `smithbox_<version>_amd64.deb` | Debian, Ubuntu and derivatives: `sudo apt install ./smithbox_*.deb` |
+| `smithbox-<version>.x86_64.rpm` | Fedora, openSUSE: `sudo dnf install ./smithbox-*.rpm` |
+| `Smithbox-<version>-x86_64.AppImage` | Any distribution, a single file: `chmod +x` it and run it. |
+
+Packages install the app to `/opt/smithbox`, a `smithbox` command in `/usr/bin`, a menu entry and an icon. You don't
+need to install .NET: it comes with Smithbox.
+
+Start it with:
+
+```bash
+smithbox            # Vulkan build, with the 3D views
+```
+
+```bash
+smithbox --opengl   # OpenGL build: same editors, no 3D view
+```
+
+`SMITHBOX_RENDERER=opengl` does the same as `--opengl`.
+
+Settings, projects, logs and downloaded Oodle files are kept in `~/.local/share/Smithbox/v3`
+(or `$XDG_DATA_HOME/Smithbox/v3`). Nothing is written to the install folder, so a read-only `/opt` install works.
+
+### Requirements
+* 64-bit Linux (x86-64) with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or later).
+* For the 3D view: a Vulkan 1.3 driver, for example Mesa RADV for AMD, the NVIDIA proprietary driver, or Mesa ANV for
+  recent Intel. `vulkaninfo --summary` should list your GPU. The upstream advice applies: 4 GB of video memory
+  (8 GB recommended) for the large maps in Dark Souls 3, Bloodborne, Sekiro and Elden Ring.
+* GTK 3 (file dialogs), D-Bus and `xdg-utils` ("show in folder", links). The packages pull these in.
+* The games themselves: Smithbox finds Steam in `~/.steam/steam`, `~/.local/share/Steam` or `~/.steam/root` and reads
+  its `libraryfolders.vdf`. For other locations, such as Flatpak Steam, pick the game folder by hand.
+
+## Oodle (Elden Ring, Nightreign, Sekiro, Armored Core VI)
+
+Some games compress their files with Oodle. The games are Windows builds, so their folders only have the Windows
+`oo2core_*_win64.dll`. Smithbox on Linux handles this as follows:
+
+| Game | Oodle the game uses | What the Linux build uses |
+|------|---------------------|---------------------------|
+| Elden Ring | 2.6 (`oo2core_6_win64.dll`) | The bundled Oodle 2.9 Linux library, or the bridge `liboo2corelinux64.so.6` with the game's DLL |
+| Sekiro | 2.6 | Same as Elden Ring |
+| Armored Core VI | 2.8 (`oo2core_8_win64.dll`) | The bridge `liboo2corelinux64.so.8` with the game's DLL |
+| Nightreign | 2.9 (`oo2core_9_win64.dll`) | The bundled `liboo2corelinux64.so.9` |
+| Dark Souls 3, Dark Souls 2, Dark Souls 1, Bloodborne, Demon's Souls | none | nothing needed |
+
+The **bridge** libraries (`src/native/OodleBridge`) are small native Linux libraries built from
+[linoodle](https://github.com/McSimp/linoodle). They load the game's own Windows DLL into memory and call it directly.
+There is no Wine involved. They contain no Oodle code: you need the game installed, and Smithbox copies the DLL from
+the game folder the first time you open a project, just as on Windows. To copy it ahead of time, or if your game is
+somewhere Smithbox doesn't look, run:
+
+```bash
+scripts/linoodle-setup.sh                  # searches your Steam libraries
+```
+
+```bash
+scripts/linoodle-setup.sh -d /path/to/game # or name the game folder
+```
+
+Both put the DLLs in `~/.local/share/Smithbox/v3/Oodle`. Set `SMITHBOX_OODLE_DEBUG=1` to have the bridge print why it
+couldn't load a DLL.
 
 ## Building from source
 
-```bash
-# restore + build the full solution (default = Release-linux)
-make build
-
-# or a debug build
-make build-debug
-
-# publish a self-contained app to ./linux-x64
-make publish
-
-# run directly from source
-make run
-```
-
-Then launch the published app:
+You need the .NET 10 SDK and the .NET 8 runtime (Veldrid builds for .NET 8), plus `cmake`, `g++`, `curl` and `unzip`
+for the native libraries.
 
 ```bash
-cd linux-x64
-./smithbox
+make build      # native libraries, then the Vulkan and OpenGL apps (Release-linux)
 ```
-
-> **Tip:** The published `linux-x64/` directory is fully self-contained — it bundles the .NET runtime, all native `.so` libraries (cimgui, SDL2, Vulkan, etc.), and assets. No additional installs needed on the target machine.
-
-## Oodle Textures (DS3 / ER / AC6 / NR / SDT / BB)
-
-Some games use Oodle-compressed textures. The approach differs by Oodle version:
-
-### Oodle 2.9 (Nightreign)
-
-`liboo2corelinux64.so.9` is already bundled in the build output — no manual copy needed.
-
-### Oodle 2.8 (Armored Core VI)
-
-Copy `liboo2corelinux64.so.8` from your Armored Core VI game install into the `linux-x64/` directory.
-
-### Oodle 2.6 (DS3 / ER / SDT / BB) — linoodle
-
-Linux `.so` files for Oodle 2.6 are **not publicly available**. The solution is [linoodle](https://github.com/McSimp/linoodle) — a native Linux PE loader that wraps the Windows `oo2core_6_win64.dll`.
-
-**Setup (automated):**
 
 ```bash
-cd /path/to/smithbox-linux
-./scripts/linoodle-setup.sh
+make run        # run the Vulkan app from source (make run-opengl for OpenGL)
 ```
-
-The script will:
-1. Auto-detect Steam libraries (all drives)
-2. Find `oo2core_6_win64.dll` from your game install
-3. Build linoodle if wrapper not found
-4. Copy both files to the Smithbox directory
-
-**Manual setup (if needed):**
-
-1. Build linoodle (see `LINOODLE_CHANGES.md` in repo root)
-2. Copy `liboo2corelinux64.so.6` into `linux-x64/`
-3. Copy `oo2core_6_win64.dll` from your game install into `linux-x64/`
-4. Both files must be side-by-side next to the `smithbox` binary
-
-> **Note:** linoodle loads the Windows `oo2core_6_win64.dll` directly via mmap — no Wine dependency.
-
-
-
-## Packaging
-
-Smithbox for Linux can be packaged into multiple formats:
 
 ```bash
-make package          # build deb + rpm + pacman + AppImage + Flatpak
-make package-deb      # only the .deb
-make package-rpm      # only the .rpm
-make package-pacman   # only the pacman (Arch) package
-make package-appimage # only the AppImage
-make package-flatpak  # only the Flatpak
-
-make release          # gather all artifacts + portable tarball + sha256sums
+make test       # unit tests
 ```
-
-Artifacts land under `artifacts/package/<format>/`. The release bundle is assembled in `artifacts/package/release/smithbox-<version>/`.
-
-### Package contents
-
-Each package installs:
-- **Binary:** `/opt/smithbox/` (self-contained app)
-- **Symlink:** `/usr/local/bin/smithbox`
-- **Desktop entry:** `/usr/share/applications/smithbox.desktop`
-- **Icon:** `/usr/share/icons/hicolor/256x256/apps/smithbox.png`
-
-## Running the unit tests
 
 ```bash
-make test
+make publish    # self-contained app in ./linux-x64, with the smithbox launcher
 ```
 
-## Platform Notes
+```bash
+make tarball    # the release tarball, in artifacts/package/tarball
+```
 
-### What works on Linux
+`make native` builds the native Linux libraries into `src/Smithbox.Data/Native/linux-x64`:
 
-- ✅ All editors (Param, Map, Model, Texture, Material, Gparam, Text, File Browser)
-- ✅ Param Editor save/load (all games)
-- ✅ Soapstone gRPC server (interop with DSMapStudio)
-- ✅ Vulkan and OpenGL rendering backends
-- ✅ Native file dialogs (via NativeFileDialogSharp)
-- ✅ Steam game auto-detection (Linux paths)
+* `libNavGen.so` from `src/native/NavGen`.
+* The Oodle bridges `liboo2corelinux64.so.6` and `.so.8` (`scripts/build-oodle-bridge.sh`, which fetches linoodle at a
+  pinned commit).
+* `vgmstream-cli`, downloaded from the vgmstream r2168 release and checked against a pinned SHA-256
+  (`scripts/fetch-native-deps.sh`).
 
-### What's disabled on Linux (Win32-only)
+Without network access, `make native-offline` builds only `libNavGen.so`. The rest of the build then still works; the
+Sound Editor can't play sounds unless `vgmstream-cli` is on your `PATH`, and AC6 and the bridge route for ER/Sekiro need
+the bridges.
 
-- ❌ **Live param reload / ItemGib** — injects param changes into a running game process via `kernel32.dll` P/Invoke (Win32 process injection). This is fundamentally a Windows feature and is compiled out on Linux. All other param editor functionality (editing, saving, exporting) works normally.
-- ❌ **NavGen navmesh builder** — depends on `NavGen.dll`, a native C++ library built with MSVC. The source remains for future cross-platform compilation.
+### Packages
 
-### Optional: Tracy Profiler
+```bash
+make package-deb       # artifacts/package/deb
+```
 
-The Tracy profiler integration is optional and disabled by default. To enable it:
+```bash
+make package-rpm       # artifacts/package/rpm (needs rpmbuild)
+```
 
-1. Build `libTracyClient.so` from [Tracy](https://github.com/wolfpld/tracy):
-   ```bash
-   git clone https://github.com/wolfpld/tracy
-   cd tracy
-   cmake -S . -B build -DBUILD_SHARED_LIBS=ON -DTRACY_FIBERS=ON -DTRACY_MANUAL_LIFETIME=ON -DTRACY_DELAYED_INIT=ON
-   cmake --build build --config Release --target TracyClient
-   ```
-2. Copy the resulting `libTracyClient.so` next to `smithbox`
-3. Run with `SMITHBOX_PROFILER=1`
+```bash
+make package-appimage  # artifacts/package/appimage (downloads appimagetool)
+```
+
+```bash
+make package-pacman    # artifacts/package/pacman (needs makepkg, on Arch)
+```
+
+```bash
+make package-flatpak   # artifacts/package/flatpak (needs flatpak-builder)
+```
+
+`make package` builds all of them. `PACKAGE_RELEASE=2 make package-deb` sets the package release number.
+
+The GitHub Actions workflow `.github/workflows/linux.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
+AppImage. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
+
+## Platform notes
+
+### Works on Linux
+* All the editors, with the Vulkan or OpenGL build.
+* Reading and saving game files, including the case of file names: Linux file names are case-sensitive, Windows ones
+  aren't, so Smithbox looks a path up without regard to case when the exact one isn't there.
+* Native file dialogs (GTK) and message boxes.
+* Finding your Steam games, and creating ME3 profiles (Smithbox looks for `me3` on your `PATH`).
+* "Show in folder", through your file manager's D-Bus interface, or `xdg-open` on the folder.
+* The Soapstone server, which lets other tools such as DarkScript3 talk to Smithbox. (The MCP server is built for Linux
+  but hasn't been tried.)
+* The in-app updater, which downloads the Linux tarball from this repository's releases. (Unpacking and installing a
+  tarball has been tested; the download itself waits for this repository's first release.)
+* Closing from the window manager, `kill` or logging out: Smithbox asks to save unsaved changes, as when you close the
+  window.
+* Sound playback and export, through the bundled `vgmstream-cli` (not yet tried on Linux with real game sounds).
+* `libNavGen.so`, the native navmesh builder, is built and bundled. Current upstream code doesn't call it, so it has
+  no effect yet.
+
+### Not available on Linux
+* **Anything that changes a running game**: the param, text, material, FX and graphics param reloaders, Game Link,
+  item and SpEffect gib and the Scaleform reloader. They use Windows process APIs. On Linux they behave as if the game
+  isn't running. Editing and saving files is not affected.
+* **GPU texture encoding** uses Direct3D 11; the CPU encoder is used instead.
+* **Native BHD decryption** (a Windows Rust library); the built-in decryptor is used instead, so archives still open.
+* **Tracy profiling** is not bundled. To use it, build `libTracyClient.so` from [Tracy](https://github.com/wolfpld/tracy)
+  with `-DBUILD_SHARED_LIBS=ON -DTRACY_FIBERS=ON -DTRACY_MANUAL_LIFETIME=ON -DTRACY_DELAYED_INIT=ON` and put it next to
+  `smithbox`.
 
 ## Troubleshooting
 
-### App won't start
-- Ensure you have Vulkan drivers installed: `vulkaninfo | head`
-- Try the OpenGL fallback: set `System_RenderingBackend` to `OpenGL` in the config
-- Check the crash log in `Crash Logs/` next to the executable
+### Smithbox starts and then closes straight away
+Your graphics driver probably doesn't support Vulkan 1.3. Check `vulkaninfo --summary`, install your distribution's
+Vulkan driver (`mesa-vulkan-drivers` on Debian and Ubuntu), or start `smithbox --opengl`.
 
-### Params don't save
-- Make sure you have a **mod project path** set (not editing the game directory directly)
-- Check the in-app log for error messages
-- Ensure the project directory is writable
+### Elden Ring, Sekiro or Armored Core VI files don't open
+Smithbox couldn't load Oodle. Run `scripts/linoodle-setup.sh` (or `-d` with your game folder) and start Smithbox again.
+`SMITHBOX_OODLE_DEBUG=1 smithbox` prints what the bridge tried.
 
-### Textures show as missing/corrupted
-- Copy the correct `liboo2corelinux64.so.*` for your game into the `linux-x64/` directory
-- For Oodle 2.6 (DS3/ER/SDT/BB), build linoodle and copy `oo2core_6_win64.dll` from your game install
+### The game says my save is corrupted when I launch my mod
+This comes from how the mod is launched, not from Smithbox. For most recent games, use
+[ME3](https://github.com/garyttierney/me3) to launch mods. Smithbox can create an ME3
+profile for you.
 
-## Issues
+### Smithbox shows an error message
+Report Linux-specific problems in this repository's [Issues](https://github.com/coderhombus/Smithbox-For-Linux/issues).
+If the same thing happens on Windows, report it [upstream](https://github.com/vawser/Smithbox/issues) or on the
+[Smithbox Discord](https://discord.gg/5p9bRKkK4J). Smithbox saves a crash log, and the message tells you where.
 
-For any issues or errors, please report to:
-- **This fork:** [github.com/SrDeTs/Smithbox-For-Linux/issues](https://github.com/SrDeTs/Smithbox-For-Linux/issues)
-- **upstream Smithbox:** [github.com/vawser/Smithbox](https://github.com/vawser/Smithbox?tab=contributing-ov-file)
+## Links
+Smithbox is a fork of [DSMapStudio](https://github.com/soulsmods/DSMapStudio).
+You can find guides for Smithbox at [soulsmodding.com](https://www.soulsmodding.com/doku.php?id=smithbox).
+
+* **Unpacking the game**: Smithbox doesn't need it, but if you want the files on disk, use [Nuxe](https://github.com/JKAnderson/Nuxe/releases).
+* **Event scripts**: [DarkScript3](https://github.com/AinTunez/DarkScript3), an alternative to the EMEVD Editor.
+* **NPC and menu scripts**: [ESDLang](https://github.com/thefifthmatt/ESDLang) or [ESDStudio](https://github.com/GompDS/ESDStudio), alternatives to the ESD Editor.
+
+## License
+Smithbox is licensed under the [GNU General Public License v3.0 or later](LICENSE).
+
+Smithbox is a fork of DSMapStudio, whose code (Copyright (c) 2018 Katalash, Meowmaritus) is used under the MIT License.
+Third-party components and their licenses are listed in [Licenses](src/Smithbox.Data/Licenses), which is also included
+in each release. Its "Linux build" section lists what the Linux build adds, including the Oodle 2.9 Linux library,
+which is proprietary software from Epic Games Tools.
+
+## Support
+If you enjoy Smithbox, feel free to support Vawser, its author, via [Ko-fi](https://ko-fi.com/vawser)!
 
 ## Credits (Smithbox)
 * Vawser
-* ivi
 * nex3
 * gixxpunk
 * Strackeror
@@ -210,6 +273,7 @@ For any issues or errors, please report to:
 * colaaaaaa123
 * alson041
 * gracenotes
+* ivi
 
 ## Credits (DSMapStudio)
 * Katalash
@@ -224,9 +288,21 @@ For any issues or errors, please report to:
 * [Horkrux](https://github.com/horkrux)
 * Shadowth117
 
----
+## Credits (Linux)
+* [SrDeTs](https://github.com/SrDeTs), who started the Linux fork
+* [linoodle](https://github.com/McSimp/linoodle) by Will Donohoe, which the Oodle bridge is built on
 
-<p align="center">
-  <sub>Linux build maintained by <a href="https://github.com/SrDeTs">SrDeTs</a></sub><br>
-  <sub>upstream by <a href="https://github.com/vawser">Vawser</a> and contributors</sub>
-</p>
+## Libraries
+Smithbox uses the following libraries and projects:
+* [SoulsFormats](https://github.com/JKAnderson/SoulsFormats) - Credit to TKGP
+* [SoapstoneLib](https://github.com/soulsmods/SoapstoneLib) - Credit to gracenotes
+* [HKLib](https://github.com/The12thAvenger/HKLib) - Credit to The12thAvenger
+* [Hexa.NET.ImGui](https://github.com/HexaEngine/Hexa.NET.ImGui) - Credit to JunaMeinhold
+* [Tracy Profiler](https://github.com/wolfpld/tracy)
+* [Veldrid](https://github.com/veldrid/veldrid)
+* [vgmstream](https://github.com/vgmstream/vgmstream)
+* [Recast & Detour](https://github.com/recastnavigation/recastnavigation) (NavGen)
+
+## AI disclaimer
+Upstream Smithbox notes that Claude Code has been used to generate code and metadata within Smithbox. This Linux port
+was also prepared with Claude Code.
