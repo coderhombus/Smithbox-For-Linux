@@ -49,20 +49,87 @@ public class Oodle
                 return IntPtr.Zero; // not Oodle: default probing
 
             var fileName = LibraryFileName(version);
+            var found = FindLibrary(version);
 
-            if (NativeLibrary.TryLoad(Path.Join(AppContext.BaseDirectory, fileName), out var handle))
+            if (found != null && NativeLibrary.TryLoad(found, out var handle))
                 return handle;
 
             return NativeLibrary.TryLoad(fileName, assembly, searchPath, out handle) ? handle : IntPtr.Zero;
         });
     }
 
+    // Linux port: where the Oodle library may be, in order. The program folder, then the folders the app adds with
+    // AddSearchFolder: an installed Linux package or AppImage can't write to its program folder, so Smithbox copies
+    // the game's Oodle to a per-user folder instead.
+    private static string[] _searchFolders = { AppContext.BaseDirectory };
+
+    /// <summary>Folders searched for the Oodle library, the program folder first</summary>
+    public static System.Collections.Generic.IReadOnlyList<string> SearchFolders => Volatile.Read(ref _searchFolders);
+
+    /// <summary>Adds a folder to search for the Oodle library, after the ones already listed</summary>
+    public static void AddSearchFolder(string folder)
+    {
+        if (string.IsNullOrEmpty(folder))
+            return;
+
+        lock (typeof(Oodle))
+        {
+            if (Array.IndexOf(_searchFolders, folder) >= 0)
+                return;
+
+            var folders = new string[_searchFolders.Length + 1];
+            _searchFolders.CopyTo(folders, 0);
+            folders[^1] = folder;
+            Volatile.Write(ref _searchFolders, folders);
+        }
+    }
+
+    /// <summary>The full path of this OS's Oodle library for a version, from the first search folder that has it</summary>
+    public static string FindLibrary(int version)
+    {
+        var fileName = LibraryFileName(version);
+
+        foreach (var folder in SearchFolders)
+        {
+            var path = Path.Join(folder, fileName);
+            if (File.Exists(path))
+                return path;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Linux port: the Smithbox Oodle bridge (src/native/OodleBridge) is a liboo2corelinux64.so.N that forwards to the
+    /// game's Windows DLL. It reports through SmithboxOodleBridge_IsReady whether that DLL is there, so a bridge
+    /// without its DLL isn't preferred over a native Oodle library that works. Any other library is usable as is.
+    /// </summary>
+    private static unsafe bool IsLibraryUsable(string path)
+    {
+        if (OperatingSystem.IsWindows())
+            return true;
+
+        if (!NativeLibrary.TryLoad(path, out var handle))
+            return false;
+
+        if (!NativeLibrary.TryGetExport(handle, "SmithboxOodleBridge_IsReady", out var isReady))
+            return true;
+
+        return ((delegate* unmanaged<int>)isReady)() != 0;
+    }
+
     static bool Oodle6Exists = false;
     static bool Oodle8Exists = false;
     static bool Oodle9Exists = false;
 
-    private static bool OodleFileExists(int version) =>
-        Path.Exists(Path.Join(AppContext.BaseDirectory, LibraryFileName(version)));
+    /// <summary>Whether a usable Oodle library for this version (6, 8 or 9) is in a search folder</summary>
+    public static bool IsAvailable(int version) => OodleFileExists(version);
+
+    private static bool OodleFileExists(int version)
+    {
+        var path = FindLibrary(version);
+        return path != null && IsLibraryUsable(path);
+    }
 
     private static bool CanUseOodle6()
     {

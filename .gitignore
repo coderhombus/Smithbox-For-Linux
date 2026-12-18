@@ -391,3 +391,10 @@ liboo2core*
 /Documentation/Media
 /Documentation/Memory
 /Claude
+
+# Linux port: the native Linux Oodle 2.9 library ships with the Linux build (as in earlier releases of this fork).
+# The Oodle bridges (.so.6/.so.8) are built by scripts/build-oodle-bridge.sh and are not committed.
+!src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.9
+src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.6
+src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.8
+/build/

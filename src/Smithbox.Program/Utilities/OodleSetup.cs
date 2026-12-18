@@ -1,3 +1,4 @@
+using SoulsFormats;
 using StudioCore.Platforms;
 using System;
 using System.IO;
@@ -25,24 +26,107 @@ public static class OodleSetup
 
         var platform = PlatformServices.Current;
 
+        // Linux port: the program folder when it can be written, otherwise the per-user Oodle folder
+        var targetFolder = TargetFolder;
+
         foreach (var fileName in platform.OodleLibraryNames)
         {
             var sourcePath = Path.Join(gameDirectory, fileName);
-            var targetPath = Path.Join(AppContext.BaseDirectory, fileName);
+            var targetPath = Path.Join(targetFolder, fileName);
 
             if (File.Exists(sourcePath) && !File.Exists(targetPath))
             {
-                File.Copy(sourcePath, targetPath);
+                CopyFile(sourcePath, targetPath);
             }
         }
 
-        // The games are Windows builds, so on Linux/macOS (e.g. through Proton) the game folder holds only the Windows
-        // DLL. Say so once per project load, as Oodle games then can't be opened until a native library is supplied.
-        if (!OperatingSystem.IsWindows()
-            && !platform.OodleLibraryNames.Any(name => File.Exists(Path.Join(AppContext.BaseDirectory, name)))
+        if (OperatingSystem.IsWindows())
+            return;
+
+        // Linux port: the games are Windows builds, so the game folder (e.g. under Proton) only has the Windows DLL.
+        // The Smithbox Oodle bridge (liboo2corelinux64.so.6/.8, src/native/OodleBridge) runs that DLL natively; it
+        // looks for it beside itself and in the per-user Oodle folder, so copy it there, as Windows copies the DLL.
+        foreach (var version in BridgeVersions)
+        {
+            var dllName = $"oo2core_{version}_win64.dll";
+            var sourcePath = Path.Join(gameDirectory, dllName);
+            var bridge = Oodle.FindLibrary(version);
+
+            if (bridge == null || !File.Exists(sourcePath))
+                continue;
+
+            var besideBridge = Path.GetDirectoryName(bridge);
+            var folder = IsWritableFolder(besideBridge) ? besideBridge : UserOodleFolder;
+            var targetPath = Path.Join(folder, dllName);
+
+            if (!File.Exists(targetPath) && !File.Exists(Path.Join(besideBridge, dllName)))
+            {
+                CopyFile(sourcePath, targetPath);
+            }
+        }
+
+        // Say so once per project load when an Oodle game can't be opened until an Oodle library is supplied
+        if (!new[] { 6, 8, 9 }.Any(Oodle.IsAvailable)
             && Directory.EnumerateFiles(gameDirectory, "oo2core_*_win64.dll").Any())
         {
             Smithbox.LogWarning(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Missing", platform.Name, gameDirectory));
+        }
+    }
+
+    /// <summary>The Oodle versions the Linux bridge is built for</summary>
+    private static readonly int[] BridgeVersions = { 6, 8 };
+
+    /// <summary>Linux port: the per-user folder for Oodle, used when the program folder is read-only</summary>
+    public static string UserOodleFolder => Path.Join(AppDataFolder.Root, "Oodle");
+
+    /// <summary>Where Oodle libraries copied from the game folder go</summary>
+    private static string TargetFolder =>
+        OperatingSystem.IsWindows() || ProgramFolder.IsWritable ? AppContext.BaseDirectory : UserOodleFolder;
+
+    /// <summary>
+    /// Linux port: lets the SoulsFormats Oodle bindings find a library in the per-user Oodle folder. Called once at
+    /// startup, before anything uses Oodle.
+    /// </summary>
+    public static void RegisterSearchFolders()
+    {
+        if (!OperatingSystem.IsWindows())
+            Oodle.AddSearchFolder(UserOodleFolder);
+    }
+
+    private static void CopyFile(string source, string target)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            File.Copy(source, target);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogWarning(typeof(OodleSetup), $"Couldn't copy {Path.GetFileName(source)} to {target}: {e.Message}");
+        }
+    }
+
+    private static bool IsWritableFolder(string folder)
+    {
+        if (string.IsNullOrEmpty(folder))
+            return false;
+
+        if (Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder))
+            == Path.TrimEndingDirectorySeparator(Path.GetFullPath(AppContext.BaseDirectory)))
+            return ProgramFolder.IsWritable;
+
+        try
+        {
+            var probe = Path.Join(folder, $".smithbox-write-test-{Environment.ProcessId}");
+            using (File.Create(probe, 1, FileOptions.DeleteOnClose))
+            {
+            }
+
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
         }
     }
 }

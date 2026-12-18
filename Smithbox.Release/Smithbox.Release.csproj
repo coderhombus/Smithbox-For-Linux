@@ -134,11 +134,22 @@
       user's game folder into AppContext.BaseDirectory at runtime, which is the bin folder
       for a dev build, so the bin globs below would otherwise pick it up.
     -->
+    <!--
+      Linux port: the Windows DLL (oo2core_*) is still never shipped. The native Linux Oodle library
+      (liboo2corelinux64.so.9) and the Oodle bridges (liboo2corelinux64.so.6/.8, src/native/OodleBridge) come from
+      Smithbox.Data/Native/linux-x64 and are part of the Linux release, so liboo2core* is only excluded elsewhere.
+    -->
+    <PropertyGroup>
+      <ExcludeNativeOodle Condition="!$(RuntimeIdentifier.StartsWith('linux'))">;$(VulkanOutDir)**\liboo2core*</ExcludeNativeOodle>
+      <ExcludeNativeOodleOpenGL Condition="!$(RuntimeIdentifier.StartsWith('linux'))">;$(OpenGLOutDir)**\liboo2core*</ExcludeNativeOodleOpenGL>
+      <ExcludeNativeOodleUpdater Condition="!$(RuntimeIdentifier.StartsWith('linux'))">;$(UpdaterOutDir)**\liboo2core*</ExcludeNativeOodleUpdater>
+      <ExcludeNativeOodleMcp Condition="!$(RuntimeIdentifier.StartsWith('linux'))">;$(McpOutDir)**\liboo2core*</ExcludeNativeOodleMcp>
+    </PropertyGroup>
     <ItemGroup>
-      <VulkanFiles Include="$(VulkanOutDir)**\*" Exclude="$(VulkanOutDir)**\oo2core_*;$(VulkanOutDir)**\liboo2core*" />
-      <OpenGLFiles Include="$(OpenGLOutDir)**\*" Exclude="$(OpenGLOutDir)**\oo2core_*;$(OpenGLOutDir)**\liboo2core*" />
-      <UpdaterFiles Include="$(UpdaterOutDir)**\*" Exclude="$(UpdaterOutDir)**\oo2core_*;$(UpdaterOutDir)**\liboo2core*" />
-      <McpFiles Include="$(McpOutDir)**\*" Exclude="$(McpOutDir)**\oo2core_*;$(McpOutDir)**\liboo2core*" />
+      <VulkanFiles Include="$(VulkanOutDir)**\*" Exclude="$(VulkanOutDir)**\oo2core_*$(ExcludeNativeOodle)" />
+      <OpenGLFiles Include="$(OpenGLOutDir)**\*" Exclude="$(OpenGLOutDir)**\oo2core_*$(ExcludeNativeOodleOpenGL)" />
+      <UpdaterFiles Include="$(UpdaterOutDir)**\*" Exclude="$(UpdaterOutDir)**\oo2core_*$(ExcludeNativeOodleUpdater)" />
+      <McpFiles Include="$(McpOutDir)**\*" Exclude="$(McpOutDir)**\oo2core_*$(ExcludeNativeOodleMcp)" />
     </ItemGroup>
 
     <!--

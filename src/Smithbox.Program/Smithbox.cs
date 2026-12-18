@@ -91,6 +91,9 @@ public class Smithbox
         // the log windows only receive the events logged after they subscribe
         SetupLogging();
 
+        // Linux port: Oodle may be in the per-user folder when the program folder is read-only
+        StudioCore.Utilities.OodleSetup.RegisterSearchFolders();
+
         if(ProgramType is ProgramType.Editor)
         {
             _programTitle = $"{LOC.Get("PROGRAM_TITLE")} - {_version}";
