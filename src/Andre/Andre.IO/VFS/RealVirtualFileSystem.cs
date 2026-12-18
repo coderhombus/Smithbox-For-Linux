@@ -24,14 +24,14 @@ namespace Andre.IO.VFS
 
         public override bool FileExists(VirtualFileSystem.VFSPath path)
         {
-            return File.Exists(Path.Combine(rootPath, path.ToString().TrimStart('/').TrimStart('\\')));
+            return File.Exists(CaseInsensitivePath.Combine(rootPath, path.ToString()));
         }
 
         public override bool TryGetFile(VirtualFileSystem.VFSPath path, [MaybeNullWhen(false)] out VirtualFile file)
         {
             if (FileExists(path))
             {
-                file = new RealVirtualFile(Path.Combine(rootPath, path.ToString().TrimStart('/').TrimStart('\\')), isReadOnly);
+                file = new RealVirtualFile(CaseInsensitivePath.Combine(rootPath, path.ToString()), isReadOnly);
                 return true;
             }
 
@@ -41,7 +41,7 @@ namespace Andre.IO.VFS
 
         public override bool DirectoryExists(VirtualFileSystem.VFSPath path)
         {
-            return Directory.Exists(Path.Combine(rootPath, path.ToString().TrimStart('/').TrimStart('\\')));
+            return Directory.Exists(CaseInsensitivePath.Combine(rootPath, path.ToString()));
         }
 
         public override IEnumerable<VirtualFile> EnumerateFiles()
@@ -53,7 +53,7 @@ namespace Andre.IO.VFS
         {
             if (isReadOnly) throw ThrowWriteNotSupported();
             path = path.TrimStart('/').TrimStart('\\');
-            File.Delete(Path.Combine(rootPath, path));
+            File.Delete(CaseInsensitivePath.Combine(rootPath, path));
         }
 
         public override void Copy(string from, string to)
@@ -61,7 +61,7 @@ namespace Andre.IO.VFS
             if (isReadOnly) throw ThrowWriteNotSupported();
             from = from.TrimStart('/').TrimStart('\\');
             to = to.TrimStart('/').TrimStart('\\');
-            File.Copy(Path.Combine(rootPath, from), Path.Combine(rootPath, to), true);
+            File.Copy(CaseInsensitivePath.Combine(rootPath, from), CaseInsensitivePath.Combine(rootPath, to), true);
             OnFileWritten(to);
         }
 
@@ -70,7 +70,7 @@ namespace Andre.IO.VFS
             if (isReadOnly) throw ThrowWriteNotSupported();
             from = from.TrimStart('/').TrimStart('\\');
             to = to.TrimStart('/').TrimStart('\\');
-            File.Move(Path.Combine(rootPath, from), Path.Combine(rootPath, to), true);
+            File.Move(CaseInsensitivePath.Combine(rootPath, from), CaseInsensitivePath.Combine(rootPath, to), true);
             OnFileWritten(to);
         }
 
@@ -83,7 +83,7 @@ namespace Andre.IO.VFS
 
             public override bool FileExists(string fileName)
             {
-                return File.Exists(Path.Combine(path, fileName.TrimStart('/').TrimStart('\\')));
+                return File.Exists(CaseInsensitivePath.Combine(path, fileName));
             }
 
             public override bool TryGetFile(string fileName, [MaybeNullWhen(false)] out VirtualFile file)
@@ -94,13 +94,13 @@ namespace Andre.IO.VFS
                     return false;
                 }
 
-                file = new RealVirtualFile(Path.Combine(path, fileName.TrimStart('/').TrimStart('\\')), isReadOnly);
+                file = new RealVirtualFile(CaseInsensitivePath.Combine(path, fileName), isReadOnly);
                 return true;
             }
 
             public override bool DirectoryExists(string directoryName)
             {
-                return Directory.Exists(Path.Combine(path, directoryName.TrimStart('/').TrimStart('\\')));
+                return Directory.Exists(CaseInsensitivePath.Combine(path, directoryName));
             }
 
             public override bool TryGetDirectory(string directoryName, [MaybeNullWhen(false)] out VirtualDirectory directory)
@@ -111,14 +111,15 @@ namespace Andre.IO.VFS
                     return false;
                 }
 
-                directory = new RealVirtualDirectory(Path.Combine(path, directoryName.TrimStart('/').TrimStart('\\')), isReadOnly);
+                directory = new RealVirtualDirectory(CaseInsensitivePath.Combine(path, directoryName), isReadOnly);
                 return true;
             }
 
             public override VirtualDirectory GetOrCreateDirectory(string directoryName)
             {
                 directoryName = directoryName.TrimStart('/').TrimStart('\\');
-                string newPath = Path.Combine(path, directoryName);
+                // Linux port: an existing folder of another case is reused rather than a second one made
+                string newPath = CaseInsensitivePath.Combine(path, directoryName);
                 if (!Directory.Exists(newPath))
                 {
                     Directory.CreateDirectory(newPath);
@@ -130,7 +131,7 @@ namespace Andre.IO.VFS
             public override VirtualFile GetOrCreateFile(string fileName)
             {
                 fileName = fileName.TrimStart('/').TrimStart('\\');
-                string filePath = Path.Combine(path, fileName);
+                string filePath = CaseInsensitivePath.Combine(path, fileName);
                 if (TryGetFile(fileName, out var file))
                 {
                     return file;

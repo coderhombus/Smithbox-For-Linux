@@ -273,7 +273,8 @@ public class TextData : IDisposable
 
     public async Task<bool> SetupFmgDescriptors()
     {
-        var jsonName = "FMG Descriptor Registry.json";
+        // Linux port: the files are named "Fmg Descriptor Registry.json", and Linux file names are case-sensitive
+        var jsonName = "Fmg Descriptor Registry.json";
 
         await Task.Yield();
 

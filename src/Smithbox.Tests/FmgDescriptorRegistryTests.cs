@@ -28,7 +28,7 @@ public class FmgDescriptorRegistryTests
 
     private static FmgDescriptors Read(ProjectType type, out string file)
     {
-        file = Path.Combine(AssetsFolder(), "FMG", ProjectUtils.GetGameDirectory(type), "FMG Descriptor Registry.json");
+        file = Path.Combine(AssetsFolder(), "FMG", ProjectUtils.GetGameDirectory(type), "Fmg Descriptor Registry.json");
         Assert.True(File.Exists(file), $"{type} has no FMG Descriptor Registry ({file})");
 
         return JsonSerializer.Deserialize<FmgDescriptors>(File.ReadAllText(file))!;
