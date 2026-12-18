@@ -3,7 +3,11 @@
 #include "bvh/triangle.hpp"
 #include "bvh/sweep_sah_builder.hpp"
 
+#ifdef _WIN32
 #define DllExport extern "C"  __declspec( dllexport )
+#else
+#define DllExport extern "C" __attribute__((visibility("default")))
+#endif
 
 using Scalar = float;
 using Vector3 = bvh::Vector3<Scalar>;

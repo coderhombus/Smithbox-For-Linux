@@ -27,4 +27,16 @@
     <AssemblyMetadata Include="TestProjectDir" Value="$(MSBuildProjectDirectory)" />
   </ItemGroup>
 
+  <!-- Linux port: the shader compiler library Smithbox.Data ships on Linux, for Linux/ShaderCompilerTests -->
+  <ItemGroup>
+    <PackageDownload Include="Veldrid.SPIRV" Version="[1.0.15]" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
+             Condition="'$(NuGetPackageRoot)'!=''">
+      <Link>libveldrid-spirv.so</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

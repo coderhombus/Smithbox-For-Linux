@@ -9,16 +9,16 @@ namespace Havok.hk2014.Builders
 {
     public static class BVHNative
     {
-        [DllImport("NavGen.dll")]
+        [DllImport("NavGen")]
         public static extern bool BuildBVHForMesh([In] Vector3[] verts, int vcount, [In] ushort[] indices, int icount);
 
-        [DllImport("NavGen.dll")]
+        [DllImport("NavGen")]
         public static extern ulong GetNodeSize();
 
-        [DllImport("NavGen.dll")]
+        [DllImport("NavGen")]
         public static extern ulong GetBVHSize();
 
-        [DllImport("NavGen.dll")]
+        [DllImport("NavGen")]
         public static extern void GetBVHNodes([In, Out] NativeBVHNode[] buffer);
     }
 

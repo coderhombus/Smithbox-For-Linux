@@ -54,6 +54,22 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <!--
+    Linux port: libveldrid-spirv.so (shader compiler; MIT, see Licenses) from the official Veldrid.SPIRV 1.0.15 NuGet
+    package, the same native API as the Windows libveldrid-spirv.dll above. Downloaded by restore, not committed.
+    The 3D views load precompiled .spv shaders, so it is only used when a shader has no .spv.
+  -->
+  <ItemGroup>
+    <!-- Unconditional: restore doesn't always evaluate with the build's Configuration -->
+    <PackageDownload Include="Veldrid.SPIRV" Version="[1.0.15]" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
+    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
+             Condition="'$(NuGetPackageRoot)'!=''">
+      <Link>libveldrid-spirv.so</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='osx'">
     <Content Include="Native\osx\**" Exclude="Native\**\README.md">
       <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>

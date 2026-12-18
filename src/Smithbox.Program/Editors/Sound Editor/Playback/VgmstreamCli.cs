@@ -39,7 +39,27 @@ public static class VgmstreamCli
     public static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "vgmstream");
 
     /// <summary>The decoder for this OS (vgmstream-cli.exe on Windows); a port ships its own build in the same folder</summary>
-    public static string ExePath => Path.Combine(Folder, StudioCore.Platforms.PlatformServices.Current.SoundDecoderExecutable);
+    public static string ExePath => FindExe(StudioCore.Platforms.PlatformServices.Current.SoundDecoderExecutable);
+
+    /// <summary>
+    /// Linux port: the bundled decoder, or else one installed on the system (a distribution's vgmstream package), found
+    /// on PATH. Windows only uses the bundled one, as before.
+    /// </summary>
+    private static string FindExe(string name)
+    {
+        var bundled = Path.Combine(Folder, name);
+        if (File.Exists(bundled) || OperatingSystem.IsWindows())
+            return bundled;
+
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var candidate = Path.Combine(dir, name);
+            if (File.Exists(candidate))
+                return candidate;
+        }
+
+        return bundled;
+    }
 
     public static bool IsAvailable => File.Exists(ExePath);
 

@@ -397,4 +397,7 @@ liboo2core*
 !src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.9
 src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.6
 src/Smithbox.Data/Native/linux-x64/liboo2corelinux64.so.8
+src/Smithbox.Data/Native/linux-x64/libNavGen.so
 /build/
+# Linux port: downloaded by scripts/fetch-native-deps.sh
+src/Smithbox.Data/Native/linux-x64/vgmstream/
