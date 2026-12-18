@@ -25,17 +25,17 @@ CHANGELOG_DATE="$(LC_ALL=C date '+%a %b %d %Y')"
 SPEC="${RPMTOP}/SPECS/${PKG_ID}.spec"
 STAGING_ABS="$(cd "${STAGING_ROOT}" && pwd)"
 RPMTOP_ABS="$(cd "${RPMTOP}" && pwd)"
-BUILDROOT_ABS="${RPMTOP_ABS}/BUILDROOT/${PKG_ID}-${VERSION}-1"
+BUILDROOT_ABS="${RPMTOP_ABS}/BUILDROOT/${PKG_ID}-${VERSION}-${PACKAGE_RELEASE}"
 
 cat > "${SPEC}" <<EOF
 Name:           ${PKG_ID}
 Version:        ${VERSION}
-Release:        1
+Release:        ${PACKAGE_RELEASE}
 Summary:        ${APP_DESC}
 License:        ${APP_LICENSE}
 URL:            ${APP_URL}
 AutoReqProv:    no
-Requires:       glibc, libstdc++, openssl, mesa-libGL, libX11, libXext, libXrandr, libXinerama, libXcursor, libXi, alsa-lib
+Requires:       glibc, libstdc++, zlib, openssl-libs, libicu, vulkan-loader, mesa-libGL, mesa-libEGL, gtk3, libX11, libXext, libXrandr, libXinerama, libXcursor, libXi, alsa-lib, dbus-tools, xdg-utils
 
 %description
 ${APP_DESC}
@@ -50,17 +50,17 @@ Smithbox is a mod editor for FromSoftware games. This is a Linux-only build.
 %install
 cp -a "${STAGING_ABS}/opt" "%{buildroot}/"
 cp -a "${STAGING_ABS}/usr" "%{buildroot}/"
-mkdir -p "%{buildroot}/usr/local/bin"
-ln -sf /opt/${APP_NAME}/${APP_NAME} "%{buildroot}/usr/local/bin/${APP_NAME}"
+mkdir -p "%{buildroot}/usr/bin"
+ln -sf /opt/${APP_NAME}/${APP_NAME} "%{buildroot}/usr/bin/${APP_NAME}"
 
 %files
 /opt/${APP_NAME}
 /usr/share/icons/hicolor/256x256/apps/${APP_NAME}.*
 /usr/share/applications/${APP_NAME}.desktop
-/usr/local/bin/${APP_NAME}
+/usr/bin/${APP_NAME}
 
 %changelog
-* ${CHANGELOG_DATE} ${MAINTAINER} - ${VERSION}-1
+* ${CHANGELOG_DATE} ${MAINTAINER} - ${VERSION}-${PACKAGE_RELEASE}
 - Packaged Smithbox ${VERSION} for Linux
 EOF
 
@@ -69,13 +69,13 @@ mkdir -p "${OUT_DIR}"
 
 # Pre-create the BUILDROOT that rpm will use for %files processing.
 # rpmbuild on Arch uses %{_builddir}/%{name}-%{version}-%{release}-build/BUILDROOT
-RPM_BUILDROOT="${RPMTOP_ABS}/BUILD/${PKG_ID}-${VERSION}-1-build/BUILDROOT"
+RPM_BUILDROOT="${RPMTOP_ABS}/BUILD/${PKG_ID}-${VERSION}-${PACKAGE_RELEASE}-build/BUILDROOT"
 rm -rf "${RPM_BUILDROOT}"
 mkdir -p "${RPM_BUILDROOT}"
 cp -a "${STAGING_ABS}/opt" "${RPM_BUILDROOT}/"
 cp -a "${STAGING_ABS}/usr" "${RPM_BUILDROOT}/"
-mkdir -p "${RPM_BUILDROOT}/usr/local/bin"
-ln -sf "/opt/${APP_NAME}/${APP_NAME}" "${RPM_BUILDROOT}/usr/local/bin/${APP_NAME}"
+mkdir -p "${RPM_BUILDROOT}/usr/bin"
+ln -sf "/opt/${APP_NAME}/${APP_NAME}" "${RPM_BUILDROOT}/usr/bin/${APP_NAME}"
 
 # Build with explicit topdir.
 rpmbuild -bb \

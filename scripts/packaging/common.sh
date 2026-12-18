@@ -6,16 +6,19 @@
 set -euo pipefail
 
 SMITHBOX_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-PUBLISH_DIR="${SMITHBOX_ROOT}/linux-x64"
-VERSION="$(grep -oP '(?<=<Version>)\d+\.\d+\.\d+' "${SMITHBOX_ROOT}/src/Smithbox/Smithbox.csproj" | head -n1 || true)"
+PUBLISH_DIR="${PUBLISH_DIR:-${SMITHBOX_ROOT}/linux-x64}"
+# The Smithbox version (src/Version.props); PACKAGE_RELEASE numbers Linux releases of the same version
+VERSION="$(grep -oP '(?<=<Version>)\d+\.\d+\.\d+' "${SMITHBOX_ROOT}/src/Version.props" | head -n1 || true)"
 [ -z "${VERSION}" ] && VERSION="0.0.0"
 APP_NAME="smithbox"
 APP_TITLE="Smithbox"
 APP_DESC="A mod editor for FromSoftware games."
-APP_URL="https://github.com/vawser/Smithbox"
+APP_URL="https://github.com/coderhombus/Smithbox-For-Linux"
 APP_LICENSE="MIT"
 VENDOR="Smithbox"
-MAINTAINER="Smithbox For Linux <smithbox-for-linux@example.com>"
+MAINTAINER="Smithbox-For-Linux <https://github.com/coderhombus/Smithbox-For-Linux/issues>"
+PACKAGE_RELEASE="${PACKAGE_RELEASE:-1}"
+ICON_SRC="${SMITHBOX_ROOT}/src/Smithbox.Vulkan/icon.ico"
 
 # Output layout:
 #   $ARTIFACT_ROOT/<distro>/         -> per-distro build artifacts
@@ -48,8 +51,9 @@ Install: $pkg_hint"
 
 ensure_publish() {
     [ -d "${PUBLISH_DIR}" ] || die "publish dir not found: ${PUBLISH_DIR}
-Run 'make publish' (PUBLISH_CONFIGURATION=${PUBLISH_CONFIGURATION:-Release-linux}) before packaging."
-    [ -x "${PUBLISH_DIR}/smithbox" ] || die "smithbox executable not found in ${PUBLISH_DIR}"
+Run 'make publish' (CONFIG=${PUBLISH_CONFIGURATION:-Release-linux}) before packaging."
+    [ -x "${PUBLISH_DIR}/smithbox" ] || die "smithbox launcher not found in ${PUBLISH_DIR} (run 'make publish')"
+    [ -x "${PUBLISH_DIR}/Smithbox.Vulkan" ] || die "Smithbox.Vulkan not found in ${PUBLISH_DIR} (run 'make publish')"
 }
 
 reset_staging() {
@@ -69,7 +73,7 @@ copy_payload() {
 }
 
 install_icon() {
-    local icon_src="${SMITHBOX_ROOT}/src/Smithbox/icon.ico"
+    local icon_src="${ICON_SRC}"
     local icon_dir="${STAGING_ROOT}/usr/share/icons/hicolor/256x256/apps"
     mkdir -p "${icon_dir}"
     if [ -f "${icon_src}" ]; then
@@ -96,12 +100,11 @@ Exec=/opt/${APP_NAME}/${APP_NAME} %f
 Icon=${APP_NAME}
 Terminal=false
 Categories=Game;Utility;
-StartupWMClass=${APP_TITLE}
 EOF
 }
 
 install_bin_symlink() {
-    local bin_dir="${STAGING_ROOT}/usr/local/bin"
+    local bin_dir="${STAGING_ROOT}/usr/bin"
     mkdir -p "${bin_dir}"
     ln -sf "/opt/${APP_NAME}/${APP_NAME}" "${bin_dir}/${APP_NAME}"
 }

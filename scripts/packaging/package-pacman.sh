@@ -21,20 +21,20 @@ cat > "${PKGDIR}/PKGBUILD" <<EOF
 # Maintainer: ${MAINTAINER}
 pkgname=${PKG_ID}
 pkgver=${VERSION}
-pkgrel=1
+pkgrel=${PACKAGE_RELEASE}
 pkgdesc="${APP_DESC}"
 arch=('x86_64')
 url="${APP_URL}"
 license=('${APP_LICENSE}')
-depends=('glibc' 'gcc-libs' 'openssl' 'mesa' 'libx11' 'libxext' 'libxrandr' 'libxinerama' 'libxcursor' 'libxi' 'alsa-lib')
+depends=('glibc' 'gcc-libs' 'zlib' 'openssl' 'icu' 'vulkan-icd-loader' 'mesa' 'gtk3' 'libx11' 'libxext' 'libxrandr' 'libxinerama' 'libxcursor' 'libxi' 'alsa-lib' 'dbus' 'xdg-utils')
 source=("\${pkgname}-\${pkgver}.tar.gz")
 sha256sums=('SKIP')
 
 package() {
     cp -a "\${srcdir}/opt" "\${pkgdir}/"
     cp -a "\${srcdir}/usr" "\${pkgdir}/"
-    install -d "\${pkgdir}/usr/local/bin"
-    ln -sf "/opt/${APP_NAME}/${APP_NAME}" "\${pkgdir}/usr/local/bin/${APP_NAME}"
+    install -d "\${pkgdir}/usr/bin"
+    ln -sf "/opt/${APP_NAME}/${APP_NAME}" "\${pkgdir}/usr/bin/${APP_NAME}"
 }
 EOF
 

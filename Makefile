@@ -4,63 +4,87 @@ SHELL := /usr/bin/env bash
 
 DOTNET ?= dotnet
 SOLUTION ?= Smithbox.sln
-SMITHBOX_PROJECT ?= src/Smithbox/Smithbox.csproj
+RELEASE_PROJECT ?= Smithbox.Release/Smithbox.Release.csproj
+VULKAN_PROJECT ?= src/Smithbox.Vulkan/Smithbox.Vulkan.csproj
+OPENGL_PROJECT ?= src/Smithbox.OpenGL/Smithbox.OpenGL.csproj
 TEST_PROJECT ?= src/Smithbox.Tests/Smithbox.Tests.csproj
 CONFIG ?= Release-linux
 PUBLISH_DIR ?= linux-x64
 ARTIFACT_ROOT ?= artifacts/package
 PACKAGING_DIR ?= scripts/packaging
-RELEASE_SCRIPT ?= ReleasePraGithub.sh
+PACKAGE_RELEASE ?= 1
+
+VERSION := $(shell grep -oP '(?<=<Version>)\d+\.\d+\.\d+' src/Version.props | head -n1)
+TARBALL := $(ARTIFACT_ROOT)/tarball/Smithbox-$(VERSION)-$(PACKAGE_RELEASE)-linux-x64.tar.gz
 
 export PUBLISH_CONFIGURATION := $(CONFIG)
 export ARTIFACT_ROOT
+export PACKAGE_RELEASE
+export PUBLISH_DIR := $(abspath $(PUBLISH_DIR))
 
-.PHONY: help restore build build-debug run publish publish-clean test clean clobber \
-	package package-deb package-rpm package-pacman package-appimage package-flatpak release
+.PHONY: help native native-offline restore build build-debug run run-opengl publish publish-clean test clean \
+	clobber tarball package package-deb package-rpm package-pacman package-appimage package-flatpak
 
 help:
 	@printf '%s\n' \
-		'Smithbox for Linux — build & packaging' \
+		'Smithbox for Linux - build & packaging' \
 		'' \
 		'Targets:' \
-		'  make build            Build the full solution (default)' \
-		'  make restore          Restore NuGet packages' \
-		'  make run              Run Smithbox from src/Smithbox/Smithbox.csproj' \
-		'  make publish          Publish to ./linux-x64' \
+		'  make native           Build/fetch the Linux native libraries (NavGen, Oodle bridges, vgmstream)' \
+		'  make build            native + build the Vulkan and OpenGL apps (default)' \
+		'  make run              Run the Vulkan build' \
+		'  make run-opengl       Run the OpenGL build' \
 		'  make test             Run the unit tests' \
-		'  make package          Build all Linux packages (deb/rpm/pacman/appimage/flatpak)' \
-		'  make package-deb      Build only the .deb package' \
-		'  make package-rpm      Build only the .rpm package' \
-		'  make package-pacman   Build only the pacman (Arch) package' \
-		'  make package-appimage Build only the AppImage' \
-		'  make package-flatpak  Build only the Flatpak' \
-		'  make release          Create the GitHub release bundle from packaged artifacts' \
+		'  make publish          Assemble the release folder in ./linux-x64 (with the smithbox launcher)' \
+		'  make tarball          Release tarball (what the in-app updater installs)' \
+		'  make package          All Linux packages (deb/rpm/pacman/appimage/flatpak)' \
+		'  make package-deb | package-rpm | package-pacman | package-appimage | package-flatpak' \
 		'  make clean            Clean build outputs' \
-		'  make clobber          clean + remove publish/artifacts' \
+		'  make clobber          clean + remove publish/artifacts/native build folders' \
 		'' \
 		'Variables:' \
-		'  CONFIG=Release-linux  Build configuration (Debug-linux | Release-linux)' \
-		'  PUBLISH_DIR=linux-x64  Publish output directory' \
-		'  ARTIFACT_ROOT=artifacts/package  Package output root' \
+		'  CONFIG=Release-linux          Debug-linux | Release-linux' \
+		'  PUBLISH_DIR=linux-x64         Release folder' \
+		'  ARTIFACT_ROOT=artifacts/package' \
+		'  PACKAGE_RELEASE=1             Linux release number of this Smithbox version' \
 		'' \
-		'Note: package/appimage targets require the corresponding tools to be installed' \
-		'(dpkg-deb, rpmbuild, makepkg, appimagetool).'
+		'native needs cmake, a C++ compiler, git, curl and unzip; without network use "make native-offline".' \
+		'Packaging needs dpkg-deb, rpmbuild, makepkg, appimagetool or flatpak-builder respectively.'
+
+# Native pieces with no NuGet package (scripts/build-native.sh). Skipped with a warning when cmake or a compiler is
+# missing, so a plain build still works; the features that need them then report as unavailable.
+native:
+	@if command -v cmake >/dev/null && command -v c++ >/dev/null; then \
+		scripts/build-native.sh; \
+	else \
+		echo "warning: cmake or a C++ compiler is missing; skipping native libraries (scripts/build-native.sh)" >&2; \
+	fi
+
+native-offline:
+	scripts/build-native.sh --offline
 
 restore:
-	$(DOTNET) restore "$(SOLUTION)"
+	$(DOTNET) restore "$(VULKAN_PROJECT)" -p:Configuration="$(CONFIG)"
+	$(DOTNET) restore "$(OPENGL_PROJECT)" -p:Configuration="$(CONFIG)"
 
-build:
-	$(DOTNET) build "$(SOLUTION)" -c "$(CONFIG)"
+build: native
+	$(DOTNET) build "$(VULKAN_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) build "$(OPENGL_PROJECT)" -c "$(CONFIG)"
 
 build-debug:
 	$(MAKE) build CONFIG=Debug-linux
 
 run:
-	$(DOTNET) run --project "$(SMITHBOX_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) run --project "$(VULKAN_PROJECT)" -c "$(CONFIG)"
 
-publish:
+run-opengl:
+	$(DOTNET) run --project "$(OPENGL_PROJECT)" -c "$(CONFIG)"
+
+publish: native
 	rm -rf "$(PUBLISH_DIR)"
-	$(DOTNET) publish "$(SMITHBOX_PROJECT)" -c "$(CONFIG)" -o "$(PUBLISH_DIR)"
+	$(DOTNET) build "$(RELEASE_PROJECT)" -c "$(CONFIG)" -p:ReleaseDir="$(PUBLISH_DIR)/"
+	install -m 0755 "$(PACKAGING_DIR)/smithbox-launcher.sh" "$(PUBLISH_DIR)/smithbox"
+	@echo "Release folder: $(PUBLISH_DIR) (start it with $(PUBLISH_DIR)/smithbox)"
 
 publish-clean:
 	rm -rf "$(PUBLISH_DIR)"
@@ -68,29 +92,38 @@ publish-clean:
 test:
 	$(DOTNET) test "$(TEST_PROJECT)" -c "$(CONFIG)"
 
+# The updater looks for a "-linux-x64.tar.gz" release asset with one top-level Smithbox/ folder
+tarball:
+	@[ -x "$(PUBLISH_DIR)/smithbox" ] || { echo "Run 'make publish' first" >&2; exit 1; }
+	mkdir -p "$(dir $(TARBALL))"
+	tar -C "$(dir $(PUBLISH_DIR))" --transform 's|^$(notdir $(PUBLISH_DIR))|Smithbox|' \
+		--exclude='oo2core_*' -czf "$(TARBALL)" "$(notdir $(PUBLISH_DIR))"
+	@echo "Built $(TARBALL)"
+
 clean:
-	$(DOTNET) clean "$(SOLUTION)" -c "$(CONFIG)"
+	$(DOTNET) clean "$(VULKAN_PROJECT)" -c "$(CONFIG)" || true
+	$(DOTNET) clean "$(OPENGL_PROJECT)" -c "$(CONFIG)" || true
 	@find . \
 		\( -path './.git' -o -path './.venv' \) -prune -o \
 		-type d \( -name bin -o -name obj \) -print0 | xargs -0r rm -rf
-	rm -rf "$(PUBLISH_DIR)" artifacts linux-x64 publish
 
 clobber: clean
+	rm -rf "$(PUBLISH_DIR)" artifacts build Smithbox.Release/Output
 
 package-deb:
-	PUBLISH_CONFIGURATION="$(CONFIG)" ARTIFACT_ROOT="$(ARTIFACT_ROOT)" bash "$(PACKAGING_DIR)/package-deb.sh"
+	bash "$(PACKAGING_DIR)/package-deb.sh"
 
 package-rpm:
-	PUBLISH_CONFIGURATION="$(CONFIG)" ARTIFACT_ROOT="$(ARTIFACT_ROOT)" bash "$(PACKAGING_DIR)/package-rpm.sh"
+	bash "$(PACKAGING_DIR)/package-rpm.sh"
 
 package-pacman:
-	PUBLISH_CONFIGURATION="$(CONFIG)" ARTIFACT_ROOT="$(ARTIFACT_ROOT)" bash "$(PACKAGING_DIR)/package-pacman.sh"
+	bash "$(PACKAGING_DIR)/package-pacman.sh"
 
 package-appimage:
-	PUBLISH_CONFIGURATION="$(CONFIG)" ARTIFACT_ROOT="$(ARTIFACT_ROOT)" bash "$(PACKAGING_DIR)/package-appimage.sh"
+	bash "$(PACKAGING_DIR)/package-appimage.sh"
 
 package-flatpak:
-	PUBLISH_CONFIGURATION="$(CONFIG)" ARTIFACT_ROOT="$(ARTIFACT_ROOT)" bash "$(PACKAGING_DIR)/package-flatpak.sh"
+	bash "$(PACKAGING_DIR)/package-flatpak.sh"
 
 package:
 	$(MAKE) package-deb
@@ -98,6 +131,3 @@ package:
 	$(MAKE) package-pacman
 	$(MAKE) package-appimage
 	$(MAKE) package-flatpak
-
-release: package
-	bash "$(RELEASE_SCRIPT)"

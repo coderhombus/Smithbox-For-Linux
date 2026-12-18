@@ -7,8 +7,6 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=common.sh
 . "${SCRIPT_DIR}/common.sh"
 
-require_cmd wget
-
 OUT_DIR="${ARTIFACT_ROOT}/appimage"
 mkdir -p "${OUT_DIR}"
 
@@ -33,11 +31,9 @@ Exec=${APP_NAME}
 Icon=${APP_NAME}
 Terminal=false
 Categories=Game;Utility;
-StartupWMClass=${APP_TITLE}
 EOF
 
 # Icon
-ICON_SRC="${SMITHBOX_ROOT}/src/Smithbox/icon.ico"
 ICON_DIR="${APPDIR}/usr/share/icons/hicolor/256x256/apps"
 mkdir -p "${ICON_DIR}"
 if [ -f "${ICON_SRC}" ]; then
@@ -67,7 +63,7 @@ if [ -z "${APPIMAGETOOL}" ] || [ ! -x "${APPIMAGETOOL}" ]; then
     APPIMAGETOOL="${OUT_DIR}/appimagetool-x86_64.AppImage"
     if [ ! -x "${APPIMAGETOOL}" ]; then
         log "downloading appimagetool"
-require_cmd appimagetool
+        require_cmd wget
         wget -q -O "${APPIMAGETOOL}" \
             "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage" \
             || die "failed to download appimagetool"

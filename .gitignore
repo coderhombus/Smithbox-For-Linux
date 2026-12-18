@@ -401,3 +401,4 @@ src/Smithbox.Data/Native/linux-x64/libNavGen.so
 /build/
 # Linux port: downloaded by scripts/fetch-native-deps.sh
 src/Smithbox.Data/Native/linux-x64/vgmstream/
+/linux-x64/

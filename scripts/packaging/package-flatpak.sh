@@ -27,6 +27,7 @@ SDK_REPO="flathub"
 log "ensuring freedesktop SDK ${SDK_VERSION} is installed"
 flatpak remote-add --if-not-exists --user "${SDK_REPO}" "https://dl.flathub.org/repo/flathub.flatpakrepo" 2>/dev/null || true
 flatpak install --user --noninteractive --or-update "${SDK_REPO}" "${SDK_REF}//${SDK_VERSION}" 2>/dev/null || true
+flatpak install --user --noninteractive --or-update "${SDK_REPO}" "org.freedesktop.Platform//${SDK_VERSION}" 2>/dev/null || true
 
 # Copy the published payload into the flatpak build source dir
 PAYLOAD_SRC="${FLATPAK_DIR}/smithbox-payload"
@@ -45,13 +46,11 @@ Exec=smithbox
 Icon=${APP_ID}
 Terminal=false
 Categories=Game;Utility;
-StartupWMClass=Smithbox
 EOF
 
 # Generate icon (256x256 PNG)
 ICON_DIR="${FLATPAK_DIR}/icons/256x256/apps"
 mkdir -p "${ICON_DIR}"
-ICON_SRC="${SMITHBOX_ROOT}/src/Smithbox/icon.ico"
 if [ -f "${ICON_SRC}" ]; then
     if command -v magick >/dev/null 2>&1; then
         magick "${ICON_SRC}[0]" -resize 256x256 "${ICON_DIR}/${APP_ID}.png"

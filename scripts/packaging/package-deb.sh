@@ -17,10 +17,10 @@ install_bin_symlink
 DEB_ROOT="${STAGING_ROOT}/DEBIAN"
 mkdir -p "${DEB_ROOT}"
 INSTALLED_SIZE="$(du -sk "${PAYLOAD_ROOT}" | cut -f1)"
-DEPS="libc6, libstdc++6, libssl3 | libssl1.1, libgl1, libegl1, libx11-6, libxext6, libxrandr2, libxinerama1, libxcursor1, libxi6, libasound2 | libasound2t64"
+DEPS="libc6, libstdc++6, libgcc-s1, zlib1g, libssl3 | libssl3t64 | libssl1.1, libicu76 | libicu74 | libicu72 | libicu70 | libicu67, libvulkan1, libgl1, libegl1, libgtk-3-0 | libgtk-3-0t64, libx11-6, libxext6, libxrandr2, libxinerama1, libxcursor1, libxi6, libasound2 | libasound2t64, dbus, xdg-utils"
 cat > "${DEB_ROOT}/control" <<EOF
 Package: ${PKG_ID}
-Version: ${VERSION}
+Version: ${VERSION}-${PACKAGE_RELEASE}
 Architecture: amd64
 Maintainer: ${MAINTAINER}
 Installed-Size: ${INSTALLED_SIZE}
@@ -28,14 +28,16 @@ Depends: ${DEPS}
 Section: games
 Priority: optional
 Homepage: ${APP_URL}
+Recommends: mesa-vulkan-drivers
 Description: ${APP_DESC}
- Smithbox is a mod editor for FromSoftware games (Elden Ring, Dark Souls 3,
- Armored Core VI, etc.). This is a Linux-only build.
+ Smithbox is a mod editor for FromSoftware games (Elden Ring, Dark Souls III,
+ Sekiro, Armored Core VI, Nightreign and more). This is the native Linux
+ build from the Smithbox-For-Linux project.
 EOF
 
 OUT_DIR="${ARTIFACT_ROOT}/deb"
 mkdir -p "${OUT_DIR}"
-DEB_FILE="${OUT_DIR}/${APP_NAME}_${VERSION}_amd64.deb"
+DEB_FILE="${OUT_DIR}/${APP_NAME}_${VERSION}-${PACKAGE_RELEASE}_amd64.deb"
 
 # Fix ownership inside the staging tree so dpkg-deb is happy.
 if [ "$(id -u)" -eq 0 ]; then
