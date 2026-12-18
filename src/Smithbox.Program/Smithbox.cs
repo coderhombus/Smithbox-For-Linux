@@ -139,6 +139,8 @@ public class Smithbox
             return false;
         };
 
+        RegisterTerminationSignals();
+
         DPI.UpdateDpi(_context);
         DPI.UIScaleChanged += (_, _) =>
         {
@@ -673,6 +675,33 @@ public class Smithbox
 
     // Set when the user closes the window; see HandleCloseRequest
     private volatile bool _closeRequested;
+
+    private readonly List<PosixSignalRegistration> _signalRegistrations = new();
+    private int _terminationSignals;
+
+    /// <summary>
+    /// Linux port: SIGTERM (logout, shutdown, kill), SIGINT (Ctrl+C in a terminal) and SIGHUP (terminal closed) close
+    /// Smithbox the way closing the window does, so the shutdown saves settings and asks about unsaved changes.
+    /// Without this the embedded servers' hosts (Soapstone, MCP) take the signal and stop only themselves, leaving the
+    /// window running. A second signal while the first is pending ends the process straight away.
+    /// </summary>
+    private void RegisterTerminationSignals()
+    {
+        if (OperatingSystem.IsWindows())
+            return;
+
+        foreach (var signal in new[] { PosixSignal.SIGTERM, PosixSignal.SIGINT, PosixSignal.SIGHUP })
+        {
+            _signalRegistrations.Add(PosixSignalRegistration.Create(signal, context =>
+            {
+                if (Interlocked.Increment(ref _terminationSignals) > 1)
+                    return; // not cancelled: the runtime terminates the process
+
+                context.Cancel = true;
+                _closeRequested = true;
+            }));
+        }
+    }
 
     /// <summary>
     /// Closes the window the user asked to close, once the unsaved changes prompt allows it. Closing with nothing
