@@ -128,7 +128,8 @@ couldn't load a DLL.
 ## macOS (Apple Silicon, experimental)
 
 This fork also builds a macOS app for Apple Silicon Macs (M1 and later) from the same code. It is newer and less
-tested than the Linux build: see [MIGRATION.md](MIGRATION.md) for what has been checked.
+tested than the Linux build. On GitHub's macOS runner both the Vulkan and the OpenGL app start, draw their home screen
+and close cleanly, but nobody has used it on a real Mac yet: see [MIGRATION.md](MIGRATION.md) for what has been checked.
 
 * **Download** `Smithbox-<version>-macos-arm64.dmg` from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases)
   and drag Smithbox to Applications (a `.zip` of the same app is there too). On macOS the in-app updater tells you

@@ -85,15 +85,16 @@ none were used.
 ## macOS (Apple Silicon)
 
 Added after the Linux port. Upstream already compiles for macOS (`Release-osx`) but ships no Mac build. Nobody has
-run it on a Mac with a person at the screen: everything below was checked on GitHub's macOS runner, or by
-cross-building on Linux.
+used it on a Mac at the screen yet. Everything below was checked on GitHub's macOS 15 Apple Silicon runner (a virtual
+machine with Apple's paravirtual GPU), or by cross-building on Linux. The CI job's smoke test starts both apps from
+the packaged `.zip`, takes a screenshot after 45 s, counts the Smithbox UI's colours in it, and sends SIGTERM.
 
 | Item | Status | Notes |
 |------|--------|-------|
 | Cross-build from Linux (`make publish-macos`, `osx-arm64`) | Tested | Builds with 0 errors; the apphosts and libraries are arm64 or universal Mach-O files. |
 | Unit tests on macOS (`make test-macos`) | Tested | Pass on GitHub's macOS 15 Apple Silicon runner (CI job "macOS"). One Linux test compared path spelling, which differs on macOS's case-insensitive file system; it now checks where the file lands instead. |
 | MoltenVK v1.4.2 (Vulkan on Metal), pinned by SHA-256 | Tested | Bundled; Veldrid loads it by full path and enables `VK_KHR_portability_subset`. On the CI runner the Vulkan app drew its home screen (checked by counting the screenshot's UI colours) and closed cleanly on SIGTERM. |
-| OpenGL build on macOS (needs OpenGL 3.3 core; macOS has 4.1) | RESULT_OPENGL |
+| OpenGL build on macOS (needs OpenGL 3.3 core; macOS has 4.1) | Tested | It crashed at start: the ImGui renderer used `glGenerateTextureMipmap` (OpenGL 4.5) and `glTexStorage2D` (4.2). Now OpenGL 3.0 calls (`glTexImage2D`, `glGenerateMipmap`). On the CI runner it then drew its home screen and closed cleanly on SIGTERM; on Linux the text still renders correctly. |
 | `libveldrid-spirv.dylib` (universal, from NuGet) | Tested | Bundled; `ShaderCompilerTests` passes on the runner. |
 | `libNavGen.dylib` | Implemented | Built (universal) on the CI runner by `make native-macos`. Upstream code doesn't call it yet. |
 | `Smithbox.app`, ad-hoc signed; `.dmg` and `.zip` | Tested (in part) | Built on the CI runner. The app unpacked from the `.zip` passes `codesign --verify --deep --strict`. Gatekeeper's first-start prompt and installing from the `.dmg` haven't been tried on a real Mac. |
