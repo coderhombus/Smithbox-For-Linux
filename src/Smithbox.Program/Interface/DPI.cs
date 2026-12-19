@@ -94,10 +94,24 @@ public static class DPI
             float _ = 0f;
             var result = SdlProvider.SDL.Value.GetDisplayDPI(index, ref ddpi, ref _, ref _);
 
-            // Without a usable physical display size (e.g. under Xvfb) SDL fails or reports 0, which would make the
-            // font size 0 and crash ImGui's font atlas
-            Dpi = result == 0 && float.IsFinite(ddpi) && ddpi > 0 ? ddpi : DefaultDpi;
+            Dpi = EffectiveDpi(result, ddpi, OperatingSystem.IsMacOS());
         }
+    }
+
+    /// <summary>
+    /// The DPI the UI is scaled by, from what SDL reported for the window's display.
+    /// </summary>
+    public static float EffectiveDpi(int sdlResult, float reportedDpi, bool macOS)
+    {
+        // macOS lays windows out in points and already maps them onto the screen's pixels (two or more to a point on
+        // Retina displays). SDL reports the physical pixel density there (about 220-250 on Retina), so scaling by it
+        // would enlarge the UI a second time, by more than double
+        if (macOS)
+            return DefaultDpi;
+
+        // Without a usable physical display size (e.g. under Xvfb) SDL fails or reports 0, which would make the
+        // font size 0 and crash ImGui's font atlas
+        return sdlResult == 0 && float.IsFinite(reportedDpi) && reportedDpi > 0 ? reportedDpi : DefaultDpi;
     }
 
     public static float UIScale()

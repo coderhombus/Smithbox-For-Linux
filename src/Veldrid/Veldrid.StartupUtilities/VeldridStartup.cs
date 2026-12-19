@@ -37,8 +37,16 @@ namespace Veldrid.StartupUtilities
         public static Sdl2Window CreateWindow(ref WindowCreateInfo windowCI)
         {
             SdlProvider.InitFlags = Sdl.InitVideo;
-            WindowFlags flags = WindowFlags.Opengl | WindowFlags.Resizable | WindowFlags.AllowHighdpi |
+            WindowFlags flags = WindowFlags.Opengl | WindowFlags.Resizable |
                                 GetWindowFlags(windowCI.WindowInitialState);
+
+            // On macOS a high-DPI window gets an OpenGL drawable in Retina pixels while the window, its events and
+            // the renderers all work in points, so only part of the window would be drawn. Without the flag the
+            // drawable is in points too and macOS scales it up to the screen
+            if (!OperatingSystem.IsMacOS())
+            {
+                flags |= WindowFlags.AllowHighdpi;
+            }
             if (windowCI.WindowInitialState != WindowState.Hidden)
             {
                 flags |= WindowFlags.Shown;
