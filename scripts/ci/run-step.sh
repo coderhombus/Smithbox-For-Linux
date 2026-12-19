@@ -13,7 +13,7 @@ status=${PIPESTATUS[0]}
 if [ "$status" -ne 0 ]; then
     # Annotations are one line: GitHub turns %0A back into line breaks
     encode() { sed -e 's/%/%25/g' -e 's/\r//g' | awk '{printf "%s%%0A", $0}'; }
-    failed="$(grep -E '^\s*(Failed |error |.*: error )' "$log" | sort -u | head -n 40 | encode)"
+    failed="$(grep -E '^\s*(Failed |Failed!|Passed!|error |.*: error )' "$log" | sort -u | head -n 40 | encode)"
     tail_text="$(tail -n 60 "$log" | encode)"
     echo "::error title=${name} failed (status ${status})::${failed}--- last lines ---%0A${tail_text}"
 fi

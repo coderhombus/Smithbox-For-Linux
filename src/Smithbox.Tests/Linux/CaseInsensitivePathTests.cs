@@ -42,8 +42,14 @@ public sealed class CaseInsensitivePathTests : IDisposable
     [Fact]
     public void NewFile_LandsInTheExistingFolderOfAnotherCase()
     {
+        // Checked by where the file ends up, not by the path's spelling: on a case-insensitive file system (macOS)
+        // the path may keep the caller's case, and it is still the same folder
         var resolved = CaseInsensitivePath.Combine(_root, "PARAM/GameParam/new.txt");
-        Assert.Equal(Path.Combine(_root, "param", "gameparam", "new.txt"), resolved);
+        File.WriteAllText(resolved, "x");
+
+        Assert.Single(Directory.GetDirectories(_root));
+        Assert.Single(Directory.GetDirectories(Path.Combine(_root, "param")));
+        Assert.Contains("new.txt", Directory.GetFiles(Path.Combine(_root, "param", "gameparam")).Select(Path.GetFileName));
     }
 
     [Fact]
