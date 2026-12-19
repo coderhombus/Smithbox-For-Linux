@@ -64,7 +64,7 @@
     <PackageDownload Include="Veldrid.SPIRV" Version="[1.0.15]" />
   </ItemGroup>
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
-    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
+    <Content Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
              Condition="'$(NuGetPackageRoot)'!=''">
       <Link>libveldrid-spirv.so</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -72,7 +72,7 @@
   </ItemGroup>
   <!-- macOS port: the same package's universal (arm64 + x86_64) libveldrid-spirv.dylib -->
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='osx'">
-    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/osx/native/libveldrid-spirv.dylib"
+    <Content Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))veldrid.spirv/1.0.15/runtimes/osx/native/libveldrid-spirv.dylib"
              Condition="'$(NuGetPackageRoot)'!=''">
       <Link>libveldrid-spirv.dylib</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
