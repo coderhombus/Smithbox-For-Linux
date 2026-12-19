@@ -43,6 +43,19 @@ public static class OodleSetup
         if (OperatingSystem.IsWindows())
             return;
 
+        if (OperatingSystem.IsLinux())
+            CopyWindowsDllsForBridge(gameDirectory);
+
+        // Say so once per project load when an Oodle game can't be opened until an Oodle library is supplied
+        if (!new[] { 6, 8, 9 }.Any(Oodle.IsAvailable)
+            && Directory.EnumerateFiles(gameDirectory, "oo2core_*_win64.dll").Any())
+        {
+            Smithbox.LogWarning(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Missing", platform.Name, gameDirectory));
+        }
+    }
+
+    private static void CopyWindowsDllsForBridge(string gameDirectory)
+    {
         // Linux port: the games are Windows builds, so the game folder (e.g. under Proton) only has the Windows DLL.
         // The Smithbox Oodle bridge (liboo2corelinux64.so.6/.8, src/native/OodleBridge) runs that DLL natively; it
         // looks for it beside itself and in the per-user Oodle folder, so copy it there, as Windows copies the DLL.
@@ -63,13 +76,6 @@ public static class OodleSetup
             {
                 CopyFile(sourcePath, targetPath);
             }
-        }
-
-        // Say so once per project load when an Oodle game can't be opened until an Oodle library is supplied
-        if (!new[] { 6, 8, 9 }.Any(Oodle.IsAvailable)
-            && Directory.EnumerateFiles(gameDirectory, "oo2core_*_win64.dll").Any())
-        {
-            Smithbox.LogWarning(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Missing", platform.Name, gameDirectory));
         }
     }
 

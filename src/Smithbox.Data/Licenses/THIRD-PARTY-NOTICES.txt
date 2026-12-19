@@ -142,6 +142,15 @@ vgmstream-cli (vgmstream/, unmodified official r2168 Linux release)
                         LGPL-2.1-or-later; their sources are available from https://ffmpeg.org and
                         https://mpg123.de, and vgmstream's build scripts from https://github.com/vgmstream/vgmstream).
 
+macOS build (Smithbox-For-Linux)
+--------------------------------
+MoltenVK (libMoltenVK.dylib, unmodified official v1.4.2 release)
+                        Apache-2.0  Copyright (c) The Brenwill Workshop Ltd. and the Khronos Group
+                        https://github.com/KhronosGroup/MoltenVK. Full text: Licenses/MoltenVK/LICENSE.
+libNavGen.dylib         Built from src/native/NavGen, as libNavGen.so above.
+libveldrid-spirv.dylib  MIT    From the Veldrid.SPIRV 1.0.15 NuGet package, as libveldrid-spirv.so above.
+The macOS build ships no Oodle library and no vgmstream-cli (it uses one installed with Homebrew).
+
 
 NuGet packages
 --------------

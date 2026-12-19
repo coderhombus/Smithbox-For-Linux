@@ -401,4 +401,8 @@ src/Smithbox.Data/Native/linux-x64/libNavGen.so
 /build/
 # Linux port: downloaded by scripts/fetch-native-deps.sh
 src/Smithbox.Data/Native/linux-x64/vgmstream/
+src/Smithbox.Data/Native/osx/libMoltenVK.dylib
+src/Smithbox.Data/Native/osx/libNavGen.dylib
+src/Smithbox.Data/Native/osx/.moltenvk-version
 /linux-x64/
+/osx-arm64/

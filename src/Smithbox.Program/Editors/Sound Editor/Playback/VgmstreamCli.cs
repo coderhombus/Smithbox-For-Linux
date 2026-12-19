@@ -43,7 +43,8 @@ public static class VgmstreamCli
 
     /// <summary>
     /// Linux port: the bundled decoder, or else one installed on the system (a distribution's vgmstream package), found
-    /// on PATH. Windows only uses the bundled one, as before.
+    /// on PATH. On macOS also Homebrew's and MacPorts' folders, which an app started from Finder doesn't have on PATH.
+    /// Windows only uses the bundled one, as before.
     /// </summary>
     private static string FindExe(string name)
     {
@@ -51,7 +52,11 @@ public static class VgmstreamCli
         if (File.Exists(bundled) || OperatingSystem.IsWindows())
             return bundled;
 
-        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        var dirs = (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+        if (OperatingSystem.IsMacOS())
+            dirs = [.. dirs, "/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"];
+
+        foreach (var dir in dirs)
         {
             var candidate = Path.Combine(dir, name);
             if (File.Exists(candidate))

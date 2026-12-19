@@ -14,6 +14,10 @@ namespace StudioCore.Platforms;
 /// Windows. An installed package (/opt/smithbox), an AppImage or a Flatpak is read-only, so there the files go to a
 /// folder of the same name under the per-user data folder (~/.local/share/Smithbox/v3) instead. On Windows the program
 /// folder is always used, as upstream does.
+///
+/// macOS: inside an app bundle (Smithbox.app/Contents/MacOS) the program folder is never written, even when the user
+/// owns it, because a changed bundle no longer matches its code signature; the per-user folder
+/// (~/Library/Application Support/Smithbox/v3) is used instead.
 /// </summary>
 public static class ProgramFolder
 {
@@ -36,6 +40,9 @@ public static class ProgramFolder
 
     private static bool CheckWritable()
     {
+        if (OperatingSystem.IsMacOS() && IsInsideAppBundle(AppContext.BaseDirectory))
+            return false;
+
         try
         {
             var probe = Path.Join(AppContext.BaseDirectory, $".smithbox-write-test-{Environment.ProcessId}");
@@ -49,6 +56,19 @@ public static class ProgramFolder
         {
             return false;
         }
+    }
+
+    /// <summary>Whether <paramref name="folder"/> is the Contents/MacOS folder of a macOS app bundle</summary>
+    public static bool IsInsideAppBundle(string folder)
+    {
+        var trimmed = Path.TrimEndingDirectorySeparator(folder ?? "");
+        var contents = Path.GetDirectoryName(trimmed);
+        var bundle = Path.GetDirectoryName(contents ?? "");
+
+        return Path.GetFileName(trimmed) == "MacOS"
+            && Path.GetFileName(contents) == "Contents"
+            && bundle != null
+            && bundle.EndsWith(".app", StringComparison.OrdinalIgnoreCase);
     }
 
     // Kept for the life of the ImGui context, which only stores the pointer

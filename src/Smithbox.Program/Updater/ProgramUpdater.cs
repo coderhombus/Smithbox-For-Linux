@@ -14,10 +14,11 @@ namespace StudioCore.Application;
 
 public class ProgramUpdater
 {
-    // Linux port: Linux builds are published by the Smithbox-For-Linux fork, as a "-linux-x64.tar.gz" release asset
+    // Linux port: Linux and macOS builds are published by the Smithbox-For-Linux fork, as "-linux-x64.tar.gz" and
+    // "-macos-arm64.tar.gz" release assets (the macOS one holds Smithbox.app)
     private static readonly string Owner = OperatingSystem.IsWindows() ? "vawser" : "coderhombus";
     private static readonly string Repo = OperatingSystem.IsWindows() ? "Smithbox" : "Smithbox-For-Linux";
-    private const string LinuxAssetSuffix = "-linux-x64.tar.gz";
+    private static readonly string LinuxAssetSuffix = OperatingSystem.IsMacOS() ? "-macos-arm64.tar.gz" : "-linux-x64.tar.gz";
 
     private readonly HttpClient _httpClient;
 

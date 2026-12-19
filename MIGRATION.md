@@ -77,14 +77,14 @@ none were used.
 | AppImage | Tested | Built and run as a non-root user. |
 | pacman package | Implemented | `makepkg` isn't available here. |
 | Flatpak | Implemented | `flatpak-builder` isn't available here. |
-| GitHub Actions workflow (`linux.yml`) | Implemented | Runs on pushes to `main`, tags and pull requests, so it hasn't run on this branch yet. |
+| GitHub Actions workflow (`build.yml`) | Implemented | Runs on pushes to `main`, tags and pull requests, so it hasn't run on this branch yet. |
 | Version from `src/Version.props` (3.0.0) | Tested | Package and tarball names use it; the running app reports 3.0.0.0 over Soapstone. |
 
 ## Difference from upstream
 
 Files that differ from upstream `eba929576`:
 
-* **Build and release:** `.gitignore`, `Makefile`, `scripts/` (all), `.github/workflows/linux.yml` (upstream's
+* **Build and release:** `.gitignore`, `Makefile`, `scripts/` (all), `.github/workflows/build.yml` (upstream's
   `dotnet-desktop.yml` and `release.yml` removed), `Smithbox.Release/Smithbox.Release.csproj`,
   `src/Smithbox.Data/Smithbox.Data.csproj`, `src/Smithbox.Tests/Smithbox.Tests.csproj`.
 * **Native code:** `src/native/OodleBridge/` (new), `src/native/NavGen/` (CMake build and `_WIN32` guards),

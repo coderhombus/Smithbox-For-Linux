@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <!-- Smithbox.Program builds for x64 -->
-    <PlatformTarget>x64</PlatformTarget>
+    <!-- Smithbox.Program builds for x64. macOS port: on a Mac the tests run on the native (Apple Silicon) runtime -->
+    <PlatformTarget Condition="!$([MSBuild]::IsOSPlatform('OSX'))">x64</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
@@ -35,6 +35,13 @@
     <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
              Condition="'$(NuGetPackageRoot)'!=''">
       <Link>libveldrid-spirv.so</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/osx/native/libveldrid-spirv.dylib"
+             Condition="'$(NuGetPackageRoot)'!=''">
+      <Link>libveldrid-spirv.dylib</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

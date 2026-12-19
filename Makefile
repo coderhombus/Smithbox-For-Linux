@@ -14,16 +14,23 @@ ARTIFACT_ROOT ?= artifacts/package
 PACKAGING_DIR ?= scripts/packaging
 PACKAGE_RELEASE ?= 1
 
-VERSION := $(shell grep -oP '(?<=<Version>)\d+\.\d+\.\d+' src/Version.props | head -n1)
+# macOS port: the Apple Silicon build (cross-builds from Linux; packaging needs a Mac)
+MACOS_CONFIG ?= Release-osx
+MACOS_RID ?= osx-arm64
+MACOS_PUBLISH_DIR ?= osx-arm64
+
+VERSION := $(shell sed -n 's/.*<Version>\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' src/Version.props | head -n1)
 TARBALL := $(ARTIFACT_ROOT)/tarball/Smithbox-$(VERSION)-$(PACKAGE_RELEASE)-linux-x64.tar.gz
 
 export PUBLISH_CONFIGURATION := $(CONFIG)
 export ARTIFACT_ROOT
 export PACKAGE_RELEASE
 export PUBLISH_DIR := $(abspath $(PUBLISH_DIR))
+export MACOS_PUBLISH_DIR := $(abspath $(MACOS_PUBLISH_DIR))
 
 .PHONY: help native native-offline restore build build-debug run run-opengl publish publish-clean test clean \
-	clobber tarball package package-deb package-rpm package-pacman package-appimage package-flatpak
+	clobber tarball package package-deb package-rpm package-pacman package-appimage package-flatpak \
+	native-macos publish-macos package-macos test-macos
 
 help:
 	@printf '%s\n' \
@@ -39,6 +46,13 @@ help:
 		'  make tarball          Release tarball (what the in-app updater installs)' \
 		'  make package          All Linux packages (deb/rpm/pacman/appimage/flatpak)' \
 		'  make package-deb | package-rpm | package-pacman | package-appimage | package-flatpak' \
+		'' \
+		'macOS (Apple Silicon):' \
+		'  make native-macos     Fetch MoltenVK; on a Mac also build libNavGen.dylib' \
+		'  make publish-macos    Assemble the macOS program folder in ./osx-arm64 (works on Linux too)' \
+		'  make package-macos    Smithbox.app, .dmg and updater tarball (on a Mac: needs codesign, hdiutil)' \
+		'  make test-macos       Run the unit tests on a Mac' \
+		'' \
 		'  make clean            Clean build outputs' \
 		'  make clobber          clean + remove publish/artifacts/native build folders' \
 		'' \
@@ -100,6 +114,21 @@ tarball:
 		--exclude='oo2core_*' -czf "$(TARBALL)" "$(notdir $(PUBLISH_DIR))"
 	@echo "Built $(TARBALL)"
 
+native-macos:
+	scripts/build-native-macos.sh
+
+publish-macos: native-macos
+	rm -rf "$(MACOS_PUBLISH_DIR)"
+	$(DOTNET) build "$(RELEASE_PROJECT)" -c "$(MACOS_CONFIG)" -p:RuntimeIdentifier="$(MACOS_RID)" \
+		-p:ReleaseDir="$(MACOS_PUBLISH_DIR)/"
+	@echo "macOS program folder: $(MACOS_PUBLISH_DIR) (make package-macos turns it into Smithbox.app, on a Mac)"
+
+package-macos:
+	bash "$(PACKAGING_DIR)/package-macos.sh"
+
+test-macos:
+	$(DOTNET) test "$(TEST_PROJECT)" -c "$(MACOS_CONFIG)"
+
 clean:
 	$(DOTNET) clean "$(VULKAN_PROJECT)" -c "$(CONFIG)" || true
 	$(DOTNET) clean "$(OPENGL_PROJECT)" -c "$(CONFIG)" || true
@@ -108,7 +137,7 @@ clean:
 		-type d \( -name bin -o -name obj \) -print0 | xargs -0r rm -rf
 
 clobber: clean
-	rm -rf "$(PUBLISH_DIR)" artifacts build Smithbox.Release/Output
+	rm -rf "$(PUBLISH_DIR)" "$(MACOS_PUBLISH_DIR)" artifacts build Smithbox.Release/Output
 
 package-deb:
 	bash "$(PACKAGING_DIR)/package-deb.sh"

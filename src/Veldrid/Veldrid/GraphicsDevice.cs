@@ -1621,9 +1621,23 @@ namespace Veldrid
             CheckResult(result);
         }
 
+        /// <summary>
+        /// macOS port: the MoltenVK shipped next to the program (Smithbox.app/Contents/MacOS/libMoltenVK.dylib), by full
+        /// path. Vortice would otherwise ask dlopen for "libvulkan.dylib", then "libMoltenVK.dylib", by name, which
+        /// doesn't look in the program folder. Null elsewhere, and when it isn't shipped, so the default search is used.
+        /// </summary>
+        private static string BundledVulkanLibrary()
+        {
+            if (!RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+                return null;
+
+            var bundled = System.IO.Path.Combine(AppContext.BaseDirectory, "libMoltenVK.dylib");
+            return System.IO.File.Exists(bundled) ? bundled : null;
+        }
+
         private void CreateInstance(bool debug, VulkanDeviceOptions options)
         {
-            VkResult result = vkInitialize();
+            VkResult result = vkInitialize(BundledVulkanLibrary());
             CheckResult(result);
             if (result != VkResult.Success)
             {
@@ -2223,6 +2237,12 @@ namespace Veldrid
                 string extensionName = Util.GetString((byte*)properties[property].extensionName);
                 if (extensionName == "VK_KHR_swapchain")
                 {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                }
+                else if (extensionName == "VK_KHR_portability_subset")
+                {
+                    // macOS port: MoltenVK. The spec requires enabling it wherever a device offers it
                     extensionNames.Add((IntPtr)properties[property].extensionName);
                     requiredInstanceExtensions.Remove(extensionName);
                 }

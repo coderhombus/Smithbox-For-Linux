@@ -15,4 +15,9 @@ target_include_directories(NavGen PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/Recast/Include)
 set_target_properties(NavGen PROPERTIES CXX_VISIBILITY_PRESET hidden)
-target_link_options(NavGen PRIVATE -Wl,--no-undefined)
+if(APPLE)
+    # macOS port: libNavGen.dylib; Apple's linker spells "no undefined symbols" differently
+    target_link_options(NavGen PRIVATE -Wl,-undefined,error)
+else()
+    target_link_options(NavGen PRIVATE -Wl,--no-undefined)
+endif()

@@ -49,7 +49,7 @@
     (Native/linux-x64/vgmstream/vgmstream-cli lands in vgmstream/). The README files stay behind.
   -->
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
-    <Content Include="Native\linux-x64\**" Exclude="Native\**\README.md">
+    <Content Include="Native\linux-x64\**" Exclude="Native\**\README.md;Native\**\.*">
       <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -70,8 +70,16 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <!-- macOS port: the same package's universal (arm64 + x86_64) libveldrid-spirv.dylib -->
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='osx'">
-    <Content Include="Native\osx\**" Exclude="Native\**\README.md">
+    <Content Include="$(NuGetPackageRoot)veldrid.spirv/1.0.15/runtimes/osx/native/libveldrid-spirv.dylib"
+             Condition="'$(NuGetPackageRoot)'!=''">
+      <Link>libveldrid-spirv.dylib</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='osx'">
+    <Content Include="Native\osx\**" Exclude="Native\**\README.md;Native\**\.*">
       <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

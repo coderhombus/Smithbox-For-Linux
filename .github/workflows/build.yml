@@ -1,0 +1,208 @@
+# Smithbox-For-Linux: build, test and package the Linux and macOS releases.
+# Every push and pull request builds and tests. A tag like v3.0.0-linux.1 also publishes a GitHub release with the
+# Linux tarball (what the in-app updater installs), .deb, .rpm and AppImage, and the macOS .dmg and tarball.
+
+name: Build
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Linux
+    runs-on: ubuntu-24.04
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ rpm imagemagick
+
+      # Linux release number from a tag like v3.0.0-linux.2 (default 1)
+      - name: Release number
+        id: rel
+        run: |
+          rel=1
+          if [[ "$GITHUB_REF" == refs/tags/v*-linux.* ]]; then rel="${GITHUB_REF##*-linux.}"; fi
+          echo "number=$rel" >> "$GITHUB_OUTPUT"
+
+      - name: Native libraries
+        run: make native
+
+      - name: Test
+        run: make test
+
+      - name: Publish
+        run: make publish
+
+      - name: Packages
+        env:
+          PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
+        run: |
+          make tarball PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          make package-deb PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          make package-rpm PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          make package-appimage PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          mkdir -p dist
+          cp artifacts/package/tarball/*.tar.gz artifacts/package/deb/*.deb dist/
+          find artifacts/package/rpm -maxdepth 1 -name '*.rpm' -exec cp {} dist/ \;
+          cp artifacts/package/appimage/Smithbox-*.AppImage dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smithbox-linux-${{ github.sha }}
+          path: dist
+          retention-days: 30
+
+  macos:
+    name: macOS (Apple Silicon)
+    runs-on: macos-15
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Release number
+        id: rel
+        run: |
+          rel=1
+          if [[ "$GITHUB_REF" == refs/tags/v*-linux.* ]]; then rel="${GITHUB_REF##*-linux.}"; fi
+          echo "number=$rel" >> "$GITHUB_OUTPUT"
+
+      - name: Native libraries
+        run: make native-macos
+
+      - name: Test
+        run: make test-macos
+
+      - name: Publish
+        run: make publish-macos
+
+      - name: Package
+        env:
+          PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
+        run: |
+          make package-macos PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          mkdir -p dist
+          cp artifacts/package/macos/*.dmg artifacts/package/macos/*.tar.gz dist/
+          (cd dist && shasum -a 256 * > SHA256SUMS-macos)
+
+      # Starts each app from the updater tarball for 45 s, then asks it to close. The result is reported as an
+      # annotation; a runner without a usable GPU can make the Vulkan app stop at start, so this doesn't fail the job.
+      - name: Smoke test
+        continue-on-error: true
+        run: |
+          set +e
+          smoke="$RUNNER_TEMP/smoke"; mkdir -p "$smoke"
+          tar -xzf dist/*.tar.gz -C "$smoke"
+          app="$smoke/Smithbox/Smithbox.app"
+          if codesign --verify --deep --strict "$app"; then
+            echo "::notice title=macOS signature::The app from the updater tarball passes codesign --verify --deep --strict"
+          else
+            echo "::warning title=macOS signature::The app from the updater tarball fails codesign --verify"
+          fi
+          for exe in Smithbox.Vulkan Smithbox.OpenGL; do
+            log="$smoke/$exe.log"
+            "$app/Contents/MacOS/$exe" > "$log" 2>&1 &
+            pid=$!
+            sleep 45
+            if kill -0 "$pid" 2>/dev/null; then
+              screencapture -x "$smoke/$exe.png"
+              kill -TERM "$pid"
+              for i in $(seq 30); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+              if kill -0 "$pid" 2>/dev/null; then
+                kill -KILL "$pid"
+                echo "::warning title=$exe::Ran 45 s but didn't close within 30 s of SIGTERM"
+              else
+                wait "$pid"; rc=$?
+                echo "::notice title=$exe::Ran 45 s, then closed on SIGTERM (status $rc)"
+              fi
+            else
+              wait "$pid"; rc=$?
+              echo "::warning title=$exe::Stopped by itself within 45 s (status $rc): $(tail -c 700 "$log" | tr '\n\r' '  ')"
+            fi
+          done
+          data="$HOME/Library/Application Support/Smithbox/v3"
+          echo "::notice title=Data folder::$(ls "$data" 2>&1 | tr '\n' ' ')"
+          cp -R "$data" "$smoke/data" 2>/dev/null
+          exit 0
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Smithbox-macos-smoke-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/smoke/*.log
+            ${{ runner.temp }}/smoke/*.png
+            ${{ runner.temp }}/smoke/data
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smithbox-macos-${{ github.sha }}
+          path: dist
+          retention-days: 30
+
+  release:
+    name: GitHub release
+    needs: [build, macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Smithbox-linux-${{ github.sha }}
+          path: dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Smithbox-macos-${{ github.sha }}
+          path: dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Smithbox $GITHUB_REF_NAME" --generate-notes

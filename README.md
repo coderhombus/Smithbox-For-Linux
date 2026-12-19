@@ -186,7 +186,7 @@ make package-flatpak   # artifacts/package/flatpak (needs flatpak-builder)
 
 `make package` builds all of them. `PACKAGE_RELEASE=2 make package-deb` sets the package release number.
 
-The GitHub Actions workflow `.github/workflows/linux.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
+The GitHub Actions workflow `.github/workflows/build.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
 AppImage. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
 
 ## Platform notes
