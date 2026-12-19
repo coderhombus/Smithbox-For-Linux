@@ -51,7 +51,9 @@ none were used.
 | Copying the game's Oodle DLL, and the search folders | Tested (synthetic) | DLL beside the bridge, in the user folder, copied later, or missing (falls back cleanly). |
 | `scripts/linoodle-setup.sh` | Tested (synthetic) | `-d` with a folder, and a fake Steam library containing empty placeholder files. |
 | Soapstone discovery on Linux (`/proc/net/tcp`) | Tested | Includes the fix that maps Linux TCP state numbers. |
-| SIGTERM, SIGINT and SIGHUP close the app gracefully | Tested | No project open: exits in about 2 s. Unsaved edit: the save prompt appears, and "Save All" writes the file. |
+| SIGTERM, SIGINT and SIGHUP close the app gracefully | Tested | No project open: exits in about 2 s. Unsaved edit: the save prompt appears, and "Save All" writes the file. A signal before the main loop starts (for example during the OpenGL build's startup notice, a modal box) ends the app at once; before this fix it was never acted on. |
+| Crash logs on a read-only install | Implemented | Written to the per-user folder when the program folder isn't to be written. |
+| Package license field | Tested | The `.rpm` and pacman packages said MIT; they now say GPL-3.0-or-later, Smithbox's license (checked with `rpm -qp` on a built `.rpm`). |
 | `LinuxPlatform`: show in folder (D-Bus `FileManager1`, `xdg-open` fallback) | Implemented | No file manager in the test container. |
 | Native file dialogs (GTK, through nfd) | Tested | The OpenGL build opened the GTK folder dialog. |
 | Native message boxes (SDL) | Tested | The "Import row names?" box appeared and could be answered. |
@@ -89,13 +91,13 @@ cross-building on Linux.
 | Item | Status | Notes |
 |------|--------|-------|
 | Cross-build from Linux (`make publish-macos`, `osx-arm64`) | Tested | Builds with 0 errors; the apphosts and libraries are arm64 or universal Mach-O files. |
-| Unit tests on macOS (`make test-macos`) | RESULT_TESTS |
-| MoltenVK v1.4.2 (Vulkan on Metal), pinned by SHA-256 | Implemented | Bundled; Veldrid loads it by full path and enables `VK_KHR_portability_subset`. RESULT_VULKAN |
+| Unit tests on macOS (`make test-macos`) | Tested | Pass on GitHub's macOS 15 Apple Silicon runner (CI job "macOS"). One Linux test compared path spelling, which differs on macOS's case-insensitive file system; it now checks where the file lands instead. |
+| MoltenVK v1.4.2 (Vulkan on Metal), pinned by SHA-256 | Tested | Bundled; Veldrid loads it by full path and enables `VK_KHR_portability_subset`. On the CI runner the Vulkan app drew its home screen (checked by counting the screenshot's UI colours) and closed cleanly on SIGTERM. |
 | OpenGL build on macOS (needs OpenGL 3.3 core; macOS has 4.1) | RESULT_OPENGL |
 | `libveldrid-spirv.dylib` (universal, from NuGet) | Tested | Bundled; `ShaderCompilerTests` passes on the runner. |
-| `libNavGen.dylib` | RESULT_NAVGEN |
-| `Smithbox.app`, ad-hoc signed; `.dmg` and `.zip` | RESULT_PACKAGE |
-| Never writing into the app bundle | Tested | Unit test for the bundle check; the app keeps its data in `~/Library/Application Support/Smithbox/v3`. RESULT_DATA |
+| `libNavGen.dylib` | Implemented | Built (universal) on the CI runner by `make native-macos`. Upstream code doesn't call it yet. |
+| `Smithbox.app`, ad-hoc signed; `.dmg` and `.zip` | Tested (in part) | Built on the CI runner. The app unpacked from the `.zip` passes `codesign --verify --deep --strict`. Gatekeeper's first-start prompt and installing from the `.dmg` haven't been tried on a real Mac. |
+| Never writing into the app bundle | Tested | Unit test for the bundle check; the app keeps its data in `~/Library/Application Support/Smithbox/v3`. On the CI runner it held `Configuration`, `imgui.ini` and `Projects`. Crash logs go there too. |
 | Sound Editor (`brew install vgmstream`) | Implemented | Looks in Homebrew's and MacPorts' folders. Not tried. |
 | Oodle | Not started | The Linux bridge can't run x86-64 Windows DLLs in an arm64 process. A user-supplied `liboo2coremac64.2.9.dylib` is looked for; none was available to try. |
 | Updater | Implemented | Reports new versions and opens the release page. |

@@ -185,10 +185,12 @@ void main()
         GL.ActiveTexture(TextureUnit.Texture0);
         _fontTexture = GL.GenTexture();
         GL.BindTexture(TextureTarget.Texture2D, _fontTexture);
-        GL.TexStorage2D(TextureTarget.Texture2D, mips, SizedInternalFormat.Rgba8, (uint)width, (uint)height);
-        GL.TexSubImage2D(TextureTarget.Texture2D, 0, 0, 0, (uint)width, (uint)height, PixelFormat.Bgra,
+        // macOS port: OpenGL 3.0 calls, as the context is 3.3 core and macOS stops at 4.1. glTexStorage2D (4.2) and
+        // glGenerateTextureMipmap (4.5) aren't there, and loading the latter crashed the OpenGL build at start.
+        // The same texture: level 0 from the font atlas, the smaller levels generated (TextureMaxLevel limits them).
+        GL.TexImage2D(TextureTarget.Texture2D, 0, InternalFormat.Rgba8, (uint)width, (uint)height, 0, PixelFormat.Bgra,
             PixelType.UnsignedByte, pixels);
-        GL.GenerateTextureMipmap(_fontTexture);
+        GL.GenerateMipmap(TextureTarget.Texture2D);
         GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.Repeat);
         GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.Repeat);
         GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMaxLevel, mips - 1);
