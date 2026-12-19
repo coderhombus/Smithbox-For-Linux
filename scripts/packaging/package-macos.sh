@@ -96,16 +96,43 @@ plutil -lint "${APP}/Contents/Info.plist" >/dev/null
 
 log "Signing (identity: ${SIGN_IDENTITY})"
 # codesign treats every file in Contents/MacOS as code, and .NET keeps its .dll and data files beside the
-# executable, so every file there is signed: Mach-O files in place, the others in extended attributes. Everything
-# but the main executable first, then the bundle (which signs Smithbox.Vulkan and seals Info.plist and Resources).
-signed=0
+# executable, so every file there is signed: Mach-O files in place, the others in extended attributes.
+# - Mach-O files that already have a valid signature (the .NET runtime's, signed by Microsoft) are kept as they are.
+#   The others (the apphosts the SDK builds, NuGet and downloaded libraries without one) are signed.
+# - Every other file is signed, in batches (there are tens of thousands).
+# The main executable is left for last: signing the bundle signs it and seals Info.plist and Resources.
+MACOS_DIR="${APP}/Contents/MacOS"
+MAIN="${MACOS_DIR}/Smithbox.Vulkan"
+LISTS="${WORK}/sign-lists"
+mkdir -p "${LISTS}"
+: > "${LISTS}/macho"; : > "${LISTS}/other"
 while IFS= read -r -d '' file; do
-    [ "$file" = "${APP}/Contents/MacOS/Smithbox.Vulkan" ] && continue
-    codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "$file"
-    signed=$((signed + 1))
-done < <(find "${APP}/Contents/MacOS" -type f -print0)
-log "Signed ${signed} files"
-codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "${APP}"
+    [ "$file" = "$MAIN" ] && continue
+    case "$(file -b "$file")" in
+        *Mach-O*) printf '%s\0' "$file" >> "${LISTS}/macho" ;;
+        *)        printf '%s\0' "$file" >> "${LISTS}/other" ;;
+    esac
+done < <(find "${MACOS_DIR}" -type f \( -name '*.dylib' -o -perm -u+x \) -print0)
+find "${MACOS_DIR}" -type f ! -name '*.dylib' ! -perm -u+x -print0 >> "${LISTS}/other"
+
+kept=0; resigned=0
+while IFS= read -r -d '' file; do
+    if [ "${SIGN_IDENTITY}" = "-" ] && codesign --verify --strict "$file" 2>/dev/null; then
+        kept=$((kept + 1))
+    else
+        codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "$file" \
+            || die "codesign failed on $file"
+        resigned=$((resigned + 1))
+    fi
+done < "${LISTS}/macho"
+log "Mach-O files: ${resigned} signed, ${kept} already signed and kept"
+
+others=$(tr -cd '\0' < "${LISTS}/other" | wc -c | tr -d ' ')
+xargs -0 -n 400 codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" < "${LISTS}/other" 2> "${LISTS}/other.err" \
+    || { tail -n 20 "${LISTS}/other.err" >&2; die "codesign failed on the program's other files"; }
+log "Other files: ${others} signed"
+
+codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "${APP}" || die "codesign failed on the bundle"
 codesign --verify --deep --strict "${APP}"
 log "Signature verified"
 
