@@ -237,6 +237,14 @@ public class ShoeboxLayoutContainer
         {
             var shoeboxData = Project.VFS.FS.ReadFile(FileEntry.Path);
 
+            // A project made from part of the game's files (for example only regulation.bin) may not have the layout
+            if (shoeboxData == null)
+            {
+                Smithbox.LogWarning(this,
+                    LOC.Get("REND_Shoebox_Layout_Not_Found", FileEntry.Filename, FileEntry.Path));
+                return true;
+            }
+
             LoadLayouts(FileEntry, (Memory<byte>)shoeboxData);
             BuildTextureDictionary();
         }

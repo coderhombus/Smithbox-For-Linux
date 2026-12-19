@@ -1992,12 +1992,16 @@ public class ParamBank : IDisposable
             }
         }
 
+        // The system params are optional: the game's params (EquipParamGem and the rest) are all in regulation.bin.
+        // The system param binder is Oodle (Kraken) compressed, which can't be read where no Oodle library is
+        // available (macOS), and a project can be made with only regulation.bin. Without it the bank still loads,
+        // and saving writes regulation.bin and leaves the system params alone.
+        _systemParamsLoaded_ER = false;
+
         if (!TargetFS.FileExists(systemParamPath))
         {
-            Smithbox.LogError(this,
-                LOC.Get("PARAM_Data_Failed_to_Find_Param_Path", systemParamPath, Name));
-
-            successfulLoad = false;
+            Smithbox.LogWarning(this,
+                LOC.Get("PARAM_Data_System_Param_Missing_Optional", systemParamPath, Name));
         }
         else
         {
@@ -2006,18 +2010,22 @@ public class ParamBank : IDisposable
                 var data = TargetFS.GetFile(systemParamPath).GetData();
                 using var bnd = BND4.Read(data);
                 LoadParamFromBinder(bnd, ref _params, out _);
+                _systemParamsLoaded_ER = true;
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this,
-                    LOC.Get("PARAM_Data_Failed_to_Load_SystemParam", systemParamPath, Name), e);
-
-                successfulLoad = false;
+                Smithbox.LogWarning(this,
+                    LOC.Get("PARAM_Data_System_Param_Unreadable_Optional", systemParamPath, Name), e);
             }
         }
 
         return successfulLoad;
     }
+
+    /// <summary>
+    /// Whether Elden Ring's system params were loaded into this bank, and so are saved with it.
+    /// </summary>
+    private bool _systemParamsLoaded_ER;
 
     private bool SaveParameters_ER()
     {
@@ -2072,6 +2080,12 @@ public class ParamBank : IDisposable
         }
 
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
+
+        // System params that weren't loaded (see LoadParameters_ER) have no edits to write
+        if (!_systemParamsLoaded_ER)
+        {
+            return successfulSave;
+        }
 
         if (!sourceFs.FileExists(sysParam))
         {

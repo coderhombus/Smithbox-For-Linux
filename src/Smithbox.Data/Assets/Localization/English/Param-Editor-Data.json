@@ -77,6 +77,14 @@
       "Text": "Can't find the game param files for {0}. Save failed."
     },
     {
+      "Key": "PARAM_Data_System_Param_Missing_Optional",
+      "Text": "No system params at {0} for {1}. Loading regulation.bin only; the system params won't be edited or saved."
+    },
+    {
+      "Key": "PARAM_Data_System_Param_Unreadable_Optional",
+      "Text": "Couldn't read the system params at {0} for {1} (on macOS no Oodle library is available to decompress them). Loading regulation.bin only; the system params won't be edited or saved."
+    },
+    {
       "Key": "PARAM_Data_Failed_to_Locate_System_Param_Path",
       "Text": "Can't find the system param files for {0}. Save failed."
     },

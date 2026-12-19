@@ -281,6 +281,10 @@
       "Text": "Error loading texture:\nName: {0}\nFormat: {1}\n"
     },
     {
+      "Key": "REND_Shoebox_Layout_Not_Found",
+      "Text": "Shoebox layout {0} isn't in the project or game files ({1}); its icons won't be shown."
+    },
+    {
       "Key": "REND_Shoebox_Layout_Load_Failed",
       "Text": "Failed to load Shoebox layout: {0}"
     },
