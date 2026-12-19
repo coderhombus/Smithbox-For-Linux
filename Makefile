@@ -43,7 +43,7 @@ help:
 		'  make run-opengl       Run the OpenGL build' \
 		'  make test             Run the unit tests' \
 		'  make publish          Assemble the release folder in ./linux-x64 (with the smithbox launcher)' \
-		'  make tarball          Release tarball (what the in-app updater installs)' \
+		'  make tarball          Portable tarball of the program folder' \
 		'  make package          All Linux packages (deb/rpm/pacman/appimage/flatpak)' \
 		'  make package-deb | package-rpm | package-pacman | package-appimage | package-flatpak' \
 		'' \
@@ -106,7 +106,7 @@ publish-clean:
 test:
 	$(DOTNET) test "$(TEST_PROJECT)" -c "$(CONFIG)"
 
-# The updater looks for a "-linux-x64.tar.gz" release asset with one top-level Smithbox/ folder
+# A portable tarball of the program folder, with one top-level Smithbox/ folder
 tarball:
 	@[ -x "$(PUBLISH_DIR)/smithbox" ] || { echo "Run 'make publish' first" >&2; exit 1; }
 	mkdir -p "$(dir $(TARBALL))"

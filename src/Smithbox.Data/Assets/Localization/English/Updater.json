@@ -61,6 +61,14 @@
       "Text": "Select a folder to download and extract the latest Smithbox release into."
     },
     {
+      "Key": "UPDATER_Open_Port_Source_Action",
+      "Text": "Open Smithbox for Linux on GitHub"
+    },
+    {
+      "Key": "UPDATER_Open_Port_Source_Action_TT",
+      "Text": "The Linux and macOS builds are built from source. Upstream releases are for Windows; this opens the source repository of the Linux and macOS port, to update your copy."
+    },
+    {
       "Key": "UPDATER_Phase_Starting",
       "Text": "Starting..."
     },

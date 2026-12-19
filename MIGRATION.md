@@ -35,7 +35,7 @@ none were used.
 | ME3 profile creation | Implemented | Upstream looks for `me3` on `PATH` outside Windows. |
 | Soapstone server | Tested | A second process found the running Smithbox and called `GetServerInfo`. |
 | MCP server (`Smithbox.Mcp`) | Implemented | Built and bundled; not run. |
-| In-app updater | Tested (in part) | Unpacking and installing the real Linux tarball was tested; the download needs a fork release to exist. |
+| In-app updater | Implemented | The fork publishes no releases, so the version check follows upstream (as upstream's code does) and, on Linux and macOS, the download button opens this repository instead of installing upstream's Windows build. The tarball download and install code this fork had added was removed again. |
 | Preferences and project files | Tested | Written to `~/.local/share/Smithbox/v3` during the GUI tests. |
 
 ## Linux layer
@@ -73,13 +73,13 @@ none were used.
 | `make native` / `native-offline` | Tested | |
 | `make publish` (self-contained `linux-x64`, flat layout) | Tested | Contains every native library listed above. |
 | `smithbox` launcher (`--opengl`, `SMITHBOX_RENDERER`) | Tested | Both builds started through it. |
-| `make tarball` | Tested | 178 MB; the updater's unpacker reproduces the tree exactly. |
+| `make tarball` | Tested | 178 MB; a portable copy of the program folder. |
 | `.deb` | Tested | Installed with `apt`, and run as a non-root user under Xvfb. |
 | `.rpm` | Tested (in part) | Built; dependencies and file list checked. Not installed (no RPM-based system). |
 | AppImage | Tested | Built and run as a non-root user. |
 | pacman package | Implemented | `makepkg` isn't available here. |
 | Flatpak | Implemented | `flatpak-builder` isn't available here. |
-| GitHub Actions workflow (`build.yml`) | Tested | The Linux job (tests, tarball, `.deb`, `.rpm`, AppImage) passes on GitHub's Ubuntu 24.04 runner. It runs on pushes to `main` and `claude/**` branches, tags and pull requests. The release job only runs for a `v*` tag, so it hasn't run yet. |
+| GitHub Actions workflow (`build.yml`) | Tested | The Linux job (tests, tarball, `.deb`, `.rpm`, AppImage) passes on GitHub's Ubuntu 24.04 runner. The macOS job passes on the macOS 15 Apple Silicon runner. It runs on pushes to `main` and `claude/**` branches and on pull requests, and keeps the packages as run artifacts. It publishes no releases: those are left to the upstream project. |
 | Version from `src/Version.props` (3.0.0) | Tested | Package and tarball names use it; the running app reports 3.0.0.0 over Soapstone. |
 
 ## macOS (Apple Silicon)
@@ -101,7 +101,7 @@ the packaged `.zip`, takes a screenshot after 45 s, counts the Smithbox UI's col
 | Never writing into the app bundle | Tested | Unit test for the bundle check; the app keeps its data in `~/Library/Application Support/Smithbox/v3`. On the CI runner it held `Configuration`, `imgui.ini` and `Projects`. Crash logs go there too. |
 | Sound Editor (`brew install vgmstream`) | Implemented | Looks in Homebrew's and MacPorts' folders. Not tried. |
 | Oodle | Not started | The Linux bridge can't run x86-64 Windows DLLs in an arm64 process. A user-supplied `liboo2coremac64.2.9.dylib` is looked for; none was available to try. |
-| Updater | Implemented | Reports new versions and opens the release page. |
+| Updater | Implemented | As on Linux: upstream's version check, and the button opens this repository. |
 | Developer ID signing and notarization | Not started | Needs the maintainer's Apple Developer account; `MACOS_SIGN_IDENTITY` is the hook for it. |
 | Intel Macs (`osx-x64`) | Not started | Upstream compiles for it, but no x86-64 vgmstream for macOS is published and it hasn't been built here. |
 | Soapstone discovery | Not started | No macOS port table reader; other tools fall back to the default port. |
@@ -129,7 +129,7 @@ Files that differ from upstream `eba929576`:
 Most program changes are small and limited to Linux and macOS, so updating to a newer upstream should mostly mean importing it
 again and resolving the files above.
 
-## Licensing to check before a release
+## Licensing
 
 * `liboo2corelinux64.so.9` is proprietary Oodle 2.9 from Epic Games Tools. The old fork already shipped it, and
   upstream ships no Oodle at all. The maintainer chose to keep shipping it (2026-12-19).
@@ -145,7 +145,6 @@ These need things that weren't available here:
   AC6) and with the bundled 2.9 library (Nightreign), and the 3D views with real maps and models on a real GPU.
 * Sound playback and export through `vgmstream-cli`.
 * Show in folder on a desktop with a file manager.
-* The updater's download, once a release exists. Push a tag such as `v3.0.0-linux.1` to make one.
 * The pacman and Flatpak packages, and installing the `.rpm`.
 * The macOS app on a real Mac: the 3D view through MoltenVK, file dialogs, opening a project, Gatekeeper's first-start
   prompt, and the Sound Editor with Homebrew's vgmstream.

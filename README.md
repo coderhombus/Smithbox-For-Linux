@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coderhombus/Smithbox-For-Linux/releases"><b>Download</b></a>
+  <a href="#getting-smithbox-for-linux"><b>Get it</b></a>
   &nbsp;&bull;&nbsp;
   <a href="#building-from-source"><b>Build</b></a>
   &nbsp;&bull;&nbsp;
@@ -23,11 +23,12 @@
 
 ---
 
-This fork tracks upstream Smithbox `main` and adds what a Linux release needs: native libraries, Linux path handling,
-packages and an updater that reads this repository's releases. It runs natively, not under Wine.
+This fork tracks upstream Smithbox `main` and adds what a Linux build needs: native libraries, Linux path handling and
+packaging scripts. It runs natively, not under Wine. It is used from source: this repository publishes no releases,
+which are left to the upstream project.
 
 * **Based on:** Smithbox 3.0.0, upstream commit [`eba92957`](https://github.com/vawser/Smithbox/commit/eba929576) (2026-12-17).
-* **Version:** see `src/Version.props`. Linux packages add a release number, for example `3.0.0-1`.
+* **Version:** see `src/Version.props`. Packages you build add a package release number, for example `3.0.0-1`.
 * What changed relative to upstream, and what has and hasn't been tested, is listed in [MIGRATION.md](MIGRATION.md).
 
 ## Features
@@ -57,19 +58,40 @@ Smithbox reads the game's files directly, so you don't need to unpack the game f
 New to Smithbox? The [Guides](Guides/README.md) explain how each editor works, starting with
 [Getting Started](Guides/Getting%20Started.md). A few things work differently on Linux: see [Platform notes](#platform-notes).
 
-## Installing
+## Getting Smithbox for Linux
 
-Download one of these from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases):
+Build it from source (see [Building from source](#building-from-source) for what you need):
 
-| File | For |
-|------|-----|
-| `Smithbox-<version>-linux-x64.tar.gz` | Any distribution. Unpack it anywhere and run `./smithbox`. The in-app updater uses this file. |
-| `smithbox_<version>_amd64.deb` | Debian, Ubuntu and derivatives: `sudo apt install ./smithbox_*.deb` |
-| `smithbox-<version>.x86_64.rpm` | Fedora, openSUSE: `sudo dnf install ./smithbox-*.rpm` |
-| `Smithbox-<version>-x86_64.AppImage` | Any distribution, a single file: `chmod +x` it and run it. |
+```bash
+git clone https://github.com/coderhombus/Smithbox-For-Linux.git
+```
 
-Packages install the app to `/opt/smithbox`, a `smithbox` command in `/usr/bin`, a menu entry and an icon. You don't
-need to install .NET: it comes with Smithbox.
+```bash
+cd Smithbox-For-Linux && make publish
+```
+
+```bash
+./linux-x64/smithbox
+```
+
+`make publish` puts a self-contained program folder in `linux-x64/`: it includes .NET, so you can move or copy it
+anywhere. To install it system-wide instead, build a package for your distribution and install that:
+
+| Command | Builds | Install with |
+|---------|--------|--------------|
+| `make package-deb` | `artifacts/package/deb/smithbox_<version>_amd64.deb` | `sudo apt install ./artifacts/package/deb/smithbox_*.deb` |
+| `make package-rpm` | `artifacts/package/rpm/smithbox-<version>.x86_64.rpm` | `sudo dnf install ./artifacts/package/rpm/smithbox-*.rpm` |
+| `make package-pacman` | a pacman package (on Arch) | `sudo pacman -U` it |
+| `make package-appimage` | `artifacts/package/appimage/Smithbox-<version>-x86_64.AppImage` | `chmod +x` it and run it |
+
+Packages install the app to `/opt/smithbox`, a `smithbox` command in `/usr/bin`, a menu entry and an icon.
+
+To update, pull the latest source (`git pull`) and run `make publish` or rebuild your package. The in-app updater
+tells you when upstream Smithbox has a new version, and its button opens this repository.
+
+The GitHub Actions workflow also builds the tarball, `.deb`, `.rpm`, AppImage and the macOS app for every push; you
+can download them from a run's page under [Actions](https://github.com/coderhombus/Smithbox-For-Linux/actions) (GitHub
+sign-in needed). They are test builds, not releases.
 
 Start it with:
 
@@ -131,11 +153,13 @@ This fork also builds a macOS app for Apple Silicon Macs (M1 and later) from the
 tested than the Linux build. On GitHub's macOS runner both the Vulkan and the OpenGL app start, draw their home screen
 and close cleanly, but nobody has used it on a real Mac yet: see [MIGRATION.md](MIGRATION.md) for what has been checked.
 
-* **Download** `Smithbox-<version>-macos-arm64.dmg` from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases)
-  and drag Smithbox to Applications (a `.zip` of the same app is there too). On macOS the in-app updater tells you
-  about new versions and opens the release page, rather than installing them itself.
-* **First start:** the app is signed ad hoc, not with an Apple Developer ID, so macOS blocks it the first time. Open
-  it once, then go to System Settings → Privacy & Security and choose **Open Anyway**. Or, in Terminal:
+* **Build it** on a Mac with the .NET 10 SDK and the .NET 8 runtime installed (Microsoft's
+  installers), plus CMake: `make publish-macos && make package-macos` gives `Smithbox.app` as a `.dmg` and a `.zip` in
+  `artifacts/package/macos`. Open the `.dmg` and drag Smithbox to Applications. The macOS job of the Actions workflow
+  builds the same `.dmg` for every push.
+* **First start:** the app is signed ad hoc, not with an Apple Developer ID. An app you built yourself just opens, but
+  one downloaded (for example from the Actions page) is blocked the first time. Open it once, then go to System
+  Settings → Privacy & Security and choose **Open Anyway**. Or, in Terminal:
 
   ```bash
   xattr -dr com.apple.quarantine /Applications/Smithbox.app
@@ -222,7 +246,8 @@ make package-flatpak   # artifacts/package/flatpak (needs flatpak-builder)
 `make package` builds all of them. `PACKAGE_RELEASE=2 make package-deb` sets the package release number.
 
 The GitHub Actions workflow `.github/workflows/build.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
-AppImage on Linux, and the tests, `.dmg` and `.zip` on a macOS runner. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
+AppImage on Linux, and the tests, `.dmg` and `.zip` on a macOS runner, and keeps them as artifacts of the run. It
+publishes no releases.
 
 ## Platform notes
 
@@ -235,8 +260,8 @@ AppImage on Linux, and the tests, `.dmg` and `.zip` on a macOS runner. Pushing a
 * "Show in folder", through your file manager's D-Bus interface, or `xdg-open` on the folder.
 * The Soapstone server, which lets other tools such as DarkScript3 talk to Smithbox. (The MCP server is built for Linux
   but hasn't been tried.)
-* The in-app updater, which downloads the Linux tarball from this repository's releases. (Unpacking and installing a
-  tarball has been tested; the download itself waits for this repository's first release.)
+* The in-app updater's version check, against upstream Smithbox's releases. Its download button opens this
+  repository instead, as upstream's releases are Windows builds.
 * Closing from the window manager, `kill` or logging out: Smithbox asks to save unsaved changes, as when you close the
   window.
 * Sound playback and export, through the bundled `vgmstream-cli` (not yet tried on Linux with real game sounds).

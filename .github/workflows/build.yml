@@ -1,13 +1,11 @@
-# Smithbox-For-Linux: build, test and package the Linux and macOS releases.
-# Every push and pull request builds and tests. A tag like v3.0.0-linux.1 also publishes a GitHub release with the
-# Linux tarball (what the in-app updater installs), .deb, .rpm and AppImage, and the macOS .dmg and .zip.
+# Smithbox-For-Linux: build, test and package the Linux and macOS builds on every push and pull request.
+# The packages are kept as workflow artifacts for 30 days. This fork publishes no releases: it is used from source.
 
 name: Build
 
 on:
   push:
     branches: [main, 'claude/**']
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -44,14 +42,6 @@ jobs:
       - name: Tools
         run: sudo apt-get update && sudo apt-get install -y cmake g++ rpm imagemagick
 
-      # Linux release number from a tag like v3.0.0-linux.2 (default 1)
-      - name: Release number
-        id: rel
-        run: |
-          rel=1
-          if [[ "$GITHUB_REF" == refs/tags/v*-linux.* ]]; then rel="${GITHUB_REF##*-linux.}"; fi
-          echo "number=$rel" >> "$GITHUB_OUTPUT"
-
       - name: Native libraries
         run: scripts/ci/run-step.sh "Native libraries" make native
 
@@ -62,14 +52,12 @@ jobs:
         run: scripts/ci/run-step.sh Publish make publish
 
       - name: Packages
-        env:
-          PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
         run: |
           set -e
-          make tarball PACKAGE_RELEASE="$PACKAGE_RELEASE"
-          make package-deb PACKAGE_RELEASE="$PACKAGE_RELEASE"
-          make package-rpm PACKAGE_RELEASE="$PACKAGE_RELEASE"
-          make package-appimage PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          make tarball
+          make package-deb
+          make package-rpm
+          make package-appimage
           mkdir -p dist
           cp artifacts/package/tarball/*.tar.gz artifacts/package/deb/*.deb dist/
           find artifacts/package/rpm -maxdepth 1 -name '*.rpm' -exec cp {} dist/ \;
@@ -104,13 +92,6 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      - name: Release number
-        id: rel
-        run: |
-          rel=1
-          if [[ "$GITHUB_REF" == refs/tags/v*-linux.* ]]; then rel="${GITHUB_REF##*-linux.}"; fi
-          echo "number=$rel" >> "$GITHUB_OUTPUT"
-
       - name: Native libraries
         run: scripts/ci/run-step.sh "Native libraries" make native-macos
 
@@ -121,10 +102,8 @@ jobs:
         run: scripts/ci/run-step.sh Publish make publish-macos
 
       - name: Package
-        env:
-          PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
         run: |
-          scripts/ci/run-step.sh Package make package-macos PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          scripts/ci/run-step.sh Package make package-macos
           mkdir -p dist
           cp artifacts/package/macos/*.dmg artifacts/package/macos/*.zip dist/
           (cd dist && shasum -a 256 * > SHA256SUMS-macos)
@@ -197,26 +176,3 @@ jobs:
           name: Smithbox-macos-${{ github.sha }}
           path: dist
           retention-days: 30
-
-  release:
-    name: GitHub release
-    needs: [build, macos]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: Smithbox-linux-${{ github.sha }}
-          path: dist
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: Smithbox-macos-${{ github.sha }}
-          path: dist
-
-      - name: Create release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Smithbox $GITHUB_REF_NAME" --generate-notes
