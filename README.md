@@ -131,7 +131,8 @@ This fork also builds a macOS app for Apple Silicon Macs (M1 and later) from the
 tested than the Linux build: see [MIGRATION.md](MIGRATION.md) for what has been checked.
 
 * **Download** `Smithbox-<version>-macos-arm64.dmg` from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases)
-  and drag Smithbox to Applications. The `-macos-arm64.tar.gz` is what the in-app updater installs.
+  and drag Smithbox to Applications (a `.zip` of the same app is there too). On macOS the in-app updater tells you
+  about new versions and opens the release page, rather than installing them itself.
 * **First start:** the app is signed ad hoc, not with an Apple Developer ID, so macOS blocks it the first time. Open
   it once, then go to System Settings → Privacy & Security and choose **Open Anyway**. Or, in Terminal:
 
@@ -155,7 +156,7 @@ tested than the Linux build: see [MIGRATION.md](MIGRATION.md) for what has been 
   Soapstone discovery by other tools falls back to the default port.
 
 To build it: `make publish-macos` assembles the program folder on Linux or macOS. `make package-macos` turns it into
-the signed `.app`, `.dmg` and tarball, and needs a Mac. `make test-macos` runs the unit tests on a Mac.
+the signed `.app`, `.dmg` and `.zip`, and needs a Mac. `make test-macos` runs the unit tests on a Mac.
 `MACOS_SIGN_IDENTITY="Developer ID Application: ..." make package-macos` signs with a Developer ID instead.
 
 ## Building from source
@@ -220,7 +221,7 @@ make package-flatpak   # artifacts/package/flatpak (needs flatpak-builder)
 `make package` builds all of them. `PACKAGE_RELEASE=2 make package-deb` sets the package release number.
 
 The GitHub Actions workflow `.github/workflows/build.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
-AppImage on Linux, and the tests, `.dmg` and tarball on a macOS runner. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
+AppImage on Linux, and the tests, `.dmg` and `.zip` on a macOS runner. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
 
 ## Platform notes
 

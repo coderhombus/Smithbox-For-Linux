@@ -14,11 +14,11 @@ namespace StudioCore.Application;
 
 public class ProgramUpdater
 {
-    // Linux port: Linux and macOS builds are published by the Smithbox-For-Linux fork, as "-linux-x64.tar.gz" and
-    // "-macos-arm64.tar.gz" release assets (the macOS one holds Smithbox.app)
+    // Linux port: Linux and macOS builds are published by the Smithbox-For-Linux fork. Linux installs the
+    // "-linux-x64.tar.gz" release asset; macOS opens the release page instead (see DownloadLatestRelease).
     private static readonly string Owner = OperatingSystem.IsWindows() ? "vawser" : "coderhombus";
     private static readonly string Repo = OperatingSystem.IsWindows() ? "Smithbox" : "Smithbox-For-Linux";
-    private static readonly string LinuxAssetSuffix = OperatingSystem.IsMacOS() ? "-macos-arm64.tar.gz" : "-linux-x64.tar.gz";
+    private const string LinuxAssetSuffix = "-linux-x64.tar.gz";
 
     private readonly HttpClient _httpClient;
 
@@ -180,6 +180,14 @@ public class ProgramUpdater
 
     public void DownloadLatestRelease()
     {
+        // macOS port: Smithbox.app's signature covers every file, partly in extended attributes that an unpacked
+        // archive doesn't keep, so the app isn't installed from here: the release page offers the .dmg instead
+        if (OperatingSystem.IsMacOS())
+        {
+            StudioCore.Platforms.PlatformServices.Current.OpenUrl($"https://github.com/{Owner}/{Repo}/releases/latest");
+            return;
+        }
+
         var success = PlatformUtils.Instance.OpenFolderDialog(
             LOC.Get("DIALOG_Select_Directory"), out var path);
 

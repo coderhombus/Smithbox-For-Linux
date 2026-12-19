@@ -50,7 +50,7 @@ help:
 		'macOS (Apple Silicon):' \
 		'  make native-macos     Fetch MoltenVK; on a Mac also build libNavGen.dylib' \
 		'  make publish-macos    Assemble the macOS program folder in ./osx-arm64 (works on Linux too)' \
-		'  make package-macos    Smithbox.app, .dmg and updater tarball (on a Mac: needs codesign, hdiutil)' \
+		'  make package-macos    Smithbox.app as .dmg and .zip (on a Mac: needs codesign, hdiutil)' \
 		'  make test-macos       Run the unit tests on a Mac' \
 		'' \
 		'  make clean            Clean build outputs' \

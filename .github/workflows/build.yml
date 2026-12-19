@@ -1,6 +1,6 @@
 # Smithbox-For-Linux: build, test and package the Linux and macOS releases.
 # Every push and pull request builds and tests. A tag like v3.0.0-linux.1 also publishes a GitHub release with the
-# Linux tarball (what the in-app updater installs), .deb, .rpm and AppImage, and the macOS .dmg and tarball.
+# Linux tarball (what the in-app updater installs), .deb, .rpm and AppImage, and the macOS .dmg and .zip.
 
 name: Build
 
@@ -126,22 +126,23 @@ jobs:
         run: |
           scripts/ci/run-step.sh Package make package-macos PACKAGE_RELEASE="$PACKAGE_RELEASE"
           mkdir -p dist
-          cp artifacts/package/macos/*.dmg artifacts/package/macos/*.tar.gz dist/
+          cp artifacts/package/macos/*.dmg artifacts/package/macos/*.zip dist/
           (cd dist && shasum -a 256 * > SHA256SUMS-macos)
 
-      # Starts each app from the updater tarball for 45 s, then asks it to close. The result is reported as an
-      # annotation; a runner without a usable GPU can make the Vulkan app stop at start, so this doesn't fail the job.
+      # Unpacks the zip as a user would, checks the signature, starts each app for 45 s, then asks it to close. The
+      # result is reported as an annotation; a runner without a usable GPU can make the Vulkan app stop at start, so
+      # this doesn't fail the job.
       - name: Smoke test
         continue-on-error: true
         run: |
           set +e
           smoke="$RUNNER_TEMP/smoke"; mkdir -p "$smoke"
-          tar -xzf dist/*.tar.gz -C "$smoke"
-          app="$smoke/Smithbox/Smithbox.app"
-          if codesign --verify --deep --strict "$app"; then
-            echo "::notice title=macOS signature::The app from the updater tarball passes codesign --verify --deep --strict"
+          ditto -x -k dist/*.zip "$smoke"
+          app="$smoke/Smithbox.app"
+          if out=$(codesign --verify --deep --strict "$app" 2>&1); then
+            echo "::notice title=macOS signature::The app from the zip passes codesign --verify --deep --strict"
           else
-            echo "::warning title=macOS signature::The app from the updater tarball fails codesign --verify"
+            echo "::warning title=macOS signature::The app from the zip fails codesign --verify: $(echo "$out" | tr '\n' ' ')"
           fi
           for exe in Smithbox.Vulkan Smithbox.OpenGL; do
             log="$smoke/$exe.log"

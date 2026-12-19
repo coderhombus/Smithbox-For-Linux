@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # macOS port: builds Smithbox.app from the published osx-arm64 folder (make publish-macos), signs it ad hoc, and makes
-#   $ARTIFACT_ROOT/macos/Smithbox-<version>-<release>-macos-arm64.dmg      to install by hand
-#   $ARTIFACT_ROOT/macos/Smithbox-<version>-<release>-macos-arm64.tar.gz   what the in-app updater installs
+#   $ARTIFACT_ROOT/macos/Smithbox-<version>-<release>-macos-arm64.dmg   drag to Applications
+#   $ARTIFACT_ROOT/macos/Smithbox-<version>-<release>-macos-arm64.zip   the same app, as a zip (made with ditto, which
+#                                                                         keeps the signatures stored in file attributes)
 #
 # Runs on macOS only: it needs codesign, hdiutil, sips and iconutil. Apple Silicon refuses to run unsigned code, so
 # every executable and library is signed ad hoc ("-"), which needs no Apple account. That isn't a Developer ID
@@ -94,19 +95,23 @@ PLIST
 plutil -lint "${APP}/Contents/Info.plist" >/dev/null
 
 log "Signing (identity: ${SIGN_IDENTITY})"
-# Every Mach-O file first (inside out), then the bundle, which seals the rest as resources
+# codesign treats every file in Contents/MacOS as code, and .NET keeps its .dll and data files beside the
+# executable, so every file there is signed: Mach-O files in place, the others in extended attributes. Everything
+# but the main executable first, then the bundle (which signs Smithbox.Vulkan and seals Info.plist and Resources).
+signed=0
 while IFS= read -r -d '' file; do
-    if file -b "$file" | grep -q 'Mach-O'; then
-        codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "$file"
-    fi
+    [ "$file" = "${APP}/Contents/MacOS/Smithbox.Vulkan" ] && continue
+    codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "$file"
+    signed=$((signed + 1))
 done < <(find "${APP}/Contents/MacOS" -type f -print0)
+log "Signed ${signed} files"
 codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "${APP}"
 codesign --verify --deep --strict "${APP}"
 log "Signature verified"
 
-log "Making ${BASENAME}.tar.gz"
-# One top folder (Smithbox/), as the updater expects; no AppleDouble or extended-attribute entries
-COPYFILE_DISABLE=1 tar -C "${WORK}" --no-mac-metadata -czf "${OUT_DIR}/${BASENAME}.tar.gz" Smithbox
+log "Making ${BASENAME}.zip"
+rm -f "${OUT_DIR}/${BASENAME}.zip"
+ditto -c -k --keepParent "${APP}" "${OUT_DIR}/${BASENAME}.zip"
 
 log "Making ${BASENAME}.dmg"
 DMG_ROOT="${WORK}/dmg"
