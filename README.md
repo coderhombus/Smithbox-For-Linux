@@ -125,6 +125,39 @@ scripts/linoodle-setup.sh -d /path/to/game # or name the game folder
 Both put the DLLs in `~/.local/share/Smithbox/v3/Oodle`. Set `SMITHBOX_OODLE_DEBUG=1` to have the bridge print why it
 couldn't load a DLL.
 
+## macOS (Apple Silicon, experimental)
+
+This fork also builds a macOS app for Apple Silicon Macs (M1 and later) from the same code. It is newer and less
+tested than the Linux build: see [MIGRATION.md](MIGRATION.md) for what has been checked.
+
+* **Download** `Smithbox-<version>-macos-arm64.dmg` from [Releases](https://github.com/coderhombus/Smithbox-For-Linux/releases)
+  and drag Smithbox to Applications. The `-macos-arm64.tar.gz` is what the in-app updater installs.
+* **First start:** the app is signed ad hoc, not with an Apple Developer ID, so macOS blocks it the first time. Open
+  it once, then go to System Settings → Privacy & Security and choose **Open Anyway**. Or, in Terminal:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/Smithbox.app
+  ```
+
+* **Requirements:** macOS 14 or later. The 3D view runs on Vulkan through the bundled MoltenVK, which translates it
+  to Metal.
+* **OpenGL build:** it is in the same app. Start it from Terminal with
+  `/Applications/Smithbox.app/Contents/MacOS/Smithbox.OpenGL`.
+* **Settings and projects** are kept in `~/Library/Application Support/Smithbox/v3`. Smithbox never writes into the
+  app itself.
+* **Sound Editor:** install vgmstream with [Homebrew](https://brew.sh): `brew install vgmstream`. The official
+  vgmstream macOS build depends on Homebrew's FFmpeg, so it isn't bundled.
+* **Oodle:** the Linux bridge can't run the games' Windows DLLs on Apple Silicon, and no macOS Oodle library is
+  bundled. Elden Ring, Nightreign, Sekiro and Armored Core VI files can only be opened if you supply a native macOS
+  Oodle library (`liboo2coremac64.2.9.dylib`, for example from an Unreal Engine install) in
+  `~/Library/Application Support/Smithbox/v3/Oodle`. Dark Souls 1–3, Bloodborne and Demon's Souls don't need it.
+* The same features as on Linux are unavailable (anything that changes a running game, GPU texture encoding).
+  Soapstone discovery by other tools falls back to the default port.
+
+To build it: `make publish-macos` assembles the program folder on Linux or macOS. `make package-macos` turns it into
+the signed `.app`, `.dmg` and tarball, and needs a Mac. `make test-macos` runs the unit tests on a Mac.
+`MACOS_SIGN_IDENTITY="Developer ID Application: ..." make package-macos` signs with a Developer ID instead.
+
 ## Building from source
 
 You need the .NET 10 SDK and the .NET 8 runtime (Veldrid builds for .NET 8), plus `cmake`, `g++`, `curl` and `unzip`
@@ -187,7 +220,7 @@ make package-flatpak   # artifacts/package/flatpak (needs flatpak-builder)
 `make package` builds all of them. `PACKAGE_RELEASE=2 make package-deb` sets the package release number.
 
 The GitHub Actions workflow `.github/workflows/build.yml` runs the tests and builds the tarball, `.deb`, `.rpm` and
-AppImage. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
+AppImage on Linux, and the tests, `.dmg` and tarball on a macOS runner. Pushing a tag such as `v3.0.0-linux.1` publishes them as a release, which the in-app updater then offers.
 
 ## Platform notes
 

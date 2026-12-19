@@ -53,18 +53,19 @@ jobs:
           echo "number=$rel" >> "$GITHUB_OUTPUT"
 
       - name: Native libraries
-        run: make native
+        run: scripts/ci/run-step.sh "Native libraries" make native
 
       - name: Test
-        run: make test
+        run: scripts/ci/run-step.sh Test make test
 
       - name: Publish
-        run: make publish
+        run: scripts/ci/run-step.sh Publish make publish
 
       - name: Packages
         env:
           PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
         run: |
+          set -e
           make tarball PACKAGE_RELEASE="$PACKAGE_RELEASE"
           make package-deb PACKAGE_RELEASE="$PACKAGE_RELEASE"
           make package-rpm PACKAGE_RELEASE="$PACKAGE_RELEASE"
@@ -111,19 +112,19 @@ jobs:
           echo "number=$rel" >> "$GITHUB_OUTPUT"
 
       - name: Native libraries
-        run: make native-macos
+        run: scripts/ci/run-step.sh "Native libraries" make native-macos
 
       - name: Test
-        run: make test-macos
+        run: scripts/ci/run-step.sh Test make test-macos
 
       - name: Publish
-        run: make publish-macos
+        run: scripts/ci/run-step.sh Publish make publish-macos
 
       - name: Package
         env:
           PACKAGE_RELEASE: ${{ steps.rel.outputs.number }}
         run: |
-          make package-macos PACKAGE_RELEASE="$PACKAGE_RELEASE"
+          scripts/ci/run-step.sh Package make package-macos PACKAGE_RELEASE="$PACKAGE_RELEASE"
           mkdir -p dist
           cp artifacts/package/macos/*.dmg artifacts/package/macos/*.tar.gz dist/
           (cd dist && shasum -a 256 * > SHA256SUMS-macos)
