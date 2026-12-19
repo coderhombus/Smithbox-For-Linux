@@ -178,9 +178,9 @@ and close cleanly, but nobody has used it on a real Mac yet: see [MIGRATION.md](
   Oodle library (`liboo2coremac64.2.9.dylib`, for example from an Unreal Engine install) in
   `~/Library/Application Support/Smithbox/v3/Oodle`. Dark Souls 1–3, Bloodborne and Demon's Souls don't need it.
 * **Elden Ring params without Oodle:** every game param (EquipParamGem, EquipParamWeapon, SpEffectParam and the
-  rest) is in `regulation.bin`, which isn't Oodle compressed. A game folder holding only `regulation.bin` and the
-  game's executable (`eldenring.exe`, which Smithbox uses to recognise the folder) is enough to edit and save them
-  in the Param Editor. The system params (`param/systemparam/systemparam.parambnd.dcx`) are Oodle compressed: they
+  rest) is in `regulation.bin`, which isn't Oodle compressed. A game folder holding only `regulation.bin` is enough
+  to edit and save them in the Param Editor. Without `eldenring.exe` the project settings show a warning that the
+  folder may not be the game's; it doesn't stop anything. The system params (`param/systemparam/systemparam.parambnd.dcx`) are Oodle compressed: they
   are skipped with a warning and left unchanged. The other "Failed to find" messages at load are for files the
   Param Editor doesn't need. Item names in the param view come from `msg/<language>/item.msgbnd.dcx`, which is
   Oodle compressed too, so rows show Smithbox's own row names instead.
