@@ -150,6 +150,7 @@ jobs:
             if [ "$exe" = Smithbox.OpenGL ]; then
               # Skip the OpenGL build's "no 3D view" notice, a modal box that would cover the window
               sed -i '' 's/"Block_OpenGL_Warning": *false/"Block_OpenGL_Warning": true/' "$data/Configuration/Configuration.json"
+              echo "::notice title=OpenGL notice setting::$(grep -o '"Block_OpenGL_Warning": *[a-z]*' "$data/Configuration/Configuration.json" 2>&1)"
             fi
             log="$smoke/$exe.log"
             "$app/Contents/MacOS/$exe" > "$log" 2>&1 &
@@ -167,12 +168,17 @@ jobs:
                 wait "$pid"; rc=$?
                 echo "::notice title=$exe::Ran 45 s, then closed on SIGTERM (status $rc). Screenshot: $shot"
               fi
+              echo "::notice title=$exe output::$(tail -c 1500 "$log" | tr '\n\r' '  ')"
             else
               wait "$pid"; rc=$?
               echo "::warning title=$exe::Stopped by itself within 45 s (status $rc): $(tail -c 700 "$log" | tr '\n\r' '  ')"
             fi
           done
           echo "::notice title=Data folder::$(ls "$data" 2>&1 | tr '\n' ' ')"
+          crash=$(ls -t "$data/Crash Logs/"* 2>/dev/null | head -n 1)
+          if [ -n "$crash" ]; then
+            echo "::warning title=Crash log::$(head -c 1500 "$crash" | tr '\n\r' '  ')"
+          fi
           cp -R "$data" "$smoke/data" 2>/dev/null
           exit 0
 

@@ -20,8 +20,10 @@ public static class CrashLogFile
 
         string[] folders =
         {
-            // The executable's folder, rather than the working directory, which can still be the launching folder
-            Path.Join(AppContext.BaseDirectory, "Crash Logs"),
+            // The executable's folder, rather than the working directory, which can still be the launching folder.
+            // Linux/macOS port: the per-user folder instead where the program folder isn't to be written (a read-only
+            // install, or a macOS app bundle, whose signature a new file would break)
+            Path.Join(StudioCore.Platforms.ProgramFolder.WritableRoot, "Crash Logs"),
             Path.Join(AppDataFolder.Root, "Crash Logs")
         };
 
