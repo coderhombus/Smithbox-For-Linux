@@ -77,8 +77,31 @@ none were used.
 | AppImage | Tested | Built and run as a non-root user. |
 | pacman package | Implemented | `makepkg` isn't available here. |
 | Flatpak | Implemented | `flatpak-builder` isn't available here. |
-| GitHub Actions workflow (`build.yml`) | Implemented | Runs on pushes to `main`, tags and pull requests, so it hasn't run on this branch yet. |
+| GitHub Actions workflow (`build.yml`) | Tested | The Linux job (tests, tarball, `.deb`, `.rpm`, AppImage) passes on GitHub's Ubuntu 24.04 runner. It runs on pushes to `main` and `claude/**` branches, tags and pull requests. The release job only runs for a `v*` tag, so it hasn't run yet. |
 | Version from `src/Version.props` (3.0.0) | Tested | Package and tarball names use it; the running app reports 3.0.0.0 over Soapstone. |
+
+## macOS (Apple Silicon)
+
+Added after the Linux port. Upstream already compiles for macOS (`Release-osx`) but ships no Mac build. Nobody has
+run it on a Mac with a person at the screen: everything below was checked on GitHub's macOS runner, or by
+cross-building on Linux.
+
+| Item | Status | Notes |
+|------|--------|-------|
+| Cross-build from Linux (`make publish-macos`, `osx-arm64`) | Tested | Builds with 0 errors; the apphosts and libraries are arm64 or universal Mach-O files. |
+| Unit tests on macOS (`make test-macos`) | RESULT_TESTS |
+| MoltenVK v1.4.2 (Vulkan on Metal), pinned by SHA-256 | Implemented | Bundled; Veldrid loads it by full path and enables `VK_KHR_portability_subset`. RESULT_VULKAN |
+| OpenGL build on macOS (needs OpenGL 3.3 core; macOS has 4.1) | RESULT_OPENGL |
+| `libveldrid-spirv.dylib` (universal, from NuGet) | Tested | Bundled; `ShaderCompilerTests` passes on the runner. |
+| `libNavGen.dylib` | RESULT_NAVGEN |
+| `Smithbox.app`, ad-hoc signed; `.dmg` and `.zip` | RESULT_PACKAGE |
+| Never writing into the app bundle | Tested | Unit test for the bundle check; the app keeps its data in `~/Library/Application Support/Smithbox/v3`. RESULT_DATA |
+| Sound Editor (`brew install vgmstream`) | Implemented | Looks in Homebrew's and MacPorts' folders. Not tried. |
+| Oodle | Not started | The Linux bridge can't run x86-64 Windows DLLs in an arm64 process. A user-supplied `liboo2coremac64.2.9.dylib` is looked for; none was available to try. |
+| Updater | Implemented | Reports new versions and opens the release page. |
+| Developer ID signing and notarization | Not started | Needs the maintainer's Apple Developer account; `MACOS_SIGN_IDENTITY` is the hook for it. |
+| Intel Macs (`osx-x64`) | Not started | Upstream compiles for it, but no x86-64 vgmstream for macOS is published and it hasn't been built here. |
+| Soapstone discovery | Not started | No macOS port table reader; other tools fall back to the default port. |
 
 ## Difference from upstream
 
@@ -93,19 +116,21 @@ Files that differ from upstream `eba929576`:
   `Updater/ProgramUpdater.cs`, `Utilities/{AppDataFolder,OodleSetup}.cs`, the two ImGui renderers, `CameraClip.cs`,
   `VgmstreamCli.cs`, `TextData.cs`.
 * **Libraries:** `Andre.IO/VFS/{CaseInsensitivePath,RealVirtualFileSystem}.cs`, `SoapstoneLib/{KnownServer,SoapstoneServer}.cs`,
-  `SoulsFormats/Util/Oodle.cs`, the two Havok navmesh builders (library name), `Tracy/Tracy.cs`.
+  `SoulsFormats/Util/Oodle.cs`, the two Havok navmesh builders (library name), `Tracy/Tracy.cs`,
+  `Veldrid/GraphicsDevice.cs` (macOS: bundled MoltenVK, portability subset).
 * **Tests:** `src/Smithbox.Tests/Linux/` (new), `FmgDescriptorRegistryTests.cs`.
-* **Documentation:** `README.md`, `MIGRATION.md`, `docs/smithbox.png`, `Licenses/THIRD-PARTY-NOTICES.txt`.
+* **Documentation:** `README.md`, `MIGRATION.md`, `docs/smithbox.png`, `Licenses/THIRD-PARTY-NOTICES.txt`,
+  `Licenses/MoltenVK/` (new).
   `LINOODLE_CHANGES.md` (old fork) was removed; `src/native/OodleBridge/README.md` replaces it.
 
-Most program changes are small and limited to Linux, so updating to a newer upstream should mostly mean importing it
+Most program changes are small and limited to Linux and macOS, so updating to a newer upstream should mostly mean importing it
 again and resolving the files above.
 
 ## Licensing to check before a release
 
-* `liboo2corelinux64.so.9` is proprietary Oodle 2.9 from Epic Games Tools. The old fork already shipped it. Upstream
-  ships no Oodle at all. Decide whether you have the right to redistribute it; if not, remove it and let ER and Sekiro
-  use the bridge with the game's DLL. Nightreign would then need the user to supply the library.
+* `liboo2corelinux64.so.9` is proprietary Oodle 2.9 from Epic Games Tools. The old fork already shipped it, and
+  upstream ships no Oodle at all. The maintainer chose to keep shipping it (2026-12-19).
+* MoltenVK (macOS build) is Apache-2.0; its license is in `Licenses/MoltenVK`.
 * The vgmstream Linux build is statically linked with LGPL libraries (FFmpeg, mpg123). The notices file says so and
   points to their sources.
 
@@ -119,3 +144,5 @@ These need things that weren't available here:
 * Show in folder on a desktop with a file manager.
 * The updater's download, once a release exists. Push a tag such as `v3.0.0-linux.1` to make one.
 * The pacman and Flatpak packages, and installing the `.rpm`.
+* The macOS app on a real Mac: the 3D view through MoltenVK, file dialogs, opening a project, Gatekeeper's first-start
+  prompt, and the Sound Editor with Homebrew's vgmstream.
