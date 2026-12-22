@@ -44,6 +44,17 @@ ditto --norsrc --noextattr "${PUBLISH_DIR}" "${APP}/Contents/MacOS"
 find "${APP}/Contents/MacOS" -name 'oo2core_*' -delete
 chmod -R u+rwX,go+rX,go-w "${APP}"
 
+# Smithbox's data folders (over 21,000 files) go in Contents/Resources, with a symbolic link to each left in
+# Contents/MacOS, where Smithbox looks for them (beside the program, AppContext.BaseDirectory). codesign treats each
+# file in Contents/MacOS as code with a signature of its own, which macOS checks one by one on the first start of a
+# downloaded app. The files in Resources are covered by the bundle's single seal instead.
+for data in Assets Licenses Res; do
+    [ -d "${APP}/Contents/MacOS/${data}" ] || continue
+    mv "${APP}/Contents/MacOS/${data}" "${APP}/Contents/Resources/${data}"
+    ln -s "../Resources/${data}" "${APP}/Contents/MacOS/${data}"
+done
+log "Contents/MacOS: $(find "${APP}/Contents/MacOS" -type f | wc -l | tr -d ' ') files; Contents/Resources: $(find "${APP}/Contents/Resources" -type f | wc -l | tr -d ' ')"
+
 log "Making the icon"
 ICONSET="${WORK}/Smithbox.iconset"
 mkdir -p "${ICONSET}"
@@ -98,11 +109,12 @@ PLIST
 plutil -lint "${APP}/Contents/Info.plist" >/dev/null
 
 log "Signing (identity: ${SIGN_IDENTITY})"
-# codesign treats every file in Contents/MacOS as code, and .NET keeps its .dll and data files beside the
-# executable, so every file there is signed: Mach-O files in place, the others in extended attributes.
+# codesign treats every file in Contents/MacOS as code, and .NET keeps its .dll files beside the executable, so
+# every file there is signed: Mach-O files in place, the others in extended attributes. (The data folders are in
+# Resources by now, behind symbolic links that find doesn't follow.)
 # - Mach-O files that already have a valid signature (the .NET runtime's, signed by Microsoft) are kept as they are.
 #   The others (the apphosts the SDK builds, NuGet and downloaded libraries without one) are signed.
-# - Every other file is signed, in batches (there are tens of thousands).
+# - Every other file (the .NET .dll files, a few hundred) is signed, in batches.
 # The main executable is left for last: signing the bundle signs it and seals Info.plist and Resources.
 MACOS_DIR="${APP}/Contents/MacOS"
 MAIN="${MACOS_DIR}/Smithbox.Vulkan"
@@ -136,8 +148,9 @@ xargs -0 -n 400 codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" < "$
 log "Other files: ${others} signed"
 
 codesign --force --timestamp=none --sign "${SIGN_IDENTITY}" "${APP}" || die "codesign failed on the bundle"
+verify_start=$(date +%s)
 codesign --verify --deep --strict "${APP}"
-log "Signature verified"
+log "Signature verified in $(( $(date +%s) - verify_start )) s"
 
 log "Making ${BASENAME}.zip"
 rm -f "${OUT_DIR}/${BASENAME}.zip"

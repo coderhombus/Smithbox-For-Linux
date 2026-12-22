@@ -124,8 +124,9 @@ jobs:
           smoke="$RUNNER_TEMP/smoke"; mkdir -p "$smoke"
           ditto -x -k dist/*.zip "$smoke"
           app="$smoke/Smithbox.app"
+          verify_start=$(date +%s)
           if out=$(codesign --verify --deep --strict "$app" 2>&1); then
-            echo "::notice title=macOS signature::The app from the zip passes codesign --verify --deep --strict"
+            echo "::notice title=macOS signature::The app from the zip passes codesign --verify --deep --strict, in $(( $(date +%s) - verify_start )) s. Contents/MacOS has $(find "$app/Contents/MacOS" -type f | wc -l | tr -d ' ') files."
           else
             echo "::warning title=macOS signature::The app from the zip fails codesign --verify: $(echo "$out" | tr '\n' ' ')"
           fi
