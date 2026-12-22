@@ -100,7 +100,7 @@ the packaged `.zip`, takes a screenshot after 45 s, counts the Smithbox UI's col
 | `Smithbox.app`, ad-hoc signed; `.dmg` and `.zip` | Tested (in part) | Built on the CI runner. The app unpacked from the `.zip` passes `codesign --verify --deep --strict`. Gatekeeper's first-start prompt and installing from the `.dmg` haven't been tried on a real Mac. |
 | Never writing into the app bundle | Tested | Unit test for the bundle check; the app keeps its data in `~/Library/Application Support/Smithbox/v3`. On the CI runner it held `Configuration`, `imgui.ini` and `Projects`. Crash logs go there too. |
 | Sound Editor (`brew install vgmstream`) | Implemented | Looks in Homebrew's and MacPorts' folders. Not tried. |
-| Oodle | Not started | The Linux bridge can't run x86-64 Windows DLLs in an arm64 process. A user-supplied `liboo2coremac64.2.9.dylib` is looked for; none was available to try. |
+| Oodle | Tested with synthetic data | Reported by the maintainer: with the full Elden Ring folder, every Oodle file failed with "Could not find a supported version of oo2core" (the game has only `oo2core_6_win64.dll`, which can't run on macOS, and the message wrongly said to copy a `.dylib` from the game folder). Smithbox now builds its own `libSmithboxOodleCompat.dylib` (`src/native/OodleCompat`): the open-source ooz decoder (GPL-3.0-or-later), running on Apple Silicon through sse2neon, and a writer that stores blocks uncompressed, as Oodle does for data it can't compress. SoulsFormats loads it when no native `liboo2coremac64.2.9.dylib` is found; that is still used first. ooz decoded seek-chunk-reset streams (what the games and Smithbox use) wrongly from the third 256 KiB block on, and was fixed. Checks: against the real Oodle 2.9 Linux library on x86-64 Linux, 1260 round trips both ways (Kraken, Mermaid, Selkie, Leviathan; levels -2 to 8; with and without seek reset; 1 byte to 4 MB; synthetic data); an arm64 build under qemu decodes the committed real-Oodle vectors (272 checks); `make test-oodle-compat` and three .NET tests run in both CI jobs. Not yet tried with real game files, which Oodle 2.6 wrote, nor on a real Mac by a person. Saved Oodle files are larger than the game's. The error text on macOS now says what is wrong. |
 | Updater | Implemented | As on Linux: upstream's version check, and the button opens this repository. |
 | Developer ID signing and notarization | Not started | Needs the maintainer's Apple Developer account; `MACOS_SIGN_IDENTITY` is the hook for it. |
 | UI size on Retina displays | Fixed, not yet checked on a Retina screen | Reported by the maintainer: the UI was far too large. SDL reports a Retina screen's physical pixel density (about 220-250 dpi), and "Scale by DPI" divided it by 96 on top of macOS's own point scaling, so the UI came out 2.3-2.6 times too big. On macOS the DPI scale is now 1 (the Interface UI scale preference still applies), and the window no longer asks for a Retina-size OpenGL drawable, which the renderers, working in points, would only have partly filled. Both renderers draw at point resolution and macOS scales the result up, so text is not Retina-sharp; rendering at full pixel density would need the 3D viewports, picking and render targets converted too. Unit tests cover the DPI rule; the CI runner's virtual display is not Retina. |
@@ -115,7 +115,7 @@ Files that differ from upstream `eba929576`:
 * **Build and release:** `.gitignore`, `Makefile`, `scripts/` (all), `.github/workflows/build.yml` (upstream's
   `dotnet-desktop.yml` and `release.yml` removed), `Smithbox.Release/Smithbox.Release.csproj`,
   `src/Smithbox.Data/Smithbox.Data.csproj`, `src/Smithbox.Tests/Smithbox.Tests.csproj`.
-* **Native code:** `src/native/OodleBridge/` (new), `src/native/NavGen/` (CMake build and `_WIN32` guards),
+* **Native code:** `src/native/OodleBridge/` (new), `src/native/OodleCompat/` (new, macOS), `src/native/NavGen/` (CMake build and `_WIN32` guards),
   `src/Smithbox.Data/Native/linux-x64/` (README and `liboo2corelinux64.so.9`).
 * **Program:** `Platforms/{LinuxPlatform,Path,ProgramFolder}.cs` (new), `Platforms/PlatformServices.cs`, `Smithbox.cs`,
   `Updater/ProgramUpdater.cs`, `Utilities/{AppDataFolder,OodleSetup}.cs`, the two ImGui renderers, `CameraClip.cs`,
@@ -136,6 +136,9 @@ again and resolving the files above.
 * `liboo2corelinux64.so.9` is proprietary Oodle 2.9 from Epic Games Tools. The old fork already shipped it, and
   upstream ships no Oodle at all. The maintainer chose to keep shipping it (2026-12-19).
 * MoltenVK (macOS build) is Apache-2.0; its license is in `Licenses/MoltenVK`.
+* The macOS Oodle-compatible library contains ooz (GPL-3.0-or-later, the same licence as Smithbox; modified, see
+  `src/native/OodleCompat/README.md`) and sse2neon (MIT). Its test vectors are real Oodle 2.9 output of synthetic
+  data; they contain no Oodle code and no game data.
 * The vgmstream Linux build is statically linked with LGPL libraries (FFmpeg, mpg123). The notices file says so and
   points to their sources.
 
@@ -150,3 +153,5 @@ These need things that weren't available here:
 * The pacman and Flatpak packages, and installing the `.rpm`.
 * The macOS app on a real Mac: the 3D view through MoltenVK, file dialogs, opening a project, Gatekeeper's first-start
   prompt, and the Sound Editor with Homebrew's vgmstream.
+* The macOS Oodle-compatible library with real game files (written by Oodle 2.6), and the game loading a file saved
+  through it.

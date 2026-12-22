@@ -48,6 +48,9 @@ jobs:
       - name: Test
         run: scripts/ci/run-step.sh Test make test
 
+      - name: Oodle-compatible library
+        run: scripts/ci/run-step.sh "Oodle-compatible library" make test-oodle-compat
+
       - name: Publish
         run: scripts/ci/run-step.sh Publish make publish
 
@@ -97,6 +100,9 @@ jobs:
 
       - name: Test
         run: scripts/ci/run-step.sh Test make test-macos
+
+      - name: Oodle-compatible library
+        run: scripts/ci/run-step.sh "Oodle-compatible library" make test-oodle-compat
 
       - name: Publish
         run: scripts/ci/run-step.sh Publish make publish-macos

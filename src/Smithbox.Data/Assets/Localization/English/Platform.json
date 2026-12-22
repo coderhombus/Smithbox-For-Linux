@@ -11,6 +11,10 @@
     {
       "Key": "PLATFORM_Oodle_Missing",
       "Text": "No Oodle library for {0} was found in the game folder ({1}). Games that use Oodle won't open until one is added next to Smithbox."
+    },
+    {
+      "Key": "PLATFORM_Oodle_Compat_In_Use",
+      "Text": "Oodle: the game's Windows Oodle DLL can't run on macOS, so Smithbox reads Oodle-compressed files with its own decoder (ooz). Files you save that the game keeps Oodle-compressed are written uncompressed: the game reads them, but they are larger."
     }
   ]
 }

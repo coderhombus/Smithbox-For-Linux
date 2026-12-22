@@ -46,11 +46,18 @@ public static class OodleSetup
         if (OperatingSystem.IsLinux())
             CopyWindowsDllsForBridge(gameDirectory);
 
+        if (!Directory.EnumerateFiles(gameDirectory, "oo2core_*_win64.dll").Any())
+            return;
+
         // Say so once per project load when an Oodle game can't be opened until an Oodle library is supplied
-        if (!new[] { 6, 8, 9 }.Any(Oodle.IsAvailable)
-            && Directory.EnumerateFiles(gameDirectory, "oo2core_*_win64.dll").Any())
+        if (!new[] { 6, 8, 9 }.Any(Oodle.IsAvailable))
         {
             Smithbox.LogWarning(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Missing", platform.Name, gameDirectory));
+        }
+        // macOS port: files open through Smithbox's Oodle-compatible library, but are saved uncompressed
+        else if (Oodle.UsesCompatLibrary)
+        {
+            Smithbox.Log(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Compat_In_Use"));
         }
     }
 

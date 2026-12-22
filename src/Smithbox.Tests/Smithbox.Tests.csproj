@@ -44,6 +44,12 @@
       <Link>libveldrid-spirv.dylib</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <!-- macOS port: Smithbox's Oodle-compatible library, built by scripts/build-native-macos.sh -->
+    <Content Include="..\Smithbox.Data\Native\osx\libSmithboxOodleCompat.dylib"
+             Condition="Exists('..\Smithbox.Data\Native\osx\libSmithboxOodleCompat.dylib')">
+      <Link>libSmithboxOodleCompat.dylib</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

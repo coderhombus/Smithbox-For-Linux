@@ -404,5 +404,6 @@ src/Smithbox.Data/Native/linux-x64/vgmstream/
 src/Smithbox.Data/Native/osx/libMoltenVK.dylib
 src/Smithbox.Data/Native/osx/libNavGen.dylib
 src/Smithbox.Data/Native/osx/.moltenvk-version
+src/Smithbox.Data/Native/osx/libSmithboxOodleCompat.dylib
 /linux-x64/
 /osx-arm64/

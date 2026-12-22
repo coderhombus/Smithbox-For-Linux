@@ -149,7 +149,15 @@ MoltenVK (libMoltenVK.dylib, unmodified official v1.4.2 release)
                         https://github.com/KhronosGroup/MoltenVK. Full text: Licenses/MoltenVK/LICENSE.
 libNavGen.dylib         Built from src/native/NavGen, as libNavGen.so above.
 libveldrid-spirv.dylib  MIT    From the Veldrid.SPIRV 1.0.15 NuGet package, as libveldrid-spirv.so above.
-The macOS build ships no Oodle library and no vgmstream-cli (it uses one installed with Homebrew).
+libSmithboxOodleCompat.dylib
+                        Built from src/native/OodleCompat (Smithbox's stand-in for the Oodle library, which the
+                        games ship only for Windows). It contains:
+  ooz                   GPL-3.0-or-later  Copyright (C) 2016, Powzix. https://github.com/powzix/ooz, commit
+                        05038060aa68. Modified (see src/native/OodleCompat/README.md). Full text:
+                        Licenses/ooz/COPYING.
+  sse2neon              MIT  Copyright (c) 2015-2026 SSE2NEON Contributors. https://github.com/DLTcollab/sse2neon
+                        v1.9.1. Full text: Licenses/sse2neon/LICENSE.
+The macOS build ships no proprietary Oodle library and no vgmstream-cli (it uses one installed with Homebrew).
 
 
 NuGet packages

@@ -87,8 +87,18 @@ public class Oodle
     /// <summary>The full path of this OS's Oodle library for a version, from the first search folder that has it</summary>
     public static string FindLibrary(int version)
     {
-        var fileName = LibraryFileName(version);
+        var path = FindInSearchFolders(LibraryFileName(version));
 
+        // macOS port: no Oodle for macOS comes with the games, so a missing 2.9 library is stood in for by Smithbox's
+        // own (src/native/OodleCompat), which takes the same calls
+        if (path == null && version == 9 && OperatingSystem.IsMacOS())
+            path = FindInSearchFolders(CompatLibraryFileName);
+
+        return path;
+    }
+
+    private static string FindInSearchFolders(string fileName)
+    {
         foreach (var folder in SearchFolders)
         {
             var path = Path.Join(folder, fileName);
@@ -97,6 +107,34 @@ public class Oodle
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// macOS port: Smithbox's Oodle-compatible library (src/native/OodleCompat). It decompresses with the open-source
+    /// ooz decoder and "compresses" by storing: what it writes any Oodle reads, but uncompressed.
+    /// </summary>
+    public const string CompatLibraryFileName = "libSmithboxOodleCompat.dylib";
+
+    /// <summary>
+    /// Whether Oodle calls go to Smithbox's compatible library (see <see cref="CompatLibraryFileName"/>) rather than
+    /// to a real Oodle library: reading works, and files saved with Oodle compression are stored uncompressed.
+    /// </summary>
+    public static bool UsesCompatLibrary
+    {
+        get
+        {
+            if (!OperatingSystem.IsMacOS() || IsAvailableNative(6) || IsAvailableNative(8))
+                return false;
+
+            var path = FindLibrary(9);
+            return path != null && Path.GetFileName(path) == CompatLibraryFileName && IsLibraryUsable(path);
+        }
+    }
+
+    private static bool IsAvailableNative(int version)
+    {
+        var path = FindInSearchFolders(LibraryFileName(version));
+        return path != null && IsLibraryUsable(path);
     }
 
     /// <summary>
@@ -198,6 +236,14 @@ public class Oodle
             if (CanUseOodle9())
                 return new Oodle29();
         }
+        // macOS port: the games ship only Windows Oodle DLLs, which can't run on macOS, so the upstream advice to copy
+        // the library from the game folder can't work there
+        if (OperatingSystem.IsMacOS())
+            throw new NoOodleFoundException($"No Oodle library could be loaded. The game's oo2core_*_win64.dll can't run on macOS, "
+                + $"and Smithbox's own Oodle-compatible library ({CompatLibraryFileName}) is missing from the program folder, "
+                + $"so this Smithbox build is incomplete: rebuild it with 'make publish-macos' on a Mac. "
+                + $"A native {LibraryFileName(9)} in the program folder or in the Smithbox Oodle folder is used instead if present.");
+
         throw new NoOodleFoundException($"Could not find a supported version of oo2core. "
             + $"Oodle is not distributed with Smithbox. Load a Sekiro, Elden Ring, Armored Core VI or Nightreign project so it is copied from the game folder, "
             + $"or copy {LibraryFileName(6)}, {LibraryFileName(8)} or {LibraryFileName(9)} from one of those game folders into the Smithbox program directory");

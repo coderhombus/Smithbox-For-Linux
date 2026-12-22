@@ -5,6 +5,9 @@
 #   libMoltenVK.dylib   official MoltenVK v1.4.2 release (Apache-2.0; Vulkan on Metal), universal, pinned by SHA-256.
 #                       Fetched on any host, so a Linux machine can cross-build the macOS app.
 #   libNavGen.dylib     src/native/NavGen (navmesh generation). Built only on macOS (it needs Apple's compiler).
+#   libSmithboxOodleCompat.dylib
+#                       src/native/OodleCompat: reads Oodle-compressed game files with the open-source ooz decoder,
+#                       since the games' Oodle is Windows-only. Built only on macOS.
 #
 # libveldrid-spirv.dylib comes from NuGet during restore. vgmstream-cli isn't bundled on macOS: the official macOS
 # build links Homebrew's FFmpeg, so Smithbox uses an installed one (brew install vgmstream).
@@ -69,7 +72,22 @@ build_navgen() {
     install -m 0755 "$ROOT/build/navgen-macos/libNavGen.dylib" "$OUT/libNavGen.dylib"
 }
 
+build_oodle_compat() {
+    if [[ "$(uname -s)" != "Darwin" ]]; then
+        echo "build-native-macos: skipping the Oodle-compatible library (it can only be built on macOS)"
+        return
+    fi
+
+    echo "build-native-macos: Oodle-compatible library"
+    cmake -S "$ROOT/src/native/OodleCompat" -B "$ROOT/build/oodle-compat-macos" -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 >/dev/null
+    cmake --build "$ROOT/build/oodle-compat-macos" --parallel "$(sysctl -n hw.ncpu 2>/dev/null || echo 2)"
+    mkdir -p "$OUT"
+    install -m 0755 "$ROOT/build/oodle-compat-macos/libSmithboxOodleCompat.dylib" "$OUT/libSmithboxOodleCompat.dylib"
+}
+
 fetch_moltenvk
 build_navgen
+build_oodle_compat
 echo "build-native-macos: done"
 ls -l "$OUT"

@@ -26,6 +26,9 @@ for tool in codesign hdiutil sips iconutil ditto; do
     command -v "$tool" >/dev/null 2>&1 || die "'$tool' is required"
 done
 [ -x "${PUBLISH_DIR}/Smithbox.Vulkan" ] || die "No macOS build in ${PUBLISH_DIR}: run 'make publish-macos' first"
+# Without it no Sekiro, Elden Ring, Armored Core VI or Nightreign file can be read (the games' Oodle is Windows-only)
+[ -f "${PUBLISH_DIR}/libSmithboxOodleCompat.dylib" ] \
+    || die "libSmithboxOodleCompat.dylib is missing from ${PUBLISH_DIR}: run 'make publish-macos' on a Mac"
 
 OUT_DIR="${ARTIFACT_ROOT}/macos"
 WORK="${OUT_DIR}/work"

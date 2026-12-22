@@ -173,17 +173,19 @@ and close cleanly, but nobody has used it on a real Mac yet: see [MIGRATION.md](
   app itself.
 * **Sound Editor:** install vgmstream with [Homebrew](https://brew.sh): `brew install vgmstream`. The official
   vgmstream macOS build depends on Homebrew's FFmpeg, so it isn't bundled.
-* **Oodle:** the Linux bridge can't run the games' Windows DLLs on Apple Silicon, and no macOS Oodle library is
-  bundled. Elden Ring, Nightreign, Sekiro and Armored Core VI files can only be opened if you supply a native macOS
-  Oodle library (`liboo2coremac64.2.9.dylib`, for example from an Unreal Engine install) in
-  `~/Library/Application Support/Smithbox/v3/Oodle`. Dark Souls 1–3, Bloodborne and Demon's Souls don't need it.
-* **Elden Ring params without Oodle:** every game param (EquipParamGem, EquipParamWeapon, SpEffectParam and the
-  rest) is in `regulation.bin`, which isn't Oodle compressed. A game folder holding only `regulation.bin` is enough
-  to edit and save them in the Param Editor. Without `eldenring.exe` the project settings show a warning that the
-  folder may not be the game's; it doesn't stop anything. The system params (`param/systemparam/systemparam.parambnd.dcx`) are Oodle compressed: they
-  are skipped with a warning and left unchanged. The other "Failed to find" messages at load are for files the
-  Param Editor doesn't need. Item names in the param view come from `msg/<language>/item.msgbnd.dcx`, which is
-  Oodle compressed too, so rows show Smithbox's own row names instead.
+* **Oodle (Elden Ring, Nightreign, Sekiro, Armored Core VI):** the games ship Oodle only as a Windows DLL
+  (`oo2core_*_win64.dll`), which can't run on a Mac. Smithbox reads these games' files with its own library
+  instead (`libSmithboxOodleCompat.dylib`, built on the open-source [ooz](https://github.com/powzix/ooz) decoder;
+  see [`src/native/OodleCompat`](src/native/OodleCompat/README.md)). It can't compress, so **a file you save that
+  the game keeps Oodle-compressed is written uncompressed**. The game reads it, but it is larger, about the size of
+  its contents. A native macOS Oodle (`liboo2coremac64.2.9.dylib`) in
+  `~/Library/Application Support/Smithbox/v3/Oodle` is used instead if you have one, and then saves are compressed.
+  Dark Souls 1–3, Bloodborne and Demon's Souls don't use Oodle.
+* **Elden Ring params:** every game param (EquipParamGem, EquipParamWeapon, SpEffectParam and the rest) is in
+  `regulation.bin`, which isn't Oodle compressed and is saved compressed as usual. A game folder holding only
+  `regulation.bin` is enough to edit them. In that case the system params
+  (`param/systemparam/systemparam.parambnd.dcx`) are skipped with a warning and left unchanged, and rows show
+  Smithbox's own row names because the game's item names aren't there.
 * The same features as on Linux are unavailable (anything that changes a running game, GPU texture encoding).
   Soapstone discovery by other tools falls back to the default port.
 
@@ -358,6 +360,8 @@ If you enjoy Smithbox, feel free to support Vawser, its author, via [Ko-fi](http
 ## Credits (Linux)
 * [SrDeTs](https://github.com/SrDeTs), who started the Linux fork
 * [linoodle](https://github.com/McSimp/linoodle) by Will Donohoe, which the Oodle bridge is built on
+* [ooz](https://github.com/powzix/ooz) by Powzix, the Kraken decoder in the macOS Oodle-compatible library, and
+  [sse2neon](https://github.com/DLTcollab/sse2neon), which runs it on Apple Silicon
 
 ## Libraries
 Smithbox uses the following libraries and projects:

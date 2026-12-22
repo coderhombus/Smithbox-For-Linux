@@ -30,7 +30,7 @@ export MACOS_PUBLISH_DIR := $(abspath $(MACOS_PUBLISH_DIR))
 
 .PHONY: help native native-offline restore build build-debug run run-opengl publish publish-clean test clean \
 	clobber tarball package package-deb package-rpm package-pacman package-appimage package-flatpak \
-	native-macos publish-macos package-macos test-macos
+	native-macos publish-macos package-macos test-macos test-oodle-compat
 
 help:
 	@printf '%s\n' \
@@ -48,10 +48,11 @@ help:
 		'  make package-deb | package-rpm | package-pacman | package-appimage | package-flatpak' \
 		'' \
 		'macOS (Apple Silicon):' \
-		'  make native-macos     Fetch MoltenVK; on a Mac also build libNavGen.dylib' \
+		'  make native-macos     Fetch MoltenVK; on a Mac also build libNavGen and libSmithboxOodleCompat' \
 		'  make publish-macos    Assemble the macOS program folder in ./osx-arm64 (works on Linux too)' \
 		'  make package-macos    Smithbox.app as .dmg and .zip (on a Mac: needs codesign, hdiutil)' \
 		'  make test-macos       Run the unit tests on a Mac' \
+		'  make test-oodle-compat  Test the Oodle-compatible library (on x86-64 Linux also against real Oodle)' \
 		'' \
 		'  make clean            Clean build outputs' \
 		'  make clobber          clean + remove publish/artifacts/native build folders' \
@@ -128,6 +129,16 @@ package-macos:
 
 test-macos:
 	$(DOTNET) test "$(TEST_PROJECT)" -c "$(MACOS_CONFIG)"
+
+# The Oodle-compatible library (src/native/OodleCompat/tests/README.md): decodes the committed vectors and checks
+# the stored writer; on x86-64 Linux also cross-checks both ways against the bundled real Oodle 2.9.
+OODLE_COMPAT_BUILD := build/oodle-compat-test
+test-oodle-compat:
+	cmake -S src/native/OodleCompat -B "$(OODLE_COMPAT_BUILD)" -DCMAKE_BUILD_TYPE=Release \
+		-DSMITHBOX_OODLE_COMPAT_TESTS=ON >/dev/null
+	cmake --build "$(OODLE_COMPAT_BUILD)" --parallel
+	"$(OODLE_COMPAT_BUILD)/checkvec" src/native/OodleCompat/tests/vectors
+	scripts/ci/oodle-crosscheck.sh "$(OODLE_COMPAT_BUILD)"
 
 clean:
 	$(DOTNET) clean "$(VULKAN_PROJECT)" -c "$(CONFIG)" || true
