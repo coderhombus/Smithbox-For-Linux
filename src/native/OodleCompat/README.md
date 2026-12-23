@@ -11,13 +11,24 @@ Windows code.
 `~/Library/Application Support/Smithbox/v3/Oodle` still takes precedence.
 
 * **Reading:** uses the open-source [ooz](https://github.com/powzix/ooz) decoder, which reads Kraken, Mermaid,
-  Selkie, Leviathan, LZNA and BitKnit.
+  Selkie, Leviathan, LZNA and BitKnit, and Smithbox's own LZB16 decoder (`lzb16.cpp`). Some of the games' small files
+  are LZB16, an older LZ4-like Oodle format that ooz doesn't read (in Elden Ring, for example, some of
+  `asset/aeg/*/*.geombnd.dcx`).
 * **Writing:** doesn't compress. Each 256 KiB block is written the way Oodle itself writes data it can't
   compress: the bytes `CC 06` (uncompressed block, decoder restart, Kraken), then the raw data. Any Oodle decoder,
   and so the game, reads it, but the file is about as large as its contents.
 
 ooz isn't hardened against malicious input ("not fuzz safe", in its author's words). Smithbox only feeds it the
 files of a game folder you chose.
+
+## LZB16
+
+The format isn't published. `lzb16.cpp` was written from what the real Oodle 2.9 library (the one bundled with the
+Linux build) writes for chosen **synthetic** inputs: runs of random literals followed by a copy of a chosen length
+from a chosen distance, at the start, middle and end of a stream. The format is described at the top of
+`lzb16.cpp`. It is checked against that library by `tests/crosscheck.c` (every size and kind there, as LZB16 and as
+"None"), and `tests/vectors` holds LZB16 streams written by it. Elden Ring's files were written by Oodle 2.6. The
+start of one of them (`aeg003_304.geombnd.dcx`, supplied by the maintainer) decodes to a well-formed BND4 header.
 
 ## Sources
 
@@ -36,6 +47,8 @@ Changes to ooz, as the GPL asks:
   Its window, and with it the "first 8 bytes are stored" rule and how far back matches reach, starts at that block.
   Oodle sets the flag on every 256 KiB block when it compresses with `seekChunkReset`, which the FromSoftware games
   use and Smithbox asks for. Upstream ooz decoded such streams wrongly from the third block on.
+* `kraken.cpp`, `Kraken_ParseHeader` and `Kraken_DecodeStep`: decoder type 2 (LZB16) is accepted and decoded by
+  `lzb16.cpp`. Its 16 KiB quanta use ooz's existing quantum header parsing (`LZNA_ParseQuantumHeader`).
 * `kraken.cpp`, `Kraken_DecodeStep`: per-block checksums (Oodle's `sendQuantumCRCs`) are no longer checked.
   `Kraken_GetCrc` is an unimplemented stub in ooz that returns 0, so every block with a checksum failed to decode
   (Smithbox reported "Oodle decompression failed (result 0 ...)" for such game files). Smithbox calls Oodle with

@@ -9,6 +9,7 @@ endif()
 
 add_library(SmithboxOodleCompat SHARED
   oodle_compat.cpp
+  lzb16.cpp
   third_party/ooz/kraken.cpp
   third_party/ooz/lzna.cpp
   third_party/ooz/bitknit.cpp)

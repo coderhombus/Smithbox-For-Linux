@@ -1,7 +1,7 @@
 /*
  * Cross-check of the Smithbox Oodle-compatible library against a real Oodle library (2.9), with SYNTHETIC data only
  * (generated buffers below, no game files):
- *   1. real Oodle compresses (Kraken, Mermaid, Selkie, Leviathan; several levels) -> compat library decompresses
+ *   1. real Oodle compresses (Kraken, Mermaid, Selkie, Leviathan, LZB16, None; several levels) -> compat library decompresses
  *      (and small inputs at every level, with and without per-block checksums)
  *   2. compat library "compresses" (stored blocks) -> real Oodle decompresses
  * Usage: crosscheck <real liboo2core> <compat library>. Exits non-zero on any mismatch.
@@ -37,8 +37,9 @@ int main(int argc, char **argv) {
   if (argc != 3) { fprintf(stderr, "usage: crosscheck <real oodle> <compat>\n"); return 2; }
   struct Lib real = load(argv[1]), compat = load(argv[2]);
   const int64_t sizes[] = { 1, 7, 100, 4096, 65535, 0x3FFFF, 0x40000, 0x40001, 300000, 0x80000, 1500000, 4200000 };
-  const int compressors[] = { 8, 9, 11, 13 };           /* Kraken, Mermaid, Selkie, Leviathan */
-  const char *names[] = { "Kraken", "Mermaid", "Selkie", "Leviathan" };
+  const int compressors[] = { 8, 9, 11, 13, 4, 3 };     /* Kraken, Mermaid, Selkie, Leviathan, LZB16, None */
+  const int ncompressors = (int)(sizeof compressors / sizeof *compressors);
+  const char *names[] = { "Kraken", "Mermaid", "Selkie", "Leviathan", "LZB16", "None" };
   const int levels[] = { -2, 1, 4, 6, 8 };
   int checks = 0, failures = 0;
 
@@ -55,7 +56,7 @@ int main(int argc, char **argv) {
     for (int kind = 0; kind < 5; kind++) {
       fill(raw, n, kind);
 
-      for (int c = 0; c < 4; c++) for (int l = 0; l < 5; l++) {
+      for (int c = 0; c < ncompressors; c++) for (int l = 0; l < 5; l++) {
         int64_t clen = real.compress(compressors[c], raw, n, comp, levels[l], options, 0, 0, 0, 0);
         if (clen <= 0) { printf("real Oodle failed: %s level %d size %lld\n", names[c], levels[l], (long long)n); failures++; continue; }
         memset(out, 0xAB, n);
@@ -89,7 +90,7 @@ int main(int argc, char **argv) {
       memcpy(crcopts + 32, &crc, 4);
       for (int64_t n = 16; n <= 4096; n += 80) for (int kind = 0; kind < 6; kind++) {
         fill(raw, n, kind);
-        for (int c = 0; c < 4; c++) for (int level = -4; level <= 9; level++) {
+        for (int c = 0; c < ncompressors; c++) for (int level = -4; level <= 9; level++) {
           int64_t clen = real.compress(compressors[c], raw, n, comp, level, crcopts, 0, 0, 0, 0);
           if (clen <= 0) continue;
           memset(out, 0xAB, n);

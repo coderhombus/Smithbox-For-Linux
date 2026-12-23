@@ -41,13 +41,16 @@ int main(int argc, char **argv) {
     free(raw); free(out);
   }
 
-  // Small inputs that once failed: Leviathan on a small binder-like buffer (ooz's misaligned 64-bit copies let GCC -O3
+  // Small inputs that once failed (or, for LZB16, weren't supported): Leviathan on a small binder-like buffer (ooz's misaligned 64-bit copies let GCC -O3
   // vectorize an overlapping match copy), and streams with per-block checksums (ooz compared them with a stub)
   uint8_t crcopt[64]; memcpy(crcopt, opt, 64);
   memcpy(crcopt + 32, &one, 4);
   const struct { int comp, level, reset, kind; int64_t size; } extra[] = {
     { 13, 9, 1, 5, 1664 }, { 13, 5, 1, 5, 2528 }, { 13, 5, 2, 5, 2528 }, { 8, 9, 1, 5, 1664 },
-    { 8, 4, 2, 1, 272 }, { 8, 8, 2, 1, 30000 }, { 9, 4, 2, 5, 1664 }, { 11, 4, 2, 5, 1664 }, { 13, 8, 2, 4, 60000 } };
+    { 8, 4, 2, 1, 272 }, { 8, 8, 2, 1, 30000 }, { 9, 4, 2, 5, 1664 }, { 11, 4, 2, 5, 1664 }, { 13, 8, 2, 4, 60000  },
+    // LZB16 (compressor 4), which some of the games' small files use, and None (3): small, several quanta, two blocks
+    { 4, 4, 1, 5, 784 }, { 4, 8, 1, 5, 1664 }, { 4, 4, 1, 2, 500 }, { 4, 8, 1, 4, 4096 }, { 4, 4, 1, 1, 30000 },
+    { 4, 8, 1, 2, 0x40001 }, { 4, 4, 0, 4, 20000 }, { 3, 4, 1, 0, 100 } };
   for (size_t e = 0; e < sizeof extra / sizeof *extra; e++) {
     int64_t n = extra[e].size; uint8_t *raw = malloc(n), *out = malloc(n * 2 + 65536);
     synth_fill(raw, n, extra[e].kind);

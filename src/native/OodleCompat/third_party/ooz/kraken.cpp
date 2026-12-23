@@ -471,7 +471,8 @@ const byte *Kraken_ParseHeader(KrakenHeader *hdr, const byte *p) {
     b = p[1];
     hdr->decoder_type = b & 0x7F;
     hdr->use_checksums = !!(b >> 7);
-    if (hdr->decoder_type != 6 && hdr->decoder_type != 10 && hdr->decoder_type != 5 && hdr->decoder_type != 11 && hdr->decoder_type != 12)
+    // Smithbox: 2 is LZB16 (../../lzb16.cpp), which some of the games' small files use
+    if (hdr->decoder_type != 6 && hdr->decoder_type != 10 && hdr->decoder_type != 5 && hdr->decoder_type != 11 && hdr->decoder_type != 12 && hdr->decoder_type != 2)
       return NULL;
     return p + 2;
   }
@@ -4017,6 +4018,9 @@ void Kraken_CopyWholeMatch(byte *dst, uint32 offset, size_t length) {
     dst[i] = src[i];
 }
 
+int Lzb16_DecodeQuantum(uint8_t *dst, uint8_t *dst_end, uint8_t *window_start, const uint8_t *src,
+                        const uint8_t *src_end);
+
 bool Kraken_DecodeStep(struct KrakenDecoder *dec,
                        byte *dst_start, int offset, size_t dst_bytes_left_in,
                        const byte *src, size_t src_bytes_left) {
@@ -4122,6 +4126,12 @@ bool Kraken_DecodeStep(struct KrakenDecoder *dec,
     n = Leviathan_DecodeQuantum(dst_start + offset, dst_start + offset + dst_bytes_left, window_start,
                                 src, src + qhdr.compressed_size,
                                 dec->scratch, dec->scratch + dec->scratch_size);
+  } else if (dec->hdr.decoder_type == 2) {
+    // Smithbox: LZB16 (../../lzb16.cpp). Its 16 KiB quanta share the window of their 256 KiB block, which with the
+    // restart flag starts at that block
+    byte *lzb_window = dec->hdr.restart_decoder ? dst_start + (offset & ~0x3FFFF) : dst_start;
+    n = Lzb16_DecodeQuantum(dst_start + offset, dst_start + offset + dst_bytes_left, lzb_window,
+                            src, src + qhdr.compressed_size);
   } else {
     return false;
   }
