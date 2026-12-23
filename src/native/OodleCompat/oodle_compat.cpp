@@ -64,6 +64,9 @@ EXPORT int64_t OodleLZ_Decompress(const uint8_t *comp, int64_t compLen, uint8_t 
   // Decoded into a padded buffer: the caller's may be exactly rawLen long
   uint8_t *buffer = (uint8_t *)malloc((size_t)(rawLen + DecoderOverrun));
   if (!buffer) return 0;
+  // A fixed non-zero fill: a byte the decoder failed to write is then always wrong, never a lucky zero from fresh
+  // memory (this hid a decoder bug from the tests, whose data is mostly zeros)
+  memset(buffer, 0xA5, (size_t)(rawLen + DecoderOverrun));
   int result = Kraken_Decompress(comp, (size_t)compLen, buffer, (size_t)rawLen);
   if (result != rawLen) {
     free(buffer);

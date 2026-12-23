@@ -438,7 +438,7 @@ int Log2RoundUp(uint32 v) {
 }
 
 #define ALIGN_16(x) (((x)+15)&~15)
-#define COPY_64(d, s) {*(uint64*)(d) = *(uint64*)(s); }
+#define COPY_64(d, s) {*(uint64_u*)(d) = *(uint64_u*)(s); }
 #define COPY_64_BYTES(d, s) {                                                 \
         _mm_storeu_si128((__m128i*)d + 0, _mm_loadu_si128((__m128i*)s + 0));  \
         _mm_storeu_si128((__m128i*)d + 1, _mm_loadu_si128((__m128i*)s + 1));  \
@@ -506,7 +506,7 @@ const byte *Kraken_ParseQuantumHeader(KrakenQuantumHeader *hdr, const byte *p, b
 }
 
 const byte *LZNA_ParseWholeMatchInfo(const byte *p, uint32 *dist) {
-  uint32 v = _byteswap_ushort(*(uint16*)p);
+  uint32 v = _byteswap_ushort(*(uint16_u*)p);
 
   if (v < 0x8000) {
     uint32 x = 0, b, pos = 0;
@@ -637,13 +637,13 @@ bool Kraken_DecodeBytesCore(HuffReader *hr, HuffRevLut *lut) {
     src_end -= 4;
 
     while (dst < dst_end && src <= src_mid && src_mid <= src_end) {
-      src_bits |= *(uint32*)src << src_bitpos;
+      src_bits |= *(uint32_u*)src << src_bitpos;
       src += (31 - src_bitpos) >> 3;
 
-      src_end_bits |= _byteswap_ulong(*(uint32*)src_end) << src_end_bitpos;
+      src_end_bits |= _byteswap_ulong(*(uint32_u*)src_end) << src_end_bitpos;
       src_end -= (31 - src_end_bitpos) >> 3;
 
-      src_mid_bits |= *(uint32*)src_mid << src_mid_bitpos;
+      src_mid_bits |= *(uint32_u*)src_mid << src_mid_bitpos;
       src_mid += (31 - src_mid_bitpos) >> 3;
 
       src_bitpos |= 0x18;
@@ -706,7 +706,7 @@ bool Kraken_DecodeBytesCore(HuffReader *hr, HuffRevLut *lut) {
       if (src_mid - src == 1)
         src_bits |= *src << src_bitpos;
     } else {
-      src_bits |= *(uint16 *)src << src_bitpos;
+      src_bits |= *(uint16_u*)src << src_bitpos;
     }
     k = src_bits & 0x7FF;
     n = lut->bits2len[k];
@@ -723,9 +723,9 @@ bool Kraken_DecodeBytesCore(HuffReader *hr, HuffRevLut *lut) {
           src_mid_bits |= *src_mid << src_mid_bitpos;
         }
       } else {
-        unsigned int v = *(uint16*)(src_end - 2);
+        unsigned int v = *(uint16_u*)(src_end - 2);
         src_end_bits |= (((v >> 8) | (v << 8)) & 0xffff) << src_end_bitpos;
-        src_mid_bits |= *(uint16*)src_mid << src_mid_bitpos;
+        src_mid_bits |= *(uint16_u*)src_mid << src_mid_bitpos;
       }
       n = lut->bits2len[src_end_bits & 0x7FF];
       *dst++ = lut->bits2sym[src_end_bits & 0x7FF];
@@ -910,8 +910,8 @@ bool DecodeGolombRiceLengths(uint8 *dst, size_t size, BitReader2 *br) {
       count += 8;
     } else {
       uint32 x = kRiceCodeBits2Value[v];
-      *(uint32*)&dst[0] = count + (x & 0x0f0f0f0f);
-      *(uint32*)&dst[4] = (x >> 4) & 0x0f0f0f0f;
+      *(uint32_u*)&dst[0] = count + (x & 0x0f0f0f0f);
+      *(uint32_u*)&dst[4] = (x >> 4) & 0x0f0f0f0f;
       dst += kRiceCodeBits2Len[v];
       if (dst >= dst_end)
         break;
@@ -955,31 +955,31 @@ bool DecodeGolombRiceBits(uint8 *dst, uint size, uint bitcount, BitReader2 *br) 
   br->bitpos = bits_required & 7;
 
   // todo. handle r/w outside of range
-  uint64 bak = *(uint64*)dst_end;
+  uint64 bak = *(uint64_u*)dst_end;
 
   if (bitcount < 2) {
     assert(bitcount == 1);
     do {
       // Read the next byte
-      uint64 bits = (uint8)(_byteswap_ulong(*(uint32*)p) >> (24 - bitpos));
+      uint64 bits = (uint8)(_byteswap_ulong(*(uint32_u*)p) >> (24 - bitpos));
       p += 1;
       // Expand each bit into each byte of the uint64.
       bits = (bits | (bits << 28)) & 0xF0000000Full;
       bits = (bits | (bits << 14)) & 0x3000300030003ull;
       bits = (bits | (bits <<  7)) & 0x0101010101010101ull;
-      *(uint64*)dst = *(uint64*)dst * 2 + _byteswap_uint64(bits);
+      *(uint64_u*)dst = *(uint64_u*)dst * 2 + _byteswap_uint64(bits);
       dst += 8;
     } while (dst < dst_end);
   } else if (bitcount == 2) {
     do {
       // Read the next 2 bytes
-      uint64 bits = (uint16)(_byteswap_ulong(*(uint32*)p) >> (16 - bitpos));
+      uint64 bits = (uint16)(_byteswap_ulong(*(uint32_u*)p) >> (16 - bitpos));
       p += 2;
       // Expand each bit into each byte of the uint64.
       bits = (bits | (bits << 24)) & 0xFF000000FFull;
       bits = (bits | (bits << 12)) & 0xF000F000F000Full;
       bits = (bits | (bits << 6)) & 0x0303030303030303ull;
-      *(uint64*)dst = *(uint64*)dst * 4 + _byteswap_uint64(bits);
+      *(uint64_u*)dst = *(uint64_u*)dst * 4 + _byteswap_uint64(bits);
       dst += 8;
     } while (dst < dst_end);
 
@@ -987,17 +987,17 @@ bool DecodeGolombRiceBits(uint8 *dst, uint size, uint bitcount, BitReader2 *br) 
     assert(bitcount == 3);
     do {
       // Read the next 3 bytes
-      uint64 bits = (_byteswap_ulong(*(uint32*)p) >> (8 - bitpos)) & 0xffffff;
+      uint64 bits = (_byteswap_ulong(*(uint32_u*)p) >> (8 - bitpos)) & 0xffffff;
       p += 3;
       // Expand each bit into each byte of the uint64.
       bits = (bits | (bits << 20)) & 0xFFF00000FFFull;
       bits = (bits | (bits << 10)) & 0x3F003F003F003Full;
       bits = (bits | (bits << 5)) & 0x0707070707070707ull;
-      *(uint64*)dst = *(uint64*)dst * 8 + _byteswap_uint64(bits);
+      *(uint64_u*)dst = *(uint64_u*)dst * 8 + _byteswap_uint64(bits);
       dst += 8;
     } while (dst < dst_end);
   }
-  *(uint64*)dst_end = bak;
+  *(uint64_u*)dst_end = bak;
   return true;
 }
 
@@ -1227,7 +1227,7 @@ int Kraken_DecodeBytes_Type12(const byte *src, size_t src_size, byte *output, in
   if (type == 1) {
     if (src + 3 > src_end)
       return -1;
-    split_mid = *(uint16*)src;
+    split_mid = *(uint16_u*)src;
     src += 2;
     hr.output = output;
     hr.output_end = output + output_size;
@@ -1247,16 +1247,16 @@ int Kraken_DecodeBytes_Type12(const byte *src, size_t src_size, byte *output, in
       return -1;
 
     half_output_size = (output_size + 1) >> 1;
-    split_mid = *(uint32*)src & 0xFFFFFF;
+    split_mid = *(uint32_u*)src & 0xFFFFFF;
     src += 3;
     if (split_mid > (src_end - src))
       return -1;
     src_mid = src + split_mid;
-    split_left = *(uint16*)src;
+    split_left = *(uint16_u*)src;
     src += 2;
     if (src_mid - src < split_left + 2 || src_end - src_mid < 3)
       return -1;
-    split_right = *(uint16*)src_mid;
+    split_right = *(uint16_u*)src_mid;
     if (src_end - (src_mid + 2) < split_right + 2)
       return -1;
 
@@ -1359,7 +1359,7 @@ int Kraken_DecodeMultiArray(const uint8 *src, const uint8 *src_end,
   if (src_end - src < 3)
     return -1;
   
-  int Q = *(uint16*)src;
+  int Q = *(uint16_u*)src;
   src += 2;
 
   int out_size;
@@ -1440,10 +1440,10 @@ int Kraken_DecodeMultiArray(const uint8 *src, const uint8 *src_end,
 
   int i;
   for (i = 0; i + 2 <= num_lens; i += 2) {
-    bits_f |= _byteswap_ulong(*(uint32*)f) >> (24 - bitpos_f);
+    bits_f |= _byteswap_ulong(*(uint32_u*)f) >> (24 - bitpos_f);
     f += (bitpos_f + 7) >> 3;
 
-    bits_b |= ((uint32*)b)[-1] >> (24 - bitpos_b);
+    bits_b |= ((uint32_u*)b)[-1] >> (24 - bitpos_b);
     b -= (bitpos_b + 7) >> 3;
 
     int numbits_f = interval_lenlog2[i + 0];
@@ -1467,7 +1467,7 @@ int Kraken_DecodeMultiArray(const uint8 *src, const uint8 *src_end,
 
   // read final one since above loop reads 2
   if (i < num_lens) {
-    bits_f |= _byteswap_ulong(*(uint32*)f) >> (24 - bitpos_f);
+    bits_f |= _byteswap_ulong(*(uint32_u*)f) >> (24 - bitpos_f);
     int numbits_f = interval_lenlog2[i];
     bits_f = _rotl(bits_f | 1, numbits_f);
     int value_f = bits_f & bitmasks[numbits_f];
@@ -1593,7 +1593,7 @@ int Krak_DecodeRLE(const byte *src, size_t src_size, byte *dst, int dst_size, ui
       memset(dst, rle_byte, bytes_to_rle);
       dst += bytes_to_rle;
     } else if (cmd >= 0x10) {
-      uint32 data = *(uint16*)(cmd_ptr_end - 2) - 4096;
+      uint32 data = *(uint16_u*)(cmd_ptr_end - 2) - 4096;
       cmd_ptr_end -= 2;
       uint32 bytes_to_copy = data & 0x3F;
       uint32 bytes_to_rle = data >> 6;
@@ -1608,14 +1608,14 @@ int Krak_DecodeRLE(const byte *src, size_t src_size, byte *dst, int dst_size, ui
       rle_byte = *cmd_ptr++;
       cmd_ptr_end--;
     } else if (cmd >= 9) {
-      uint32 bytes_to_rle = (*(uint16*)(cmd_ptr_end - 2) - 0x8ff) * 128;
+      uint32 bytes_to_rle = (*(uint16_u*)(cmd_ptr_end - 2) - 0x8ff) * 128;
       cmd_ptr_end -= 2;
       if (dst_end - dst < bytes_to_rle)
         return -1;
       memset(dst, rle_byte, bytes_to_rle);
       dst += bytes_to_rle;
     } else {
-      uint32 bytes_to_copy = (*(uint16*)(cmd_ptr_end - 2) - 511) * 64;
+      uint32 bytes_to_copy = (*(uint16_u*)(cmd_ptr_end - 2) - 511) * 64;
       cmd_ptr_end -= 2;
       if (cmd_ptr_end - cmd_ptr < bytes_to_copy || dst_end - dst < bytes_to_copy)
         return -1;
@@ -1914,7 +1914,7 @@ bool Tans_Decode(TansDecoderParams *params) {
     return false;
 
 #define TANS_FORWARD_BITS()                     \
-    bits_f |= *(uint32 *)ptr_f << bitpos_f;     \
+    bits_f |= *(uint32_u*)ptr_f << bitpos_f;     \
     ptr_f += (31 - bitpos_f) >> 3;              \
     bitpos_f |= 24;
 
@@ -1928,7 +1928,7 @@ bool Tans_Decode(TansDecoderParams *params) {
       break;
 
 #define TANS_BACKWARD_BITS()                    \
-    bits_b |= _byteswap_ulong(((uint32 *)ptr_b)[-1]) << bitpos_b;     \
+    bits_b |= _byteswap_ulong(((uint32_u*)ptr_b)[-1]) << bitpos_b;     \
     ptr_b -= (31 - bitpos_b) >> 3;              \
     bitpos_b |= 24;
 
@@ -2019,9 +2019,9 @@ int Krak_DecodeTans(const byte *src, size_t src_size, byte *dst, int dst_size, u
 
   // Read out the initial state
   uint32 L_mask = (1 << L_bits) - 1;
-  uint32 bits_f = *(uint32*)src;
+  uint32 bits_f = *(uint32_u*)src;
   src += 4;
-  uint32 bits_b = _byteswap_ulong(*(uint32*)(src_end - 4));
+  uint32 bits_b = _byteswap_ulong(*(uint32_u*)(src_end - 4));
   src_end -= 4;
   uint32 bitpos_f = 32, bitpos_b = 32;
 
@@ -2038,7 +2038,7 @@ int Krak_DecodeTans(const byte *src, size_t src_size, byte *dst, int dst_size, u
   bits_b >>= L_bits, bitpos_b -= L_bits;
 
   // Refill more bits
-  bits_f |= *(uint32 *)src << bitpos_f;
+  bits_f |= *(uint32_u*)src << bitpos_f;
   src += (31 - bitpos_f) >> 3;
   bitpos_f |= 24;
 
@@ -2892,7 +2892,7 @@ struct LeviathanModeRaw {
   finline LeviathanModeRaw(LeviathanLzTable *lzt, uint8 *dst_start) : lit_stream(lzt->lit_stream[0]) {
   }
   
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 litlen = (cmd >> 3) & 3;
     // use cmov
     uint32 len_stream_value = *len_stream & 0xffffff;
@@ -2919,7 +2919,7 @@ struct LeviathanModeRaw {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     if (final_len >= 64) {
       do {
         COPY_64_BYTES(dst, lit_stream);
@@ -2946,7 +2946,7 @@ struct LeviathanModeSub {
   finline LeviathanModeSub(LeviathanLzTable *lzt, uint8 *dst_start) : lit_stream(lzt->lit_stream[0]) {
   }
 
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 litlen = (cmd >> 3) & 3;
     // use cmov
     uint32 len_stream_value = *len_stream & 0xffffff;
@@ -2973,7 +2973,7 @@ struct LeviathanModeSub {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     if (final_len >= 8) {
       do {
         COPY_64_ADD(dst, lit_stream, &dst[last_offset]);
@@ -2996,7 +2996,7 @@ struct LeviathanModeLamSub {
       lam_lit_stream(lzt->lit_stream[1]) {
   }
 
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 lit_cmd = cmd & 0x18;
     if (!lit_cmd)
       return true;
@@ -3033,7 +3033,7 @@ struct LeviathanModeLamSub {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     dst[0] = *lam_lit_stream++ + dst[last_offset], dst++;
     final_len -= 1;
 
@@ -3059,7 +3059,7 @@ struct LeviathanModeSubAnd3 {
     for (size_t i = 0; i != NUM; i++)
       lit_stream[i] = lzt->lit_stream[(-(intptr_t)dst_start + i) & MASK];
   }
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 lit_cmd = cmd & 0x18;
 
     if (lit_cmd == 0x18) {
@@ -3081,7 +3081,7 @@ struct LeviathanModeSubAnd3 {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     if (final_len > 0) {
       do {
         *dst = *lit_stream[(uintptr_t)dst & MASK]++ + dst[last_offset];
@@ -3098,7 +3098,7 @@ struct LeviathanModeSubAndF {
     for(size_t i = 0; i != NUM; i++)
       lit_stream[i] = lzt->lit_stream[(-(intptr_t)dst_start + i) & MASK];
   }
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 lit_cmd = cmd & 0x18;
 
     if (lit_cmd == 0x18) {
@@ -3120,7 +3120,7 @@ struct LeviathanModeSubAndF {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     if (final_len > 0) {
       do {
         *dst = *lit_stream[(uintptr_t)dst & MASK]++ + dst[last_offset];
@@ -3141,7 +3141,7 @@ struct LeviathanModeO1 {
     }
   }
 
-  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, size_t last_offset) {
+  finline bool CopyLiterals(uint32 cmd, uint8 *&dst, const int *&len_stream, uint8 *match_zone_end, intptr_t last_offset) {
     uint32 lit_cmd = cmd & 0x18;
 
     if (lit_cmd == 0x18) {
@@ -3169,7 +3169,7 @@ struct LeviathanModeO1 {
     return true;
   }
 
-  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, size_t last_offset) {
+  finline void CopyFinalLiterals(uint32 final_len, uint8 *&dst, intptr_t last_offset) {
     uint context = dst[-1];
     while (final_len) {
       size_t slot = context >> 4;
@@ -3197,7 +3197,7 @@ bool Leviathan_ProcessLz(LeviathanLzTable *lzt, uint8 *dst,
   recent_offs[8] = recent_offs[9] = recent_offs[10] = recent_offs[11] = -8;
   recent_offs[12] = recent_offs[13] = recent_offs[14] = -8;
 
-  size_t offset = -8;
+  intptr_t offset = -8; // Smithbox: was size_t (see README: Leviathan offsets)
 
   Mode mode(lzt, dst_start);
 
@@ -3473,7 +3473,7 @@ bool Mermaid_ReadLzTable(int mode,
   } else {
     if (src_end - src < 2)
       return false;
-    lz->cmd_stream_2_offs = *(uint16*)src;
+    lz->cmd_stream_2_offs = *(uint16_u*)src;
     src += 2;
     if (lz->cmd_stream_2_offs > lz->cmd_stream_2_offs_end)
       return false;
@@ -3482,7 +3482,7 @@ bool Mermaid_ReadLzTable(int mode,
   if (src_end - src < 2)
     return false;
 
-  int off16_count = *(uint16*)src;
+  int off16_count = *(uint16_u*)src;
   if (off16_count == 0xffff) {
     // off16 is entropy coded
     uint8 *off16_lo, *off16_hi;
@@ -3528,13 +3528,13 @@ bool Mermaid_ReadLzTable(int mode,
     if (off32_size_1 == 4095) {
       if (src_end - src < 2)
         return false;
-      off32_size_1 = *(uint16*)src;
+      off32_size_1 = *(uint16_u*)src;
       src += 2;
     }
     if (off32_size_2 == 4095) {
       if (src_end - src < 2)
         return false;
-      off32_size_2 = *(uint16*)src;
+      off32_size_2 = *(uint16_u*)src;
       src += 2;
     }
     lz->off32_size_1 = off32_size_1;
@@ -3548,19 +3548,19 @@ bool Mermaid_ReadLzTable(int mode,
     lz->off32_stream_1 = (uint32*)scratch;
     scratch += off32_size_1 * 4;
     // store dummy bytes after for prefetcher.
-    ((uint64*)scratch)[0] = 0;
-    ((uint64*)scratch)[1] = 0;
-    ((uint64*)scratch)[2] = 0;
-    ((uint64*)scratch)[3] = 0;
+    ((uint64_u*)scratch)[0] = 0;
+    ((uint64_u*)scratch)[1] = 0;
+    ((uint64_u*)scratch)[2] = 0;
+    ((uint64_u*)scratch)[3] = 0;
     scratch += 32;
 
     lz->off32_stream_2 = (uint32*)scratch;
     scratch += off32_size_2 * 4;
     // store dummy bytes after for prefetcher.
-    ((uint64*)scratch)[0] = 0;
-    ((uint64*)scratch)[1] = 0;
-    ((uint64*)scratch)[2] = 0;
-    ((uint64*)scratch)[3] = 0;
+    ((uint64_u*)scratch)[0] = 0;
+    ((uint64_u*)scratch)[1] = 0;
+    ((uint64_u*)scratch)[2] = 0;
+    ((uint64_u*)scratch)[3] = 0;
     scratch += 32;
 
     n = Mermaid_DecodeFarOffsets(src, src_end, lz->off32_stream_1, lz->off32_size_1, offset);
@@ -3646,7 +3646,7 @@ const byte *Mermaid_Mode0(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -3672,7 +3672,7 @@ const byte *Mermaid_Mode0(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -3697,7 +3697,7 @@ const byte *Mermaid_Mode0(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -3798,7 +3798,7 @@ const byte *Mermaid_Mode1(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -3824,7 +3824,7 @@ const byte *Mermaid_Mode1(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -3849,7 +3849,7 @@ const byte *Mermaid_Mode1(byte *dst, size_t dst_size, byte *dst_ptr_end, byte *d
       if (length > 251) {
         if (src_end - length_stream < 3)
           return NULL;
-        length += (size_t)*(uint16*)(length_stream + 1) * 4;
+        length += (size_t)*(uint16_u*)(length_stream + 1) * 4;
         length_stream += 2;
       }
       length_stream += 1;
@@ -4011,7 +4011,7 @@ void Kraken_CopyWholeMatch(byte *dst, uint32 offset, size_t length) {
   byte *src = dst - offset;
   if (offset >= 8) {
     for (; i + 8 <= length; i += 8)
-      *(uint64*)(dst + i) = *(uint64*)(src + i);
+      *(uint64_u*)(dst + i) = *(uint64_u*)(src + i);
   } 
   for (; i < length; i++)
     dst[i] = src[i];
@@ -4077,9 +4077,12 @@ bool Kraken_DecodeStep(struct KrakenDecoder *dec,
     return true;
   }
 
-  if (dec->hdr.use_checksums &&
-     (Kraken_GetCrc(src, qhdr.compressed_size) & 0xFFFFFF) != qhdr.checksum)
-    return false;
+  // Smithbox: per-block checksums (Oodle's sendQuantumCRCs) are not checked. Kraken_GetCrc above is an unimplemented
+  // stub that returns 0, so checking failed every block that carried a checksum. Smithbox calls Oodle with
+  // OodleLZ_CheckCRC_No, which also skips them; the checksum bytes are still parsed (Kraken_ParseQuantumHeader).
+  //if (dec->hdr.use_checksums &&
+  //   (Kraken_GetCrc(src, qhdr.compressed_size) & 0xFFFFFF) != qhdr.checksum)
+  //  return false;
 
   if (qhdr.compressed_size == dst_bytes_left) {
     memmove(dst_start + offset, src, dst_bytes_left);

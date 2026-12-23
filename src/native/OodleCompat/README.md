@@ -36,7 +36,17 @@ Changes to ooz, as the GPL asks:
   Its window, and with it the "first 8 bytes are stored" rule and how far back matches reach, starts at that block.
   Oodle sets the flag on every 256 KiB block when it compresses with `seekChunkReset`, which the FromSoftware games
   use and Smithbox asks for. Upstream ooz decoded such streams wrongly from the third block on.
-* `lzna.cpp` and `bitknit.cpp` are unchanged.
+* `kraken.cpp`, `Kraken_DecodeStep`: per-block checksums (Oodle's `sendQuantumCRCs`) are no longer checked.
+  `Kraken_GetCrc` is an unimplemented stub in ooz that returns 0, so every block with a checksum failed to decode
+  (Smithbox reported "Oodle decompression failed (result 0 ...)" for such game files). Smithbox calls Oodle with
+  `OodleLZ_CheckCRC_No`, which skips them too.
+* `kraken.cpp`, `lzna.cpp`, `bitknit.cpp`: integers are read and written at any byte address through casts such as
+  `*(uint64*)p`. Those now use the unaligned, may-alias types `uint64_u`, `uint32_u` and `uint16_u` (`stdafx.h`).
+  A `uint64*` is assumed to be 8-byte aligned, so GCC -O3 concluded that two copies 11 bytes apart couldn't overlap
+  and vectorized a Leviathan match copy whose source overlaps its destination, leaving bytes unwritten. The machine
+  code is otherwise the same.
+* `kraken.cpp`, the Leviathan literal modes: the last offset is a signed `intptr_t` rather than `size_t` (it is a
+  negative distance; adding a huge unsigned value to a pointer is undefined).
 
 ## Tests
 
@@ -49,7 +59,10 @@ Changes to ooz, as the GPL asks:
 * `tests/crosscheck.c`, on x86-64 Linux only, cross-checks against the real Oodle 2.9 that ships with the Linux
   build, in both directions. Real Oodle compresses synthetic buffers (Kraken, Mermaid, Selkie, Leviathan; levels
   -2 to 8; with and without seek chunk reset; 1 byte to 4 MB) and this library decodes them. Then real Oodle decodes
-  what this library writes.
+  what this library writes. A second sweep covers small inputs (16 bytes to 4 KB, like many of the games' files) at
+  every level from -4 to 9, with and without per-block checksums.
+* `OodleLZ_Decompress` fills its decode buffer with a fixed non-zero byte first, so a byte the decoder fails to write
+  can't pass as a zero from fresh memory. The vectors whose names have `r2` carry per-block checksums.
 
 The games' own files were written by Oodle 2.6, not 2.9. ooz was written for that generation of Oodle, but only real
 game files can confirm it reads them.

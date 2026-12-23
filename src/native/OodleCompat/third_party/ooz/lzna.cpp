@@ -592,7 +592,7 @@ int LZNA_DecodeQuantum(byte *dst, byte *dst_end, byte *dst_start,
   if (dst != dst_end)
     return -1;
 
-  *(uint64*)dst = (uint32)tab.bits_a | (tab.bits_b << 32);
+  *(uint64_u*)dst = (uint32)tab.bits_a | (tab.bits_b << 32);
 
   return (byte*)tab.src - src_in;
 }

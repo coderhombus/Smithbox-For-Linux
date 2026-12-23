@@ -1,7 +1,9 @@
 /*
  * Writes the test vectors in vectors/: SYNTHETIC content (synth.h) compressed by a real Oodle library, as Smithbox
  * calls it (seekChunkReset on, 256 KiB chunks) and without options. The file name holds everything needed to
- * regenerate the input: c<compressor>_l<level>_r<reset>_k<kind>_n<size>.oodle. Needs real Oodle (x86-64 Linux):
+ * regenerate the input: c<compressor>_l<level>_r<reset>_k<kind>_n<size>.oodle, where reset is 0 (no options),
+ * 1 (Smithbox's options) or 2 (Smithbox's options plus per-block checksums, sendQuantumCRCs). Needs real Oodle
+ * (x86-64 Linux):
  *   genvec <liboo2corelinux64.so.9> <output folder>
  */
 #include <dlfcn.h>
@@ -36,6 +38,24 @@ int main(int argc, char **argv) {
       snprintf(p, sizeof p, "%s/c%d_l%d_r%d_k%d_n%lld.oodle", argv[2], comps[ci], levels[li], reset, inputs[in].kind, (long long)n);
       FILE *f = fopen(p, "wb"); fwrite(out, 1, len, f); fclose(f); count++;
     }
+    free(raw); free(out);
+  }
+
+  // Small inputs that once failed: Leviathan on a small binder-like buffer (ooz's misaligned 64-bit copies let GCC -O3
+  // vectorize an overlapping match copy), and streams with per-block checksums (ooz compared them with a stub)
+  uint8_t crcopt[64]; memcpy(crcopt, opt, 64);
+  memcpy(crcopt + 32, &one, 4);
+  const struct { int comp, level, reset, kind; int64_t size; } extra[] = {
+    { 13, 9, 1, 5, 1664 }, { 13, 5, 1, 5, 2528 }, { 13, 5, 2, 5, 2528 }, { 8, 9, 1, 5, 1664 },
+    { 8, 4, 2, 1, 272 }, { 8, 8, 2, 1, 30000 }, { 9, 4, 2, 5, 1664 }, { 11, 4, 2, 5, 1664 }, { 13, 8, 2, 4, 60000 } };
+  for (size_t e = 0; e < sizeof extra / sizeof *extra; e++) {
+    int64_t n = extra[e].size; uint8_t *raw = malloc(n), *out = malloc(n * 2 + 65536);
+    synth_fill(raw, n, extra[e].kind);
+    int64_t len = c(extra[e].comp, raw, n, out, extra[e].level, extra[e].reset == 2 ? crcopt : opt, 0, 0, 0, 0);
+    char p[512];
+    snprintf(p, sizeof p, "%s/c%d_l%d_r%d_k%d_n%lld.oodle", argv[2], extra[e].comp, extra[e].level, extra[e].reset,
+             extra[e].kind, (long long)n);
+    FILE *f = fopen(p, "wb"); fwrite(out, 1, len, f); fclose(f); count++;
     free(raw); free(out);
   }
   printf("%d vectors\n", count);

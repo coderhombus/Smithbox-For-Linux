@@ -237,7 +237,7 @@ uint32 BitknitDistanceBits_Lookup(BitknitDistanceBits *model, uint32 *bits) {
 }
 
 
-#define RENORMALIZE() { if (bits < 0x10000) bits = (bits << 16) | *(uint16*)src, src += 2; bitst = bits; bits = bits2; bits2 = bitst; }
+#define RENORMALIZE() { if (bits < 0x10000) bits = (bits << 16) | *(uint16_u*)src, src += 2; bitst = bits; bits = bits2; bits2 = bitst; }
 
 
 static void BitknitCopyLongDist(byte *dst, size_t dist, size_t length) {
@@ -317,18 +317,18 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
   bits2 = 0x10000;
   last_match_negative = -(intptr_t)bk->last_match_dist;
 
-  v = *(uint32*)src, src += 4;
+  v = *(uint32_u*)src, src += 4;
   if (v < 0x10000)
     return NULL;
 
   a = v >> 4;
   n = v & 0xF;
   if (a < 0x10000)
-    a = (a << 16) | *(uint16*)src, src += 2;
+    a = (a << 16) | *(uint16_u*)src, src += 2;
   bits = a >> n;
   if (bits < 0x10000)
-    bits = (bits << 16) | *(uint16*)src, src += 2;
-  a = (a << 16) | *(uint16*)src, src += 2;
+    bits = (bits << 16) | *(uint16_u*)src, src += 2;
+  a = (a << 16) | *(uint16_u*)src, src += 2;
   
   bits2 = (1 << (n + 16)) | (a & ((1 << (n + 16)) - 1));
   
@@ -377,7 +377,7 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
       bits >>= (nb & 0xF);
       RENORMALIZE();
       if (nb >= 0x10)
-        match_dist = (match_dist << 16) | *(uint16*)src, src += 2;
+        match_dist = (match_dist << 16) | *(uint16_u*)src, src += 2;
       match_dist = (32 << nb) + (match_dist << 5) + sym - 39;
 
       bk->recent_dist[(recent_dist_mask >> 21) & 7] = bk->recent_dist[(recent_dist_mask >> 18) & 7];
@@ -400,7 +400,7 @@ size_t Bitknit_Decode(const byte *src, const byte *src_end, byte *dst, byte *dst
 
     last_match_negative = -(intptr_t)match_dist;
   }
-  *(uint32*)dst = (uint16)bits | bits2 << 16;
+  *(uint32_u*)dst = (uint16)bits | bits2 << 16;
 
   bk->last_match_dist = -last_match_negative;
   bk->recent_dist_mask = recent_dist_mask;

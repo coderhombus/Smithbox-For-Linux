@@ -2,6 +2,7 @@
  * Cross-check of the Smithbox Oodle-compatible library against a real Oodle library (2.9), with SYNTHETIC data only
  * (generated buffers below, no game files):
  *   1. real Oodle compresses (Kraken, Mermaid, Selkie, Leviathan; several levels) -> compat library decompresses
+ *      (and small inputs at every level, with and without per-block checksums)
  *   2. compat library "compresses" (stored blocks) -> real Oodle decompresses
  * Usage: crosscheck <real liboo2core> <compat library>. Exits non-zero on any mismatch.
  */
@@ -77,6 +78,31 @@ int main(int argc, char **argv) {
       }
     }
     free(raw); free(comp); free(out);
+  }
+
+  /* Small inputs (the games have many files of a few hundred bytes) at every level, with and without per-block
+     checksums (sendQuantumCRCs, options offset 32): this sweep found two decoder bugs that the larger sizes missed */
+  {
+    uint8_t raw[4096], comp[16384], out[4096 + 64], crcopts[64];
+    memcpy(crcopts, options, 64);
+    for (int crc = 0; crc < 2; crc++) {
+      memcpy(crcopts + 32, &crc, 4);
+      for (int64_t n = 16; n <= 4096; n += 80) for (int kind = 0; kind < 6; kind++) {
+        fill(raw, n, kind);
+        for (int c = 0; c < 4; c++) for (int level = -4; level <= 9; level++) {
+          int64_t clen = real.compress(compressors[c], raw, n, comp, level, crcopts, 0, 0, 0, 0);
+          if (clen <= 0) continue;
+          memset(out, 0xAB, n);
+          int64_t r = compat.decompress(comp, clen, out, n, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3);
+          checks++;
+          if (r != n || memcmp(out, raw, n)) {
+            if (failures++ < 20)
+              printf("FAIL small decode %s level %d kind %d size %lld crc %d (%lld -> %lld)\n", names[c], level, kind,
+                     (long long)n, crc, (long long)clen, (long long)r);
+          }
+        }
+      }
+    }
   }
   printf("%d checks, %d failures\n", checks, failures);
   return failures != 0;
