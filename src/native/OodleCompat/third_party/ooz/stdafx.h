@@ -1,6 +1,6 @@
 // Smithbox: replaces ooz's MSVC precompiled header (stdafx.h, which included Windows.h, tchar.h and intrin.h) so the
 // decoder builds with Clang and GCC on macOS and Linux, on arm64 (through sse2neon) and x86-64. The decoder sources
-// themselves have a few changes, each marked "Smithbox:" and listed in README.md.
+// themselves have a few changes, listed in README.md (the larger ones are marked "Smithbox:").
 #pragma once
 
 #include <stdio.h>
