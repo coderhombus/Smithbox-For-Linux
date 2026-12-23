@@ -817,6 +817,11 @@ namespace Veldrid.Sdl2
                     return Key.ShiftRight;
                 case Scancode.ScancodeRalt:
                     return Key.AltRight;
+                // Cmd on macOS, the Windows/Super key elsewhere
+                case Scancode.ScancodeLgui:
+                    return Key.WinLeft;
+                case Scancode.ScancodeRgui:
+                    return Key.WinRight;
                 default:
                     return Key.Unknown;
             }

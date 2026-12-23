@@ -21,6 +21,10 @@
       "Text": "Vanilla"
     },
     {
+      "Key": "PARAM_FieldWindow_Col_Compare_Row",
+      "Text": "Row {0}"
+    },
+    {
       "Key": "PARAM_FieldWindow_Search_Hint",
       "Text": "Search..."
     },

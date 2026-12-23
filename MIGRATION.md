@@ -104,6 +104,7 @@ the packaged `.zip`, takes a screenshot after 45 s, counts the Smithbox UI's col
 | Updater | Implemented | As on Linux: upstream's version check, and the button opens this repository. |
 | Developer ID signing and notarization | Not started | Needs the maintainer's Apple Developer account; `MACOS_SIGN_IDENTITY` is the hook for it. |
 | UI size on Retina displays | Fixed, not yet checked on a Retina screen | Reported by the maintainer: the UI was far too large. SDL reports a Retina screen's physical pixel density (about 220-250 dpi), and "Scale by DPI" divided it by 96 on top of macOS's own point scaling, so the UI came out 2.3-2.6 times too big. On macOS the DPI scale is now 1 (the Interface UI scale preference still applies), and the window no longer asks for a Retina-size OpenGL drawable, which the renderers, working in points, would only have partly filled. Both renderers draw at point resolution and macOS scales the result up, so text is not Retina-sharp; rendering at full pixel density would need the 3D viewports, picking and render targets converted too. Unit tests cover the DPI rule; the CI runner's virtual display is not Retina. |
+| Copy, paste and other Cmd shortcuts | Fixed, not yet checked on a Mac | Reported by the maintainer: copy and paste didn't work in text fields. The SDL layer didn't translate the Cmd key at all, the ImGui backends sent the Windows/Cmd key as Shift and never reported Super, and ImGui's macOS mode (which swaps Cmd and Ctrl) was left to the native library's build. Cmd is now reported as Super, macOS mode is set at run time, and Smithbox's own shortcuts (Ctrl+S, row copy and paste, undo) also take Cmd on macOS. Builds and the test suite pass on Linux. |
 | Elden Ring params from regulation.bin alone | Tested with synthetic data | Reported by the maintainer: a project from `regulation.bin` and a stand-in `eldenring.exe` (only checked for a warning) loaded with "Failed to set up the primary param bank", and saving stopped with "Can't find the system param files". The system params (`systemparam.parambnd.dcx`, Oodle compressed, so unreadable on macOS) are now optional for ER: missing or unreadable, they are skipped with a warning, and saving writes `regulation.bin` and leaves them alone. A unit test builds a synthetic, encrypted `regulation.bin` (EquipParamGem only, zeroed rows, not game data), edits it, saves and reloads; before the change it failed with "Save reported failure". A missing Shoebox layout is now a one-line warning instead of a stack trace. Not tried with the real game's `regulation.bin`. |
 | Intel Macs (`osx-x64`) | Not started | Upstream compiles for it, but no x86-64 vgmstream for macOS is published and it hasn't been built here. |
 | Soapstone discovery | Not started | No macOS port table reader; other tools fall back to the default port. |
@@ -119,10 +120,15 @@ Files that differ from upstream `eba929576`:
   `src/Smithbox.Data/Native/linux-x64/` (README and `liboo2corelinux64.so.9`).
 * **Program:** `Platforms/{LinuxPlatform,Path,ProgramFolder}.cs` (new), `Platforms/PlatformServices.cs`, `Smithbox.cs`,
   `Updater/ProgramUpdater.cs`, `Utilities/{AppDataFolder,OodleSetup}.cs`, the two ImGui renderers, `CameraClip.cs`,
-  `VgmstreamCli.cs`, `TextData.cs`.
+  `VgmstreamCli.cs`, `TextData.cs`, `Keybinds/InputManager.cs` (Cmd counts as Ctrl on macOS).
+* **Upstream bug fixed here:** `Editors/Param Editor/GUI/ParamFieldWindow.cs`. When a row was set as the compare row,
+  the field list's header row had no cell for it, so the Name row began in the header and every field's label sat one
+  column to the left of its values. The header now has a cell for the compared row ("Row <ID>", LOC key
+  `PARAM_FieldWindow_Col_Compare_Row`). Reported by the maintainer; builds and the test suite pass, not yet looked at
+  on screen.
 * **Libraries:** `Andre.IO/VFS/{CaseInsensitivePath,RealVirtualFileSystem}.cs`, `SoapstoneLib/{KnownServer,SoapstoneServer}.cs`,
   `SoulsFormats/Util/Oodle.cs`, the two Havok navmesh builders (library name), `Tracy/Tracy.cs`,
-  `Veldrid/GraphicsDevice.cs` (macOS: bundled MoltenVK, portability subset).
+  `Veldrid/GraphicsDevice.cs` (macOS: bundled MoltenVK, portability subset), `Veldrid.SDL2/Sdl2Window.cs` (Cmd/Super key).
 * **Tests:** `src/Smithbox.Tests/Linux/` (new), `FmgDescriptorRegistryTests.cs`.
 * **Documentation:** `README.md`, `MIGRATION.md`, `docs/smithbox.png`, `Licenses/THIRD-PARTY-NOTICES.txt`,
   `Licenses/MoltenVK/` (new).

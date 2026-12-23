@@ -140,7 +140,7 @@ public class ParamFieldWindow
                 ImGui.TableSetupScrollFreeze(columnCount, 3 + GetPinnedFrozenRowCount(pinnedFields));
             }
 
-            DisplayColumnHeaders(showParamCompare, auxRows);
+            DisplayColumnHeaders(showParamCompare, auxRows, compareRow);
 
             int infoImGuiID = 1000;
 
@@ -193,7 +193,7 @@ public class ParamFieldWindow
                 ImGui.TableSetupScrollFreeze(columnCount, 3 + GetPinnedFrozenRowCount(pinnedFields));
             }
 
-            DisplayColumnHeaders(showParamCompare, auxRows);
+            DisplayColumnHeaders(showParamCompare, auxRows, compareRow);
 
             int infoImGuiID = 1000;
 
@@ -290,10 +290,12 @@ public class ParamFieldWindow
     private int _totalFieldCount = -1;
 
     /// <summary>
-    /// The title row above the value columns: Project for the primary bank, Vanilla, then each aux bank's project name.
-    /// The first cell (the field name column) is left empty.
+    /// The title row above the value columns: Project for the primary bank, Vanilla, each aux bank's project name,
+    /// then the row being compared, if any. The first cell (the field name column) is left empty.
+    /// There must be one cell per column (GetColumnCount): a missing one made the Name row start in the header's
+    /// last cell, putting every row after it one cell off.
     /// </summary>
-    private void DisplayColumnHeaders(bool showParamCompare, List<(string, Param.Row)> auxRows)
+    private void DisplayColumnHeaders(bool showParamCompare, List<(string, Param.Row)> auxRows, Param.Row compareRow)
     {
         ImGui.TableNextColumn();
 
@@ -322,6 +324,13 @@ public class ParamFieldWindow
                     ImGui.Text(name);
                 }
             }
+        }
+
+        // Compared row
+        if (compareRow != null && ImGui.TableNextColumn())
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text(LOC.Get("PARAM_FieldWindow_Col_Compare_Row", compareRow.ID));
         }
     }
 

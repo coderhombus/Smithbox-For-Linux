@@ -593,8 +593,10 @@ public static class InputManager
         return true;
     }
 
+    // On macOS Cmd also counts as Ctrl, so Cmd+S, Cmd+C and the like work as Mac users expect.
     private static bool CtrlDown()
-        => _current.IsKeyDown(Key.LControl) || _current.IsKeyDown(Key.RControl);
+        => _current.IsKeyDown(Key.LControl) || _current.IsKeyDown(Key.RControl)
+        || (OperatingSystem.IsMacOS() && (_current.IsKeyDown(Key.WinLeft) || _current.IsKeyDown(Key.WinRight)));
 
     private static bool ShiftDown()
         => _current.IsKeyDown(Key.LShift) || _current.IsKeyDown(Key.RShift);

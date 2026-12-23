@@ -172,6 +172,8 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
 
         ImGuiIOPtr io = ImGui.GetIO();
         io.ConfigFlags |= ImGuiConfigFlags.DockingEnable;
+        // macOS: ImGui swaps Cmd (Super) and Ctrl, so Cmd+C/V/X/A/Z work in text fields and Option moves by word.
+        io.ConfigMacOSXBehaviors = OperatingSystem.IsMacOS();
 
         io.ConfigDebugHighlightIdConflicts = false;
 #if DEBUG
@@ -626,6 +628,7 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
         io.AddKeyEvent(ImGuiKey.ModCtrl, _keyStates.GetValueOrDefault(Key.ControlLeft) || _keyStates.GetValueOrDefault(Key.ControlRight));
         io.AddKeyEvent(ImGuiKey.ModShift, _keyStates.GetValueOrDefault(Key.ShiftLeft) || _keyStates.GetValueOrDefault(Key.ShiftRight));
         io.AddKeyEvent(ImGuiKey.ModAlt, _keyStates.GetValueOrDefault(Key.AltLeft) || _keyStates.GetValueOrDefault(Key.AltRight));
+        io.AddKeyEvent(ImGuiKey.ModSuper, _keyStates.GetValueOrDefault(Key.WinLeft) || _keyStates.GetValueOrDefault(Key.WinRight));
 
         // Optional legacy fields
         io.KeyCtrl = _keyStates.GetValueOrDefault(Key.ControlLeft) || _keyStates.GetValueOrDefault(Key.ControlRight);
@@ -684,8 +687,8 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
             Key.ShiftRight => ImGuiKey.RightShift,
             Key.AltLeft => ImGuiKey.LeftAlt,
             Key.AltRight => ImGuiKey.RightAlt,
-            Key.WinLeft => ImGuiKey.LeftShift,
-            Key.WinRight => ImGuiKey.RightShift,
+            Key.WinLeft => ImGuiKey.LeftSuper,
+            Key.WinRight => ImGuiKey.RightSuper,
             Key.F1 => ImGuiKey.F1,
             Key.F2 => ImGuiKey.F2,
             Key.F3 => ImGuiKey.F3,
