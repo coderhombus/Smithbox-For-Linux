@@ -6,8 +6,8 @@ How the design of `er-weapon-dummy` was reached. Each statement carries one of t
 - **[T]** taken from another tool's behaviour or data. Not checked against the game itself.
 - **[H]** hypothesis. Needs a test in the game.
 
-No game installation and no `eldenring.exe` were available. **Nothing here has been observed in the
-running game**, with one exception reported by the requester: the hand-edited Uchigatana works.
+No game installation and no `eldenring.exe` were available during development. What is known from a real
+installation was reported by the requester: the hand-edited Uchigatana works, and the survey in section 7.
 
 ## 1. Sources
 
@@ -143,13 +143,17 @@ sword's position below is a consistency check, not independent evidence.
 | Patched Uchigatana in SoulsFormats | Reads; without the new dummy its rewrite equals the original's |
 | 18 seal files (compressed Kraken, incl. `_l`) | All decoded and patched, all read by SoulsFormats |
 | Damaged files (every byte of a synthetic file, three values each) | No panic |
-| Archive reading | Tested on synthetic archives only, **not** on real `Data0.bhd` |
+| Real game archives (1.17.2 with DLC, `survey` run by the requester) | All 1004 weapon files read and decoded, no errors |
 | Windows DLL and EXE | Run under Wine, 100 fake weapons: first start 1.2 s, later starts 0.05 s |
+
+The survey counts each high-detail model file once per FLVER: 355 `blade`, 139 `donor-unchecked`, 18 `donor`,
+2 already have an 800 (Star-Lined Sword, Ansbach's Longbow), 77 `no-anchor`. The last group is scabbards, ammunition,
+quivers, a blank model, Dryleaf Arts and all crossbows. `blade` is therefore the normal case and the
+Uchigatana's cloned 120 the exception.
 
 ## 8. To be tested in the game
 
 1. The effect appears on a patched weapon other than the Uchigatana.
 2. Placement looks right on other weapon types: axes, spears, bows, fists, shields, whips.
 3. Left hand, two-handing and paired weapons (see D).
-4. The game's real archives decrypt (`er-weapon-dummy survey` is the quickest check).
-5. The DLL inside the real game process.
+4. The DLL inside the real game process.

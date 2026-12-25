@@ -19,6 +19,7 @@ use er_weapon_dummy_core::{
     config::{self, Config},
     generate::{self, Options},
     log::Log,
+    profile,
 };
 
 #[link(name = "kernel32")]
@@ -44,6 +45,9 @@ pub extern "C" fn er_weapon_dummy_init() -> bool {
             Ok(()) => true,
             Err(error) => {
                 log.error(format!("{error:#}"));
+                message(&format!(
+                    "Weapon models could not be updated; the game starts without the changes.\n\n{error:#}"
+                ));
                 false
             }
         }
@@ -54,7 +58,7 @@ pub extern "C" fn er_weapon_dummy_init() -> bool {
 fn refresh(folder: &Path, log: &Log) -> Result<()> {
     log.info(concat!("er-weapon-dummy ", env!("CARGO_PKG_VERSION")));
     let config = Config::load(&folder.join(config::FILE_NAME))?;
-    let profile = config.profile.context("`profile` is not set")?;
+    let profile = profile::locate(config.profile.as_deref(), folder)?;
     let game_dir = match config.game_dir {
         Some(dir) => dir,
         None => {
@@ -71,6 +75,12 @@ fn refresh(folder: &Path, log: &Log) -> Result<()> {
         keep_files: true,
     };
     let summary = generate::run(&options, log)?;
+    if summary.failed > 0 {
+        message(&format!(
+            "{} weapon model files could not be processed. See er-weapon-dummy.log.",
+            summary.failed
+        ));
+    }
     if summary.created > 0 {
         let text = format!(
             "{} new weapon model files were generated.\n\n\

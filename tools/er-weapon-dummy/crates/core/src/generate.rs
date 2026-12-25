@@ -95,6 +95,10 @@ struct Manifest {
 
 pub fn run(options: &Options, log: &Log) -> Result<Summary> {
     let profile = Profile::load(options.profile)?;
+    log.info(format!("profile: {}", options.profile.display()));
+    for package in &profile.packages {
+        log.info(format!("other package: {}", package.display()));
+    }
     for warning in &profile.warnings {
         log.warn(warning);
     }

@@ -7,14 +7,16 @@ For [Mod Engine 3](https://github.com/garyttierney/me3).
 It reads the weapon models from *your* game and from your other me3 packages, and writes patched copies into a
 package of its own. It installs no hooks, touches no game memory and never changes game files or other mods.
 
-> **Status:** tested on real weapon files and against me3's own code, but **not yet in the running game**.
+> **Status:** reads every weapon of a real game installation (1.17.2, with DLC). The effect itself is **not yet
+> confirmed in the running game**.
 > See [docs/RESEARCH.md](docs/RESEARCH.md) for what is verified and what is not.
 
 ## Install
 
 1. Unpack the release next to your mods. You get `er-weapon-dummy.me3` and a folder `er-weapon-dummy`.
 2. **Using your own profile?** Copy the `[[packages]]` and `[[natives]]` entries from `er-weapon-dummy.me3`
-   into it. Keep the package **last**. Then set `profile` in `er-weapon-dummy/er-weapon-dummy.toml`.
+   into it. Keep the package **last**. The profile is found by itself if it is next to the `er-weapon-dummy`
+   folder; otherwise set `profile` in `er-weapon-dummy/er-weapon-dummy.toml`.
 3. Generate the models once:
 
    ```bash
@@ -68,7 +70,7 @@ Weapons that share a model share the override.
 - `survey` shows which rule placed each dummy. Look at `blade` and `donor-unchecked` first: they are the least certain.
 
 One damaged or unsupported file is logged and skipped; the rest still work. If the DLL fails altogether,
-the game starts normally with the package as it was.
+it shows the reason in a message and the game starts normally with the package as it was.
 
 ## Limitations
 

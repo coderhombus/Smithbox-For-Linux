@@ -265,7 +265,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "er-weapon-dummy"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "er-weapon-dummy-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes",
  "anyhow",
@@ -291,7 +291,7 @@ dependencies = [
 
 [[package]]
 name = "er-weapon-dummy-native"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "er-weapon-dummy-core",

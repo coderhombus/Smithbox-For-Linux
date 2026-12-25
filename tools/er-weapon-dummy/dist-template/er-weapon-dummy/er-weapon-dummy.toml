@@ -1,6 +1,7 @@
-# The me3 profile you start the game with, relative to this file.
-# It must contain the [[packages]] entry with id = "er-weapon-dummy".
-profile = '../er-weapon-dummy.me3'
+# The me3 profile you start the game with. Normally found by itself: any .me3 file in this folder or the two
+# above it that has the [[packages]] entry for er-weapon-dummy. Set it if yours is elsewhere, or if several
+# profiles have that entry. Use single quotes. Relative paths start at this file.
+# profile = '../my-profile.me3'
 
 # Folder with eldenring.exe. Needed by er-weapon-dummy.exe; the DLL finds it by itself.
 # game_dir = 'C:\Program Files (x86)\Steam\steamapps\common\ELDEN RING\Game'

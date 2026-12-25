@@ -14,6 +14,7 @@ use er_weapon_dummy_core::{
     generate::{self, Options, Summary},
     log::Log,
     patch::{patch_partsbnd, ModelStatus, WeaponFile},
+    profile,
 };
 
 /// Adds a missing dummy polygon (800) to Elden Ring weapon models for use with Mod Engine 3.
@@ -78,16 +79,16 @@ fn main() -> ExitCode {
 }
 
 fn run(cli: Cli) -> Result<ExitCode> {
-    let config = match &cli.config {
+    let config_path = cli.config.clone().or_else(default_config);
+    let config = match &config_path {
         Some(path) => Config::load(path)?,
-        None => match default_config() {
-            Some(path) => Config::load(&path)?,
-            None => Config::default(),
-        },
+        None => Config::default(),
     };
+    let folder = config_path.as_deref().and_then(Path::parent);
+    let folder = folder.unwrap_or(Path::new(""));
     match cli.command {
         Cmd::Generate(args) => {
-            let summary = refresh(&config, &args)?.1;
+            let summary = refresh(&config, folder, &args)?.1;
             Ok(ExitCode::from(u8::from(summary.failed > 0)))
         }
         Cmd::Launch {
@@ -95,7 +96,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             me3,
             extra,
         } => {
-            let (profile, _) = refresh(&config, &generate)?;
+            let (profile, _) = refresh(&config, folder, &generate)?;
             let status = Command::new(&me3)
                 .args(["launch", "--profile"])
                 .arg(&profile)
@@ -134,9 +135,11 @@ fn default_config() -> Option<PathBuf> {
     path.is_file().then_some(path)
 }
 
-fn refresh(config: &Config, args: &GenerateArgs) -> Result<(PathBuf, Summary)> {
-    let profile = args.profile.clone().or(config.profile.clone());
-    let profile = profile.context("no profile: use --profile or set `profile` in the config")?;
+fn refresh(config: &Config, folder: &Path, args: &GenerateArgs) -> Result<(PathBuf, Summary)> {
+    let profile = match &args.profile {
+        Some(profile) => profile.clone(),
+        None => profile::locate(config.profile.as_deref(), folder)?,
+    };
     let game_dir = args.game.as_deref().or(config.game_dir.as_deref());
     let options = Options {
         profile: &profile,
