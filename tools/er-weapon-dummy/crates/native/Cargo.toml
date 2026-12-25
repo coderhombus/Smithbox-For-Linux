@@ -1,0 +1,15 @@
+[package]
+name = "er-weapon-dummy-native"
+description = "Mod Engine 3 native that refreshes the generated weapon models at startup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "er_weapon_dummy"
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow.workspace = true
+er-weapon-dummy-core.workspace = true

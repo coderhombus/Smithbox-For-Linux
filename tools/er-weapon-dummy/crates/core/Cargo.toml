@@ -1,0 +1,22 @@
+[package]
+name = "er-weapon-dummy-core"
+description = "Adds a missing weapon dummy polygon to Elden Ring weapon models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes = "0.8"
+anyhow.workspace = true
+base64 = "0.22"
+flate2 = "1"
+num-bigint = "0.4"
+oozextract = { version = "0.5.8", default-features = false }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"

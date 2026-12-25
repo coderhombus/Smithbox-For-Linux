@@ -1,0 +1,40 @@
+# The me3 profile you start the game with, relative to this file.
+# It must contain the [[packages]] entry with id = "er-weapon-dummy".
+profile = '../er-weapon-dummy.me3'
+
+# Folder with eldenring.exe. Needed by er-weapon-dummy.exe; the DLL finds it by itself.
+# game_dir = 'C:\Program Files (x86)\Steam\steamapps\common\ELDEN RING\Game'
+
+# Everything below is optional. The values shown under [rules] are the defaults.
+[rules]
+# ID of the dummy to add. Models that already have it are never changed.
+dummy_id = 800
+# Also patch the low-detail models (wp_a_XXXX_l).
+low_detail_models = true
+# This dummy is cloned if it sits at the base of the blade.
+donor_id = 120
+# These mark the start and the end of the blade.
+blade_ids = [300, 301]
+# If there is no usable donor: distance from the first blade dummy, in metres.
+# Limited to a quarter of the blade.
+blade_distance = 0.0815
+# "donor": keep the facing of the cloned dummy.
+# "star-lined": face like the Star-Lined Sword's own 800, if an effect comes out rotated.
+orientation = "donor"
+
+# Settings for single models. The number is EquipModelId with four digits (wp_a_0550 = Uchigatana);
+# `er-weapon-dummy inspect` and `survey` show the dummies and the result.
+#
+# [models.0550]
+# skip = true                       # leave this model alone
+#
+# [models.0551]
+# donor_id = 300                    # clone this dummy instead of 120
+#
+# [models.0552]
+# blade_distance = 0.25             # metres from the first blade dummy
+#
+# [models.0553]
+# position = [0.0, -0.17, 0.0]      # exact position, in the space of the parent node
+# forward = [0.0, -0.2, 0.0]
+# upward = [0.1, 0.0, 0.0]

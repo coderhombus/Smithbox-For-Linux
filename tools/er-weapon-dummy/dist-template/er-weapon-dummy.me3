@@ -1,0 +1,21 @@
+profileVersion = "v1"
+
+[[supports]]
+game = "eldenring"
+
+# Put your other mods here, for example:
+# [[packages]]
+# id = "my-mod"
+# path = 'my-mod'
+
+# Keep this one LAST, so that weapon models from the packages above are patched and not hidden.
+[[packages]]
+id = "er-weapon-dummy"
+path = 'er-weapon-dummy/generated'
+
+# Refreshes the package above each time the game starts.
+[[natives]]
+path = 'er-weapon-dummy/er_weapon_dummy.dll'
+load_early = true
+optional = true
+initializer = { function = "er_weapon_dummy_init" }
