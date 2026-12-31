@@ -25,7 +25,8 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release-linux' Or '$(Configuration)'=='Debug-linux'">
-    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <!-- linux-x64, or linux-arm64 when built on an arm64 machine such as Asahi Linux (Directory.Build.props) -->
+    <RuntimeIdentifier>$(SmithboxLinuxRid)</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release-osx' Or '$(Configuration)'=='Debug-osx'">
     <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
@@ -45,7 +46,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup Condition="'$(RuntimeIdentifier)'=='' And $([MSBuild]::IsOSPlatform('Linux'))">
-    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <RuntimeIdentifier>$(SmithboxLinuxRid)</RuntimeIdentifier>
   </PropertyGroup>
   <PropertyGroup Condition="'$(RuntimeIdentifier)'=='' And $([MSBuild]::IsOSPlatform('OSX'))">
     <RuntimeIdentifier>osx-x64</RuntimeIdentifier>

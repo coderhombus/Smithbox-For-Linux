@@ -3,30 +3,33 @@ using Xunit;
 
 namespace SmithboxTests.Linux;
 
-/// <summary>Runs only on macOS: elsewhere a real Oodle (or the Linux bridge) is used instead</summary>
-public sealed class MacOSFactAttribute : FactAttribute
+/// <summary>
+/// Runs only where Smithbox's Oodle-compatible library is what Oodle calls use (macOS, and Linux on arm64 such as
+/// Asahi Linux): elsewhere a real Oodle (or the Linux bridge) is used instead
+/// </summary>
+public sealed class CompatOodleFactAttribute : FactAttribute
 {
-    public MacOSFactAttribute()
+    public CompatOodleFactAttribute()
     {
-        if (!OperatingSystem.IsMacOS())
-            Skip = "macOS only";
+        if (!Oodle.NeedsCompatLibrary)
+            Skip = "macOS and Linux arm64 only";
     }
 }
 
 /// <summary>
-/// macOS port: with no native Oodle, SoulsFormats loads Smithbox's Oodle-compatible library
+/// macOS and Linux arm64 ports: with no native Oodle, SoulsFormats loads Smithbox's Oodle-compatible library
 /// (src/native/OodleCompat), the way the app does. All data here is SYNTHETIC: the vector was made by real Oodle 2.9
 /// from a generated pattern (src/native/OodleCompat/tests), and the DCX payload is generated text.
 /// </summary>
 public class MacOodleCompatTests
 {
-    [MacOSFact]
+    [CompatOodleFact]
     public void CompatLibrary_IsUsed_WhenNoNativeOodle()
     {
         Assert.True(Oodle.UsesCompatLibrary, $"{Oodle.CompatLibraryFileName} should be found in {AppContext.BaseDirectory}");
     }
 
-    [MacOSFact]
+    [CompatOodleFact]
     public void RealOodleStream_Decodes()
     {
         // Kraken, level 8, seek chunk reset as Smithbox and the games use it, 700000 bytes of the repeating pattern
@@ -41,7 +44,7 @@ public class MacOodleCompatTests
         Assert.Equal(expected, decoded.ToArray());
     }
 
-    [MacOSFact]
+    [CompatOodleFact]
     public void DcxKraken_RoundTrips_AsStoredBlocks()
     {
         var text = string.Concat(Enumerable.Range(0, 40000).Select(i => $"row {i} param EquipParamGem value {i % 97}\n"));

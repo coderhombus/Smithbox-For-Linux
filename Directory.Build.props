@@ -2,4 +2,26 @@
     <PropertyGroup>
         <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
     </PropertyGroup>
+
+    <!--
+      Linux port: the Linux runtime identifier the -linux configurations build for, the build machine's own by
+      default (linux-arm64 on an arm64 machine such as Asahi Linux on Apple Silicon, linux-x64 otherwise). Another
+      is picked with -p:SmithboxLinuxRid=... (or -p:RuntimeIdentifier=..., which overrides the projects' value).
+    -->
+    <PropertyGroup Condition="'$(SmithboxLinuxRid)'==''">
+        <SmithboxLinuxRid Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)'=='Arm64'">linux-arm64</SmithboxLinuxRid>
+        <SmithboxLinuxRid Condition="'$(SmithboxLinuxRid)'==''">linux-x64</SmithboxLinuxRid>
+    </PropertyGroup>
+
+    <!--
+      Linux arm64 port: arm64 builds keep their own bin/ and obj/ folders. The library projects have no RuntimeIdentifier
+      of their own, so an x64 and an arm64 build would otherwise share bin/Release-linux and one could pick up the
+      other's assemblies.
+    -->
+    <PropertyGroup Condition="'$(SmithboxLinuxRid)'=='linux-arm64' And $([MSBuild]::IsOSPlatform('Linux'))">
+        <BaseOutputPath>bin\linux-arm64\</BaseOutputPath>
+        <BaseIntermediateOutputPath>obj\linux-arm64\</BaseIntermediateOutputPath>
+        <!-- The SDK only leaves out the build's own bin/obj, so leave out the x64 build's too -->
+        <DefaultItemExcludes>$(DefaultItemExcludes);bin\**;obj\**</DefaultItemExcludes>
+    </PropertyGroup>
 </Project>

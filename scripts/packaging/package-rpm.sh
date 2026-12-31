@@ -88,7 +88,7 @@ rpmbuild -bb \
     --define "_sourcedir ${RPMTOP_ABS}/SOURCES" \
     --define "_specdir ${RPMTOP_ABS}/SPECS" \
     --define "_rpmfilename %%{ARCH}/%%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm" \
-    --target x86_64 \
+    --target "${PKG_ARCH}" \
     "${SPEC}" 2>&1 || die "rpmbuild failed"
 
 # Move resulting rpm(s) into the output dir

@@ -54,10 +54,13 @@ public static class OodleSetup
         {
             Smithbox.LogWarning(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Missing", platform.Name, gameDirectory));
         }
-        // macOS port: files open through Smithbox's Oodle-compatible library, but are saved uncompressed
+        // macOS and Linux arm64 ports: files open through Smithbox's Oodle-compatible library, but are saved uncompressed
         else if (Oodle.UsesCompatLibrary)
         {
-            Smithbox.Log(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Compat_In_Use"));
+            var where = OperatingSystem.IsMacOS()
+                ? platform.Name
+                : $"{platform.Name} on {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}";
+            Smithbox.Log(typeof(OodleSetup), LOC.Get("PLATFORM_Oodle_Compat_In_Use", where));
         }
     }
 

@@ -9,7 +9,11 @@ VULKAN_PROJECT ?= src/Smithbox.Vulkan/Smithbox.Vulkan.csproj
 OPENGL_PROJECT ?= src/Smithbox.OpenGL/Smithbox.OpenGL.csproj
 TEST_PROJECT ?= src/Smithbox.Tests/Smithbox.Tests.csproj
 CONFIG ?= Release-linux
-PUBLISH_DIR ?= linux-x64
+# Linux arm64 port: x64 or arm64, the machine's own by default (arm64 on Asahi Linux on Apple Silicon)
+HOST_MACHINE := $(shell uname -m)
+LINUX_ARCH ?= $(if $(filter aarch64 arm64,$(HOST_MACHINE)),arm64,x64)
+LINUX_RID := linux-$(LINUX_ARCH)
+PUBLISH_DIR ?= $(LINUX_RID)
 ARTIFACT_ROOT ?= artifacts/package
 PACKAGING_DIR ?= scripts/packaging
 PACKAGE_RELEASE ?= 1
@@ -20,9 +24,11 @@ MACOS_RID ?= osx-arm64
 MACOS_PUBLISH_DIR ?= osx-arm64
 
 VERSION := $(shell sed -n 's/.*<Version>\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' src/Version.props | head -n1)
-TARBALL := $(ARTIFACT_ROOT)/tarball/Smithbox-$(VERSION)-$(PACKAGE_RELEASE)-linux-x64.tar.gz
+TARBALL := $(ARTIFACT_ROOT)/tarball/Smithbox-$(VERSION)-$(PACKAGE_RELEASE)-$(LINUX_RID).tar.gz
 
 export PUBLISH_CONFIGURATION := $(CONFIG)
+export SMITHBOX_LINUX_ARCH := $(LINUX_ARCH)
+export LINUX_RID
 export ARTIFACT_ROOT
 export PACKAGE_RELEASE
 export PUBLISH_DIR := $(abspath $(PUBLISH_DIR))
@@ -42,7 +48,7 @@ help:
 		'  make run              Run the Vulkan build' \
 		'  make run-opengl       Run the OpenGL build' \
 		'  make test             Run the unit tests' \
-		'  make publish          Assemble the release folder in ./linux-x64 (with the smithbox launcher)' \
+		'  make publish          Assemble the release folder in ./linux-x64 or ./linux-arm64 (with the launcher)' \
 		'  make tarball          Portable tarball of the program folder' \
 		'  make package          All Linux packages (deb/rpm/pacman/appimage/flatpak)' \
 		'  make package-deb | package-rpm | package-pacman | package-appimage | package-flatpak' \
@@ -59,11 +65,13 @@ help:
 		'' \
 		'Variables:' \
 		'  CONFIG=Release-linux          Debug-linux | Release-linux' \
-		'  PUBLISH_DIR=linux-x64         Release folder' \
+		'  LINUX_ARCH=x64                x64 | arm64 (e.g. Asahi Linux); the build machine'"'"'s by default' \
+		'  PUBLISH_DIR=linux-x64         Release folder (linux-arm64 for arm64)' \
 		'  ARTIFACT_ROOT=artifacts/package' \
 		'  PACKAGE_RELEASE=1             Linux release number of this Smithbox version' \
 		'' \
 		'native needs cmake, a C++ compiler, git, curl and unzip; without network use "make native-offline".' \
+		'On arm64 native also needs pkg-config and GTK 3'"'"'s development files (Arch Linux ARM: gtk3).' \
 		'Packaging needs dpkg-deb, rpmbuild, makepkg, appimagetool or flatpak-builder respectively.'
 
 # Native pieces with no NuGet package (scripts/build-native.sh). Skipped with a warning when cmake or a compiler is
@@ -78,26 +86,28 @@ native:
 native-offline:
 	scripts/build-native.sh --offline
 
+LINUX_PROPS := -p:SmithboxLinuxRid=$(LINUX_RID)
+
 restore:
-	$(DOTNET) restore "$(VULKAN_PROJECT)" -p:Configuration="$(CONFIG)"
-	$(DOTNET) restore "$(OPENGL_PROJECT)" -p:Configuration="$(CONFIG)"
+	$(DOTNET) restore "$(VULKAN_PROJECT)" -p:Configuration="$(CONFIG)" $(LINUX_PROPS)
+	$(DOTNET) restore "$(OPENGL_PROJECT)" -p:Configuration="$(CONFIG)" $(LINUX_PROPS)
 
 build: native
-	$(DOTNET) build "$(VULKAN_PROJECT)" -c "$(CONFIG)"
-	$(DOTNET) build "$(OPENGL_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) build "$(VULKAN_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS)
+	$(DOTNET) build "$(OPENGL_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS)
 
 build-debug:
 	$(MAKE) build CONFIG=Debug-linux
 
 run:
-	$(DOTNET) run --project "$(VULKAN_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) run --project "$(VULKAN_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS)
 
 run-opengl:
-	$(DOTNET) run --project "$(OPENGL_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) run --project "$(OPENGL_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS)
 
 publish: native
 	rm -rf "$(PUBLISH_DIR)"
-	$(DOTNET) build "$(RELEASE_PROJECT)" -c "$(CONFIG)" -p:ReleaseDir="$(PUBLISH_DIR)/"
+	$(DOTNET) build "$(RELEASE_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS) -p:ReleaseDir="$(PUBLISH_DIR)/"
 	install -m 0755 "$(PACKAGING_DIR)/smithbox-launcher.sh" "$(PUBLISH_DIR)/smithbox"
 	@echo "Release folder: $(PUBLISH_DIR) (start it with $(PUBLISH_DIR)/smithbox)"
 
@@ -105,7 +115,7 @@ publish-clean:
 	rm -rf "$(PUBLISH_DIR)"
 
 test:
-	$(DOTNET) test "$(TEST_PROJECT)" -c "$(CONFIG)"
+	$(DOTNET) test "$(TEST_PROJECT)" -c "$(CONFIG)" $(LINUX_PROPS)
 
 # A portable tarball of the program folder, with one top-level Smithbox/ folder
 tarball:

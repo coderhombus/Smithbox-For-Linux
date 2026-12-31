@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(SmithboxOodleCompat C CXX)
 
-# Smithbox's Oodle-compatible library for macOS (see oodle_compat.cpp). Builds on Linux too, for the tests.
+# Smithbox's Oodle-compatible library for macOS and Linux arm64 (see oodle_compat.cpp). Builds on x86-64 Linux too,
+# for the tests.
 set(CMAKE_CXX_STANDARD 14)
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)

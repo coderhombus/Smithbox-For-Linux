@@ -159,6 +159,22 @@ libSmithboxOodleCompat.dylib
                         v1.9.1. Full text: Licenses/sse2neon/LICENSE.
 The macOS build ships no proprietary Oodle library and no vgmstream-cli (it uses one installed with Homebrew).
 
+Linux arm64 build (Smithbox-For-Linux; e.g. Asahi Linux on Apple Silicon)
+-------------------------------------------------------------------------
+libNavGen.so            Built from src/native/NavGen, as for x86-64 above.
+libSmithboxOodleCompat.so
+                        Built from src/native/OodleCompat, as libSmithboxOodleCompat.dylib above (ooz:
+                        GPL-3.0-or-later, Licenses/ooz/COPYING; sse2neon: MIT, Licenses/sse2neon/LICENSE).
+libvma.so               Vulkan Memory Allocator (MIT, listed above), built from src/native/Vma with the
+                        vk_mem_alloc.h of Vortice.Vulkan commit 0b0a2e9c and the Vulkan-Headers v1.3.283
+                        (Apache-2.0 OR MIT, Copyright 2015-2024 The Khronos Group Inc.,
+                        https://github.com/KhronosGroup/Vulkan-Headers), since the NuGet package has no arm64 build.
+libnfd.so               Native File Dialog (Zlib, listed above), built from src/native/NativeFileDialog with the
+                        source of milleniumbug/nativefiledialog commit 258a8850 (NativeFileDialogSharp's), since
+                        the NuGet package has no arm64 build. Uses the system's GTK 3 (LGPL-2.1-or-later).
+The arm64 build ships no proprietary Oodle library, no Oodle bridge, no libveldrid-spirv and no vgmstream-cli (it
+uses one installed on the system).
+
 
 NuGet packages
 --------------

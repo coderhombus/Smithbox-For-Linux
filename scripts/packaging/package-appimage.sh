@@ -57,30 +57,39 @@ exec "\${HERE}/usr/bin/smithbox" "\$@"
 EOF
 chmod 0755 "${APPDIR}/AppRun"
 
+# appimagetool embeds the AppImage runtime of its own architecture, so an AppImage is built on a machine of its
+# architecture (an arm64 one, such as Asahi Linux, for a linux-arm64 build)
+case "$(uname -m)" in
+    aarch64|arm64) HOST_PKG_ARCH="aarch64" ;;
+    *) HOST_PKG_ARCH="x86_64" ;;
+esac
+[ "${HOST_PKG_ARCH}" = "${PKG_ARCH}" ] \
+    || die "the program folder is for ${PKG_ARCH}; build its AppImage on a ${PKG_ARCH} machine"
+
 # Use system appimagetool if available, otherwise download it.
 APPIMAGETOOL="${APPIMAGETOOL:-$(command -v appimagetool 2>/dev/null || echo "")}"
 if [ -z "${APPIMAGETOOL}" ] || [ ! -x "${APPIMAGETOOL}" ]; then
-    APPIMAGETOOL="${OUT_DIR}/appimagetool-x86_64.AppImage"
+    APPIMAGETOOL="${OUT_DIR}/appimagetool-${PKG_ARCH}.AppImage"
     if [ ! -x "${APPIMAGETOOL}" ]; then
         log "downloading appimagetool"
         require_cmd wget
         wget -q -O "${APPIMAGETOOL}" \
-            "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage" \
+            "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-${PKG_ARCH}.AppImage" \
             || die "failed to download appimagetool"
         chmod +x "${APPIMAGETOOL}"
     fi
 fi
 
-OUTPUT="${OUT_DIR}/${APP_TITLE}-${VERSION}-x86_64.AppImage"
+OUTPUT="${OUT_DIR}/${APP_TITLE}-${VERSION}-${PKG_ARCH}.AppImage"
 
 # If running inside a container/headless, appimagetool may need --appimage-extract-and-run
 # If using a downloaded AppImage version, it may need --appimage-extract-and-run.
 # The system-installed appimagetool (from appimagetool-git) does not need it.
 if [ -f "${APPIMAGETOOL}" ] && file "${APPIMAGETOOL}" | grep -q "AppImage"; then
-    ARCH=x86_64 "${APPIMAGETOOL}" --appimage-extract-and-run "${APPDIR}" "${OUTPUT}" 2>&1 \
+    ARCH="${PKG_ARCH}" "${APPIMAGETOOL}" --appimage-extract-and-run "${APPDIR}" "${OUTPUT}" 2>&1 \
         || die "appimagetool failed"
 else
-    ARCH=x86_64 "${APPIMAGETOOL}" "${APPDIR}" "${OUTPUT}" 2>&1 \
+    ARCH="${PKG_ARCH}" "${APPIMAGETOOL}" "${APPDIR}" "${OUTPUT}" 2>&1 \
         || die "appimagetool failed"
 fi
 chmod +x "${OUTPUT}"

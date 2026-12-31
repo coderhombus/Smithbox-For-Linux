@@ -38,8 +38,10 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.EndsWith('-linux'))">
+    <!-- SmithboxLinuxRid: linux-x64, or linux-arm64 on an arm64 machine (Directory.Build.props) -->
+    <RuntimeIdentifier>$(SmithboxLinuxRid)</RuntimeIdentifier>
     <PlatformTarget>x64</PlatformTarget>
-    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <PlatformTarget Condition="$(RuntimeIdentifier.EndsWith('-arm64'))">arm64</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(Configuration.EndsWith('-osx'))">

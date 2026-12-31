@@ -109,14 +109,36 @@ the packaged `.zip`, takes a screenshot after 45 s, counts the Smithbox UI's col
 | Intel Macs (`osx-x64`) | Not started | Upstream compiles for it, but no x86-64 vgmstream for macOS is published and it hasn't been built here. |
 | Soapstone discovery | Not started | No macOS port table reader; other tools fall back to the default port. |
 
+## Linux on arm64 (Asahi Linux)
+
+Added on request, for Asahi Linux (Arch Linux ARM) on an M1 MacBook. Nobody has run it on an arm64 machine yet.
+Everything below was checked in an x86-64 container by cross-compiling with GCC for aarch64 and, where noted,
+running arm64 code under qemu-aarch64 user-mode emulation.
+
+| Item | Status | Notes |
+|------|--------|-------|
+| Build for `linux-arm64` (`make publish`, which targets the build machine; `LINUX_ARCH=arm64` elsewhere) | Tested (cross-built) | `Directory.Build.props` picks `linux-arm64` on an arm64 machine, and the -linux configurations build for it (arm64 `PlatformTarget`). Cross-built with 0 errors: every executable and native library in `./linux-arm64` is AArch64, and every .NET assembly is AnyCPU or arm64. arm64 builds keep their own `bin/linux-arm64` and `obj/linux-arm64` folders, so an x64 and an arm64 build of the same tree don't pick up each other's assemblies. |
+| NuGet native libraries (ImGui, SDL2, DirectXTex, zstd, .NET runtime) | Checked | Their packages ship linux-arm64 builds. All have 64 KiB-aligned segments, so they load on Asahi's 16 KiB-page kernel. |
+| `libvma.so` (Vulkan Memory Allocator; its package has no arm64 build) | Tested (in part) | Built from `src/native/Vma` with the package's own `vk_mem_alloc.h` (Vortice.Vulkan commit 0b0a2e9c, SHA-256 pinned) and Vulkan-Headers v1.3.283 (the version the C# bindings were generated from). Same exports and same Vulkan functions looked up as the package's linux-x64 library. Running it on arm64 wasn't possible. The same source and settings built for x86-64, swapped in for the package's library, ran the Vulkan app on lavapipe (software Vulkan) and drew the home screen identically. |
+| `libnfd.so` (file dialogs; its package has no arm64 build) | Tested (cross-built) | Built from `src/native/NativeFileDialog` with the package's nativefiledialog source (commit 258a8850, GTK 3); same exports as the package's library. No dialog has been opened on arm64. |
+| `libNavGen.so` | Tested (cross-built) | Built from `src/native/NavGen`. Upstream code doesn't call it yet. |
+| Oodle: `libSmithboxOodleCompat.so` | Tested under emulation | The macOS library's code built for Linux arm64. `Oodle.NeedsCompatLibrary` is true on Linux on anything but x86-64; an x86-64 `liboo2corelinux64.so.9` that can't load is skipped. Under qemu-aarch64: `checkvec` passes its 306 checks against the arm64 `.so`, and a small arm64 .NET program using SoulsFormats found and used the library (with the x86-64 `.so.9` beside it), decoded a stream written by real Oodle 2.9, and round-tripped a DCX_KRAK file (synthetic data). The unit tests that run on macOS (`MacOodleCompatTests`) now also run on Linux arm64. Saving is uncompressed, as on macOS. |
+| The whole app on arm64 | Not tested | Under qemu-aarch64 the arm64 app crashes during startup, each time at a different place (localization loading, building the settings list), with a hardware exception inside .NET. A minimal arm64 .NET program with the same LINQ code, and the SoulsFormats program above, run fine under the same qemu. Moving faults point at the emulator rather than at Smithbox, but only a run on an arm64 machine will tell. |
+| `libveldrid-spirv.so` | Left out | No arm64 build. Every shader Smithbox loads is precompiled `.spv`; `ShaderCompilerTests` is skipped on Linux arm64. |
+| Sound Editor (vgmstream) | Implemented | No arm64 vgmstream release, so it uses a `vgmstream-cli` on `PATH`, as the Linux build already did when none is bundled. Not tried. |
+| Packages (`make package-pacman`, `-deb`, `-rpm`, `-appimage`) | Tested (in part) | The architecture comes from the program folder's executable (`aarch64`/`arm64`). An arm64 `.deb` was built here (`Architecture: arm64`). pacman, rpm and AppImage are not tried for arm64; an AppImage must be built on an arm64 machine. |
+
 ## Difference from upstream
 
 Files that differ from upstream `eba929576`:
 
 * **Build and release:** `.gitignore`, `Makefile`, `scripts/` (all), `.github/workflows/build.yml` (upstream's
-  `dotnet-desktop.yml` and `release.yml` removed), `Smithbox.Release/Smithbox.Release.csproj`,
-  `src/Smithbox.Data/Smithbox.Data.csproj`, `src/Smithbox.Tests/Smithbox.Tests.csproj`.
-* **Native code:** `src/native/OodleBridge/` (new), `src/native/OodleCompat/` (new, macOS), `src/native/NavGen/` (CMake build and `_WIN32` guards),
+  `dotnet-desktop.yml` and `release.yml` removed), `Directory.Build.props` (Linux arm64 RID and build folders),
+  `Smithbox.Release/Smithbox.Release.csproj`, `src/Smithbox.Data/Smithbox.Data.csproj`,
+  `src/Smithbox.Tests/Smithbox.Tests.csproj`, and the -linux sections of the `Smithbox.{Program,Vulkan,OpenGL,Updater,Mcp,Developer}`
+  project files (arm64 target).
+* **Native code:** `src/native/OodleBridge/` (new), `src/native/OodleCompat/` (new, macOS and Linux arm64),
+  `src/native/Vma/` and `src/native/NativeFileDialog/` (new, Linux arm64), `src/native/NavGen/` (CMake build and `_WIN32` guards),
   `src/Smithbox.Data/Native/linux-x64/` (README and `liboo2corelinux64.so.9`).
 * **Program:** `Platforms/{LinuxPlatform,Path,ProgramFolder}.cs` (new), `Platforms/PlatformServices.cs`, `Smithbox.cs`,
   `Updater/ProgramUpdater.cs`, `Utilities/{AppDataFolder,OodleSetup}.cs`, the two ImGui renderers, `CameraClip.cs`,
@@ -161,3 +183,5 @@ These need things that weren't available here:
   prompt, and the Sound Editor with Homebrew's vgmstream.
 * The game loading a file saved through the macOS Oodle-compatible library (reading real Elden Ring files works,
   confirmed by the maintainer).
+* The Linux arm64 build on a real arm64 machine (Asahi Linux): starting at all, the Vulkan and OpenGL builds on the
+  Asahi Mesa drivers, file dialogs, and opening an Elden Ring project through the Oodle-compatible library.

@@ -6,7 +6,19 @@
 set -euo pipefail
 
 SMITHBOX_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-PUBLISH_DIR="${PUBLISH_DIR:-${SMITHBOX_ROOT}/linux-x64}"
+PUBLISH_DIR="${PUBLISH_DIR:-${SMITHBOX_ROOT}/${LINUX_RID:-linux-x64}}"
+
+# Linux arm64 port: the packages' architecture is the program folder's, read from its main executable
+# (x86_64/amd64, or aarch64/arm64 for a linux-arm64 build such as one made on Asahi Linux)
+PKG_ARCH="x86_64"
+DEB_ARCH="amd64"
+if [ -f "${PUBLISH_DIR}/Smithbox.Vulkan" ] && command -v readelf >/dev/null 2>&1; then
+    case "$(readelf -h "${PUBLISH_DIR}/Smithbox.Vulkan" | sed -n 's/^ *Machine: *//p')" in
+        *AArch64*) PKG_ARCH="aarch64"; DEB_ARCH="arm64" ;;
+    esac
+elif [ "${LINUX_RID:-}" = "linux-arm64" ]; then
+    PKG_ARCH="aarch64"; DEB_ARCH="arm64"
+fi
 # The Smithbox version (src/Version.props); PACKAGE_RELEASE numbers Linux releases of the same version
 VERSION="$(sed -n 's/.*<Version>\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' "${SMITHBOX_ROOT}/src/Version.props" | head -n1)"
 [ -z "${VERSION}" ] && VERSION="0.0.0"

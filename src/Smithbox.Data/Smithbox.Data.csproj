@@ -45,11 +45,17 @@
 
   <!--
     Linux and macOS native libraries, supplied by a port (see PORTING.md and Native/README.md). Whatever is in
-    Native/linux-x64 or Native/osx is copied to the top of the output, keeping subfolders
-    (Native/linux-x64/vgmstream/vgmstream-cli lands in vgmstream/). The README files stay behind.
+    Native/linux-x64 (Native/linux-arm64 for an arm64 build) or Native/osx is copied to the top of the output, keeping
+    subfolders (Native/linux-x64/vgmstream/vgmstream-cli lands in vgmstream/). The README files stay behind.
   -->
+  <PropertyGroup>
+    <SmithboxLinuxNativeDir>linux-x64</SmithboxLinuxNativeDir>
+    <!-- This library gets no RuntimeIdentifier from the app referencing it, so SmithboxLinuxRid (Directory.Build.props,
+         or make's LINUX_ARCH) says which -->
+    <SmithboxLinuxNativeDir Condition="'$(RuntimeIdentifier)'=='linux-arm64' Or ('$(RuntimeIdentifier)'=='' And '$(SmithboxLinuxRid)'=='linux-arm64')">linux-arm64</SmithboxLinuxNativeDir>
+  </PropertyGroup>
   <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
-    <Content Include="Native\linux-x64\**" Exclude="Native\**\README.md;Native\**\.*">
+    <Content Include="Native\$(SmithboxLinuxNativeDir)\**" Exclude="Native\**\README.md;Native\**\.*">
       <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -63,7 +69,8 @@
     <!-- Unconditional: restore doesn't always evaluate with the build's Configuration -->
     <PackageDownload Include="Veldrid.SPIRV" Version="[1.0.15]" />
   </ItemGroup>
-  <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
+  <!-- The package has no linux-arm64 build, so an arm64 build goes without (every shader Smithbox loads is precompiled) -->
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux' And '$(SmithboxLinuxNativeDir)'=='linux-x64'">
     <Content Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
              Condition="'$(NuGetPackageRoot)'!=''">
       <Link>libveldrid-spirv.so</Link>

@@ -1,14 +1,15 @@
-# Smithbox Oodle-compatible library (macOS)
+# Smithbox Oodle-compatible library (macOS and Linux arm64)
 
 Sekiro, Elden Ring, Armored Core VI and Nightreign compress most of their files with Oodle (Kraken). The games ship
 Oodle only as a Windows DLL (`oo2core_*_win64.dll`). It can't run on macOS, and there is no macOS Oodle to copy.
-On Linux the Oodle bridge (`src/native/OodleBridge`) runs that DLL. On Apple Silicon it can't: the DLL is x86-64
-Windows code.
+On x86-64 Linux the Oodle bridge (`src/native/OodleBridge`) runs that DLL, and Oodle's own Linux library is bundled.
+On Apple Silicon neither works, under macOS or under Linux (Asahi Linux): both are x86-64 code.
 
-`libSmithboxOodleCompat.dylib` takes the five Oodle calls Smithbox makes
-(`Andre/SoulsFormats/SoulsFormats/Util/Oodle29.cs`). SoulsFormats loads it in place of a missing
-`liboo2coremac64.2.9.dylib` (`Oodle.FindLibrary`). A real macOS Oodle in the program folder or in
-`~/Library/Application Support/Smithbox/v3/Oodle` still takes precedence.
+`libSmithboxOodleCompat.dylib` (macOS) or `libSmithboxOodleCompat.so` (Linux on arm64) takes the five Oodle calls
+Smithbox makes (`Andre/SoulsFormats/SoulsFormats/Util/Oodle29.cs`). SoulsFormats loads it in place of a missing
+`liboo2coremac64.2.9.dylib` or `liboo2corelinux64.so.9` (`Oodle.FindLibrary`, `Oodle.NeedsCompatLibrary`). A real
+Oodle for the platform in the program folder or in Smithbox's `Oodle` settings folder still takes precedence; on Linux
+arm64 an x86-64 `liboo2corelinux64.so.9`, which can't load, is skipped.
 
 * **Reading:** uses the open-source [ooz](https://github.com/powzix/ooz) decoder, which reads Kraken, Mermaid,
   Selkie, Leviathan, LZNA and BitKnit, and Smithbox's own LZB16 decoder (`lzb16.cpp`). Some of the games' small files

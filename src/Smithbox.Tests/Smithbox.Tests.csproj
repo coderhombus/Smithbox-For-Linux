@@ -6,8 +6,10 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <!-- Smithbox.Program builds for x64. macOS port: on a Mac the tests run on the native (Apple Silicon) runtime -->
+    <!-- Smithbox.Program builds for x64. macOS port: on a Mac the tests run on the native (Apple Silicon) runtime.
+         Linux arm64 port: on an arm64 Linux machine (Asahi Linux) they run on the arm64 runtime -->
     <PlatformTarget Condition="!$([MSBuild]::IsOSPlatform('OSX'))">x64</PlatformTarget>
+    <PlatformTarget Condition="$([MSBuild]::IsOSPlatform('Linux')) And $(SmithboxLinuxRid.EndsWith('-arm64'))">arm64</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,7 +33,7 @@
   <ItemGroup>
     <PackageDownload Include="Veldrid.SPIRV" Version="[1.0.15]" />
   </ItemGroup>
-  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux')) And '$(SmithboxLinuxRid)'=='linux-x64'">
     <Content Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))veldrid.spirv/1.0.15/runtimes/linux-x64/native/libveldrid-spirv.so"
              Condition="'$(NuGetPackageRoot)'!=''">
       <Link>libveldrid-spirv.so</Link>
@@ -48,6 +50,14 @@
     <Content Include="..\Smithbox.Data\Native\osx\libSmithboxOodleCompat.dylib"
              Condition="Exists('..\Smithbox.Data\Native\osx\libSmithboxOodleCompat.dylib')">
       <Link>libSmithboxOodleCompat.dylib</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <!-- Linux arm64 port: the same library for arm64 Linux, built by scripts/build-native.sh on an arm64 machine -->
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Linux')) And '$(SmithboxLinuxRid)'=='linux-arm64'">
+    <Content Include="..\Smithbox.Data\Native\linux-arm64\libSmithboxOodleCompat.so"
+             Condition="Exists('..\Smithbox.Data\Native\linux-arm64\libSmithboxOodleCompat.so')">
+      <Link>libSmithboxOodleCompat.so</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

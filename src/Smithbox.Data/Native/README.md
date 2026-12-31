@@ -23,3 +23,7 @@ Oodle is never shipped. Smithbox copies it from the game folder at runtime, but 
 Linux/macOS it has to come from somewhere else. See PORTING.md.
 
 `osx/` holds universal (arm64 + x86_64) libraries, or libraries for the one architecture the port builds.
+
+`linux-arm64/` takes the place of `linux-x64/` in an arm64 Linux build (e.g. Asahi Linux): `scripts/build-native.sh`
+builds it on an arm64 machine (`libNavGen.so`, `libSmithboxOodleCompat.so`, and `libvma.so` and `libnfd.so`, whose
+NuGet packages ship no arm64 build). Nothing in it is committed.

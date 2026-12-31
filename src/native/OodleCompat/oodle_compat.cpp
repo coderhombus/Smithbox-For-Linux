@@ -1,4 +1,4 @@
-// Smithbox Oodle-compatible library for platforms with no Oodle (macOS).
+// Smithbox Oodle-compatible library for platforms with no Oodle (macOS, and Linux on arm64 such as Asahi Linux).
 //
 // Exports the five OodleLZ functions SoulsFormats calls (Andre/SoulsFormats/SoulsFormats/Util/Oodle29.cs):
 //  * Decompression is the ooz decoder (third_party/ooz, GPL-3.0-or-later), which reads Kraken, Mermaid, Selkie,

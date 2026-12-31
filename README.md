@@ -193,6 +193,50 @@ To build it: `make publish-macos` assembles the program folder on Linux or macOS
 the signed `.app`, `.dmg` and `.zip`, and needs a Mac. `make test-macos` runs the unit tests on a Mac.
 `MACOS_SIGN_IDENTITY="Developer ID Application: ..." make package-macos` signs with a Developer ID instead.
 
+## Linux on arm64 (Asahi Linux on Apple Silicon, experimental)
+
+Smithbox also builds for arm64 Linux, such as [Asahi Linux](https://asahilinux.org) on an M1 or M2 Mac (including
+its Arch Linux ARM install). This build is the newest and least tested. It has been cross-built and checked here,
+but nobody has run it on an arm64 machine yet: see [MIGRATION.md](MIGRATION.md) for what has been checked.
+
+* **Build it on the arm64 machine.** `make` targets the machine it runs on, so the usual commands give the arm64
+  build in `./linux-arm64`:
+
+  ```bash
+  make publish && ./linux-arm64/smithbox
+  ```
+
+  `make package-pacman` (or `package-deb`, `package-rpm`, `package-appimage`) then packages it for `aarch64`.
+  On top of what [Building from source](#building-from-source) lists, you need `pkg-config` and GTK 3's development
+  files, for the file dialogs. On Arch Linux ARM:
+
+  ```bash
+  sudo pacman -S --needed base-devel cmake git curl unzip pkgconf gtk3
+  ```
+
+  Install the .NET 10 SDK and the .NET 8 runtime from your distribution if it has them for arm64, or with Microsoft's
+  [dotnet-install script](https://learn.microsoft.com/dotnet/core/tools/dotnet-install-script), which supports arm64.
+* **Graphics:** the Vulkan build runs on the Asahi Mesa driver your Asahi install comes with. If it doesn't start,
+  try the OpenGL build: `./linux-arm64/smithbox --opengl`.
+* **Oodle (Elden Ring, Nightreign, Sekiro, Armored Core VI):** the games' `oo2core_*_win64.dll` and Oodle's own
+  Linux library are x86-64 only, so this build reads these games' files with Smithbox's own library, as on macOS
+  (`libSmithboxOodleCompat.so`, see [`src/native/OodleCompat`](src/native/OodleCompat/README.md)). The same limit
+  applies: **a file you save that the game keeps Oodle-compressed is written uncompressed**. The game reads it, but it
+  is larger.
+* **Sound Editor:** there is no arm64 vgmstream release, so install `vgmstream-cli` yourself (from your
+  distribution if it packages vgmstream, or built from [its source](https://github.com/vgmstream/vgmstream) with
+  CMake) and put it on your `PATH`.
+* `libveldrid-spirv` (the fallback shader compiler) has no arm64 build and is left out. Every shader Smithbox loads is
+  precompiled, so nothing uses it.
+* The libraries Smithbox bundles have 64 KiB-aligned segments, so they load on Asahi's 16 KiB-page kernel.
+* Otherwise it is the Linux build, with the same [platform notes](#platform-notes).
+
+`make native` on an arm64 machine builds into `src/Smithbox.Data/Native/linux-arm64` instead: `libNavGen.so`,
+`libSmithboxOodleCompat.so`, and `libvma.so` and `libnfd.so`, whose NuGet packages have no arm64 build
+(`scripts/build-native-arm64-deps.sh` fetches their sources at pinned versions). `LINUX_ARCH=arm64` picks the
+arm64 build on another machine; the native libraries then need a cross-compiler, given to CMake with
+`SMITHBOX_CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=..."`.
+
 ## Building from source
 
 You need the .NET 10 SDK and the .NET 8 runtime (Veldrid builds for .NET 8), plus `cmake`, `g++`, `curl` and `unzip`
@@ -211,7 +255,7 @@ make test       # unit tests
 ```
 
 ```bash
-make publish    # self-contained app in ./linux-x64, with the smithbox launcher
+make publish    # self-contained app in ./linux-x64 (./linux-arm64 on arm64), with the smithbox launcher
 ```
 
 ```bash

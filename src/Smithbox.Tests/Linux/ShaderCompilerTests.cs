@@ -9,7 +9,19 @@ namespace SmithboxTests.Linux;
 /// </summary>
 public class ShaderCompilerTests
 {
-    [Fact]
+    /// <summary>The package has no arm64 Linux build, so arm64 Linux builds of Smithbox go without it</summary>
+    public sealed class ShaderCompilerFactAttribute : FactAttribute
+    {
+        public ShaderCompilerFactAttribute()
+        {
+            if (OperatingSystem.IsLinux()
+                && System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture
+                != System.Runtime.InteropServices.Architecture.X64)
+                Skip = "libveldrid-spirv isn't available for this Linux architecture";
+        }
+    }
+
+    [ShaderCompilerFact]
     public void CompileGlslToSpirv_ProducesSpirv()
     {
         const string source = "#version 450\nlayout(location = 0) in vec3 pos;\nvoid main() { gl_Position = vec4(pos, 1.0); }\n";

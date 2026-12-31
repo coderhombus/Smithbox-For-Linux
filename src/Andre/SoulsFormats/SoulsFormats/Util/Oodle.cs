@@ -89,10 +89,11 @@ public class Oodle
     {
         var path = FindInSearchFolders(LibraryFileName(version));
 
-        // macOS port: no Oodle for macOS comes with the games, so a missing 2.9 library is stood in for by Smithbox's
-        // own (src/native/OodleCompat), which takes the same calls
-        if (path == null && version == 9 && OperatingSystem.IsMacOS())
-            path = FindInSearchFolders(CompatLibraryFileName);
+        // macOS and Linux arm64 ports: no Oodle for these comes with the games, so a missing 2.9 library is stood in
+        // for by Smithbox's own (src/native/OodleCompat), which takes the same calls. On Linux arm64 a
+        // liboo2corelinux64.so.9 found is most likely the x86-64 one, which can't load, so it is skipped then.
+        if (version == 9 && NeedsCompatLibrary && (path == null || !IsLibraryUsable(path)))
+            path = FindInSearchFolders(CompatLibraryFileName) ?? path;
 
         return path;
     }
@@ -110,10 +111,20 @@ public class Oodle
     }
 
     /// <summary>
-    /// macOS port: Smithbox's Oodle-compatible library (src/native/OodleCompat). It decompresses with the open-source
-    /// ooz decoder and "compresses" by storing: what it writes any Oodle reads, but uncompressed.
+    /// macOS and Linux arm64 ports: Smithbox's Oodle-compatible library (src/native/OodleCompat). It decompresses with
+    /// the open-source ooz decoder and "compresses" by storing: what it writes any Oodle reads, but uncompressed.
     /// </summary>
-    public const string CompatLibraryFileName = "libSmithboxOodleCompat.dylib";
+    public static string CompatLibraryFileName =>
+        OperatingSystem.IsMacOS() ? "libSmithboxOodleCompat.dylib" : "libSmithboxOodleCompat.so";
+
+    /// <summary>
+    /// Whether this platform has no Oodle of its own to use: macOS, and Linux on anything but x86-64 (such as Asahi
+    /// Linux on Apple Silicon), where neither the Linux bridge (it runs the games' Windows x86-64 DLL) nor Oodle's
+    /// x86-64 Linux library can run. Smithbox's compatible library stands in there.
+    /// </summary>
+    public static bool NeedsCompatLibrary =>
+        OperatingSystem.IsMacOS()
+        || (OperatingSystem.IsLinux() && RuntimeInformation.ProcessArchitecture != Architecture.X64);
 
     /// <summary>
     /// Whether Oodle calls go to Smithbox's compatible library (see <see cref="CompatLibraryFileName"/>) rather than
@@ -123,7 +134,7 @@ public class Oodle
     {
         get
         {
-            if (!OperatingSystem.IsMacOS() || IsAvailableNative(6) || IsAvailableNative(8))
+            if (!NeedsCompatLibrary || IsAvailableNative(6) || IsAvailableNative(8))
                 return false;
 
             var path = FindLibrary(9);
@@ -236,13 +247,18 @@ public class Oodle
             if (CanUseOodle9())
                 return new Oodle29();
         }
-        // macOS port: the games ship only Windows Oodle DLLs, which can't run on macOS, so the upstream advice to copy
-        // the library from the game folder can't work there
+        // macOS and Linux arm64 ports: the games ship only Windows x86-64 Oodle DLLs, which can't run there, so the
+        // upstream advice to copy the library from the game folder can't work
         if (OperatingSystem.IsMacOS())
             throw new NoOodleFoundException($"No Oodle library could be loaded. The game's oo2core_*_win64.dll can't run on macOS, "
                 + $"and Smithbox's own Oodle-compatible library ({CompatLibraryFileName}) is missing from the program folder, "
                 + $"so this Smithbox build is incomplete: rebuild it with 'make publish-macos' on a Mac. "
                 + $"A native {LibraryFileName(9)} in the program folder or in the Smithbox Oodle folder is used instead if present.");
+
+        if (NeedsCompatLibrary)
+            throw new NoOodleFoundException($"No Oodle library could be loaded. The game's oo2core_*_win64.dll can't run on "
+                + $"{RuntimeInformation.ProcessArchitecture} Linux, and Smithbox's own Oodle-compatible library ({CompatLibraryFileName}) "
+                + $"is missing from the program folder, so this Smithbox build is incomplete: rebuild it with 'make publish' on this machine.");
 
         throw new NoOodleFoundException($"Could not find a supported version of oo2core. "
             + $"Oodle is not distributed with Smithbox. Load a Sekiro, Elden Ring, Armored Core VI or Nightreign project so it is copied from the game folder, "

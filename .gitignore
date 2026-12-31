@@ -407,3 +407,6 @@ src/Smithbox.Data/Native/osx/.moltenvk-version
 src/Smithbox.Data/Native/osx/libSmithboxOodleCompat.dylib
 /linux-x64/
 /osx-arm64/
+# Linux arm64 port: built by scripts/build-native.sh on an arm64 machine, not committed
+src/Smithbox.Data/Native/linux-arm64/*.so
+/linux-arm64/

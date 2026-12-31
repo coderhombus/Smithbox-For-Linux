@@ -21,7 +21,7 @@ DEPS="libc6, libstdc++6, libgcc-s1, zlib1g, libssl3 | libssl3t64 | libssl1.1, li
 cat > "${DEB_ROOT}/control" <<EOF
 Package: ${PKG_ID}
 Version: ${VERSION}-${PACKAGE_RELEASE}
-Architecture: amd64
+Architecture: ${DEB_ARCH}
 Maintainer: ${MAINTAINER}
 Installed-Size: ${INSTALLED_SIZE}
 Depends: ${DEPS}
@@ -37,7 +37,7 @@ EOF
 
 OUT_DIR="${ARTIFACT_ROOT}/deb"
 mkdir -p "${OUT_DIR}"
-DEB_FILE="${OUT_DIR}/${APP_NAME}_${VERSION}-${PACKAGE_RELEASE}_amd64.deb"
+DEB_FILE="${OUT_DIR}/${APP_NAME}_${VERSION}-${PACKAGE_RELEASE}_${DEB_ARCH}.deb"
 
 # Always rebuild: an older package with the same name must not be reported as this build.
 # --root-owner-group records root ownership without fakeroot or chown (dpkg 1.19+).
